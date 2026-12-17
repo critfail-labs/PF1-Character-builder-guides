@@ -1,0 +1,440 @@
+{
+ "guide": "MathFinder 1e Living Monolith Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Living Monolith Guide (MF1)",
+ "classes": [
+  "Living Monolith"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 3,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 4,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Soul Stone": {
+   "rating": 5,
+   "note": "+2 on saves against death, mind-affecting and negative-level effects; 3/day as a swift action, enlarge person (even if not humanoid). Choose an ib stone (spells) or a ka stone (Toughness and full BAB while enlarged).",
+   "page": 2,
+   "db": "Soul Stone (Su)",
+   "ref": "classes/prestige.md:4714-4795",
+   "source": "People of the Sands, Hidden Pharaoh Land, Land of the Pharaohs",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Living%20Monolith"
+  },
+  "feature:Greater Ka Stone": {
+   "rating": 5,
+   "note": "At 5th, a ka stone's growth uses righteous might instead of enlarge person.",
+   "page": 2,
+   "db": "Greater Ka Stone (Su)",
+   "ref": "classes/prestige.md:4714-4795",
+   "source": "People of the Sands, Hidden Pharaoh Land, Land of the Pharaohs",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Living%20Monolith"
+  },
+  "feature:Fortified Flesh": {
+   "rating": 4,
+   "note": "At 3rd, DR 1/- and 10% fortification; DR 2/- and 20% at 5th, DR 3/- and 30% at 8th; +1 and +10% more while enlarged; immune to disease at 5th.",
+   "page": 2,
+   "db": "Fortified Flesh (Ex)",
+   "ref": "classes/prestige.md:4714-4795",
+   "source": "People of the Sands, Hidden Pharaoh Land, Land of the Pharaohs",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Living%20Monolith"
+  },
+  "feature:Ageless Stone": {
+   "rating": 4,
+   "note": "At 10th, stop aging, and immunity to energy drain and death effects.",
+   "page": 2,
+   "db": "Ageless Stone (Ex)",
+   "ref": "classes/prestige.md:4714-4795",
+   "source": "People of the Sands, Hidden Pharaoh Land, Land of the Pharaohs",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Living%20Monolith"
+  },
+  "feature:Master Ka Stone": {
+   "rating": 3,
+   "note": "At 10th, growing with a ka stone heals you as a night's rest.",
+   "page": 2,
+   "db": "Master Ka Stone (Su)",
+   "ref": "classes/prestige.md:4714-4795",
+   "source": "People of the Sands, Hidden Pharaoh Land, Land of the Pharaohs",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Living%20Monolith"
+  },
+  "feature:Stone Blood": {
+   "rating": 3,
+   "note": "At 2nd, stabilize automatically, and immune to bleed and blood drain.",
+   "page": 2,
+   "db": "Stone Blood (Ex)",
+   "ref": "classes/prestige.md:4714-4795",
+   "source": "People of the Sands, Hidden Pharaoh Land, Land of the Pharaohs",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Living%20Monolith"
+  },
+  "feature:Summon Sphinx": {
+   "rating": 3,
+   "note": "At 7th, 1/day call a sphinx as planar ally (greater planar ally at 9th); +4 Diplomacy with sphinxes.",
+   "page": 2,
+   "db": "Summon Sphinx (Sp)",
+   "ref": "classes/prestige.md:4714-4795",
+   "source": "People of the Sands, Hidden Pharaoh Land, Land of the Pharaohs",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Living%20Monolith"
+  },
+  "feature:Communion with Stone": {
+   "rating": 2,
+   "note": "At 8th, tremorsense 30 ft., stone tell 1/day, and Terran.",
+   "page": 2,
+   "db": "Communion with Stone (Su)",
+   "ref": "classes/prestige.md:4714-4795",
+   "source": "People of the Sands, Hidden Pharaoh Land, Land of the Pharaohs",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Living%20Monolith"
+  },
+  "feature:Assumption of Stone": {
+   "rating": 2,
+   "note": "At 9th, statue (personal) at will, and immune to petrification.",
+   "page": 2,
+   "db": "Assumption of Stone (Sp)",
+   "ref": "classes/prestige.md:4714-4795",
+   "source": "People of the Sands, Hidden Pharaoh Land, Land of the Pharaohs",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Living%20Monolith"
+  },
+  "feature:Attunement to Stone": {
+   "rating": 2,
+   "note": "At 6th, meld into stone at will.",
+   "page": 2,
+   "db": "Attunement to Stone (Sp)",
+   "ref": "classes/prestige.md:4714-4795",
+   "source": "People of the Sands, Hidden Pharaoh Land, Land of the Pharaohs",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Living%20Monolith"
+  },
+  "feature:Stability": {
+   "rating": 2,
+   "note": "At 4th, +4 CMD against bull rush and trip while on the ground.",
+   "page": 2,
+   "db": "Stability (Ex)",
+   "ref": "classes/prestige.md:4714-4795",
+   "source": "People of the Sands, Hidden Pharaoh Land, Land of the Pharaohs",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Living%20Monolith"
+  },
+  "feature:Tombsight": {
+   "rating": 2,
+   "note": "At 4th, deathwatch and detect undead at will.",
+   "page": 2,
+   "db": "Tombsight (Su)",
+   "ref": "classes/prestige.md:4714-4795",
+   "source": "People of the Sands, Hidden Pharaoh Land, Land of the Pharaohs",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Living%20Monolith"
+  },
+  "feature:Judgment of the Monolith": {
+   "rating": 2,
+   "note": "At 10th, 1/day speak with dead, mark of justice against lies, or contact other plane.",
+   "page": 2,
+   "db": "Judgment of the Monolith (Sp)",
+   "ref": "classes/prestige.md:4714-4795",
+   "source": "People of the Sands, Hidden Pharaoh Land, Land of the Pharaohs",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Living%20Monolith"
+  },
+  "feeder:Fighter": {
+   "rating": 5,
+   "note": "Feats and full BAB before entry; the ka stone covers the BAB gap while enlarged.",
+   "page": 3,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Paladin": {
+   "rating": 4,
+   "note": "Knowledge (religion) and a strong Fortitude fit; smite and lay on hands stall.",
+   "page": 3,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  },
+  "feeder:Warpriest": {
+   "rating": 3,
+   "note": "An ib stone keeps spells rising; blessings and fervor stall.",
+   "page": 3,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  },
+  "feeder:Cleric": {
+   "rating": 3,
+   "note": "An ib stone keeps full casting rising; entry waits until 8th.",
+   "page": 3,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Colossus of the sands",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Living Monolith",
+     10
+    ]
+   ],
+   "summary": "A human two-handed fighter 5 who enters at 6th with a ka stone, takes all ten levels to grow with righteous might, and finishes as a fighter."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Colossus of the sands",
+   "rating": 4,
+   "pitch": "A human two-handed fighter 5 who enters at 6th with a ka stone, takes all ten levels to grow with righteous might, and finishes as a fighter.",
+   "online": "Online at 6th (enlarge 3/day, Toughness); DR 1/- at 8th; righteous might at 10th; DR 3/- at 13th; ageless at 15th.",
+   "round": "Swift-action growth, then full attack with Power Attack and the extra reach; Vital Strike when you must move.",
+   "tags": [
+    "melee",
+    "two-handed"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 12, Con 16, Int 12, Wis 11, Cha 10."
+    },
+    {
+     "what": "Classes",
+     "text": "Fighter 5, Living Monolith 10, fighter 5."
+    },
+    {
+     "what": "Languages",
+     "text": "Ancient Hidden Pharaoh Land from Int, Sphinx from a rank in Linguistics."
+    }
+   ],
+   "multiclass": "Fighter to 5, all ten monolith levels, then fighter.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Fighter 1: Power Attack, Endurance (human); Weapon Focus (greatsword) (bonus)."
+    },
+    {
+     "lvl": 2,
+     "text": "Fighter 2: Furious Focus (bonus)."
+    },
+    {
+     "lvl": 3,
+     "text": "Fighter 3: Iron Will."
+    },
+    {
+     "lvl": 4,
+     "text": "Fighter 4: Weapon Specialization (greatsword) (bonus). 4 ranks each in Knowledge (engineering) and (history), 2 in (religion)."
+    },
+    {
+     "lvl": 5,
+     "text": "Fighter 5: Diehard."
+    },
+    {
+     "lvl": 6,
+     "text": "Living Monolith 1: soul stone (ka stone); Toughness (bonus)."
+    },
+    {
+     "lvl": 7,
+     "text": "Living Monolith 2: Vital Strike. Stone blood."
+    },
+    {
+     "lvl": 8,
+     "text": "Living Monolith 3: fortified flesh."
+    },
+    {
+     "lvl": 9,
+     "text": "Living Monolith 4: Improved Critical (greatsword). Stability, tombsight."
+    },
+    {
+     "lvl": 10,
+     "text": "Living Monolith 5: greater ka stone; immune to disease."
+    },
+    {
+     "lvl": 11,
+     "text": "Living Monolith 6: Great Fortitude. Attunement to stone."
+    },
+    {
+     "lvl": 12,
+     "text": "Living Monolith 7: summon sphinx."
+    },
+    {
+     "lvl": 13,
+     "text": "Living Monolith 8: Critical Focus. Communion with stone."
+    },
+    {
+     "lvl": 14,
+     "text": "Living Monolith 9: assumption of stone."
+    },
+    {
+     "lvl": 15,
+     "text": "Living Monolith 10: Lightning Reflexes. Ageless stone, judgment, master ka stone."
+    },
+    {
+     "lvl": 16,
+     "text": "Fighter 6: Cleave (bonus)."
+    },
+    {
+     "lvl": 17,
+     "text": "Fighter 7: Improved Vital Strike."
+    },
+    {
+     "lvl": 18,
+     "text": "Fighter 8: Greater Weapon Focus (greatsword) (bonus)."
+    },
+    {
+     "lvl": 19,
+     "text": "Fighter 9: Staggering Critical."
+    },
+    {
+     "lvl": 20,
+     "text": "Fighter 10: Great Cleave (bonus)."
+    }
+   ],
+   "items": [
+    {
+     "item": "Stone scarab (1,000 gp)",
+     "why": "Required for entry; takes no slot."
+    },
+    {
+     "item": "Belt of physical might (Str, Con)",
+     "why": "Attack, damage and hit points."
+    },
+    {
+     "item": "+1 greatsword",
+     "why": "Grows with you."
+    }
+   ],
+   "weak_points": [
+    "Without growing, the class has 3/4 BAB.",
+    "Fighter bonus feats and weapon training stall for ten levels.",
+    "Entry needs two rare languages and a ritual."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike is a free option), so Furious Focus needs a ruling (Cleave no longer needs Power Attack), and Weapon Focus and Improved Critical cover all heavy blades (ASK YOUR GM #3).",
+   "ask_your_gm": [
+    1,
+    2,
+    3
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Living Monolith",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Ancient Hidden Pharaoh Land and Sphinx",
+   "text": "Both languages are rare. Agree with your GM whether your character can take them as bonus languages or through Linguistics, and who teaches them.",
+   "entries": [
+    "Colossus of the sands"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "The scarab ritual",
+   "text": "Entry needs a 1,000 gp scarab bound in a ritual with a sphinx or living monolith present. Agree with your GM where and when that happens.",
+   "entries": [
+    "Colossus of the sands"
+   ],
+   "page": 4
+  },
+  {
+   "n": 3,
+   "title": "Power Attack feats under EitR",
+   "text": "With EitR on, Power Attack is gone. Agree whether Furious Focus keys off Risky Strike or must be swapped (EitR Cleave needs only Str 13 and BAB +1).",
+   "entries": [
+    "Colossus of the sands"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 4,
+  "depends_page": 4,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Colossus of the sands"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 4,
+  "depends_page": 4,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Colossus of the sands"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Fighter 5": 6,
+    "Paladin 5": 6,
+    "Warpriest 7": 8,
+    "Cleric 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_living_monolith/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (fourth rules pass: EitR Cleave needs no ruling (it no longer needs Power Attack))"
+ }
+}

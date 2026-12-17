@@ -1,0 +1,376 @@
+{
+ "guide": "MathFinder 1e Death Slayer Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Death Slayer Guide (MF1)",
+ "classes": [
+  "Death Slayer"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Swift Smite": {
+   "rating": 5,
+   "note": "At 3rd, class-level extra Channel Smites a day without spending channel uses, and you can decide after the attack roll.",
+   "page": 2,
+   "db": "Swift Smite (Su)",
+   "ref": "classes/prestige.md:2113-2175",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Death%20Slayer"
+  },
+  "feature:Channel Energy": {
+   "rating": 4,
+   "note": "Positive channel that only harms undead: 1d6 at 1st, +1d6 every 2 levels, 3 + Cha times a day; dice stack with other channel classes against undead.",
+   "page": 2,
+   "db": "Channel Energy (Su)",
+   "ref": "classes/prestige.md:2113-2175",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Death%20Slayer"
+  },
+  "feature:Infuse Sabre": {
+   "rating": 4,
+   "note": "At 4th, a swift action for 3 rounds: +50% channel damage, and undead take -2 on saves against your channels and spells; 2/day at 7th, 3/day at 10th.",
+   "page": 2,
+   "db": "Infuse Sabre (Su)",
+   "ref": "classes/prestige.md:2113-2175",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Death%20Slayer"
+  },
+  "feature:Aura of Life": {
+   "rating": 4,
+   "note": "At 10th, up to 10 rounds a day, a 10-ft aura deals 4d6 to undead each turn and gives you fast healing 10.",
+   "page": 2,
+   "db": "Aura of Life (Su)",
+   "ref": "classes/prestige.md:2113-2175",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Death%20Slayer"
+  },
+  "feature:Favored Enemy": {
+   "rating": 3,
+   "note": "Undead as a favored enemy at 2nd (+2), +4 at 6th; stacks with other favored enemy bonuses.",
+   "page": 2,
+   "db": "Favored Enemy (Ex",
+   "ref": "classes/prestige.md:2113-2175",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Death%20Slayer"
+  },
+  "feature:Channel Smite": {
+   "rating": 3,
+   "note": "Channel Smite free at 1st (another bonus feat if you have it).",
+   "page": 2,
+   "db": "Channel Smite",
+   "ref": "classes/prestige.md:2113-2175",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Death%20Slayer"
+  },
+  "feature:Bonus Feats": {
+   "rating": 3,
+   "note": "At 2nd, 5th and 8th: Extra Channel, Improved Channel, Quick Channel, Greater Channel Smite, Turn Undead and other channel feats.",
+   "page": 2,
+   "db": "Bonus Feats",
+   "ref": "classes/prestige.md:2113-2175",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Death%20Slayer"
+  },
+  "feature:Undead Bane": {
+   "rating": 3,
+   "note": "At 8th, a sawtooth sabre you wield is a bane weapon against undead.",
+   "page": 2,
+   "db": "Undead Bane",
+   "ref": "classes/prestige.md:2113-2175",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Death%20Slayer"
+  },
+  "feature:Deadly Conviction": {
+   "rating": 3,
+   "note": "At 6th, +4 morale on saves against undead effects, and ignore 1 negative level once a day.",
+   "page": 2,
+   "db": "Deadly Conviction (Su)",
+   "ref": "classes/prestige.md:2113-2175",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Death%20Slayer"
+  },
+  "feature:Gravegaze": {
+   "rating": 2,
+   "note": "Deathwatch at all times.",
+   "page": 2,
+   "db": "Gravegaze (Su)",
+   "ref": "classes/prestige.md:2113-2175",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Death%20Slayer"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "Enters at 6th; channel dice stack against undead and domains wait.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Inquisitor": {
+   "rating": 4,
+   "note": "Enters at 8th with all three skills; bane and judgments stall.",
+   "page": 2,
+   "db": "Inquisitor",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Inquisitor"
+  },
+  "feeder:Oracle": {
+   "rating": 3,
+   "note": "Enters at 7th; best with the life mystery's channel.",
+   "page": 2,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  },
+  "feeder:Warpriest": {
+   "rating": 3,
+   "note": "Enters at 8th; bonus feats pay for entry; fervor stalls.",
+   "page": 2,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Grave warden",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Death Slayer",
+     10
+    ]
+   ],
+   "summary": "A human cleric 5 who enters at 6th, smites undead with a sawtooth sabre on every hit, and finishes as a cleric."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Grave warden",
+   "rating": 3,
+   "pitch": "A human cleric 5 who enters at 6th, smites undead with a sawtooth sabre on every hit, and finishes as a cleric.",
+   "online": "Online at 6th (channel, Channel Smite); swift smite at 8th; infuse sabre at 9th; undead bane at 13th; aura of life at 15th.",
+   "round": "Infuse the sabre, attack, and spend a swift smite after a good roll; channel on crowds of undead.",
+   "tags": [
+    "melee",
+    "undead-hunter"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16, Dex 10, Con 14, Int 10, Wis 16 (14 + 2), Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Cleric 5, Death Slayer 10, cleric 5."
+    },
+    {
+     "what": "Channel",
+     "text": "Positive energy; Knowledge (religion), Perception and Stealth to 5 by 5th."
+    }
+   ],
+   "multiclass": "Cleric to 5, all ten death slayer levels, then cleric.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Cleric 1: Great Fortitude, Improved Initiative (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Cleric 3: Exotic Weapon Proficiency (sawtooth sabre)."
+    },
+    {
+     "lvl": 5,
+     "text": "Cleric 5: Weapon Focus (sawtooth sabre). 3rd-level spells."
+    },
+    {
+     "lvl": 6,
+     "text": "Death Slayer 1: Channel Smite (bonus). Channel energy, gravegaze."
+    },
+    {
+     "lvl": 7,
+     "text": "Death Slayer 2: Toughness; Quick Channel (bonus). Favored enemy (undead)."
+    },
+    {
+     "lvl": 8,
+     "text": "Death Slayer 3: swift smite."
+    },
+    {
+     "lvl": 9,
+     "text": "Death Slayer 4: Extra Channel. Infuse sabre."
+    },
+    {
+     "lvl": 10,
+     "text": "Death Slayer 5: Improved Channel (bonus)."
+    },
+    {
+     "lvl": 11,
+     "text": "Death Slayer 6: Iron Will. Deadly conviction."
+    },
+    {
+     "lvl": 13,
+     "text": "Death Slayer 8: Quicken Spell; Turn Undead (bonus). Undead bane."
+    },
+    {
+     "lvl": 15,
+     "text": "Death Slayer 10: Persistent Spell. Aura of life."
+    },
+    {
+     "lvl": 17,
+     "text": "Cleric 7: Extend Spell."
+    },
+    {
+     "lvl": 19,
+     "text": "Cleric 9: Spell Penetration."
+    },
+    {
+     "lvl": 20,
+     "text": "Cleric 10: caster level 18; 9th-level divine spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Holy sawtooth sabre",
+     "why": "Good-aligned damage against undead."
+    },
+    {
+     "item": "Phylactery of positive channeling",
+     "why": "More channel dice."
+    },
+    {
+     "item": "Headband of inspired wisdom",
+     "why": "Spells and DCs."
+    }
+   ],
+   "weak_points": [
+    "Two caster levels lost.",
+    "Most features only work against undead.",
+    "Three feats spent on entry."
+   ],
+   "eitr": "Under EitR, Exotic Weapon Proficiency is removed (Weapon Proficiency covers a group; the sabre is in both blade groups) and Weapon Focus covers a weapon group, so the 3rd and 5th-level feats change.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Death Slayer",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "How many undead?",
+   "text": "Almost every feature works only on undead. Agree with your GM how often the campaign will face them.",
+   "entries": [
+    "Grave warden"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "The sawtooth sabre",
+   "text": "Infuse sabre and undead bane need a sawtooth sabre. Agree whether it is available where you play.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Grave warden"
+  ],
+  "not_dependent": [
+   "Class features",
+   "The skill and spell requirements"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Grave warden"
+  ],
+  "not_dependent": [
+   "Class features",
+   "The skill and spell requirements"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Cleric 5": 6,
+    "Oracle 6": 7,
+    "Inquisitor 7": 8,
+    "Warpriest 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_death_slayer/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

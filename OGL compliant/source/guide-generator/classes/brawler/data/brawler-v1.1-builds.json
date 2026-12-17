@@ -1,0 +1,848 @@
+[
+ {
+  "name": "Brakka Vold: the Iron Jaw, Jabbing and Pummeling striker",
+  "level": 12,
+  "standard": "Vessa level-12",
+  "classes": [
+   [
+    "Brawler",
+    12
+   ]
+  ],
+  "alignment": "CN",
+  "size": "Large",
+  "point_buy": {
+   "Str": 18,
+   "Dex": 14,
+   "Con": 14,
+   "Int": 8,
+   "Wis": 12,
+   "Cha": 8
+  },
+  "ability_increases": {
+   "4": "Str",
+   "8": "Str",
+   "12": "Str"
+  },
+  "race": {
+   "name": "Gravelborn",
+   "custom": true,
+   "rp": 25,
+   "power": "monstrous",
+   "traits": [
+    {
+     "category": "Type",
+     "choice": "Humanoid (giant subtype)",
+     "rp": 0,
+     "effect": "The giant subtype is required for Large."
+    },
+    {
+     "category": "Size",
+     "choice": "Large",
+     "rp": 7,
+     "effect": "+2 Str, -2 Dex; -1 AC and attack; +1 CMB and CMD; -4 Stealth; 10-ft. space, reach 5 ft."
+    },
+    {
+     "category": "Base speed",
+     "choice": "Normal",
+     "rp": 0,
+     "effect": "30 ft."
+    },
+    {
+     "category": "Ability score modifiers",
+     "choice": "Advanced (physical)",
+     "rp": 4,
+     "effect": "+2 Str, Dex, Con; +4 Wis; -2 Cha."
+    },
+    {
+     "category": "Languages",
+     "choice": "Standard",
+     "rp": 0,
+     "effect": "Common and Gravelborn."
+    },
+    {
+     "category": "Offense",
+     "choice": "Reach",
+     "rp": 1,
+     "effect": "Reach 10 ft. (needs Large)."
+    },
+    {
+     "category": "Feat and skill",
+     "choice": "Flexible Bonus Feat",
+     "rp": 4,
+     "effect": "One extra feat at 1st level: Improved Initiative."
+    },
+    {
+     "category": "Defense",
+     "choice": "Lucky, Greater",
+     "rp": 4,
+     "effect": "+2 racial bonus on all saving throws."
+    },
+    {
+     "category": "Defense",
+     "choice": "Natural Armor",
+     "rp": 2,
+     "effect": "+1 natural armor."
+    },
+    {
+     "category": "Defense",
+     "choice": "Improved Natural Armor",
+     "rp": 1,
+     "effect": "+1 natural armor (total +2)."
+    },
+    {
+     "category": "Senses",
+     "choice": "Darkvision 60 Feet",
+     "rp": 2,
+     "effect": "See in the dark up to 60 ft."
+    }
+   ]
+  },
+  "traits": [
+   "Reactionary",
+   "Indomitable Faith"
+  ],
+  "favored_class_bonus": "Brawler: +1 hit point at each brawler level",
+  "brawler": {
+   "maneuver_training": {
+    "3": "trip",
+    "7": "grapple",
+    "11": "disarm"
+   },
+   "brawlers_strike_alignment": "chaotic",
+   "martial_flexibility_per_day": 9,
+   "styles": {
+    "round 1": "Pummeling Style (Pummeling Charge)",
+    "round 2+": "Jabbing Style"
+   }
+  },
+  "levels": [
+   {
+    "lvl": 1,
+    "class": "Brawler",
+    "feats": [
+     "Improved Unarmed Strike",
+     "Power Attack",
+     "Improved Initiative"
+    ],
+    "feat_slots": {
+     "Improved Unarmed Strike": "class (unarmed strike)",
+     "Power Attack": "character 1st",
+     "Improved Initiative": "race (Flexible Bonus Feat)"
+    },
+    "features": "Brawler's cunning, martial flexibility, martial training, unarmed strike"
+   },
+   {
+    "lvl": 2,
+    "class": "Brawler",
+    "feats": [
+     "Jabbing Style"
+    ],
+    "feat_slots": {
+     "Jabbing Style": "brawler bonus"
+    },
+    "features": "Brawler's flurry (Two-Weapon Fighting)"
+   },
+   {
+    "lvl": 3,
+    "class": "Brawler",
+    "feats": [
+     "Dodge"
+    ],
+    "feat_slots": {
+     "Dodge": "character 3rd"
+    },
+    "features": "Maneuver training: trip"
+   },
+   {
+    "lvl": 4,
+    "class": "Brawler",
+    "feats": [],
+    "feat_slots": {},
+    "features": "AC bonus +1, knockout 1/day"
+   },
+   {
+    "lvl": 5,
+    "class": "Brawler",
+    "feats": [
+     "Mobility",
+     "Jabbing Dancer"
+    ],
+    "feat_slots": {
+     "Mobility": "character 5th",
+     "Jabbing Dancer": "brawler bonus"
+    },
+    "features": "Brawler's strike (magic), close weapon mastery"
+   },
+   {
+    "lvl": 6,
+    "class": "Brawler",
+    "feats": [],
+    "feat_slots": {},
+    "features": "Martial flexibility: two feats, swift action for one"
+   },
+   {
+    "lvl": 7,
+    "class": "Brawler",
+    "feats": [
+     "Pummeling Style"
+    ],
+    "feat_slots": {
+     "Pummeling Style": "character 7th"
+    },
+    "features": "Maneuver training: grapple"
+   },
+   {
+    "lvl": 8,
+    "class": "Brawler",
+    "feats": [
+     "Jabbing Master"
+    ],
+    "feat_slots": {
+     "Jabbing Master": "brawler bonus"
+    },
+    "features": "Brawler's flurry (Improved Two-Weapon Fighting); flex Pummeling Charge"
+   },
+   {
+    "lvl": 9,
+    "class": "Brawler",
+    "feats": [
+     "Weapon Focus (unarmed strike)"
+    ],
+    "feat_slots": {
+     "Weapon Focus (unarmed strike)": "character 9th"
+    },
+    "features": "AC bonus +2; brawler's strike (cold iron, silver)"
+   },
+   {
+    "lvl": 10,
+    "class": "Brawler",
+    "feats": [],
+    "feat_slots": {},
+    "features": "Martial flexibility: three feats, free action for one; knockout 2/day"
+   },
+   {
+    "lvl": 11,
+    "class": "Brawler",
+    "feats": [
+     "Pummeling Charge",
+     "Iron Will"
+    ],
+    "feat_slots": {
+     "Pummeling Charge": "brawler bonus",
+     "Iron Will": "character 11th"
+    },
+    "features": "Maneuver training: disarm"
+   },
+   {
+    "lvl": 12,
+    "class": "Brawler",
+    "feats": [],
+    "feat_slots": {},
+    "features": "Brawler's strike (chaotic); martial flexibility as an immediate action"
+   }
+  ],
+  "skills": {
+   "Perception": 12,
+   "Acrobatics": 12,
+   "Sense Motive": 6,
+   "Intimidate": 6
+  },
+  "gear": [
+   {
+    "item": "belt of physical might +4 (Str, Con)",
+    "market": 40000,
+    "paid": 40000,
+    "how": "bought",
+    "note": "Largest item: 40,000 is no more than half of 108,000."
+   },
+   {
+    "item": "+1 brawling mithral chain shirt (Large)",
+    "market": 17200,
+    "paid": 17200,
+    "how": "bought",
+    "note": "Chain shirt 100 x 2 (Large) + mithral 1,000 + 16,000 (+4 total bonus)."
+   },
+   {
+    "item": "amulet of mighty fists +2",
+    "market": 16000,
+    "paid": 16000,
+    "how": "bought",
+    "note": "FAQ price."
+   },
+   {
+    "item": "boots of speed",
+    "market": 12000,
+    "paid": 12000,
+    "how": "bought"
+   },
+   {
+    "item": "cloak of resistance +3",
+    "market": 9000,
+    "paid": 9000,
+    "how": "bought"
+   },
+   {
+    "item": "ring of protection +2",
+    "market": 8000,
+    "paid": 8000,
+    "how": "bought"
+   },
+   {
+    "item": "headband of inspired wisdom +2",
+    "market": 4000,
+    "paid": 4000,
+    "how": "bought"
+   },
+   {
+    "item": "potion of fly (CL 5)",
+    "market": 750,
+    "paid": 750,
+    "how": "bought",
+    "note": "3 x 5 x 50 gp."
+   },
+   {
+    "item": "potion of cure moderate wounds (CL 3)",
+    "market": 300,
+    "paid": 300,
+    "how": "bought"
+   },
+   {
+    "item": "potion of cure moderate wounds (CL 3)",
+    "market": 300,
+    "paid": 300,
+    "how": "bought"
+   }
+  ],
+  "gear_totals": {
+   "market": 107550,
+   "paid": 107550,
+   "unspent": 450
+  },
+  "summary": {
+   "hp_raw": 142,
+   "hp_house_rule": 148,
+   "ac": 23,
+   "touch": 16,
+   "flat_footed": 18,
+   "init": 8,
+   "fort": 18,
+   "ref": 15,
+   "will": 16,
+   "bab": "+12/+7/+2",
+   "cmb": 22,
+   "cmd": 39,
+   "flurry": "+19/+19/+14/+14/+9",
+   "damage": "3d6+21 main, 3d6+17 off-hand (Power Attack on)",
+   "knockout_dc": 25,
+   "space_reach": "10 ft. / 10 ft.",
+   "speed": "30 ft. (60 ft. hasted)"
+  },
+  "rulings": [
+   "ASK YOUR GM: Large 25 RP custom race with Reach at the monstrous power level, as the level-12 standard allows.",
+   "ASK YOUR GM: Power Attack on off-hand flurry attacks counted at half (+4).",
+   "ASK YOUR GM: Jabbing Master read as +2d6 on the second hit and +4d6 on each later hit.",
+   "ASK YOUR GM: Amulet, brawling and Weapon Focus not added to maneuvers that replace flurry attacks.",
+   "HOUSE RULE: Hit points 148 (average rounded up after 1st); RAW 142.",
+   "HOUSE RULE: The Gambit uses The Elephant in the Room (R0001); the Elephant in the Room chapter lists what changes for this build."
+  ]
+ },
+ {
+  "name": "Brakka Vold at 20th level: the Iron Jaw",
+  "level": 20,
+  "standard": "Vessa level-20 (25-point buy, 25 RP race, 880,000 gp)",
+  "based_on": "Brakka Vold: the Iron Jaw, Jabbing and Pummeling striker",
+  "classes": [
+   [
+    "Brawler",
+    20
+   ]
+  ],
+  "alignment": "CN",
+  "size": "Large",
+  "point_buy": {
+   "Str": 18,
+   "Dex": 14,
+   "Con": 14,
+   "Int": 8,
+   "Wis": 12,
+   "Cha": 8
+  },
+  "ability_increases": {
+   "4": "Str",
+   "8": "Str",
+   "12": "Str",
+   "16": "Str",
+   "20": "Str"
+  },
+  "inherent_bonuses": {
+   "Str": 5,
+   "Con": 5,
+   "Wis": 3
+  },
+  "race": {
+   "name": "Gravelborn",
+   "custom": true,
+   "rp": 25,
+   "power": "monstrous",
+   "traits": [
+    {
+     "category": "Type",
+     "choice": "Humanoid (giant subtype)",
+     "rp": 0,
+     "effect": "The giant subtype is required for Large."
+    },
+    {
+     "category": "Size",
+     "choice": "Large",
+     "rp": 7,
+     "effect": "+2 Str, -2 Dex; -1 AC and attack; +1 CMB and CMD; -4 Stealth; 10-ft. space, reach 5 ft."
+    },
+    {
+     "category": "Base speed",
+     "choice": "Normal",
+     "rp": 0,
+     "effect": "30 ft."
+    },
+    {
+     "category": "Ability score modifiers",
+     "choice": "Advanced (physical)",
+     "rp": 4,
+     "effect": "+2 Str, Dex, Con; +4 Wis; -2 Cha."
+    },
+    {
+     "category": "Languages",
+     "choice": "Standard",
+     "rp": 0,
+     "effect": "Common and Gravelborn."
+    },
+    {
+     "category": "Offense",
+     "choice": "Reach",
+     "rp": 1,
+     "effect": "Reach 10 ft. (needs Large)."
+    },
+    {
+     "category": "Feat and skill",
+     "choice": "Flexible Bonus Feat",
+     "rp": 4,
+     "effect": "One extra feat at 1st level: Improved Initiative."
+    },
+    {
+     "category": "Defense",
+     "choice": "Lucky, Greater",
+     "rp": 4,
+     "effect": "+2 racial bonus on all saving throws."
+    },
+    {
+     "category": "Defense",
+     "choice": "Natural Armor",
+     "rp": 2,
+     "effect": "+1 natural armor."
+    },
+    {
+     "category": "Defense",
+     "choice": "Improved Natural Armor",
+     "rp": 1,
+     "effect": "+1 natural armor (total +2)."
+    },
+    {
+     "category": "Senses",
+     "choice": "Darkvision 60 Feet",
+     "rp": 2,
+     "effect": "See in the dark up to 60 ft."
+    }
+   ]
+  },
+  "traits": [
+   "Reactionary",
+   "Indomitable Faith"
+  ],
+  "favored_class_bonus": "Brawler: +1 hit point at each brawler level",
+  "brawler": {
+   "maneuver_training": {
+    "3": "trip",
+    "7": "grapple",
+    "11": "disarm",
+    "15": "bull rush",
+    "19": "reposition"
+   },
+   "brawlers_strike_alignment": "chaotic",
+   "martial_flexibility_per_day": 13,
+   "styles": {
+    "round 1": "Pummeling Style (Pummeling Charge)",
+    "round 2+": "Jabbing Style"
+   }
+  },
+  "levels": [
+   {
+    "lvl": 1,
+    "class": "Brawler",
+    "feats": [
+     "Improved Unarmed Strike",
+     "Power Attack",
+     "Improved Initiative"
+    ],
+    "feat_slots": {
+     "Improved Unarmed Strike": "class (unarmed strike)",
+     "Power Attack": "character 1st",
+     "Improved Initiative": "race (Flexible Bonus Feat)"
+    },
+    "features": "Brawler's cunning, martial flexibility, martial training, unarmed strike"
+   },
+   {
+    "lvl": 2,
+    "class": "Brawler",
+    "feats": [
+     "Jabbing Style"
+    ],
+    "feat_slots": {
+     "Jabbing Style": "brawler bonus"
+    },
+    "features": "Brawler's flurry (Two-Weapon Fighting)"
+   },
+   {
+    "lvl": 3,
+    "class": "Brawler",
+    "feats": [
+     "Dodge"
+    ],
+    "feat_slots": {
+     "Dodge": "character 3rd"
+    },
+    "features": "Maneuver training: trip"
+   },
+   {
+    "lvl": 4,
+    "class": "Brawler",
+    "feats": [],
+    "feat_slots": {},
+    "features": "AC bonus +1, knockout 1/day"
+   },
+   {
+    "lvl": 5,
+    "class": "Brawler",
+    "feats": [
+     "Mobility",
+     "Jabbing Dancer"
+    ],
+    "feat_slots": {
+     "Mobility": "character 5th",
+     "Jabbing Dancer": "brawler bonus"
+    },
+    "features": "Brawler's strike (magic), close weapon mastery"
+   },
+   {
+    "lvl": 6,
+    "class": "Brawler",
+    "feats": [],
+    "feat_slots": {},
+    "features": "Martial flexibility: two feats, swift action for one"
+   },
+   {
+    "lvl": 7,
+    "class": "Brawler",
+    "feats": [
+     "Pummeling Style"
+    ],
+    "feat_slots": {
+     "Pummeling Style": "character 7th"
+    },
+    "features": "Maneuver training: grapple"
+   },
+   {
+    "lvl": 8,
+    "class": "Brawler",
+    "feats": [
+     "Jabbing Master"
+    ],
+    "feat_slots": {
+     "Jabbing Master": "brawler bonus"
+    },
+    "features": "Brawler's flurry (Improved Two-Weapon Fighting); flex Pummeling Charge"
+   },
+   {
+    "lvl": 9,
+    "class": "Brawler",
+    "feats": [
+     "Weapon Focus (unarmed strike)"
+    ],
+    "feat_slots": {
+     "Weapon Focus (unarmed strike)": "character 9th"
+    },
+    "features": "AC bonus +2; brawler's strike (cold iron, silver)"
+   },
+   {
+    "lvl": 10,
+    "class": "Brawler",
+    "feats": [],
+    "feat_slots": {},
+    "features": "Martial flexibility: three feats, free action for one; knockout 2/day"
+   },
+   {
+    "lvl": 11,
+    "class": "Brawler",
+    "feats": [
+     "Pummeling Charge",
+     "Iron Will"
+    ],
+    "feat_slots": {
+     "Pummeling Charge": "brawler bonus",
+     "Iron Will": "character 11th"
+    },
+    "features": "Maneuver training: disarm"
+   },
+   {
+    "lvl": 12,
+    "class": "Brawler",
+    "feats": [],
+    "feat_slots": {},
+    "features": "Brawler's strike (chaotic); martial flexibility as an immediate action"
+   },
+   {
+    "lvl": 13,
+    "class": "Brawler",
+    "feats": [
+     "Weapon Specialization (unarmed strike)"
+    ],
+    "feat_slots": {
+     "Weapon Specialization (unarmed strike)": "character 13th"
+    },
+    "features": "AC bonus +3"
+   },
+   {
+    "lvl": 14,
+    "class": "Brawler",
+    "feats": [
+     "Greater Weapon Focus (unarmed strike)"
+    ],
+    "feat_slots": {
+     "Greater Weapon Focus (unarmed strike)": "brawler bonus"
+    },
+    "features": "Bonus combat feat"
+   },
+   {
+    "lvl": 15,
+    "class": "Brawler",
+    "feats": [
+     "Greater Weapon Specialization (unarmed strike)"
+    ],
+    "feat_slots": {
+     "Greater Weapon Specialization (unarmed strike)": "character 15th"
+    },
+    "features": "Brawler's flurry (Greater Two-Weapon Fighting); maneuver training: bull rush"
+   },
+   {
+    "lvl": 16,
+    "class": "Brawler",
+    "feats": [],
+    "feat_slots": {},
+    "features": "Awesome blow; knockout 3/day; unarmed 3d8 (Large)",
+    "ability_increase": "Str"
+   },
+   {
+    "lvl": 17,
+    "class": "Brawler",
+    "feats": [
+     "Improved Critical (unarmed strike)",
+     "Combat Reflexes"
+    ],
+    "feat_slots": {
+     "Improved Critical (unarmed strike)": "character 17th",
+     "Combat Reflexes": "brawler bonus"
+    },
+    "features": "Bonus combat feat; brawler's strike (adamantine)"
+   },
+   {
+    "lvl": 18,
+    "class": "Brawler",
+    "feats": [],
+    "feat_slots": {},
+    "features": "AC bonus +4"
+   },
+   {
+    "lvl": 19,
+    "class": "Brawler",
+    "feats": [
+     "Improved Iron Will"
+    ],
+    "feat_slots": {
+     "Improved Iron Will": "character 19th"
+    },
+    "features": "Maneuver training: reposition"
+   },
+   {
+    "lvl": 20,
+    "class": "Brawler",
+    "feats": [
+     "Stunning Fist"
+    ],
+    "feat_slots": {
+     "Stunning Fist": "brawler bonus"
+    },
+    "features": "Bonus combat feat; improved awesome blow; martial flexibility (any number); unarmed 4d8 (Large)",
+    "ability_increase": "Str"
+   }
+  ],
+  "skills": {
+   "Perception": 20,
+   "Acrobatics": 20,
+   "Sense Motive": 10,
+   "Intimidate": 10
+  },
+  "gear": [
+   {
+    "item": "Manual of Gainful Exercise +5 (read)",
+    "market": 137500,
+    "paid": 137500,
+    "how": "bought",
+    "note": "+5 inherent Str."
+   },
+   {
+    "item": "Manual of Bodily Health +5 (read)",
+    "market": 137500,
+    "paid": 137500,
+    "how": "bought",
+    "note": "+5 inherent Con."
+   },
+   {
+    "item": "Amulet of Mighty Fists +5",
+    "market": 100000,
+    "paid": 100000,
+    "how": "bought",
+    "note": "+5 on unarmed attack and damage."
+   },
+   {
+    "item": "Belt of Physical Might +6 (Str, Con)",
+    "market": 90000,
+    "paid": 90000,
+    "how": "bought"
+   },
+   {
+    "item": "Tome of Understanding +3 (read)",
+    "market": 82500,
+    "paid": 82500,
+    "how": "bought",
+    "note": "+3 inherent Wis."
+   },
+   {
+    "item": "Mantle of Faith",
+    "market": 76000,
+    "paid": 76000,
+    "how": "bought",
+    "note": "DR 5/evil. Chest slot."
+   },
+   {
+    "item": "+5 brawling mithral chain shirt (Large)",
+    "market": 65200,
+    "paid": 65200,
+    "how": "bought",
+    "note": "Chain shirt 100 × 2 (Large) + mithral 1,000 + 64,000 (+8 total bonus: +5, brawling +3)."
+   },
+   {
+    "item": "Ring of Protection +5",
+    "market": 50000,
+    "paid": 50000,
+    "how": "bought"
+   },
+   {
+    "item": "Ring of Freedom of Movement",
+    "market": 40000,
+    "paid": 40000,
+    "how": "bought",
+    "note": "Nothing grapples or paralyzes the grappler."
+   },
+   {
+    "item": "Headband of Inspired Wisdom +6",
+    "market": 36000,
+    "paid": 36000,
+    "how": "bought"
+   },
+   {
+    "item": "Cloak of Resistance +5",
+    "market": 25000,
+    "paid": 25000,
+    "how": "bought"
+   },
+   {
+    "item": "Boots of Speed",
+    "market": 12000,
+    "paid": 12000,
+    "how": "bought"
+   },
+   {
+    "item": "Dusty Rose Prism Ioun Stone",
+    "market": 5000,
+    "paid": 5000,
+    "how": "bought",
+    "note": "+1 insight AC."
+   },
+   {
+    "item": "Eyes of the Eagle",
+    "market": 2500,
+    "paid": 2500,
+    "how": "bought",
+    "note": "+5 Perception."
+   },
+   {
+    "item": "Potions of fly (CL 5) ×4",
+    "market": 3000,
+    "paid": 3000,
+    "how": "bought",
+    "note": "3 × 5 × 50 gp each."
+   },
+   {
+    "item": "Potions of cure moderate wounds (CL 3) ×4",
+    "market": 1200,
+    "paid": 1200,
+    "how": "bought",
+    "note": "2 × 3 × 50 gp each."
+   }
+  ],
+  "gear_totals": {
+   "market": 863400,
+   "paid": 863400,
+   "unspent": 16600,
+   "budget": 880000
+  },
+  "summary": {
+   "hp_raw": 294,
+   "hp_house_rule": 304,
+   "ac": 33,
+   "touch": 22,
+   "flat_footed": 26,
+   "init": 8,
+   "fort": 27,
+   "ref": 21,
+   "will": 23,
+   "bab": "+20/+15/+10/+5",
+   "cmb": 35,
+   "cmd": 58,
+   "flurry": "+34/+34/+29/+29/+24/+24/+19",
+   "damage": "4d8+37 main, 4d8+31 off-hand (Power Attack on)",
+   "knockout_dc": 34,
+   "stunning_fist_dc": 27,
+   "space_reach": "10 ft. / 10 ft.",
+   "speed": "30 ft. (60 ft. hasted)",
+   "dr": "5/evil",
+   "final_scores": {
+    "Str": 38,
+    "Dex": 14,
+    "Con": 27,
+    "Int": 8,
+    "Wis": 25,
+    "Cha": 6
+   }
+  },
+  "rulings": [
+   "ASK YOUR GM: Large 25 RP custom race with Reach at the monstrous power level, as the level-12 standard allows, carried over to 20th.",
+   "ASK YOUR GM: Jabbing Master read as +2d6 on the second hit and +4d6 on each later hit.",
+   "ASK YOUR GM: Amulet, brawling and Weapon Focus not added to maneuvers that replace flurry attacks.",
+   "HOUSE RULE: Hit points 304 (average rounded up after 1st); RAW 294.",
+   "HOUSE RULE: The Gambit uses The Elephant in the Room (R0001); the Elephant in the Room chapter lists what changes for this build.",
+   "ASK YOUR GM: Power Attack on off-hand flurry attacks counted at half (+6 at BAB +20), as at 12th.",
+   "RAW: martial training names Stunning Fist, so its uses per day count brawler levels as monk levels.",
+   "RAW: improved awesome blow is an attack, so it can replace one flurry attack; awesome blow at 16th is a standard action."
+  ]
+ }
+]

@@ -1,0 +1,326 @@
+{
+ "guide": "MathFinder 1e Darechaser Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Darechaser Guide (MF1)",
+ "classes": [
+  "Darechaser"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Adrenaline Rush": {
+   "rating": 3,
+   "note": "A free action, 4 + Con rounds a day plus 2 per level after 1st (rage rounds can pay): +1 to +5 on Acrobatics, Climb, Escape Artist, Ride, Swim and Str, Dex and Con checks; fatigued afterward for twice the rounds used.",
+   "page": 2,
+   "db": "Adrenaline Rush (Ex)",
+   "ref": "classes/prestige.md:1879-1955",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Darechaser"
+  },
+  "feature:Dare": {
+   "rating": 3,
+   "note": "A swift action and a rush round: add 1d6 (1d8 at 5th, 1d10 at 10th) to one attack, save or check that fulfils a stated dare; if the die made the difference, gain temporary hit points, avoid fatigue or regain rush rounds.",
+   "page": 2,
+   "db": "Dare (Ex)",
+   "ref": "classes/prestige.md:1879-1955",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Darechaser"
+  },
+  "feature:Untouchable": {
+   "rating": 3,
+   "note": "A deed: +1 dodge AC during the rush, +2 at 6th, +3 at 10th. Other deeds give +10 to +30 ft speed, climb or swim speed, temporary hit points, or a share for your mount.",
+   "page": 2,
+   "db": "Untouchable",
+   "ref": "classes/prestige.md:1879-1955",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Darechaser"
+  },
+  "feature:Adrenaline Deed": {
+   "rating": 3,
+   "note": "At 2nd, 4th, 6th, 8th and 10th, one deed: untouchable, impossible speed, unstoppable (2 hp per level), powerful climber, leaper or swimmer, dare-driven, mounted adrenaline or diehard performer.",
+   "page": 2,
+   "db": "Adrenaline Deed (Ex)",
+   "ref": "classes/prestige.md:1879-1955",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Darechaser"
+  },
+  "feature:Record Breaker": {
+   "rating": 2,
+   "note": "At 10th, once a day, double the dare dice, or triple them on a check the rush already improves.",
+   "page": 2,
+   "db": "Record Breaker (Ex)",
+   "ref": "classes/prestige.md:1879-1955",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Darechaser"
+  },
+  "feeder:Barbarian": {
+   "rating": 3,
+   "note": "Enters at 6th; rage rounds fuel the rush and dares work while raging if spoken aloud. Rage powers stall.",
+   "page": 2,
+   "db": "Barbarian",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Barbarian"
+  },
+  "feeder:Slayer": {
+   "rating": 3,
+   "note": "Enters at 6th with all three skills; sneak attack and talents stall.",
+   "page": 2,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feeder:Fighter": {
+   "rating": 2,
+   "note": "Enters at 6th; bonus feats and weapon training stall for a smaller gain.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Ranger": {
+   "rating": 2,
+   "note": "Enters at 6th; spells, favored enemies and the companion stall.",
+   "page": 2,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Daredevil raider",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Barbarian",
+     10
+    ],
+    [
+     "Darechaser",
+     10
+    ]
+   ],
+   "summary": "A human barbarian 5 who enters at 6th, rages and rushes together, and dares through every fight."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Daredevil raider",
+   "rating": 2,
+   "pitch": "A human barbarian 5 who enters at 6th, rages and rushes together, and dares through every fight.",
+   "online": "Online at 6th (rush, dare); untouchable at 7th; impossible speed at 9th; unstoppable at 11th; record breaker at 15th.",
+   "round": "Rage and start the rush; charge, and dare yourself on the key attack or save.",
+   "tags": [
+    "melee",
+    "mobility"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 10, Wis 12, Cha 13."
+    },
+    {
+     "what": "Classes",
+     "text": "Barbarian 5, Darechaser 10, barbarian 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Neutral good or chaotic good, and Hidden Strongman God."
+    }
+   ],
+   "multiclass": "Barbarian to 5, all ten darechaser levels, then barbarian.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Barbarian 1: Athletic, Toughness (human). Rage."
+    },
+    {
+     "lvl": 3,
+     "text": "Barbarian 3: Improved Initiative."
+    },
+    {
+     "lvl": 5,
+     "text": "Barbarian 5: Combat Reflexes. 5 ranks each in Acrobatics, Climb and Swim."
+    },
+    {
+     "lvl": 6,
+     "text": "Darechaser 1: adrenaline rush, dare."
+    },
+    {
+     "lvl": 7,
+     "text": "Darechaser 2: Vital Strike. Deed: untouchable."
+    },
+    {
+     "lvl": 9,
+     "text": "Darechaser 4: Dodge. Deed: impossible speed."
+    },
+    {
+     "lvl": 11,
+     "text": "Darechaser 6: Improved Vital Strike. Deed: unstoppable."
+    },
+    {
+     "lvl": 13,
+     "text": "Darechaser 8: Lunge. Deed: dare-driven."
+    },
+    {
+     "lvl": 15,
+     "text": "Darechaser 10: Great Fortitude. Deed: powerful climber; record breaker."
+    },
+    {
+     "lvl": 17,
+     "text": "Barbarian 7: Greater Vital Strike."
+    },
+    {
+     "lvl": 19,
+     "text": "Barbarian 9: Step Up."
+    },
+    {
+     "lvl": 20,
+     "text": "Barbarian 10: rage powers and damage reduction as a 10th-level barbarian."
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of physical might (Str, Con)",
+     "why": "Damage, and more rush rounds from Con."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves, with dares for the ones that matter."
+    },
+    {
+     "item": "Boots of striding and springing",
+     "why": "More speed and jumping on top of the deeds."
+    }
+   ],
+   "weak_points": [
+    "No bonus to attack or damage from the class.",
+    "Rush rounds are few and cost fatigue.",
+    "Rage powers wait ten levels."
+   ],
+   "eitr": "Under EitR, Dodge also gives Mobility; nothing else in the build changes.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Barbarian",
+     10
+    ],
+    [
+     "Darechaser",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "What counts as a dare?",
+   "text": "A dare must be a great deed, and the bonus only applies to a roll that directly helps fulfil it. Agree with your GM how bold a dare must be.",
+   "entries": [
+    "Daredevil raider"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Rush and rage together",
+   "text": "Rage rounds can pay for the rush. Agree whether you can rage and rush at once, and how the fatigue from each combines.",
+   "entries": [
+    "Daredevil raider"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Daredevil raider"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Daredevil raider"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Barbarian 5": 6,
+    "Fighter 5": 6,
+    "Ranger 5": 6,
+    "Slayer 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_darechaser/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

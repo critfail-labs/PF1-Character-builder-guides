@@ -1,0 +1,328 @@
+{
+ "guide": "MathFinder 1e Hidden Name 90 Emissary Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Hidden Name 90 Emissary Guide (MF1)",
+ "classes": [
+  "Hidden Name 90 Emissary"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Spirit Bond": {
+   "rating": 5,
+   "note": "Emissary levels stack with shaman levels for your spirit, spirit magic, hexes and level-based hex effects; a non-shaman gains one spirit's spirit ability (greater at 8th).",
+   "page": 2,
+   "db": "Spirit Bond (Su)",
+   "ref": "classes/prestige.md:7011-7087",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%2090%20Emissary"
+  },
+  "feature:Animus": {
+   "rating": 4,
+   "note": "At 2nd, summon one creature through your spirit animal as summon monster IV, once a day; V and twice a day at 4th, VI at 6th, VII and three a day at 8th, VIII at 10th.",
+   "page": 2,
+   "db": "Animus (Sp)",
+   "ref": "classes/prestige.md:7011-7087",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%2090%20Emissary"
+  },
+  "feature:Manifest Will": {
+   "rating": 4,
+   "note": "At 3rd, an immediate action uses your Wisdom modifier for Str, Dex or Con on one check, attack or save, Cha + half level times a day; a second ability at 6th, all three at 9th.",
+   "page": 2,
+   "db": "Manifest Will (Su)",
+   "ref": "classes/prestige.md:7011-7087",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%2090%20Emissary"
+  },
+  "feature:Spirit Animal": {
+   "rating": 3,
+   "note": "A shaman's spirit animal gets 2 eidolon evolution points (3 at 5th, with a longer list); a familiar gains one spirit's spirit animal ability.",
+   "page": 2,
+   "db": "Spirit Animal (Ex)",
+   "ref": "classes/prestige.md:7011-7087",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%2090%20Emissary"
+  },
+  "feature:Spirit Conduit": {
+   "rating": 2,
+   "note": "At 5th, each animus gets Augment Summoning; at 7th, your spirit animal can return beside you; at 10th, a yes-or-no question as commune.",
+   "page": 2,
+   "db": "Spirit Conduit (Su)",
+   "ref": "classes/prestige.md:7011-7087",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%2090%20Emissary"
+  },
+  "feature:Parley": {
+   "rating": 2,
+   "note": "At 5th, calm spirit three times a day at character level; also corporeal undead and outsiders at 6th, fey at 7th.",
+   "page": 2,
+   "db": "Parley (Sp)",
+   "ref": "classes/prestige.md:7011-7087",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%2090%20Emissary"
+  },
+  "feature:Sixth Sense": {
+   "rating": 1,
+   "note": "Detect undead (and fey from 2nd, outsiders from 3rd) a number of times a day equal to class level.",
+   "page": 2,
+   "db": "Sixth Sense (Sp)",
+   "ref": "classes/prestige.md:7011-7087",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%2090%20Emissary"
+  },
+  "feeder:Shaman": {
+   "rating": 5,
+   "note": "Both skills fit; spirit, spirit magic and hexes keep rising; the spirit animal gains evolutions.",
+   "page": 2,
+   "db": "Shaman",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shaman"
+  },
+  "feeder:Witch": {
+   "rating": 3,
+   "note": "The familiar gains a spirit ability, but hexes and patron stall and both skills are cross-class.",
+   "page": 2,
+   "db": "Witch",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Witch"
+  },
+  "feeder:Wizard": {
+   "rating": 2,
+   "note": "A familiar bond qualifies; school powers and bonus feats stall; Wisdom is rarely your best score.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Speaker for the spirits",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Shaman",
+     10
+    ],
+    [
+     "Hidden Name 90 Emissary",
+     10
+    ]
+   ],
+   "summary": "A human shaman 5 who enters at 6th, takes all ten emissary levels while her spirit and hexes keep rising, and finishes as a shaman."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Speaker for the spirits",
+   "rating": 4,
+   "pitch": "A human shaman 5 who enters at 6th, takes all ten emissary levels while her spirit and hexes keep rising, and finishes as a shaman.",
+   "online": "Online at 6th (spirit animal evolutions); animus at 7th; manifest will at 8th; two animus a day at 9th; spirit conduit at 10th; three a day at 13th; summon monster VIII at 15th.",
+   "round": "Call an animus in place of your spirit animal and cast or hex while it fights; manifest will on the Fortitude or Reflex save that matters.",
+   "tags": [
+    "casting",
+    "summoning",
+    "support"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 12, Wis 18 (16 + 2), Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Shaman 5, Hidden Name 90 Emissary 10, shaman 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any."
+    }
+   ],
+   "multiclass": "Shaman to 5, all ten emissary levels, then shaman.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Shaman 1: Iron Will, Spirit Beacon (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Shaman 3: Improved Initiative."
+    },
+    {
+     "lvl": 5,
+     "text": "Shaman 5: Toughness. 5 ranks each in Diplomacy and Knowledge (religion)."
+    },
+    {
+     "lvl": 6,
+     "text": "Emissary 1: spirit animal evolutions, spirit bond, sixth sense."
+    },
+    {
+     "lvl": 7,
+     "text": "Emissary 2: Combat Casting. Animus (summon monster IV)."
+    },
+    {
+     "lvl": 8,
+     "text": "Emissary 3: manifest will (Con)."
+    },
+    {
+     "lvl": 9,
+     "text": "Emissary 4: Extend Spell. Animus (summon monster V, 2/day)."
+    },
+    {
+     "lvl": 10,
+     "text": "Emissary 5: parley, spirit conduit (augment)."
+    },
+    {
+     "lvl": 11,
+     "text": "Emissary 6: Quicken Spell. Animus (summon monster VI), manifest will (Dex)."
+    },
+    {
+     "lvl": 13,
+     "text": "Emissary 8: Spell Penetration. Animus (summon monster VII, 3/day)."
+    },
+    {
+     "lvl": 15,
+     "text": "Emissary 10: Greater Spell Penetration. Animus (summon monster VIII), spirit conduit (commune)."
+    },
+    {
+     "lvl": 17,
+     "text": "Shaman 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 19,
+     "text": "Shaman 9: Great Fortitude."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of inspired wisdom",
+     "why": "Spells, hexes and manifest will."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    },
+    {
+     "item": "Amulet of natural armor",
+     "why": "AC for a light-armored caster."
+    }
+   ],
+   "weak_points": [
+    "Three caster levels lost.",
+    "Only one animus at a time.",
+    "Spirit Beacon is a weak entry feat."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Shaman",
+     10
+    ],
+    [
+     "Hidden Name 90 Emissary",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "The animus and evolutions",
+   "text": "Animus and spirit animal use summon monster and eidolon evolution rules in unusual ways. Agree with your GM which creatures an animus may be, how long it lasts (1 round per caster level), and which evolutions the spirit animal may buy.",
+   "entries": [
+    "Speaker for the spirits"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Shaman 5": 6,
+    "Witch 5": 6,
+    "Wizard 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_rivethun_emissary/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

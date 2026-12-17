@@ -1,0 +1,342 @@
+{
+ "guide": "MathFinder 1e Skyseeker Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Skyseeker Guide (MF1)",
+ "classes": [
+  "Skyseeker"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Ancestral Weapon": {
+   "rating": 4,
+   "note": "One rune-carved weapon deals +1d6 against giants, goblins and orcs (+2d6 at 4th, +3d6 at 7th, +4d6 at 10th), and adds half level to Intimidate against them.",
+   "page": 2,
+   "db": "Ancestral Weapon (Su)",
+   "ref": "classes/prestige.md:7814-7879",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Skyseeker"
+  },
+  "feature:Runes of Resistance": {
+   "rating": 4,
+   "note": "At 6th, a move action gives spell resistance 5 + HD in light armor or 10 + HD in medium or heavy, for rounds a day equal to level.",
+   "page": 2,
+   "db": "Runes of Resistance (Su)",
+   "ref": "classes/prestige.md:7814-7879",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Skyseeker"
+  },
+  "feature:Stalwart": {
+   "rating": 3,
+   "note": "At 9th, a successful Fortitude or Will save against a partial effect negates it, in light, medium or no armor.",
+   "page": 2,
+   "db": "Stalwart (Ex)",
+   "ref": "classes/prestige.md:7814-7879",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Skyseeker"
+  },
+  "feature:Call to Arms": {
+   "rating": 3,
+   "note": "At 10th, once a day, summon 1d4+1 ghostly dwarves as spiritual ally, sharing your favored enemy and terrain bonuses.",
+   "page": 2,
+   "db": "Call to Arms (Sp)",
+   "ref": "classes/prestige.md:7814-7879",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Skyseeker"
+  },
+  "feature:Rune-Carved Armor": {
+   "rating": 3,
+   "note": "At 2nd, your armor bonus (up to class level) also counts as deflection to touch AC against spells and spell-like abilities.",
+   "page": 2,
+   "db": "Rune-Carved Armor (Su)",
+   "ref": "classes/prestige.md:7814-7879",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Skyseeker"
+  },
+  "feature:Commune": {
+   "rating": 2,
+   "note": "At 3rd, commune once a week.",
+   "page": 2,
+   "db": "Commune (Sp)",
+   "ref": "classes/prestige.md:7814-7879",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Skyseeker"
+  },
+  "feature:Darkvision": {
+   "rating": 2,
+   "note": "At 5th, darkvision 60 ft. (or +30 ft. if you have it); +30 ft. more at 7th.",
+   "page": 2,
+   "db": "Darkvision (Ex)",
+   "ref": "classes/prestige.md:7814-7879",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Skyseeker"
+  },
+  "feature:Paths of the Ancients": {
+   "rating": 1,
+   "note": "At 8th, immune to maze and never lost underground.",
+   "page": 2,
+   "db": "Paths of the Ancients (Ex)",
+   "ref": "classes/prestige.md:7814-7879",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Skyseeker"
+  },
+  "feature:Citadel Keeper": {
+   "rating": 1,
+   "note": "Know the direction to the nearest known Sky Citadel at will.",
+   "page": 2,
+   "db": "Citadel Keeper (Sp)",
+   "ref": "classes/prestige.md:7814-7879",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Skyseeker"
+  },
+  "feeder:Ranger": {
+   "rating": 4,
+   "note": "The only class with favored enemy and 2nd-level divine spells; spells keep rising at 7 of 10 levels; companion and favored enemy growth stall.",
+   "page": 2,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Giant-hunter of the high halls",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Ranger",
+     10
+    ],
+    [
+     "Skyseeker",
+     10
+    ]
+   ],
+   "summary": "A dwarf ranger 7 with a greataxe who enters at 8th, takes all ten skyseeker levels, and finishes as a ranger."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Giant-hunter of the high halls",
+   "rating": 3,
+   "pitch": "A dwarf ranger 7 with a greataxe who enters at 8th, takes all ten skyseeker levels, and finishes as a ranger.",
+   "online": "Online at 8th (ancestral weapon +1d6); rune-carved armor at 9th; heavy armor at 11th; runes of resistance at 13th; stalwart at 16th; call to arms at 17th.",
+   "round": "Against giants, goblins and orcs: Power Attack with the ancestral greataxe; runes of resistance against a caster; call to arms in a big fight.",
+   "tags": [
+    "melee",
+    "defense"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Dwarf: Con and Wis, darkvision, and the trait requirement."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16, Dex 14, Con 16 (14 + 2), Int 13, Wis 14 (12 + 2), Cha 8 (10 – 2)."
+    },
+    {
+     "what": "Classes",
+     "text": "Ranger 7, Skyseeker 10, ranger 3."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any."
+    }
+   ],
+   "multiclass": "Ranger to 7, all ten skyseeker levels, then ranger.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Ranger 1: Power Attack. Favored enemy (giants)."
+    },
+    {
+     "lvl": 2,
+     "text": "Ranger 2: Pushing Assault (bonus) from combat style."
+    },
+    {
+     "lvl": 3,
+     "text": "Ranger 3: Weapon Focus (greataxe)."
+    },
+    {
+     "lvl": 5,
+     "text": "Ranger 5: Iron Will."
+    },
+    {
+     "lvl": 6,
+     "text": "Ranger 6: Furious Focus (bonus) from combat style."
+    },
+    {
+     "lvl": 7,
+     "text": "Ranger 7: Toughness. 5 ranks each in Knowledge (dungeoneering) and (history)."
+    },
+    {
+     "lvl": 8,
+     "text": "Skyseeker 1: ancestral weapon +1d6, citadel keeper."
+    },
+    {
+     "lvl": 9,
+     "text": "Skyseeker 2: Improved Critical (greataxe). Rune-carved armor."
+    },
+    {
+     "lvl": 10,
+     "text": "Skyseeker 3: commune."
+    },
+    {
+     "lvl": 11,
+     "text": "Skyseeker 4: Critical Focus. Ancestral weapon +2d6, dwarven armor training."
+    },
+    {
+     "lvl": 13,
+     "text": "Skyseeker 6: Vital Strike. Runes of resistance."
+    },
+    {
+     "lvl": 15,
+     "text": "Skyseeker 8: Staggering Critical. Paths of the ancients."
+    },
+    {
+     "lvl": 16,
+     "text": "Skyseeker 9: stalwart."
+    },
+    {
+     "lvl": 17,
+     "text": "Skyseeker 10: Lightning Reflexes. Ancestral weapon +4d6, call to arms."
+    },
+    {
+     "lvl": 19,
+     "text": "Ranger 9: Improved Vital Strike."
+    },
+    {
+     "lvl": 20,
+     "text": "Ranger 10: Shield of Swings (bonus) from combat style."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 greataxe",
+     "why": "Your ancestral weapon."
+    },
+    {
+     "item": "Mithral breastplate",
+     "why": "Medium armor keeps stalwart and gives the full 10 + HD spell resistance."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Entry at 8th.",
+    "Ancestral weapon only works on giants, goblins and orcs.",
+    "Stalwart does not work in heavy armor."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike is a free option), so the 1st-level pick and the Power Attack combat style picks change; Weapon Focus and Improved Critical cover the axes group.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Ranger",
+     10
+    ],
+    [
+     "Skyseeker",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Sky Citadels and dwarven allies",
+   "text": "Several features assume a campaign about the dwarven Sky Citadels and their ancient foes. Agree with your GM which citadels are known, and whether a non-dwarf with the adopted trait is welcome.",
+   "entries": [
+    "Giant-hunter of the high halls"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Giant-hunter of the high halls"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Giant-hunter of the high halls"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 8,
+   "qualifies_at": 7,
+   "levels": 10,
+   "routes": {
+    "Dwarf ranger 7": 8,
+    "Adopted ranger 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_skyseeker/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: Pushing Assault is now the ranger 2 style feat and Furious Focus the ranger 6 one)"
+ }
+}

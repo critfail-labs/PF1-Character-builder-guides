@@ -1,0 +1,375 @@
+{
+ "guide": "MathFinder 1e Storm Kindler Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Storm Kindler Guide (MF1)",
+ "classes": [
+  "Storm Kindler"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Storm Shape": {
+   "rating": 4,
+   "note": "At 2nd, become a whirlwind (or an underwater vortex) for level minutes a day; damage and lift foes up to Small, rising to Huge at 8th (Reflex DC 10 + level + Str); fly or swim at land speed.",
+   "page": 2,
+   "db": "Storm Shape (Su)",
+   "ref": "classes/prestige.md:8505-8575",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Storm%20Kindler"
+  },
+  "feature:Oceanic Spirit": {
+   "rating": 4,
+   "note": "+ class level on Fly and Swim; no concentration checks for weather; electricity and sonic resistance 5 (10 at 5th, 20 at 9th).",
+   "page": 2,
+   "db": "Oceanic Spirit (Su)",
+   "ref": "classes/prestige.md:8505-8575",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Storm%20Kindler"
+  },
+  "feature:Weather's Fury": {
+   "rating": 3,
+   "note": "At 6th, storm shape adds 3d6 electricity (whirlwind) or cold (vortex) damage, rising to 5d6 at 10th.",
+   "page": 2,
+   "db": "Weather’s Fury (Su)",
+   "ref": "classes/prestige.md:8505-8575",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Storm%20Kindler"
+  },
+  "feature:Storm Mastery": {
+   "rating": 3,
+   "note": "At 10th, storm shape at will, fly speed double your land speed, aquatic and amphibious.",
+   "page": 2,
+   "db": "Storm Mastery (Su)",
+   "ref": "classes/prestige.md:8505-8575",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Storm%20Kindler"
+  },
+  "feature:Fickle Winds": {
+   "rating": 3,
+   "note": "At 8th, fickle winds on yourself as a swift action, level rounds a day.",
+   "page": 2,
+   "db": "Fickle Winds (Sp)",
+   "ref": "classes/prestige.md:8505-8575",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Storm%20Kindler"
+  },
+  "feature:Echoing Thunder": {
+   "rating": 2,
+   "note": "At 9th, as an immediate action, send electricity or sonic damage you resisted at a creature within 30 ft. (Reflex DC 10 + level + Wis).",
+   "page": 2,
+   "db": "Echoing Thunder (Su)",
+   "ref": "classes/prestige.md:8505-8575",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Storm%20Kindler"
+  },
+  "feature:Wave Breaker": {
+   "rating": 2,
+   "note": "At 4th, swim speed double your land speed; breathe water for level hours a day.",
+   "page": 2,
+   "db": "Wave Breaker (Su)",
+   "ref": "classes/prestige.md:8505-8575",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Storm%20Kindler"
+  },
+  "feature:Aura of Calm": {
+   "rating": 2,
+   "note": "At 3rd, allies within 5 ft. (up to 20 ft.) count as larger against wind and gain +2 (+4 at 7th) on saves against air and water effects.",
+   "page": 2,
+   "db": "Aura of Calm (Su)",
+   "ref": "classes/prestige.md:8505-8575",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Storm%20Kindler"
+  },
+  "feature:Eye of the Storm": {
+   "rating": 2,
+   "note": "At 7th, immune to nonmagical wind and waves; +4 on saves and AC against air and water effects.",
+   "page": 2,
+   "db": "Eye of the Storm (Su)",
+   "ref": "classes/prestige.md:8505-8575",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Storm%20Kindler"
+  },
+  "feature:Seasight": {
+   "rating": 1,
+   "note": "At 2nd, see through fog, smoke and silt.",
+   "page": 2,
+   "db": "Seasight (Su)",
+   "ref": "classes/prestige.md:8505-8575",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Storm%20Kindler"
+  },
+  "feature:Thunderstruck": {
+   "rating": 1,
+   "note": "At 5th, immune to deafness.",
+   "page": 2,
+   "db": "Thunderstruck (Su)",
+   "ref": "classes/prestige.md:8505-8575",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Storm%20Kindler"
+  },
+  "feeder:Druid": {
+   "rating": 3,
+   "note": "Skills fit best and casting rises at 7 of 10 levels; wild shape and nature bond stall.",
+   "page": 2,
+   "db": "Druid",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid"
+  },
+  "feeder:Shaman": {
+   "rating": 3,
+   "note": "Fly and Knowledge (nature) fit; spirit and hexes stall.",
+   "page": 2,
+   "db": "Shaman",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shaman"
+  },
+  "feeder:Cleric": {
+   "rating": 2,
+   "note": "Knowledge (history) fits but three other skills are cross-class; channel and domains stall.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Living tempest",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Druid",
+     10
+    ],
+    [
+     "Storm Kindler",
+     10
+    ]
+   ],
+   "summary": "A human druid 6 who enters at 7th, takes all ten storm kindler levels, and finishes as a druid at caster level 17."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Living tempest",
+   "rating": 3,
+   "pitch": "A human druid 6 who enters at 7th, takes all ten storm kindler levels, and finishes as a druid at caster level 17.",
+   "online": "Online at 7th (resistances); storm shape at 8th; swim speed at 10th; weather's fury at 12th; eye of the storm at 13th; fickle winds at 14th; echoing thunder at 15th; storm mastery at 16th.",
+   "round": "Summon and cast control spells; when foes cluster, turn into a whirlwind to trap them; keep fickle winds up against archers.",
+   "tags": [
+    "casting",
+    "mobility"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 14, Con 16, Int 10, Wis 18 (16 + 2), Cha 10."
+    },
+    {
+     "what": "Classes",
+     "text": "Druid 6, Storm Kindler 10, druid 4."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any neutral."
+    }
+   ],
+   "multiclass": "Druid to 6, all ten storm kindler levels, then druid.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Druid 1: Storm-Lashed, Spell Focus (conjuration) (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Druid 3: Augment Summoning."
+    },
+    {
+     "lvl": 5,
+     "text": "Druid 5: Natural Spell."
+    },
+    {
+     "lvl": 6,
+     "text": "Druid 6: 6 ranks in Knowledge (history) and Knowledge (nature), 3 in Fly and Swim."
+    },
+    {
+     "lvl": 7,
+     "text": "Storm Kindler 1: Toughness. Oceanic spirit."
+    },
+    {
+     "lvl": 8,
+     "text": "Storm Kindler 2: storm shape, seasight."
+    },
+    {
+     "lvl": 9,
+     "text": "Storm Kindler 3: Extend Spell. Aura of calm."
+    },
+    {
+     "lvl": 10,
+     "text": "Storm Kindler 4: wave breaker."
+    },
+    {
+     "lvl": 11,
+     "text": "Storm Kindler 5: Improved Initiative. Thunderstruck."
+    },
+    {
+     "lvl": 12,
+     "text": "Storm Kindler 6: weather's fury."
+    },
+    {
+     "lvl": 13,
+     "text": "Storm Kindler 7: Quicken Spell. Eye of the storm."
+    },
+    {
+     "lvl": 14,
+     "text": "Storm Kindler 8: fickle winds."
+    },
+    {
+     "lvl": 15,
+     "text": "Storm Kindler 9: Iron Will. Echoing thunder."
+    },
+    {
+     "lvl": 16,
+     "text": "Storm Kindler 10: storm mastery."
+    },
+    {
+     "lvl": 17,
+     "text": "Druid 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 19,
+     "text": "Druid 9: Great Fortitude."
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of mighty fists",
+     "why": "Your whirlwind deals unarmed strike damage."
+    },
+    {
+     "item": "Headband of inspired wisdom",
+     "why": "Spell DCs and echoing thunder."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Three caster levels lost (caster level 17 at 20th).",
+    "Whirlwind damage needs unarmed strike damage and Strength.",
+    "Wild shape and nature bond stall for ten levels."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Druid",
+     10
+    ],
+    [
+     "Storm Kindler",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Storm-Lashed and storm shape damage",
+   "text": "Storm-Lashed says you ignore \"many of the effects of severe weather\"; agree which effects that covers. Also agree how storm shape damage works for a caster: it uses your unarmed strike damage (1d3 nonlethal for most characters) dealt as lethal, plus weather's fury from 6th.",
+   "entries": [
+    "Living tempest"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 7,
+   "qualifies_at": 6,
+   "levels": 10,
+   "routes": {
+    "Druid 6": 7,
+    "Shaman 6": 7,
+    "Cleric 6": 7
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_storm_kindler/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: Storm-Lashed is in the reference data; its benefits are now summarized)"
+ }
+}

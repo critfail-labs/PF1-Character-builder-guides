@@ -1,0 +1,301 @@
+{
+ "guide": "MathFinder 1e Inheritor's Crusader Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Inheritor's Crusader Guide (MF1)",
+ "classes": [
+  "Inheritor's Crusader"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 2,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Champion of Honor": {
+   "rating": 4,
+   "note": "A paladin's code of conduct, with the same penalties; class levels stack with paladin levels for smite evil.",
+   "page": 2,
+   "db": "Champion of Honor",
+   "ref": "classes/prestige.md:4216-4265",
+   "source": "MathFinder #26: The Sixfold Trial",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Inheritor%27s%20Crusader"
+  },
+  "feature:Destroyer of Tyranny": {
+   "rating": 4,
+   "note": "At 2nd, a creature you target with channel positive energy or lay on hands gets a new save against ongoing charm or compulsion; you can spend a use as a swift action to resave yourself.",
+   "page": 2,
+   "db": "Destroyer of Tyranny (Su)",
+   "ref": "classes/prestige.md:4216-4265",
+   "source": "MathFinder #26: The Sixfold Trial",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Inheritor%27s%20Crusader"
+  },
+  "feature:Sword Against Injustice": {
+   "rating": 3,
+   "note": "At 3rd, once a day as a standard action, a sword attack against an accused creature that hits automatically if guilty and stops short if innocent; extra uses fatigue you unless you spend channel or lay on hands.",
+   "page": 2,
+   "db": "Sword Against Injustice (Su)",
+   "ref": "classes/prestige.md:4216-4265",
+   "source": "MathFinder #26: The Sixfold Trial",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Inheritor%27s%20Crusader"
+  },
+  "feature:Aura of Great Courage": {
+   "rating": 3,
+   "note": "At 1st, aura of courage as a 3rd-level paladin; if you have it already, its range becomes 20 feet.",
+   "page": 2,
+   "db": "Aura of Great Courage (Su)",
+   "ref": "classes/prestige.md:4216-4265",
+   "source": "MathFinder #26: The Sixfold Trial",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Inheritor%27s%20Crusader"
+  },
+  "feeder:Paladin": {
+   "rating": 4,
+   "note": "Smite evil keeps full strength and spells climb; only lay on hands and mercies stall.",
+   "page": 2,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  },
+  "feeder:Cleric": {
+   "rating": 3,
+   "note": "Spells climb and channel feeds destroyer of tyranny; domains and channel dice stall; no smite to stack.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Warpriest": {
+   "rating": 1,
+   "note": "Can channel through fervor, but the class advances only cleric or paladin spells, so warpriest casting stalls.",
+   "page": 2,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Judge of the Inheritor",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Paladin",
+     17
+    ],
+    [
+     "Inheritor's Crusader",
+     3
+    ]
+   ],
+   "summary": "A human paladin 5 with longsword and shield who enters at 6th, takes all three levels, and finishes as a paladin with smite evil at full level."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Judge of the Inheritor",
+   "rating": 3,
+   "pitch": "A human paladin 5 with longsword and shield who enters at 6th, takes all three levels, and finishes as a paladin with smite evil at full level.",
+   "online": "Online at 6th (aura of great courage); destroyer of tyranny at 7th; sword against injustice at 8th.",
+   "round": "Smite the evil foe and full attack; lay hands on a charmed ally to free them; use sword against injustice once a day.",
+   "tags": [
+    "melee",
+    "support"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 10, Con 14, Int 10, Wis 10, Cha 16."
+    },
+    {
+     "what": "Classes",
+     "text": "Paladin 5, Inheritor's Crusader 3, paladin 12."
+    },
+    {
+     "what": "Faith",
+     "text": "Hidden Valor Goddess; lawful good."
+    }
+   ],
+   "multiclass": "Paladin to 5, all three crusader levels, then paladin.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Paladin 1: Power Attack, Weapon Focus (longsword) (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Paladin 3: Iron Will."
+    },
+    {
+     "lvl": 5,
+     "text": "Paladin 5: Shield Focus. 5 ranks each in Knowledge (religion) and Sense Motive."
+    },
+    {
+     "lvl": 6,
+     "text": "Crusader 1: champion of honor, aura of great courage."
+    },
+    {
+     "lvl": 7,
+     "text": "Crusader 2: Extra Lay On Hands. Destroyer of tyranny."
+    },
+    {
+     "lvl": 8,
+     "text": "Crusader 3: sword against injustice."
+    },
+    {
+     "lvl": 9,
+     "text": "Paladin 6: Improved Critical (longsword)."
+    },
+    {
+     "lvl": 11,
+     "text": "Paladin 8: Toughness."
+    },
+    {
+     "lvl": 13,
+     "text": "Paladin 10: Critical Focus."
+    },
+    {
+     "lvl": 15,
+     "text": "Paladin 12: Great Fortitude."
+    },
+    {
+     "lvl": 17,
+     "text": "Paladin 14: Lightning Reflexes."
+    },
+    {
+     "lvl": 19,
+     "text": "Paladin 16: Staggering Critical."
+    },
+    {
+     "lvl": 20,
+     "text": "Paladin 17: smite evil works as a 20th-level paladin's."
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of giant strength",
+     "why": "Attack and damage."
+    },
+    {
+     "item": "Headband of alluring charisma",
+     "why": "Smite, lay on hands and saves."
+    },
+    {
+     "item": "+1 longsword",
+     "why": "Sword against injustice needs a sword."
+    }
+   ],
+   "weak_points": [
+    "Lay on hands, mercies and channel dice stay three levels behind.",
+    "Holy champion at paladin 20 is out of reach.",
+    "Sword against injustice is once a day without spending resources."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike is a free option) and Weapon Focus and Improved Critical cover all heavy blades; take Toughness at 1st instead of Power Attack.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Paladin",
+     17
+    ],
+    [
+     "Inheritor's Crusader",
+     3
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Hidden Valor Goddess and the code",
+   "text": "Entry needs you to worship Hidden Valor Goddess and be lawful good, and every crusader follows a paladin's code with the same penalties. Agree with your GM how a cleric crusader's code works and what happens if it is broken.",
+   "entries": [
+    "Judge of the Inheritor"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Judge of the Inheritor"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Judge of the Inheritor"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 3,
+   "routes": {
+    "Paladin 5": 6,
+    "Cleric 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_inheritors_crusader/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

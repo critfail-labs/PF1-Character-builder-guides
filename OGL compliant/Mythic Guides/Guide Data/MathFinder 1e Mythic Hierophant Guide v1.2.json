@@ -1,0 +1,2917 @@
+{
+ "guide": "MathFinder 1e Mythic Hierophant Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Mythic Hierophant Guide (MF1)",
+ "classes": [
+  "Hierophant"
+ ],
+ "covers": [
+  "The mythic rules for players",
+  "Building a mythic character, step by step",
+  "All 3 Divine surge choices",
+  "All 55 hierophant path abilities",
+  "All 50 universal path abilities",
+  "Mythic feats for hierophants",
+  "Base classes for a hierophant",
+  "7 Build Paths by tier",
+  "The Elephant in the Room (THIRD-PARTY)",
+  "Gambit house rules",
+  "Hidden Ascension Stone deity abilities"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "How to Use This Tome": 3,
+  "Mythic at a Glance": 4,
+  "The Mythic Rules for Players": 5,
+  "Building a Mythic Character": 8,
+  "The Hierophant Path": 9,
+  "Hierophant Path Abilities": 10,
+  "Universal Path Abilities": 13,
+  "Mythic Feats for a Hierophant": 16,
+  "Base Classes for a Hierophant": 18,
+  "Hidden Ascension Stone Deity Abilities": 19,
+  "Build Paths": 21,
+  "Official FAQs Every Mythic Hierophant Needs": 25,
+  "Traps and Common Misreadings": 26,
+  "Gambit House Rules for a Mythic Hierophant": 27,
+  "The Elephant in the Room": 28,
+  "Ask Your GM": 29,
+  "Sources and Method": 30,
+  "Index": 31
+ },
+ "ratings": {
+  "role:Healer": {
+   "rating": 5,
+   "note": "Abundant Healing, Life Current, Overflowing Grace and Undying Healer: nobody dies on your watch.",
+   "page": 4
+  },
+  "role:Divine caster": {
+   "rating": 5,
+   "note": "Recalled Blessing or Inspired Spell, Divine Metamastery and Mythic Domain make every spell count.",
+   "page": 4
+  },
+  "role:Buffer": {
+   "rating": 4,
+   "note": "Enduring Blessing makes long buffs last 24 hours; Divine Metamastery quickens the rest.",
+   "page": 4
+  },
+  "role:Nature priest": {
+   "rating": 4,
+   "note": "Mythic Wild Shape, Pack Wild Shape, Blessed Companion and Beast's Fury for a druid or hunter.",
+   "page": 4
+  },
+  "role:Channeler": {
+   "rating": 3,
+   "note": "Shape Channel, Contingent Channel Energy and Hand of Mercy turn channel energy into a precise tool.",
+   "page": 4
+  },
+  "role:Divine warrior": {
+   "rating": 3,
+   "note": "Hurling Vengeance, Instrument of Faith and Faith's Reach for a warpriest, inquisitor or paladin.",
+   "page": 4
+  },
+  "call:Recalled Blessing": {
+   "rating": 5,
+   "note": "Cast a divine spell you prepared today or know, without a slot (the text names no action type: Ask Your GM). No metamagic. Non-mythic foes roll saves twice; healing and caster level checks to cure roll twice. A second spell for 1 use, and better healing.",
+   "page": 9
+  },
+  "call:Inspired Spell": {
+   "rating": 4,
+   "note": "Standard action: cast any spell on your divine class, domain or mystery lists of a level you can cast, casting time a standard action or less, at +2 caster level, with metamagic you know. The utility pick.",
+   "page": 9
+  },
+  "call:Beast's Fury": {
+   "rating": 3,
+   "note": "Swift action: your animal companion, cohort, eidolon, familiar or bonded mount moves its speed and makes a natural attack, rolled twice, ignoring DR. Rated for druids and hunters with a strong companion.",
+   "page": 9
+  },
+  "ability:Divine Metamastery": {
+   "rating": 5,
+   "note": "Swift action, 1 use: for 10 rounds apply one metamagic feat you know (up to +1 level) to every divine spell, with no higher slot or casting time; scrolls, staves and wands too. Retakes raise the limit. Quicken every buff.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Divine Metamastery (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:127-133",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "more than once"
+  },
+  "ability:Conduit of Divine Will": {
+   "rating": 5,
+   "note": "Standard action, 1 use: channel energy, lay on hands or cast any domain spell you could prepare, and gain spell resistance 10 + tier and +4 AC for tier rounds.",
+   "page": 10,
+   "min_level": 6,
+   "db": "Conduit of Divine Will (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:87-93",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Mythic Domain": {
+   "rating": 4,
+   "note": "Domain powers work as if 4 levels higher; once a day, 1 use refreshes them all. Oracles apply it to revelations.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Mythic Domain (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:359-365",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "domains or a mystery"
+  },
+  "ability:Enduring Blessing": {
+   "rating": 4,
+   "note": "A spell of 10 minutes per level or longer on one willing target lasts 24 hours (one such spell per creature). Taken again at tier 6, it also works on 1 minute per level spells.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Enduring Blessing (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:187-193",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "can_take": "twice"
+  },
+  "ability:Divine Potency": {
+   "rating": 4,
+   "note": "Four bonus 1st-level divine slots for one class; each retake gives four of the next level.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Divine Potency (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:137-143",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "more than once"
+  },
+  "ability:Eldritch Breach": {
+   "rating": 4,
+   "note": "Roll caster level checks twice (take the better) to dispel, beat spell resistance or affect a target.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Eldritch Breach (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:157-163",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Faith's Reach": {
+   "rating": 3,
+   "note": "Divine touch spells reach 30 ft. as ranged touches. Healing from the back line.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Faith's Reach (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:207-213",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Enhance Magic Items": {
+   "rating": 3,
+   "note": "+ half tier caster level on potions, scrolls, staves and wands; 1 use instead of a charge.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Enhance Magic Items (Ex) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:197-203",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Mighty Summons": {
+   "rating": 3,
+   "note": "Your summons gain DR 5/epic, and multi-creature summons call one more; 1 use gives a single summon the agile or savage template.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Mighty Summons (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:327-333",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Divine Guardian": {
+   "rating": 3,
+   "note": "Full round, 1 use: summon one creature as summon monster of half your tier (only one at a time).",
+   "page": 10,
+   "min_level": 1,
+   "db": "Divine Guardian (Sp) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:117-123",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Arcane Knowledge": {
+   "rating": 3,
+   "note": "Three 1st-level sorcerer/wizard or bard spells join your list; retakes add higher levels.",
+   "page": 10,
+   "min_level": 6,
+   "db": "Arcane Knowledge (Ex) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:47-53",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "more than once"
+  },
+  "ability:Domain Immunity": {
+   "rating": 2,
+   "note": "Immune to harmful spells on your domain list; 1 use turns one back.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Domain Immunity (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:147-153",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "domains or a mystery"
+  },
+  "ability:Symbol of the Holy": {
+   "rating": 2,
+   "note": "A wooden holy symbol that replaces material components up to 50 gp per tier.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Symbol of the Holy (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:519-525",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Flexible Counterspell": {
+   "rating": 2,
+   "note": "Immediate action, 1 use: counter a spell with any spell or slot of equal or higher level.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Flexible Counterspell (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:217-223",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Inverted Spontaneous Casting": {
+   "rating": 2,
+   "note": "Spontaneously cast the opposite of cure or inflict, one slot higher.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Inverted Spontaneous Casting (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:307-313",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "spontaneous cure or inflict"
+  },
+  "ability:Hear the Word": {
+   "rating": 2,
+   "note": "1 use: augury-type spells take a standard action and answer in your god's voice, + tier on Diplomacy and Intimidate for those who hear.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Hear the Word (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:247-253",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Psychic Healing": {
+   "rating": 2,
+   "note": "Single-target healing spells reach any creature you share a telepathic bond with, up to 1 mile per tier.",
+   "page": 10,
+   "min_level": 6,
+   "db": "Psychic Healing (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:449-455",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "6th tier"
+  },
+  "ability:Abundant Healing": {
+   "rating": 5,
+   "note": "Healing over a target's maximum flows to adjacent injured allies, one after another.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Abundant Healing (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:7-13",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Life Current": {
+   "rating": 5,
+   "note": "Natural 1s on healing and channel dice count as 2s; each retake raises the floor (up to four times).",
+   "page": 11,
+   "min_level": 3,
+   "db": "Life Current (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:317-323",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "up to four times"
+  },
+  "ability:Overflowing Grace": {
+   "rating": 4,
+   "note": "Creatures at full hit points after your positive-energy healing gain +1 sacred on attacks, skills, ability checks and saves for 1 minute.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Overflowing Grace (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:399-405",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Undying Healer": {
+   "rating": 4,
+   "note": "While you are unconscious, a ghostly image of you flies 30 ft. and heals with your spells and abilities.",
+   "page": 11,
+   "min_level": 6,
+   "db": "Undying Healer (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:539-545",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Relentless Healing": {
+   "rating": 4,
+   "note": "Free action, 1 use: heal a creature dead for under a round, which returns if raised above the death threshold.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Relentless Healing (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:469-475",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Hand of Mercy": {
+   "rating": 4,
+   "note": "Spend a channel to remove dazed, fatigued, shaken, sickened or staggered; more conditions at tiers 6 and 9.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Hand of Mercy (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:237-243",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "channel energy"
+  },
+  "ability:Shape Channel": {
+   "rating": 3,
+   "note": "Standard action, 1 use and 1 channel: channel in a cone, cylinder or line; damage channels can be reduced to spare foes.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Shape Channel (Ex) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:489-495",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "channel energy"
+  },
+  "ability:Contingent Channel Energy": {
+   "rating": 3,
+   "note": "1 use and 1 channel: store a channel that triggers on a condition you set.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Contingent Channel Energy (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:97-103",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "channel energy"
+  },
+  "ability:Water of Life": {
+   "rating": 3,
+   "note": "Potions you drink are maximized; turn a spell into a temporary potion.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Water of Life (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:549-555",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Empathic Healing": {
+   "rating": 3,
+   "note": "1 use: move 10 damage per tier from a touched ally to yourself; 2 uses move a disease or poison.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Empathic Healing (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:167-173",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Mythic Treatment": {
+   "rating": 3,
+   "note": "1 use with a touch treatment: a new save against a Fortitude or Will effect, at + half tier. Rated for mesmerists.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Mythic Treatment (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:369-375",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "touch treatment"
+  },
+  "ability:Alter Channel": {
+   "rating": 2,
+   "note": "Immediate action, 1 use: flip an enemy's opposite channel to change who it affects or whether it heals or harms.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Alter Channel (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:27-33",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "channel energy"
+  },
+  "ability:Bleed Holy Power": {
+   "rating": 2,
+   "note": "Immediate action, a channel: when undead hit you in melee, channel at them (focused on the one that hit you, you count as 4 levels higher for it).",
+   "page": 11,
+   "min_level": 1,
+   "db": "Bleed Holy Power (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:57-63",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "positive channel"
+  },
+  "ability:Channel Shockwave": {
+   "rating": 2,
+   "note": "Spend a channel on a critical hit against an opposed-alignment creature to add channel damage.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Channel Shockwave (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:77-83",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "channel energy"
+  },
+  "ability:Shielding Phantom": {
+   "rating": 2,
+   "note": "Spiritual interference bonuses rise by half tier. Rated for spiritualists.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Shielding Phantom (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:499-505",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "spiritual interference"
+  },
+  "ability:Mythic Wild Shape": {
+   "rating": 5,
+   "note": "One wild shape form no longer counts against your daily uses; take again for more forms.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Mythic Wild Shape (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:379-385",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "wild shape"
+  },
+  "ability:Blessed Companion": {
+   "rating": 4,
+   "note": "Your companion gains DR 5/epic, 10 at tier 6 and 15 at tier 9 if retaken.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Blessed Companion (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:67-73",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "up to three times"
+  },
+  "ability:Pack Wild Shape": {
+   "rating": 4,
+   "note": "1 use: up to tier allies share your wild shape form and its duration.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Pack Wild Shape (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:409-415",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "wild shape"
+  },
+  "ability:Mythic Companion": {
+   "rating": 3,
+   "note": "Your animal companion, cohort, eidolon, familiar or mount can surge tier times a day.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Mythic Companion (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:349-355",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Animal Friend": {
+   "rating": 3,
+   "note": "Wild empathy as a free action once a round, + tier to influence animals.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Animal Friend (Ex) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:37-43",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Plantbringer": {
+   "rating": 2,
+   "note": "Plants within a mile grow at double speed; allied plant creatures nearby gain fast healing equal to your tier.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Plantbringer (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:439-445",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Tongue of the Land": {
+   "rating": 2,
+   "note": "Animals, elementals, fey and plants understand your Druidic.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Tongue of the Land (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:529-535",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Flowers in Your Footsteps": {
+   "rating": 2,
+   "note": "Standard action, 1 use: a 60-ft. aura of overgrowth that follows you for 1 minute per tier.",
+   "page": 12,
+   "min_level": 3,
+   "db": "Flowers in Your Footsteps (Sp) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:227-233",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Hurling Vengeance": {
+   "rating": 3,
+   "note": "Throw your deity's favored weapon or bonded weapon as returning; 1 use returns it after each throw in a full attack.",
+   "page": 12,
+   "min_level": 3,
+   "db": "Hurling Vengeance (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:267-273",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Instrument of Faith": {
+   "rating": 3,
+   "note": "DR 15/- against your deity's favored weapon; 1 use disarms or sunders every foe within 60 ft. wielding it.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Instrument of Faith (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:297-303",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Heathen Slayer": {
+   "rating": 3,
+   "note": "+2 to attack, damage and several skills against followers of a rival deity (+4 at tier 6).",
+   "page": 12,
+   "min_level": 1,
+   "db": "Heathen Slayer (Ex) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:257-263",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "req": "more than once"
+  },
+  "ability:Servant of Balance": {
+   "rating": 3,
+   "note": "Confirmed critical hits on you deal normal damage (their other effects still apply).",
+   "page": 12,
+   "min_level": 6,
+   "db": "Servant of Balance (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:479-485",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Overcome Curse": {
+   "rating": 2,
+   "note": "Immune to curses, and you can use cursed items' useful functions.",
+   "page": 12,
+   "min_level": 6,
+   "db": "Overcome Curse (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:389-395",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Puppet Master": {
+   "rating": 2,
+   "note": "Standard action, uses equal to half its HD: raise a creature slain within tier rounds as your puppet for tier rounds.",
+   "page": 12,
+   "min_level": 6,
+   "db": "Puppet Master (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:459-465",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Mind to Mindlessness": {
+   "rating": 2,
+   "note": "Standard action, 1 use: wipe the mind of an intelligent undead (Will negates).",
+   "page": 12,
+   "min_level": 3,
+   "db": "Mind to Mindlessness (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:337-345",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs the Cenotaph"
+  },
+  "ability:Sustained by Faith": {
+   "rating": 3,
+   "note": "No food, water or sleep; regain rest-based abilities with an hour of meditation; from tier 3, 1 use removes the need to breathe.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Sustained by Faith (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:509-515",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Insightful Interaction": {
+   "rating": 3,
+   "note": "+ half tier on trained Wis skills; 1 use: Wis + half tier for Bluff, Diplomacy and Intimidate for an hour.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Insightful Interaction (Ex) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:287-293",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Impeccable Intuition": {
+   "rating": 2,
+   "note": "Always notice concealed information, concealed emotion or secret messages from non-mythic creatures (choose one).",
+   "page": 12,
+   "min_level": 1,
+   "db": "Impeccable Intuition (Ex) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:277-283",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Alignment Insight": {
+   "rating": 2,
+   "note": "Detect the alignment of outsiders you see, and the alignment and deity of divine casters.",
+   "page": 12,
+   "min_level": 3,
+   "db": "Alignment Insight (Ex) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:17-23",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Divine Countenance": {
+   "rating": 2,
+   "note": "Creatures within one step of your alignment start one step friendlier.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Divine Countenance (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:107-113",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Pilgrim of the Waves": {
+   "rating": 2,
+   "note": "Breathe water, walk on it, or walk along the bottom.",
+   "page": 12,
+   "min_level": 3,
+   "db": "Pilgrim of the Waves (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:429-435",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Pilgrim of the Sky": {
+   "rating": 2,
+   "note": "Walk on clouds; ignore altitude.",
+   "page": 12,
+   "min_level": 6,
+   "db": "Pilgrim of the Sky (Su) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:419-425",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "ability:Endless Bounty": {
+   "rating": 1,
+   "note": "Keep casting create food and water to feed a city (heroes' feast at tier 6).",
+   "page": 12,
+   "min_level": 1,
+   "db": "Endless Bounty (Ex) [Hierophant]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:177-183",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant"
+  },
+  "universal:Extra Mythic Power": {
+   "rating": 5,
+   "note": "+2 uses of mythic power a day. Up to three times. Recalled Blessing and mythic spells drain the pool: take it early.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Extra Mythic Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:187-193",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to three times"
+  },
+  "universal:Mythic Spellcasting": {
+   "rating": 5,
+   "note": "Learn mythic versions of spells you can cast: tier spells, plus one each new tier. Up to three times (tier more each time). The core of a mythic caster; take it (or Mythic Spell Lore) at tier 1 or 2.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Mythic Spellcasting (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:311-317",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to three times"
+  },
+  "universal:Legendary Item": {
+   "rating": 4,
+   "note": "One non-consumable item becomes legendary and bonded to you: legendary surge, legendary power and up to 3 legendary abilities (no more than your tier). Again at tier 3 (6 abilities, minor artifact) and tier 6 (10, major artifact). A holy symbol, staff or phylactery.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Legendary Item (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:229-235",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to three times"
+  },
+  "universal:Extra Mythic Feat": {
+   "rating": 3,
+   "note": "One more mythic feat. Up to half your tier times.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Extra Mythic Feat (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:177-183",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to half your tier"
+  },
+  "universal:Enhanced Ability": {
+   "rating": 3,
+   "note": "+2 to one ability score, permanently. Up to six times, a different score each time. Your casting score: +1 DC.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Enhanced Ability (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:167-173",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to six times"
+  },
+  "universal:Pure Destiny": {
+   "rating": 3,
+   "note": "Immune to non-mythic curses and compulsions.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Pure Destiny (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:371-377",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Unchanging": {
+   "rating": 3,
+   "note": "Immune to non-mythic polymorph and petrification.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Unchanging (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:501-507",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Fearless": {
+   "rating": 3,
+   "note": "Immune to fear from non-mythic sources.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Fearless (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:207-213",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Sight": {
+   "rating": 3,
+   "note": "Blindsense 30 ft. Take it again to see through non-mythic illusions as with true seeing.",
+   "page": 13,
+   "min_level": 6,
+   "db": "Mythic Sight (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:301-307",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "twice"
+  },
+  "universal:Commune with Power": {
+   "rating": 3,
+   "note": "Once a day, a 1-hour ritual that acts as commune with the source of your power. A daily commune with your god.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Commune with Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:63-69",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Ultimate Versatility": {
+   "rating": 3,
+   "note": "Once a day, change one class feature choice for tier minutes (the book swaps an arcane bond item for a familiar); half uses if limited.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Ultimate Versatility (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:491-497",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Divine Source": {
+   "rating": 3,
+   "note": "Grant divine spells and two domains to followers, and cast one domain spell of each level up to your tier a day as a spell-like ability. The hierophant's natural road to godhood: grant spells to your own followers.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Divine Source (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:157-163",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Spellscarred": {
+   "rating": 3,
+   "note": "Spell resistance 11 + level + tier against one spell, costing 1 use only if it stops the spell.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Spellscarred (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:435-443",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mana Well"
+  },
+  "universal:Defy Death": {
+   "rating": 3,
+   "note": "Immediate action, 1 use: +5 on one save against energy drain, death effects or permanent negative levels; more if taken again.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Defy Death (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:85-93",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Cenotaph"
+  },
+  "universal:As Foretold": {
+   "rating": 3,
+   "note": "Full round, 2 uses: roll your surge die + 10 and use it for a later d20 roll within 10 minutes.",
+   "page": 13,
+   "min_level": 1,
+   "db": "As Foretold (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:19-27",
+   "source": "Distant Shores",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs a cyclops myth-speaker"
+  },
+  "universal:Pure Body": {
+   "rating": 2,
+   "note": "Immune to non-mythic diseases and poisons.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Pure Body (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:361-367",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Pure Senses": {
+   "rating": 2,
+   "note": "Immune to non-mythic blindness and deafness.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Pure Senses (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:381-387",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Sleepless": {
+   "rating": 2,
+   "note": "No need to sleep, immune to sleep effects, and you can regain rest-based abilities (spells included) with 1 hour of meditation a day.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Sleepless (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:425-431",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Presence": {
+   "rating": 2,
+   "note": "1 use: a 30-ft. frightful presence for a minute. Non-mythic foes that fail a Will save (DC 10 + tier + Cha) are panicked for a minute, and shaken if they succeed.",
+   "page": 13,
+   "min_level": 6,
+   "db": "Mythic Presence (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:291-297",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Farwalker": {
+   "rating": 2,
+   "note": "Plane shift once a day (caster level double your tier); taken twice, three times a day.",
+   "page": 13,
+   "min_level": 6,
+   "db": "Farwalker (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:197-203",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "twice"
+  },
+  "universal:Tongues": {
+   "rating": 2,
+   "note": "Speak and understand any language, as the spell.",
+   "page": 13,
+   "min_level": 6,
+   "db": "Tongues (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:469-475",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Pierce the Darkness": {
+   "rating": 2,
+   "note": "Darkvision 60 ft., or +60 ft. if you have it.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Pierce the Darkness (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:351-357",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Sustenance": {
+   "rating": 2,
+   "note": "No need to eat, drink or breathe; immune to inhaled poisons.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Mythic Sustenance (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:321-327",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Craft": {
+   "rating": 2,
+   "note": "Double progress on Craft checks, masterwork for its cost alone, and + tier on checks to make magic items.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Mythic Craft (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:281-287",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Beyond Morality": {
+   "rating": 2,
+   "note": "No alignment: join any class whatever its alignment rule, and alignment-based effects treat you as the most favorable alignment. Breaking a class code can still cost class features (GM).",
+   "page": 14,
+   "min_level": 3,
+   "db": "Beyond Morality (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:31-37",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Constitution": {
+   "rating": 2,
+   "note": "Free action, 1 use: +20 on one Con check, or on Con against heat, cold, fatigue and exhaustion for tier hours.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Display of Constitution (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:107-113",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Wisdom": {
+   "rating": 2,
+   "note": "Free action, 1 use: +20 on one Wis check or Wis-based skill check.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Display of Wisdom (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:147-153",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Charisma": {
+   "rating": 2,
+   "note": "Free action, 1 use: +20 on one Cha check or Cha-based skill check.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Display of Charisma (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:97-103",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Interplanar Prestige": {
+   "rating": 2,
+   "note": "Half tier on Diplomacy and Intimidate with aligned outsiders and on Leadership for an outsider cohort; from 7th level, 2 uses to cast lesser planar ally (more at higher level and tier).",
+   "page": 14,
+   "min_level": 3,
+   "db": "Interplanar Prestige (Ex, Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:217-225",
+   "source": "Cohorts and Companions",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Cohorts and Companions"
+  },
+  "universal:Binding Ritual": {
+   "rating": 2,
+   "note": "Spellcasters add binding, dimensional anchor, the magic circles and the planar bindings to their spells known; anyone can spend 1 use for a magic circle in a calling diagram.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Binding Ritual (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:41-49",
+   "source": "Cohorts and Companions",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Cohorts and Companions"
+  },
+  "universal:Borrow Mythic Power": {
+   "rating": 2,
+   "note": "Move action: your channeled spirit gains 1 influence and gives 2 uses for that spirit's path abilities.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Borrow Mythic Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:53-59",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "medium"
+  },
+  "universal:Occult Mastery": {
+   "rating": 2,
+   "note": "+ tier on occult skill unlocks and tier more uses a day; 1 use to use one you lack.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Occult Mastery (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:331-337",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Occult Adventures rules"
+  },
+  "universal:Seal of the Star Tower": {
+   "rating": 2,
+   "note": "Standard action, 1 use: a melee touch that stops spells, spell-like and supernatural abilities for a round.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Seal of the Star Tower (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:401-409",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Star Tower"
+  },
+  "universal:Voice of the Spire": {
+   "rating": 2,
+   "note": "1 use: act in a surprise round you would miss; 2 uses for a full set of actions in it.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Voice of the Spire (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:511-519",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mordant Spire"
+  },
+  "universal:Dampen Magic": {
+   "rating": 2,
+   "note": "Swift action, 1 use: halve the remaining duration of a spell on you.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Dampen Magic (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:73-81",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mana Well"
+  },
+  "universal:Telepathic Mindlink": {
+   "rating": 2,
+   "note": "1 use: sending or telepathic bond; twice, a permanent bond.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Telepathic Mindlink (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:457-465",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Doorway to the Red Star"
+  },
+  "universal:Waters of Contemplation": {
+   "rating": 2,
+   "note": "Turn a potion into a cognatogen for yourself.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Waters of Contemplation (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:523-531",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Doorway to the Red Star"
+  },
+  "universal:Mortal Herald": {
+   "rating": 2,
+   "note": "Cast domain spells of your deity as spell-like abilities for 1 use; commune at 6th tier.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Mortal Herald (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:249-257",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs a Herald trial (Mythic Origins)"
+  },
+  "universal:Seat of Power": {
+   "rating": 2,
+   "note": "Divine Source tied to one holy site.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Seat of Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:413-421",
+   "source": "Distant Shores",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs a cyclops myth-speaker"
+  },
+  "universal:Longevity": {
+   "rating": 1,
+   "note": "You no longer die of old age, and aging penalties to physical scores go away.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Longevity (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:239-245",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Strength": {
+   "rating": 1,
+   "note": "Free action, 1 use: +20 on one Str check or Str-based skill check, or on Str for carrying capacity for tier hours.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Display of Strength (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:137-143",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Dexterity": {
+   "rating": 1,
+   "note": "Free action, 1 use: +20 on one Dex check or Dex-based skill check.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Display of Dexterity (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:117-123",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Intelligence": {
+   "rating": 1,
+   "note": "Free action, 1 use: +20 on one Int check or Int-based skill check.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Display of Intelligence (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:127-133",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Returning Flasks": {
+   "rating": 1,
+   "note": "A thrown splash weapon that misses returns to you; 1 use picks the square a miss lands in.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Returning Flasks (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:391-397",
+   "source": "Alchemy Manual",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Alchemy Manual"
+  },
+  "universal:Splash Back": {
+   "rating": 1,
+   "note": "Splash damage hits creatures giving the target soft cover; 1 use on a splash weapon critical for a direct hit on a second creature.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Splash Back (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:447-453",
+   "source": "Alchemy Manual",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Alchemy Manual"
+  },
+  "universal:Mythic Burn": {
+   "rating": 1,
+   "note": "Spend mythic power to reduce burn one for one, or take 1 burn in place of a use. Needs the burn class feature.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Mythic Burn (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:261-267",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "kineticist"
+  },
+  "universal:Mythic Contact": {
+   "rating": 1,
+   "note": "Outside contact can call a far more powerful contact (legend lore answers) for 1 use, at a high price.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Mythic Contact (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:271-277",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "outside contact"
+  },
+  "universal:Phantom Possession": {
+   "rating": 1,
+   "note": "Full round, 1 use: your phantom controls your body while you project your spirit, incorporeal with fly 60 ft.",
+   "page": 15,
+   "min_level": 6,
+   "db": "Phantom Possession (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:341-347",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "spiritualist"
+  },
+  "universal:Hidden Name 434 Physiology": {
+   "rating": 1,
+   "note": "A permanent alchemist mutation discovery (chameleon, preserve organs, tumor familiar or vestigial arm). Retakes cost mythic power.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Hidden Name 434 Physiology (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:7-15",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Doorway to the Red Star"
+  },
+  "universal:Touched by the Depths": {
+   "rating": 1,
+   "note": "Hold breath; 1 use for a swim speed, water breathing and underwater tremorsense.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Touched by the Depths (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:479-487",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mordant Spire"
+  },
+  "mythic:Mythic Spell Lore": {
+   "rating": 5,
+   "note": "Learn tier mythic spells (one more each tier) and cast them for 1 use of mythic power. The spellcaster's most important mythic feat.",
+   "page": 16,
+   "db": "Mythic Spell Lore",
+   "ref": "feats/feats-m.md:2828-2840",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mythic%20Spell%20Lore"
+  },
+  "mythic:Mythic Spell Focus": {
+   "rating": 5,
+   "note": "+1 more DC for one school, and 1 use makes the targets roll their saves twice and take the lower. Rated for save-DC casters.",
+   "page": 16,
+   "db": "Mythic Spell Focus",
+   "ref": "feats/feats-s.md:4668-4682",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spell%20Focus"
+  },
+  "mythic:Mythic Power Attack": {
+   "rating": 5,
+   "note": "Power Attack gives +3 damage per step instead of +2, that bonus is doubled on a critical hit before the multiplier, and 1 use removes the attack penalty for a minute. The best damage feat in the game.",
+   "page": 16,
+   "db": "Mythic Power Attack",
+   "ref": "feats/feats-p.md:2150-2162",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Power%20Attack",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Power Attack is removed. Risky Strike is free at BAB +1. If Risky Strike counts as Power Attack for this feat, it is just as strong (Ask Your GM #2).",
+    "page": 28
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Spell Penetration": {
+   "rating": 4,
+   "note": "+ half your tier to caster level checks against spell resistance (full tier with Greater Spell Penetration).",
+   "page": 16,
+   "db": "Mythic Spell Penetration",
+   "ref": "feats/feats-s.md:4737-4749",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spell%20Penetration"
+  },
+  "mythic:Mythic Elemental Focus": {
+   "rating": 4,
+   "note": "+1 more DC for one energy type, and 1 use makes the targets roll their saves twice and take the lower. Rated for blasters.",
+   "page": 16,
+   "db": "Mythic Elemental Focus",
+   "ref": "feats/feats-e.md:671-683",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Elemental%20Focus"
+  },
+  "mythic:Mythic Weapon Focus": {
+   "rating": 4,
+   "note": "Doubles your Weapon Focus and Greater Weapon Focus bonuses; swift action, 1 use: + half your tier on attacks that turn.",
+   "page": 16,
+   "db": "Mythic Weapon Focus",
+   "ref": "feats/feats-w.md:449-463",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Focus"
+  },
+  "mythic:Extra Mythic Power": {
+   "rating": 4,
+   "note": "+2 uses of mythic power a day.",
+   "page": 16,
+   "db": "Extra Mythic Power",
+   "ref": "feats/feats-e.md:3447-3457",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Mythic%20Power"
+  },
+  "mythic:Dual Path": {
+   "rating": 4,
+   "note": "Add a second path: its 1st-tier ability (such as the guardian's or trickster's) and its path ability list for every later pick. A champion/guardian is a strong tank.",
+   "page": 16,
+   "db": "Dual Path",
+   "ref": "feats/feats-d.md:4125-4137",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dual%20Path"
+  },
+  "mythic:Mythic Improved Initiative": {
+   "rating": 4,
+   "note": "+ your tier to initiative on top of Improved Initiative, and 1 use to treat your roll as a natural 20. With amazing initiative you act first almost always.",
+   "page": 16,
+   "db": "Mythic Improved Initiative",
+   "ref": "feats/feats-i.md:1191-1203",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Initiative"
+  },
+  "mythic:Mythic Augment Summoning": {
+   "rating": 3,
+   "note": "Summoned creatures count as 1st-tier mythic creatures for mythic effects, and their DR becomes DR/epic.",
+   "page": 16,
+   "db": "Mythic Augment Summoning",
+   "ref": "feats/feats-a.md:2789-2799",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Augment%20Summoning"
+  },
+  "mythic:Mythic Eschew Materials": {
+   "rating": 3,
+   "note": "Ignore material components up to 10 gp per tier, and more for 1 or 2 uses (50 or 100 gp per tier).",
+   "page": 16,
+   "db": "Mythic Eschew Materials",
+   "ref": "feats/feats-e.md:1811-1823",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Eschew%20Materials"
+  },
+  "mythic:Mythic Spontaneous Metafocus": {
+   "rating": 3,
+   "note": "Change which spell Spontaneous Metafocus applies to each morning.",
+   "page": 16,
+   "db": "Mythic Spontaneous Metafocus",
+   "ref": "feats/feats-s.md:5437-5451",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spontaneous%20Metafocus"
+  },
+  "mythic:Mythic Selective Channeling": {
+   "rating": 3,
+   "note": "Channel heals or harms 2 more points for each target excluded, and 1 use excludes more.",
+   "page": 16,
+   "db": "Mythic Selective Channeling",
+   "ref": "feats/feats-s.md:1180-1190",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Selective%20Channeling"
+  },
+  "mythic:Mythic Improved Channel": {
+   "rating": 3,
+   "note": "Non-mythic creatures harmed by your channel roll their saves twice and take the lower.",
+   "page": 16,
+   "db": "Mythic Improved Channel",
+   "ref": "feats/feats-i.md:478-490",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Channel"
+  },
+  "mythic:Mythic Channel Smite": {
+   "rating": 3,
+   "note": "Add your channel dice as a bonus on the Channel Smite attack, and 1 use to release the channel around the target if you miss.",
+   "page": 16,
+   "db": "Mythic Channel Smite",
+   "ref": "feats/feats-c.md:1026-1038",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Channel%20Smite"
+  },
+  "mythic:Mythic Turn Undead": {
+   "rating": 3,
+   "note": "Longer range, non-mythic undead take your tier as a save penalty, and 1 use can destroy undead instead of turning them.",
+   "page": 16,
+   "db": "Mythic Turn Undead",
+   "ref": "feats/feats-t.md:2520-2534",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Turn%20Undead"
+  },
+  "mythic:Mythic Command Undead": {
+   "rating": 3,
+   "note": "+ half your tier to the Will DC, intelligent undead get no extra saves, and non-mythic creatures can't take your undead.",
+   "page": 16,
+   "db": "Mythic Command Undead",
+   "ref": "feats/feats-c.md:2301-2311",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Command%20Undead"
+  },
+  "mythic:Mythic Undead Master": {
+   "rating": 3,
+   "note": "Add your tier to caster level for the Hit Dice of undead you can animate and control.",
+   "page": 16,
+   "db": "Mythic Undead Master",
+   "ref": "feats/feats-u.md:313-325",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Undead%20Master"
+  },
+  "mythic:Mythic Natural Spell": {
+   "rating": 3,
+   "note": "Use spell completion and spell trigger items, and speak, while in wild shape.",
+   "page": 16,
+   "db": "Mythic Natural Spell",
+   "ref": "feats/feats-n.md:229-241",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Natural%20Spell",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "EitR changes Natural Spell itself. The mythic feat still applies.",
+    "page": 28
+   }
+  },
+  "mythic:Mythic Shield Focus": {
+   "rating": 3,
+   "note": "Shield and its enhancement bonus apply to touch AC; 1 use adds them to a Fort or Reflex save. Rated for shield users.",
+   "page": 16,
+   "db": "Mythic Shield Focus",
+   "ref": "feats/feats-s.md:2256-2268",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shield%20Focus",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "EitR changes Shield Focus itself. The mythic feat still adds the shield to touch AC.",
+    "page": 28
+   }
+  },
+  "mythic:Extra Path Ability": {
+   "rating": 3,
+   "note": "One more path ability (needs 3rd tier).",
+   "page": 17,
+   "min_level": 3,
+   "db": "Extra Path Ability",
+   "ref": "feats/feats-e.md:3488-3500",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Path%20Ability"
+  },
+  "mythic:Mythic Paragon": {
+   "rating": 3,
+   "note": "Your tier counts as 2 higher for the strength of mythic abilities, feats and spells (not for access, power or surge dice).",
+   "page": 17,
+   "db": "Mythic Paragon",
+   "ref": "feats/feats-m.md:2817-2827",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mythic%20Paragon"
+  },
+  "mythic:Lucky Surge": {
+   "rating": 3,
+   "note": "Roll surge dice twice, take the higher. Needs Potent Surge and 3rd tier.",
+   "page": 17,
+   "min_level": 3,
+   "db": "Lucky Surge",
+   "ref": "feats/feats-l.md:1376-1388",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lucky%20Surge"
+  },
+  "mythic:Mythic Toughness": {
+   "rating": 3,
+   "note": "Toughness gives twice its hit points, and below 0 hit points you have DR 10/epic.",
+   "page": 17,
+   "db": "Mythic Toughness",
+   "ref": "feats/feats-t.md:1675-1687",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Toughness"
+  },
+  "mythic:Mythic Iron Will": {
+   "rating": 3,
+   "note": "Roll Will saves twice against non-mythic spells and abilities. Covers a martial character's weakest save.",
+   "page": 17,
+   "db": "Mythic Iron Will",
+   "ref": "feats/feats-i.md:3318-3330",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Iron%20Will"
+  },
+  "mythic:Mythic Dodge": {
+   "rating": 3,
+   "note": "+1 more dodge AC, and immediate action, 1 use: +10 dodge AC against one attack.",
+   "page": 17,
+   "db": "Mythic Dodge",
+   "ref": "feats/feats-d.md:3189-3201",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dodge",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "EitR's Dodge also covers Mobility. The mythic feat works the same.",
+    "page": 28
+   }
+  },
+  "mythic:Mythic Spell Mastery": {
+   "rating": 2,
+   "note": "Prepare mastered spells as a full-round action, or all of them at once for 1 use.",
+   "page": 17,
+   "db": "Mythic Spell Mastery",
+   "ref": "feats/feats-s.md:4709-4719",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spell%20Mastery"
+  },
+  "mythic:Mythic Improved Counterspell": {
+   "rating": 2,
+   "note": "Counter with any spell of the same school of the same or higher level.",
+   "page": 17,
+   "db": "Mythic Improved Counterspell",
+   "ref": "feats/feats-i.md:579-591",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Counterspell"
+  },
+  "mythic:Ascendant Spell (Metamagic)": {
+   "rating": 2,
+   "note": "A non-mythic way to cast a spell's mythic version, at a slot 5 levels higher; no augmented version or power-spending effects. Better to take Mythic Spell Lore if you are mythic.",
+   "page": 17,
+   "db": "Ascendant Spell (Metamagic)",
+   "ref": "feats/feats-a.md:2498-2510",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Ascendant%20Spell"
+  },
+  "mythic:Mythic Alignment Channel": {
+   "rating": 2,
+   "note": "Channel affects every creature of the chosen alignment (half effect), or 2 uses to treat them all as having the alignment subtype.",
+   "page": 17,
+   "db": "Mythic Alignment Channel",
+   "ref": "feats/feats-a.md:870-882",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Alignment%20Channel"
+  },
+  "mythic:Mythic Elemental Channel": {
+   "rating": 2,
+   "note": "Elemental Channel affects any elemental subtype, and 1 use adds a second.",
+   "page": 17,
+   "db": "Mythic Elemental Channel",
+   "ref": "feats/feats-e.md:562-574",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Elemental%20Channel"
+  },
+  "mythic:Potent Surge": {
+   "rating": 2,
+   "note": "+1 to every surge. Mostly a step to Lucky Surge.",
+   "page": 17,
+   "db": "Potent Surge",
+   "ref": "feats/feats-p.md:2102-2112",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Potent%20Surge"
+  },
+  "mythic:Mythic Great Fortitude": {
+   "rating": 2,
+   "note": "Roll Fortitude saves twice against non-mythic spells and abilities.",
+   "page": 17,
+   "db": "Mythic Great Fortitude",
+   "ref": "feats/feats-g.md:1086-1098",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Great%20Fortitude"
+  },
+  "mythic:Mythic Lightning Reflexes": {
+   "rating": 2,
+   "note": "Roll Reflex saves twice against non-mythic spells and abilities.",
+   "page": 17,
+   "db": "Mythic Lightning Reflexes",
+   "ref": "feats/feats-l.md:819-831",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lightning%20Reflexes"
+  },
+  "class:Cleric": {
+   "rating": 5,
+   "note": "Named first by the path. Channel energy and domains unlock most hierophant abilities; Recalled Blessing heals or buffs on demand.",
+   "page": 18,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "class:Oracle": {
+   "rating": 5,
+   "note": "Named by the path. Mythic Domain works with revelations; Recalled Blessing on spells known.",
+   "page": 18,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  },
+  "class:Druid": {
+   "rating": 5,
+   "note": "Named by the path. Mythic Wild Shape, Pack Wild Shape, Blessed Companion and domains.",
+   "page": 18,
+   "db": "Druid",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid"
+  },
+  "class:Shaman": {
+   "rating": 4,
+   "note": "A full divine caster with spirits and hexes; most spell abilities work, though not the channel ones.",
+   "page": 18,
+   "db": "Shaman",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shaman"
+  },
+  "class:Warpriest": {
+   "rating": 4,
+   "note": "Self-buffs with Enduring Blessing and Divine Metamastery; Hurling Vengeance with the deity's weapon.",
+   "page": 18,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  },
+  "class:Inquisitor": {
+   "rating": 4,
+   "note": "Named by the path. A 6-level caster with domains or inquisitions; Heathen Slayer and Instrument of Faith fit.",
+   "page": 18,
+   "db": "Inquisitor",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Inquisitor"
+  },
+  "class:Paladin": {
+   "rating": 3,
+   "note": "Named by the path. Lay on hands works with Overflowing Grace and Conduit of Divine Will; guardian is a strong rival.",
+   "page": 18,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  },
+  "class:Hunter": {
+   "rating": 3,
+   "note": "A companion class: Beast's Fury, Blessed Companion and Mythic Companion.",
+   "page": 18,
+   "db": "Hunter",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Hunter"
+  },
+  "class:Psychic": {
+   "rating": 3,
+   "note": "Psychic spells can count as divine; Psychic Healing was written for psychic casters.",
+   "page": 18,
+   "db": "Psychic",
+   "source": "OA",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Psychic"
+  },
+  "class:Spiritualist": {
+   "rating": 3,
+   "note": "Shielding Phantom and psychic spells counted as divine.",
+   "page": 18,
+   "db": "Spiritualist",
+   "source": "OA",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Spiritualist"
+  },
+  "class:Ranger": {
+   "rating": 2,
+   "note": "A small divine list; trickster or champion usually suits better.",
+   "page": 18,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  },
+  "class:Antipaladin": {
+   "rating": 2,
+   "note": "Negative-energy healing works with Life Current and Conduit of Divine Will.",
+   "page": 18,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "starstone:Divine Patron": {
+   "rating": 4,
+   "note": "Creatures who serve your deity treat you one step friendlier, and your divine spells on them (or yourself) are at +2 caster level. Unlocks your deity's modified 3rd-tier ability.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Divine Patron (Su) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:861-869",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Ascension Stone ascension, an accepting deity"
+  },
+  "starstone:Hidden Star Goddess (Divine Potency)": {
+   "rating": 4,
+   "note": "Each day roll 1d4 for a bonus slot of that level (2d4 if taken again at 6th tier). Bonus: Impossible Speed (champion).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Star Goddess (Divine Potency) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:851-857",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Star Goddess"
+  },
+  "starstone:Hidden Coin God (Divine Metamastery)": {
+   "rating": 3,
+   "note": "Spend 1 more use to raise Divine Metamastery's slot-increase limit by 1. Bonus path ability: Assured Skill (marshal).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Coin God (Divine Metamastery) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:811-817",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Coin God"
+  },
+  "starstone:Hidden Ale God (Domain Immunity)": {
+   "rating": 3,
+   "note": "When a spell you are immune to targets you, 1 use to turn it or heal 1d6 per spell level. Bonus: Assured Drinker (trickster).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Ale God (Domain Immunity) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:841-847",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Ale God"
+  },
+  "starstone:Hidden Hunt God (Blessed Companion)": {
+   "rating": 3,
+   "note": "Your companion may also take Ability Focus, Improved Natural Armor, Improved Natural Attack or Multiattack as a bonus feat. Bonus: Limitless Range (champion).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Hunt God (Blessed Companion) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:873-879",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Hunt God"
+  },
+  "starstone:Hidden Battle God (Hurling Vengeance)": {
+   "rating": 3,
+   "note": "Greatswords you wield gain keen (or x3 if already keen). Bonus: Blowback (champion).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Battle God (Hurling Vengeance) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:883-889",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Battle God"
+  },
+  "starstone:Hidden Valor Goddess (Enduring Blessing)": {
+   "rating": 3,
+   "note": "Extend the effect or cast it on a second adjacent creature (three if taken twice). Bonus: Crusader (champion).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Valor Goddess (Enduring Blessing) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:903-909",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Valor Goddess"
+  },
+  "starstone:Hidden Perfection God (Divine Metamastery)": {
+   "rating": 3,
+   "note": "Counts as taking Divine Metamastery one more time. Bonus: Adamantine Mind (guardian).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Perfection God (Divine Metamastery) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:913-919",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Perfection God"
+  },
+  "starstone:Hidden Magic God (Arcane Knowledge)": {
+   "rating": 3,
+   "note": "Take Arcane Knowledge at 3rd tier (sorcerer/wizard spells only), once before 6th. Bonus: Energy Conversion (archmage).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Magic God (Arcane Knowledge) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:933-939",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Magic God"
+  },
+  "starstone:Hidden Secrets God (Hurling Vengeance)": {
+   "rating": 3,
+   "note": "Works with daggers and short swords, and 1 use casts poison on a creature you damage at range. Bonus: Shadow Stealth (trickster).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Secrets God (Hurling Vengeance) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:943-949",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Secrets God"
+  },
+  "starstone:Hidden Fate Goddess (Domain Immunity)": {
+   "rating": 3,
+   "note": "A third domain from any deity, and immunity to its harmful effects. Bonus: Flash of Omniscience (archmage).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Fate Goddess (Domain Immunity) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:953-959",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Fate Goddess"
+  },
+  "starstone:Hidden World-Eater (Hurling Vengeance)": {
+   "rating": 3,
+   "note": "Greataxes gain vicious (+1d6 more if already vicious). Bonus: Flash of Rage (champion).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden World-Eater (Hurling Vengeance) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:963-969",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden World-Eater"
+  },
+  "starstone:Hidden Sun Goddess (Life Current)": {
+   "rating": 3,
+   "note": "Counts as taking Life Current one more time. Bonus: Sacrificial Shield (guardian).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Sun Goddess (Life Current) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:973-979",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Sun Goddess"
+  },
+  "starstone:Hidden Beauty Goddess (Enduring Blessing)": {
+   "rating": 3,
+   "note": "One spell of 1 minute per level can last 24 hours. Bonus: Inspiring Surge (marshal).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Beauty Goddess (Enduring Blessing) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:983-989",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Beauty Goddess"
+  },
+  "starstone:Hidden Forge God (Hurling Vengeance)": {
+   "rating": 3,
+   "note": "After a warhammer critical, an immediate extra attack on another foe within 10 ft. Bonus: Immovable (guardian).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Forge God (Hurling Vengeance) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:993-999",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Forge God"
+  },
+  "starstone:Hidden Undeath Goddess (Abundant Healing)": {
+   "rating": 3,
+   "note": "Negative-energy damage from a spell or class ability can be split onto adjacent foes (at least 10 damage to each before the next). Bonus: Control the Mindless (trickster).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Undeath Goddess (Abundant Healing) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:1003-1009",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Undeath Goddess"
+  },
+  "starstone:Hidden Hell Prince (Alignment Insight)": {
+   "rating": 2,
+   "note": "Recognize outsiders within one alignment step even when disguised. Bonus: Eldritch Breach (archmage).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Hell Prince (Alignment Insight) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:821-827",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Hell Prince"
+  },
+  "starstone:Hidden Revenge Goddess (Domain Immunity)": {
+   "rating": 2,
+   "note": "A turned spell can go to the caster or any creature within 15 ft. Bonus: Treacherous Critical (trickster).",
+   "page": 20,
+   "min_level": 3,
+   "db": "Hidden Revenge Goddess (Domain Immunity) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:831-837",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Revenge Goddess"
+  },
+  "starstone:Hidden Storm God (Animal Friend)": {
+   "rating": 2,
+   "note": "Animal Friend also works on plants and vermin. Bonus: Raise Animal (guardian).",
+   "page": 20,
+   "min_level": 3,
+   "db": "Hidden Storm God (Animal Friend) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:893-899",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Storm God"
+  },
+  "starstone:Hidden Monster Mother (Blessed Companion)": {
+   "rating": 2,
+   "note": "Coup de grace your own companion to regain 1d3 uses of mythic power. Bonus: Menacing Presence (marshal).",
+   "page": 20,
+   "min_level": 3,
+   "db": "Hidden Monster Mother (Blessed Companion) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:923-929",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Monster Mother"
+  },
+  "starstone:Hidden Pain God (Hand of Mercy)": {
+   "rating": 2,
+   "note": "Spend channel energy to inflict any condition Hand of Mercy removes. Bonus: Painful Gambit (marshal).",
+   "page": 20,
+   "min_level": 3,
+   "db": "Hidden Pain God (Hand of Mercy) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:1013-1019",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Pain God"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: The Miracle Worker",
+   "level": 20,
+   "summary_only": true,
+   "page": 21,
+   "classes": [
+    [
+     "Cleric",
+     20
+    ],
+    [
+     "Hierophant",
+     10
+    ]
+   ],
+   "summary": "A life cleric whose channels never roll low, whose excess healing flows onto the whole front line, and whose ghost keeps healing after the cleric falls."
+  },
+  {
+   "name": "Build path 2: The Eternal Crusader",
+   "level": 20,
+   "summary_only": true,
+   "page": 22,
+   "classes": [
+    [
+     "Warpriest",
+     20
+    ],
+    [
+     "Hierophant",
+     10
+    ]
+   ],
+   "summary": "A warpriest whose long buffs last all day, whose quick buffs are quickened for free, and who throws the deity's weapon like a returning bolt."
+  },
+  {
+   "name": "Build path 3: The Oracle of Fate",
+   "level": 20,
+   "summary_only": true,
+   "page": 22,
+   "classes": [
+    [
+     "Oracle",
+     20
+    ],
+    [
+     "Hierophant",
+     10
+    ]
+   ],
+   "summary": "An oracle whose spells known come back for free, whose metamagic is applied without a higher slot, and whose foes roll their saves twice."
+  },
+  {
+   "name": "Build path 4: The Wild Hierophant",
+   "level": 20,
+   "summary_only": true,
+   "page": 23,
+   "classes": [
+    [
+     "Druid",
+     20
+    ],
+    [
+     "Hierophant",
+     10
+    ]
+   ],
+   "summary": "A druid who wild shapes for free, turns the party into a wolf pack, and fights beside a companion with epic damage reduction."
+  },
+  {
+   "name": "Build path 5: The Lord of the Dead",
+   "level": 20,
+   "summary_only": true,
+   "page": 23,
+   "classes": [
+    [
+     "Cleric",
+     20
+    ],
+    [
+     "Hierophant",
+     10
+    ]
+   ],
+   "summary": "A negative-energy cleric who shapes channels into cones and lines, commands armies of undead and briefly raises fallen foes as puppets."
+  },
+  {
+   "name": "Build path 6: The Hidden Ascension Stone Hidden Sun Goddess",
+   "level": 20,
+   "summary_only": true,
+   "page": 24,
+   "classes": [
+    [
+     "Paladin",
+     20
+    ],
+    [
+     "Hierophant",
+     10
+    ]
+   ],
+   "summary": "A paladin of Hidden Sun Goddess, accepted after the Test of the Hidden Ascension Stone, whose lay on hands rolls high and leaves allies blessed."
+  },
+  {
+   "name": "Build path 7: The Witch Hunter",
+   "level": 20,
+   "summary_only": true,
+   "page": 24,
+   "classes": [
+    [
+     "Inquisitor",
+     20
+    ],
+    [
+     "Hierophant",
+     10
+    ]
+   ],
+   "summary": "An inquisitor who hunts the followers of a rival god, sees through divine casters, and strips the enemy faith's weapons from its servants."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "The Miracle Worker",
+   "rating": 5,
+   "pitch": "A life cleric whose channels never roll low, whose excess healing flows onto the whole front line, and whose ghost keeps healing after the cleric falls.",
+   "online": "Tier 1 (Recalled Blessing and Overflowing Grace); peaks at tier 6 with Undying Healer.",
+   "round": "Buff or attack normally. When the party is hurt, channel: Life Current lifts the low dice, Abundant Healing passes the excess on, and full-health allies gain Overflowing Grace. Recalled Blessing recasts your best heal for 1 use.",
+   "tags": [
+    "healer",
+    "default"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Cleric of a healing god (Healing or Sun domain)."
+    },
+    {
+     "what": "Race",
+     "text": "Human or aasimar."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 13, Con 14, Int 10, Wis 18, Cha 12."
+    },
+    {
+     "what": "Divine surge",
+     "text": "Recalled Blessing."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Wis at tiers 2, 4, 6 and 10; Cha at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Selective Channeling, Extra Channel, Improved Channel, Quicken Spell."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Overflowing Grace; Mythic Selective Channeling"
+    },
+    {
+     "lvl": 2,
+     "text": "Mythic Domain; +2 Wis"
+    },
+    {
+     "lvl": 3,
+     "text": "Abundant Healing; Mythic Spell Lore"
+    },
+    {
+     "lvl": 4,
+     "text": "Life Current; +2 Wis"
+    },
+    {
+     "lvl": 5,
+     "text": "Hand of Mercy; Extra Mythic Power"
+    },
+    {
+     "lvl": 6,
+     "text": "Undying Healer; +2 Wis"
+    },
+    {
+     "lvl": 7,
+     "text": "Life Current again; Mythic Improved Channel"
+    },
+    {
+     "lvl": 8,
+     "text": "Conduit of Divine Will; +2 Cha"
+    },
+    {
+     "lvl": 9,
+     "text": "Relentless Healing; Mythic Paragon"
+    },
+    {
+     "lvl": 10,
+     "text": "Divine vessel; Mythic Spellcasting; +2 Wis"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": ""
+    },
+    {
+     "item": "Phylactery of Positive Channeling",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Healing is reactive: keep a control spell ready too.",
+    "Undying Healer needs you unconscious, not dead."
+   ],
+   "eitr": null,
+   "ask_your_gm": [],
+   "page": 21,
+   "classes": [
+    [
+     "Cleric",
+     20
+    ],
+    [
+     "Hierophant",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "name": "The Eternal Crusader",
+   "rating": 5,
+   "pitch": "A warpriest whose long buffs last all day, whose quick buffs are quickened for free, and who throws the deity's weapon like a returning bolt.",
+   "online": "Tier 1 (Recalled Blessing); peaks at tier 3 with Enduring Blessing and Divine Metamastery.",
+   "round": "At dawn, cast your hour-per-level buffs: Enduring Blessing makes one of them last 24 hours. In a fight, Divine Metamastery quickens every buff for 10 rounds while you full attack.",
+   "tags": [
+    "buffer",
+    "melee"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Warpriest with the deity's favored weapon."
+    },
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18, Dex 10, Con 14, Int 8, Wis 14, Cha 10."
+    },
+    {
+     "what": "Divine surge",
+     "text": "Recalled Blessing."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Str at tiers 2, 6 and 10; Wis at 4 and 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Power Attack, Weapon Focus, Quicken Spell, Extend Spell, Toughness."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Faith's Reach; Mythic Weapon Focus"
+    },
+    {
+     "lvl": 2,
+     "text": "Eldritch Breach; +2 Str"
+    },
+    {
+     "lvl": 3,
+     "text": "Enduring Blessing; Mythic Power Attack"
+    },
+    {
+     "lvl": 4,
+     "text": "Divine Metamastery; +2 Wis"
+    },
+    {
+     "lvl": 5,
+     "text": "Hurling Vengeance; Extra Mythic Power"
+    },
+    {
+     "lvl": 6,
+     "text": "Conduit of Divine Will; +2 Str"
+    },
+    {
+     "lvl": 7,
+     "text": "Servant of Balance; Mythic Toughness"
+    },
+    {
+     "lvl": 8,
+     "text": "Instrument of Faith; +2 Wis"
+    },
+    {
+     "lvl": 9,
+     "text": "Overcome Curse; Mythic Spell Lore"
+    },
+    {
+     "lvl": 10,
+     "text": "Divine vessel; Fearless; +2 Str"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Giant Strength",
+     "why": ""
+    },
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Power Attack changes under EitR (Ask Your GM #2)."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    2
+   ],
+   "page": 22,
+   "classes": [
+    [
+     "Warpriest",
+     20
+    ],
+    [
+     "Hierophant",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "name": "The Oracle of Fate",
+   "rating": 5,
+   "pitch": "An oracle whose spells known come back for free, whose metamagic is applied without a higher slot, and whose foes roll their saves twice.",
+   "online": "Tier 1 (Recalled Blessing); peaks at tier 6.",
+   "round": "Cast a save spell; for 1 use, recast it with Recalled Blessing and non-mythic foes roll twice. Divine Metamastery adds Persistent Spell for 10 rounds.",
+   "tags": [
+    "caster",
+    "control"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Oracle (Battle, Heavens or Life mystery)."
+    },
+    {
+     "what": "Race",
+     "text": "Human or half-elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 10, Wis 10, Cha 18."
+    },
+    {
+     "what": "Divine surge",
+     "text": "Recalled Blessing."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Cha at tiers 2, 4, 6, 8 and 10."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Spell Focus, Persistent Spell, Spell Penetration, Quicken Spell."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Mythic Domain (revelations); Mythic Spell Lore"
+    },
+    {
+     "lvl": 2,
+     "text": "Eldritch Breach; +2 Cha"
+    },
+    {
+     "lvl": 3,
+     "text": "Divine Metamastery; Mythic Spell Focus"
+    },
+    {
+     "lvl": 4,
+     "text": "Divine Potency; +2 Cha"
+    },
+    {
+     "lvl": 5,
+     "text": "Divine Metamastery again; Mythic Spell Penetration"
+    },
+    {
+     "lvl": 6,
+     "text": "Conduit of Divine Will; +2 Cha"
+    },
+    {
+     "lvl": 7,
+     "text": "Faith's Reach; Extra Mythic Power"
+    },
+    {
+     "lvl": 8,
+     "text": "Domain Immunity; +2 Cha"
+    },
+    {
+     "lvl": 9,
+     "text": "Pure Destiny; Mythic Paragon"
+    },
+    {
+     "lvl": 10,
+     "text": "Divine vessel; Mythic Spellcasting; +2 Cha"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Mythic Domain's oracle wording varies by mystery: check with your GM.",
+    "Spells known are few: pick versatile ones."
+   ],
+   "eitr": null,
+   "ask_your_gm": [],
+   "page": 22,
+   "classes": [
+    [
+     "Oracle",
+     20
+    ],
+    [
+     "Hierophant",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "name": "The Wild Hierophant",
+   "rating": 4,
+   "pitch": "A druid who wild shapes for free, turns the party into a wolf pack, and fights beside a companion with epic damage reduction.",
+   "online": "Tier 1 (Beast's Fury and Mythic Wild Shape); peaks at tier 3 with Blessed Companion.",
+   "round": "Wild shape into your free form, cast with Natural Spell, and when the companion is placed, Beast's Fury for a free bite that ignores DR.",
+   "tags": [
+    "nature",
+    "companion"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Druid with an animal companion."
+    },
+    {
+     "what": "Race",
+     "text": "Human or half-elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 13, Dex 12, Con 14, Int 10, Wis 18, Cha 8."
+    },
+    {
+     "what": "Divine surge",
+     "text": "Beast's Fury."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Wis at tiers 2, 4, 6 and 10; Con at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Natural Spell, Augment Summoning, Spell Focus."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Mythic Wild Shape; Mythic Natural Spell"
+    },
+    {
+     "lvl": 2,
+     "text": "Mythic Companion; +2 Wis"
+    },
+    {
+     "lvl": 3,
+     "text": "Blessed Companion; Mythic Spell Lore"
+    },
+    {
+     "lvl": 4,
+     "text": "Pack Wild Shape; +2 Wis"
+    },
+    {
+     "lvl": 5,
+     "text": "Mythic Wild Shape again; Mythic Augment Summoning"
+    },
+    {
+     "lvl": 6,
+     "text": "Blessed Companion again (DR 10/epic); +2 Wis"
+    },
+    {
+     "lvl": 7,
+     "text": "Mighty Summons; Extra Mythic Power"
+    },
+    {
+     "lvl": 8,
+     "text": "Plantbringer; +2 Con"
+    },
+    {
+     "lvl": 9,
+     "text": "Blessed Companion again (DR 15/epic); Mythic Spell Focus"
+    },
+    {
+     "lvl": 10,
+     "text": "Divine vessel; Mythic Spellcasting; +2 Wis"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": ""
+    },
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "for wild shape and the companion"
+    }
+   ],
+   "weak_points": [
+    "Beast's Fury costs a swift action and 1 use: the pool runs low.",
+    "The guardian gives a companion more defence."
+   ],
+   "eitr": null,
+   "ask_your_gm": [],
+   "page": 23,
+   "classes": [
+    [
+     "Druid",
+     20
+    ],
+    [
+     "Hierophant",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "name": "The Lord of the Dead",
+   "rating": 4,
+   "pitch": "A negative-energy cleric who shapes channels into cones and lines, commands armies of undead and briefly raises fallen foes as puppets.",
+   "online": "Tier 1 (Recalled Blessing); peaks at tier 6 with Puppet Master.",
+   "round": "Channel negative energy in a 60-ft. cone with Shape Channel to harm the living and heal your undead. Use Recalled Blessing for a second animate dead or harm.",
+   "tags": [
+    "necromancer"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Cleric of a death god (Death or Undead domain)."
+    },
+    {
+     "what": "Race",
+     "text": "Human or dhampir."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 12, Con 14, Int 10, Wis 18, Cha 13."
+    },
+    {
+     "what": "Divine surge",
+     "text": "Recalled Blessing."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Wis at tiers 2, 4, 6 and 10; Cha at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Command Undead, Selective Channeling, Improved Channel, Undead Master."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Contingent Channel Energy; Mythic Command Undead"
+    },
+    {
+     "lvl": 2,
+     "text": "Mythic Domain; +2 Wis"
+    },
+    {
+     "lvl": 3,
+     "text": "Shape Channel; Mythic Selective Channeling"
+    },
+    {
+     "lvl": 4,
+     "text": "Life Current; +2 Wis"
+    },
+    {
+     "lvl": 5,
+     "text": "Divine Metamastery; Mythic Undead Master"
+    },
+    {
+     "lvl": 6,
+     "text": "Puppet Master; +2 Wis"
+    },
+    {
+     "lvl": 7,
+     "text": "Conduit of Divine Will; Extra Mythic Power"
+    },
+    {
+     "lvl": 8,
+     "text": "Inverted Spontaneous Casting; +2 Cha"
+    },
+    {
+     "lvl": 9,
+     "text": "Overcome Curse; Mythic Spell Lore"
+    },
+    {
+     "lvl": 10,
+     "text": "Divine vessel; Mythic Spellcasting; +2 Wis"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": ""
+    },
+    {
+     "item": "Phylactery of Negative Channeling",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Undead armies need GM approval for size and control limits.",
+    "Puppet Master costs half the corpse's HD in uses."
+   ],
+   "eitr": null,
+   "ask_your_gm": [],
+   "page": 23,
+   "classes": [
+    [
+     "Cleric",
+     20
+    ],
+    [
+     "Hierophant",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "name": "The Hidden Ascension Stone Hidden Sun Goddess",
+   "rating": 4,
+   "pitch": "A paladin of Hidden Sun Goddess, accepted after the Test of the Hidden Ascension Stone, whose lay on hands rolls high and leaves allies blessed.",
+   "online": "Tier 1 (Divine Patron); peaks at tier 3 with Hidden Sun Goddess's Life Current.",
+   "round": "Smite and fight; lay on hands as a swift action. Overflowing Grace blesses allies you top up, and Hidden Sun Goddess's Life Current lifts every die.",
+   "tags": [
+    "healer",
+    "starstone"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Paladin of Hidden Sun Goddess."
+    },
+    {
+     "what": "Race",
+     "text": "Human or aasimar."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16, Dex 12, Con 14, Int 8, Wis 10, Cha 16."
+    },
+    {
+     "what": "Divine surge",
+     "text": "Recalled Blessing."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Cha at tiers 2, 6 and 10; Str at 4 and 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Power Attack, Extra Lay On Hands, Weapon Focus (scimitar), Channel Smite, Toughness."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Divine Patron; Mythic Weapon Focus"
+    },
+    {
+     "lvl": 2,
+     "text": "Overflowing Grace; +2 Cha"
+    },
+    {
+     "lvl": 3,
+     "text": "Hidden Sun Goddess (Life Current); Mythic Channel Smite"
+    },
+    {
+     "lvl": 4,
+     "text": "Faith's Reach; +2 Str"
+    },
+    {
+     "lvl": 5,
+     "text": "Abundant Healing; Extra Mythic Power"
+    },
+    {
+     "lvl": 6,
+     "text": "Conduit of Divine Will; +2 Cha"
+    },
+    {
+     "lvl": 7,
+     "text": "Relentless Healing; Mythic Power Attack"
+    },
+    {
+     "lvl": 8,
+     "text": "Servant of Balance; +2 Str"
+    },
+    {
+     "lvl": 9,
+     "text": "Life Current again; Mythic Toughness"
+    },
+    {
+     "lvl": 10,
+     "text": "Divine vessel; Fearless; +2 Cha"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Giant Strength",
+     "why": ""
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Needs a Hidden Ascension Stone campaign and Hidden Sun Goddess's acceptance (Ask Your GM #4)."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    4
+   ],
+   "page": 24,
+   "classes": [
+    [
+     "Paladin",
+     20
+    ],
+    [
+     "Hierophant",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "name": "The Witch Hunter",
+   "rating": 3,
+   "pitch": "An inquisitor who hunts the followers of a rival god, sees through divine casters, and strips the enemy faith's weapons from its servants.",
+   "online": "Tier 1 (Heathen Slayer); peaks at tier 6.",
+   "round": "Judgment and bane, then full attack. Against the rival faith, Heathen Slayer adds +2 (+4 at tier 6); Recalled Blessing recasts a key spell.",
+   "tags": [
+    "melee",
+    "hunter"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Inquisitor."
+    },
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16, Dex 14, Con 14, Int 10, Wis 15, Cha 8."
+    },
+    {
+     "what": "Divine surge",
+     "text": "Recalled Blessing."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Str at tiers 2, 6 and 10; Wis at 4 and 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Power Attack, Weapon Focus, Toughness, Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Heathen Slayer; Mythic Weapon Focus"
+    },
+    {
+     "lvl": 2,
+     "text": "Eldritch Breach; +2 Str"
+    },
+    {
+     "lvl": 3,
+     "text": "Alignment Insight; Mythic Power Attack"
+    },
+    {
+     "lvl": 4,
+     "text": "Instrument of Faith; +2 Wis"
+    },
+    {
+     "lvl": 5,
+     "text": "Hurling Vengeance; Extra Mythic Power"
+    },
+    {
+     "lvl": 6,
+     "text": "Servant of Balance; +2 Str"
+    },
+    {
+     "lvl": 7,
+     "text": "Overcome Curse; Mythic Toughness"
+    },
+    {
+     "lvl": 8,
+     "text": "Conduit of Divine Will; +2 Wis"
+    },
+    {
+     "lvl": 9,
+     "text": "Heathen Slayer again (a second rival); Mythic Iron Will"
+    },
+    {
+     "lvl": 10,
+     "text": "Divine vessel; Pure Destiny; +2 Str"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Giant Strength",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Heathen Slayer only helps against one faith: agree the campaign's enemies with your GM.",
+    "The champion out-damages this build."
+   ],
+   "eitr": null,
+   "ask_your_gm": [],
+   "page": 24,
+   "classes": [
+    [
+     "Inquisitor",
+     20
+    ],
+    [
+     "Hierophant",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Mythic in your campaign",
+   "text": "Mythic is an optional rules layer. The GM decides when you ascend, your source of power, how many trials each tier takes and whether every PC is mythic. The rules suggest a pace that keeps your tier at about half your level. Settle all four before you plan past 1st tier.",
+   "entries": [],
+   "page": 29
+  },
+  {
+   "n": 2,
+   "title": "Mythic feats when EitR removes the base feat",
+   "text": "The Elephant in the Room removes or merges several feats that mythic feats build on (Power Attack, Deadly Aim, Weapon Finesse, the Improved maneuver feats, Improved Unarmed Strike and others). EitR never mentions mythic. Agree how each mythic feat is reached: the usual ruling is that the replacement (for example Risky Strike for Power Attack) counts as the base feat.",
+   "entries": [
+    "Mythic Power Attack",
+    "The Eternal Crusader"
+   ],
+   "page": 29
+  },
+  {
+   "n": 3,
+   "title": "Force of will: 6th or 7th tier",
+   "text": "Table 1-1 lists force of will at 6th tier, but the ability's own text says 7th tier. Agree which one your table uses.",
+   "entries": [],
+   "page": 29
+  },
+  {
+   "n": 4,
+   "title": "Place-bound and source-bound path abilities",
+   "text": "Some path abilities need a Mythic Realms location (Cenotaph, Doorway to the Red Star, Mana Well, Mordant Spire, Star Tower), a Herald trial (Mythic Origins), power from a cyclops myth-speaker (Distant Shores), a godling parent or the Hidden Ascension Stone. Only take them if your campaign gives you that source.",
+   "entries": [
+    "Mind to Mindlessness",
+    "Spellscarred",
+    "Defy Death",
+    "As Foretold",
+    "Seal of the Star Tower",
+    "Voice of the Spire",
+    "Dampen Magic",
+    "Telepathic Mindlink",
+    "Waters of Contemplation",
+    "Mortal Herald",
+    "Seat of Power",
+    "Hidden Name 434 Physiology",
+    "Touched by the Depths",
+    "The Hidden Ascension Stone Hidden Sun Goddess"
+   ],
+   "page": 29
+  },
+  {
+   "n": 5,
+   "title": "Legendary items",
+   "text": "The GM decides the trial that bonds you to a legendary item, and can change the rolls an item's legendary surge applies to. Agree the item and its first abilities when you take the path ability.",
+   "entries": [],
+   "page": 29
+  },
+  {
+   "n": 6,
+   "title": "Experience and wealth for mythic characters",
+   "text": "Mythic characters face higher adjusted CRs, so the rules suggest the medium or slow XP and treasure track. Your level-to-tier ratio, and so the Build Path tables, depend on that choice.",
+   "entries": [],
+   "page": 29
+  },
+  {
+   "n": 7,
+   "title": "When mythic power comes back",
+   "text": "The rules say you can spend your mythic power \"each day\" and that it refreshes completely each day, but not at what moment. Agree one: at dawn, or after your 8 hours of rest (when spellcasters prepare). Recuperation and other mid-day rests never restore it.",
+   "entries": [],
+   "page": 29
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 28,
+  "depends_page": 28,
+  "depends_on_eitr": {
+   "Mythic Power Attack": "Rating 5 under The Elephant in the Room: Power Attack is removed. Risky Strike is free at BAB +1. If Risky Strike counts as Power Attack for this feat, it is just as strong (Ask Your GM #2).",
+   "Mythic Natural Spell": "Rating 3 under The Elephant in the Room: EitR changes Natural Spell itself. The mythic feat still applies.",
+   "Mythic Shield Focus": "Rating 3 under The Elephant in the Room: EitR changes Shield Focus itself. The mythic feat still adds the shield to touch AC.",
+   "Mythic Dodge": "Rating 3 under The Elephant in the Room: EitR's Dodge also covers Mobility. The mythic feat works the same."
+  },
+  "dependent_keys": [
+   "mythic:Mythic Power Attack",
+   "mythic:Mythic Natural Spell",
+   "mythic:Mythic Shield Focus",
+   "mythic:Mythic Dodge"
+  ],
+  "dependent": [
+   "mythic:Mythic Power Attack",
+   "mythic:Mythic Natural Spell",
+   "mythic:Mythic Shield Focus",
+   "mythic:Mythic Dodge"
+  ],
+  "not_dependent": [
+   "The mythic rules, tiers and base mythic abilities",
+   "The Divine surge and every path ability",
+   "Universal path abilities",
+   "Mythic feats whose base feat EitR keeps unchanged",
+   "Base class ratings"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 28,
+  "depends_page": 28,
+  "depends_on_eitr": {
+   "Mythic Power Attack": "Rating 5 under The Elephant in the Room: Power Attack is removed. Risky Strike is free at BAB +1. If Risky Strike counts as Power Attack for this feat, it is just as strong (Ask Your GM #2).",
+   "Mythic Natural Spell": "Rating 3 under The Elephant in the Room: EitR changes Natural Spell itself. The mythic feat still applies.",
+   "Mythic Shield Focus": "Rating 3 under The Elephant in the Room: EitR changes Shield Focus itself. The mythic feat still adds the shield to touch AC.",
+   "Mythic Dodge": "Rating 3 under The Elephant in the Room: EitR's Dodge also covers Mobility. The mythic feat works the same."
+  },
+  "dependent_keys": [
+   "mythic:Mythic Power Attack",
+   "mythic:Mythic Natural Spell",
+   "mythic:Mythic Shield Focus",
+   "mythic:Mythic Dodge"
+  ],
+  "dependent": [
+   "mythic:Mythic Power Attack",
+   "mythic:Mythic Natural Spell",
+   "mythic:Mythic Shield Focus",
+   "mythic:Mythic Dodge"
+  ],
+  "not_dependent": [
+   "The mythic rules, tiers and base mythic abilities",
+   "The Divine surge and every path ability",
+   "Universal path abilities",
+   "Mythic feats whose base feat EitR keeps unchanged",
+   "Base class ratings"
+  ]
+ },
+ "meta": {
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/mythic_hierophant/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "MathFinder 1e Mythic Hierophant Guide v1.1.pdf (v1.2: Bleed Holy Power counts 4 levels higher, not double dice; Enduring Blessing notes its tier-6 second pick; the Miracle Worker no longer takes the Extra Mythic Power feat twice; five shared mythic feat notes corrected)",
+  "lvl_label": "min_level and build path levels count tiers, not class levels"
+ }
+}

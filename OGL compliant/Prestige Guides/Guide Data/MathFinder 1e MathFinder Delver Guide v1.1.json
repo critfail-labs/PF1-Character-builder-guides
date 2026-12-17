@@ -1,0 +1,387 @@
+{
+ "guide": "MathFinder 1e MathFinder Delver Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "MathFinder Delver Guide (MF1)",
+ "classes": [
+  "MathFinder Delver"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Master Explorer": {
+   "rating": 4,
+   "note": "+ half class level on Disable Device and Perception; disarm complex traps in half the time; open locks as a standard action; take 10 on Disable Device and Stealth at any time; disarm magical traps.",
+   "page": 2,
+   "db": "Master Explorer (Ex)",
+   "ref": "classes/prestige.md:5974-6036",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Delver"
+  },
+  "feature:Left for Dead": {
+   "rating": 4,
+   "note": "At 5th, once a day, an attack or effect that would kill you leaves you at -1 hp, stable and seemingly dead.",
+   "page": 2,
+   "db": "Left for Dead (Su)",
+   "ref": "classes/prestige.md:5974-6036",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Delver"
+  },
+  "feature:Fortunate Soul": {
+   "rating": 3,
+   "note": "At 6th, reroll a save once a day (twice at 10th), before the result is known.",
+   "page": 2,
+   "db": "Fortunate Soul (Su)",
+   "ref": "classes/prestige.md:5974-6036",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Delver"
+  },
+  "feature:Vigilant Combatant": {
+   "rating": 3,
+   "note": "At 4th, + half class level on initiative.",
+   "page": 2,
+   "db": "Vigilant Combatant (Ex)",
+   "ref": "classes/prestige.md:5974-6036",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Delver"
+  },
+  "feature:Nick of Time": {
+   "rating": 3,
+   "note": "At 10th, once a day, take a standard action as an immediate action.",
+   "page": 2,
+   "db": "Nick of Time (Ex)",
+   "ref": "classes/prestige.md:5974-6036",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Delver"
+  },
+  "feature:True Seeing": {
+   "rating": 3,
+   "note": "At 9th, true seeing once a day.",
+   "page": 2,
+   "db": "True Seeing (Sp)",
+   "ref": "classes/prestige.md:5974-6036",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Delver"
+  },
+  "feature:Bardic Knowledge": {
+   "rating": 3,
+   "note": "As the bard's, stacking with other bardic knowledge levels.",
+   "page": 2,
+   "db": "Bardic Knowledge (Ex)",
+   "ref": "classes/prestige.md:5974-6036",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Delver"
+  },
+  "feature:Thrilling Escape": {
+   "rating": 2,
+   "note": "At 3rd, delay a trap you just triggered with a Disable Device check; 1/day, up to 3/day at 9th.",
+   "page": 2,
+   "db": "Thrilling Escape (Ex)",
+   "ref": "classes/prestige.md:5974-6036",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Delver"
+  },
+  "feature:Guardbreaker": {
+   "rating": 2,
+   "note": "At 3rd, your trap sense bonus works as a favored enemy bonus against constructs, oozes and undead.",
+   "page": 2,
+   "db": "Guardbreaker (Ex)",
+   "ref": "classes/prestige.md:5974-6036",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Delver"
+  },
+  "feature:Trap Sense": {
+   "rating": 2,
+   "note": "As the rogue's, stacking; +1 at 2nd, rising every 3 levels.",
+   "page": 2,
+   "db": "Trap Sense (Ex)",
+   "ref": "classes/prestige.md:5974-6036",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Delver"
+  },
+  "feature:Surefooted": {
+   "rating": 2,
+   "note": "At 2nd, move through nonmagical difficult terrain at normal speed.",
+   "page": 2,
+   "db": "Surefooted (Ex)",
+   "ref": "classes/prestige.md:5974-6036",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Delver"
+  },
+  "feature:Resourceful Disabler": {
+   "rating": 1,
+   "note": "At 4th, Disable Device without tools at no penalty.",
+   "page": 2,
+   "db": "Resourceful Disabler (Ex)",
+   "ref": "classes/prestige.md:5974-6036",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Delver"
+  },
+  "feeder:Rogue": {
+   "rating": 4,
+   "note": "Every entry skill but Knowledge (history) fits and trap features stack; sneak attack and talents stall.",
+   "page": 2,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "feeder:Investigator": {
+   "rating": 3,
+   "note": "Skills fit; inspiration and studied combat stall.",
+   "page": 2,
+   "db": "Investigator",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Investigator"
+  },
+  "feeder:Bard": {
+   "rating": 3,
+   "note": "Bardic knowledge stacks; casting stalls ten levels.",
+   "page": 3,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Ranger": {
+   "rating": 2,
+   "note": "Guardbreaker stacks with favored enemy, but key skills are cross-class.",
+   "page": 3,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Tomb raider",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Rogue",
+     10
+    ],
+    [
+     "MathFinder Delver",
+     10
+    ]
+   ],
+   "summary": "A human rogue 5 with a rapier who enters at 6th, takes all ten delver levels for trap mastery and survival, and finishes as a rogue."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Tomb raider",
+   "rating": 3,
+   "pitch": "A human rogue 5 with a rapier who enters at 6th, takes all ten delver levels for trap mastery and survival, and finishes as a rogue.",
+   "online": "Online at 6th (master explorer); thrilling escape at 8th; vigilant combatant at 9th; left for dead at 10th; fortunate soul at 11th; true seeing at 14th.",
+   "round": "Scout and disarm traps; in combat, flank for the rogue's sneak attack; reroll a failed save with fortunate soul.",
+   "tags": [
+    "skills",
+    "skirmisher"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 18 (16 + 2), Con 14, Int 14, Wis 13, Cha 12."
+    },
+    {
+     "what": "Classes",
+     "text": "Rogue 5, MathFinder Delver 10, rogue 5."
+    },
+    {
+     "what": "Find",
+     "text": "An ancient relic, such as an ioun stone, verified at a lodge."
+    }
+   ],
+   "multiclass": "Rogue to 5, all ten delver levels, then rogue.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rogue 1: Weapon Finesse, Improved Initiative (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Rogue 3: Weapon Focus (rapier)."
+    },
+    {
+     "lvl": 5,
+     "text": "Rogue 5: Dodge. 5 ranks each in Acrobatics and Perception, 4 each in Disable Device and Knowledge (history)."
+    },
+    {
+     "lvl": 6,
+     "text": "MathFinder Delver 1: bardic knowledge, master explorer."
+    },
+    {
+     "lvl": 7,
+     "text": "MathFinder Delver 2: Mobility. Surefooted, trap sense."
+    },
+    {
+     "lvl": 8,
+     "text": "MathFinder Delver 3: thrilling escape, guardbreaker."
+    },
+    {
+     "lvl": 9,
+     "text": "MathFinder Delver 4: Combat Reflexes. Resourceful disabler, vigilant combatant."
+    },
+    {
+     "lvl": 10,
+     "text": "MathFinder Delver 5: left for dead."
+    },
+    {
+     "lvl": 11,
+     "text": "MathFinder Delver 6: Iron Will. Fortunate soul."
+    },
+    {
+     "lvl": 13,
+     "text": "MathFinder Delver 8: Improved Critical (rapier)."
+    },
+    {
+     "lvl": 14,
+     "text": "MathFinder Delver 9: true seeing."
+    },
+    {
+     "lvl": 15,
+     "text": "MathFinder Delver 10: Toughness. Nick of time."
+    },
+    {
+     "lvl": 17,
+     "text": "Rogue 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 19,
+     "text": "Rogue 9: Great Fortitude."
+    }
+   ],
+   "items": [
+    {
+     "item": "Masterwork thieves' tools",
+     "why": "Disable Device."
+    },
+    {
+     "item": "+1 agile rapier",
+     "why": "Dex to damage."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves, with fortunate soul as a backup."
+    }
+   ],
+   "weak_points": [
+    "Sneak attack and rogue talents stall for ten levels.",
+    "Few combat features of its own.",
+    "Most features need traps and tombs to shine."
+   ],
+   "eitr": "Under EitR, Weapon Finesse is removed (the rapier uses Dex to hit anyway) and Mobility merges into Dodge, so the 1st- and 7th-level picks go to other feats.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Rogue",
+     10
+    ],
+    [
+     "MathFinder Delver",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "The historical find",
+   "text": "Entry needs a significant relic, verified at a MathFinder Lodge. Agree with your GM what counts and when your character can present it.",
+   "entries": [
+    "Tomb raider"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Tomb raider"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Tomb raider"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Rogue 5": 6,
+    "Bard 5": 6,
+    "Investigator 5": 6,
+    "Ranger 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_pathfinder_delver/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: Knowledge (history) is not a rogue class skill, so not every entry skill fits a rogue)"
+ }
+}

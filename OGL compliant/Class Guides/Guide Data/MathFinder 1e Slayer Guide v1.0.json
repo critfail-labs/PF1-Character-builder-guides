@@ -1,0 +1,5677 @@
+{
+ "guide": "MathFinder 1e Slayer Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Slayer Guide (MF1)",
+ "classes": [
+  "Slayer"
+ ],
+ "covers": [
+  "Every class feature and capstone",
+  "Studied target and sneak attack",
+  "All slayer talents, rated",
+  "The rogue talents and ranger combat styles a slayer can take",
+  "All 26 archetypes",
+  "Feats by role; feat plans to 20th",
+  "Multiclassing and prestige classes",
+  "Fourteen Build Paths",
+  "The Elephant in the Room (THIRD-PARTY)",
+  "Gambit house rules"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "How to Use This Tome": 3,
+  "The Slayer at a Glance": 4,
+  "Ability Scores, Races and Traits": 6,
+  "Class Features and Capstones": 8,
+  "Studied Target and Sneak Attack": 10,
+  "Slayer Talents": 11,
+  "Rogue Talents for Slayers": 13,
+  "Ranger Combat Styles": 15,
+  "Archetypes": 16,
+  "Feats": 18,
+  "Multiclassing and Prestige Classes": 22,
+  "Gear and Magic Items": 23,
+  "Build Paths": 25,
+  "Official FAQs Every Slayer Needs": 40,
+  "Traps and Common Misreadings": 41,
+  "Gambit House Rules for a Slayer": 42,
+  "The Elephant in the Room": 43,
+  "Ask Your GM": 46,
+  "Sources and Method": 47,
+  "Index": 48
+ },
+ "ratings": {
+  "role:Two-handed striker": {
+   "rating": 5,
+   "note": "Power Attack, a greatsword and the studied target bonus on every hit; Dazzling Display and Shatter Defenses make shaken foes flat-footed for sneak attacks. The default slayer.",
+   "page": 4
+  },
+  "role:Archer": {
+   "rating": 5,
+   "note": "The archery combat style gives Rapid Shot and Manyshot without prerequisites; Deadly Range stretches sneak attack past 30 ft. The Sniper archetype costs almost nothing.",
+   "page": 4
+  },
+  "role:Feinting fencer": {
+   "rating": 4,
+   "note": "The deceptive combat style gives Improved Feint and Greater Feint without Combat Expertise or Int 13: sneak attacks without a flank.",
+   "page": 4
+  },
+  "role:Two-weapon fighter": {
+   "rating": 4,
+   "note": "The two-weapon combat style gives the whole chain without its Dex prerequisites; every off-hand hit adds sneak attack.",
+   "page": 4
+  },
+  "role:Assassin": {
+   "rating": 4,
+   "note": "Stealth, invisibility and the assassinate talent: one sneak attack that can kill outright.",
+   "page": 4
+  },
+  "role:Battlefield controller": {
+   "rating": 3,
+   "note": "Trip and dirty trick through talents (unbalancing trick, the bounty hunter), slowing strike on every sneak attack.",
+   "page": 4
+  },
+  "role:Scout and face": {
+   "rating": 3,
+   "note": "6 + Int skills with Perception, Stealth, Survival, Bluff and Intimidate; studied target adds to them against one creature.",
+   "page": 4
+  },
+  "race:Human": {
+   "rating": 5,
+   "note": "A bonus feat and a flexible +2. Favored class: 1/6 of a slayer talent, so three more talents by 18th.",
+   "page": 6,
+   "db": "Human",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Human",
+   "abilities": "+2 any"
+  },
+  "race:Half-Orc": {
+   "rating": 4,
+   "note": "A flexible +2. Favored class: +1/3 on critical confirmation with sneak attacks (max +5).",
+   "page": 6,
+   "db": "Half-Orc",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Half-Orc",
+   "abilities": "+2 any"
+  },
+  "race:Half-Elf": {
+   "rating": 4,
+   "note": "A flexible +2. Favored class: +1/2 on Bluff to feint and Diplomacy to gather information: a fencer's pick.",
+   "page": 6,
+   "db": "Half-Elf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Half-Elf",
+   "abilities": "+2 any"
+  },
+  "race:Catfolk": {
+   "rating": 4,
+   "note": "Dex. Favored class: +1/3 damage on each sneak attack, after the dice.",
+   "page": 6,
+   "db": "Catfolk",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Catfolk",
+   "abilities": "+2 Dex, +2 Cha, –2 Wis"
+  },
+  "race:Halfling": {
+   "rating": 4,
+   "note": "Small, Dex. Favored class: +1/4 dodge AC against your studied target.",
+   "page": 6,
+   "db": "Halfling",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Halfling",
+   "abilities": "+2 Dex, +2 Cha, –2 Str"
+  },
+  "race:Elf": {
+   "rating": 3,
+   "note": "Dex and Int. Favored class: +1/4 studied target bonus on Perception and Survival (and Stealth from 7th).",
+   "page": 6,
+   "db": "Elf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Elf",
+   "abilities": "+2 Dex, +2 Int, –2 Con"
+  },
+  "race:Gnome": {
+   "rating": 3,
+   "note": "Small, Con. Favored class: 1/6 of a slayer talent.",
+   "page": 6,
+   "db": "Gnome",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Gnome",
+   "abilities": "+2 Con, +2 Cha, –2 Str"
+  },
+  "race:Nagaji": {
+   "rating": 3,
+   "note": "Str and Cha. Favored class: 1/6 of a slayer talent. An Intimidate slayer.",
+   "page": 6,
+   "db": "Nagaji",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Nagaji",
+   "abilities": "+2 Str, +2 Cha, –2 Int"
+  },
+  "race:Fetchling": {
+   "rating": 3,
+   "note": "Dex. Favored class: +1/4 dodge AC against your studied target.",
+   "page": 6,
+   "db": "Fetchling",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Fetchling",
+   "abilities": "+2 Dex, +2 Cha, –2 Wis"
+  },
+  "race:Wayang": {
+   "rating": 3,
+   "note": "Dex and Int. Favored class: +1/4 studied target bonus on Bluff and Perception (and Stealth from 7th).",
+   "page": 6,
+   "db": "Wayang",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Wayang",
+   "abilities": "+2 Dex, +2 Int, –2 Wis"
+  },
+  "race:Wyrwood": {
+   "rating": 3,
+   "note": "Dex and Int. Favored class: 1/6 of a slayer talent.",
+   "page": 7,
+   "db": "Wyrwood",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Wyrwood",
+   "abilities": "+2 Dex, +2 Int, –2 Cha"
+  },
+  "race:Tengu": {
+   "rating": 3,
+   "note": "Dex and Wis. Favored class: +1/4 on Disguise, Knowledge (local) and Perception.",
+   "page": 7,
+   "db": "Tengu",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Tengu",
+   "abilities": "+2 Dex, +2 Wis, –2 Con"
+  },
+  "race:Dwarf": {
+   "rating": 2,
+   "note": "Con and Wis. Favored class: Knowledge (dungeoneering) and underground Survival only: take hit points.",
+   "page": 7,
+   "db": "Dwarf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Dwarf",
+   "abilities": "+2 Con, +2 Wis, –2 Cha"
+  },
+  "race:Strix": {
+   "rating": 2,
+   "note": "Dex. Favored class: +1/4 studied target bonus on Perception and Survival (and Stealth from 7th).",
+   "page": 7,
+   "db": "Strix",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Strix",
+   "abilities": "+2 Dex, –2 Cha"
+  },
+  "race:Kitsune": {
+   "rating": 2,
+   "note": "Dex. Favored class: 1/6 of a Magical Tail feat.",
+   "page": 7,
+   "db": "Kitsune",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Kitsune",
+   "abilities": "+2 Dex, +2 Cha, –2 Str"
+  },
+  "race:Grippli": {
+   "rating": 2,
+   "note": "Small, Dex and Wis. Favored class: +1/3 damage with bone weapons (max +4).",
+   "page": 7,
+   "db": "Grippli",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Grippli",
+   "abilities": "+2 Dex, +2 Wis, –2 Str"
+  },
+  "trait:Reactionary": {
+   "rating": 4,
+   "note": "+2 initiative: more first-round sneak attacks.",
+   "page": 7,
+   "db": "Reactionary",
+   "ref": "traits/basic-combat.md:1466-1481",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Reactionary"
+  },
+  "trait:Indomitable Faith": {
+   "rating": 4,
+   "note": "+1 Will, your bad save.",
+   "page": 7,
+   "db": "Indomitable Faith",
+   "ref": "traits/basic-faith.md:762-780",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Indomitable%20Faith"
+  },
+  "trait:Dirty Fighter": {
+   "rating": 3,
+   "note": "+1 damage when you hit a foe you flank. You flank a lot.",
+   "page": 7,
+   "db": "Dirty Fighter",
+   "ref": "traits/basic-combat.md:601-624",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Dirty%20Fighter"
+  },
+  "trait:Killer": {
+   "rating": 3,
+   "note": "Extra damage equal to the weapon's critical multiplier on a critical hit.",
+   "page": 7,
+   "db": "Killer",
+   "ref": "traits/basic-combat.md:1127-1147",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Killer"
+  },
+  "trait:Deft Dodger": {
+   "rating": 3,
+   "note": "+1 Reflex.",
+   "page": 7,
+   "db": "Deft Dodger",
+   "ref": "traits/basic-combat.md:542-555",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Deft%20Dodger"
+  },
+  "trait:Heirloom Weapon": {
+   "rating": 3,
+   "note": "A small bonus with one weapon.",
+   "page": 7,
+   "db": "Heirloom Weapon",
+   "ref": "traits/equipment.md:45-53",
+   "source": "Adventurer's Armory",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Heirloom%20Weapon"
+  },
+  "trait:Armor Expert": {
+   "rating": 3,
+   "note": "–1 armor check penalty: useful in medium or (armored marauder) heavy armor.",
+   "page": 7,
+   "db": "Armor Expert",
+   "ref": "traits/basic-combat.md:102-121",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Armor%20Expert"
+  },
+  "trait:Bully": {
+   "rating": 3,
+   "note": "+1 Intimidate, and Intimidate is a class skill (it already is for you). Only for the bonus.",
+   "page": 7,
+   "db": "Bully",
+   "ref": "traits/basic-social.md:276-291",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Bully"
+  },
+  "trait:Fate's Favored": {
+   "rating": 2,
+   "note": "+1 to every luck bonus. A slayer has few.",
+   "page": 7,
+   "db": "Fate's Favored",
+   "ref": "traits/basic-faith.md:588-598",
+   "source": "UCam",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Fate%27s%20Favored"
+  },
+  "feature:Studied target": {
+   "rating": 5,
+   "note": "A move action (move or swift from 7th) gives +1 on attacks and damage and on Bluff, Knowledge, Perception, Sense Motive and Survival against one foe you can see, and +1 to your slayer DCs against it. +1 more at 5th, 10th, 15th and 20th, each with one more target at a time. After a sneak attack you may study that foe as an immediate action.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feature:Slayer talents": {
+   "rating": 5,
+   "note": "A talent at 2nd and every even level: the slayer list, the listed rogue talents, or a ranger combat style feat. See chapter 5.",
+   "page": 8,
+   "min_level": 2,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feature:Sneak attack": {
+   "rating": 4,
+   "note": "+1d6 at 3rd and every three levels (6d6 at 18th) when you flank the foe or it is denied its Dex bonus. Ranged only within 30 ft. Not against concealment. See chapter 4.",
+   "page": 8,
+   "min_level": 3,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feature:Advanced talents": {
+   "rating": 4,
+   "note": "From 10th, an advanced talent may replace a talent: assassinate, slayer camouflage, woodland stride, or a rogue advanced talent.",
+   "page": 8,
+   "min_level": 10,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feature:Quarry": {
+   "rating": 4,
+   "note": "A standard action marks one studied target: +2 insight on attacks and every critical threat against it is confirmed. One quarry at a time.",
+   "page": 8,
+   "min_level": 14,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feature:Improved quarry": {
+   "rating": 4,
+   "note": "Quarry is a free action, +4 insight, and a new quarry 10 minutes after the last dies.",
+   "page": 8,
+   "min_level": 19,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feature:Stalker": {
+   "rating": 3,
+   "note": "Your studied target bonus also applies to Disguise, Intimidate and Stealth against the foe.",
+   "page": 8,
+   "min_level": 7,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feature:Slayer's advance": {
+   "rating": 3,
+   "note": "Once a day (twice from 17th), a move action moves you twice your speed, with Stealth at –10.",
+   "page": 8,
+   "min_level": 13,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feature:Track and swift tracker": {
+   "rating": 3,
+   "note": "+1/2 level on Survival to follow tracks; at 11th, track at full speed with no penalty (double speed at –10).",
+   "page": 8,
+   "min_level": 1,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feature:Weapon and armor proficiency": {
+   "rating": 3,
+   "note": "Simple and martial weapons, light and medium armor, shields (not tower shields).",
+   "page": 8,
+   "min_level": 1,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "capstone:Master slayer": {
+   "rating": 4,
+   "note": "The slayer's own capstone. A standard action: one attack on a studied target at full bonus that can kill, knock out for 1d4 hours or paralyze for 2d6 rounds (Fort DC 10 + 1/2 level + Int). Once a day per target.",
+   "page": 9,
+   "min_level": 20
+  },
+  "capstone:Against the Odds": {
+   "rating": 4,
+   "note": "When you study a foe, you study up to two more with the same action.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Slayer",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:The Right Spot": {
+   "rating": 4,
+   "note": "Once a round, sneak attack on an attack even if the foe isn't flanked or denied Dex. Not against immune creatures.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Slayer",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Perfect Body, Flawless Mind": {
+   "rating": 4,
+   "note": "+8 to ability scores, split as you like.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Slayer",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Won't Stay Dead": {
+   "rating": 3,
+   "note": "Once a week you survive being killed or removed from play. GM-driven.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Slayer",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:With This Sword": {
+   "rating": 3,
+   "note": "One item becomes a minor artifact with 100,000 gp of new powers, chosen with the GM.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Slayer",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:The Boss": {
+   "rating": 2,
+   "note": "Leadership with ten times the followers.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Slayer",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer",
+   "ask_your_gm": [
+    10
+   ],
+   "src": "Chronicle of Legends"
+  },
+  "tactic:Flanking": {
+   "rating": 5,
+   "note": "You and an ally threaten the foe from opposite sides. The default; every melee path is built around it.",
+   "page": 10
+  },
+  "tactic:First round (flat-footed)": {
+   "rating": 5,
+   "note": "Foes who haven't acted are flat-footed: every hit is a sneak attack, and the first one lets you study that foe at once. Improved Initiative and Reactionary make it happen most fights.",
+   "page": 10
+  },
+  "tactic:Shaken + Shatter Defenses": {
+   "rating": 4,
+   "note": "Demoralize (or hit with Enforcer or Dazzling Display); Shatter Defenses then makes the shaken foe flat-footed to your attacks. A Strength slayer's best solo trick.",
+   "page": 10
+  },
+  "tactic:Greater Feint": {
+   "rating": 4,
+   "note": "A greater-feinted foe is denied Dex against all melee attacks until your next turn (official FAQ). The deceptive combat style gives it at 6th.",
+   "page": 10
+  },
+  "tactic:Invisibility": {
+   "rating": 4,
+   "note": "A foe that can't see you is denied Dex. The stygian slayer casts it; a Ring of Invisibility works for anyone. It ends when you attack.",
+   "page": 10
+  },
+  "tactic:Feint (move action)": {
+   "rating": 3,
+   "note": "Improved Feint: one denied-Dex attack per feint. Works anywhere, against anything that can be fooled.",
+   "page": 10
+  },
+  "tactic:Stealth and sniping": {
+   "rating": 3,
+   "note": "Attack from hiding: the foe is flat-footed. Sniping costs –20 on Stealth (–10 with stealthy sniper).",
+   "page": 10
+  },
+  "tactic:Blinded, stunned, pinned or helpless foes": {
+   "rating": 3,
+   "note": "All are denied Dex. A bounty hunter's dirty trick or an ally's spell feeds you.",
+   "page": 10
+  },
+  "tactic:Unwitting Ally": {
+   "rating": 3,
+   "note": "A rogue talent: a swift action makes an enemy count as your ally for flanking.",
+   "page": 10
+  },
+  "tactic:Hunter's Surprise": {
+   "rating": 2,
+   "note": "An advanced talent: once a day, one adjacent foe takes sneak attack on every attack until your next turn.",
+   "page": 10
+  },
+  "talent:Ranger Combat Style": {
+   "rating": 5,
+   "note": "One combat feat from a ranger combat style's first list, with no prerequisites. Again at 6th for the 6th-level list, and at 10th for the 10th-level list. The way a slayer gets Rapid Shot, Improved Feint, Two-Weapon Fighting and their follow-ups early. See chapter 7.",
+   "page": 11,
+   "min_level": 2,
+   "db": "Ranger Combat Style (Ex)",
+   "ref": "classes/slayer-talents.md:239-245",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx",
+   "ask_your_gm": [
+    3
+   ]
+  },
+  "talent:Rogue Talent": {
+   "rating": 5,
+   "note": "One rogue talent from the slayer's list (weapon training, combat trick, bleeding attack, surprise attack and others), using slayer level as rogue level. Take it as often as you like. See chapter 6.",
+   "page": 11,
+   "min_level": 2,
+   "db": "Rogue Talent",
+   "ref": "classes/slayer-talents.md:289-295",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Assassinate": {
+   "rating": 5,
+   "note": "Advanced. Study a foe for 1 round (standard action); next round, a sneak attack on it while it is denied Dex and doesn't know you are an enemy can kill it (Fort DC 10 + 1/2 level + Int). Then it is immune for 24 hours.",
+   "page": 11,
+   "min_level": 10,
+   "db": "Assassinate (Ex)",
+   "ref": "classes/slayer-talents.md:37-43",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Rogue and Ninja Advanced Talents": {
+   "rating": 4,
+   "note": "Advanced. One of opportunist, evasion, hunter's surprise, knock-out blow, deadly sneak, stealthy sniper, master of disguise or a feat. Take it again for another.",
+   "page": 11,
+   "min_level": 10,
+   "db": "Rogue and Ninja Advanced Talents",
+   "ref": "classes/slayer-talents.md:279-285",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Slowing Strike": {
+   "rating": 4,
+   "note": "* A sneak attack halves the foe's speed for 1d4 rounds (Fort negates). A flying foe loses a step of maneuverability and may fall. Keeps foes in your flank.",
+   "page": 11,
+   "min_level": 2,
+   "db": "Slowing Strike* (Ex)",
+   "ref": "classes/slayer-talents.md:329-335",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Deadly Range": {
+   "rating": 4,
+   "note": "+10 ft. on the range for ranged sneak attacks; take it again and it stacks. An archer takes it two to four times. 4th level.",
+   "page": 11,
+   "min_level": 4,
+   "db": "Deadly Range (Ex)",
+   "ref": "classes/slayer-talents.md:77-83",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Marksman's Shot": {
+   "rating": 4,
+   "note": "An attack action: one ranged attack on your studied target; if it is a sneak attack, roll double the sneak attack dice. The sniper's big shot.",
+   "page": 11,
+   "min_level": 10,
+   "db": "Marksman’s Shot (Ex)",
+   "ref": "classes/slayer-talents.md:187-193",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx",
+   "ask_your_gm": [
+    4
+   ]
+  },
+  "talent:Studied Ally": {
+   "rating": 3,
+   "note": "Study an ally instead of a foe: your studied target bonus on aid another for its attacks, AC or skills. Counts against your targets.",
+   "page": 11,
+   "min_level": 2,
+   "db": "Studied Ally (Ex)",
+   "ref": "classes/slayer-talents.md:349-355",
+   "source": "Advanced Class Origins",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Swallow Reversal": {
+   "rating": 3,
+   "note": "An attack action: one melee attack on your studied target, rolling twice and taking the better. Once a day per target.",
+   "page": 11,
+   "min_level": 10,
+   "db": "Swallow Reversal (Ex)",
+   "ref": "classes/slayer-talents.md:379-385",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx",
+   "ask_your_gm": [
+    4
+   ]
+  },
+  "talent:Unbalancing Trick": {
+   "rating": 3,
+   "note": "Improved Trip as a bonus feat without prerequisites; from 6th you count as meeting the prerequisites of Greater Trip.",
+   "page": 11,
+   "min_level": 2,
+   "db": "Unbalancing Trick (Ex)",
+   "ref": "classes/slayer-talents.md:409-415",
+   "source": "Elemental Master's Handbook",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Improved Trip is folded into Deft Maneuvers. Agree what this talent grants (Deft Maneuvers is the natural swap). ASK YOUR GM.",
+    "page": 43
+   },
+   "ask_your_gm": [
+    11
+   ]
+  },
+  "talent:Armored Marauder": {
+   "rating": 3,
+   "note": "Heavy armor proficiency, and –1 armor check penalty in heavy armor per 6 levels.",
+   "page": 11,
+   "min_level": 2,
+   "db": "Armored Marauder (Ex)",
+   "ref": "classes/slayer-talents.md:17-23",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx",
+   "ask_your_gm": [
+    4
+   ]
+  },
+  "talent:Armored Swiftness": {
+   "rating": 3,
+   "note": "Full speed in heavy armor, and +1 max Dex in heavy armor per 6 levels. Needs armored marauder.",
+   "page": 11,
+   "min_level": 2,
+   "db": "Armored Swiftness (Ex)",
+   "ref": "classes/slayer-talents.md:27-33",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx",
+   "ask_your_gm": [
+    4
+   ]
+  },
+  "talent:Trapfinding": {
+   "rating": 3,
+   "note": "Disable Device as a class skill, trapfinding and trap sense as a rogue of your level. The slayer's answer to traps.",
+   "page": 11,
+   "min_level": 2,
+   "db": "Trapfinding",
+   "ref": "classes/slayer-talents.md:399-405",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Jaguar's Grace": {
+   "rating": 3,
+   "note": "No –4 for dealing nonlethal damage with a lethal weapon, and nonlethal sneak attack with it. 4th level.",
+   "page": 11,
+   "min_level": 4,
+   "db": "Jaguar's Grace (Ex)",
+   "ref": "classes/slayer-talents.md:157-163",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "EitR already removes the –4 penalty (you can't confirm critical hits instead), so this only adds nonlethal sneak attack.",
+    "page": 43
+   }
+  },
+  "talent:Jaguar's Pounce": {
+   "rating": 3,
+   "note": "When you deal sneak attack, an immediate-action disarm or trip against the foe as if flat-footed, without provoking. Needs jaguar's grace.",
+   "page": 11,
+   "min_level": 4,
+   "db": "Jaguar's Pounce (Ex)",
+   "ref": "classes/slayer-talents.md:167-173",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Foil Scrutiny": {
+   "rating": 3,
+   "note": "+2 on Bluff and Disguise, and on Will saves against mind-reading.",
+   "page": 11,
+   "min_level": 2,
+   "db": "Foil Scrutiny",
+   "ref": "classes/slayer-talents.md:127-133",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Poison Use": {
+   "rating": 3,
+   "note": "You never poison yourself when applying poison. The step to focused poison and toxin training.",
+   "page": 12,
+   "min_level": 2,
+   "db": "Poison Use (Ex)",
+   "ref": "classes/slayer-talents.md:229-235",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Slayer Camouflage": {
+   "rating": 3,
+   "note": "Advanced. Stealth in your favored terrains without cover or concealment. Needs terrain mastery.",
+   "page": 12,
+   "min_level": 10,
+   "db": "Slayer Camouflage (Ex)",
+   "ref": "classes/slayer-talents.md:319-325",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Jaguar's Protection": {
+   "rating": 2,
+   "note": "A sneak attack makes the foe take –2 on attacks against anyone but you for 1 minute. Needs jaguar's pounce.",
+   "page": 12,
+   "min_level": 4,
+   "db": "Jaguar's Protection (Ex)",
+   "ref": "classes/slayer-talents.md:177-183",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Blood Reader": {
+   "rating": 2,
+   "note": "You know exactly how many hit points your living studied target has left.",
+   "page": 12,
+   "min_level": 2,
+   "db": "Blood Reader (Ex)",
+   "ref": "classes/slayer-talents.md:47-53",
+   "source": "Advanced Class Origins",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Sticks and Stones": {
+   "rating": 2,
+   "note": "Catch Off-Guard as a bonus feat.",
+   "page": 12,
+   "min_level": 2,
+   "db": "Sticks and Stones (Ex)",
+   "ref": "classes/slayer-talents.md:339-345",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Catch Off-Guard now includes Throw Anything but needs Unarmed Combatant and Dex 13. ASK YOUR GM whether the talent waives them.",
+    "page": 43
+   },
+   "ask_your_gm": [
+    11
+   ]
+  },
+  "talent:Woodland Stride": {
+   "rating": 2,
+   "note": "Advanced. Move through natural undergrowth at full speed without harm.",
+   "page": 12,
+   "min_level": 10,
+   "db": "Woodland Stride (Ex)",
+   "ref": "classes/slayer-talents.md:419-425",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Reaping Stalker": {
+   "rating": 2,
+   "note": "A sickle or scythe deals damage as one size larger and threatens one more number. A scythe build only.",
+   "page": 12,
+   "min_level": 2,
+   "db": "Reaping Stalker (Ex)",
+   "ref": "classes/slayer-talents.md:249-255",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx",
+   "ask_your_gm": [
+    4
+   ]
+  },
+  "talent:Focused Poison": {
+   "rating": 2,
+   "note": "Give up extra studied targets to raise the DC of poisons on your studied target by 1 each. Needs poison use, 6th level.",
+   "page": 12,
+   "min_level": 6,
+   "db": "Focused Poison (Ex)",
+   "ref": "classes/slayer-talents.md:117-123",
+   "source": "Potions and Poisons",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Toxin Training": {
+   "rating": 2,
+   "note": "+4 on saves against poisons that damage one ability score; take again for another. Needs poison use, 4th level.",
+   "page": 12,
+   "min_level": 4,
+   "db": "Toxin Training (Ex)",
+   "ref": "classes/slayer-talents.md:389-395",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Castling": {
+   "rating": 2,
+   "note": "Soft cover from creatures your size or larger counts as cover (no Stealth from it).",
+   "page": 12,
+   "min_level": 2,
+   "db": "Castling (Ex)",
+   "ref": "classes/slayer-talents.md:57-63",
+   "source": "Elemental Master's Handbook",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Sunlight Strike": {
+   "rating": 2,
+   "note": "A swift action dazzles an adjacent foe for 1 round in bright light.",
+   "page": 12,
+   "min_level": 2,
+   "db": "Sunlight Strike (Ex)",
+   "ref": "classes/slayer-talents.md:359-365",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Aligned Sneak Attack": {
+   "rating": 2,
+   "note": "Sneak attack lowers alignment-based damage reduction by the number of sneak attack dice until your turn ends.",
+   "page": 12,
+   "min_level": 2,
+   "db": "Aligned Sneak Attack (Su)",
+   "ref": "classes/slayer-talents.md:7-13",
+   "source": "Distant Realms",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Sever Alignment": {
+   "rating": 2,
+   "note": "* Trade sneak attack for a Fort save that strips aligned DR, aligned regeneration and alignment spells for rounds. Needs aligned sneak attack.",
+   "page": 12,
+   "min_level": 2,
+   "db": "Sever Alignment* (Su)",
+   "ref": "classes/slayer-talents.md:309-315",
+   "source": "Distant Realms",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:One of Those Faces": {
+   "rating": 2,
+   "note": "Disguise self as a spell-like ability for 10 minutes a level a day, if you have one of the listed traits.",
+   "page": 12,
+   "min_level": 2,
+   "db": "One of Those Faces (Sp)",
+   "ref": "classes/slayer-talents.md:217-225",
+   "source": "Spymaster's Handbook",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Scrying Familiarity": {
+   "rating": 2,
+   "note": "Roll twice on saves and Perception against scrying.",
+   "page": 12,
+   "min_level": 2,
+   "db": "Scrying Familiarity (Ex)",
+   "ref": "classes/slayer-talents.md:299-305",
+   "source": "Spymaster's Handbook",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Redirect Poison": {
+   "rating": 2,
+   "note": "When a poisoned manufactured weapon misses you, an immediate-action attack redirects the poison to another creature.",
+   "page": 12,
+   "min_level": 2,
+   "db": "Redirect Poison (Ex)",
+   "ref": "classes/slayer-talents.md:269-275",
+   "source": "Potions and Poisons",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Sure Footing": {
+   "rating": 1,
+   "note": "+5 Acrobatics on narrow or uneven ground.",
+   "page": 12,
+   "min_level": 2,
+   "db": "Sure Footing (Ex)",
+   "ref": "classes/slayer-talents.md:369-375",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Fortified Position": {
+   "rating": 1,
+   "note": "Your cover bonus on Reflex also applies to Fortitude.",
+   "page": 12,
+   "min_level": 2,
+   "db": "Fortified Position (Ex)",
+   "ref": "classes/slayer-talents.md:137-143",
+   "source": "Elemental Master's Handbook",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Extra Earthcraft": {
+   "rating": 1,
+   "note": "Two more earthcraft points a day. Only for a class or archetype with earthcraft.",
+   "page": 12,
+   "min_level": 2,
+   "db": "Extra Earthcraft",
+   "ref": "classes/slayer-talents.md:107-113",
+   "source": "Elemental Master's Handbook",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "talent:Catfolk Rogue Talent": {
+   "rating": 1,
+   "note": "Catfolk only: one of four catfolk rogue talents (deadly scratch, graceful faller, nimble climber, vicious claws).",
+   "page": 12,
+   "min_level": 2,
+   "db": "Catfolk Rogue Talent",
+   "ref": "classes/slayer-talents.md:67-73",
+   "source": "Dirty Tactics Toolbox",
+   "aon": "https://www.aonprd.com/SlayerTalents.aspx"
+  },
+  "rtalent:Weapon Training": {
+   "rating": 5,
+   "note": "Weapon Focus as a bonus feat. The opener for Dazzling Display and Shatter Defenses.",
+   "page": 13,
+   "min_level": 2,
+   "db": "Weapon Training",
+   "ref": "classes/rogue-talents.md:2176-2182",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "EitR Weapon Focus covers a whole fighter weapon group.",
+    "page": 43
+   }
+  },
+  "rtalent:Combat Trick": {
+   "rating": 4,
+   "note": "A bonus combat feat; you must meet its prerequisites.",
+   "page": 13,
+   "min_level": 2,
+   "db": "Combat Trick",
+   "ref": "classes/rogue-talents.md:310-316",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Bleeding Attack": {
+   "rating": 4,
+   "note": "* A sneak attack adds 1 bleed a round per sneak attack die, until healed.",
+   "page": 13,
+   "min_level": 2,
+   "db": "Bleeding Attack (Ex)",
+   "ref": "classes/rogue-talents.md:160-166",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Surprise Attack": {
+   "rating": 4,
+   "note": "Foes are flat-footed to you all surprise round, even after they act.",
+   "page": 13,
+   "min_level": 2,
+   "db": "Surprise Attack (Ex)",
+   "ref": "classes/rogue-talents.md:1972-1978",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Powerful Sneak": {
+   "rating": 3,
+   "note": "On a full attack, take –2 on all attacks to treat 1s on sneak attack dice as 2s.",
+   "page": 13,
+   "min_level": 2,
+   "db": "Powerful Sneak (Ex)",
+   "ref": "classes/rogue-talents.md:1410-1416",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Finesse Rogue": {
+   "rating": 3,
+   "note": "Weapon Finesse as a bonus feat. A fencer's first talent.",
+   "page": 13,
+   "min_level": 2,
+   "db": "Finesse Rogue",
+   "ref": "classes/rogue-talents.md:730-736",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Weapon Finesse is removed and finesse weapons use Dex to hit anyway, so this talent does nothing.",
+    "page": 43
+   }
+  },
+  "rtalent:Unwitting Ally": {
+   "rating": 3,
+   "note": "A swift action and a Bluff check make an enemy count as your ally for flanking until your next turn.",
+   "page": 13,
+   "min_level": 2,
+   "db": "Unwitting Ally (Ex)",
+   "ref": "classes/rogue-talents.md:2136-2142",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Fast Stealth": {
+   "rating": 3,
+   "note": "Stealth at full speed without penalty.",
+   "page": 13,
+   "min_level": 2,
+   "db": "Fast Stealth (Ex)",
+   "ref": "classes/rogue-talents.md:680-686",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Camouflage": {
+   "rating": 3,
+   "note": "Once a day, 1 minute of work gives +4 on Stealth in matching terrain for the day.",
+   "page": 13,
+   "min_level": 2,
+   "db": "Camouflage (Ex)",
+   "ref": "classes/rogue-talents.md:200-206",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Sniper's Eye": {
+   "rating": 3,
+   "note": "Ranged sneak attacks against foes within 30 ft. with concealment (not total).",
+   "page": 13,
+   "min_level": 2,
+   "db": "Sniper’s Eye (Ex)",
+   "ref": "classes/rogue-talents.md:1838-1844",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Snap Shot": {
+   "rating": 3,
+   "note": "You act at initiative 20 in a surprise round, with an attack action using a ranged weapon.",
+   "page": 13,
+   "min_level": 2,
+   "db": "Snap Shot (Ex)",
+   "ref": "classes/rogue-talents.md:1808-1814",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Slow Reactions": {
+   "rating": 3,
+   "note": "* Foes your sneak attack damages can't make attacks of opportunity for 1 round.",
+   "page": 13,
+   "min_level": 2,
+   "db": "Slow Reactions (Ex)",
+   "ref": "classes/rogue-talents.md:1798-1804",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Terrain Mastery": {
+   "rating": 3,
+   "note": "A favored terrain as a ranger, which doesn't grow. Needed for slayer camouflage.",
+   "page": 13,
+   "min_level": 2,
+   "db": "Terrain Mastery (Ex)",
+   "ref": "classes/rogue-talents.md:2022-2028",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Trap Spotter": {
+   "rating": 3,
+   "note": "An automatic Perception check to notice any trap within 10 ft.",
+   "page": 13,
+   "min_level": 2,
+   "db": "Trap Spotter (Ex)",
+   "ref": "classes/rogue-talents.md:2074-2080",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Hard to Fool": {
+   "rating": 2,
+   "note": "Once a day (more every 5 levels), roll Sense Motive twice.",
+   "page": 13,
+   "min_level": 2,
+   "db": "Hard to Fool (Ex)",
+   "ref": "classes/rogue-talents.md:981-987",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Demand Attention": {
+   "rating": 2,
+   "note": "Trade sneak attack dice to distract a foe (Will negates) so your allies can sneak past it.",
+   "page": 13,
+   "min_level": 2,
+   "db": "Demand Attention (Ex)",
+   "ref": "classes/rogue-talents.md:430-436",
+   "source": "Cohorts and Companions",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Rogue Crawl": {
+   "rating": 2,
+   "note": "Move at half speed while prone, with a 5-foot step.",
+   "page": 13,
+   "min_level": 2,
+   "db": "Rogue Crawl (Ex)",
+   "ref": "classes/rogue-talents.md:1542-1548",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Swift Poison": {
+   "rating": 2,
+   "note": "Apply poison as a move action.",
+   "page": 13,
+   "min_level": 2,
+   "db": "Swift Poison (Ex)",
+   "ref": "classes/rogue-talents.md:1992-1998",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Lasting Poison": {
+   "rating": 2,
+   "note": "One dose of poison lasts two hits, at a weaker DC.",
+   "page": 14,
+   "min_level": 2,
+   "db": "Lasting Poison (Ex)",
+   "ref": "classes/rogue-talents.md:1161-1167",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Firearm Training": {
+   "rating": 2,
+   "note": "Exotic Weapon Proficiency (firearms).",
+   "page": 14,
+   "min_level": 2,
+   "db": "Firearm Training (Ex)",
+   "ref": "classes/rogue-talents.md:740-746",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Exotic Weapon Proficiency is removed. Agree the matching Weapon Proficiency group. ASK YOUR GM.",
+    "page": 43
+   },
+   "ask_your_gm": [
+    11
+   ]
+  },
+  "rtalent:Grit": {
+   "rating": 2,
+   "note": "Amateur Gunslinger and one grit feat. Needs firearm training.",
+   "page": 14,
+   "min_level": 2,
+   "db": "Grit (Ex)",
+   "ref": "classes/rogue-talents.md:931-937",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Opportunist": {
+   "rating": 5,
+   "note": "Once a round, an attack of opportunity on a foe an ally just hit in melee. A free sneak attack most rounds with a flanking partner.",
+   "page": 14,
+   "min_level": 10,
+   "db": "Opportunist (Ex)",
+   "ref": "classes/rogue-talents.md:1330-1336",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Evasion": {
+   "rating": 4,
+   "note": "No damage on a successful Reflex save against area effects, in light or no armor. Printed as a ninja master trick.",
+   "page": 14,
+   "min_level": 10,
+   "db": "Evasion (Ex)",
+   "ref": "classes/ninja-tricks.md:177-183",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/NinjaTricks.aspx"
+  },
+  "rtalent:Deadly Sneak": {
+   "rating": 4,
+   "note": "With powerful sneak, 1s and 2s on sneak attack dice count as 3s. Needs powerful sneak.",
+   "page": 14,
+   "min_level": 10,
+   "db": "Deadly Sneak (Ex)",
+   "ref": "classes/rogue-talents.md:400-406",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Hunter's Surprise": {
+   "rating": 4,
+   "note": "Once a day, one adjacent foe takes sneak attack on all your attacks until the end of your next turn.",
+   "page": 14,
+   "min_level": 10,
+   "db": "Hunter’s Surprise (Ex)",
+   "ref": "classes/rogue-talents.md:1051-1057",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Feat (advanced)": {
+   "rating": 3,
+   "note": "Any feat you qualify for in place of the talent.",
+   "page": 14,
+   "min_level": 10,
+   "db": "Feat",
+   "ref": "classes/rogue-talents.md:710-716",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Stealthy Sniper": {
+   "rating": 3,
+   "note": "Sniping costs only –10 on Stealth instead of –20.",
+   "page": 14,
+   "min_level": 10,
+   "db": "Stealthy Sniper (Ex)",
+   "ref": "classes/rogue-talents.md:1898-1904",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Knock-Out Blow": {
+   "rating": 3,
+   "note": "Once a day, trade sneak attack damage to knock a foe out for 1d4 rounds (Fort: staggered 1 round instead).",
+   "page": 14,
+   "min_level": 10,
+   "db": "Knock-Out Blow (Ex)",
+   "ref": "classes/rogue-talents.md:1131-1137",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "rtalent:Master of Disguise": {
+   "rating": 2,
+   "note": "Once a day, +10 on one Disguise check.",
+   "page": 14,
+   "min_level": 10,
+   "db": "Master of Disguise (Ex)",
+   "ref": "classes/rogue-talents.md:1211-1217",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/RogueTalents.aspx"
+  },
+  "style:Archery": {
+   "rating": 5,
+   "note": "Far Shot, Point-Blank Shot, Precise Shot, Rapid Shot; at 6th Crossbow Mastery, Improved Precise Shot, Manyshot; at 10th Pinpoint Targeting, Shot on the Run.",
+   "page": 15,
+   "db": "Archery",
+   "ref": "classes/ranger-combat-styles.md:7-12",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/RangerCombatStyles.aspx",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "EitR's ranger errata changes the lists: Far Shot, Point-Blank Shot, Precise Shot, Rapid Reload, Rapid Shot. At 6th Improved Precise Shot, Manyshot, Parting Shot, Point-Blank Master. At 10th Pinpoint Targeting, Shot on the Run.",
+    "page": 43
+   }
+  },
+  "style:Deceptive": {
+   "rating": 5,
+   "note": "Disengaging Feint, Improved Feint, Ranged Feint, Two-Weapon Feint; at 6th Greater Feint, Misdirection Tactics; at 10th Disengaging Shot, Passing Trick.",
+   "page": 15,
+   "db": "Deceptive",
+   "ref": "classes/ranger-combat-styles.md:25-30",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/RangerCombatStyles.aspx",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Improved Feint is folded into Deft Maneuvers, which needs only Dex 13. Agree that the style gives Deft Maneuvers and Greater Feint. ASK YOUR GM.",
+    "page": 43
+   },
+   "ask_your_gm": [
+    11
+   ]
+  },
+  "style:Two-Weapon Combat": {
+   "rating": 4,
+   "note": "Double Slice, Improved Shield Bash, Quick Draw, Two-Weapon Fighting; at 6th Improved Two-Weapon Fighting, Two-Weapon Defense; at 10th Greater Two-Weapon Fighting, Two-Weapon Rend.",
+   "page": 15,
+   "db": "Two-Weapon Combat",
+   "ref": "classes/ranger-combat-styles.md:232-237",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/RangerCombatStyles.aspx",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "EitR's ranger errata: Double Slice, Improved Shield Bash, Quick Draw, Shield Focus, Two-Weapon Fighting. At 6th Greater Two-Weapon Fighting (both extra attacks), Two-Weapon Defense. At 10th Shield Slam, Two-Weapon Rend.",
+    "page": 43
+   }
+  },
+  "style:Thrown Weapon": {
+   "rating": 4,
+   "note": "Distance Thrower, Precise Shot, Quick Draw, Two-Weapon Fighting; at 6th Close-Quarters Thrower, False Opening; at 10th Pinpoint Targeting, Shot on the Run.",
+   "page": 15,
+   "db": "Thrown Weapon",
+   "ref": "classes/ranger-combat-styles.md:214-219",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/RangerCombatStyles.aspx"
+  },
+  "style:Underhanded": {
+   "rating": 3,
+   "note": "Combat Expertise (counting Int as 13), Dodge, Improved Dirty Trick, Improved Steal; at 6th Greater Dirty Trick, Greater Steal; at 10th Quick Dirty Trick, Quick Steal.",
+   "page": 15,
+   "db": "Underhanded",
+   "ref": "classes/ranger-combat-styles.md:241-246",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/RangerCombatStyles.aspx"
+  },
+  "style:Menacing": {
+   "rating": 3,
+   "note": "Dazzling Display, Enforcer, Gory Finish, Intimidating Prowess; at 6th Martial Dominance, Shatter Defenses; at 10th Dreadful Carnage, Improved Critical. A shortcut to Shatter Defenses.",
+   "page": 15,
+   "db": "Menacing",
+   "ref": "classes/ranger-combat-styles.md:187-192",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/RangerCombatStyles.aspx"
+  },
+  "style:Crossbow": {
+   "rating": 3,
+   "note": "Deadly Aim, Focused Shot, Precise Shot, Rapid Reload; at 6th Crossbow Mastery, Improved Precise Shot; at 10th Pinpoint Targeting, Shot on the Run.",
+   "page": 15,
+   "db": "Crossbow",
+   "ref": "classes/ranger-combat-styles.md:16-21",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/RangerCombatStyles.aspx"
+  },
+  "style:Mounted Combat": {
+   "rating": 3,
+   "note": "Mounted Combat, Mounted Archery, Ride-By Attack, Trick Riding; at 6th Mounted Shield, Spirited Charge; at 10th Mounted Skirmisher, Unseat.",
+   "page": 15,
+   "db": "Mounted Combat",
+   "ref": "classes/ranger-combat-styles.md:196-201",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/RangerCombatStyles.aspx"
+  },
+  "style:Two-Handed Weapon": {
+   "rating": 2,
+   "note": "Cleave, Power Attack, Pushing Assault, Shield of Swings; at 6th Furious Focus, Great Cleave; at 10th Dreadful Carnage, Improved Sunder. Most of these you would take anyway.",
+   "page": 15,
+   "db": "Two-Handed Weapon",
+   "ref": "classes/ranger-combat-styles.md:223-228",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/RangerCombatStyles.aspx"
+  },
+  "style:Weapon and Shield": {
+   "rating": 2,
+   "note": "Improved Shield Bash, Shield Focus, Shield Slam, Two-Weapon Fighting; at 6th Saving Shield, Shield Master; at 10th Bashing Finish, Greater Shield Focus.",
+   "page": 15,
+   "db": "Weapon and Shield",
+   "ref": "classes/ranger-combat-styles.md:259-264",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/RangerCombatStyles.aspx"
+  },
+  "style:Natural Weapon": {
+   "rating": 2,
+   "note": "Aspect of the Beast, Improved Natural Attack, Rending Claws, Weapon Focus; at 6th Eldritch Claws, Vital Strike; at 10th Multiattack, Improved Vital Strike. For a race with natural attacks.",
+   "page": 15,
+   "db": "Natural Weapon",
+   "ref": "classes/ranger-combat-styles.md:205-210",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/RangerCombatStyles.aspx"
+  },
+  "style:Elemental": {
+   "rating": 1,
+   "note": "Aquadynamic Focus, Scorching Weapons, Stony Step, Wind Stance; at 6th Inner Flame, Lightning Stance; at 10th Blazing Aura, Whirlwind Attack. An elemental theme only.",
+   "page": 15,
+   "db": "Elemental",
+   "ref": "classes/ranger-combat-styles.md:34-39",
+   "source": "Disciple's Doctrine",
+   "aon": "https://www.aonprd.com/RangerCombatStyles.aspx"
+  },
+  "style:Underwater": {
+   "rating": 1,
+   "note": "Aquadynamic Focus, Aquadynamic Shot, Dolphin Style, Shark Style; at 6th Dolphin Dart, Shark Tear; at 10th Dolphin Circle, Shark Leap. Sea campaigns only.",
+   "page": 15,
+   "db": "Underwater",
+   "ref": "classes/ranger-combat-styles.md:250-255",
+   "source": "Aquatic Adventures",
+   "aon": "https://www.aonprd.com/RangerCombatStyles.aspx"
+  },
+  "archetype:Sniper": {
+   "rating": 5,
+   "note": "Accuracy: halve range increment penalties with bows, crossbows and firearms. Deadly sniper at 2nd: against a foe in your first range increment that is completely unaware of you, your first attack ignores the 30-ft. sneak attack limit and adds your slayer level to the sneak attack damage.",
+   "page": 16,
+   "db": "Sniper",
+   "ref": "classes/slayer-archetypes.md:390-403",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Sniper",
+   "replaces": "track"
+  },
+  "archetype:Vanguard": {
+   "rating": 4,
+   "note": "+1/2 level on initiative. Tactician at 2nd: a bonus teamwork feat, and once a day a standard action shares one of your teamwork feats with allies within 30 ft. for rounds; any later talent can buy another use. Vanguard's bond at 4th: a move action gives allies half your studied target bonus against one target. Never unaware from 7th.",
+   "page": 16,
+   "db": "Vanguard",
+   "ref": "classes/slayer-archetypes.md:570-587",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Vanguard",
+   "replaces": "track, slayer talents at 2nd and 4th, stalker"
+  },
+  "archetype:Stygian Slayer": {
+   "rating": 4,
+   "note": "Light armor only. Invisibility once a day at 4th, one more use at 8th and every 4 levels. Spell use at 7th: use wands and scrolls of darkness, nondetection, shadow walk, illusion wizard spells up to 4th and a few others as an arcane caster. Shadowy mist form (gaseous form that also blocks sight) for minutes a day from 10th.",
+   "page": 16,
+   "db": "Stygian Slayer",
+   "ref": "classes/slayer-archetypes.md:491-508",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Stygian%20Slayer",
+   "replaces": "medium armor and shields, slayer talent at 4th, stalker, advanced talent at 10th"
+  },
+  "archetype:Bounty Hunter": {
+   "rating": 3,
+   "note": "Proficient with the aklys, bolas, dan bong, lasso and net; light armor and light shields only. Dirty trick at 2nd: trade sneak attack on a studied target for a free dirty trick with +1 per die. Submission hold at 6th: sneak attack on grapple damage at –5. Incapacitate at 10th: assassinate, but it knocks the foe out.",
+   "page": 16,
+   "db": "Bounty Hunter",
+   "ref": "classes/slayer-archetypes.md:114-131",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Bounty%20Hunter",
+   "replaces": "weapon and armor proficiency, slayer talents at 2nd and 6th, advanced talent at 10th"
+  },
+  "archetype:Grave Warden": {
+   "rating": 3,
+   "note": "Holy water sprinkler at 2nd: draw holy water as a weapon and pour it on your weapon as a swift action, for holy water damage on your next hit on undead. A death ward ritual on yourself at 7th (4 flasks). Dustbringer at 10th: assassinate against studied undead, with a Will save.",
+   "page": 16,
+   "db": "Grave Warden",
+   "ref": "classes/slayer-archetypes.md:308-323",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Grave%20Warden",
+   "replaces": "slayer talent at 2nd, stalker, advanced talent at 10th"
+  },
+  "archetype:Spiritslayer": {
+   "rating": 3,
+   "note": "Spirit sense at 2nd: Blind-Fight, no +20 to pinpoint invisible creatures, and study one you pinpoint as a swift action. Its own talents (improved and greater spirit sense, disrupt possession). Ghost slayer at 7th: your attacks count as magic against incorporeal outsiders and undead that are your studied target, and precision damage works on them.",
+   "page": 16,
+   "db": "Spiritslayer",
+   "ref": "classes/slayer-archetypes.md:461-487",
+   "source": "Haunted Heroes Handbook",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Spiritslayer",
+   "replaces": "slayer talent at 2nd, stalker"
+  },
+  "archetype:Cutthroat": {
+   "rating": 3,
+   "note": "Diplomacy, Knowledge (nobility) and Linguistics as class skills, losing Knowledge (dungeoneering), Knowledge (geography) and Survival. Street stalker: +1/2 level on Acrobatics, Climb or Knowledge (local) in cities. Opportune target at 2nd: study a foe as a free action in the surprise round. Stab and grab at 6th: a swift-action steal against a downed foe or a studied target you just crit.",
+   "page": 16,
+   "db": "Cutthroat",
+   "ref": "classes/slayer-archetypes.md:210-227",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Cutthroat",
+   "replaces": "track, slayer talents at 2nd and 6th"
+  },
+  "archetype:Guerrilla": {
+   "rating": 3,
+   "note": "Strike first, strike last: +1/2 level on Stealth while motionless and on sniping, and on initiative in a surprise round. Quick start at 6th: a full charge in the surprise round. Astonishing strike at 14th: a surprise-round sneak attack leaves your studied target denied Dex to you until your next turn (any first-round sneak attack from 19th).",
+   "page": 16,
+   "db": "Guerrilla",
+   "ref": "classes/slayer-archetypes.md:327-344",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Guerrilla",
+   "replaces": "track, swift tracker, slayer talent at 6th, quarry, improved quarry"
+  },
+  "archetype:Deliverer": {
+   "rating": 3,
+   "note": "Proficiency with your deity's favored weapon. Determined zeal at 2nd: against foes two alignment steps from you, +2 Will against their abilities and Diehard. True believer at 6th: no staggering or bleeding out at negative hit points then. Divine anathema at 10th: +2d6 damage against one such studied target.",
+   "page": 16,
+   "db": "Deliverer",
+   "ref": "classes/slayer-archetypes.md:231-250",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Deliverer",
+   "ask_your_gm": [
+    8
+   ],
+   "replaces": "slayer talents at 2nd and 6th, advanced talent at 10th"
+  },
+  "archetype:Turncoat": {
+   "rating": 3,
+   "note": "+1/2 level on Sense Motive to spot lies and tricks. Double speak at 7th: Bluff in place of Diplomacy against a studied target. Sudden betrayal at 14th: once a day, your first attack on a creature that is friendly or indifferent to you threatens or confirms a critical hit.",
+   "page": 16,
+   "db": "Turncoat",
+   "ref": "classes/slayer-archetypes.md:547-566",
+   "source": "Heroes of the Hidden Underworld",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Turncoat",
+   "replaces": "track, stalker, quarry, improved quarry"
+  },
+  "archetype:Velvet Blade": {
+   "rating": 3,
+   "note": "Diplomacy and Knowledge (nobility) as class skills; no medium armor or shields. The studied target bonus goes to social skills and DCs, never to attacks or damage. Betrayer as a bonus feat at 7th, and +2d6 (rising) sneak attack on the first attack against a studied target that trusts you. Silent dispatch at 11th.",
+   "page": 16,
+   "db": "Velvet Blade",
+   "ref": "classes/slayer-archetypes.md:591-618",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Velvet%20Blade",
+   "replaces": "track, swift tracker",
+   "changes": "studied target, armor proficiency, class skills"
+  },
+  "archetype:Witch Killer": {
+   "rating": 3,
+   "note": "Knowledge (arcana) and Spellcraft as class skills. Studied target applies to saves against arcane magic and hexes, but you never keep more than one target. Barbarian rage powers in place of combat style talents. Lingering thrust at 4th against casters' concentration; scent magic at 5th; foster hatred or vengeful outrage against casters at 10th.",
+   "page": 17,
+   "db": "Witch Killer",
+   "ref": "classes/slayer-archetypes.md:622-647",
+   "source": "HA",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Witch%20Killer",
+   "replaces": "slayer talents at 4th and 10th",
+   "changes": "studied target, ranger combat style talent"
+  },
+  "archetype:Spawn Slayer": {
+   "rating": 3,
+   "note": "Studied target adds more against Large and bigger foes, and you ignore size limits on combat maneuvers against it. Gain leverage at 7th: your CMB and CMD against big studied targets add their size modifier. Force vulnerability at 20th.",
+   "page": 17,
+   "db": "Spawn Slayer",
+   "ref": "classes/slayer-archetypes.md:407-424",
+   "source": "Blood of the Ancients",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Spawn%20Slayer",
+   "replaces": "stalker, master slayer",
+   "changes": "studied target"
+  },
+  "archetype:Ankou's Shadow": {
+   "rating": 2,
+   "note": "Shadow doubles in place of studied target: mirror-image duplicates (one, then more at 5th, 10th and 15th) that flank and aid another for you. See invisibility at 7th. Loses the attack and damage bonus of studied target.",
+   "page": 17,
+   "db": "Ankou's Shadow",
+   "ref": "classes/slayer-archetypes.md:7-36",
+   "source": "Legacy of the First World",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Ankou%27s%20Shadow",
+   "replaces": "studied target, stalker",
+   "changes": "quarry, improved quarry"
+  },
+  "archetype:Avalancher": {
+   "rating": 2,
+   "note": "Falling strike: +1 on Stealth, attack and damage when you fall 10 ft. or more before attacking, rising every 5 levels. Strong only where there are cliffs to jump from.",
+   "page": 17,
+   "db": "Avalancher",
+   "ref": "classes/slayer-archetypes.md:40-67",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Avalancher",
+   "replaces": "studied target, track, swift tracker, stalker, quarry, improved quarry, master slayer"
+  },
+  "archetype:Butterfly Blade": {
+   "rating": 2,
+   "note": "No sneak attack: butterfly swords deal nonlethal damage without penalty and grow in attack and damage at 3rd, 9th and 15th, and knockout as a brawler at 6th. Stalker at 1st; Intimidate and negotiation feats in place of talents.",
+   "page": 17,
+   "db": "Butterfly Blade",
+   "ref": "classes/slayer-archetypes.md:135-162",
+   "source": "Heroes of the High Court",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Butterfly%20Blade",
+   "ask_your_gm": [
+    7
+   ],
+   "replaces": "sneak attack, track, stalker, swift tracker, quarry, improved quarry"
+  },
+  "archetype:Pureblade": {
+   "rating": 2,
+   "note": "An aberration hunter: free study of aberrations you damage, detect aberrations at 2nd, rolls twice to confirm crits on them at 7th, resistance against mind effects at 8th.",
+   "page": 17,
+   "db": "Pureblade",
+   "ref": "classes/slayer-archetypes.md:348-363",
+   "source": "Advanced Class Origins",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Pureblade",
+   "ask_your_gm": [
+    7
+   ],
+   "replaces": "track, slayer talents at 2nd and 8th, stalker"
+  },
+  "archetype:Covenbane": {
+   "rating": 2,
+   "note": "Hag sense; studied coven at 2nd (a whole coven counts as one target); foes you threaten can't use teamwork feats or coven magic; Blind-Fight against casters at 11th.",
+   "page": 17,
+   "db": "Covenbane",
+   "ref": "classes/slayer-archetypes.md:185-206",
+   "source": "Blood of the Coven",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Covenbane",
+   "ask_your_gm": [
+    7
+   ],
+   "replaces": "track, slayer talent at 2nd, stalker, swift tracker"
+  },
+  "archetype:Hidden Wanderer Gangs Executioner": {
+   "rating": 2,
+   "note": "Evil only. Studied target +1 against humanoids and –1 against others; painful strike at 4th (sickened); must take assassinate at 10th; swift death at 14th (assassinate without studying, once a day).",
+   "page": 17,
+   "db": "Hidden Wanderer Gangs Executioner",
+   "ref": "classes/slayer-archetypes.md:367-386",
+   "source": "Advanced Class Origins",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Sczarni%20Executioner",
+   "ask_your_gm": [
+    5,
+    7
+   ],
+   "replaces": "quarry, improved quarry, swift tracker",
+   "changes": "studied target, slayer talent at 4th"
+  },
+  "archetype:Dune Rider": {
+   "rating": 2,
+   "note": "A mounted desert skirmisher: bonuses on initiative, Perception, Stealth, attack and damage in warm deserts, hills and mountains in place of studied target; smaller mounted ranged penalties.",
+   "page": 17,
+   "db": "Dune Rider",
+   "ref": "classes/slayer-archetypes.md:254-279",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Dune%20Rider",
+   "ask_your_gm": [
+    7
+   ],
+   "replaces": "studied target, track, swift tracker, stalker, slayer talents at 4th and 8th, master slayer"
+  },
+  "archetype:Toxic Sniper": {
+   "rating": 2,
+   "note": "Firearms and light armor only. A battered gun and Gunsmithing, Amateur Gunslinger at 2nd, poisoned shots, and a better sniping penalty and ranged sneak attack distance in place of every talent. Studied target helps only ranged attacks.",
+   "page": 17,
+   "db": "Toxic Sniper",
+   "ref": "classes/slayer-archetypes.md:512-543",
+   "source": "People of the Wastes",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Toxic%20Sniper",
+   "ask_your_gm": [
+    7
+   ],
+   "replaces": "track, every slayer talent",
+   "changes": "studied target, weapon and armor proficiency"
+  },
+  "archetype:Family Hunter": {
+   "rating": 2,
+   "note": "Find family (discern next of kin at will) on one bloodline at 2nd; +1d6 sneak attack against its members; extra studied targets only if related; the studied target can't flank you or use teamwork feats against you at 6th.",
+   "page": 17,
+   "db": "Family Hunter",
+   "ref": "classes/slayer-archetypes.md:283-304",
+   "source": "HA",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Family%20Hunter",
+   "ask_your_gm": [
+    7
+   ],
+   "replaces": "slayer talents at 2nd and 6th",
+   "changes": "sneak attack, studied target"
+  },
+  "archetype:Spire Diver": {
+   "rating": 2,
+   "note": "Studied target works with bows and crossbows underwater; hold breath longer; a swim speed at 11th. For an ocean campaign.",
+   "page": 17,
+   "db": "Spire Diver",
+   "ref": "classes/slayer-archetypes.md:428-457",
+   "source": "MathFinder #124: City in the Deep",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Spire%20Diver",
+   "ask_your_gm": [
+    7
+   ],
+   "replaces": "track, swift tracker, slayer's advance",
+   "changes": "studied target, stalker, quarry"
+  },
+  "archetype:Woodland Sniper": {
+   "rating": 2,
+   "note": "Ranged-only sneak attack whose range grows by 10 ft. every 3 levels from 6th; better sniping from trees; a climb speed at 11th. You can't sneak attack in melee.",
+   "page": 17,
+   "db": "Woodland Sniper",
+   "ref": "classes/slayer-archetypes.md:651-674",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Woodland%20Sniper",
+   "replaces": "track, stalker, swift tracker, slayer's advance",
+   "changes": "sneak attack"
+  },
+  "archetype:Cleaner": {
+   "rating": 2,
+   "note": "Deceitful at 1st, hide evidence of a crime at 4th, misdirection on yourself at will from 7th. A spy's archetype.",
+   "page": 17,
+   "db": "Cleaner",
+   "ref": "classes/slayer-archetypes.md:166-181",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Cleaner",
+   "replaces": "track, slayer talent at 4th, stalker"
+  },
+  "archetype:Bloody Jake": {
+   "rating": 1,
+   "note": "Evil only. Favored terrain instead of medium armor and shields; cruel tricks (ventriloquism, fear and disorientation) in place of the 1st-level studied target and four talents; studied target only from 5th.",
+   "page": 17,
+   "db": "Bloody Jake",
+   "ref": "classes/slayer-archetypes.md:71-110",
+   "source": "HA",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Slayer%20Bloody%20Jake",
+   "ask_your_gm": [
+    5
+   ],
+   "replaces": "medium armor and shields, studied target at 1st, slayer talents at 4th, 6th, 8th, 12th and 16th, swift tracker, slayer's advance"
+  },
+  "feat:Power Attack": {
+   "rating": 5,
+   "note": "–1 attack for +2 damage (+3 two-handed), growing every 4 BAB. Str 13, BAB +1.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Power Attack",
+   "ref": "feats/feats-p.md:2136-2173",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Power%20Attack",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Risky Strike gives the same trade free from BAB +1.",
+    "page": 43
+   }
+  },
+  "feat:Shatter Defenses": {
+   "rating": 5,
+   "note": "Foes you hit while they are shaken or worse are flat-footed to your attacks until the end of your next turn: sneak attack without a flank. Dazzling Display, BAB +6.",
+   "page": 18,
+   "min_level": 6,
+   "db": "Shatter Defenses",
+   "ref": "feats/feats-s.md:2138-2161",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shatter%20Defenses"
+  },
+  "feat:Furious Focus": {
+   "rating": 4,
+   "note": "No Power Attack penalty on your first attack each turn with a two-handed weapon.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Furious Focus",
+   "ref": "feats/feats-f.md:3003-3026",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Furious%20Focus",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Still names Power Attack. Agree it applies to Risky Strike. ASK YOUR GM.",
+    "page": 43
+   },
+   "ask_your_gm": [
+    11
+   ]
+  },
+  "feat:Dazzling Display": {
+   "rating": 4,
+   "note": "A full-round action demoralizes every foe within 30 ft. who can see you. Weapon Focus.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Dazzling Display",
+   "ref": "feats/feats-d.md:351-374",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dazzling%20Display",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Unchanged, but Weapon Focus now covers a weapon group.",
+    "page": 43
+   }
+  },
+  "feat:Improved Initiative": {
+   "rating": 4,
+   "note": "+4 initiative: more first-round sneak attacks.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Improved Initiative",
+   "ref": "feats/feats-i.md:1179-1200",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Initiative"
+  },
+  "feat:Step Up": {
+   "rating": 4,
+   "note": "Follow a foe that steps away, keeping your flank. BAB +1.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Step Up",
+   "ref": "feats/feats-s.md:6149-6163",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Step%20Up"
+  },
+  "feat:Iron Will": {
+   "rating": 4,
+   "note": "+2 Will, your bad save.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Iron Will",
+   "ref": "feats/feats-i.md:3311-3327",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Iron%20Will"
+  },
+  "feat:Weapon Focus": {
+   "rating": 3,
+   "note": "+1 attack with one weapon. Free through the weapon training rogue talent. BAB +1.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Weapon Focus",
+   "ref": "feats/feats-w.md:433-460",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Focus",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Needs BAB +1 and covers a whole fighter weapon group.",
+    "page": 43
+   }
+  },
+  "feat:Combat Reflexes": {
+   "rating": 3,
+   "note": "More attacks of opportunity: with a reach weapon, opportunist and Bodyguard.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Combat Reflexes",
+   "ref": "feats/feats-c.md:2176-2201",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Reflexes"
+  },
+  "feat:Improved Critical": {
+   "rating": 3,
+   "note": "Doubles your threat range. BAB +8.",
+   "page": 18,
+   "min_level": 8,
+   "db": "Improved Critical",
+   "ref": "feats/feats-i.md:592-619",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Critical"
+  },
+  "feat:Critical Focus": {
+   "rating": 3,
+   "note": "+4 to confirm critical hits. BAB +9.",
+   "page": 18,
+   "min_level": 9,
+   "db": "Critical Focus",
+   "ref": "feats/feats-c.md:3911-3934",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Critical%20Focus"
+  },
+  "feat:Staggering Critical": {
+   "rating": 3,
+   "note": "A confirmed crit staggers. Critical Focus, BAB +13.",
+   "page": 18,
+   "min_level": 13,
+   "db": "Staggering Critical",
+   "ref": "feats/feats-s.md:5748-5764",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Staggering%20Critical"
+  },
+  "feat:Sickening Critical": {
+   "rating": 3,
+   "note": "A confirmed crit sickens. Critical Focus, BAB +11.",
+   "page": 18,
+   "min_level": 11,
+   "db": "Sickening Critical",
+   "ref": "feats/feats-s.md:2803-2819",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Sickening%20Critical"
+  },
+  "feat:Bleeding Critical": {
+   "rating": 3,
+   "note": "A confirmed crit deals 2d6 bleed. Critical Focus, BAB +11.",
+   "page": 18,
+   "min_level": 11,
+   "db": "Bleeding Critical",
+   "ref": "feats/feats-b.md:1079-1106",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Bleeding%20Critical"
+  },
+  "feat:Dreadful Carnage": {
+   "rating": 3,
+   "note": "When you drop a foe, a free Intimidate check demoralizes every foe within 30 ft. Str 15, Power Attack, Furious Focus, BAB +11.",
+   "page": 18,
+   "min_level": 11,
+   "db": "Dreadful Carnage",
+   "ref": "feats/feats-d.md:3907-3930",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dreadful%20Carnage",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Names Power Attack. ASK YOUR GM.",
+    "page": 43
+   },
+   "ask_your_gm": [
+    11
+   ]
+  },
+  "feat:Enforcer": {
+   "rating": 3,
+   "note": "Each time you deal nonlethal damage in melee, a free Intimidate check demoralizes the foe. Intimidate 1 rank. With Shatter Defenses, a bounty hunter's engine.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Enforcer",
+   "ref": "feats/feats-e.md:1326-1343",
+   "source": "APG, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Enforcer"
+  },
+  "feat:Shadow Strike": {
+   "rating": 3,
+   "note": "Precision damage (sneak attack) against foes with concealment, not total. Your sneak attack otherwise fails against any concealment. BAB +1.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Shadow Strike",
+   "ref": "feats/feats-s.md:1564-1578",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shadow%20Strike"
+  },
+  "feat:Toughness": {
+   "rating": 3,
+   "note": "+3 hit points, +1 per Hit Die beyond 3.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Toughness",
+   "ref": "feats/feats-t.md:1668-1684",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Toughness"
+  },
+  "feat:Extra Slayer Talent": {
+   "rating": 3,
+   "note": "One more slayer talent; take it as often as you like.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Extra Slayer Talent",
+   "ref": "feats/feats-e.md:3619-3630",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Slayer%20Talent"
+  },
+  "feat:Following Step": {
+   "rating": 2,
+   "note": "Step Up moves 10 ft. Dex 13, Step Up.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Following Step",
+   "ref": "feats/feats-f.md:2418-2434",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Following%20Step"
+  },
+  "feat:Improved Iron Will": {
+   "rating": 2,
+   "note": "Reroll a Will save once a day. Iron Will.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Improved Iron Will",
+   "ref": "feats/feats-i.md:1217-1226",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Iron%20Will"
+  },
+  "feat:Vital Strike": {
+   "rating": 2,
+   "note": "One big hit when you can't full attack. Not on a charge (official FAQ). BAB +6.",
+   "page": 19,
+   "min_level": 6,
+   "db": "Vital Strike",
+   "ref": "feats/feats-v.md:900-932",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Vital%20Strike"
+  },
+  "feat:Blind-Fight": {
+   "rating": 2,
+   "note": "Reroll miss chance for concealment. For darkness and invisible foes.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Blind-Fight",
+   "ref": "feats/feats-b.md:1306-1335",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Blind-Fight"
+  },
+  "feat:Lightning Reflexes": {
+   "rating": 2,
+   "note": "+2 Reflex. Your Reflex is already good.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Lightning Reflexes",
+   "ref": "feats/feats-l.md:812-828",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lightning%20Reflexes"
+  },
+  "feat:Bodyguard": {
+   "rating": 2,
+   "note": "Use an attack of opportunity to aid an adjacent ally's AC. Combat Reflexes.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Bodyguard",
+   "ref": "feats/feats-b.md:2050-2073",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Bodyguard"
+  },
+  "feat:In Harm's Way": {
+   "rating": 2,
+   "note": "Take a hit meant for the ally you aid. Bodyguard.",
+   "page": 19,
+   "min_level": 1,
+   "db": "In Harm's Way",
+   "ref": "feats/feats-i.md:2319-2333",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=In%20Harm%27s%20Way"
+  },
+  "feat:Two-Weapon Fighting": {
+   "rating": 5,
+   "note": "Lighter penalties for an off-hand attack each round. Dex 15; the two-weapon style gives it without.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Two-Weapon Fighting",
+   "ref": "feats/feats-t.md:2823-2848",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Two-Weapon%20Fighting",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Dex 15, and finesse weapons count as light.",
+    "page": 43
+   }
+  },
+  "feat:Improved Two-Weapon Fighting": {
+   "rating": 4,
+   "note": "A second off-hand attack at –5. Dex 17, BAB +6; the style gives it at 6th without.",
+   "page": 19,
+   "min_level": 6,
+   "db": "Improved Two-Weapon Fighting",
+   "ref": "feats/feats-i.md:2070-2086",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Two-Weapon%20Fighting",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Greater Two-Weapon Fighting gives both extra attacks.",
+    "page": 43
+   }
+  },
+  "feat:Double Slice": {
+   "rating": 4,
+   "note": "Full Strength on off-hand damage. Dex 15, Two-Weapon Fighting.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Double Slice",
+   "ref": "feats/feats-d.md:3330-3346",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Double%20Slice"
+  },
+  "feat:Greater Two-Weapon Fighting": {
+   "rating": 3,
+   "note": "A third off-hand attack at –10. Dex 19, BAB +11; the style gives it at 10th without.",
+   "page": 19,
+   "min_level": 11,
+   "db": "Greater Two-Weapon Fighting",
+   "ref": "feats/feats-g.md:1967-1981",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Two-Weapon%20Fighting",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Gives the second and third off-hand attacks, Dex 15, BAB +6.",
+    "page": 43
+   }
+  },
+  "feat:Two-Weapon Rend": {
+   "rating": 3,
+   "note": "Hit with both weapons and rend for 1d10 + 1-1/2 Str. Dex 17, Double Slice, Improved Two-Weapon Fighting, BAB +11.",
+   "page": 19,
+   "min_level": 11,
+   "db": "Two-Weapon Rend",
+   "ref": "feats/feats-t.md:2869-2892",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Two-Weapon%20Rend"
+  },
+  "feat:Two-Weapon Defense": {
+   "rating": 2,
+   "note": "+1 shield AC while fighting with two weapons. Dex 15, Two-Weapon Fighting.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Two-Weapon Defense",
+   "ref": "feats/feats-t.md:2761-2784",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Two-Weapon%20Defense"
+  },
+  "feat:Weapon Finesse": {
+   "rating": 4,
+   "note": "Dex instead of Str on attacks with light weapons and the rapier. Free through the finesse rogue talent.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Weapon Finesse",
+   "ref": "feats/feats-w.md:398-429",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Finesse",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Finesse and agile weapons use Dex to hit by default.",
+    "page": 43
+   }
+  },
+  "feat:Fencing Grace": {
+   "rating": 4,
+   "note": "Dex instead of Str to damage with a rapier, one-handed. Dex 13, Weapon Finesse, Weapon Focus (rapier).",
+   "page": 19,
+   "min_level": 1,
+   "db": "Fencing Grace",
+   "ref": "feats/feats-f.md:866-877",
+   "source": "UI, Advanced Class Origins",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Fencing%20Grace",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Names Weapon Finesse, which EitR removes. Agree it needs only Weapon Focus. ASK YOUR GM.",
+    "page": 43
+   },
+   "ask_your_gm": [
+    11
+   ]
+  },
+  "feat:Improved Feint": {
+   "rating": 4,
+   "note": "Feint as a move action. Int 13, Combat Expertise; the deceptive style gives it without.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Improved Feint",
+   "ref": "feats/feats-i.md:909-925",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Feint",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Folded into Deft Maneuvers (Dex 13).",
+    "page": 43
+   }
+  },
+  "feat:Greater Feint": {
+   "rating": 4,
+   "note": "A feinted foe is denied Dex against all melee attacks until your next turn (official FAQ). Improved Feint, BAB +6; the deceptive style gives it at 6th without.",
+   "page": 19,
+   "min_level": 6,
+   "db": "Greater Feint",
+   "ref": "feats/feats-g.md:1439-1462",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Feint",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Needs Deft Maneuvers, Dex 13 and BAB +6.",
+    "page": 43
+   }
+  },
+  "feat:Slashing Grace": {
+   "rating": 3,
+   "note": "Dex to damage with one one-handed slashing weapon. Dex 13, Weapon Finesse, Weapon Focus with it. Not with a shield or a second weapon (official FAQ).",
+   "page": 19,
+   "min_level": 1,
+   "db": "Slashing Grace",
+   "ref": "feats/feats-s.md:3430-3451",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Slashing%20Grace",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Names Weapon Finesse. ASK YOUR GM.",
+    "page": 43
+   },
+   "ask_your_gm": [
+    11
+   ]
+  },
+  "feat:Dodge": {
+   "rating": 3,
+   "note": "+1 dodge AC. Dex 13.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Dodge",
+   "ref": "feats/feats-d.md:3175-3198",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dodge",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Includes Mobility.",
+    "page": 43
+   }
+  },
+  "feat:Mobility": {
+   "rating": 2,
+   "note": "+4 AC against attacks of opportunity for moving. Dodge.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Mobility",
+   "ref": "feats/feats-m.md:1804-1829",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mobility",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Folded into Dodge.",
+    "page": 43
+   }
+  },
+  "feat:Combat Expertise": {
+   "rating": 2,
+   "note": "Only as the step to Improved Feint and the dirty trick feats. Int 13.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Combat Expertise",
+   "ref": "feats/feats-c.md:2105-2128",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Expertise",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Defensive Stance is free.",
+    "page": 43
+   }
+  },
+  "feat:Point-Blank Shot": {
+   "rating": 5,
+   "note": "+1 attack and damage within 30 ft., where your ranged sneak attacks work. The gateway to every archery feat.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Point-Blank Shot",
+   "ref": "feats/feats-p.md:1813-1841",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Point-Blank%20Shot",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Needs Precise Shot.",
+    "page": 43
+   }
+  },
+  "feat:Rapid Shot": {
+   "rating": 5,
+   "note": "One more arrow in a full attack at –2. Dex 13, Point-Blank Shot; the archery style gives it without.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Rapid Shot",
+   "ref": "feats/feats-r.md:427-450",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Rapid%20Shot",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Needs Precise Shot instead of Point-Blank Shot.",
+    "page": 43
+   }
+  },
+  "feat:Precise Shot": {
+   "rating": 4,
+   "note": "No –4 for shooting into melee. Point-Blank Shot.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Precise Shot",
+   "ref": "feats/feats-p.md:2324-2338",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Precise%20Shot",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "No prerequisite: take it first.",
+    "page": 43
+   }
+  },
+  "feat:Deadly Aim": {
+   "rating": 4,
+   "note": "–1 ranged attack for +2 damage, growing every 4 BAB. Dex 13, BAB +1.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Deadly Aim",
+   "ref": "feats/feats-d.md:436-459",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deadly%20Aim",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Risky Strike covers ranged attacks.",
+    "page": 43
+   }
+  },
+  "feat:Manyshot": {
+   "rating": 4,
+   "note": "Two arrows on your first full-attack shot; sneak attack applies once (official FAQ). Dex 17, Rapid Shot, BAB +6; the style gives it at 6th without.",
+   "page": 20,
+   "min_level": 6,
+   "db": "Manyshot",
+   "ref": "feats/feats-m.md:498-528",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Manyshot"
+  },
+  "feat:Clustered Shots": {
+   "rating": 3,
+   "note": "Total your full-attack damage before damage reduction. Precise Shot, BAB +6.",
+   "page": 20,
+   "min_level": 6,
+   "db": "Clustered Shots",
+   "ref": "feats/feats-c.md:1951-1967",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Clustered%20Shots"
+  },
+  "feat:Improved Precise Shot": {
+   "rating": 3,
+   "note": "Ignore cover and concealment short of total. Dex 19, BAB +11; the style gives it at 6th or 10th without.",
+   "page": 20,
+   "min_level": 11,
+   "db": "Improved Precise Shot",
+   "ref": "feats/feats-i.md:1536-1552",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Precise%20Shot"
+  },
+  "feat:Snap Shot": {
+   "rating": 3,
+   "note": "Threaten 5 ft. with a ranged weapon. Weapon Focus, Rapid Shot, BAB +6.",
+   "page": 20,
+   "min_level": 6,
+   "db": "Snap Shot",
+   "ref": "feats/feats-s.md:3937-3960",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Snap%20Shot"
+  },
+  "feat:Quick Draw": {
+   "rating": 3,
+   "note": "Draw a weapon as a free action: thrown weapons and holy water. BAB +1.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Quick Draw",
+   "ref": "feats/feats-q.md:127-152",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Quick%20Draw"
+  },
+  "feat:Close-Quarters Thrower": {
+   "rating": 3,
+   "note": "No attacks of opportunity for throwing in melee.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Close-Quarters Thrower",
+   "ref": "feats/feats-c.md:1867-1883",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Close-Quarters%20Thrower"
+  },
+  "feat:Improved Snap Shot": {
+   "rating": 2,
+   "note": "Threaten 10 ft. with a ranged weapon. Dex 15, Snap Shot, BAB +9.",
+   "page": 20,
+   "min_level": 9,
+   "db": "Improved Snap Shot",
+   "ref": "feats/feats-i.md:1769-1785",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Snap%20Shot"
+  },
+  "feat:Far Shot": {
+   "rating": 2,
+   "note": "Halve range penalties. Point-Blank Shot.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Far Shot",
+   "ref": "feats/feats-f.md:280-305",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Far%20Shot",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Needs Precise Shot.",
+    "page": 43
+   }
+  },
+  "feat:Distance Thrower": {
+   "rating": 2,
+   "note": "Less range penalty with thrown weapons.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Distance Thrower",
+   "ref": "feats/feats-d.md:2545-2568",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Distance%20Thrower"
+  },
+  "feat:Improved Trip": {
+   "rating": 4,
+   "note": "Trip without provoking, +2 on trips. Free through the unbalancing trick talent. Int 13, Combat Expertise.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Improved Trip",
+   "ref": "feats/feats-i.md:2021-2048",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Trip",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Merged into Deft Maneuvers (Dex 13).",
+    "page": 43
+   }
+  },
+  "feat:Greater Trip": {
+   "rating": 4,
+   "note": "A foe you trip provokes attacks of opportunity. Improved Trip, BAB +6 (unbalancing trick waives the rest).",
+   "page": 20,
+   "min_level": 6,
+   "db": "Greater Trip",
+   "ref": "feats/feats-g.md:1938-1963",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Trip",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Needs Deft Maneuvers, Dex 13, BAB +6.",
+    "page": 43
+   }
+  },
+  "feat:Combat Patrol": {
+   "rating": 3,
+   "note": "A full-round action stretches your reach by 5 ft. per 5 BAB for attacks of opportunity. Combat Reflexes, Mobility, BAB +5.",
+   "page": 20,
+   "min_level": 5,
+   "db": "Combat Patrol",
+   "ref": "feats/feats-c.md:2158-2172",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Patrol"
+  },
+  "feat:Sap Adept": {
+   "rating": 3,
+   "note": "+1 damage per sneak attack die on nonlethal sneak attacks with a bludgeoning weapon. Sneak attack +1d6.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Sap Adept",
+   "ref": "feats/feats-s.md:298-312",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Sap%20Adept"
+  },
+  "feat:Sap Master": {
+   "rating": 3,
+   "note": "Roll nonlethal sneak attack dice twice against a flat-footed foe with a bludgeoning weapon. Sap Adept, sneak attack +3d6.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Sap Master",
+   "ref": "feats/feats-s.md:316-330",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Sap%20Master"
+  },
+  "feat:Improved Dirty Trick": {
+   "rating": 2,
+   "note": "Dirty tricks without provoking, +2. Int 13, Combat Expertise.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Improved Dirty Trick",
+   "ref": "feats/feats-i.md:701-728",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Dirty%20Trick",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Combat Expertise is removed. ASK YOUR GM how to reach it.",
+    "page": 43
+   },
+   "ask_your_gm": [
+    11
+   ]
+  },
+  "feat:Catch Off-Guard": {
+   "rating": 2,
+   "note": "No penalty with improvised weapons; unarmed foes are flat-footed to them. Free through sticks and stones.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Catch Off-Guard",
+   "ref": "feats/feats-c.md:321-344",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Catch%20Off-Guard",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Needs Unarmed Combatant and Dex 13, and includes Throw Anything.",
+    "page": 43
+   }
+  },
+  "feat:Mounted Combat": {
+   "rating": 2,
+   "note": "Negate a hit on your mount with a Ride check. For a dune rider. Ride 1 rank.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Mounted Combat",
+   "ref": "feats/feats-m.md:2414-2437",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mounted%20Combat"
+  },
+  "feat:Learn Ranger Trap": {
+   "rating": 2,
+   "note": "One ranger trap. Survival 5 ranks.",
+   "page": 21,
+   "min_level": 5,
+   "db": "Learn Ranger Trap",
+   "ref": "feats/feats-l.md:370-393",
+   "source": "Kobolds of MathFinder World, UM",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Learn%20Ranger%20Trap"
+  },
+  "multiclass:Fighter 1 to 2": {
+   "rating": 3,
+   "note": "Heavy armor and a bonus combat feat or two. You lose a talent and a level of studied target, but no BAB.",
+   "page": 22
+  },
+  "multiclass:Rogue 1 to 2": {
+   "rating": 2,
+   "note": "+1d6 sneak attack, trapfinding and a talent (Unchained: finesse training). Sneak attack dice from two classes stack.",
+   "page": 22
+  },
+  "multiclass:Barbarian 1": {
+   "rating": 2,
+   "note": "Rage and fast movement for a two-handed slayer.",
+   "page": 22
+  },
+  "multiclass:Any other dip": {
+   "rating": 1,
+   "note": "Talents, studied target and sneak attack all follow slayer level.",
+   "page": 22
+  },
+  "prestige:Assassin": {
+   "rating": 3,
+   "note": "+1d6 sneak attack at its 1st, 3rd, 5th, 7th and 9th levels (stacking with yours), death attack (study a foe 3 rounds, then a sneak attack can kill or paralyze), poison use, uncanny dodge and hide in plain sight. Needs an evil alignment, Disguise 2 ranks, Stealth 5 ranks and a killing done only to qualify: a slayer qualifies at 6th.",
+   "page": 22,
+   "db": "Assassin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Assassin",
+   "ask_your_gm": [
+    5
+   ]
+  },
+  "prestige:Shadowdancer": {
+   "rating": 2,
+   "note": "Hide in plain sight, evasion, shadow jumps and a shadow companion, but 3/4 BAB. Stealth 5 ranks, Perform (dance) 2 ranks, Combat Reflexes, Dodge and Mobility.",
+   "page": 22,
+   "db": "Shadowdancer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shadowdancer"
+  },
+  "prestige:Master Spy": {
+   "rating": 2,
+   "note": "Sneak attack and disguise abilities for a spy. Deceitful, Iron Will, Bluff and Disguise 7 ranks, Perception and Sense Motive 5 ranks.",
+   "page": 22,
+   "db": "Master Spy",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Master%20Spy"
+  },
+  "prestige:Horizon Walker": {
+   "rating": 2,
+   "note": "Full BAB and favored terrains, but you lose talents and studied target growth. Endurance and Knowledge (geography) 6 ranks.",
+   "page": 22,
+   "db": "Horizon Walker",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Horizon%20Walker"
+  },
+  "prestige:Duelist": {
+   "rating": 2,
+   "note": "Int to AC and parries for a fencer, but no studied target or talents. BAB +6, Acrobatics and Perform 2 ranks, Dodge, Mobility and Weapon Finesse.",
+   "page": 22,
+   "db": "Duelist",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Duelist"
+  },
+  "prestige:Hidden Poisoners Guild Poisoner": {
+   "rating": 2,
+   "note": "A poisoner's class. Needs the poison use class ability (the poison use talent), Craft (alchemy), Craft (traps), Heal and Sleight of Hand 5 ranks, and a donation of poisons.",
+   "page": 22,
+   "db": "Hidden Poisoners Guild Poisoner",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Poisoners%20Guild%20Poisoner"
+  },
+  "prestige:Hidden Halfling Railroad Tiller": {
+   "rating": 1,
+   "note": "Needs sneak attack +2d6, two teamwork feats, chaotic good and four skills. A vanguard can qualify, but the class is built around its favored barns.",
+   "page": 22,
+   "db": "Hidden Halfling Railroad Tiller",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Halfling%20Railroad%20Tiller"
+  },
+  "prestige:Arcane Trickster": {
+   "rating": 1,
+   "note": "Needs arcane spells of 2nd level: a long dip for a class with no casting.",
+   "page": 22,
+   "db": "Arcane Trickster",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Arcane%20Trickster"
+  },
+  "item:Belt of Giant Strength": {
+   "rating": 5,
+   "note": "Strength for a melee or bow slayer.",
+   "page": 23,
+   "db": "Belt of Giant Strength",
+   "ref": "magic-items/wondrous-belts.md:175-197",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Belt%20of%20Giant%20Strength2"
+  },
+  "item:Belt of Incredible Dexterity": {
+   "rating": 5,
+   "note": "Dexterity for an archer or fencer.",
+   "page": 23,
+   "db": "Belt of Incredible Dexterity",
+   "ref": "magic-items/wondrous-belts.md:221-243",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Belt%20of%20Incredible%20Dexterity2"
+  },
+  "item:Cloak of Resistance": {
+   "rating": 4,
+   "note": "Saves: your Will is bad.",
+   "page": 23,
+   "db": "Cloak of Resistance",
+   "ref": "magic-items/wondrous-shoulders.md:683-705",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Cloak%20of%20Resistance1"
+  },
+  "item:Ring of Invisibility": {
+   "rating": 4,
+   "note": "Invisibility as the spell when you activate it: your next attack is a sneak attack.",
+   "page": 23,
+   "db": "Ring of Invisibility",
+   "ref": "magic-items/rings.md:1484-1498",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Invisibility"
+  },
+  "item:Boots of Speed": {
+   "rating": 4,
+   "note": "Haste for rounds a day: an extra attack on a full attack.",
+   "page": 23,
+   "db": "Boots of Speed",
+   "ref": "magic-items/wondrous-feet.md:389-408",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Boots%20of%20Speed"
+  },
+  "item:Ring of Protection": {
+   "rating": 4,
+   "note": "Deflection AC.",
+   "page": 23,
+   "db": "Ring of Protection",
+   "ref": "magic-items/rings.md:1806-1825",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Protection1"
+  },
+  "item:Amulet of Natural Armor": {
+   "rating": 4,
+   "note": "Natural armor AC.",
+   "page": 23,
+   "db": "Amulet of Natural Armor",
+   "ref": "magic-items/wondrous-neck.md:429-455",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Amulet%20of%20Natural%20Armor1"
+  },
+  "item:Belt of Physical Might": {
+   "rating": 3,
+   "note": "Two physical scores once you need both.",
+   "page": 23,
+   "db": "Belt of Physical Might",
+   "ref": "magic-items/wondrous-belts.md:324-347",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Belt%20of%20Physical%20Might2"
+  },
+  "item:Headband of Vast Intelligence": {
+   "rating": 3,
+   "note": "Skill ranks and the DCs of assassinate, slowing strike and master slayer.",
+   "page": 23,
+   "db": "Headband of Vast Intelligence",
+   "ref": "magic-items/wondrous-headband.md:825-861",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Headband%20of%20Vast%20Intelligence2"
+  },
+  "item:Dust of Disappearance": {
+   "rating": 3,
+   "note": "Greater invisibility for 2d6 rounds, which attacking doesn't end: a fight's worth of sneak attacks.",
+   "page": 23,
+   "db": "Dust of Disappearance",
+   "ref": "magic-items/wondrous-other-d-g.md:1157-1171",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Dust%20of%20Disappearance"
+  },
+  "item:Ring of Freedom of Movement": {
+   "rating": 3,
+   "note": "Grapples and paralysis can't stop you.",
+   "page": 23,
+   "db": "Ring of Freedom of Movement",
+   "ref": "magic-items/rings.md:1340-1354",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Freedom%20of%20Movement"
+  },
+  "item:Goggles of Night": {
+   "rating": 3,
+   "note": "Darkvision for scouting.",
+   "page": 23,
+   "db": "Goggles of Night",
+   "ref": "magic-items/wondrous-eyes.md:572-593",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Goggles%20of%20Night"
+  },
+  "item:Hat of Disguise": {
+   "rating": 3,
+   "note": "Disguise self at will for a spy or cleaner.",
+   "page": 23,
+   "db": "Hat of Disguise",
+   "ref": "magic-items/wondrous-head.md:1480-1500",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Hat%20of%20Disguise"
+  },
+  "item:Efficient Quiver": {
+   "rating": 3,
+   "note": "Carries arrows and a spare bow.",
+   "page": 23,
+   "db": "Efficient Quiver",
+   "ref": "magic-items/wondrous-other-d-g.md:1406-1435",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Efficient%20Quiver"
+  },
+  "item:Handy Haversack": {
+   "rating": 3,
+   "note": "Utility.",
+   "page": 23,
+   "db": "Handy Haversack",
+   "ref": "magic-items/wondrous-other-h-m.md:64-97",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Handy%20Haversack"
+  },
+  "item:Cloak of Elvenkind": {
+   "rating": 2,
+   "note": "+5 Stealth.",
+   "page": 23,
+   "db": "Cloak of Elvenkind",
+   "ref": "magic-items/wondrous-shoulders.md:406-427",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Cloak%20of%20Elvenkind"
+  },
+  "item:Boots of Elvenkind": {
+   "rating": 2,
+   "note": "+5 Acrobatics.",
+   "page": 24,
+   "db": "Boots of Elvenkind",
+   "ref": "magic-items/wondrous-feet.md:215-234",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Boots%20of%20Elvenkind"
+  },
+  "item:Robe of Blending": {
+   "rating": 2,
+   "note": "Alter self once a day for an hour, with the form's languages. A spy's disguise.",
+   "page": 24,
+   "db": "Robe of Blending",
+   "ref": "magic-items/wondrous-body.md:980-1000",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Robe%20of%20Blending"
+  },
+  "item:Blinkback Belt": {
+   "rating": 2,
+   "note": "Throw a weapon drawn from it and it teleports back to the belt: for a knife thrower.",
+   "page": 24,
+   "db": "Blinkback Belt",
+   "ref": "magic-items/wondrous-belts.md:653-673",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Blinkback%20Belt"
+  },
+  "item:Mithral": {
+   "rating": 5,
+   "note": "Armor counts one category lighter, with a higher max Dex. A mithral breastplate or chain shirt.",
+   "page": 24,
+   "db": "Mithral",
+   "ref": "equipment/special-materials.md:745-792",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/SpecialMaterials.aspx"
+  },
+  "item:Breastplate": {
+   "rating": 4,
+   "note": "The best medium armor for a Strength slayer.",
+   "page": 24,
+   "db": "Breastplate",
+   "ref": "equipment/armor-medium.md:43-57",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentArmorDisplay.aspx?ItemName=Breastplate"
+  },
+  "item:Chain Shirt": {
+   "rating": 4,
+   "note": "Light armor for a Dex slayer or an archer.",
+   "page": 24,
+   "db": "Chain shirt",
+   "ref": "equipment/armor-light.md:28-42",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentArmorDisplay.aspx?ItemName=Chain%20shirt"
+  },
+  "item:Greatsword": {
+   "rating": 4,
+   "note": "A two-handed weapon for Power Attack.",
+   "page": 24,
+   "db": "Greatsword",
+   "ref": "equipment/weapons-martial.md:564-579",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Greatsword"
+  },
+  "item:Composite Longbow": {
+   "rating": 4,
+   "note": "An archer's weapon; buy it at your Strength rating.",
+   "page": 24,
+   "db": "Composite longbow",
+   "ref": "equipment/weapons-martial.md:270-287",
+   "source": "Ranged Tactics Toolbox, CRB, UE",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Composite%20longbow"
+  },
+  "item:Rapier": {
+   "rating": 4,
+   "note": "The fencer's weapon, for Fencing Grace.",
+   "page": 24,
+   "db": "Rapier",
+   "ref": "equipment/weapons-martial.md:1411-1426",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Rapier"
+  },
+  "item:Falchion": {
+   "rating": 3,
+   "note": "Two-handed and slashing, 18–20: crits for Shatter Defenses and critical feats.",
+   "page": 24,
+   "db": "Falchion",
+   "ref": "equipment/weapons-martial.md:413-428",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Falchion"
+  },
+  "item:Guisarme": {
+   "rating": 3,
+   "note": "A reach trip weapon for a tripping slayer.",
+   "page": 24,
+   "db": "Guisarme",
+   "ref": "equipment/weapons-martial.md:583-598",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Guisarme"
+  },
+  "item:Short Sword": {
+   "rating": 3,
+   "note": "A light weapon for two-weapon fighting.",
+   "page": 24,
+   "db": "Short sword",
+   "ref": "equipment/weapons-martial.md:1616-1631",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Short%20sword"
+  },
+  "item:Dagger": {
+   "rating": 3,
+   "note": "Light and thrown: a backup, or a knife thrower's whole kit.",
+   "page": 24,
+   "db": "Dagger",
+   "ref": "equipment/weapons-simple.md:199-214",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Dagger"
+  },
+  "item:Greatclub": {
+   "rating": 3,
+   "note": "A two-handed bludgeoning weapon for nonlethal sneak attacks with Sap Adept.",
+   "page": 24,
+   "db": "Greatclub",
+   "ref": "equipment/weapons-martial.md:545-560",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Greatclub"
+  },
+  "item:Tanglefoot Bag": {
+   "rating": 3,
+   "note": "Entangles a foe: a cheap way to slow it.",
+   "page": 24,
+   "db": "Tanglefoot bag",
+   "ref": "equipment/gear-alchemical-weapons.md:1934-1951",
+   "source": "Alchemy Manual, UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Tanglefoot%20bag"
+  },
+  "item:Full Plate": {
+   "rating": 2,
+   "note": "Heavy armor, for a slayer with armored marauder.",
+   "page": 24,
+   "db": "Full plate",
+   "ref": "equipment/armor-heavy.md:82-96",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentArmorDisplay.aspx?ItemName=Full%20plate"
+  },
+  "item:Holy Water": {
+   "rating": 2,
+   "note": "Splash damage against undead; a grave warden pours it on the weapon.",
+   "page": 24,
+   "db": "Holy water",
+   "ref": "equipment/gear-alchemical-weapons.md:1292-1308",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Holy%20water"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: The Headsman",
+   "level": 20,
+   "summary_only": true,
+   "page": 26,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ],
+   "summary": "The class at its simplest and strongest. A greatsword, Power Attack and your studied target bonus on every swing; Dazzling Display frightens the room and Shatter Defenses makes every shaken foe flat-footed to you, so your sneak attack works without a flank. Bleeding attack and slowing strike make each sneak attack hurt for rounds after."
+  },
+  {
+   "name": "Build path 2: The Bow Slayer",
+   "level": 20,
+   "summary_only": true,
+   "page": 27,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ],
+   "summary": "A longbow, the archery combat style and Deadly Range. The style hands you Rapid Shot at 2nd and Manyshot at 6th without their prerequisites, and each Deadly Range pushes your ranged sneak attack 10 ft. further. Studied target adds to every arrow; from 12th, marksman's shot doubles the sneak attack dice of one shot at your studied target."
+  },
+  {
+   "name": "Build path 3: The Twin Fangs",
+   "level": 20,
+   "summary_only": true,
+   "page": 28,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ],
+   "summary": "Two short swords on a Strength chassis. The two-weapon combat style gives Two-Weapon Fighting at 2nd, Improved Two-Weapon Fighting at 6th and Greater Two-Weapon Fighting at 10th without their Dexterity prerequisites, so Dex 15 is enough. Every off-hand hit adds studied target damage and sneak attack, and bleeding attack stacks bleed from all of them."
+  },
+  {
+   "name": "Build path 4: The Fencer",
+   "level": 20,
+   "summary_only": true,
+   "page": 29,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ],
+   "summary": "A rapier, Dexterity to hit and to damage, and the deceptive combat style: Improved Feint at 4th and Greater Feint at 6th with no Combat Expertise or Int 13. A feint as a move action denies the foe its Dex against you, and Greater Feint denies it against every melee attack until your next turn, so you and your allies get sneak attacks without a flank."
+  },
+  {
+   "name": "Build path 5: The Shadow Killer (Stygian Slayer)",
+   "level": 20,
+   "summary_only": true,
+   "page": 30,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ],
+   "summary": "Invisibility from 4th, a falchion and assassinate. Each use of invisibility makes your next attack a sneak attack, and from 7th spell use lets you use wands of greater invisibility and other illusions. Shadowy mist form carries you through keyholes and out of trouble. From 12th, a foe that never saw you coming can die from one blow."
+  },
+  {
+   "name": "Build path 6: The Trip Hunter",
+   "level": 20,
+   "summary_only": true,
+   "page": 31,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ],
+   "summary": "A guisarme, reach and the unbalancing trick talent: Improved Trip at 2nd with no Combat Expertise, and Greater Trip at 6th. Foes who close on you provoke, foes you trip provoke again, and Combat Patrol stretches your threatened area. Slowing strike and opportunist turn every flank into a cage."
+  },
+  {
+   "name": "Build path 7: The Iron Warden",
+   "level": 20,
+   "summary_only": true,
+   "page": 32,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ],
+   "summary": "Full plate, a heavy shield and a longsword: the slayer as bodyguard. Armored marauder and armored swiftness let you wear heavy armor at full speed; Studied Ally adds your studied target bonus to aid another, and Bodyguard spends your attacks of opportunity on an adjacent ally's AC. In Harm's Way takes the hit that would have dropped the party's caster."
+  },
+  {
+   "name": "Build path 8: The Bounty Hunter",
+   "level": 20,
+   "summary_only": true,
+   "page": 33,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ],
+   "summary": "Bring them back alive. A greatclub, Enforcer and Shatter Defenses: every nonlethal hit lets you demoralize the foe for free, and Shatter Defenses makes a shaken foe flat-footed, so your sneak attacks land and Sap Master rolls their dice twice. Jaguar's grace makes the whole kit nonlethal with no penalty, and incapacitate knocks a studied foe out from 10th."
+  },
+  {
+   "name": "Build path 9: The Hidden Sniper (Sniper)",
+   "level": 20,
+   "summary_only": true,
+   "page": 34,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ],
+   "summary": "A longbow from hiding. The sniper archetype costs only track: it halves range penalties, and your first shot at a foe that doesn't know you are there ignores the 30-ft. sneak attack limit and adds your slayer level to the sneak attack. Camouflage and stealthy sniper keep you hidden between shots, and marksman's shot doubles the dice of one shot at your studied target."
+  },
+  {
+   "name": "Build path 10: The Vanguard (Vanguard)",
+   "level": 20,
+   "summary_only": true,
+   "page": 35,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ],
+   "summary": "The slayer as squad leader. Tactician gives a teamwork feat at 2nd and lets you share one with every ally within 30 ft. for rounds; with Precise Strike shared, every flanking ally adds 1d6 to each hit. Vanguard's bond hands allies half your studied target bonus, and from 7th you always act in the surprise round. Outflank and Paired Opportunists round out the kit."
+  },
+  {
+   "name": "Build path 11: The Knife Thrower (Cutthroat)",
+   "level": 20,
+   "summary_only": true,
+   "page": 36,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ],
+   "summary": "A city killer with a bandolier of daggers. Quick Draw and the thrown weapon combat style let you throw from both hands in a full attack, and Close-Quarters Thrower lets you do it in melee without provoking. The cutthroat studies a foe for free in the surprise round, so your opening volley is all sneak attacks with your studied target bonus."
+  },
+  {
+   "name": "Build path 12: The Grave Warden (Grave Warden)",
+   "level": 20,
+   "summary_only": true,
+   "page": 37,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ],
+   "summary": "A hunter of the dead with a longsword and a satchel of holy water. Quick Draw pulls a flask as a weapon; a swift action pours it on your blade so your next hit on an undead adds holy water damage. You ward yourself against death at 7th and destroy a studied undead with dustbringer from 10th. Trapfinding handles the tombs."
+  },
+  {
+   "name": "Build path 13: The Ghost Hunter (Spiritslayer)",
+   "level": 20,
+   "summary_only": true,
+   "page": 38,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ],
+   "summary": "A greatsword against ghosts, shadows and invisible stalkers. Spirit sense gives Blind-Fight at 2nd and lets you pinpoint invisible creatures without the +20 to the DC; the spiritslayer's own talents add Improved and Greater Blind-Fight. From 7th your attacks count as magic against an incorporeal studied target, and your sneak attack works on it."
+  },
+  {
+   "name": "Build path 14: The Contract Killer (Assassin)",
+   "level": 20,
+   "summary_only": true,
+   "page": 39,
+   "classes": [
+    [
+     "Slayer",
+     10
+    ],
+    [
+     "Assassin",
+     10
+    ]
+   ],
+   "summary": "Slayer 5, assassin 10, slayer 5, with a scythe. Reaping stalker makes the scythe hit as a larger weapon and threaten on 19–20 at ×4. The assassin adds five sneak attack dice and the death attack: study a foe for 3 rounds and one sneak attack can kill or paralyze it. You end with 8d6 sneak attack, two more dice than a single-classed slayer."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "The Headsman",
+   "rating": 5,
+   "pitch": "The class at its simplest and strongest. A greatsword, Power Attack and your studied target bonus on every swing; Dazzling Display frightens the room and Shatter Defenses makes every shaken foe flat-footed to you, so your sneak attack works without a flank. Bleeding attack and slowing strike make each sneak attack hurt for rounds after.",
+   "online": "1st (Power Attack and studied target); strong at 7th (Shatter Defenses) and 10th (opportunist).",
+   "round": "Round 1: study the most dangerous foe (move action) and attack, or charge. Round 2+: full attack the studied target from a flank; against a lone foe, use Dazzling Display once and then Shatter Defenses gives you sneak attacks without a flank.",
+   "tags": [
+    "melee",
+    "default"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (a bonus feat and 1/6 talent a level) or Half-Orc (sneak attack critical confirmation)."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 14, Wis 12, Cha 8. Increases to Str."
+    },
+    {
+     "what": "Archetype",
+     "text": "None."
+    },
+    {
+     "what": "Weapon",
+     "text": "A greatsword (or any two-handed martial weapon)."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Furious Focus, Step Up, Improved Initiative, Shatter Defenses, Combat Reflexes, Improved Critical, Critical Focus, Dreadful Carnage, Staggering Critical, Improved Iron Will."
+    },
+    {
+     "what": "Talents",
+     "text": "Weapon Training (Weapon Focus), Bleeding Attack, Combat Trick (Dazzling Display), Slowing Strike, Opportunist, Hunter's Surprise, a feat (Iron Will), Powerful Sneak, Deadly Sneak, Studied Ally."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Furious Focus (human); studied target, track"
+    },
+    {
+     "lvl": 2,
+     "text": "talent: weapon training (T); Weapon Focus (greatsword) (bonus)"
+    },
+    {
+     "lvl": 3,
+     "text": "Step Up; sneak attack +1d6"
+    },
+    {
+     "lvl": 4,
+     "text": "talent: bleeding attack (T)"
+    },
+    {
+     "lvl": 5,
+     "text": "Improved Initiative; 2nd studied target"
+    },
+    {
+     "lvl": 6,
+     "text": "talent: combat trick (T); Dazzling Display (bonus); sneak attack +2d6"
+    },
+    {
+     "lvl": 7,
+     "text": "Shatter Defenses; stalker (study as a swift action)"
+    },
+    {
+     "lvl": 8,
+     "text": "talent: slowing strike (T)"
+    },
+    {
+     "lvl": 9,
+     "text": "Combat Reflexes; sneak attack +3d6"
+    },
+    {
+     "lvl": 10,
+     "text": "advanced talent: opportunist (T); 3rd studied target"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (greatsword); swift tracker"
+    },
+    {
+     "lvl": 12,
+     "text": "advanced talent: hunter's surprise (T); sneak attack +4d6"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; slayer's advance"
+    },
+    {
+     "lvl": 14,
+     "text": "advanced talent: feat (T); Iron Will (bonus); quarry"
+    },
+    {
+     "lvl": 15,
+     "text": "Dreadful Carnage; 4th studied target, sneak attack +5d6"
+    },
+    {
+     "lvl": 16,
+     "text": "talent: powerful sneak (T)"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical; slayer's advance 2/day"
+    },
+    {
+     "lvl": 18,
+     "text": "advanced talent: deadly sneak (T); sneak attack +6d6"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will; improved quarry"
+    },
+    {
+     "lvl": 20,
+     "text": "talent: studied ally (T); 5th studied target; The Right Spot capstone"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 greatsword, then +2",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "Str"
+    },
+    {
+     "item": "mithral breastplate",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "your bad Will"
+    },
+    {
+     "item": "Boots of Speed",
+     "why": "an extra attack"
+    }
+   ],
+   "weak_points": [
+    "Dazzling Display costs a full round, and creatures immune to fear ignore it: against them you need a flank.",
+    "Medium armor and a two-handed weapon: AC is middling. Keep Con up."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free): take Toughness at 1st. Furious Focus and Dreadful Carnage still name Power Attack (Ask Your GM). Weapon Focus covers all heavy blades.",
+   "ask_your_gm": [
+    11
+   ],
+   "page": 26,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "name": "The Bow Slayer",
+   "rating": 5,
+   "pitch": "A longbow, the archery combat style and Deadly Range. The style hands you Rapid Shot at 2nd and Manyshot at 6th without their prerequisites, and each Deadly Range pushes your ranged sneak attack 10 ft. further. Studied target adds to every arrow; from 12th, marksman's shot doubles the sneak attack dice of one shot at your studied target.",
+   "online": "2nd (Rapid Shot); strong at 6th (Manyshot) and 8th (sneak attack to 50 ft.).",
+   "round": "Round 1: study a foe (move action) and shoot; foes who haven't acted are flat-footed, so every arrow within range adds sneak attack. Round 2+: full attacks at the studied target; shoot the foe an ally flanks.",
+   "tags": [
+    "archer",
+    "default"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human, or Catfolk for +1/3 sneak attack damage."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 14, Dex 18 (16 + 2), Con 14, Int 14, Wis 12, Cha 8. Increases to Dex."
+    },
+    {
+     "what": "Archetype",
+     "text": "None (or Sniper, which costs only track: see the Hidden Sniper path)."
+    },
+    {
+     "what": "Weapon",
+     "text": "A composite longbow at your Strength."
+    },
+    {
+     "what": "Feats",
+     "text": "Point-Blank Shot, Precise Shot, Deadly Aim, Weapon Focus (longbow), Improved Initiative, Clustered Shots, Improved Critical, Critical Focus, Iron Will, Snap Shot, Improved Snap Shot; style: Rapid Shot, Manyshot, Improved Precise Shot."
+    },
+    {
+     "what": "Talents",
+     "text": "Ranger Combat Style (Archery) three times, Deadly Range four times, Marksman's Shot, Sniper's Eye, Studied Ally."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Point-Blank Shot, Precise Shot (human); studied target"
+    },
+    {
+     "lvl": 2,
+     "text": "talent: ranger combat style, archery (T); Rapid Shot (bonus)"
+    },
+    {
+     "lvl": 3,
+     "text": "Deadly Aim; sneak attack +1d6"
+    },
+    {
+     "lvl": 4,
+     "text": "talent: deadly range (T)"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Focus (longbow); 2nd studied target"
+    },
+    {
+     "lvl": 6,
+     "text": "talent: ranger combat style, archery (T); Manyshot (bonus); sneak attack +2d6"
+    },
+    {
+     "lvl": 7,
+     "text": "Improved Initiative; stalker"
+    },
+    {
+     "lvl": 8,
+     "text": "talent: deadly range (T)"
+    },
+    {
+     "lvl": 9,
+     "text": "Clustered Shots; sneak attack +3d6"
+    },
+    {
+     "lvl": 10,
+     "text": "talent: ranger combat style, archery (T); Improved Precise Shot (bonus); 3rd studied target"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (longbow); swift tracker"
+    },
+    {
+     "lvl": 12,
+     "text": "talent: marksman's shot (T); sneak attack +4d6"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; slayer's advance"
+    },
+    {
+     "lvl": 14,
+     "text": "talent: deadly range (T); quarry"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; 4th studied target, sneak attack +5d6"
+    },
+    {
+     "lvl": 16,
+     "text": "talent: sniper's eye (T)"
+    },
+    {
+     "lvl": 17,
+     "text": "Snap Shot"
+    },
+    {
+     "lvl": 18,
+     "text": "talent: deadly range (T); sneak attack +6d6"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Snap Shot; improved quarry"
+    },
+    {
+     "lvl": 20,
+     "text": "talent: studied ally (T); 5th studied target; The Right Spot capstone"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 composite longbow, then +2",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "Dex"
+    },
+    {
+     "item": "mithral chain shirt",
+     "why": "AC"
+    },
+    {
+     "item": "Efficient Quiver",
+     "why": "arrows"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Sneak attack still needs a flat-footed or flanked foe: in a long fight you shoot for studied target damage alone.",
+    "Concealment stops your sneak attack; sniper's eye helps only within 30 ft."
+   ],
+   "eitr": "Deadly Aim is removed (Risky Strike covers ranged attacks): take Toughness. The archery style list changes (Point-Blank Master and Parting Shot open at 6th); Rapid Shot and Point-Blank Shot need Precise Shot, which you already take at 1st.",
+   "ask_your_gm": [
+    11,
+    3,
+    4
+   ],
+   "page": 27,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "name": "The Twin Fangs",
+   "rating": 4,
+   "pitch": "Two short swords on a Strength chassis. The two-weapon combat style gives Two-Weapon Fighting at 2nd, Improved Two-Weapon Fighting at 6th and Greater Two-Weapon Fighting at 10th without their Dexterity prerequisites, so Dex 15 is enough. Every off-hand hit adds studied target damage and sneak attack, and bleeding attack stacks bleed from all of them.",
+   "online": "2nd (Two-Weapon Fighting); strong at 6th (two off-hand attacks) and 10th (three).",
+   "round": "Round 1: study the foe and move into a flank. Round 2+: full attack with both swords; Step Up keeps you in the flank. Shatter Defenses from 9th covers foes you can't flank.",
+   "tags": [
+    "melee",
+    "two-weapon"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 15, Con 14, Int 14, Wis 10, Cha 8. Increases to Str."
+    },
+    {
+     "what": "Archetype",
+     "text": "None."
+    },
+    {
+     "what": "Weapon",
+     "text": "Two short swords (or a longsword and a short sword)."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Weapon Focus (short sword), Double Slice, Step Up, Dazzling Display, Shatter Defenses, Improved Critical, Critical Focus, Combat Reflexes, Bleeding Critical, Iron Will; style: Two-Weapon Fighting, Improved Two-Weapon Fighting, Greater Two-Weapon Fighting."
+    },
+    {
+     "what": "Talents",
+     "text": "Ranger Combat Style (Two-Weapon Combat) three times, Bleeding Attack, Slowing Strike, Opportunist, Powerful Sneak, Deadly Sneak, Studied Ally, Unwitting Ally."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Weapon Focus (short sword) (human); studied target"
+    },
+    {
+     "lvl": 2,
+     "text": "talent: ranger combat style, two-weapon combat (T); Two-Weapon Fighting (bonus)"
+    },
+    {
+     "lvl": 3,
+     "text": "Double Slice; sneak attack +1d6"
+    },
+    {
+     "lvl": 4,
+     "text": "talent: bleeding attack (T)"
+    },
+    {
+     "lvl": 5,
+     "text": "Step Up; 2nd studied target"
+    },
+    {
+     "lvl": 6,
+     "text": "talent: ranger combat style, two-weapon combat (T); Improved Two-Weapon Fighting (bonus); sneak attack +2d6"
+    },
+    {
+     "lvl": 7,
+     "text": "Dazzling Display; stalker"
+    },
+    {
+     "lvl": 8,
+     "text": "talent: slowing strike (T)"
+    },
+    {
+     "lvl": 9,
+     "text": "Shatter Defenses; sneak attack +3d6"
+    },
+    {
+     "lvl": 10,
+     "text": "talent: ranger combat style, two-weapon combat (T); Greater Two-Weapon Fighting (bonus); 3rd studied target"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (short sword); swift tracker"
+    },
+    {
+     "lvl": 12,
+     "text": "advanced talent: opportunist (T); sneak attack +4d6"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; slayer's advance"
+    },
+    {
+     "lvl": 14,
+     "text": "talent: powerful sneak (T); quarry"
+    },
+    {
+     "lvl": 15,
+     "text": "Combat Reflexes; 4th studied target, sneak attack +5d6"
+    },
+    {
+     "lvl": 16,
+     "text": "advanced talent: deadly sneak (T)"
+    },
+    {
+     "lvl": 17,
+     "text": "Bleeding Critical"
+    },
+    {
+     "lvl": 18,
+     "text": "talent: studied ally (T); sneak attack +6d6"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will; improved quarry"
+    },
+    {
+     "lvl": 20,
+     "text": "talent: unwitting ally (T); 5th studied target; master slayer"
+    }
+   ],
+   "items": [
+    {
+     "item": "two +1 short swords, then +2",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "Str"
+    },
+    {
+     "item": "mithral breastplate",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Amulet of Natural Armor",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "You must full attack: a foe that moves away each round costs you most of your damage.",
+    "Two magic weapons cost twice as much.",
+    "Only one sneak attack talent applies to each hit, so pick bleeding attack for most hits."
+   ],
+   "eitr": "Power Attack is removed. The EitR two-weapon list puts Greater Two-Weapon Fighting (both extra attacks) at 6th, so take Two-Weapon Rend with the 10th-level pick. Weapon Focus covers all light blades.",
+   "ask_your_gm": [
+    11,
+    3
+   ],
+   "page": 28,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "name": "The Fencer",
+   "rating": 4,
+   "pitch": "A rapier, Dexterity to hit and to damage, and the deceptive combat style: Improved Feint at 4th and Greater Feint at 6th with no Combat Expertise or Int 13. A feint as a move action denies the foe its Dex against you, and Greater Feint denies it against every melee attack until your next turn, so you and your allies get sneak attacks without a flank.",
+   "online": "4th (move-action feint); strong at 6th (Greater Feint).",
+   "round": "Round 1: study the foe and attack (it is flat-footed if it hasn't acted). Round 2+: feint (move action) and attack, or, once an ally flanks with you, full attack. From 7th, study is a swift action.",
+   "tags": [
+    "melee",
+    "finesse",
+    "solo"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Half-Elf (feint favored class bonus) or Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 18 (16 + 2), Con 14, Int 14, Wis 14, Cha 10. Increases to Dex."
+    },
+    {
+     "what": "Archetype",
+     "text": "None."
+    },
+    {
+     "what": "Weapon",
+     "text": "A rapier."
+    },
+    {
+     "what": "Feats",
+     "text": "Weapon Focus (rapier), Dodge, Fencing Grace, Improved Initiative, Combat Reflexes, Improved Critical, Critical Focus, Iron Will, Sickening Critical, Improved Iron Will, Staggering Critical; style: Improved Feint, Greater Feint."
+    },
+    {
+     "what": "Talents",
+     "text": "Finesse Rogue (Weapon Finesse), Ranger Combat Style (Deceptive) twice, Slowing Strike, Opportunist, Bleeding Attack, Powerful Sneak, Deadly Sneak, Hunter's Surprise, Fast Stealth."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Focus (rapier), Dodge (human); studied target"
+    },
+    {
+     "lvl": 2,
+     "text": "talent: finesse rogue (T); Weapon Finesse (bonus)"
+    },
+    {
+     "lvl": 3,
+     "text": "Fencing Grace; sneak attack +1d6"
+    },
+    {
+     "lvl": 4,
+     "text": "talent: ranger combat style, deceptive (T); Improved Feint (bonus)"
+    },
+    {
+     "lvl": 5,
+     "text": "Improved Initiative; 2nd studied target"
+    },
+    {
+     "lvl": 6,
+     "text": "talent: ranger combat style, deceptive (T); Greater Feint (bonus); sneak attack +2d6"
+    },
+    {
+     "lvl": 7,
+     "text": "Combat Reflexes; stalker"
+    },
+    {
+     "lvl": 8,
+     "text": "talent: slowing strike (T)"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (rapier); sneak attack +3d6"
+    },
+    {
+     "lvl": 10,
+     "text": "advanced talent: opportunist (T); 3rd studied target"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; swift tracker"
+    },
+    {
+     "lvl": 12,
+     "text": "talent: bleeding attack (T); sneak attack +4d6"
+    },
+    {
+     "lvl": 13,
+     "text": "Iron Will; slayer's advance"
+    },
+    {
+     "lvl": 14,
+     "text": "talent: powerful sneak (T); quarry"
+    },
+    {
+     "lvl": 15,
+     "text": "Sickening Critical; 4th studied target, sneak attack +5d6"
+    },
+    {
+     "lvl": 16,
+     "text": "advanced talent: deadly sneak (T)"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 18,
+     "text": "advanced talent: hunter's surprise (T); sneak attack +6d6"
+    },
+    {
+     "lvl": 19,
+     "text": "Staggering Critical; improved quarry"
+    },
+    {
+     "lvl": 20,
+     "text": "talent: fast stealth (T); 5th studied target; The Right Spot capstone"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 rapier, then +2",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack, damage and AC"
+    },
+    {
+     "item": "mithral chain shirt",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "Feinting costs your move action: one attack a round until an ally flanks with you.",
+    "Creatures that can't be fooled (mindless, or with no Int) ignore feints: flank them instead."
+   ],
+   "eitr": "Weapon Finesse is removed, so the finesse rogue talent does nothing (take weapon training). Fencing Grace names Weapon Finesse, and the deceptive style should give Deft Maneuvers in place of Improved Feint: agree both (Ask Your GM).",
+   "ask_your_gm": [
+    11,
+    3
+   ],
+   "page": 29,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "name": "The Shadow Killer (Stygian Slayer)",
+   "rating": 4,
+   "pitch": "Invisibility from 4th, a falchion and assassinate. Each use of invisibility makes your next attack a sneak attack, and from 7th spell use lets you use wands of greater invisibility and other illusions. Shadowy mist form carries you through keyholes and out of trouble. From 12th, a foe that never saw you coming can die from one blow.",
+   "online": "4th (invisibility); strong at 7th (spell use) and 12th (assassinate).",
+   "round": "Before the fight: go invisible and study the target. Round 1: a sneak attack from invisibility (or assassinate after a round of study). Round 2+: full attack from a flank; Shadow Strike keeps sneak attack working in darkness and fog.",
+   "tags": [
+    "melee",
+    "stealth",
+    "assassin"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 14, Wis 12, Cha 8. Increases to Str."
+    },
+    {
+     "what": "Archetype",
+     "text": "Stygian Slayer: light armor only; invisibility (4th), spell use (7th), shadowy mist form (10th)."
+    },
+    {
+     "what": "Weapon",
+     "text": "A falchion: two-handed, 18–20."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Furious Focus, Improved Initiative, Shadow Strike, Iron Will, Improved Critical, Critical Focus, Dreadful Carnage, Staggering Critical, Improved Iron Will, Combat Reflexes."
+    },
+    {
+     "what": "Talents",
+     "text": "Weapon Training, Slowing Strike, Surprise Attack, Assassinate, Fast Stealth, Hunter's Surprise, Powerful Sneak, Deadly Sneak."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Furious Focus (human); studied target"
+    },
+    {
+     "lvl": 2,
+     "text": "talent: weapon training (T); Weapon Focus (falchion) (bonus)"
+    },
+    {
+     "lvl": 3,
+     "text": "Improved Initiative; sneak attack +1d6"
+    },
+    {
+     "lvl": 4,
+     "text": "invisibility 1/day (archetype)"
+    },
+    {
+     "lvl": 5,
+     "text": "Shadow Strike; 2nd studied target"
+    },
+    {
+     "lvl": 6,
+     "text": "talent: slowing strike (T); sneak attack +2d6"
+    },
+    {
+     "lvl": 7,
+     "text": "Iron Will; spell use (archetype)"
+    },
+    {
+     "lvl": 8,
+     "text": "talent: surprise attack (T); invisibility 2/day"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (falchion); sneak attack +3d6"
+    },
+    {
+     "lvl": 10,
+     "text": "shadowy mist form (archetype); 3rd studied target"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; swift tracker"
+    },
+    {
+     "lvl": 12,
+     "text": "advanced talent: assassinate (T); invisibility 3/day; sneak attack +4d6"
+    },
+    {
+     "lvl": 13,
+     "text": "Dreadful Carnage; slayer's advance"
+    },
+    {
+     "lvl": 14,
+     "text": "talent: fast stealth (T); quarry"
+    },
+    {
+     "lvl": 15,
+     "text": "Staggering Critical; 4th studied target, sneak attack +5d6"
+    },
+    {
+     "lvl": 16,
+     "text": "advanced talent: hunter's surprise (T); invisibility 4/day"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 18,
+     "text": "talent: powerful sneak (T); sneak attack +6d6"
+    },
+    {
+     "lvl": 19,
+     "text": "Combat Reflexes; improved quarry"
+    },
+    {
+     "lvl": 20,
+     "text": "advanced talent: deadly sneak (T); invisibility 5/day; master slayer"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 falchion, then +2",
+     "why": "attack and damage"
+    },
+    {
+     "item": "mithral chain shirt",
+     "why": "light armor"
+    },
+    {
+     "item": "a wand of greater invisibility",
+     "why": "from 7th"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "Str"
+    },
+    {
+     "item": "Cloak of Elvenkind",
+     "why": "Stealth"
+    }
+   ],
+   "weak_points": [
+    "Light armor only, on a front-liner: buy mithral and a ring of protection early.",
+    "Invisibility ends when you attack; only greater invisibility from a wand lasts the fight."
+   ],
+   "eitr": "Power Attack is removed: take Toughness at 1st. Furious Focus and Dreadful Carnage name Power Attack (Ask Your GM).",
+   "ask_your_gm": [
+    11
+   ],
+   "page": 30,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "name": "The Trip Hunter",
+   "rating": 4,
+   "pitch": "A guisarme, reach and the unbalancing trick talent: Improved Trip at 2nd with no Combat Expertise, and Greater Trip at 6th. Foes who close on you provoke, foes you trip provoke again, and Combat Patrol stretches your threatened area. Slowing strike and opportunist turn every flank into a cage.",
+   "online": "2nd (Improved Trip); strong at 6th (Greater Trip) and 11th (Combat Patrol).",
+   "round": "Round 1: study the foe and attack from 10 ft. Round 2+: trip in place of your first attack (Greater Trip gives a free attack when it falls), then full attack; a prone foe that stands provokes. Flank with an ally for sneak attack.",
+   "tags": [
+    "melee",
+    "control",
+    "reach"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 14, Wis 12, Cha 8. Increases to Str."
+    },
+    {
+     "what": "Archetype",
+     "text": "None."
+    },
+    {
+     "what": "Weapon",
+     "text": "A guisarme (reach, trip)."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Combat Reflexes, Weapon Focus (guisarme), Furious Focus, Dodge, Mobility, Combat Patrol, Improved Critical, Critical Focus, Staggering Critical, Iron Will; talents: Improved Trip, Greater Trip."
+    },
+    {
+     "what": "Talents",
+     "text": "Unbalancing Trick, Slowing Strike, Combat Trick (Greater Trip), Bleeding Attack, Opportunist, Studied Ally, Powerful Sneak, Deadly Sneak, Blood Reader, Woodland Stride."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Combat Reflexes (human); studied target"
+    },
+    {
+     "lvl": 2,
+     "text": "talent: unbalancing trick (T); Improved Trip (bonus)"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (guisarme); sneak attack +1d6"
+    },
+    {
+     "lvl": 4,
+     "text": "talent: slowing strike (T)"
+    },
+    {
+     "lvl": 5,
+     "text": "Furious Focus; 2nd studied target"
+    },
+    {
+     "lvl": 6,
+     "text": "talent: combat trick (T); Greater Trip (bonus); sneak attack +2d6"
+    },
+    {
+     "lvl": 7,
+     "text": "Dodge; stalker"
+    },
+    {
+     "lvl": 8,
+     "text": "talent: bleeding attack (T)"
+    },
+    {
+     "lvl": 9,
+     "text": "Mobility; sneak attack +3d6"
+    },
+    {
+     "lvl": 10,
+     "text": "advanced talent: opportunist (T); 3rd studied target"
+    },
+    {
+     "lvl": 11,
+     "text": "Combat Patrol; swift tracker"
+    },
+    {
+     "lvl": 12,
+     "text": "talent: studied ally (T); sneak attack +4d6"
+    },
+    {
+     "lvl": 13,
+     "text": "Improved Critical (guisarme); slayer's advance"
+    },
+    {
+     "lvl": 14,
+     "text": "talent: powerful sneak (T); quarry"
+    },
+    {
+     "lvl": 15,
+     "text": "Critical Focus; 4th studied target, sneak attack +5d6"
+    },
+    {
+     "lvl": 16,
+     "text": "advanced talent: deadly sneak (T)"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 18,
+     "text": "talent: blood reader (T); sneak attack +6d6"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will; improved quarry"
+    },
+    {
+     "lvl": 20,
+     "text": "advanced talent: woodland stride (T); 5th studied target; master slayer"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 guisarme, then +2",
+     "why": "attack, damage and trips"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "Str"
+    },
+    {
+     "item": "mithral breastplate",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Freedom of Movement",
+     "why": "grapples"
+    }
+   ],
+   "weak_points": [
+    "Prone foes take –4 AC against melee but are not denied Dex: you still need a flank for sneak attack.",
+    "Big and many-legged foes are hard or impossible to trip."
+   ],
+   "eitr": "Improved Trip is folded into Deft Maneuvers: agree that unbalancing trick grants it (Ask Your GM). Greater Trip then needs Deft Maneuvers, Dex 13 and BAB +6. Power Attack is removed; Mobility is part of Dodge, so take Toughness at 9th.",
+   "ask_your_gm": [
+    11
+   ],
+   "page": 31,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "name": "The Iron Warden",
+   "rating": 4,
+   "pitch": "Full plate, a heavy shield and a longsword: the slayer as bodyguard. Armored marauder and armored swiftness let you wear heavy armor at full speed; Studied Ally adds your studied target bonus to aid another, and Bodyguard spends your attacks of opportunity on an adjacent ally's AC. In Harm's Way takes the hit that would have dropped the party's caster.",
+   "online": "3rd (Bodyguard); strong at 6th (full speed in heavy armor) and 7th (In Harm's Way).",
+   "round": "Round 1: study the foe (or your most fragile ally, with Studied Ally) and step next to the caster. Round 2+: attack the foe that engages you; aid the ally's AC with attacks of opportunity; flank when you can for sneak attack.",
+   "tags": [
+    "melee",
+    "defender"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Halfling (dodge AC against your studied target)."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 14, Int 14, Wis 12, Cha 10. Increases to Str."
+    },
+    {
+     "what": "Archetype",
+     "text": "None."
+    },
+    {
+     "what": "Weapon",
+     "text": "A longsword and a heavy shield, in full plate."
+    },
+    {
+     "what": "Feats",
+     "text": "Combat Reflexes, Power Attack, Bodyguard, Weapon Focus (longsword), In Harm's Way, Step Up, Improved Critical, Critical Focus, Iron Will, Improved Iron Will, Staggering Critical."
+    },
+    {
+     "what": "Talents",
+     "text": "Armored Marauder, Studied Ally, Armored Swiftness, Combat Trick, Opportunist, Slowing Strike, Bleeding Attack, a feat (Toughness), Blood Reader, Powerful Sneak."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Combat Reflexes, Power Attack (human); studied target"
+    },
+    {
+     "lvl": 2,
+     "text": "talent: armored marauder (T)"
+    },
+    {
+     "lvl": 3,
+     "text": "Bodyguard; sneak attack +1d6"
+    },
+    {
+     "lvl": 4,
+     "text": "talent: studied ally (T)"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Focus (longsword); 2nd studied target"
+    },
+    {
+     "lvl": 6,
+     "text": "talent: armored swiftness (T); sneak attack +2d6"
+    },
+    {
+     "lvl": 7,
+     "text": "In Harm's Way; stalker"
+    },
+    {
+     "lvl": 8,
+     "text": "talent: combat trick (T); Shield Focus (bonus)"
+    },
+    {
+     "lvl": 9,
+     "text": "Step Up; sneak attack +3d6"
+    },
+    {
+     "lvl": 10,
+     "text": "advanced talent: opportunist (T); 3rd studied target"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (longsword); swift tracker"
+    },
+    {
+     "lvl": 12,
+     "text": "talent: slowing strike (T); sneak attack +4d6"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; slayer's advance"
+    },
+    {
+     "lvl": 14,
+     "text": "talent: bleeding attack (T); quarry"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; 4th studied target, sneak attack +5d6"
+    },
+    {
+     "lvl": 16,
+     "text": "advanced talent: feat (T); Toughness (bonus)"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 18,
+     "text": "talent: blood reader (T); sneak attack +6d6"
+    },
+    {
+     "lvl": 19,
+     "text": "Staggering Critical; improved quarry"
+    },
+    {
+     "lvl": 20,
+     "text": "talent: powerful sneak (T); 5th studied target; master slayer"
+    }
+   ],
+   "items": [
+    {
+     "item": "Full Plate, +1 then +2",
+     "why": "AC"
+    },
+    {
+     "item": "+1 longsword, then +2",
+     "why": "attack and damage"
+    },
+    {
+     "item": "heavy shield, +1 then +2",
+     "why": "AC"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Less damage than any other slayer: a one-handed weapon and feats spent on defense.",
+    "Armored marauder may be an advanced talent at your table (Ask Your GM); if so, start in a breastplate and take it at 10th."
+   ],
+   "eitr": "Power Attack is removed: take Toughness at 1st and drop the advanced talent feat for another talent. Shield Focus also adds +4 AC against ranged attacks under EitR.",
+   "ask_your_gm": [
+    4,
+    11
+   ],
+   "page": 32,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "name": "The Bounty Hunter",
+   "rating": 3,
+   "pitch": "Bring them back alive. A greatclub, Enforcer and Shatter Defenses: every nonlethal hit lets you demoralize the foe for free, and Shatter Defenses makes a shaken foe flat-footed, so your sneak attacks land and Sap Master rolls their dice twice. Jaguar's grace makes the whole kit nonlethal with no penalty, and incapacitate knocks a studied foe out from 10th.",
+   "online": "4th (nonlethal sneak attack with jaguar's grace); strong at 9th (Sap Master) and 13th (Shatter Defenses).",
+   "round": "Round 1: study the foe and hit it: Enforcer demoralizes it. Round 2+: full attack; against a shaken foe Shatter Defenses (13th) makes every hit a flat-footed sneak attack. Swap a sneak attack for a dirty trick (blind, entangle) when you need control.",
+   "tags": [
+    "melee",
+    "nonlethal",
+    "control"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 14, Int 12, Wis 10, Cha 14. Cha for Intimidate; increases to Str."
+    },
+    {
+     "what": "Archetype",
+     "text": "Bounty Hunter: light armor and light shields; dirty trick (2nd), submission hold (6th), incapacitate (10th)."
+    },
+    {
+     "what": "Weapon",
+     "text": "A greatclub (two-handed, bludgeoning), plus a net and a lasso."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Enforcer, Sap Adept, Furious Focus, Weapon Focus (greatclub), Sap Master, Dazzling Display, Shatter Defenses, Improved Critical, Critical Focus, Iron Will."
+    },
+    {
+     "what": "Talents",
+     "text": "Jaguar's Grace, Jaguar's Pounce, Jaguar's Protection, Slowing Strike, Knock-Out Blow, Hard to Fool, Foil Scrutiny."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Enforcer (human); studied target"
+    },
+    {
+     "lvl": 2,
+     "text": "dirty trick (archetype)"
+    },
+    {
+     "lvl": 3,
+     "text": "Sap Adept; sneak attack +1d6"
+    },
+    {
+     "lvl": 4,
+     "text": "talent: jaguar's grace (T)"
+    },
+    {
+     "lvl": 5,
+     "text": "Furious Focus; 2nd studied target"
+    },
+    {
+     "lvl": 6,
+     "text": "submission hold (archetype); sneak attack +2d6"
+    },
+    {
+     "lvl": 7,
+     "text": "Weapon Focus (greatclub); stalker"
+    },
+    {
+     "lvl": 8,
+     "text": "talent: jaguar's pounce (T)"
+    },
+    {
+     "lvl": 9,
+     "text": "Sap Master; sneak attack +3d6"
+    },
+    {
+     "lvl": 10,
+     "text": "incapacitate (archetype); 3rd studied target"
+    },
+    {
+     "lvl": 11,
+     "text": "Dazzling Display; swift tracker"
+    },
+    {
+     "lvl": 12,
+     "text": "talent: jaguar's protection (T); sneak attack +4d6"
+    },
+    {
+     "lvl": 13,
+     "text": "Shatter Defenses; slayer's advance"
+    },
+    {
+     "lvl": 14,
+     "text": "talent: slowing strike (T); quarry"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Critical (greatclub); 4th studied target, sneak attack +5d6"
+    },
+    {
+     "lvl": 16,
+     "text": "advanced talent: knock-out blow (T)"
+    },
+    {
+     "lvl": 17,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 18,
+     "text": "talent: hard to fool (T); sneak attack +6d6"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will; improved quarry"
+    },
+    {
+     "lvl": 20,
+     "text": "talent: foil scrutiny (T); 5th studied target; master slayer (knock out)"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 greatclub, then +2",
+     "why": "attack and damage"
+    },
+    {
+     "item": "mithral chain shirt",
+     "why": "light armor"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "Str"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Tanglefoot Bag",
+     "why": "slow a runner"
+    }
+   ],
+   "weak_points": [
+    "Undead, constructs and many oozes are immune to nonlethal damage: carry a lethal weapon and switch.",
+    "Shatter Defenses comes late (13th); before that you need a flank like everyone else."
+   ],
+   "eitr": "Power Attack is removed: take Toughness at 1st. EitR already removes the –4 for nonlethal damage, but you can't confirm critical hits on nonlethal attacks, so drop Improved Critical and Critical Focus for Toughness and Iron Will earlier.",
+   "ask_your_gm": [
+    11
+   ],
+   "page": 33,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "name": "The Hidden Sniper (Sniper)",
+   "rating": 4,
+   "pitch": "A longbow from hiding. The sniper archetype costs only track: it halves range penalties, and your first shot at a foe that doesn't know you are there ignores the 30-ft. sneak attack limit and adds your slayer level to the sneak attack. Camouflage and stealthy sniper keep you hidden between shots, and marksman's shot doubles the dice of one shot at your studied target.",
+   "online": "2nd (deadly sniper); strong at 10th (stealthy sniper) and 12th (marksman's shot).",
+   "round": "Before the fight: hide, study the target from cover. Round 1: the opening shot (deadly sniper; from 12th, marksman's shot), then Stealth to snipe again (–20, –10 from 10th). Round 2+: snipe, or full attack once you are found.",
+   "tags": [
+    "archer",
+    "stealth"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human, Elf or Wayang (studied target Stealth from the favored class bonus)."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 14, Dex 18 (16 + 2), Con 14, Int 14, Wis 12, Cha 8. Increases to Dex."
+    },
+    {
+     "what": "Archetype",
+     "text": "Sniper: accuracy (1st), deadly sniper (2nd); replaces only track."
+    },
+    {
+     "what": "Weapon",
+     "text": "A composite longbow at your Strength."
+    },
+    {
+     "what": "Feats",
+     "text": "Point-Blank Shot, Precise Shot, Deadly Aim, Weapon Focus (longbow), Improved Initiative, Clustered Shots, Improved Critical, Critical Focus, Iron Will, Improved Iron Will, Staggering Critical; style: Rapid Shot, Manyshot."
+    },
+    {
+     "what": "Talents",
+     "text": "Ranger Combat Style (Archery) twice, Camouflage, Sniper's Eye, Stealthy Sniper, Marksman's Shot, Deadly Range twice, Assassinate, Fast Stealth."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Point-Blank Shot, Precise Shot (human); accuracy (archetype)"
+    },
+    {
+     "lvl": 2,
+     "text": "deadly sniper (archetype); talent: ranger combat style, archery (T); Rapid Shot (bonus)"
+    },
+    {
+     "lvl": 3,
+     "text": "Deadly Aim; sneak attack +1d6"
+    },
+    {
+     "lvl": 4,
+     "text": "talent: camouflage (T)"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Focus (longbow); 2nd studied target"
+    },
+    {
+     "lvl": 6,
+     "text": "talent: ranger combat style, archery (T); Manyshot (bonus); sneak attack +2d6"
+    },
+    {
+     "lvl": 7,
+     "text": "Improved Initiative; stalker"
+    },
+    {
+     "lvl": 8,
+     "text": "talent: sniper's eye (T)"
+    },
+    {
+     "lvl": 9,
+     "text": "Clustered Shots; sneak attack +3d6"
+    },
+    {
+     "lvl": 10,
+     "text": "advanced talent: stealthy sniper (T); 3rd studied target"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (longbow); swift tracker"
+    },
+    {
+     "lvl": 12,
+     "text": "talent: marksman's shot (T); sneak attack +4d6"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; slayer's advance"
+    },
+    {
+     "lvl": 14,
+     "text": "talent: deadly range (T); quarry"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; 4th studied target, sneak attack +5d6"
+    },
+    {
+     "lvl": 16,
+     "text": "advanced talent: assassinate (T)"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 18,
+     "text": "talent: deadly range (T); sneak attack +6d6"
+    },
+    {
+     "lvl": 19,
+     "text": "Staggering Critical; improved quarry"
+    },
+    {
+     "lvl": 20,
+     "text": "talent: fast stealth (T); 5th studied target; master slayer"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 composite longbow, then +2",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Cloak of Elvenkind",
+     "why": "Stealth"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "Dex"
+    },
+    {
+     "item": "Eyes of the Eagle",
+     "why": "Perception"
+    },
+    {
+     "item": "mithral chain shirt",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "Deadly sniper works once per foe: after the first shot it knows you are there.",
+    "Sniping takes your move action, so you make one attack a round while you stay hidden."
+   ],
+   "eitr": "Deadly Aim is removed: take Toughness. The archery style list changes; Rapid Shot and Point-Blank Shot need Precise Shot, taken at 1st.",
+   "ask_your_gm": [
+    11,
+    3,
+    4
+   ],
+   "page": 34,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "name": "The Vanguard (Vanguard)",
+   "rating": 4,
+   "pitch": "The slayer as squad leader. Tactician gives a teamwork feat at 2nd and lets you share one with every ally within 30 ft. for rounds; with Precise Strike shared, every flanking ally adds 1d6 to each hit. Vanguard's bond hands allies half your studied target bonus, and from 7th you always act in the surprise round. Outflank and Paired Opportunists round out the kit.",
+   "online": "2nd (tactician: Precise Strike for the party); strong at 4th (vanguard's bond) and 9th (Paired Opportunists).",
+   "round": "Round 1: you always act in the surprise round. Share Precise Strike (standard action) or study the foe and attack. Round 2+: vanguard's bond (move action) on the main foe, then attack from a flank.",
+   "tags": [
+    "melee",
+    "teamwork",
+    "party"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 14, Int 15, Wis 12, Cha 8. Int for vanguard's bond rounds; increases to Str."
+    },
+    {
+     "what": "Archetype",
+     "text": "Vanguard: lookout (1st), tactician (2nd), vanguard's bond (4th), ever ready (7th)."
+    },
+    {
+     "what": "Weapon",
+     "text": "A greataxe."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Furious Focus, Weapon Focus (greataxe), Outflank, Combat Reflexes, Paired Opportunists, Improved Critical, Critical Focus, Shake It Off, Staggering Critical, Iron Will; tactician: Precise Strike."
+    },
+    {
+     "what": "Talents",
+     "text": "Extra tactician uses at 8th, 14th and 20th; Slowing Strike, Opportunist, Bleeding Attack, Studied Ally, Hunter's Surprise."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Furious Focus (human); lookout (archetype)"
+    },
+    {
+     "lvl": 2,
+     "text": "tactician: Precise Strike (bonus)"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (greataxe); sneak attack +1d6"
+    },
+    {
+     "lvl": 4,
+     "text": "vanguard's bond (archetype)"
+    },
+    {
+     "lvl": 5,
+     "text": "Outflank; 2nd studied target"
+    },
+    {
+     "lvl": 6,
+     "text": "talent: slowing strike (T); sneak attack +2d6"
+    },
+    {
+     "lvl": 7,
+     "text": "Combat Reflexes; ever ready (archetype)"
+    },
+    {
+     "lvl": 8,
+     "text": "one more tactician use a day (archetype)"
+    },
+    {
+     "lvl": 9,
+     "text": "Paired Opportunists; sneak attack +3d6"
+    },
+    {
+     "lvl": 10,
+     "text": "advanced talent: opportunist (T); 3rd studied target"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (greataxe); swift tracker"
+    },
+    {
+     "lvl": 12,
+     "text": "talent: bleeding attack (T); sneak attack +4d6"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; slayer's advance"
+    },
+    {
+     "lvl": 14,
+     "text": "one more tactician use a day (archetype); quarry"
+    },
+    {
+     "lvl": 15,
+     "text": "Shake It Off; 4th studied target, sneak attack +5d6"
+    },
+    {
+     "lvl": 16,
+     "text": "talent: studied ally (T)"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 18,
+     "text": "advanced talent: hunter's surprise (T); sneak attack +6d6"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will; improved quarry"
+    },
+    {
+     "lvl": 20,
+     "text": "one more tactician use a day (archetype); 5th studied target; master slayer"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 greataxe, then +2",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "Str"
+    },
+    {
+     "item": "mithral breastplate",
+     "why": "AC"
+    },
+    {
+     "item": "Headband of Vast Intelligence",
+     "why": "bond rounds and skills"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Sharing a teamwork feat costs a standard action, once a day until you spend talents on more uses.",
+    "Vanguard's bond doesn't stack with an ally's own favored enemy or studied target."
+   ],
+   "eitr": "Power Attack is removed: take Toughness at 1st. Furious Focus names Power Attack (Ask Your GM). Teamwork feats are unchanged.",
+   "ask_your_gm": [
+    11
+   ],
+   "page": 35,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "name": "The Knife Thrower (Cutthroat)",
+   "rating": 3,
+   "pitch": "A city killer with a bandolier of daggers. Quick Draw and the thrown weapon combat style let you throw from both hands in a full attack, and Close-Quarters Thrower lets you do it in melee without provoking. The cutthroat studies a foe for free in the surprise round, so your opening volley is all sneak attacks with your studied target bonus.",
+   "online": "4th (two-weapon throwing); strong at 9th (Improved Two-Weapon Fighting) and 15th (Greater).",
+   "round": "Round 1 (surprise): study a foe for free with opportune target and throw at it while it is flat-footed. Round 2+: full attack with daggers from both hands within 30 ft. (sneak attack range), or from a flank in melee.",
+   "tags": [
+    "ranged",
+    "thrown",
+    "urban"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Catfolk."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 14, Dex 18 (16 + 2), Con 14, Int 14, Wis 12, Cha 8. Increases to Dex."
+    },
+    {
+     "what": "Archetype",
+     "text": "Cutthroat: street stalker (1st), opportune target (2nd), stab and grab (6th)."
+    },
+    {
+     "what": "Weapon",
+     "text": "Ten or more daggers (a Blinkback Belt returns them)."
+    },
+    {
+     "what": "Feats",
+     "text": "Point-Blank Shot, Quick Draw, Precise Shot, Rapid Shot, Weapon Focus (dagger), Improved Two-Weapon Fighting, Improved Critical, Critical Focus, Greater Two-Weapon Fighting, Iron Will, Sickening Critical; style: Two-Weapon Fighting, Close-Quarters Thrower."
+    },
+    {
+     "what": "Talents",
+     "text": "Ranger Combat Style (Thrown Weapon) twice, Deadly Range twice, Bleeding Attack, Powerful Sneak, Deadly Sneak, Slowing Strike."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Point-Blank Shot, Quick Draw (human); street stalker (archetype)"
+    },
+    {
+     "lvl": 2,
+     "text": "opportune target (archetype)"
+    },
+    {
+     "lvl": 3,
+     "text": "Precise Shot; sneak attack +1d6"
+    },
+    {
+     "lvl": 4,
+     "text": "talent: ranger combat style, thrown weapon (T); Two-Weapon Fighting (bonus)"
+    },
+    {
+     "lvl": 5,
+     "text": "Rapid Shot; 2nd studied target"
+    },
+    {
+     "lvl": 6,
+     "text": "stab and grab (archetype); sneak attack +2d6"
+    },
+    {
+     "lvl": 7,
+     "text": "Weapon Focus (dagger); stalker"
+    },
+    {
+     "lvl": 8,
+     "text": "talent: ranger combat style, thrown weapon (T); Close-Quarters Thrower (bonus)"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Two-Weapon Fighting; sneak attack +3d6"
+    },
+    {
+     "lvl": 10,
+     "text": "talent: deadly range (T); 3rd studied target"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (dagger)"
+    },
+    {
+     "lvl": 12,
+     "text": "talent: bleeding attack (T); sneak attack +4d6"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; slayer's advance"
+    },
+    {
+     "lvl": 14,
+     "text": "talent: deadly range (T); quarry"
+    },
+    {
+     "lvl": 15,
+     "text": "Greater Two-Weapon Fighting; 4th studied target, sneak attack +5d6"
+    },
+    {
+     "lvl": 16,
+     "text": "talent: powerful sneak (T)"
+    },
+    {
+     "lvl": 17,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 18,
+     "text": "advanced talent: deadly sneak (T); sneak attack +6d6"
+    },
+    {
+     "lvl": 19,
+     "text": "Sickening Critical; improved quarry"
+    },
+    {
+     "lvl": 20,
+     "text": "talent: slowing strike (T); 5th studied target; master slayer"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 daggers",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Blinkback Belt",
+     "why": "returning daggers"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "Dex"
+    },
+    {
+     "item": "mithral chain shirt",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Daggers deal 1d4: your damage is studied target, sneak attack and Strength.",
+    "Every dagger needs its own enchantment; a blinkback belt holds only four light weapons."
+   ],
+   "eitr": "Rapid Shot and Point-Blank Shot need Precise Shot: take Precise Shot at 1st and Point-Blank Shot at 3rd. Greater Two-Weapon Fighting gives both extra attacks (Dex 15, BAB +6), so take it at 9th and Toughness at 15th.",
+   "ask_your_gm": [
+    11,
+    3
+   ],
+   "page": 36,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "name": "The Grave Warden (Grave Warden)",
+   "rating": 3,
+   "pitch": "A hunter of the dead with a longsword and a satchel of holy water. Quick Draw pulls a flask as a weapon; a swift action pours it on your blade so your next hit on an undead adds holy water damage. You ward yourself against death at 7th and destroy a studied undead with dustbringer from 10th. Trapfinding handles the tombs.",
+   "online": "2nd (holy water sprinkler); strong at 7th (death ward) and 10th (dustbringer).",
+   "round": "Round 1: study the undead (move action), pour holy water on your sword (swift action), attack. Round 2+: attack, pouring again each round you can spare the swift action; flank for sneak attack.",
+   "tags": [
+    "melee",
+    "undead"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 14, Wis 12, Cha 8. Increases to Str."
+    },
+    {
+     "what": "Archetype",
+     "text": "Grave Warden: holy water sprinkler (2nd), death ward (7th), dustbringer (10th)."
+    },
+    {
+     "what": "Weapon",
+     "text": "A longsword in one hand, the other free for holy water."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Quick Draw, Weapon Focus (longsword), Blind-Fight, Improved Initiative, Iron Will, Improved Critical, Critical Focus, Improved Iron Will, Toughness, Lightning Reflexes."
+    },
+    {
+     "what": "Talents",
+     "text": "Trapfinding, Combat Trick (Step Up), Studied Ally, Slowing Strike, Opportunist, Powerful Sneak, Deadly Sneak, Trap Spotter."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Quick Draw (human); studied target"
+    },
+    {
+     "lvl": 2,
+     "text": "holy water sprinkler (archetype)"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (longsword); sneak attack +1d6"
+    },
+    {
+     "lvl": 4,
+     "text": "talent: trapfinding (T)"
+    },
+    {
+     "lvl": 5,
+     "text": "Blind-Fight; 2nd studied target"
+    },
+    {
+     "lvl": 6,
+     "text": "talent: combat trick (T); Step Up (bonus); sneak attack +2d6"
+    },
+    {
+     "lvl": 7,
+     "text": "Improved Initiative; death ward (archetype)"
+    },
+    {
+     "lvl": 8,
+     "text": "talent: studied ally (T)"
+    },
+    {
+     "lvl": 9,
+     "text": "Iron Will; sneak attack +3d6"
+    },
+    {
+     "lvl": 10,
+     "text": "dustbringer (archetype); 3rd studied target"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (longsword); swift tracker"
+    },
+    {
+     "lvl": 12,
+     "text": "talent: slowing strike (T); sneak attack +4d6"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; slayer's advance"
+    },
+    {
+     "lvl": 14,
+     "text": "advanced talent: opportunist (T); quarry"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Iron Will; 4th studied target, sneak attack +5d6"
+    },
+    {
+     "lvl": 16,
+     "text": "talent: powerful sneak (T)"
+    },
+    {
+     "lvl": 17,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 18,
+     "text": "advanced talent: deadly sneak (T); sneak attack +6d6"
+    },
+    {
+     "lvl": 19,
+     "text": "Lightning Reflexes; improved quarry"
+    },
+    {
+     "lvl": 20,
+     "text": "talent: trap spotter (T); 5th studied target; master slayer"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 longsword, then a ghost touch longsword",
+     "why": "incorporeal undead"
+    },
+    {
+     "item": "Holy Water",
+     "why": "by the case"
+    },
+    {
+     "item": "mithral breastplate",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Goggles of Night",
+     "why": "tombs are dark"
+    }
+   ],
+   "weak_points": [
+    "Outside an undead campaign the archetype does little; holy water costs 25 gp a flask.",
+    "Sneak attack needs a flank, and some undead are immune to it as their entry says."
+   ],
+   "eitr": "Power Attack is removed: take Toughness at 1st and Shadow Strike at 17th.",
+   "ask_your_gm": [
+    11
+   ],
+   "page": 37,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "name": "The Ghost Hunter (Spiritslayer)",
+   "rating": 3,
+   "pitch": "A greatsword against ghosts, shadows and invisible stalkers. Spirit sense gives Blind-Fight at 2nd and lets you pinpoint invisible creatures without the +20 to the DC; the spiritslayer's own talents add Improved and Greater Blind-Fight. From 7th your attacks count as magic against an incorporeal studied target, and your sneak attack works on it.",
+   "online": "2nd (spirit sense); strong at 7th (ghost slayer) and 10th (greater spirit sense).",
+   "round": "Round 1: Perception to pinpoint the invisible foe, then study it as a swift action and attack. Round 2+: full attack; Blind-Fight rerolls miss chances and slowing strike drops a flier's maneuverability.",
+   "tags": [
+    "melee",
+    "undead",
+    "invisible foes"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 14, Wis 12, Cha 8. Increases to Str."
+    },
+    {
+     "what": "Archetype",
+     "text": "Spiritslayer: spirit sense (2nd), ghost slayer (7th), spiritslayer talents."
+    },
+    {
+     "what": "Weapon",
+     "text": "A greatsword, ghost touch when you can afford it."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Furious Focus, Weapon Focus (greatsword), Improved Initiative, Iron Will, Step Up, Improved Critical, Critical Focus, Improved Iron Will, Dreadful Carnage, Staggering Critical; spirit sense: Blind-Fight."
+    },
+    {
+     "what": "Talents",
+     "text": "Improved spirit sense, disrupt possession and greater spirit sense (spiritslayer talents); Slowing Strike, Opportunist, Studied Ally, Powerful Sneak, Deadly Sneak, Foil Scrutiny."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Furious Focus (human); studied target"
+    },
+    {
+     "lvl": 2,
+     "text": "spirit sense: Blind-Fight (bonus)"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (greatsword); sneak attack +1d6"
+    },
+    {
+     "lvl": 4,
+     "text": "talent: slowing strike (T)"
+    },
+    {
+     "lvl": 5,
+     "text": "Improved Initiative; 2nd studied target"
+    },
+    {
+     "lvl": 6,
+     "text": "talent: improved spirit sense (T); Improved Blind-Fight (bonus); sneak attack +2d6"
+    },
+    {
+     "lvl": 7,
+     "text": "Iron Will; ghost slayer (archetype)"
+    },
+    {
+     "lvl": 8,
+     "text": "talent: disrupt possession (T)"
+    },
+    {
+     "lvl": 9,
+     "text": "Step Up; sneak attack +3d6"
+    },
+    {
+     "lvl": 10,
+     "text": "talent: greater spirit sense (T); Greater Blind-Fight (bonus); 3rd studied target"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (greatsword); swift tracker"
+    },
+    {
+     "lvl": 12,
+     "text": "advanced talent: opportunist (T); sneak attack +4d6"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; slayer's advance"
+    },
+    {
+     "lvl": 14,
+     "text": "talent: studied ally (T); quarry"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Iron Will; 4th studied target, sneak attack +5d6"
+    },
+    {
+     "lvl": 16,
+     "text": "talent: powerful sneak (T)"
+    },
+    {
+     "lvl": 17,
+     "text": "Dreadful Carnage"
+    },
+    {
+     "lvl": 18,
+     "text": "advanced talent: deadly sneak (T); sneak attack +6d6"
+    },
+    {
+     "lvl": 19,
+     "text": "Staggering Critical; improved quarry"
+    },
+    {
+     "lvl": 20,
+     "text": "talent: foil scrutiny (T); 5th studied target; master slayer"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 greatsword, then +1 ghost touch",
+     "why": "incorporeal foes"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "Str"
+    },
+    {
+     "item": "mithral breastplate",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "Without a ghost touch weapon, your damage against incorporeal foes is halved (sneak attack too, until 14th).",
+    "Strongest only where ghosts and invisible foes are common."
+   ],
+   "eitr": "Power Attack is removed: take Toughness at 1st. Furious Focus and Dreadful Carnage name Power Attack (Ask Your GM).",
+   "ask_your_gm": [
+    11
+   ],
+   "page": 38,
+   "classes": [
+    [
+     "Slayer",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "name": "The Contract Killer (Assassin)",
+   "rating": 3,
+   "pitch": "Slayer 5, assassin 10, slayer 5, with a scythe. Reaping stalker makes the scythe hit as a larger weapon and threaten on 19–20 at ×4. The assassin adds five sneak attack dice and the death attack: study a foe for 3 rounds and one sneak attack can kill or paralyze it. You end with 8d6 sneak attack, two more dice than a single-classed slayer.",
+   "online": "6th (death attack); strong at 15th (angel of death and 7d6 sneak attack).",
+   "round": "Before the fight: study the target for 3 rounds unseen, then strike: death attack. In a fight: study a foe, flank it and full attack with the scythe; Shatter Defenses on a shaken foe gives sneak attacks without a flank.",
+   "tags": [
+    "melee",
+    "assassin",
+    "prestige"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 14, Wis 12, Cha 8. Increases to Str."
+    },
+    {
+     "what": "Prestige class",
+     "text": "Assassin at 6th: evil, Disguise 2 ranks, Stealth 5 ranks, and a killing done only to qualify."
+    },
+    {
+     "what": "Weapon",
+     "text": "A scythe (two-handed, ×4)."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Furious Focus, Weapon Focus (scythe), Improved Initiative, Dazzling Display, Shatter Defenses, Critical Focus, Iron Will, Dreadful Carnage, Staggering Critical, Improved Iron Will."
+    },
+    {
+     "what": "Talents",
+     "text": "Reaping Stalker, Slowing Strike, Bleeding Attack, Surprise Attack, Opportunist."
+    }
+   ],
+   "multiclass": "Slayer 5 / Assassin 10 / Slayer 5",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Furious Focus (human); slayer 1: studied target"
+    },
+    {
+     "lvl": 2,
+     "text": "talent: reaping stalker (T)"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (scythe); sneak attack +1d6"
+    },
+    {
+     "lvl": 4,
+     "text": "talent: slowing strike (T)"
+    },
+    {
+     "lvl": 5,
+     "text": "Improved Initiative; 2nd studied target"
+    },
+    {
+     "lvl": 6,
+     "text": "assassin 1: sneak attack +1d6 (2d6 in all), death attack, poison use"
+    },
+    {
+     "lvl": 7,
+     "text": "Dazzling Display; assassin 2: uncanny dodge"
+    },
+    {
+     "lvl": 8,
+     "text": "assassin 3: sneak attack +1d6"
+    },
+    {
+     "lvl": 9,
+     "text": "Shatter Defenses; assassin 4: hidden weapons, true death"
+    },
+    {
+     "lvl": 10,
+     "text": "assassin 5: improved uncanny dodge, sneak attack +1d6"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; assassin 6: quiet death"
+    },
+    {
+     "lvl": 12,
+     "text": "assassin 7: sneak attack +1d6"
+    },
+    {
+     "lvl": 13,
+     "text": "Iron Will; assassin 8: hide in plain sight"
+    },
+    {
+     "lvl": 14,
+     "text": "assassin 9: sneak attack +1d6 (6d6 in all), swift death"
+    },
+    {
+     "lvl": 15,
+     "text": "Dreadful Carnage; assassin 10: angel of death"
+    },
+    {
+     "lvl": 16,
+     "text": "slayer 6: talent: bleeding attack (T); sneak attack +1d6"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical; slayer 7: stalker"
+    },
+    {
+     "lvl": 18,
+     "text": "slayer 8: talent: surprise attack (T)"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will; slayer 9: sneak attack +1d6 (8d6 in all)"
+    },
+    {
+     "lvl": 20,
+     "text": "slayer 10: advanced talent: opportunist (T); 3rd studied target"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 scythe, then +2",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "Str"
+    },
+    {
+     "item": "mithral breastplate",
+     "why": "AC"
+    },
+    {
+     "item": "Hat of Disguise",
+     "why": "getting close"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Evil only, and the assassin demands a murder to qualify: many tables bar it.",
+    "Studied target stays at +2 until slayer 10 at 20th, and the assassin's 3/4 BAB delays your critical feats.",
+    "Reaping stalker may be an advanced talent at your table (Ask Your GM): if so, take slowing strike at 2nd and a falchion."
+   ],
+   "eitr": "Power Attack is removed: take Toughness at 1st. Furious Focus and Dreadful Carnage name Power Attack (Ask Your GM).",
+   "ask_your_gm": [
+    5,
+    4,
+    11
+   ],
+   "page": 39,
+   "classes": [
+    [
+     "Slayer",
+     10
+    ],
+    [
+     "Assassin",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Hit points",
+   "text": "RAW hit points are rolled. The samples show the average rounded down (RAW) and the Gambit HOUSE RULE value (average rounded up after 1st). Confirm which your table uses.",
+   "entries": [],
+   "page": 46
+  },
+  {
+   "n": 2,
+   "title": "Crafting time and discounts",
+   "text": "The level-12 standard ignores crafting time. In a normal campaign crafting takes 1 day per 1,000 gp of price; agree how much downtime you get and whether crafted items cost half price.",
+   "entries": [],
+   "page": 46
+  },
+  {
+   "n": 3,
+   "title": "How the ranger combat style talent reads",
+   "text": "The talent gives one combat feat from the first list of a ranger combat style, with no prerequisites; you may take it again at 6th and at 10th to open the style's later lists. This tome reads it as one feat per pick and three picks at most (2nd or later, 6th or later, 10th or later). Some tables also let later picks take a feat from the first list. Agree the reading before you plan a style.",
+   "entries": [
+    "Ranger Combat Style",
+    "The Bow Slayer",
+    "The Twin Fangs",
+    "The Fencer",
+    "The Hidden Sniper (Sniper)",
+    "The Knife Thrower (Cutthroat)"
+   ],
+   "page": 46
+  },
+  {
+   "n": 4,
+   "title": "Which Chronicle of Legends talents are advanced",
+   "text": "Armored marauder, armored swiftness, marksman's shot, reaping stalker and swallow reversal come from Chronicle of Legends, and the reference text does not say whether they are slayer talents or advanced talents (taken from 10th). This tome takes marksman's shot and swallow reversal at 10th or later, but the Iron Warden path takes armored marauder at 2nd. Confirm before you plan on it.",
+   "entries": [
+    "Marksman's Shot",
+    "Swallow Reversal",
+    "Armored Marauder",
+    "Armored Swiftness",
+    "Reaping Stalker",
+    "The Bow Slayer",
+    "The Iron Warden",
+    "The Hidden Sniper (Sniper)",
+    "The Contract Killer (Assassin)"
+   ],
+   "page": 46
+  },
+  {
+   "n": 5,
+   "title": "Evil slayers",
+   "text": "The assassin prestige class, the bloody jake and the Hidden Wanderer Gangs executioner must be evil. Many tables bar evil characters or need the party to agree. The assassin also demands a killing done only to qualify.",
+   "entries": [
+    "Hidden Wanderer Gangs Executioner",
+    "Bloody Jake",
+    "Assassin",
+    "The Contract Killer (Assassin)"
+   ],
+   "page": 46
+  },
+  {
+   "n": 6,
+   "title": "Uncommon races",
+   "text": "Catfolk, tengu, kitsune, strix, nagaji, wayang, fetchling, samsaran and other races from bestiaries, regional books or campaign guides need your GM's approval at many tables.",
+   "entries": [],
+   "page": 46
+  },
+  {
+   "n": 7,
+   "title": "Setting-bound archetypes",
+   "text": "Several archetypes need a place or a campaign: the dune rider (warm deserts), spire diver (the sea), pureblade (aberrations), covenbane (hags and covens), family hunter (one bloodline) and the Hidden Wanderer Gangs executioner (a crime family). Check the campaign will use them.",
+   "entries": [
+    "Butterfly Blade",
+    "Pureblade",
+    "Covenbane",
+    "Hidden Wanderer Gangs Executioner",
+    "Dune Rider",
+    "Toxic Sniper",
+    "Family Hunter",
+    "Spire Diver"
+   ],
+   "page": 46
+  },
+  {
+   "n": 8,
+   "title": "Deities and the deliverer",
+   "text": "The deliverer gains proficiency with their deity's favored weapon and serves that deity's code. The reference files do not list favored weapons, alignments or codes: agree them with your GM.",
+   "entries": [
+    "Deliverer"
+   ],
+   "page": 46
+  },
+  {
+   "n": 9,
+   "title": "Rogue talents and feats that name a rogue",
+   "text": "The Rogue Talent slayer talent lets you take the listed rogue talents, using slayer level as rogue level. Whether feats that need the \"rogue talent class feature\" (Extra Rogue Talent) or rogue levels work for a slayer is not spelled out. Extra Slayer Talent is the safe feat.",
+   "entries": [],
+   "page": 46
+  },
+  {
+   "n": 10,
+   "title": "Leadership",
+   "text": "Leadership (from The Boss capstone or a feat) is banned or limited at many tables.",
+   "entries": [
+    "The Boss"
+   ],
+   "page": 46
+  },
+  {
+   "n": 11,
+   "title": "Feats and talents under The Elephant in the Room",
+   "text": "EitR removes Power Attack, Deadly Aim, Combat Expertise, Weapon Finesse, Improved Feint, Improved Trip and Mobility, and changes the ranger archery and two-weapon style lists. Talents that grant a removed feat (finesse rogue, unbalancing trick, sticks and stones) and feats that name one (Fencing Grace, Furious Focus, Greater Feint) need an agreed replacement before you build.",
+   "entries": [
+    "Unbalancing Trick",
+    "Sticks and Stones",
+    "Firearm Training",
+    "Deceptive",
+    "Furious Focus",
+    "Dreadful Carnage",
+    "Fencing Grace",
+    "Slashing Grace",
+    "Improved Dirty Trick",
+    "The Headsman",
+    "The Bow Slayer",
+    "The Twin Fangs",
+    "The Fencer",
+    "The Shadow Killer (Stygian Slayer)",
+    "The Trip Hunter",
+    "The Iron Warden",
+    "The Bounty Hunter",
+    "The Hidden Sniper (Sniper)",
+    "The Vanguard (Vanguard)",
+    "The Knife Thrower (Cutthroat)",
+    "The Grave Warden (Grave Warden)",
+    "The Ghost Hunter (Spiritslayer)",
+    "The Contract Killer (Assassin)"
+   ],
+   "page": 46
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 43,
+  "depends_page": 43,
+  "depends_on_eitr": {
+   "Unbalancing Trick": "Rating 3 under The Elephant in the Room: Improved Trip is folded into Deft Maneuvers. Agree what this talent grants (Deft Maneuvers is the natural swap). ASK YOUR GM.",
+   "Jaguar's Grace": "Rating 2 under The Elephant in the Room: EitR already removes the –4 penalty (you can't confirm critical hits instead), so this only adds nonlethal sneak attack.",
+   "Sticks and Stones": "Rating 2 under The Elephant in the Room: Catch Off-Guard now includes Throw Anything but needs Unarmed Combatant and Dex 13. ASK YOUR GM whether the talent waives them.",
+   "Weapon Training": "Rating 4 under The Elephant in the Room: EitR Weapon Focus covers a whole fighter weapon group.",
+   "Finesse Rogue": "Removed under The Elephant in the Room: Weapon Finesse is removed and finesse weapons use Dex to hit anyway, so this talent does nothing.",
+   "Firearm Training": "Rating 2 under The Elephant in the Room: Exotic Weapon Proficiency is removed. Agree the matching Weapon Proficiency group. ASK YOUR GM.",
+   "Archery": "Rating 5 under The Elephant in the Room: EitR's ranger errata changes the lists: Far Shot, Point-Blank Shot, Precise Shot, Rapid Reload, Rapid Shot. At 6th Improved Precise Shot, Manyshot, Parting Shot, Point-Blank Master. At 10th Pinpoint Targeting, Shot on the Run.",
+   "Deceptive": "Rating 4 under The Elephant in the Room: Improved Feint is folded into Deft Maneuvers, which needs only Dex 13. Agree that the style gives Deft Maneuvers and Greater Feint. ASK YOUR GM.",
+   "Two-Weapon Combat": "Rating 4 under The Elephant in the Room: EitR's ranger errata: Double Slice, Improved Shield Bash, Quick Draw, Shield Focus, Two-Weapon Fighting. At 6th Greater Two-Weapon Fighting (both extra attacks), Two-Weapon Defense. At 10th Shield Slam, Two-Weapon Rend.",
+   "Power Attack": "Removed under The Elephant in the Room: Risky Strike gives the same trade free from BAB +1.",
+   "Furious Focus": "Rating 3 under The Elephant in the Room: Still names Power Attack. Agree it applies to Risky Strike. ASK YOUR GM.",
+   "Dazzling Display": "Rating 4 under The Elephant in the Room: Unchanged, but Weapon Focus now covers a weapon group.",
+   "Weapon Focus": "Rating 4 under The Elephant in the Room: Needs BAB +1 and covers a whole fighter weapon group.",
+   "Dreadful Carnage": "Rating 3 under The Elephant in the Room: Names Power Attack. ASK YOUR GM.",
+   "Two-Weapon Fighting": "Rating 5 under The Elephant in the Room: Dex 15, and finesse weapons count as light.",
+   "Improved Two-Weapon Fighting": "Removed under The Elephant in the Room: Greater Two-Weapon Fighting gives both extra attacks.",
+   "Greater Two-Weapon Fighting": "Rating 5 under The Elephant in the Room: Gives the second and third off-hand attacks, Dex 15, BAB +6.",
+   "Weapon Finesse": "Removed under The Elephant in the Room: Finesse and agile weapons use Dex to hit by default.",
+   "Fencing Grace": "Rating 3 under The Elephant in the Room: Names Weapon Finesse, which EitR removes. Agree it needs only Weapon Focus. ASK YOUR GM.",
+   "Improved Feint": "Removed under The Elephant in the Room: Folded into Deft Maneuvers (Dex 13).",
+   "Greater Feint": "Rating 4 under The Elephant in the Room: Needs Deft Maneuvers, Dex 13 and BAB +6.",
+   "Slashing Grace": "Rating 3 under The Elephant in the Room: Names Weapon Finesse. ASK YOUR GM.",
+   "Dodge": "Rating 4 under The Elephant in the Room: Includes Mobility.",
+   "Mobility": "Removed under The Elephant in the Room: Folded into Dodge.",
+   "Combat Expertise": "Removed under The Elephant in the Room: Defensive Stance is free.",
+   "Point-Blank Shot": "Rating 5 under The Elephant in the Room: Needs Precise Shot.",
+   "Rapid Shot": "Rating 5 under The Elephant in the Room: Needs Precise Shot instead of Point-Blank Shot.",
+   "Precise Shot": "Rating 5 under The Elephant in the Room: No prerequisite: take it first.",
+   "Deadly Aim": "Removed under The Elephant in the Room: Risky Strike covers ranged attacks.",
+   "Far Shot": "Rating 2 under The Elephant in the Room: Needs Precise Shot.",
+   "Improved Trip": "Removed under The Elephant in the Room: Merged into Deft Maneuvers (Dex 13).",
+   "Greater Trip": "Rating 4 under The Elephant in the Room: Needs Deft Maneuvers, Dex 13, BAB +6.",
+   "Improved Dirty Trick": "Rating 2 under The Elephant in the Room: Combat Expertise is removed. ASK YOUR GM how to reach it.",
+   "Catch Off-Guard": "Rating 2 under The Elephant in the Room: Needs Unarmed Combatant and Dex 13, and includes Throw Anything."
+  },
+  "dependent_keys": [
+   "talent:Unbalancing Trick",
+   "talent:Jaguar's Grace",
+   "talent:Sticks and Stones",
+   "rtalent:Weapon Training",
+   "rtalent:Finesse Rogue",
+   "rtalent:Firearm Training",
+   "style:Archery",
+   "style:Deceptive",
+   "style:Two-Weapon Combat",
+   "feat:Power Attack",
+   "feat:Furious Focus",
+   "feat:Dazzling Display",
+   "feat:Weapon Focus",
+   "feat:Dreadful Carnage",
+   "feat:Two-Weapon Fighting",
+   "feat:Improved Two-Weapon Fighting",
+   "feat:Greater Two-Weapon Fighting",
+   "feat:Weapon Finesse",
+   "feat:Fencing Grace",
+   "feat:Improved Feint",
+   "feat:Greater Feint",
+   "feat:Slashing Grace",
+   "feat:Dodge",
+   "feat:Mobility",
+   "feat:Combat Expertise",
+   "feat:Point-Blank Shot",
+   "feat:Rapid Shot",
+   "feat:Precise Shot",
+   "feat:Deadly Aim",
+   "feat:Far Shot",
+   "feat:Improved Trip",
+   "feat:Greater Trip",
+   "feat:Improved Dirty Trick",
+   "feat:Catch Off-Guard"
+  ],
+  "dependent": [
+   "talent:Unbalancing Trick",
+   "talent:Jaguar's Grace",
+   "talent:Sticks and Stones",
+   "rtalent:Weapon Training",
+   "rtalent:Finesse Rogue",
+   "rtalent:Firearm Training",
+   "style:Archery",
+   "style:Deceptive",
+   "style:Two-Weapon Combat",
+   "feat:Power Attack",
+   "feat:Furious Focus",
+   "feat:Dazzling Display",
+   "feat:Weapon Focus",
+   "feat:Dreadful Carnage",
+   "feat:Two-Weapon Fighting",
+   "feat:Improved Two-Weapon Fighting",
+   "feat:Greater Two-Weapon Fighting",
+   "feat:Weapon Finesse",
+   "feat:Fencing Grace",
+   "feat:Improved Feint",
+   "feat:Greater Feint",
+   "feat:Slashing Grace",
+   "feat:Dodge",
+   "feat:Mobility",
+   "feat:Combat Expertise",
+   "feat:Point-Blank Shot",
+   "feat:Rapid Shot",
+   "feat:Precise Shot",
+   "feat:Deadly Aim",
+   "feat:Far Shot",
+   "feat:Improved Trip",
+   "feat:Greater Trip",
+   "feat:Improved Dirty Trick",
+   "feat:Catch Off-Guard",
+   "Build path: The Headsman",
+   "Build path: The Bow Slayer",
+   "Build path: The Twin Fangs",
+   "Build path: The Fencer",
+   "Build path: The Shadow Killer (Stygian Slayer)",
+   "Build path: The Trip Hunter",
+   "Build path: The Iron Warden",
+   "Build path: The Bounty Hunter",
+   "Build path: The Hidden Sniper (Sniper)",
+   "Build path: The Vanguard (Vanguard)",
+   "Build path: The Knife Thrower (Cutthroat)",
+   "Build path: The Grave Warden (Grave Warden)",
+   "Build path: The Ghost Hunter (Spiritslayer)",
+   "Build path: The Contract Killer (Assassin)"
+  ],
+  "not_dependent": [
+   "Class features and capstones",
+   "Studied target and sneak attack",
+   "Most slayer talents",
+   "Archetypes",
+   "Races and traits",
+   "Gear"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 43,
+  "depends_page": 43,
+  "depends_on_eitr": {
+   "Unbalancing Trick": "Rating 3 under The Elephant in the Room: Improved Trip is folded into Deft Maneuvers. Agree what this talent grants (Deft Maneuvers is the natural swap). ASK YOUR GM.",
+   "Jaguar's Grace": "Rating 2 under The Elephant in the Room: EitR already removes the –4 penalty (you can't confirm critical hits instead), so this only adds nonlethal sneak attack.",
+   "Sticks and Stones": "Rating 2 under The Elephant in the Room: Catch Off-Guard now includes Throw Anything but needs Unarmed Combatant and Dex 13. ASK YOUR GM whether the talent waives them.",
+   "Weapon Training": "Rating 4 under The Elephant in the Room: EitR Weapon Focus covers a whole fighter weapon group.",
+   "Finesse Rogue": "Removed under The Elephant in the Room: Weapon Finesse is removed and finesse weapons use Dex to hit anyway, so this talent does nothing.",
+   "Firearm Training": "Rating 2 under The Elephant in the Room: Exotic Weapon Proficiency is removed. Agree the matching Weapon Proficiency group. ASK YOUR GM.",
+   "Archery": "Rating 5 under The Elephant in the Room: EitR's ranger errata changes the lists: Far Shot, Point-Blank Shot, Precise Shot, Rapid Reload, Rapid Shot. At 6th Improved Precise Shot, Manyshot, Parting Shot, Point-Blank Master. At 10th Pinpoint Targeting, Shot on the Run.",
+   "Deceptive": "Rating 4 under The Elephant in the Room: Improved Feint is folded into Deft Maneuvers, which needs only Dex 13. Agree that the style gives Deft Maneuvers and Greater Feint. ASK YOUR GM.",
+   "Two-Weapon Combat": "Rating 4 under The Elephant in the Room: EitR's ranger errata: Double Slice, Improved Shield Bash, Quick Draw, Shield Focus, Two-Weapon Fighting. At 6th Greater Two-Weapon Fighting (both extra attacks), Two-Weapon Defense. At 10th Shield Slam, Two-Weapon Rend.",
+   "Power Attack": "Removed under The Elephant in the Room: Risky Strike gives the same trade free from BAB +1.",
+   "Furious Focus": "Rating 3 under The Elephant in the Room: Still names Power Attack. Agree it applies to Risky Strike. ASK YOUR GM.",
+   "Dazzling Display": "Rating 4 under The Elephant in the Room: Unchanged, but Weapon Focus now covers a weapon group.",
+   "Weapon Focus": "Rating 4 under The Elephant in the Room: Needs BAB +1 and covers a whole fighter weapon group.",
+   "Dreadful Carnage": "Rating 3 under The Elephant in the Room: Names Power Attack. ASK YOUR GM.",
+   "Two-Weapon Fighting": "Rating 5 under The Elephant in the Room: Dex 15, and finesse weapons count as light.",
+   "Improved Two-Weapon Fighting": "Removed under The Elephant in the Room: Greater Two-Weapon Fighting gives both extra attacks.",
+   "Greater Two-Weapon Fighting": "Rating 5 under The Elephant in the Room: Gives the second and third off-hand attacks, Dex 15, BAB +6.",
+   "Weapon Finesse": "Removed under The Elephant in the Room: Finesse and agile weapons use Dex to hit by default.",
+   "Fencing Grace": "Rating 3 under The Elephant in the Room: Names Weapon Finesse, which EitR removes. Agree it needs only Weapon Focus. ASK YOUR GM.",
+   "Improved Feint": "Removed under The Elephant in the Room: Folded into Deft Maneuvers (Dex 13).",
+   "Greater Feint": "Rating 4 under The Elephant in the Room: Needs Deft Maneuvers, Dex 13 and BAB +6.",
+   "Slashing Grace": "Rating 3 under The Elephant in the Room: Names Weapon Finesse. ASK YOUR GM.",
+   "Dodge": "Rating 4 under The Elephant in the Room: Includes Mobility.",
+   "Mobility": "Removed under The Elephant in the Room: Folded into Dodge.",
+   "Combat Expertise": "Removed under The Elephant in the Room: Defensive Stance is free.",
+   "Point-Blank Shot": "Rating 5 under The Elephant in the Room: Needs Precise Shot.",
+   "Rapid Shot": "Rating 5 under The Elephant in the Room: Needs Precise Shot instead of Point-Blank Shot.",
+   "Precise Shot": "Rating 5 under The Elephant in the Room: No prerequisite: take it first.",
+   "Deadly Aim": "Removed under The Elephant in the Room: Risky Strike covers ranged attacks.",
+   "Far Shot": "Rating 2 under The Elephant in the Room: Needs Precise Shot.",
+   "Improved Trip": "Removed under The Elephant in the Room: Merged into Deft Maneuvers (Dex 13).",
+   "Greater Trip": "Rating 4 under The Elephant in the Room: Needs Deft Maneuvers, Dex 13, BAB +6.",
+   "Improved Dirty Trick": "Rating 2 under The Elephant in the Room: Combat Expertise is removed. ASK YOUR GM how to reach it.",
+   "Catch Off-Guard": "Rating 2 under The Elephant in the Room: Needs Unarmed Combatant and Dex 13, and includes Throw Anything."
+  },
+  "dependent_keys": [
+   "talent:Unbalancing Trick",
+   "talent:Jaguar's Grace",
+   "talent:Sticks and Stones",
+   "rtalent:Weapon Training",
+   "rtalent:Finesse Rogue",
+   "rtalent:Firearm Training",
+   "style:Archery",
+   "style:Deceptive",
+   "style:Two-Weapon Combat",
+   "feat:Power Attack",
+   "feat:Furious Focus",
+   "feat:Dazzling Display",
+   "feat:Weapon Focus",
+   "feat:Dreadful Carnage",
+   "feat:Two-Weapon Fighting",
+   "feat:Improved Two-Weapon Fighting",
+   "feat:Greater Two-Weapon Fighting",
+   "feat:Weapon Finesse",
+   "feat:Fencing Grace",
+   "feat:Improved Feint",
+   "feat:Greater Feint",
+   "feat:Slashing Grace",
+   "feat:Dodge",
+   "feat:Mobility",
+   "feat:Combat Expertise",
+   "feat:Point-Blank Shot",
+   "feat:Rapid Shot",
+   "feat:Precise Shot",
+   "feat:Deadly Aim",
+   "feat:Far Shot",
+   "feat:Improved Trip",
+   "feat:Greater Trip",
+   "feat:Improved Dirty Trick",
+   "feat:Catch Off-Guard"
+  ],
+  "dependent": [
+   "talent:Unbalancing Trick",
+   "talent:Jaguar's Grace",
+   "talent:Sticks and Stones",
+   "rtalent:Weapon Training",
+   "rtalent:Finesse Rogue",
+   "rtalent:Firearm Training",
+   "style:Archery",
+   "style:Deceptive",
+   "style:Two-Weapon Combat",
+   "feat:Power Attack",
+   "feat:Furious Focus",
+   "feat:Dazzling Display",
+   "feat:Weapon Focus",
+   "feat:Dreadful Carnage",
+   "feat:Two-Weapon Fighting",
+   "feat:Improved Two-Weapon Fighting",
+   "feat:Greater Two-Weapon Fighting",
+   "feat:Weapon Finesse",
+   "feat:Fencing Grace",
+   "feat:Improved Feint",
+   "feat:Greater Feint",
+   "feat:Slashing Grace",
+   "feat:Dodge",
+   "feat:Mobility",
+   "feat:Combat Expertise",
+   "feat:Point-Blank Shot",
+   "feat:Rapid Shot",
+   "feat:Precise Shot",
+   "feat:Deadly Aim",
+   "feat:Far Shot",
+   "feat:Improved Trip",
+   "feat:Greater Trip",
+   "feat:Improved Dirty Trick",
+   "feat:Catch Off-Guard",
+   "Build path: The Headsman",
+   "Build path: The Bow Slayer",
+   "Build path: The Twin Fangs",
+   "Build path: The Fencer",
+   "Build path: The Shadow Killer (Stygian Slayer)",
+   "Build path: The Trip Hunter",
+   "Build path: The Iron Warden",
+   "Build path: The Bounty Hunter",
+   "Build path: The Hidden Sniper (Sniper)",
+   "Build path: The Vanguard (Vanguard)",
+   "Build path: The Knife Thrower (Cutthroat)",
+   "Build path: The Grave Warden (Grave Warden)",
+   "Build path: The Ghost Hunter (Spiritslayer)",
+   "Build path: The Contract Killer (Assassin)"
+  ],
+  "not_dependent": [
+   "Class features and capstones",
+   "Studied target and sneak attack",
+   "Most slayer talents",
+   "Archetypes",
+   "Races and traits",
+   "Gear"
+  ]
+ },
+ "meta": {
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/slayer/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

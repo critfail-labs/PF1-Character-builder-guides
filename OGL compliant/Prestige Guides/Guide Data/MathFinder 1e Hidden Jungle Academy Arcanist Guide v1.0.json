@@ -1,0 +1,388 @@
+{
+ "guide": "MathFinder 1e Hidden Jungle Academy Arcanist Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Hidden Jungle Academy Arcanist Guide (MF1)",
+ "classes": [
+  "Hidden Jungle Academy Arcanist"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Halcyon Magic": {
+   "rating": 5,
+   "note": "Each level, add a druid spell at least 2 levels below your highest to an arcane class list; you learn it at once.",
+   "page": 2,
+   "db": "Halcyon Magic (Su)",
+   "ref": "classes/prestige.md:4957-5024",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Jungle%20Academy%20Arcanist"
+  },
+  "feature:Spontaneous Spell Mastery": {
+   "rating": 4,
+   "note": "At 4th, lose a prepared spell to cast a mastered spell of the same or lower level; 1/day, 2/day at 8th.",
+   "page": 2,
+   "db": "Spontaneous Spell Mastery (Ex)",
+   "ref": "classes/prestige.md:4957-5024",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Jungle%20Academy%20Arcanist"
+  },
+  "feature:Immediate Spell Mastery": {
+   "rating": 4,
+   "note": "At 6th, once a day, cast any mastered spell without preparing it (no metamagic).",
+   "page": 2,
+   "db": "Immediate Spell Mastery (Sp)",
+   "ref": "classes/prestige.md:4957-5024",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Jungle%20Academy%20Arcanist"
+  },
+  "feature:Intoned Recollection": {
+   "rating": 4,
+   "note": "At 3rd, fill an empty slot with a spell in 1 minute; a full round at 9th, Int modifier times a day.",
+   "page": 2,
+   "db": "Intoned Recollection (Ex)",
+   "ref": "classes/prestige.md:4957-5024",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Jungle%20Academy%20Arcanist"
+  },
+  "feature:Blessed Warding": {
+   "rating": 3,
+   "note": "At 5th, constant protection from evil; renew it as a swift action if dispelled.",
+   "page": 2,
+   "db": "Blessed Warding (Sp)",
+   "ref": "classes/prestige.md:4957-5024",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Jungle%20Academy%20Arcanist"
+  },
+  "feature:Holy Arcana": {
+   "rating": 3,
+   "note": "At 9th, add the Good domain spells to an arcane class list.",
+   "page": 2,
+   "db": "Holy Arcana (Ex)",
+   "ref": "classes/prestige.md:4957-5024",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Jungle%20Academy%20Arcanist"
+  },
+  "feature:Altruistic Guardian": {
+   "rating": 3,
+   "note": "At 10th, once a day, take a spell or effect meant for up to Int modifier allies within 30 ft.",
+   "page": 2,
+   "db": "Altruistic Guardian (Su)",
+   "ref": "classes/prestige.md:4957-5024",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Jungle%20Academy%20Arcanist"
+  },
+  "feature:Superior Spell Mastery": {
+   "rating": 2,
+   "note": "At 2nd, retrain your Spell Mastery spells with 24 hours of study.",
+   "page": 2,
+   "db": "Superior Spell Mastery (Ex)",
+   "ref": "classes/prestige.md:4957-5024",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Jungle%20Academy%20Arcanist"
+  },
+  "feature:Virtuous Spells": {
+   "rating": 2,
+   "note": "At 2nd, +1 caster level on good spells; evil spells take two slots.",
+   "page": 2,
+   "db": "Virtuous Spells (Su)",
+   "ref": "classes/prestige.md:4957-5024",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Jungle%20Academy%20Arcanist"
+  },
+  "feature:Lasting Goodness": {
+   "rating": 2,
+   "note": "At 3rd, good spells last + class level rounds.",
+   "page": 2,
+   "db": "Lasting Goodness (Su)",
+   "ref": "classes/prestige.md:4957-5024",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Jungle%20Academy%20Arcanist"
+  },
+  "feature:Righteous Contravention": {
+   "rating": 2,
+   "note": "At 7th, +2 to beat the SR of evil creatures and to dispel evil magic.",
+   "page": 2,
+   "db": "Righteous Contravention (Su)",
+   "ref": "classes/prestige.md:4957-5024",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Jungle%20Academy%20Arcanist"
+  },
+  "feature:Aura of Good": {
+   "rating": 1,
+   "note": "An aura of good as a cleric of your class level.",
+   "page": 2,
+   "db": "Aura of Good (Ex)",
+   "ref": "classes/prestige.md:4957-5024",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Jungle%20Academy%20Arcanist"
+  },
+  "feature:Timeless Body": {
+   "rating": 1,
+   "note": "At 10th, no aging penalties, as the druid's.",
+   "page": 2,
+   "db": "Timeless Body (Ex)",
+   "ref": "classes/prestige.md:4957-5024",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Jungle%20Academy%20Arcanist"
+  },
+  "feeder:Wizard": {
+   "rating": 5,
+   "note": "Spell Mastery, every skill and full casting; school powers and arcane bond stall.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Witch": {
+   "rating": 3,
+   "note": "Needs a wizard level for Spell Mastery; patron spells continue, hexes stall.",
+   "page": 2,
+   "db": "Witch",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Witch"
+  },
+  "feeder:Arcanist": {
+   "rating": 1,
+   "note": "Prepares arcane spells, but needs a wizard level for Spell Mastery and loses exploits.",
+   "page": 2,
+   "db": "Arcanist",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Arcanist"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Druid-touched scholar",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Hidden Jungle Academy Arcanist",
+     10
+    ]
+   ],
+   "summary": "A human wizard 5 who enters at 6th, keeps every caster level, picks up druid healing and summons, and finishes as a wizard."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Druid-touched scholar",
+   "rating": 4,
+   "pitch": "A human wizard 5 who enters at 6th, keeps every caster level, picks up druid healing and summons, and finishes as a wizard.",
+   "online": "Online at 6th (first druid spell); intoned recollection at 8th; spontaneous spell mastery at 9th; protection from evil at 10th; immediate spell mastery at 11th.",
+   "round": "Cast your prepared spells; swap one for a mastered spell when the fight needs it; cast a druid spell such as a cure for allies.",
+   "tags": [
+    "casting",
+    "support"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 16, Int 18 (16 + 2), Wis 12, Cha 10."
+    },
+    {
+     "what": "Classes",
+     "text": "Wizard 5, Hidden Jungle Academy Arcanist 10, wizard 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any good."
+    }
+   ],
+   "multiclass": "Wizard to 5, all ten arcanist levels, then wizard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Wizard 1: Scholar (Knowledge (arcana) and (nature)), Improved Initiative (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Wizard 3: Spell Focus (conjuration)."
+    },
+    {
+     "lvl": 5,
+     "text": "Wizard 5: Augment Summoning; Spell Mastery (bonus). 3rd-level spells; 5 ranks each in Spellcraft and both Knowledges."
+    },
+    {
+     "lvl": 6,
+     "text": "Hidden Jungle Academy Arcanist 1: halcyon magic, aura of good."
+    },
+    {
+     "lvl": 7,
+     "text": "Hidden Jungle Academy Arcanist 2: Extend Spell. Virtuous spells, superior spell mastery."
+    },
+    {
+     "lvl": 8,
+     "text": "Hidden Jungle Academy Arcanist 3: intoned recollection, lasting goodness."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Jungle Academy Arcanist 4: Spell Penetration. Spontaneous spell mastery."
+    },
+    {
+     "lvl": 10,
+     "text": "Hidden Jungle Academy Arcanist 5: blessed warding."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Jungle Academy Arcanist 6: Quicken Spell. Immediate spell mastery."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Jungle Academy Arcanist 8: Greater Spell Penetration."
+    },
+    {
+     "lvl": 14,
+     "text": "Hidden Jungle Academy Arcanist 9: holy arcana."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Jungle Academy Arcanist 10: Iron Will. Altruistic guardian, timeless body."
+    },
+    {
+     "lvl": 17,
+     "text": "Wizard 7: Toughness."
+    },
+    {
+     "lvl": 19,
+     "text": "Wizard 9: Combat Casting."
+    },
+    {
+     "lvl": 20,
+     "text": "Wizard 10: Maximize Spell (bonus). Wizard caster level 20; 9th-level spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Spells, Spell Mastery count and intoned recollection uses."
+    },
+    {
+     "item": "Pearl of power",
+     "why": "Recover a used slot."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Arcane school powers and arcane bond stall for ten levels.",
+    "Spell Mastery picks are limited to your Int modifier.",
+    "Evil-descriptor spells cost two slots."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Hidden Jungle Academy Arcanist",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Which druid spells to add",
+   "text": "Halcyon magic adds any druid spell at least 2 levels below your highest. Agree with your GM whether druid-only spells that rely on druid features (such as wild shape) work for an arcane caster.",
+   "entries": [
+    "Druid-touched scholar"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Wizard 5": 6,
+    "Wizard 1 / witch 5": 7
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_magaambyan_arcanist/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

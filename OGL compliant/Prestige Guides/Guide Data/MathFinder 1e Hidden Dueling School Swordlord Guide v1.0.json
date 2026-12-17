@@ -1,0 +1,374 @@
+{
+ "guide": "MathFinder 1e Hidden Dueling School Swordlord Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Hidden Dueling School Swordlord Guide (MF1)",
+ "classes": [
+  "Hidden Dueling School Swordlord"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Deft Strike": {
+   "rating": 5,
+   "note": "Dex instead of Str to damage with a Hidden Dueling School dueling sword, one- or two-handed; not with a shield or off-hand weapon.",
+   "page": 2,
+   "db": "Deft Strike (Ex)",
+   "ref": "classes/prestige.md:73-134",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Dueling%20School%20Swordlord"
+  },
+  "feature:Defensive Parry": {
+   "rating": 3,
+   "note": "At 3rd, +1 dodge AC when you make a full attack with the sword, +2 at 7th; stacks with the Hidden Dueling School defender fighter archetype.",
+   "page": 2,
+   "db": "Defensive Parry (Ex)",
+   "ref": "classes/prestige.md:73-134",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Dueling%20School%20Swordlord"
+  },
+  "feature:Saving Slash": {
+   "rating": 3,
+   "note": "At 6th, an immediate action with a 25% chance to turn a melee critical hit on you into a normal hit; not with fortification.",
+   "page": 2,
+   "db": "Saving Slash (Ex)",
+   "ref": "classes/prestige.md:73-134",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Dueling%20School%20Swordlord"
+  },
+  "feature:Greater Saving Slash": {
+   "rating": 3,
+   "note": "At 9th, saving slash works 50% of the time, and 25% against ranged and ray criticals.",
+   "page": 2,
+   "db": "Greater Saving Slash",
+   "ref": "classes/prestige.md:73-134",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Dueling%20School%20Swordlord"
+  },
+  "feature:Shatter Confidence": {
+   "rating": 3,
+   "note": "At 5th, a swift-action demoralize after a critical hit or a disarm, reposition or sunder (any hit if the foe is already shaken); success suppresses its morale bonuses, rage's included, for rounds equal to your level.",
+   "page": 2,
+   "db": "Shatter Confidence (Ex)",
+   "ref": "classes/prestige.md:73-134",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Dueling%20School%20Swordlord"
+  },
+  "feature:Adaptive Tactics": {
+   "rating": 3,
+   "note": "At 4th, -1 to the penalty for fighting defensively or Combat Expertise (-2 at 8th); a swift-action Sense Motive against a foe you attacked last round gives +2 attack or AC against it.",
+   "page": 2,
+   "db": "Adaptive Tactics (Ex)",
+   "ref": "classes/prestige.md:73-134",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Dueling%20School%20Swordlord"
+  },
+  "feature:Confounding Duelist": {
+   "rating": 2,
+   "note": "At 10th, shatter confidence also suppresses competence and insight bonuses.",
+   "page": 2,
+   "db": "Confounding Duelist (Ex)",
+   "ref": "classes/prestige.md:73-134",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Dueling%20School%20Swordlord"
+  },
+  "feature:Display Weapon Prowess": {
+   "rating": 2,
+   "note": "At 2nd, + half your level on Intimidate with Dazzling Display, +1 per sword feat you have; bonuses in dueling and performance combat.",
+   "page": 2,
+   "db": "Display Weapon Prowess (Ex)",
+   "ref": "classes/prestige.md:73-134",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Dueling%20School%20Swordlord"
+  },
+  "feature:Quick Draw": {
+   "rating": 2,
+   "note": "Bonus feat at 1st; if you have it, Hidden Dueling School Dueling Mastery, or a combat feat if you have both.",
+   "page": 2,
+   "db": "Quick Draw",
+   "ref": "classes/prestige.md:73-134",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Dueling%20School%20Swordlord"
+  },
+  "feeder:Fighter": {
+   "rating": 4,
+   "note": "Bonus feats for the four requirements; returns to fighter for Weapon Training and the Hidden Dueling School defender archetype stacks with defensive parry.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Rogue (Unchained)": {
+   "rating": 3,
+   "note": "Free Weapon Finesse and Dex to damage; sneak attack stalls and the BAB jump is welcome.",
+   "page": 2,
+   "db": "Rogue (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue%20%28Unchained%29"
+  },
+  "feeder:Swashbuckler": {
+   "rating": 3,
+   "note": "Same weapon style, and a bonus feat at 4th; deeds stall, and the Weapon Finesse requirement needs a ruling.",
+   "page": 2,
+   "db": "Swashbuckler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler"
+  },
+  "feeder:Slayer": {
+   "rating": 2,
+   "note": "Full BAB and good skills, but only general feats to pay for the four requirements.",
+   "page": 2,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Dueling-sword master",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Hidden Dueling School Swordlord",
+     10
+    ]
+   ],
+   "summary": "A human fighter 5 who enters at 6th, fights with the Hidden Dueling School dueling sword in one hand, and returns to fighter for the last five levels."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Dueling-sword master",
+   "rating": 3,
+   "pitch": "A human fighter 5 who enters at 6th, fights with the Hidden Dueling School dueling sword in one hand, and returns to fighter for the last five levels.",
+   "online": "Online at 6th (deft strike); defensive parry at 8th; saving slash at 11th; greater saving slash at 14th.",
+   "round": "Full attack with the dueling sword for the parry bonus; open with Dazzling Display; demoralize after criticals with shatter confidence.",
+   "tags": [
+    "melee",
+    "defense"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 12, Dex 18 (16 + 2), Con 14, Int 13, Wis 13, Cha 12."
+    },
+    {
+     "what": "Classes",
+     "text": "Fighter 5, Hidden Dueling School swordlord 10, fighter 5."
+    },
+    {
+     "what": "Weapon",
+     "text": "Hidden Dueling School dueling sword; a mithral chain shirt or another light armor."
+    }
+   ],
+   "multiclass": "Fighter to 5, all ten swordlord levels, then fighter.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Fighter 1: Weapon Finesse, Exotic Weapon Proficiency (Hidden Dueling School dueling sword) (bonus), Weapon Focus (Hidden Dueling School dueling sword) (human)."
+    },
+    {
+     "lvl": 2,
+     "text": "Fighter 2: Dazzling Display (bonus)."
+    },
+    {
+     "lvl": 3,
+     "text": "Fighter 3: Combat Expertise."
+    },
+    {
+     "lvl": 4,
+     "text": "Fighter 4: Weapon Specialization (Hidden Dueling School dueling sword) (bonus)."
+    },
+    {
+     "lvl": 5,
+     "text": "Fighter 5: Dodge. Five ranks in Intimidate."
+    },
+    {
+     "lvl": 6,
+     "text": "Hidden Dueling School swordlord 1: deft strike, Quick Draw (bonus)."
+    },
+    {
+     "lvl": 7,
+     "text": "Hidden Dueling School swordlord 2: Iron Will."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Dueling School swordlord 4: Improved Critical (Hidden Dueling School dueling sword)."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Dueling School swordlord 6: Critical Focus."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Dueling School swordlord 8: Shatter Defenses."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Dueling School swordlord 10: Toughness."
+    },
+    {
+     "lvl": 16,
+     "text": "Fighter 6: Combat Reflexes (bonus)."
+    },
+    {
+     "lvl": 17,
+     "text": "Fighter 7: Great Fortitude."
+    },
+    {
+     "lvl": 18,
+     "text": "Fighter 8: Greater Weapon Focus (Hidden Dueling School dueling sword) (bonus)."
+    },
+    {
+     "lvl": 19,
+     "text": "Fighter 9: Deadly Stroke."
+    },
+    {
+     "lvl": 20,
+     "text": "Fighter 10: Staggering Critical (bonus)."
+    }
+   ],
+   "items": [
+    {
+     "item": "Agile or keen Hidden Dueling School dueling sword",
+     "why": "Keen widens the critical range for shatter confidence; deft strike already gives Dex to damage."
+    },
+    {
+     "item": "Mithral chain shirt",
+     "why": "Light armor with a high max Dex."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Your Fort and Will saves are poor."
+    }
+   ],
+   "weak_points": [
+    "Four feats to enter, and two of them only exist for the entry.",
+    "Everything needs the one sword and an empty off hand.",
+    "Poor Fort save."
+   ],
+   "eitr": "Weapon Finesse, Exotic Weapon Proficiency and Combat Expertise are removed under EitR, so the entry needs a ruling (ASK YOUR GM #1); Weapon Focus and Improved Critical cover the heavy blades group.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Hidden Dueling School Swordlord",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Swordlord entry under EitR",
+   "text": "EitR removes Weapon Finesse (Dex to hit is free with finesse and agile weapons) and Exotic Weapon Proficiency, but never mentions prestige classes. Agree what replaces them (EitR's swap table gives Agile Combatant for Weapon Finesse), how a character becomes proficient with the Hidden Dueling School dueling sword, and whether adaptive tactics reduces the Defensive Stance penalty.",
+   "entries": [
+    "Dueling-sword master"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Swashbuckler finesse as Weapon Finesse",
+   "text": "Swashbuckler finesse counts as Weapon Finesse \"for purposes of meeting feat prerequisites\"; a prestige class requirement is not a feat prerequisite. Agree before relying on it.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Dueling-sword master"
+  ],
+  "not_dependent": [
+   "Skill requirements",
+   "Most class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Dueling-sword master"
+  ],
+  "not_dependent": [
+   "Skill requirements",
+   "Most class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Fighter 5": 6,
+    "Rogue (Unchained) 5": 6,
+    "Swashbuckler 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_aldori_swordlord/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

@@ -1,0 +1,387 @@
+{
+ "guide": "MathFinder 1e Holy Vindicator Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Holy Vindicator Guide (MF1)",
+ "classes": [
+  "Holy Vindicator"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Channel Energy": {
+   "rating": 5,
+   "note": "Your vindicator levels stack with every class that grants channel energy, so it never stalls.",
+   "page": 2,
+   "db": "Channel Energy (Su)",
+   "ref": "classes/prestige.md:4027-4108",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Holy%20Vindicator"
+  },
+  "feature:Vindicator's Shield": {
+   "rating": 5,
+   "note": "Standard action: channel into your shield for a sacred (or profane) bonus to AC equal to your channel dice, for 24 hours or until you are struck.",
+   "page": 2,
+   "db": "Vindicator's Shield (Su)",
+   "ref": "classes/prestige.md:4027-4108",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Holy%20Vindicator"
+  },
+  "feature:Stigmata": {
+   "rating": 5,
+   "note": "At 2nd, bleed half your level each round for a sacred (or profane) bonus of half your level to attack, weapon damage, AC, caster level checks or saves; you choose on activation. Standard action, move at 6th, swift at 10th.",
+   "page": 2,
+   "db": "Stigmata (Su)",
+   "ref": "classes/prestige.md:4027-4108",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Holy%20Vindicator"
+  },
+  "feature:Faith Healing": {
+   "rating": 4,
+   "note": "Cure spells on yourself are empowered at 3rd and maximized at 8th, at no cost.",
+   "page": 2,
+   "db": "Faith Healing (Su)",
+   "ref": "classes/prestige.md:4027-4108",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Holy%20Vindicator"
+  },
+  "feature:Channel Smite": {
+   "rating": 4,
+   "note": "Bonus feat at 5th: channel energy through a weapon hit.",
+   "page": 2,
+   "db": "Channel Smite",
+   "ref": "classes/prestige.md:4027-4108",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Holy%20Vindicator"
+  },
+  "feature:Bloodfire": {
+   "rating": 3,
+   "note": "At 5th, with stigmata running, Channel Smite deals +1d6, and a failed save leaves the foe sickened and bleeding 1d6.",
+   "page": 2,
+   "db": "Bloodfire (Su)",
+   "ref": "classes/prestige.md:4027-4108",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Holy%20Vindicator"
+  },
+  "feature:Divine Wrath": {
+   "rating": 3,
+   "note": "At 4th, spend a 1st-level spell on a confirmed critical (or when critically hit) for doom on the foe, +2 or +4 DC with x3 or x4 weapons.",
+   "page": 2,
+   "db": "Divine Wrath (Sp)",
+   "ref": "classes/prestige.md:4027-4108",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Holy%20Vindicator"
+  },
+  "feature:Divine Retribution": {
+   "rating": 3,
+   "note": "At 10th, as divine wrath with a 3rd-level spell and bestow curse.",
+   "page": 2,
+   "db": "Divine Retribution (Sp)",
+   "ref": "classes/prestige.md:4027-4108",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Holy%20Vindicator"
+  },
+  "feature:Divine Judgment": {
+   "rating": 2,
+   "note": "At 7th, spend a 2nd-level spell to cast death knell on a foe your melee attack drops below 0 hit points.",
+   "page": 2,
+   "db": "Divine Judgment (Sp)",
+   "ref": "classes/prestige.md:4027-4108",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Holy%20Vindicator"
+  },
+  "feature:Bloodrain": {
+   "rating": 2,
+   "note": "At 9th, with stigmata running, harmful channel energy deals +1d6 and sickens and bleeds those who fail.",
+   "page": 2,
+   "db": "Bloodrain (Su)",
+   "ref": "classes/prestige.md:4027-4108",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Holy%20Vindicator"
+  },
+  "feeder:Cleric": {
+   "rating": 5,
+   "note": "Channel energy and full casting; dip fighter 2 for BAB and bonus feats, or enter at 8th.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Fighter": {
+   "rating": 4,
+   "note": "Two levels for BAB +5 at 6th and bonus feats, then cleric 4.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Warpriest": {
+   "rating": 3,
+   "note": "Has the casting, channel and BAB, but channel uses fervor, and blessings stall.",
+   "page": 2,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  },
+  "feeder:Paladin": {
+   "rating": 3,
+   "note": "Enters at 6th if your GM allows its channeling; smite and mercies stall.",
+   "page": 2,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  },
+  "feeder:Oracle": {
+   "rating": 2,
+   "note": "Only with a channel revelation (Life mystery), which is a GM call; 3/4 BAB means entry at 8th or later.",
+   "page": 2,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Shield of the faith",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     2
+    ],
+    [
+     "Cleric",
+     8
+    ],
+    [
+     "Holy Vindicator",
+     10
+    ]
+   ],
+   "summary": "A human fighter 2 / cleric 4 with a longsword and heavy shield who enters at 7th and finishes as a cleric."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Shield of the faith",
+   "rating": 4,
+   "pitch": "A human fighter 2 / cleric 4 with a longsword and heavy shield who enters at 7th and finishes as a cleric.",
+   "online": "Online at 7th (vindicator's shield); stigmata at 8th; Channel Smite at 11th; maximized self-healing at 14th.",
+   "round": "Charge the shield before combat; start stigmata (attack, or AC when hard pressed); full attack; Channel Smite or channel energy when needed.",
+   "tags": [
+    "melee",
+    "healing",
+    "defense"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16, Dex 12, Con 14, Int 10, Wis 16 (14 + 2), Cha 13."
+    },
+    {
+     "what": "Classes",
+     "text": "Fighter 2, cleric 4, holy vindicator 10, cleric 4."
+    },
+    {
+     "what": "Gear",
+     "text": "Longsword, heavy steel shield, full plate."
+    }
+   ],
+   "multiclass": "Fighter 2, cleric to 4, all ten vindicator levels, then cleric.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Fighter 1: Weapon Focus (longsword), Toughness (human), Shield Focus (bonus)."
+    },
+    {
+     "lvl": 2,
+     "text": "Fighter 2: Improved Initiative (bonus)."
+    },
+    {
+     "lvl": 3,
+     "text": "Cleric 1: Alignment Channel. Channel energy 1d6."
+    },
+    {
+     "lvl": 5,
+     "text": "Cleric 3: Extra Channel."
+    },
+    {
+     "lvl": 6,
+     "text": "Cleric 4: five ranks in Knowledge (religion) by now."
+    },
+    {
+     "lvl": 7,
+     "text": "Holy vindicator 1: Quick Channel. Vindicator's shield; channel energy 3d6."
+    },
+    {
+     "lvl": 9,
+     "text": "Holy vindicator 3: Improved Channel. Faith healing."
+    },
+    {
+     "lvl": 11,
+     "text": "Holy vindicator 5: Iron Will, Channel Smite (bonus). Bloodfire."
+    },
+    {
+     "lvl": 13,
+     "text": "Holy vindicator 7: Improved Critical (longsword). Divine judgment."
+    },
+    {
+     "lvl": 15,
+     "text": "Holy vindicator 9: Critical Focus. Bloodrain."
+    },
+    {
+     "lvl": 17,
+     "text": "Cleric 5: Great Fortitude."
+    },
+    {
+     "lvl": 19,
+     "text": "Cleric 7: Bleeding Critical."
+    },
+    {
+     "lvl": 20,
+     "text": "Cleric 8: caster level 15; 8th-level divine spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Heavy steel shield",
+     "why": "Vindicator's shield needs a shield to channel into."
+    },
+    {
+     "item": "Phylactery of positive channeling",
+     "why": "More channel dice: more shield AC and healing."
+    },
+    {
+     "item": "Wand of cure light wounds",
+     "why": "Empowered, then maximized on yourself by faith healing."
+    }
+   ],
+   "weak_points": [
+    "Three of ten levels add no spells, and the fighter dip costs two more: caster level 15 at 20th.",
+    "Stigmata bleeds you every round it runs.",
+    "The shield bonus ends at the first hit, so recharge it often."
+   ],
+   "eitr": "Nothing in the vindicator's entry changes. Weapon Focus and Improved Critical now cover the whole blades group; Shield Focus also gives +4 AC against ranged weapons.",
+   "ask_your_gm": [],
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     2
+    ],
+    [
+     "Cleric",
+     8
+    ],
+    [
+     "Holy Vindicator",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Paladin channeling as channel energy",
+   "text": "A paladin's channel positive energy is not named \"channel energy\". Agree whether it meets the vindicator's requirement and Alignment Channel's prerequisite; if it does, a paladin 5 enters at 6th, a level before anyone else.",
+   "entries": [],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Oracle channel revelations",
+   "text": "An oracle with a channel revelation (Life mystery) has channel energy in effect. Agree that it counts before planning an oracle vindicator.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Shield of the faith"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "Channel feats"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Shield of the faith"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "Channel feats"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Fighter 2 / Cleric 4": 7,
+    "Paladin 5": 6,
+    "Cleric 7": 8,
+    "Warpriest 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_holy_vindicator/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: Ask Your GM banner layout)"
+ }
+}

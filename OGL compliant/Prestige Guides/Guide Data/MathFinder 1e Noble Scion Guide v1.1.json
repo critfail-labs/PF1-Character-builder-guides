@@ -1,0 +1,363 @@
+{
+ "guide": "MathFinder 1e Noble Scion Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Noble Scion Guide (MF1)",
+ "classes": [
+  "Noble Scion"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Greater Leadership": {
+   "rating": 4,
+   "note": "At 2nd, Leadership as a bonus feat; a cohort up to one level lower, and of your level at 10th.",
+   "page": 2,
+   "db": "Greater Leadership (Ex)",
+   "ref": "classes/prestige.md:5702-5802",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Noble%20Scion"
+  },
+  "feature:Affluent": {
+   "rating": 3,
+   "note": "Each level, a stipend of 750 gp times your class level (41,250 gp over ten levels).",
+   "page": 2,
+   "db": "Affluent (Ex)",
+   "ref": "classes/prestige.md:5702-5802",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Noble%20Scion"
+  },
+  "feature:Peerless Patrician": {
+   "rating": 3,
+   "note": "At 10th, roll twice and take the better on Bluff, Diplomacy, Intimidate, Knowledge (nobility) and Sense Motive once a round; once a day, treat one as a natural 20.",
+   "page": 2,
+   "db": "Peerless Patrician (Ex)",
+   "ref": "classes/prestige.md:5702-5802",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Noble%20Scion"
+  },
+  "feature:Dilettante Studies": {
+   "rating": 3,
+   "note": "At 5th and 9th, two studies: +2 bard level for performance, +1 spellcasting level, +1d6 sneak attack, or +1 attack and damage.",
+   "page": 2,
+   "db": "Dilettante Studies",
+   "ref": "classes/prestige.md:5702-5802",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Noble%20Scion"
+  },
+  "feature:Regional Expertise": {
+   "rating": 3,
+   "note": "At 4th, 6th and 8th, a bonus feat from your home region's list (or the general list), ignoring prerequisites.",
+   "page": 2,
+   "db": "Regional Expertise (Ex)",
+   "ref": "classes/prestige.md:5702-5802",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Noble%20Scion"
+  },
+  "feature:Aristocratic Erudition": {
+   "rating": 3,
+   "note": "At 3rd, + half class level on Diplomacy, Knowledge (local) and Knowledge (nobility).",
+   "page": 2,
+   "db": "Aristocratic Erudition (Ex)",
+   "ref": "classes/prestige.md:5702-5802",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Noble%20Scion"
+  },
+  "feature:Prestigious Influence": {
+   "rating": 2,
+   "note": "At 4th, 150 gp + 10 gp per class level each week to spend on services and favors in large settlements.",
+   "page": 2,
+   "db": "Prestigious Influence (Ex)",
+   "ref": "classes/prestige.md:5702-5802",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Noble%20Scion"
+  },
+  "feature:Servitor": {
+   "rating": 1,
+   "note": "At 7th, an NPC-class servant who runs errands at home.",
+   "page": 2,
+   "db": "Servitor (Ex)",
+   "ref": "classes/prestige.md:5702-5802",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Noble%20Scion"
+  },
+  "feeder:Bard": {
+   "rating": 3,
+   "note": "Every skill fits and dilettante studies return some casting and performance.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Rogue": {
+   "rating": 3,
+   "note": "The social skills fit (Knowledge (nobility) is cross-class) and dilettante scoundrel adds sneak attack.",
+   "page": 2,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "feeder:Cavalier": {
+   "rating": 2,
+   "note": "The social skills and martial proficiency fit; order and mount stall.",
+   "page": 2,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feeder:Fighter": {
+   "rating": 1,
+   "note": "Martial skill, but the class adds little to combat.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Hidden Old Empire courtier",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Bard",
+     10
+    ],
+    [
+     "Noble Scion",
+     10
+    ]
+   ],
+   "summary": "A human bard 5 from Hidden Old Empire who enters at 6th, takes all ten levels for wealth, a cohort and social power, and finishes as a bard."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Hidden Old Empire courtier",
+   "rating": 2,
+   "pitch": "A human bard 5 from Hidden Old Empire who enters at 6th, takes all ten levels for wealth, a cohort and social power, and finishes as a bard.",
+   "online": "Online at 6th (stipend); Leadership at 7th; erudition at 8th; influence and first regional feat at 9th; dilettante studies at 10th; peerless patrician at 15th.",
+   "round": "Win the fight before it starts with Diplomacy; in combat, inspire courage and let your cohort fight.",
+   "tags": [
+    "social",
+    "support"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 14, Con 14, Int 13, Wis 12, Cha 18 (16 + 2)."
+    },
+    {
+     "what": "Classes",
+     "text": "Bard 5, Noble Scion 10, bard 5."
+    },
+    {
+     "what": "Region",
+     "text": "Hidden Old Empire."
+    }
+   ],
+   "multiclass": "Bard to 5, all ten noble scion levels, then bard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Bard 1: Skill Focus (Diplomacy), Improved Initiative (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Bard 3: Spell Focus (enchantment)."
+    },
+    {
+     "lvl": 5,
+     "text": "Bard 5: Extra Performance. 5 ranks in Knowledge (nobility), 2 each in Bluff, Diplomacy and Sense Motive."
+    },
+    {
+     "lvl": 6,
+     "text": "Noble Scion 1: affluent."
+    },
+    {
+     "lvl": 7,
+     "text": "Noble Scion 2: Toughness; Leadership (bonus) from greater leadership."
+    },
+    {
+     "lvl": 8,
+     "text": "Noble Scion 3: aristocratic erudition."
+    },
+    {
+     "lvl": 9,
+     "text": "Noble Scion 4: Greater Spell Focus (enchantment); Skill Focus (Bluff) (bonus) from regional expertise; prestigious influence."
+    },
+    {
+     "lvl": 10,
+     "text": "Noble Scion 5: dilettante performer and dilettante scholar."
+    },
+    {
+     "lvl": 11,
+     "text": "Noble Scion 6: Iron Will; Persuasive (bonus) from regional expertise."
+    },
+    {
+     "lvl": 12,
+     "text": "Noble Scion 7: servitor."
+    },
+    {
+     "lvl": 13,
+     "text": "Noble Scion 8: Combat Casting; Deceitful (bonus) from regional expertise."
+    },
+    {
+     "lvl": 14,
+     "text": "Noble Scion 9: dilettante performer and dilettante scholar again."
+    },
+    {
+     "lvl": 15,
+     "text": "Noble Scion 10: Spell Penetration. Peerless patrician; cohort of your level."
+    },
+    {
+     "lvl": 17,
+     "text": "Bard 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 19,
+     "text": "Bard 9: Great Fortitude."
+    }
+   ],
+   "items": [
+    {
+     "item": "Circlet of persuasion",
+     "why": "Charisma-based checks."
+    },
+    {
+     "item": "Headband of alluring charisma",
+     "why": "Performance, spells and Leadership score."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Eight bard caster levels are lost.",
+    "Little combat power of its own.",
+    "Much of the value depends on the GM's campaign."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Bard",
+     10
+    ],
+    [
+     "Noble Scion",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Noble standing and the stipend",
+   "text": "Entry needs noble standing, and much of the class (stipend, influence, servitor) assumes a court campaign. Agree with your GM how your family, wealth and favors work.",
+   "entries": [
+    "Hidden Old Empire courtier"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Leadership and the cohort",
+   "text": "Greater leadership gives Leadership and a strong cohort. Agree with your GM whether cohorts are allowed and who runs them.",
+   "entries": [
+    "Hidden Old Empire courtier"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Bard 5": 6,
+    "Rogue 5": 6,
+    "Cavalier 5": 6,
+    "Fighter 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_noble_scion/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (third rules pass: Knowledge (nobility) is not a cavalier or rogue class skill)"
+ }
+}

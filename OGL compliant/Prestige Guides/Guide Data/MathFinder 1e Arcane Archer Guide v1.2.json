@@ -1,0 +1,349 @@
+{
+ "guide": "MathFinder 1e Arcane Archer Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Arcane Archer Guide (MF1)",
+ "classes": [
+  "Arcane Archer"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Enhance Arrows": {
+   "rating": 5,
+   "note": "Nonmagical arrows you fire become +1 at 1st; at 3rd they gain flaming, frost or shock; distance at 5th; flaming burst, icy burst or shocking burst at 7th (replacing the 3rd-level quality); anarchic, axiomatic, holy or unholy at 9th (not opposed to your alignment). Choose daily. A magic bow's bonuses still apply, but only the larger enhancement bonus counts.",
+   "page": 2,
+   "db": "Enhance Arrows (Su)",
+   "ref": "classes/prestige.md:138-210",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Arcane%20Archer"
+  },
+  "feature:Imbue Arrow": {
+   "rating": 4,
+   "note": "At 2nd, place an area spell on an arrow: the area centers where the arrow lands, at the bow's range. Normal casting time; if the arrow misses, the spell is wasted. Fireball at bow range is the classic use.",
+   "page": 2,
+   "db": "Imbue Arrow (Su)",
+   "ref": "classes/prestige.md:138-210",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Arcane%20Archer"
+  },
+  "feature:Hail of Arrows": {
+   "rating": 3,
+   "note": "At 8th, once a day in place of your attacks, one arrow at every target in range, up to one per arcane archer level, each at your full attack bonus.",
+   "page": 2,
+   "db": "Hail of Arrows (Su)",
+   "ref": "classes/prestige.md:138-210",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Arcane%20Archer"
+  },
+  "feature:Seeker Arrow": {
+   "rating": 2,
+   "note": "At 4th, a standard action shot that travels around corners to a known target, ignoring cover and concealment. 1/day, up to 4/day at 10th. A standard action, so no full attack.",
+   "page": 2,
+   "db": "Seeker Arrow (Su)",
+   "ref": "classes/prestige.md:138-210",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Arcane%20Archer"
+  },
+  "feature:Phase Arrow": {
+   "rating": 2,
+   "note": "At 6th, a standard action shot through nonmagical walls; ignores cover, concealment, armor and shield bonuses. 1/day, up to 3/day at 10th.",
+   "page": 2,
+   "db": "Phase Arrow (Su)",
+   "ref": "classes/prestige.md:138-210",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Arcane%20Archer"
+  },
+  "feature:Arrow of Death": {
+   "rating": 3,
+   "note": "At 10th, a slaying arrow made in a day: if it damages, Fortitude save (DC 20 + Cha modifier) or die. One at a time, lasts a year, works only for you.",
+   "page": 2,
+   "db": "Arrow of Death (Su)",
+   "ref": "classes/prestige.md:138-210",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Arcane%20Archer"
+  },
+  "feeder:Bloodrager": {
+   "rating": 4,
+   "note": "The fastest entry (7th), full BAB, d10, and spells that the arcane archer keeps advancing. Rage and archery share Str on a composite bow.",
+   "page": 2,
+   "db": "Bloodrager",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bloodrager"
+  },
+  "feeder:Fighter": {
+   "rating": 3,
+   "note": "Six levels of bonus feats and Weapon Training before you enter; pair with one wizard or sorcerer level. Strong archer, tiny casting.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Magus": {
+   "rating": 3,
+   "note": "Keeps 6th-level casting moving but trades away magus arcana; enters at 9th.",
+   "page": 2,
+   "db": "Magus",
+   "source": "UM",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Magus"
+  },
+  "feeder:Ranger": {
+   "rating": 3,
+   "note": "Ranger 6 plus one arcane level works like the fighter route, with combat style feats free of prerequisites.",
+   "page": 2,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  },
+  "feeder:Wizard": {
+   "rating": 2,
+   "note": "Only as the one-level casting dip. A wizard who wants to shoot should stay a wizard.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Sorcerer": {
+   "rating": 2,
+   "note": "As the wizard: a one- or two-level dip at most.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  },
+  "feeder:Bard": {
+   "rating": 2,
+   "note": "Enters at 9th; inspire courage stops improving, which costs the party more than you gain.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Bloodrager arcane archer",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Bloodrager",
+     10
+    ],
+    [
+     "Arcane Archer",
+     10
+    ]
+   ],
+   "summary": "A human bloodrager 6 who enters at 7th and spends the rest of the career raining enchanted arrows, with bloodrager spells for buffs."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Bloodrager arcane archer",
+   "rating": 3,
+   "pitch": "A human bloodrager 6 who enters at 7th and spends the rest of the career raining enchanted arrows, with bloodrager spells for buffs.",
+   "online": "Online at 5th (Rapid Shot); enters at 7th; Enhance Arrows bursts at 13th; hail of arrows at 14th.",
+   "round": "Full attack with Rapid Shot and Manyshot. A standard-action seeker or phase arrow only when a foe hides behind cover or a wall. An imbued area spell when a group is out of reach.",
+   "tags": [
+    "ranged"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and +2 Dex."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 14, Dex 18 (16 + 2), Con 14, Int 10, Wis 10, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Bloodrager 6, arcane archer 10, bloodrager 4. Arcane caster level 14 at 20th."
+    },
+    {
+     "what": "Bloodline",
+     "text": "Arcane or draconic for useful bloodline spells; pick by your table's foes."
+    },
+    {
+     "what": "Bow",
+     "text": "A composite longbow with a Strength rating equal to your Str modifier."
+    }
+   ],
+   "multiclass": "Bloodrager to 6, all ten arcane archer levels, then bloodrager again.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Bloodrager 1: Point-Blank Shot, Precise Shot (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Bloodrager 3: Weapon Focus (longbow)."
+    },
+    {
+     "lvl": 5,
+     "text": "Bloodrager 5: Rapid Shot."
+    },
+    {
+     "lvl": 6,
+     "text": "Bloodrager 6: Improved Initiative (bonus) from bloodline."
+    },
+    {
+     "lvl": 7,
+     "text": "Arcane archer 1: Deadly Aim. Arrows become +1."
+    },
+    {
+     "lvl": 8,
+     "text": "Arcane archer 2: imbue arrow."
+    },
+    {
+     "lvl": 9,
+     "text": "Arcane archer 3: Manyshot. Flaming, frost or shock arrows."
+    },
+    {
+     "lvl": 11,
+     "text": "Arcane archer 5: Clustered Shots. Distance arrows."
+    },
+    {
+     "lvl": 13,
+     "text": "Arcane archer 7: Improved Precise Shot. Burst arrows."
+    },
+    {
+     "lvl": 14,
+     "text": "Arcane archer 8: hail of arrows."
+    },
+    {
+     "lvl": 15,
+     "text": "Arcane archer 9: Improved Critical (longbow). Aligned arrows."
+    },
+    {
+     "lvl": 16,
+     "text": "Arcane archer 10: arrow of death."
+    },
+    {
+     "lvl": 17,
+     "text": "Bloodrager 7: Iron Will."
+    },
+    {
+     "lvl": 19,
+     "text": "Bloodrager 9: Pinpoint Targeting; Blind-Fight (bonus) from bloodline."
+    }
+   ],
+   "items": [
+    {
+     "item": "Adaptive composite longbow",
+     "why": "Its Strength rating matches you as your Str changes."
+    },
+    {
+     "item": "Efficient quiver",
+     "why": "Holds many arrows, including your one arrow of death."
+    },
+    {
+     "item": "Belt of incredible dexterity",
+     "why": "Attack, damage with Deadly Aim, AC and Reflex."
+    }
+   ],
+   "weak_points": [
+    "Bloodrager spells stop at 4th level, and the arcane archer adds only seven caster levels.",
+    "Few feats: the bloodrager has no bonus combat feats, and the arcane archer none at all.",
+    "Seeker and phase arrows replace your full attack: use them only when a normal shot cannot hit."
+   ],
+   "eitr": "Deadly Aim is removed (Risky Strike is free and works with bows): spend that feat elsewhere. Precise Shot has no prerequisite and Point-Blank Shot needs it, so take them in that order. Weapon Focus covers every bow.",
+   "ask_your_gm": [],
+   "page": 3,
+   "classes": [
+    [
+     "Bloodrager",
+     10
+    ],
+    [
+     "Arcane Archer",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Bloodrager arcane archer"
+  ],
+  "not_dependent": [
+   "Enhance Arrows, Imbue Arrow and the other class features",
+   "Spellcasting advance"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Bloodrager arcane archer"
+  ],
+  "not_dependent": [
+   "Enhance Arrows, Imbue Arrow and the other class features",
+   "Spellcasting advance"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 7,
+   "qualifies_at": 6,
+   "levels": 10,
+   "routes": {
+    "Bloodrager 6": 7,
+    "Fighter 6 / Wizard 1": 8,
+    "Fighter 5 / Sorcerer 2": 8,
+    "Magus 8": 9,
+    "Bard 8": 9
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_arcane_archer/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.1 (rules review: the sample build now takes its bloodrager bloodline feats at bloodrager 6 and 9)"
+ }
+}

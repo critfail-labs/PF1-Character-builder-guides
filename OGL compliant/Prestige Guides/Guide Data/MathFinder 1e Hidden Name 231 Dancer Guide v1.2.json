@@ -1,0 +1,313 @@
+{
+ "guide": "MathFinder 1e Hidden Name 231 Dancer Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Hidden Name 231 Dancer Guide (MF1)",
+ "classes": [
+  "Hidden Name 231 Dancer"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 3
+ },
+ "ratings": {
+  "feature:Hidden Name 231 Performance": {
+   "rating": 5,
+   "note": "2 rounds a day per level, shared both ways with bardic performance, started as a move action (swift at 7th); a bard can also start bardic performances as a move action. Deathwaking dance (1st): undead and haunts within 30 feet take 1d6 + Cha positive damage each round (Will negates). Untethering steps (3rd): sicken undead whose CMD your Perform (dance) check equals, and stagger them too if it beats CMD by 10. Exorcist's waltz (7th): 4 rounds to grant a new save against possession or break enchantment on a compulsion. True spark's guidance (10th): one undead a round takes 10 damage per level and is staggered on a failed Will save.",
+   "page": 2,
+   "db": "Hidden Name 231 Performance (Su)",
+   "ref": "classes/prestige.md:506-564",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%20231%20Dancer"
+  },
+  "feature:Ghostly Grace": {
+   "rating": 4,
+   "note": "At 4th, during your performance your weapons have ghost touch and your spells work fully on incorporeal creatures; at 9th, allies within 30 feet too.",
+   "page": 2,
+   "db": "Ghostly Grace (Su)",
+   "ref": "classes/prestige.md:506-564",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%20231%20Dancer"
+  },
+  "feature:Hidden Name 231 Rites": {
+   "rating": 4,
+   "note": "At 2nd, your mind-affecting performances affect undead, even mindless ones; for 1 more round of performance, so does a mind-affecting spell you cast.",
+   "page": 2,
+   "db": "Hidden Name 231 Rites (Su)",
+   "ref": "classes/prestige.md:506-564",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%20231%20Dancer"
+  },
+  "feature:Peerless Dancer": {
+   "rating": 3,
+   "note": "At 2nd, versatile performance with Perform (dance) (Skill Focus if you already had it); add Bluff, Diplomacy, Intimidate or Sense Motive to it three times later. Soothing performance comes at 6th.",
+   "page": 2,
+   "db": "Peerless Dancer (Ex)",
+   "ref": "classes/prestige.md:506-564",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%20231%20Dancer"
+  },
+  "feeder:Bard": {
+   "rating": 4,
+   "note": "Shares performance rounds, has Perform (dance) and versatile performance; bardic performances stop improving.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "Fastest entry and full channel healing against undead, but Perform (dance) is cross-class and the dance uses Cha.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Oracle": {
+   "rating": 3,
+   "note": "Cha-based like the dance; enters at 8th.",
+   "page": 2,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  },
+  "feeder:Warpriest": {
+   "rating": 2,
+   "note": "Enters at 8th; the dance and blessings compete for your actions.",
+   "page": 2,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Dancer of the bright spark",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Bard",
+     10
+    ],
+    [
+     "Hidden Name 231 Dancer",
+     10
+    ]
+   ],
+   "summary": "A human bard 7 who enters at 8th, dances deathwaking against undead and haunts, and finishes as a bard."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Dancer of the bright spark",
+   "rating": 3,
+   "pitch": "A human bard 7 who enters at 8th, dances deathwaking against undead and haunts, and finishes as a bard.",
+   "online": "Online at 8th (deathwaking dance); untethering steps at 10th; ghostly grace at 11th; exorcist's waltz at 14th; true spark's guidance at 17th.",
+   "round": "Start deathwaking dance (move action) and keep it running; cast; switch to untethering steps or exorcist's waltz as needed.",
+   "tags": [
+    "support",
+    "casting",
+    "undead"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 14, Con 14, Int 10, Wis 12, Cha 19 (17 + 2)."
+    },
+    {
+     "what": "Classes",
+     "text": "Bard 7, Hidden Name 231 dancer 10, bard 3."
+    },
+    {
+     "what": "Gear",
+     "text": "Chain shirt, rapier; a holy symbol of your faith."
+    }
+   ],
+   "multiclass": "Bard to 7, all ten dancer levels, then bard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Bard 1: Improved Initiative, Spell Focus (enchantment) (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Bard 3: Lingering Performance."
+    },
+    {
+     "lvl": 5,
+     "text": "Bard 5: Extra Performance."
+    },
+    {
+     "lvl": 7,
+     "text": "Bard 7: Ghost Whisperer. Six ranks in Perform (dance)."
+    },
+    {
+     "lvl": 8,
+     "text": "Hidden Name 231 dancer 1: deathwaking dance."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Name 231 dancer 2: Toughness. Hidden Name 231 rites, peerless dancer."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Name 231 dancer 4: Iron Will. Ghostly grace."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Name 231 dancer 6: Greater Spell Focus (enchantment). Soothing performance."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Name 231 dancer 8: Quicken Spell."
+    },
+    {
+     "lvl": 17,
+     "text": "Hidden Name 231 dancer 10: Combat Casting. True spark's guidance."
+    },
+    {
+     "lvl": 19,
+     "text": "Bard 9: Spell Penetration."
+    },
+    {
+     "lvl": 20,
+     "text": "Bard 10: caster level 19; 6th-level arcane spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of alluring charisma",
+     "why": "Deathwaking damage, performance DCs and spells."
+    },
+    {
+     "item": "Ghost touch armor",
+     "why": "Incorporeal undead are your main foes."
+    },
+    {
+     "item": "Phylactery of positive channeling",
+     "why": "Only if you are a cleric with channel energy."
+    }
+   ],
+   "weak_points": [
+    "Bard performances stop improving while you take dancer levels.",
+    "Little that works on living foes.",
+    "The deity and alignment requirements limit who can take it."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Bard",
+     10
+    ],
+    [
+     "Hidden Name 231 Dancer",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Deity and alignment",
+   "text": "The class needs a worshipper of Hidden Moon Dancer who is neutral good or chaotic good. Agree how your character came to the faith, and what happens if they leave it (the text gives no penalty).",
+   "entries": [
+    "Dancer of the bright spark"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "When peerless dancer adds skills",
+   "text": "The table adds skills at 5th, 8th and 10th; the text says 6th, 8th and 10th. Agree which applies.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 7,
+   "qualifies_at": 6,
+   "levels": 10,
+   "routes": {
+    "Bard 7": 8,
+    "Cleric 6": 7,
+    "Oracle 7": 8,
+    "Warpriest 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_ashavic_dancer/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.1 (rules review: untethering steps staggers only when the Perform check beats the CMD by 10)"
+ }
+}

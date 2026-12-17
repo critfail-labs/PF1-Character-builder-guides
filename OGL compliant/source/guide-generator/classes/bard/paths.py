@@ -1,0 +1,242 @@
+"""Bard tome: Build Paths. Each path is half a page to a page: the idea, how it plays, how to build it, levels, items, weak points, EitR."""
+
+
+def build_paths(g, ask):
+    c = g.chapter('Build Paths', 'Thirteen ways to play a bard, and how to build each one', key='build-paths')
+    c.p('Each path gives the race, ability scores, archetype, feats, spells and items, then a level table from 1st to 20th. Use it with the rated chapters: '
+        'every name links to its rating. Paths assume official rules; the teal EitR line says what changes if your table uses The Elephant in the Room.', 'small')
+    c.auto('path_index')
+
+    # 1 ---------------------------------------------------------------------------------------------
+    c.path(name='The Maestro', rating=5, tags=['buff', 'default'],
+           pitch='The classic bard: inspire courage every fight, haste and good hope on the party, and enchantments that shut down what is left. Helps every party. The sample build.',
+           online='1st ([[Inspire Courage]] and [[Lingering Performance]]); a big step at 7th ([[Haste]], move-action performance) and again at 11th ([[Discordant Voice]]).',
+           round='Round 1: start inspire courage (move action from 7th), cast [[Haste]]. Round 2: [[Hold Person]], [[Confusion]] or [[Glitterdust]] on the biggest threat. Stop performing every third round and let Lingering Performance carry it.',
+           build=[('Race', '[[Human]] or a 25 RP custom race with Flexible Bonus Feat.'),
+                  ('Scores', 'Str 8, Dex 14, Con 14, Int 12, Wis 12, Cha 17.'),
+                  ('Archetype', 'None. The core bard is the strongest buffer.'),
+                  ('Versatile performance', 'Oratory (2nd), act (6th), dance (10th).'),
+                  ('Traits', '[[Reactionary]], [[Focused Mind]].'),
+                  ('Feats', '[[Lingering Performance]], [[Spell Focus]] (enchantment), [[Improved Initiative]], [[Craft Wondrous Item]], [[Greater Spell Focus]], [[Toughness]], [[Discordant Voice]].'),
+                  ('Key spells', '[[Grease]], [[Hideous Laughter]], [[Saving Finale]], [[Heroism]], [[Glitterdust]], [[Hold Person]], [[Haste]], [[Good Hope]], [[Confusion]], [[Dimension Door]], [[Invisibility, Greater]], [[Heroism, Greater]], [[Brilliant Inspiration]].'),
+                  ('Masterpiece', '[[Blazing Rondo (Oratory, Percussion)|Blazing Rondo]] at 7th to save your [[Haste]] slots (pay with a 3rd-level spell you can spare).')],
+           levels=[(1, 'Lingering Performance, Spell Focus (ench.); [[Grease]], [[Hideous Laughter]]'), (2, 'Versatile performance (oratory); [[Saving Finale]]'),
+                   (3, 'Improved Initiative'), (4, '[[Heroism]], [[Glitterdust]]'), (5, 'Craft Wondrous Item; inspire courage +2'),
+                   (7, 'Greater Spell Focus; [[Haste]], [[Good Hope]]'), (8, 'Dirge of doom; [[Confusion]]'), (9, 'Toughness'),
+                   (10, '[[Dimension Door]], [[Invisibility, Greater]]'), (11, 'Discordant Voice; inspire courage +3'), (13, 'Spell Penetration; swift-action performance; [[Heroism, Greater]]'),
+                   (15, 'Greater Spell Penetration'), (16, '[[Brilliant Inspiration]], [[Irresistible Dance]]'), (17, 'Quicken Spell; inspire courage +4'), (19, 'Persistent Spell'), (20, 'Deadly performance')],
+           items=[('[[Headband of Alluring Charisma]]', 'DCs and rounds'), ('[[Rod of Metamagic, Quicken]]', 'lesser: [[Haste]] as a swift action'),
+                  ('[[Runestone of Power]]', 'a second [[Haste]] or [[Good Hope]]'), ('[[Cloak of Resistance]]', '')],
+           weak=['Fear-immune and mindless foes ignore dirge and your enchantments; keep [[Glitterdust]], [[Slow]] and buffs ready.',
+                 'Your damage is low: you win by making the party better, not by killing things yourself.'],
+           eitr='', ask=[ask['crafting']], classes=[['Bard', 20]])
+
+    # 2 ---------------------------------------------------------------------------------------------
+    c.path(name='The Masterpiece Conductor', rating=5, tags=['buff', 'ctrl'],
+           pitch='Spend your weakest spells known on masterpieces: party haste from a performance, an area slow you can hold for the whole fight, and a teamwork feat for every ally.',
+           online='4th ([[Battle Song of the People\'s Revolt]]); real at 7th ([[Blazing Rondo (Oratory, Percussion)|Blazing Rondo]]); peaks at 10th ([[The Waning Bolero (Dance)|The Waning Bolero]]).',
+           round='Round 1: Blazing Rondo on the party (standard action). Round 2+: cast with your standard action. From 10th, against a crowd, cast [[Haste]] and run the Waning Bolero instead.',
+           build=[('Race', '[[Human]], [[Half-Elf]] or a 25 RP custom race.'),
+                  ('Scores', 'Str 8, Dex 14, Con 14, Int 12, Wis 12, Cha 17.'),
+                  ('Archetype', 'None (masterpieces need ranks, not an archetype).'),
+                  ('Skills', 'Max ranks in Perform (oratory) and Perform (dance): between them they open almost every strong masterpiece.'),
+                  ('Versatile performance', 'Oratory (2nd), dance (6th), sing (10th). From 6th, the [[Masterpiece]] advanced versatile performance is a free masterpiece (Ask Your GM).'),
+                  ('Feats', '[[Lingering Performance]], [[Improved Initiative]], [[Precise Strike]] or [[Outflank]] (for Battle Song), [[Extra Performance]], [[Discordant Voice]].'),
+                  ('Masterpieces', 'Battle Song (2nd-level spell), [[Triple Time (Percussion, String, Wind)|Triple Time]] (1st), Blazing Rondo (3rd), [[Symphony of the Elysian Heart (Keyboard, Wind)|Symphony of the Elysian Heart]] (3rd), The Waning Bolero (4th), [[Song of Hidden Lost Kingdom (Oratory, Sing)|Song of Hidden Lost Kingdom]] (4th).')],
+           levels=[(1, 'Lingering Performance, Improved Initiative'), (3, 'Extra Performance; [[Triple Time (Percussion, String, Wind)|Triple Time]]'),
+                   (4, '[[Battle Song of the People\'s Revolt]] (Precise Strike)'), (5, 'Precise Strike'), (7, '[[Blazing Rondo (Oratory, Percussion)|Blazing Rondo]]'),
+                   (9, 'Extra Performance'), (10, '[[The Waning Bolero (Dance)|The Waning Bolero]]'), (11, 'Discordant Voice'),
+                   (13, '[[Song of Hidden Lost Kingdom (Oratory, Sing)|Song of Hidden Lost Kingdom]]'), (15, 'Toughness'), (17, '[[Banshee’s Requiem (Sing)|Banshee\'s Requiem]] if you want damage')],
+           items=[('[[Headband of Alluring Charisma]]', 'rounds and DCs'), ('Masterwork instruments', '+2 Perform'), ('[[Runestone of Power]]', '')],
+           weak=['Masterpieces eat rounds fast: Blazing Rondo costs a round every round. Read each masterpiece before you count on Lingering Performance with it.',
+                 'Only one performance at a time: Blazing Rondo replaces inspire courage while it runs. [[Virtuoso Performance]] at 10th lets you run two.'],
+           eitr='Outflank and Precise Strike are unchanged; Battle Song still grants them.', ask=[ask['advvp']], classes=[['Bard', 20]])
+
+    # 3 ---------------------------------------------------------------------------------------------
+    c.path(name='The Hidden Sun Goddess Dervish', rating=4, tags=['melee'],
+           pitch='A scimitar dancer who doubles inspire courage on himself: +2 to hit and damage at 1st, +8 at 17th, with Dex to attack and damage. A real front-liner who still casts haste.',
+           online='1st (battle dance with inspire courage); solid from 5th (+4 on yourself); strong from 7th ([[Haste]], move-action performance).',
+           round='Move in and start battle dance (inspire courage, doubled on you) as a move action from 7th, then full attack. Cast [[Allegro]] or [[Haste]] before closing in.',
+           build=[('Race', '[[Kitsune]] (Dex and Cha), [[Human]] or a 25 RP custom race.'),
+                  ('Scores', 'Str 8, Dex 16, Con 14, Int 12, Wis 10, Cha 16.'),
+                  ('Archetype', '[[Hidden Sun Goddess Dervish]] (Hidden Sun Goddess worshipper). Battle dance affects only you: your party loses inspire courage.'),
+                  ('Versatile performance', 'Dance (2nd: Acrobatics and Fly), oratory (6th).'),
+                  ('Traits', '[[Reactionary]], [[Focused Mind]].'),
+                  ('Feats', '[[Weapon Finesse]] (1st, for Dervish Dance), [[Lingering Performance]], [[Weapon Focus]] (scimitar), [[Arcane Strike]], [[Combat Reflexes]], [[Improved Initiative]], [[Discordant Voice]], [[Dodge]], [[Toughness]], [[Improved Critical]].'),
+                  ('Key spells', '[[Allegro]], [[Mirror Image]], [[Heroism]], [[Haste]], [[Displacement]], [[Dance of a Hundred Cuts]], [[Freedom of Movement]], [[Heroism, Greater]], [[Dance of a Thousand Cuts]].')],
+           levels=[(1, 'Weapon Finesse, Lingering Performance; [[Dervish Dance]] (bonus)'), (3, 'Weapon Focus (scimitar)'), (4, '[[Allegro]], [[Mirror Image]]'),
+                   (5, 'Arcane Strike; battle dance +4'), (7, 'Combat Reflexes; [[Haste]], [[Displacement]]'), (9, 'Improved Initiative'),
+                   (10, '[[Dance of a Hundred Cuts]]'), (11, 'Discordant Voice; +6 on yourself'), (13, 'Dodge'), (15, 'Toughness'), (16, '[[Dance of a Thousand Cuts]]'),
+                   (17, 'Improved Critical; +8'), (19, 'Great Fortitude or Iron Will')],
+           items=[('Scimitar', 'keen or agile enhancements'), ('[[Mithral]] [[Chain Shirt]]', ''), ('[[Belt of Physical Might]]', 'Dex and Con'),
+                  ('[[Headband of Alluring Charisma]]', '')],
+           weak=['Your party loses your inspire courage. Fine in a party with its own buffer; poor as the only support.',
+                 'A d8 front-liner with light armor: keep [[Mirror Image]] and [[Displacement]] up.'],
+           eitr=f'Skip Weapon Finesse (removed); Dervish Dance needs a ruling (Ask Your GM #{ask["eitr"]}). Dodge includes Mobility.',
+           ask=[ask['eitr']], classes=[['Bard', 20]])
+
+    # 4 ---------------------------------------------------------------------------------------------
+    c.path(name='The Arcane Duelist', rating=4, tags=['melee', 'buff'],
+           pitch='A rapier or longsword bard who keeps inspire courage for the whole party, adds Arcane Strike and a bonded weapon, and later casts in medium armor.',
+           online='1st (Arcane Strike, inspire courage); 6th (bladethirst); 10th (medium armor).',
+           round='Start inspire courage, Arcane Strike as a swift action each round, attack. Cast [[Haste]] in round 1 from 7th. Bladethirst pumps one ally\'s weapon when you are not using inspire courage.',
+           build=[('Race', '[[Human]] or [[Half-Elf]].'),
+                  ('Scores', 'Str 10, Dex 16, Con 14, Int 10, Wis 10, Cha 16.'),
+                  ('Archetype', '[[Arcane Duelist]]: Arcane Strike at 1st, bonus feats at 2nd, 6th, 10th, 14th, 18th, bonded weapon at 5th.'),
+                  ('Feats', '[[Weapon Finesse]], [[Lingering Performance]], [[Weapon Focus]] (rapier), [[Fencing Grace]], [[Improved Initiative]], [[Discordant Voice]], [[Dazzling Display]], [[Toughness]].'),
+                  ('Key spells', '[[Heroism]], [[Mirror Image]], [[Haste]], [[Good Hope]], [[Displacement]], [[Freedom of Movement]], [[Heroism, Greater]].')],
+           levels=[(1, 'Weapon Finesse, Lingering Performance; Arcane Strike (bonus)'), (3, 'Weapon Focus (rapier)'), (5, 'Fencing Grace; bonded weapon'),
+                   (6, 'Bladethirst'), (7, 'Improved Initiative; [[Haste]]'), (9, 'Toughness'), (10, 'Medium armor casting'), (11, 'Discordant Voice'),
+                   (13, 'Dazzling Display'), (15, 'Great Fortitude'), (17, 'Improved Critical'), (18, 'Mass bladethirst')],
+           items=[('Rapier', ''), ('Medium armor from 10th', 'no spell failure for bard spells'), ('[[Belt of Physical Might]]', ''), ('[[Headband of Alluring Charisma]]', '')],
+           weak=['No versatile performance and no bardic knowledge: you are a weaker face and skill expert than a core bard.'],
+           eitr=f'Weapon Finesse is removed; Fencing Grace needs a ruling (Ask Your GM #{ask["eitr"]}).', ask=[ask['eitr']], classes=[['Bard', 20]])
+
+    # 5 ---------------------------------------------------------------------------------------------
+    c.path(name='The Archaeologist', rating=4, tags=['skills', 'melee'],
+           pitch='A treasure hunter with luck on every roll, trapfinding, evasion and rogue talents, who still casts bard spells. The best skill monkey a bard can be.',
+           online='1st (luck); strong from 5th (+2 luck) and again with each rogue talent.',
+           round='Swift action: archaeologist\'s luck (attacks, saves, checks, damage). Then [[Haste]], a bow or a rapier, or a control spell. Disarm the trap the party just found.',
+           build=[('Race', '[[Human]] or [[Half-Elf]] (skills), [[Kitsune]] (Dex and Cha).'),
+                  ('Scores', 'Str 8, Dex 17, Con 14, Int 12, Wis 12, Cha 14.'),
+                  ('Archetype', '[[Archaeologist]]: no bardic performance, versatile performance or well-versed.'),
+                  ('Traits', '[[Fate\'s Favored]] (+1 to your luck bonus), [[Reactionary]].'),
+                  ('Feats', '[[Lingering Performance]] (luck counts as bardic performance), [[Weapon Finesse]], [[Improved Initiative]], [[Weapon Focus]], [[Fencing Grace]] or [[Point-Blank Shot]] and [[Precise Shot]], [[Toughness]].'),
+                  ('Rogue talents', 'Trap spotter, fast stealth, a combat trick or two (see the rogue talent list).'),
+                  ('Key spells', '[[Grease]], [[Vanish]], [[Glitterdust]], [[Invisibility]], [[Haste]], [[Dimension Door]], [[Freedom of Movement]].')],
+           levels=[(1, 'Lingering Performance, Weapon Finesse; luck +1'), (2, 'Clever explorer, uncanny dodge'), (3, 'Weapon Focus; trap sense'), (4, 'Rogue talent'),
+                   (5, 'Fencing Grace; luck +2'), (6, 'Evasion'), (7, '[[Haste]]'), (9, 'Improved Initiative'), (11, 'Toughness; luck +3'), (12, 'Advanced talent'),
+                   (17, 'Luck +4')],
+           items=[('[[Cloak of Resistance]]', ''), ('[[Belt of Physical Might]]', ''), ('Masterwork thieves\' tools', '')],
+           weak=['No party buff at all: you replace inspire courage with a personal bonus.'],
+           eitr=f'Fencing Grace needs a ruling (Ask Your GM #{ask["eitr"]}). Take Precise Shot before Point-Blank Shot.',
+           ask=[ask['eitr']], classes=[['Bard', 20]])
+
+    # 6 ---------------------------------------------------------------------------------------------
+    c.path(name='The Arrowsong Archer', rating=3, tags=['arch'],
+           pitch='A longbow bard who adds wizard attack spells to the bard list and, from 6th, fires spells through arrows. Inspire courage boosts every shot.',
+           online='1st (longbow, inspire courage); 6th (arrowsong strike).',
+           round='Start inspire courage, full attack with the bow. From 6th, arrowsong strike: cast a ranged-touch spell and deliver it with an arrow.',
+           build=[('Race', '[[Half-Elf]] or [[Human]].'),
+                  ('Scores', 'Str 12, Dex 17, Con 14, Int 10, Wis 10, Cha 14.'),
+                  ('Archetype', '[[Arrowsong Minstrel]]: longbow proficiency, Precise Shot at 2nd, one fewer spell per day of each level.'),
+                  ('Feats', '[[Point-Blank Shot]], [[Rapid Shot]], [[Lingering Performance]], [[Deadly Aim]], [[Manyshot]], [[Improved Initiative]], [[Discordant Voice]].'),
+                  ('Key spells', 'Arcane archery picks (sorcerer/wizard ranged-touch spells), [[Heroism]], [[Haste]], [[Good Hope]].')],
+           levels=[(1, 'Point-Blank Shot; arcane archery'), (2, 'Precise Shot (bonus)'), (3, 'Rapid Shot'), (5, 'Lingering Performance'), (6, 'Arrowsong strike'),
+                   (7, 'Deadly Aim; [[Haste]]'), (9, 'Manyshot'), (11, 'Discordant Voice'), (13, 'Improved Initiative'), (15, 'Clustered Shots')],
+           items=[('Composite longbow', 'Str rating'), ('[[Belt of Physical Might]]', 'Dex'), ('Efficient quiver', '')],
+           weak=['A 3/4 BAB archer with fewer spells: a full-BAB archer hits harder, and a core bard casts more.'],
+           eitr='Precise Shot needs nothing (Appendix IV folds Point-Blank Shot into it). Deadly Aim is removed.',
+           ask=[ask['eitr']], classes=[['Bard', 20]])
+
+    # 7 ---------------------------------------------------------------------------------------------
+    c.path(name='The Enchanter', rating=4, tags=['ench', 'ctrl'],
+           pitch='A save-or-lose bard with stacked enchantment DCs: laughter, hold, confusion, dance. The Lotus Geisha gives the two Spell Focus feats free.',
+           online='1st ([[Hideous Laughter]]); 4th ([[Hold Person]]); 7th ([[Confusion]]); 16th ([[Irresistible Dance]]).',
+           round='Round 1: inspire courage and a control spell. Round 2+: the next save-or-lose spell on whatever is still acting. [[Persistent Spell]] on the key target.',
+           build=[('Race', '[[Human]], [[Half-Elf]] or a 25 RP custom race.'),
+                  ('Scores', 'Str 8, Dex 14, Con 14, Int 10, Wis 10, Cha 18.'),
+                  ('Archetype', '[[Lotus Geisha]] (Spell Focus and Greater Spell Focus in enchantment, free) or none.'),
+                  ('Traits', '[[Magical Lineage]] ([[Hold Person]]), [[Reactionary]].'),
+                  ('Feats', '[[Lingering Performance]], [[Improved Initiative]], [[Persistent Spell]], [[Craft Wondrous Item]], [[Discordant Voice]], [[Spell Penetration]], [[Heighten Spell]].'),
+                  ('Key spells', '[[Hideous Laughter]], [[Hold Person]], [[Unadulterated Loathing]], [[Cacophonous Call]], [[Confusion]], [[Hold Monster]], [[Daze, Mass]], [[Song of Discord]], [[Stunning Finale]], [[Irresistible Dance]], [[Song of Discord, Greater]].'),
+                  ('Masterpiece', '[[Melody of Surrender (Sing, Wind)|Melody of Surrender]] (–2 on saves against enchantment).')],
+           levels=[(1, 'Lingering Performance, Improved Initiative; Spell Focus (bonus)'), (3, 'Craft Wondrous Item'), (4, '[[Hold Person]], [[Melody of Surrender (Sing, Wind)|Melody of Surrender]]'),
+                   (5, 'Persistent Spell; Greater Spell Focus (bonus)'), (7, '[[Confusion]]'), (9, 'Spell Penetration'), (10, '[[Hold Monster]], [[Daze, Mass]]'),
+                   (11, 'Discordant Voice'), (13, 'Heighten Spell; [[Song of Discord]], [[Stunning Finale]]'), (16, '[[Irresistible Dance]]')],
+           items=[('[[Headband of Alluring Charisma]]', 'DCs'), ('[[Rod of Metamagic, Extend]]', ''), ('[[Runestone of Power]]', '')],
+           weak=['Mind-affecting immunity (undead, constructs, oozes, vermin) shuts you down: carry [[Glitterdust]], [[Grease]] and buffs.'],
+           eitr='', ask=[], classes=[['Bard', 20]])
+
+    # 8 ---------------------------------------------------------------------------------------------
+    c.path(name='The Court Satirist', rating=3, tags=['debuff', 'face'],
+           pitch='Instead of buffing allies, make enemies worse: satire lowers their attacks, damage and saves, glorious epic makes them flat-footed, and scandal turns them on each other.',
+           online='1st (satire); 8th (glorious epic); 14th (scandal).',
+           round='Start satire as early as possible; cast [[Hold Person]] or [[Confusion]] on foes already at –2 on saves. Glorious epic when the rogue needs flat-footed targets.',
+           build=[('Race', '[[Human]] or [[Half-Elf]].'),
+                  ('Scores', 'Str 8, Dex 14, Con 14, Int 12, Wis 12, Cha 17.'),
+                  ('Archetype', '[[Court Bard]]: heraldic expertise and a 60-ft. cone option.'),
+                  ('Feats', '[[Lingering Performance]], [[Spell Focus]] (enchantment), [[Improved Initiative]], [[Greater Spell Focus]], [[Discordant Voice]].')],
+           levels=[(1, 'Lingering Performance, Spell Focus; satire'), (3, 'Improved Initiative; mockery'), (5, 'Wide audience'), (7, 'Greater Spell Focus'),
+                   (8, 'Glorious epic'), (11, 'Discordant Voice'), (14, 'Scandal')],
+           items=[('[[Headband of Alluring Charisma]]', '')],
+           weak=['Satire is mind-affecting: it does nothing to undead or constructs, where inspire courage would still help.'],
+           eitr='', ask=[], classes=[['Bard', 20]])
+
+    # 9 ---------------------------------------------------------------------------------------------
+    c.path(name='The Magician', rating=4, tags=['caster', 'utility'],
+           pitch='A spell-and-wand specialist: spells from any arcane list, wands at your own Cha DC, Improved Counterspell and arcane bond. Dweomercraft boosts the party\'s spellcasters.',
+           online='2nd (expanded repertoire); 10th (wand mastery); 14th (metamagic mastery).',
+           round='Dweomercraft for a party of casters, then cast. Use wands freely: from 10th they use your Cha for the DC.',
+           build=[('Race', '[[Human]] or a 25 RP custom race.'),
+                  ('Scores', 'Str 8, Dex 14, Con 14, Int 12, Wis 12, Cha 17.'),
+                  ('Archetype', '[[Magician]].'),
+                  ('Feats', '[[Spell Focus]], [[Improved Initiative]], [[Craft Wondrous Item]], [[Extend Spell]], [[Greater Spell Focus]], [[Persistent Spell]].'),
+                  ('Expanded repertoire', 'Spells the bard list lacks: [[Fly]], [[Black Tentacles]], [[Wall of Force]] are good targets (check each list for the level).')],
+           levels=[(1, 'Spell Focus, Improved Initiative'), (2, 'Expanded repertoire'), (3, 'Craft Wondrous Item'), (5, 'Arcane bond'), (6, 'Expanded repertoire'),
+                   (7, 'Extend Spell; [[Haste]]'), (8, 'Spell suppression'), (10, 'Wand mastery; expanded repertoire'), (14, 'Metamagic mastery')],
+           items=[('Wands', 'they use your DC from 10th'), ('[[Headband of Alluring Charisma]]', '')],
+           weak=['No inspire courage: a martial-heavy party misses it.'],
+           eitr='', ask=[], classes=[['Bard', 20]])
+
+    # 10 --------------------------------------------------------------------------------------------
+    c.path(name='The Sound Striker', rating=3, tags=['blast'],
+           pitch='A bard with real damage of his own: wordstrike at 3rd, and from 6th weird words, several 4d6 sonic ranged touch attacks from one performance.',
+           online='3rd (wordstrike); 6th (weird words).',
+           round='Start weird words as a standard action and speak your words at foes within 30 ft. Use inspire courage when allies need it more.',
+           build=[('Race', '[[Human]].'),
+                  ('Scores', 'Str 8, Dex 16, Con 14, Int 12, Wis 10, Cha 16.'),
+                  ('Archetype', '[[Sound Striker]]. Check the current errata for weird words before you rely on the damage.'),
+                  ('Feats', '[[Point-Blank Shot]], [[Precise Shot]], [[Lingering Performance]], [[Improved Initiative]], [[Discordant Voice]].')],
+           levels=[(1, 'Point-Blank Shot, Lingering Performance'), (3, 'Precise Shot; wordstrike'), (6, 'Weird words'), (11, 'Discordant Voice')],
+           items=[('[[Headband of Alluring Charisma]]', '')],
+           weak=['Sonic damage is rarely resisted, but 30 ft. is close range for a d8 caster.'],
+           eitr='Precise Shot has no prerequisite under EitR.', ask=[], classes=[['Bard', 20]])
+
+    # 11 --------------------------------------------------------------------------------------------
+    c.path(name='The Dirge Bard', rating=3, tags=['necro', 'buff'],
+           pitch='A grim bard for an undead-themed or evil party: mind-affecting spells that work on undead, a fear-boosting refrain, and an undead army from a performance at 10th.',
+           online='2nd (secrets of the grave); 5th (haunting refrain); 10th (dance of the dead).',
+           round='Inspire courage as usual; against undead, your enchantments still land. Haunting refrain makes your fear effects (dirge, [[Fear]]) harder to resist.',
+           build=[('Race', '[[Human]] or [[Changeling]].'),
+                  ('Scores', 'Str 8, Dex 14, Con 14, Int 12, Wis 12, Cha 17.'),
+                  ('Archetype', '[[Dirge Bard]].'),
+                  ('Feats', '[[Lingering Performance]], [[Spell Focus]] (enchantment), [[Improved Dirge of Doom]], [[Greater Dirge of Doom]], [[Discordant Voice]].')],
+           levels=[(1, 'Lingering Performance, Spell Focus'), (2, 'Haunted eyes; secrets of the grave'), (5, 'Haunting refrain'), (8, 'Improved Dirge of Doom'),
+                   (9, 'Greater Dirge of Doom'), (10, 'Dance of the dead'), (11, 'Discordant Voice')],
+           items=[('[[Headband of Alluring Charisma]]', '')],
+           weak=['Dance of the dead holds the undead only while you keep performing.'],
+           eitr='', ask=[ask['undead']], classes=[['Bard', 20]])
+
+    # 12 --------------------------------------------------------------------------------------------
+    c.path(name='The Songhealer', rating=3, tags=['heal', 'buff'],
+           pitch='The party healer who still inspires courage: wands and scrolls of cure spells work at your bard level, healing performance is a [[Heal]] at 14th, and you raise the dead at 20th.',
+           online='1st (enhance healing); 14th (healing performance).',
+           round='Inspire courage and buff; spend enhanced wand charges on the ally who is falling. Out of combat, soothing performance at 12th.',
+           build=[('Race', '[[Aasimar]] or [[Human]].'),
+                  ('Scores', 'Str 8, Dex 14, Con 14, Int 12, Wis 12, Cha 17.'),
+                  ('Archetype', '[[Songhealer]] (loses versatile performance, frightening tune and deadly performance).'),
+                  ('Feats', '[[Lingering Performance]], [[Improved Initiative]], [[Craft Wondrous Item]], [[Toughness]], [[Discordant Voice]].'),
+                  ('Key spells', '[[Cure Light Wounds]], [[Path of Glory]], [[Reviving Finale]], [[Cure Serious Wounds]], [[Cure Light Wounds, Mass]], [[Heroes\' Feast]].')],
+           levels=[(1, 'Lingering Performance, Improved Initiative; enhance healing'), (3, 'Craft Wondrous Item'), (7, '[[Reviving Finale]]'), (12, 'Soothing performance'),
+                   (14, 'Healing performance'), (20, 'Funereal ballad')],
+           items=[('Wand of [[Cure Light Wounds]]', 'heals at your bard level'), ('[[Headband of Alluring Charisma]]', '')],
+           weak=['No versatile performance: fewer skills than a core bard.'],
+           eitr='', ask=[], classes=[['Bard', 20]])
+
+    # 13 --------------------------------------------------------------------------------------------
+    c.path(name='The Silver Tongue', rating=4, tags=['face', 'utility'],
+           pitch='The party face and con artist: every social skill from Perform, Bluff in place of any Int check, and spells that solve problems out of combat.',
+           online='2nd (versatile performance); 4th ([[Pageant of the Peacock (Act, Dance)|Pageant of the Peacock]]).',
+           round='In combat, a maestro with lighter feats. Out of combat, oratory and act cover Diplomacy, Sense Motive, Bluff and Disguise; Pageant covers Knowledge checks.',
+           build=[('Race', '[[Human]], [[Half-Elf]] or [[Kitsune]].'),
+                  ('Scores', 'Str 8, Dex 14, Con 14, Int 12, Wis 12, Cha 17.'),
+                  ('Archetype', 'None, or [[Brazen Deceiver]] for half your level on Bluff, Disguise and Stealth.'),
+                  ('Versatile performance', 'Oratory (2nd), act (6th), comedy (10th). [[Expanded Versatility]] for Use Magic Device.'),
+                  ('Feats', '[[Lingering Performance]], [[Improved Initiative]], [[Spellsong]], [[Skill Focus]], [[Voice of the Sibyl]], [[Discordant Voice]].'),
+                  ('Key spells', '[[Charm Person]], [[Disguise Self]], [[Suggestion]], [[Glibness]], [[Charm Monster]], [[Seeming]], [[Suggestion, Mass]], [[Veil]].')],
+           levels=[(1, 'Lingering Performance, Improved Initiative'), (2, 'Oratory'), (3, 'Spellsong'), (4, '[[Pageant of the Peacock (Act, Dance)|Pageant of the Peacock]]'),
+                   (5, 'Skill Focus'), (6, 'Act'), (7, '[[Glibness]]'), (10, 'Comedy'), (11, 'Discordant Voice')],
+           items=[('[[Rod of Beguiling]]', ''), ('[[Hat of Disguise]]', ''), ('[[Headband of Alluring Charisma]]', '')],
+           weak=['A face build spends feats on skills; in a combat-heavy campaign, follow the Maestro instead.'],
+           eitr='', ask=[ask['advvp']], classes=[['Bard', 20]])

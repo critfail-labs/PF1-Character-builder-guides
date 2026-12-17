@@ -1,0 +1,318 @@
+{
+ "guide": "MathFinder 1e Cyphermage Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Cyphermage Guide (MF1)",
+ "classes": [
+  "Cyphermage"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Cypher Lore": {
+   "rating": 4,
+   "note": "One pick at each level from 1st to 9th. The best: enhance scroll (your caster level) and insightful scroll (your save DC and feats), extended scroll and focused scroll (each a third of your level times a day), swift scrivener (two scrolls a day), analyze scroll, and swift scroll. Others find or delay glyphs, harden rune traps, or need 6th or 8th.",
+   "page": 2,
+   "db": "Cypher Lore",
+   "ref": "classes/prestige.md:1639-1712",
+   "source": "Adventurer's Guide, Hidden Middle Sea Magic",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Cyphermage"
+  },
+  "feature:Cypherlord": {
+   "rating": 3,
+   "note": "At 10th, +5 insight on saves against symbols, glyphs and written traps, and one swift-action lore becomes a free action.",
+   "page": 2,
+   "db": "Cypherlord (Su)",
+   "ref": "classes/prestige.md:1639-1712",
+   "source": "Adventurer's Guide, Hidden Middle Sea Magic",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Cyphermage"
+  },
+  "feeder:Wizard": {
+   "rating": 4,
+   "note": "Enters at 6th; Int drives the scroll DCs, but school powers and two bonus feats stall.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Arcanist": {
+   "rating": 4,
+   "note": "Enters at 6th; more scrolls stretch a small number of slots; exploits stall.",
+   "page": 2,
+   "db": "Arcanist",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Arcanist"
+  },
+  "feeder:Witch": {
+   "rating": 3,
+   "note": "Enters at 6th; Int-based scroll DCs, but hexes stall.",
+   "page": 2,
+   "db": "Witch",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Witch"
+  },
+  "feeder:Sorcerer": {
+   "rating": 2,
+   "note": "Enters at 6th with Int 15; insightful scroll needs your casting stat, Charisma.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  },
+  "feeder:Magus": {
+   "rating": 2,
+   "note": "Enters at 6th; the arcane pool and magus arcana stall.",
+   "page": 2,
+   "db": "Magus",
+   "source": "UM",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Magus"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Scroll sage",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Cyphermage",
+     10
+    ]
+   ],
+   "summary": "A human universalist wizard 5 who enters at 6th, keeps every caster level, and turns cheap scrolls into full-power spells."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Scroll sage",
+   "rating": 3,
+   "pitch": "A human universalist wizard 5 who enters at 6th, keeps every caster level, and turns cheap scrolls into full-power spells.",
+   "online": "Online at 6th (enhance scroll); insightful scroll at 7th; swift scrivener at 8th; cypherlord at 15th.",
+   "round": "Cast your best prepared spell, or read a cheap scroll at your own caster level and DC with a swift action.",
+   "tags": [
+    "casting",
+    "utility"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 19 (17 + 2), Wis 12, Cha 12."
+    },
+    {
+     "what": "Classes",
+     "text": "Wizard 5, Cyphermage 10, wizard 5."
+    },
+    {
+     "what": "Languages",
+     "text": "Hidden Frontier and Hidden Sin Empire from Intelligence."
+    }
+   ],
+   "multiclass": "Wizard to 5, all ten cyphermage levels, then wizard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Wizard 1: Scribe Scroll (bonus); Cypher Magic, Improved Initiative (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Wizard 3: Toughness."
+    },
+    {
+     "lvl": 5,
+     "text": "Wizard 5: Craft Wondrous Item; Extend Spell (bonus). 5 ranks each in Knowledge (arcana), Knowledge (history) and Linguistics."
+    },
+    {
+     "lvl": 6,
+     "text": "Cyphermage 1: cypher lore (enhance scroll)."
+    },
+    {
+     "lvl": 7,
+     "text": "Cyphermage 2: Spell Penetration. Cypher lore (insightful scroll)."
+    },
+    {
+     "lvl": 8,
+     "text": "Cyphermage 3: cypher lore (swift scrivener)."
+    },
+    {
+     "lvl": 9,
+     "text": "Cyphermage 4: Quicken Spell. Cypher lore (extended scroll)."
+    },
+    {
+     "lvl": 10,
+     "text": "Cyphermage 5: cypher lore (focused scroll)."
+    },
+    {
+     "lvl": 11,
+     "text": "Cyphermage 6: Greater Spell Penetration. Cypher lore (swift scroll)."
+    },
+    {
+     "lvl": 12,
+     "text": "Cyphermage 7: cypher lore (analyze scroll)."
+    },
+    {
+     "lvl": 13,
+     "text": "Cyphermage 8: Persistent Spell. Cypher lore (bypass symbol)."
+    },
+    {
+     "lvl": 14,
+     "text": "Cyphermage 9: cypher lore (defensive scrollcaster)."
+    },
+    {
+     "lvl": 15,
+     "text": "Cyphermage 10: Maximize Spell. Cypherlord: insightful scroll as a free action."
+    },
+    {
+     "lvl": 17,
+     "text": "Wizard 7: Empower Spell."
+    },
+    {
+     "lvl": 19,
+     "text": "Wizard 9: Iron Will."
+    },
+    {
+     "lvl": 20,
+     "text": "Wizard 10: Craft Rod (bonus). Caster level 20; 9th-level arcane spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Scrolls, many of them",
+     "why": "Cheap low caster level scrolls become full-power spells."
+    },
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Spell and insightful scroll DCs."
+    },
+    {
+     "item": "Scroll box or handy haversack",
+     "why": "Swift scroll makes retrieval free; keep them close."
+    }
+   ],
+   "weak_points": [
+    "Most picks only help scrolls.",
+    "Wizard school powers stay at 5th-level strength until 16th.",
+    "Scrolls cost gold."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Cyphermage",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Hidden Sin Empire and Hidden Frontier languages",
+   "text": "Entry needs two languages tied to Hidden Sin Empire or Hidden Frontier. Agree which count in your campaign, and whether Hidden Sin Empire is available.",
+   "entries": [
+    "Scroll sage"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Hidden Sin Empire focus and specialists",
+   "text": "Hidden Sin Empire focus and Hidden Sin Empire specialists are defined in Hidden Middle Sea Magic, outside the reference files. Read them with your GM before picking that lore.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Wizard 5": 6,
+    "Arcanist 5": 6,
+    "Witch 5": 6,
+    "Sorcerer 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_cyphermage/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: the sample build lists its cypher lore picks at cyphermage 7 and 9)"
+ }
+}

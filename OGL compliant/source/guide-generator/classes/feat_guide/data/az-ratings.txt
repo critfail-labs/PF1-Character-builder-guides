@@ -1,0 +1,715 @@
+# A to Z ratings: "R Name". Unlisted feats are 2 (Situational). See compendium.py.
+3 Accomplished Sneak Attacker
+3 Abundant Revelations
+3 Adept Champion
+4 Advanced Armor Training
+3 Animal Ally
+3 Armor Proficiency, Light
+3 Armor Proficiency, Medium
+3 Barroom Brawler
+3 Blooded Arcane Strike
+3 Amateur Swashbuckler
+3 Hidden Dueling School Style
+3 Archon Style
+3 Awesome Blow
+3 Accursed
+3 Arisen
+3 Big Game Hunter
+3 Black Cat
+3 Adept Channel
+3 Amplified Hex
+3 Arcane Shield
+3 Ancestral Weapon Mastery
+3 Barracuda Style
+3 Blood Frenzy Style
+1 Ancient Tradition
+1 Altitude Affinity
+1 Hidden Republic Falconry
+1 Animal Call
+1 Bilge Rat
+1 Arctic Adaptation
+1 Astrological Timing
+1 Avid Spellbook Reader
+1 Aversion Tolerance
+1 Bag of Bones
+1 Blustering Bluff
+1 Bounteous Body
+1 Brain Eater
+1 Breach
+1 Bludgeoner
+1 Betrayed
+1 Aquatic Adaption
+1 Acupuncture Specialist
+1 Absorb Spirit
+1 Alter Binary Mindscape
+1 Al-Zabriti-Trained Horse
+3 Catch Off-Guard
+3 Celestial Servant
+3 Channeled Revival
+3 Charging Hurler
+3 Chokehold
+3 Combat Style Master
+3 Combat Vigor
+3 Cleave Through
+4 Claw Pounce
+3 Close-Quarters Thrower
+1 Change of Heart
+1 Counter Reflexes
+1 Cosmic Gate
+1 Country Born
+1 City Born
+1 Cat's Fall
+1 Celestial Guidance
+1 Center of Power
+1 Cartogramancer
+1 Cold Celerity
+1 Cover Tracks
+1 Conviction
+1 Chilled Rock
+1 Consume Power
+1 Consume Undeath
+1 Chairbreaker
+1 Chainbreaker
+1 Corsair of Hidden Old Empire
+1 Civilized Ghoulishness
+1 Client
+1 Colleague
+3 Bullying Blow
+3 Burn! Burn! Burn!
+3 Butterfly's Sting
+3 Calculating Mind
+1 Careful Reader
+1 Camouflaged Trap
+1 Call Truce
+1 Cannon Master
+1 Bully Breed
+3 Cunning
+3 Defensive Weapon Training
+3 Deflect Arrows
+3 Dimensional Agility
+3 Dimensional Assault
+3 Dimensional Dervish
+3 Dirty Trick Master
+3 Dazing Assault
+3 Dastardly Finish
+3 Draconic Aspect
+3 Draconic Breath
+3 Draconic Glide
+3 Deific Obedience
+3 Double Bane
+3 Dreamed Secrets
+1 Craft Shoddy Item
+1 Deep Breath
+1 Desert Dweller
+3 Dwarven Hatred Style
+3 Earth Child Style
+3 Earth Child Topple
+3 Efreeti Style
+3 Elemental Focus
+3 Elven Battle Style
+3 Elven Battle Focus
+3 Empty Quiver Style
+3 Extra Arcanist Exploit
+3 Extra Ninja Trick
+3 Extra Slayer Talent
+3 Extra Mythic Power
+3 Extra Path Ability
+3 Extra Wild Talent
+3 Extra Amplification
+3 Extra Investiture Points
+3 Expanded Preparation
+3 Extra Contingency
+3 Evolved Summoned Monster
+3 Ferocious Summons
+3 Familiar Bond
+3 Fast Change
+3 Exquisite Sneak
+3 Expanded Phrenic Pool
+3 Extra Mental Focus
+3 Extra Focus Power
+3 Extra Vested Power
+3 Extra Bane
+3 Extended Bane
+3 Fearless Aura
+3 Elemental Strike
+3 Hidden Hunt God's Blessing
+3 Eldritch Claws
+3 False Focus
+1 Drink Is Life
+1 Drinking Buddy
+1 Druidic Decoder
+1 Drunkard's Recovery
+1 Drunken Sing-Along
+1 Eagle Eyes
+1 Eagle-Eyed
+1 Elongated Cranium
+1 Expert Cartographer
+1 Expert Salvager
+1 Expert Explorer
+1 Expert Driver
+1 Expressionless
+1 Eye for Ingredients
+1 False Trail
+1 Fast Crawl
+1 Fast Drinker
+1 Fast Empathy
+1 Famine Tolerance
+1 Fear Eater
+1 Fetid Breath
+1 Earthtouched
+1 Feign Curse
+1 Fall Guy
+3 Fey Obedience
+3 Fiendish Obedience
+3 Fiend Sight
+3 Fiendish Wings
+3 Fight On
+3 Flexible Wizardry
+3 Flagbearer
+3 Flame Blade Dervish
+3 Focused Disbelief
+3 Foeslayer
+3 Fox Style
+3 Gang Up
+3 Gather Might
+3 Ghostslayer
+3 Go Unnoticed
+3 Goblin Gunslinger
+3 Grabbing Style
+3 Graceful Athlete
+3 Grant Initiative
+3 Greater Awesome Blow
+3 Greater Blind-Fight
+3 Greater Called Shot
+3 Greater Elemental Focus
+3 Greater Mercy
+3 Greater Spring Attack
+3 Greater Planar Infusion
+3 Greater Dispel Focus
+3 Group Shared Spells
+3 Guardian of Tradition
+3 Groom
+1 Field Repair
+1 Filth Forager
+1 Fire Hand
+1 Firebrand
+1 Flagellant
+1 Flying Tackle
+1 Forester
+1 Forgotten Past
+1 Fortunate Manager
+1 Fortunate Ruler
+1 Fortune Teller
+1 Friend to Animals
+1 Friendly Face
+1 Galley Slave
+1 Gaze Reflection
+1 Ghost Whisperer
+1 Gifts from the Sea
+1 Gift of Sight
+1 Golden League Tattoos
+1 Grab and Go
+1 Grasping Tail
+1 Green Tongue
+1 Groundling
+1 Growth in Ash
+1 Guild Emissary
+1 Hardy Liver
+1 Hand's Knowledge
+1 Gluttonous Gobbler
+1 Fool Magic
+3 Harmonic Spell
+3 Hellcat Stealth
+3 Hero's Fortune
+3 Hex Strike
+3 Human Spirit
+3 Hurricane Punch
+3 Improved Blind-Fight
+3 Improved Called Shot
+3 Improved Familiar Bond
+3 Improved Flexible Wizardry
+3 Improved Share Spells
+3 Improved Spring Attack
+3 Improved Stalwart
+3 Improved Possession
+3 Improved Planar Infusion
+3 Improved Natural Armor
+3 Improved Weapon of the Chosen
+3 Improved Devastating Strike
+3 Improved Whip Mastery
+3 Greater Whip Mastery
+3 Improvisation
+3 Indomitable Mountain Style
+3 Inner Breath
+3 Innate Arcana
+3 Instant Judgment
+3 Intimidating Glance
+3 Ironbound Master
+3 Hidden Valor Goddess Sword Oath
+3 Hidden Winter Realm Icemage
+3 Janni Style
+3 Juke
+3 Just Out of Reach
+3 Keen Scent
+3 Kinetic Invocation
+3 Killing Flourish
+3 Implement Focus
+3 Hover
+1 Harmonic Sage
+1 Haruspicy
+1 Heavy Gravity Acclimation
+1 Heightened Trap Sense
+1 Helpless Prisoner
+1 Herbal Components
+1 Hide Worker
+1 Hook Fighter
+1 History of Scars
+1 Horse Whisperer
+1 Ice Climber
+1 Improved Day Job
+1 Improved Horse Whisperer
+1 Improved Roar
+1 Improved Stonecunning
+1 Improvisational Healer
+1 Incredible Healer
+1 Indigestible
+1 Inspirational Commander
+1 Intoxicating Flattery
+1 Jumper
+1 Jungle Survivalist
+1 Hidden Name 191 Scholar
+1 Ki Stand
+1 Juggle Load
+3 Kirin Strike
+3 Kitsune Style
+3 Kobold Sniper
+3 Kraken Style
+3 Kyton Style
+3 Know Weakness
+3 Lantern Style
+3 Lay of the Land
+3 Leaping Evasion
+3 Learn Ranger Trap
+3 Legendary Teamwork
+3 Lesser Spell Synthesis
+3 Lightning Draw
+3 Lightning Stance
+3 Lingering Performance
+3 Linnorm Style
+3 Lob Shot
+3 Low Profile
+3 Lucky Halfling
+3 Mad Magic
+3 Maddening Style
+3 Magical Epiphany
+3 Major Spell Expertise
+3 Minor Spell Expertise
+3 Marid Style
+3 Martial Focus
+3 Martial Mastery
+3 Martial Dominance
+3 Master Sniper
+3 Master Combat Performer
+3 Maximized Spellstrike
+3 Measured Response
+3 Meditation Master
+3 Mesmerizing Feint
+3 Metallic Wings
+3 Mighty Boughs
+3 Minor Miracle
+3 Mobile Bulwark Style
+3 Monastic Legacy
+3 Mantis Wisdom
+3 Monitor Obedience
+3 Monstrous Mount
+3 Monstrous Companion
+3 Multiattack
+3 Multiweapon Fighting
+3 Murderous Sniper
+3 Mounted Shield
+3 Meta Word Mastery
+3 Lonely Death
+1 Lady Luck's Guidance
+1 Hidden Monster Mother's Mark
+1 Leaf Singer
+1 Lie Low
+1 Light Gravity Acclimation
+1 Live off the Land
+1 Lost in the Crowd
+1 Lost Legacy
+1 Long-Nose Form
+1 Lucid Dreamer
+1 Magnum Opus
+1 Master Delver
+1 Master of Disguise
+1 Master of the Ledger
+1 Master of Wonders
+1 Master Swimmer
+1 Maze Expert
+1 Monster Spotter
+1 Monument Builder
+1 Motivated March
+1 Mountain Eyes
+1 Mountaineer
+1 Hidden Imperial Province Discipline
+1 Mud in Your Eye
+1 Mischievous Tail
+3 Mythic Paragon
+3 Mythic Spell Lore
+3 Mythic Crafter
+3 Natural Jouster
+3 Net Adept
+3 Net Maneuvering
+3 Net and Trident
+3 Night Stalker
+3 Noble Spell Resistance
+3 Octopus Style
+3 One-Inch Punch
+3 Onslaught
+3 Orc Fury Style
+3 Overwatch Style
+3 Overwhelm
+3 Owl Style
+3 Pack Flanking
+3 Pack Tactics
+3 Paralyzing Strike
+3 Phantom Ally
+3 Phalanx Formation
+3 Pinch Time
+3 Perfect Strike
+3 Planar Heritage
+3 Planned Spontaneity
+3 Poised Bearing
+3 Potent Surge
+3 Powerful Wings
+3 Prestigious Spellcaster
+3 Psychic Combatant
+3 Pummeling Charge
+3 Punishing Kick
+3 Planar Infusion
+3 Possessed Hand
+3 Prone Shooter
+1 Mystic Stride
+1 Narrow Frame
+1 Nation Builder
+1 Natural Poison Antitoxin
+1 Natural Ruler
+1 Nature Soul
+1 Nature's Wrath
+1 Necromantic Resistance
+1 Needle in a Haystack
+1 Neither Elf nor Human
+1 Noble Stipend
+1 Noxious Bite
+1 One Eye Open
+1 One with the Land
+1 Orator
+1 Hidden Name 768
+1 Hidden Name 767
+1 Ostentatious Display
+1 Ostentatious Rager
+1 Our Bounty, Our Glory
+1 Pacify Animal
+1 Partner
+1 Pass For Human
+1 Pathologist
+1 Pattern Message
+1 Persuasive Bribery
+1 Pesh Euphoria
+1 Pesh Healing
+1 Pesh Rejuvenation
+1 Photosynthetic Healing
+1 Plains Nomad
+1 Planar Survivor
+1 Planar Wanderer
+1 Play to the Crowd
+1 Precocious Youth
+1 Pressure Adept
+1 Profane Studies
+1 Profits of Hidden Prophet of Wealth
+1 Prosperity and Pride
+1 Purging Emesis
+1 Old Cults Awakener
+4 Sacred Geometry
+3 Quarterstaff Master
+3 Quick Bull Rush
+3 Quick Preparation
+3 Quick Wild Shape
+3 Quicken Blessing
+3 Quicken Spell-Like Ability
+3 Quick Study
+3 Rage Casting
+3 Raging Blood
+3 Raging Brute
+3 Raging Hurler
+3 Raging Vitality
+3 Ranged Study
+3 Reach Defense
+3 Ready for Anything
+3 Reckless Aim
+3 Recruits
+3 Redirect Attack
+3 Rending Claws
+3 Rending Fury
+3 Rhino Charge
+3 Riving Strike
+3 Run
+3 Savage Slam
+3 Second Chance
+3 Secret of Magical Discipline
+3 Seething Hatred
+3 Shadow Dodge
+3 Shaitan Style
+3 Share Spells
+3 Shared Judgment
+3 Shapeshifter Style
+3 Shapeshifting Hunter
+3 Shaping Focus
+3 Share Feature
+3 Sense Allies
+3 School Familiar
+3 Hidden Name 49's Masterstroke
+3 Second Wind
+3 Seasoned Flier
+3 Scarring Spell
+1 Quick at Hand
+1 Quick Favor
+1 Rat Stack
+1 Read the Room
+1 Realistic Likeness
+1 Recalcitrant
+1 Hidden Mantis Order Collaborator
+1 Relic Familiarity
+1 Religious Pilgrim
+1 Renown
+1 Rhabdomancy
+1 Rhetorical Flourish
+1 Righteous Orator
+1 River Raider
+1 Rugged
+1 Rugged Northerner
+1 Hidden Name 92
+1 Sandwalker
+1 Hidden Name 190 Brethren Initiate
+1 Hidden Name 190 Brethren Scholar
+1 Scale and Skin
+1 Scavenger's Eye
+1 Scholar
+1 Scuttle
+1 Sea Legs
+1 Secret Capital
+1 Secret Language
+1 Secret Signs
+1 Self-Exiled Noble
+1 Sense Loyalties
+1 Sense Metals and Minerals
+1 Sense Relationships
+1 Shamed
+3 Shark Style
+3 Sharpclaw
+3 Sharptooth
+3 Shield Gauntlet Style
+3 Shielded Staff Style
+3 Shikigami Style
+3 Sidestep
+3 Signature Strike Style
+3 Slayer's Feint
+3 Small But Deadly
+3 Smashing Style
+3 Sisterhood Style
+3 Snapping Jaws
+3 Snatch
+3 Snatch Arrows
+3 Sneaking Precision
+3 Solo Maneuvers
+3 Sorcerous Strike
+3 Spear Dancing Style
+3 Spear Dancer
+3 Spell Hex
+3 Spellsong
+3 Spirit Ally
+3 Spirit Focus
+3 Spirit Talker
+3 Spontaneous Metafocus
+3 Spontaneous Nature's Ally
+3 Sprightly Armor
+3 Spring-Heeled Style
+3 Spell Trick
+3 Staggering Blow
+3 Stalker's Focus
+3 Steadfast Personality
+3 Stick-Fighting Style
+3 Stone Clinger
+3 Storm Soul
+3 Storm of Blades
+3 Street Style
+3 Strength in Defeat
+3 Squire
+3 Spiritual Guardian
+3 Shrewd Tactician
+3 Skald's Vigor
+3 Spell Bane
+1 Shingle Runner
+1 Shrewd Liason
+1 Siege Commander
+1 Siege Gunner
+1 Silent as Stone
+1 Sincere Flattery
+1 Sinister Reputation
+1 Skilled Driver
+1 Skeleton Summoner
+1 Sleeper
+1 Slow Faller
+1 Slurk Rider
+1 Smell Fear
+1 Sneaky Vagabond
+1 Snuffing Spell
+1 Sow Terror
+1 Spirit of the River
+1 Spiritual Training
+1 Stable Spell
+1 Stoic Pose
+1 Stone Read
+1 Stone-Faced
+1 Stone to Flesh Savant
+1 Storm Survivor
+1 Storm-Lashed
+1 Street Smarts
+1 Stellar Wanderer
+3 Strike True
+3 Studied Combatant
+3 Stunning Assault
+3 Stunning Pin
+3 Stylized Spell
+3 Subtle Enchantments
+3 Summoner's Call
+3 Superior Dirty Trick
+3 Superior Scryer
+3 Surprise Follow-Through
+3 Surprise Maneuver
+3 Surprising Combatant
+3 Swift Aid
+3 Swift Iron Style
+3 Swift Kitsune Shapechanger
+3 Sword and Pistol
+3 Swordplay Style
+3 Sympathetic Rage
+3 Tail Weapon
+3 Tail Terror
+3 Talented Magician
+3 Tandem Evasion
+3 Taunt
+3 Tenebrous Spell
+3 Theurgy
+3 Thanatopic Spell
+3 Throat Slicer
+3 Throw Anything
+3 Tiger Pounce
+3 Titan Strike
+3 Totemic Initiate
+3 Totemic Disciple
+3 Totemic Master
+3 Totem Beast
+3 Toxic Spell
+3 Tower Shield Specialist
+3 Trade Initiative
+3 Trick Shooter
+3 Twin Fang Style
+3 Two-Weapon Grace
+3 Twisted Flesh
+3 Ultimate Mercy
+3 Ultimate Resolve
+3 Uncanny Concentration
+3 Uncanny Alertness
+3 Unbreakable
+3 Umbral Scion
+3 Undead Master
+3 True Love
+3 Tumultuous Spell
+3 Torchbearer
+3 Hidden Old Empire Knight
+1 Strongarm
+1 Superintendent
+1 Sure and Fleet
+1 Sure Grasp
+1 Sure on Ice
+1 Sure-Footed
+1 Survivor
+1 Swamp Dweller
+1 Swamper
+1 Swarm Dodger
+1 Swift Swimmer
+1 Tag-Team Interrogation
+1 Hidden Old Empire Conscript
+1 Hidden Old Empire Squire
+1 Tavern Regular
+1 Technophobe
+1 Terrain Celerity
+1 Thief of Legend
+1 Tool Optimizer
+1 Torch Bearer
+1 Torch Handling
+1 Torrid Tolerance
+1 Tree Hanger
+1 Tree Leaper
+1 Truth-Seeker
+1 Tundra Stride
+1 Twilight Tattoo
+1 Two-Fisted Drinker
+1 Two-Weapon Drunkard
+1 Unaging
+1 Twist Away
+3 Unfettered Rage
+3 Unhindering Shield
+3 Unsanctioned Knowledge
+3 Unyielding Ferocity
+3 Upsetting Shield Style
+3 Vanguard Style
+3 Vast Spell
+3 Vengeance
+3 Versatile Spontaneity
+3 Versatile Summon Monster
+3 Versatile Summon Nature's Ally
+3 Vigilant Charger
+3 Vile Leadership
+3 Visceral Threat
+3 Volley Fire
+3 Wand Dancer
+3 War Blessing
+3 Weapon Bearer
+3 Weapon of the Chosen
+3 Weapon Style Mastery
+3 Whip Mastery
+3 Wild Vigor
+3 Wilding Strike
+3 Wilding Stride
+3 Wind Stance
+3 Witch Knife
+3 Witchbreaker
+3 Word of Healing
+3 Wyvern Fury Style
+3 Unfettered Familiar
+3 Vermin Companion
+3 Vampiric Companion
+3 Untwisting Iron Strength
+1 Underworld Connections
+1 Unraveler of Secrets
+1 Urban Forager
+1 Valiant Vault
+1 Veiled Contempt
+1 Verify
+1 Vermin Heart
+1 Vestigial Head
+1 Voice of the Sibyl
+1 Walking Sleight
+1 War Singer
+1 Wary Smuggler
+1 Water Skinned
+1 Weather Eye
+1 Wild Speech
+1 Wind Rider
+1 Wood Crafter
+1 Wrest Charge
+1 Wretched Curator
+1 Xenoglossy
+1 Hidden Demon Rift Walker

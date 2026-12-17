@@ -1,0 +1,401 @@
+{
+ "guide": "MathFinder 1e Shadowdancer Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Shadowdancer Guide (MF1)",
+ "classes": [
+  "Shadowdancer"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Hide in Plain Sight": {
+   "rating": 5,
+   "note": "Use Stealth while observed, within 10 ft. of dim light, with nothing to hide behind (not in your own shadow). The reason to dip one level.",
+   "page": 2,
+   "db": "Hide in Plain Sight (Su)",
+   "ref": "classes/prestige.md:7647-7728",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shadowdancer"
+  },
+  "feature:Shadow Jump": {
+   "rating": 4,
+   "note": "From 4th, teleport between areas of dim light as dimension door: 40 ft. a day at 4th, doubling every two levels to 320 ft. at 10th, in 10-ft. increments.",
+   "page": 2,
+   "db": "Shadow Jump (Su)",
+   "ref": "classes/prestige.md:7647-7728",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shadowdancer"
+  },
+  "feature:Evasion": {
+   "rating": 4,
+   "note": "At 2nd, no damage on a successful Reflex save for half, in light or no armor. Improved evasion at 10th.",
+   "page": 2,
+   "db": "Evasion (Ex)",
+   "ref": "classes/prestige.md:7647-7728",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shadowdancer"
+  },
+  "feature:Summon Shadow": {
+   "rating": 3,
+   "note": "At 3rd, a shadow companion with half your hit points, your BAB and base saves. If it is destroyed or dismissed, DC 15 Fortitude or a permanent negative level, and no new one for 30 days.",
+   "page": 2,
+   "db": "Summon Shadow (Su)",
+   "ref": "classes/prestige.md:7647-7728",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shadowdancer"
+  },
+  "feature:Rogue Talent": {
+   "rating": 3,
+   "note": "At 3rd, 6th and 9th, a rogue talent (advanced talents if you have that rogue feature).",
+   "page": 2,
+   "db": "Rogue Talent",
+   "ref": "classes/prestige.md:7647-7728",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shadowdancer"
+  },
+  "feature:Uncanny Dodge": {
+   "rating": 3,
+   "note": "At 2nd, not caught flat-footed; improved uncanny dodge at 5th (not flanked). If you already have it, you get the improved version.",
+   "page": 2,
+   "db": "Uncanny Dodge (Ex)",
+   "ref": "classes/prestige.md:7647-7728",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shadowdancer"
+  },
+  "feature:Shadow Call": {
+   "rating": 3,
+   "note": "From 4th, shadow conjuration at your shadowdancer level, 1/day plus 1 per two levels; greater shadow conjuration at 10th. Cha-based DC.",
+   "page": 2,
+   "db": "Shadow Call (Sp)",
+   "ref": "classes/prestige.md:7647-7728",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shadowdancer"
+  },
+  "feature:Shadow Master": {
+   "rating": 3,
+   "note": "At 10th, in dim light: DR 10/-, +2 luck on saves, and critical hits blind foes in dim light for 1d6 rounds.",
+   "page": 2,
+   "db": "Shadow Master (Su)",
+   "ref": "classes/prestige.md:7647-7728",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shadowdancer"
+  },
+  "feature:Defensive Roll": {
+   "rating": 2,
+   "note": "At 5th, once a day, try to avoid a lethal blow (as the rogue advanced talent).",
+   "page": 2,
+   "db": "Defensive Roll (Ex)",
+   "ref": "classes/prestige.md:7647-7728",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shadowdancer"
+  },
+  "feature:Slippery Mind": {
+   "rating": 2,
+   "note": "At 7th, as the rogue advanced talent: a second save against enchantments.",
+   "page": 2,
+   "db": "Slippery Mind (Ex)",
+   "ref": "classes/prestige.md:7647-7728",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shadowdancer"
+  },
+  "feature:Shadow Power": {
+   "rating": 2,
+   "note": "At 8th, shadow evocation at your shadowdancer level, 1/day (2/day at 10th).",
+   "page": 2,
+   "db": "Shadow Power (Sp)",
+   "ref": "classes/prestige.md:7647-7728",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shadowdancer"
+  },
+  "feature:Shadow Illusion": {
+   "rating": 1,
+   "note": "At 3rd, silent image once a day per two levels.",
+   "page": 2,
+   "db": "Shadow Illusion (Sp)",
+   "ref": "classes/prestige.md:7647-7728",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shadowdancer"
+  },
+  "feeder:Rogue (Unchained)": {
+   "rating": 4,
+   "note": "Stealth, Perform and skills; finesse training. Gives up sneak attack progress while a shadowdancer.",
+   "page": 2,
+   "db": "Rogue (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue%20%28Unchained%29"
+  },
+  "feeder:Ninja": {
+   "rating": 3,
+   "note": "Same timing; ki and tricks stall.",
+   "page": 2,
+   "db": "Ninja",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ninja"
+  },
+  "feeder:Slayer": {
+   "rating": 3,
+   "note": "Full BAB and Stealth; studied target and sneak attack stall.",
+   "page": 2,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feeder:Fighter": {
+   "rating": 3,
+   "note": "Feats are easy, but you lose fighter features; good for a one-level dip into hide in plain sight later.",
+   "page": 3,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Bard": {
+   "rating": 2,
+   "note": "Has Perform; spells and performance stall.",
+   "page": 3,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Monk": {
+   "rating": 2,
+   "note": "Monk bonus feats can include Dodge, Combat Reflexes and (from 6th) Mobility, but flurry and ki stall.",
+   "page": 3,
+   "db": "Monk",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Monk"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Shadow skirmisher",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Rogue (Unchained)",
+     10
+    ],
+    [
+     "Shadowdancer",
+     10
+    ]
+   ],
+   "summary": "A human Unchained rogue 5 who enters at 6th, fights from hiding with a rapier, jumps between shadows, and returns to rogue at 16th."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Shadow skirmisher",
+   "rating": 3,
+   "pitch": "A human Unchained rogue 5 who enters at 6th, fights from hiding with a rapier, jumps between shadows, and returns to rogue at 16th.",
+   "online": "Enters at 6th (hide in plain sight); evasion at 7th; shadow companion at 8th; shadow jump at 9th; shadow master at 15th.",
+   "round": "Hide in plain sight, then sneak attack from stealth or with a flank set up by your shadow; shadow jump out when cornered.",
+   "tags": [
+    "stealth",
+    "melee"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and +2 Dex."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 18 (16 + 2), Con 14, Int 13, Wis 12, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Rogue (Unchained) 5, shadowdancer 10, rogue (Unchained) 5. Sneak attack +5d6 at 20th."
+    },
+    {
+     "what": "Weapon",
+     "text": "Rapier with finesse training (Dex to damage from rogue 3)."
+    }
+   ],
+   "multiclass": "Unchained rogue to 5, all ten shadowdancer levels, then rogue.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rogue 1: Dodge, Combat Reflexes (human)."
+    },
+    {
+     "lvl": 2,
+     "text": "Rogue 2: (T) Fast Stealth."
+    },
+    {
+     "lvl": 3,
+     "text": "Rogue 3: Mobility."
+    },
+    {
+     "lvl": 5,
+     "text": "Rogue 5: Weapon Focus (rapier). Stealth 5 ranks, Perform (dance) 2 ranks."
+    },
+    {
+     "lvl": 6,
+     "text": "Shadowdancer 1: hide in plain sight."
+    },
+    {
+     "lvl": 7,
+     "text": "Shadowdancer 2: Spring Attack. Evasion, uncanny dodge."
+    },
+    {
+     "lvl": 8,
+     "text": "Shadowdancer 3: summon shadow; (T) Combat Trick."
+    },
+    {
+     "lvl": 9,
+     "text": "Shadowdancer 4: Improved Initiative. Shadow jump."
+    },
+    {
+     "lvl": 11,
+     "text": "Shadowdancer 6: Iron Will."
+    },
+    {
+     "lvl": 13,
+     "text": "Shadowdancer 8: Improved Critical (rapier)."
+    },
+    {
+     "lvl": 15,
+     "text": "Shadowdancer 10: Critical Focus. Shadow master."
+    },
+    {
+     "lvl": 17,
+     "text": "Rogue 7: Great Fortitude."
+    },
+    {
+     "lvl": 19,
+     "text": "Rogue 9: Toughness."
+    }
+   ],
+   "items": [
+    {
+     "item": "Cloak of elvenkind or shadow armor",
+     "why": "More Stealth."
+    },
+    {
+     "item": "Agile rapier",
+     "why": "Dex to damage if finesse training covers another weapon."
+    },
+    {
+     "item": "Sunrod or darkness tools",
+     "why": "Control where the dim light is: most features need it."
+    }
+   ],
+   "weak_points": [
+    "Sneak attack stays at +3d6 for ten levels.",
+    "Hide in plain sight, shadow jump and shadow master need dim light: plan for brightly lit fights.",
+    "A destroyed shadow costs a save against a permanent negative level."
+   ],
+   "eitr": "Mobility is removed (Dodge now includes it), so this path needs the entry ruling (ASK YOUR GM #1); Spring Attack then needs only Dex 13, Dodge and BAB +4.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Rogue (Unchained)",
+     10
+    ],
+    [
+     "Shadowdancer",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Shadowdancer entry under EitR",
+   "text": "EitR merges Mobility into Dodge but never mentions prestige classes. Agree what meets \"Mobility\": the lightest ruling is that Dodge (which now includes it) does; EitR's own swap table gives Spring Attack.",
+   "entries": [
+    "Shadow skirmisher"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Shadow skirmisher"
+  ],
+  "not_dependent": [
+   "Class features",
+   "Skill requirements",
+   "Combat Reflexes"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Shadow skirmisher"
+  ],
+  "not_dependent": [
+   "Class features",
+   "Skill requirements",
+   "Combat Reflexes"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Rogue (Unchained) 5": 6,
+    "Fighter 5": 6,
+    "Ninja 5": 6,
+    "Bard 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_shadowdancer/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

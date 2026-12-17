@@ -1,0 +1,420 @@
+{
+ "guide": "MathFinder 1e Heritor Knight Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Heritor Knight Guide (MF1)",
+ "classes": [
+  "Heritor Knight"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Skill and Heart as One": {
+   "rating": 5,
+   "note": "Class levels stack with fighter levels for weapon training and for feat prerequisites.",
+   "page": 2,
+   "db": "Skill and Heart as One (Ex)",
+   "ref": "classes/prestige.md:3877-3945",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Heritor%20Knight"
+  },
+  "feature:Mighty Strike": {
+   "rating": 4,
+   "note": "At 6th, Vital Strike and Improved Vital Strike as bonus feats, and any standard-action melee attack applies Improved (or Greater) Vital Strike.",
+   "page": 2,
+   "db": "Mighty Strike (Ex)",
+   "ref": "classes/prestige.md:3877-3945",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Heritor%20Knight"
+  },
+  "feature:Heritor’s Honor": {
+   "rating": 4,
+   "note": "At 2nd, + Cha modifier on Will saves (does not stack with similar effects).",
+   "page": 2,
+   "db": "Heritor’s Honor (Su)",
+   "ref": "classes/prestige.md:3877-3945",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Heritor%20Knight"
+  },
+  "feature:Image of Divinity": {
+   "rating": 3,
+   "note": "At 7th, 3/day as a swift action, a touch heals a good creature 1d6 per class level plus restoration, or harms an evil one by the same and may stagger it.",
+   "page": 2,
+   "db": "Image of Divinity (Su)",
+   "ref": "classes/prestige.md:3877-3945",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Heritor%20Knight"
+  },
+  "feature:Sky Stride": {
+   "rating": 3,
+   "note": "At 10th, constant air walk.",
+   "page": 2,
+   "db": "Sky Stride (Su)",
+   "ref": "classes/prestige.md:3877-3945",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Heritor%20Knight"
+  },
+  "feature:Freed by Blood": {
+   "rating": 3,
+   "note": "At 9th, 3/day, take up to 9 damage to give an ally within 30 ft. the same bonus on a save against death, paralysis or compulsion.",
+   "page": 2,
+   "db": "Freed by Blood (Su)",
+   "ref": "classes/prestige.md:3877-3945",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Heritor%20Knight"
+  },
+  "feature:Skyreaver": {
+   "rating": 2,
+   "note": "At 3rd, a longsword attack (standard action) for half damage that grounds a flier if it beats its CMD.",
+   "page": 2,
+   "db": "Skyreaver (Su)",
+   "ref": "classes/prestige.md:3877-3945",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Heritor%20Knight"
+  },
+  "feature:Savior of the Swallowed": {
+   "rating": 2,
+   "note": "A longsword attack (standard action) that ends a grapple, pin or swallow on an ally if it beats the holder's CMD.",
+   "page": 2,
+   "db": "Savior of the Swallowed (Ex)",
+   "ref": "classes/prestige.md:3877-3945",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Heritor%20Knight"
+  },
+  "feature:Wraithwall": {
+   "rating": 2,
+   "note": "At 4th, 1/day, allies within 30 ft. get ghost touch armor and +4 on saves against ability damage, drain and negative levels for 1 minute.",
+   "page": 2,
+   "db": "Wraithwall (Su)",
+   "ref": "classes/prestige.md:3877-3945",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Heritor%20Knight"
+  },
+  "feature:Witches’ Woe": {
+   "rating": 2,
+   "note": "At 2nd, + half class level on saves against hexes and curses, and remove curse 1/day.",
+   "page": 2,
+   "db": "Witches’ Woe (Sp, Su)",
+   "ref": "classes/prestige.md:3877-3945",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Heritor%20Knight"
+  },
+  "feature:Mohrgbreaker": {
+   "rating": 2,
+   "note": "At 5th, a longsword attack that strips an undead's natural-weapon and touch special attacks on a failed Will save.",
+   "page": 2,
+   "db": "Mohrgbreaker (Su)",
+   "ref": "classes/prestige.md:3877-3945",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Heritor%20Knight"
+  },
+  "feature:Redeemer of Undeath": {
+   "rating": 1,
+   "note": "At 8th, a longsword hit destroys an undead that was good in life, on a failed Will save.",
+   "page": 2,
+   "db": "Redeemer of Undeath (Su)",
+   "ref": "classes/prestige.md:3877-3945",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Heritor%20Knight"
+  },
+  "feature:Reforged Heart": {
+   "rating": 1,
+   "note": "At 6th, greater make whole once a day.",
+   "page": 2,
+   "db": "Reforged Heart (Su/Sp)",
+   "ref": "classes/prestige.md:3877-3945",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Heritor%20Knight"
+  },
+  "feature:Unveiling Mistress": {
+   "rating": 1,
+   "note": "At 10th, 1/day, a 30-ft. aura for 1 minute that shows creatures' true forms.",
+   "page": 2,
+   "db": "Unveiling Mistress (Su)",
+   "ref": "classes/prestige.md:3877-3945",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Heritor%20Knight"
+  },
+  "feeder:Fighter": {
+   "rating": 5,
+   "note": "Weapon training and fighter-only feats keep climbing; nothing of the fighter is lost.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Paladin": {
+   "rating": 3,
+   "note": "Knowledge (religion) is a class skill; smite, spells and lay on hands stall.",
+   "page": 2,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  },
+  "feeder:Cavalier": {
+   "rating": 2,
+   "note": "Order and mount stall; the class gives little back to them.",
+   "page": 3,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Inheritor's blade",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Heritor Knight",
+     10
+    ]
+   ],
+   "summary": "A human fighter 5 with longsword and shield who enters at 6th and stays a full fighter while gaining holy strikes and free Vital Strike."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Inheritor's blade",
+   "rating": 4,
+   "pitch": "A human fighter 5 with longsword and shield who enters at 6th and stays a full fighter while gaining holy strikes and free Vital Strike.",
+   "online": "Online at 6th; Cha to Will saves at 7th; mighty strike at 11th; image of divinity at 12th; Greater Weapon Specialization at 15th; air walk at 15th.",
+   "round": "Move and attack with mighty strike (Improved Vital Strike), or full attack when you stand still; use the special strikes on grapplers, fliers and undead.",
+   "tags": [
+    "melee",
+    "fighter"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 14, Int 10, Wis 12, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Fighter 5, Heritor Knight 10, fighter 5."
+    },
+    {
+     "what": "Faith",
+     "text": "Hidden Valor Goddess; lawful good."
+    }
+   ],
+   "multiclass": "Fighter to 5, all ten knight levels, then fighter.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Fighter 1: Weapon Focus (longsword), Iron Will (human), Power Attack (bonus)."
+    },
+    {
+     "lvl": 2,
+     "text": "Fighter 2: Dodge (bonus)."
+    },
+    {
+     "lvl": 3,
+     "text": "Fighter 3: Skill Focus (Knowledge (religion))."
+    },
+    {
+     "lvl": 4,
+     "text": "Fighter 4: Weapon Specialization (longsword) (bonus)."
+    },
+    {
+     "lvl": 5,
+     "text": "Fighter 5: Improved Initiative. 5 ranks in Knowledge (religion)."
+    },
+    {
+     "lvl": 6,
+     "text": "Heritor Knight 1: skill and heart as one, savior of the swallowed."
+    },
+    {
+     "lvl": 7,
+     "text": "Heritor Knight 2: Shield Focus. Heritor's honor, witches' woe."
+    },
+    {
+     "lvl": 8,
+     "text": "Heritor Knight 3: skyreaver."
+    },
+    {
+     "lvl": 9,
+     "text": "Heritor Knight 4: Improved Critical (longsword). Wraithwall."
+    },
+    {
+     "lvl": 10,
+     "text": "Heritor Knight 5: mohrgbreaker."
+    },
+    {
+     "lvl": 11,
+     "text": "Heritor Knight 6: Greater Weapon Focus (longsword). Mighty strike: Vital Strike, Improved Vital Strike (bonus)."
+    },
+    {
+     "lvl": 12,
+     "text": "Heritor Knight 7: image of divinity."
+    },
+    {
+     "lvl": 13,
+     "text": "Heritor Knight 8: Critical Focus. Redeemer of undeath."
+    },
+    {
+     "lvl": 14,
+     "text": "Heritor Knight 9: freed by blood."
+    },
+    {
+     "lvl": 15,
+     "text": "Heritor Knight 10: Greater Weapon Specialization (longsword). Sky stride, unveiling mistress."
+    },
+    {
+     "lvl": 16,
+     "text": "Fighter 6: Greater Vital Strike (bonus)."
+    },
+    {
+     "lvl": 17,
+     "text": "Fighter 7: Staggering Critical."
+    },
+    {
+     "lvl": 18,
+     "text": "Fighter 8: Lunge (bonus)."
+    },
+    {
+     "lvl": 19,
+     "text": "Fighter 9: Toughness."
+    },
+    {
+     "lvl": 20,
+     "text": "Fighter 10: Bleeding Critical (bonus)."
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of giant strength",
+     "why": "Attack and damage."
+    },
+    {
+     "item": "+1 longsword",
+     "why": "Every special strike needs a longsword."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Most special strikes take a standard action and need a longsword.",
+    "Skill Focus (Knowledge (religion)) is a feat spent only for entry.",
+    "Few skill ranks; Knowledge (religion) is cross-class for a fighter."
+   ],
+   "eitr": "Under EitR, Weapon Focus and Improved Critical cover all heavy blades, Dodge includes Mobility, and Power Attack is removed (Risky Strike replaces it); entry still needs Weapon Focus.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Heritor Knight",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Hidden Valor Goddess and the alignment list",
+   "text": "Entry needs you to worship Hidden Valor Goddess and be lawful good, lawful neutral or neutral good. Agree with your GM how your character's faith shows in play, and what happens if it lapses, since the reference text gives no ex-member rule.",
+   "entries": [
+    "Inheritor's blade"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Inheritor's blade"
+  ],
+  "not_dependent": [
+   "The skill, BAB and faith requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Inheritor's blade"
+  ],
+  "not_dependent": [
+   "The skill, BAB and faith requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Fighter 5": 6,
+    "Paladin 5": 6,
+    "Cavalier 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_heritor_knight/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

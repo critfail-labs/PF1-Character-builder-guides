@@ -1,0 +1,358 @@
+{
+ "guide": "MathFinder 1e Evangelist Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Evangelist Guide (MF1)",
+ "classes": [
+  "Evangelist"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Aligned Class": {
+   "rating": 5,
+   "note": "At 2nd, pick one class you had before entering: every evangelist level after the first counts as a level of it for its class features. You keep the evangelist's Hit Dice, BAB, saves and skill ranks.",
+   "page": 2,
+   "db": "Aligned Class (Ex)",
+   "ref": "classes/prestige.md:2953-3034",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Evangelist"
+  },
+  "feature:Divine Boon": {
+   "rating": 4,
+   "note": "Your god's three Deific Obedience boons at 3rd, 6th and 9th; spell-like abilities use your character level. The boons depend on your god.",
+   "page": 2,
+   "db": "Divine Boon",
+   "ref": "classes/prestige.md:2953-3034",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Evangelist"
+  },
+  "feature:Protective Grace": {
+   "rating": 3,
+   "note": "+1 dodge bonus to AC at 2nd, +2 at 7th, lost when you are denied your Dexterity bonus.",
+   "page": 2,
+   "db": "Protective Grace (Su)",
+   "ref": "classes/prestige.md:2953-3034",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Evangelist"
+  },
+  "feature:Spiritual Form": {
+   "rating": 3,
+   "note": "At 10th, for 1 minute per character level a day: telepathy 100 ft., +4 to one ability score, and wings (fly 40 ft., good), gills, or a natural attack.",
+   "page": 2,
+   "db": "Spiritual Form (Su)",
+   "ref": "classes/prestige.md:2953-3034",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Evangelist"
+  },
+  "feature:Skilled": {
+   "rating": 2,
+   "note": "At 1st, two skills of your choice become class skills.",
+   "page": 2,
+   "db": "Skilled",
+   "ref": "classes/prestige.md:2953-3034",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Evangelist"
+  },
+  "feature:Multitude of Talents": {
+   "rating": 2,
+   "note": "At 5th, +4 sacred or profane bonus on untrained checks with skills in which you have no ranks.",
+   "page": 2,
+   "db": "Multitude of Talents (Ex)",
+   "ref": "classes/prestige.md:2953-3034",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Evangelist"
+  },
+  "feature:Gift of Tongues": {
+   "rating": 1,
+   "note": "A new language at 4th and another at 8th.",
+   "page": 2,
+   "db": "Gift of Tongues",
+   "ref": "classes/prestige.md:2953-3034",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Evangelist"
+  },
+  "feeder:Bard": {
+   "rating": 4,
+   "note": "Loses one bard level; gains good Reflex, d8 and more skills. Spells and performances keep going.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Rogue": {
+   "rating": 4,
+   "note": "Loses one rogue level of sneak attack and talents; d8 and the same BAB.",
+   "page": 2,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "feeder:Fighter": {
+   "rating": 3,
+   "note": "Loses one level of bonus feats and BAB; good Reflex and many more skills.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Wizard": {
+   "rating": 3,
+   "note": "Loses one caster level and the good Will save; gains d8, 3/4 BAB and skills.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Faithful bard",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Bard",
+     10
+    ],
+    [
+     "Evangelist",
+     10
+    ]
+   ],
+   "summary": "A human bard 5 who enters at 6th, keeps every bard feature but one level, and gains the god's boons at 8th, 11th and 14th."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Faithful bard",
+   "rating": 4,
+   "pitch": "A human bard 5 who enters at 6th, keeps every bard feature but one level, and gains the god's boons at 8th, 11th and 14th.",
+   "online": "Online at 7th (aligned class); first boon at 8th; second at 11th; third at 14th; spiritual form at 15th.",
+   "round": "Start inspire courage, then cast your best enchantment or buff; use boon spell-like abilities when they fit.",
+   "tags": [
+    "support",
+    "skills"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 14, Con 14, Int 14, Wis 10, Cha 18 (16 + 2)."
+    },
+    {
+     "what": "Classes",
+     "text": "Bard 5, Evangelist 10, bard 5."
+    },
+    {
+     "what": "Faith",
+     "text": "A god whose boons suit a bard; agree it with your GM."
+    }
+   ],
+   "multiclass": "Bard to 5, all ten evangelist levels, then bard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Bard 1: Spell Focus (enchantment), Improved Initiative (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Bard 3: Deific Obedience. 3 ranks in Knowledge (religion)."
+    },
+    {
+     "lvl": 5,
+     "text": "Bard 5: Greater Spell Focus (enchantment). 5 ranks in Perception."
+    },
+    {
+     "lvl": 6,
+     "text": "Evangelist 1: skilled (Ride and Survival)."
+    },
+    {
+     "lvl": 7,
+     "text": "Evangelist 2: Spell Penetration. Aligned class: bard. Protective grace +1."
+    },
+    {
+     "lvl": 8,
+     "text": "Evangelist 3: divine boon 1."
+    },
+    {
+     "lvl": 9,
+     "text": "Evangelist 4: Iron Will. Gift of tongues."
+    },
+    {
+     "lvl": 10,
+     "text": "Evangelist 5: multitude of talents."
+    },
+    {
+     "lvl": 11,
+     "text": "Evangelist 6: Toughness. Divine boon 2."
+    },
+    {
+     "lvl": 12,
+     "text": "Evangelist 7: protective grace +2."
+    },
+    {
+     "lvl": 13,
+     "text": "Evangelist 8: Greater Spell Penetration. Gift of tongues."
+    },
+    {
+     "lvl": 14,
+     "text": "Evangelist 9: divine boon 3."
+    },
+    {
+     "lvl": 15,
+     "text": "Evangelist 10: Quicken Spell. Spiritual form (+4 Charisma, wings)."
+    },
+    {
+     "lvl": 17,
+     "text": "Bard 7: Combat Casting."
+    },
+    {
+     "lvl": 19,
+     "text": "Bard 9: Extend Spell."
+    },
+    {
+     "lvl": 20,
+     "text": "Bard 10: bard features as a 19th-level bard."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of alluring charisma",
+     "why": "Spells, DCs and performances."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves, since Will is poor."
+    },
+    {
+     "item": "Mithral chain shirt",
+     "why": "Light armor you can cast in."
+    }
+   ],
+   "weak_points": [
+    "Will save drops from good to poor for ten levels.",
+    "The boons and their value depend entirely on your god.",
+    "Miss the daily obedience and you lose aligned class, so bard features and spells too."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Bard",
+     10
+    ],
+    [
+     "Evangelist",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Your god, alignment and boons",
+   "text": "Entry needs an alignment within one step of your god's, and the boons and obedience come from your god's entry. Agree the god, its alignment and its boons with your GM from your campaign's sources; this guide does not list them.",
+   "entries": [
+    "Faithful bard"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Does aligned class include spellcasting?",
+   "text": "Aligned class gives \"all other class features\" of the chosen class, and spellcasting is listed among a class's features, so the usual reading advances spells too. Confirm with your GM, since the evangelist table has no spells column.",
+   "entries": [
+    "Faithful bard"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Bard 5": 6,
+    "Rogue 5": 6,
+    "Fighter 5": 6,
+    "Wizard 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_evangelist/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

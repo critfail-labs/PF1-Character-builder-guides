@@ -1,0 +1,193 @@
+{
+ "_about": "Homebrew items for the character builder. Each item is data: features unlock by level, styles pick which attacks and effects apply, rulings list what the text leaves open. Text fields are verbatim.",
+ "items": [
+  {
+   "id": "midnight-gun-wild-kind",
+   "requires": "gambit",
+   "n": "Midnight Gun: Wild Kind Version (Claws of the Three)",
+   "label": "HOMEBREW",
+   "source": "Critical Fail Labs table homebrew (entered verbatim, 13 Dec 2026)",
+   "text": "midnight gun:\nWild Kind Version\n\n\nClaws of the Three:\n\nThis version instead of a normal blade form turns into two claws over each of the user’s hands, these a treated as primary natural weapons that deal 1d4 + primary caster mod OR DEX. \nThis version doesn’t have a ranged version however as a standard action the user may Lunge in a 30ft straight line ignoring gravity targeting a creature dealing 2d4 + 1.5x Primary caster mod OR DEX. If you end this movement above ground you immediately fall but you may attempt to grab onto a nearby surface to stop yourself from falling.\n\nYour hands are considered free for the purpose of casting spells or using your hands for other tasks.\n\n4th \nFeral acrobatics:\n\nWhile wielding your claws your land movement increases by 10ft, your jump height bonuses from your soul kind are doubled. \nIf you make a standard attack while above your enemy either from jumping over them as an acrobatic check or falling on top of them, you may strike with both claws gaining +2 to your attack rolls.\n\n8th \nAnimal Styles:\n\nYou can now refine your animalistic fighting style by switching between two distinct forms as a swift action on your turn\n\nCanine Style:\n\nYour claws extent to your feet shrouding your limbs in dark wispy shadows that may fool someone into believing them to be fur.\n\nOnce per round against a given creature, when you preform an acrobatics check to tumble through a space adjacent to them or when 5 foot stepping, you may as a free action attempt to trip that creature without provoking, successfully tripping a creature allows you to rake them with the claws on your feet dealing 1d4 force +primary caster mod or dex as part of the trip maneuver. \nBringing a creature below 0 hit points allows you to preform your claw’s lunge action as a swift action.\n\nRaven style:\n\nYour arms becomes wings gaining two secondary attacks dealing 1d4 + half primary caster mod OR DEX, you lose the use of your hands, you cannot lunge.\n\nYou gain a flight speed equal to your land speed with manoeuvrability of good and gain a ranged option by launching homing shadow feathers with a range of 30ft dealing 1d4 force +primary caster mod, this attack automatically hits similar to magic missile.\n\nWhen you take the move or dash action launch two feathers at one or two different creatures of your choice, you cannot add sneak attack damage to your feathers.\n\n12th \nDepraved Angel\n\nYou master the abstract fighting style that shouldn’t exist becoming an avatar to a forbidden power.\n\nAngelic Starvation Style:\n\nTake a monstrous humanoid form wielding a single blade or gun instead of claws using the stats of the base midnight gun, gain +200 movement speed and haste as an after image mimics and repeat your every action during your turn taking the same result on any dice rolls hit or miss including damage rolls.\n\nAngelic chimera Style:\n\nGain the powers of both canine and raven style at the same time, except your wings do not replace your arms instead appearing on your back and still usable as a secondary attack, you can still lunge.",
+   "price": null,
+   "level_basis": "character level",
+   "mod_choice": "primary caster mod OR DEX",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Claws of the Three",
+     "text": "This version instead of a normal blade form turns into two claws over each of the user’s hands, these a treated as primary natural weapons that deal 1d4 + primary caster mod OR DEX. \nThis version doesn’t have a ranged version however as a standard action the user may Lunge in a 30ft straight line ignoring gravity targeting a creature dealing 2d4 + 1.5x Primary caster mod OR DEX. If you end this movement above ground you immediately fall but you may attempt to grab onto a nearby surface to stop yourself from falling.\n\nYour hands are considered free for the purpose of casting spells or using your hands for other tasks."
+    },
+    {
+     "lvl": 4,
+     "n": "Feral acrobatics",
+     "text": "While wielding your claws your land movement increases by 10ft, your jump height bonuses from your soul kind are doubled. \nIf you make a standard attack while above your enemy either from jumping over them as an acrobatic check or falling on top of them, you may strike with both claws gaining +2 to your attack rolls."
+    },
+    {
+     "lvl": 8,
+     "n": "Animal Styles (Canine, Raven)",
+     "text": "You can now refine your animalistic fighting style by switching between two distinct forms as a swift action on your turn\n\nCanine Style:\n\nYour claws extent to your feet shrouding your limbs in dark wispy shadows that may fool someone into believing them to be fur.\n\nOnce per round against a given creature, when you preform an acrobatics check to tumble through a space adjacent to them or when 5 foot stepping, you may as a free action attempt to trip that creature without provoking, successfully tripping a creature allows you to rake them with the claws on your feet dealing 1d4 force +primary caster mod or dex as part of the trip maneuver. \nBringing a creature below 0 hit points allows you to preform your claw’s lunge action as a swift action.\n\nRaven style:\n\nYour arms becomes wings gaining two secondary attacks dealing 1d4 + half primary caster mod OR DEX, you lose the use of your hands, you cannot lunge.\n\nYou gain a flight speed equal to your land speed with manoeuvrability of good and gain a ranged option by launching homing shadow feathers with a range of 30ft dealing 1d4 force +primary caster mod, this attack automatically hits similar to magic missile.\n\nWhen you take the move or dash action launch two feathers at one or two different creatures of your choice, you cannot add sneak attack damage to your feathers."
+    },
+    {
+     "lvl": 12,
+     "n": "Depraved Angel (Angelic Starvation, Angelic Chimera)",
+     "text": "You master the abstract fighting style that shouldn’t exist becoming an avatar to a forbidden power.\n\nAngelic Starvation Style:\n\nTake a monstrous humanoid form wielding a single blade or gun instead of claws using the stats of the base midnight gun, gain +200 movement speed and haste as an after image mimics and repeat your every action during your turn taking the same result on any dice rolls hit or miss including damage rolls.\n\nAngelic chimera Style:\n\nGain the powers of both canine and raven style at the same time, except your wings do not replace your arms instead appearing on your back and still usable as a secondary attack, you can still lunge."
+    }
+   ],
+   "styles": [
+    {
+     "id": "claws",
+     "n": "Claws (no style)",
+     "from": 1,
+     "claws": true,
+     "lunge": true
+    },
+    {
+     "id": "canine",
+     "n": "Canine style",
+     "from": 8,
+     "claws": true,
+     "lunge": true,
+     "rake": true,
+     "swap": "swift action"
+    },
+    {
+     "id": "raven",
+     "n": "Raven style",
+     "from": 8,
+     "claws": false,
+     "lunge": false,
+     "wings": true,
+     "feathers": true,
+     "fly": true,
+     "swap": "swift action"
+    },
+    {
+     "id": "starvation",
+     "n": "Angelic Starvation style",
+     "from": 12,
+     "claws": false,
+     "lunge": false,
+     "starvation": true,
+     "gun": true
+    },
+    {
+     "id": "chimera",
+     "n": "Angelic Chimera style",
+     "from": 12,
+     "claws": true,
+     "lunge": true,
+     "rake": true,
+     "wings": true,
+     "feathers": true,
+     "fly": true
+    }
+   ],
+   "attacks": {
+    "claws": {
+     "n": "Claw ×2 (Claws of the Three)",
+     "dice": "1d4",
+     "hand": "nat1",
+     "note": "two claws, primary natural weapons"
+    },
+    "lunge": {
+     "n": "Lunge (standard action, 30 ft. line)",
+     "dice": "2d4",
+     "mult": 1.5,
+     "single": true,
+     "note": "standard action; falls if it ends above ground"
+    },
+    "rake": {
+     "n": "Rake (foot claws, on a successful trip)",
+     "dice": "1d4 force",
+     "single": true,
+     "note": "once per round per creature, as part of the trip"
+    },
+    "wings": {
+     "n": "Wing ×2",
+     "dice": "1d4",
+     "hand": "nat2",
+     "note": "two secondary attacks; half the modifier"
+    },
+    "feathers": {
+     "n": "Shadow feathers (30 ft.)",
+     "dice": "1d4 force",
+     "single": true,
+     "auto": true,
+     "noSneak": true,
+     "note": "hits automatically, like magic missile; no sneak attack; two on a move action"
+    },
+    "gun": {
+     "n": "Midnight Gun, base (blade or gun form)",
+     "dice": "1d4 slashing",
+     "crit": "x2",
+     "note": "base midnight gun: 1d4 slashing, 20/x2 (Critical Fail Labs, 13 Dec 2026)"
+    }
+   },
+   "effects": {
+    "feral_speed": "speed +10",
+    "starvation": "speed +200"
+   },
+   "rulings": [
+    {
+     "id": "mod",
+     "label": "ASK YOUR GM",
+     "title": "\"Primary caster mod\" for this character",
+     "body": "The item uses \"primary caster mod OR DEX\". For a character without a casting class there is no primary caster modifier. The builder uses the ability you pick on the item card (Dex by default)."
+    },
+    {
+     "id": "attackroll",
+     "label": "ASK YOUR GM",
+     "title": "Attack roll ability for the claws and wings",
+     "body": "The text gives damage but not which ability the attack roll uses. The builder uses Dex if you have Weapon Finesse (natural weapons count as light), otherwise Str."
+    },
+    {
+     "id": "level",
+     "label": "ASK YOUR GM",
+     "title": "What \"4th / 8th / 12th\" counts",
+     "body": "The builder unlocks the features at character level 4, 8 and 12. Confirm whether it is character level, class level or the item's own level."
+    },
+    {
+     "id": "base",
+     "label": "ASK YOUR GM",
+     "title": "Base midnight gun: what the stats leave open",
+     "body": "Critical Fail Labs gave the base midnight gun as 1d4 slashing, 20/x2. The builder shows it in Angelic Starvation style and adds the same \"primary caster mod OR DEX\" to damage as the claws. Ask your GM whether that modifier applies to the base gun, the gun form's range increment, and whether it uses iterative attacks (shown) plus the haste extra attack (not added to the table)."
+    },
+    {
+     "id": "raven",
+     "label": "ASK YOUR GM",
+     "title": "Raven style: claws and the +10 ft.",
+     "body": "In raven style your arms become wings and you lose the use of your hands. The builder drops the hand claws and the lunge in raven style and doesn't add Feral acrobatics' +10 ft. (it needs you to be wielding your claws). Fly speed equals your land speed (good)."
+    },
+    {
+     "id": "dash",
+     "label": "ASK YOUR GM",
+     "title": "\"Move or dash action\"",
+     "body": "MathFinder has no dash action. The builder reads it as a move action or a run/charge-style move; confirm with your GM."
+    },
+    {
+     "id": "haste",
+     "label": "ASK YOUR GM",
+     "title": "Angelic Starvation: haste and the after-image",
+     "body": "The builder applies haste as the spell (+1 attack, +1 dodge AC and Reflex, +30 ft. enhancement to speed, one extra attack on a full attack) and +200 ft. speed. The after-image repeating every action and dice result isn't modelled."
+    },
+    {
+     "id": "price",
+     "label": "ASK YOUR GM",
+     "title": "Price and slot",
+     "body": "No price or slot is given, so the item doesn't count against wealth."
+    },
+    {
+     "id": "soulkind",
+     "label": "ASK YOUR GM",
+     "title": "\"Jump height bonuses from your soul kind\"",
+     "body": "Soul kind isn't defined in your files, so the doubled jump bonus is shown as text only."
+    }
+   ],
+   "base_stats": {
+    "dice": "1d4 slashing",
+    "crit": "20/x2",
+    "source": "Critical Fail Labs, 13 Dec 2026"
+   }
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "guide": "MathFinder 1e Souldrinker Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Souldrinker Guide (MF1)",
+ "classes": [
+  "Souldrinker"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 3,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Enervation": {
+   "rating": 5,
+   "note": "At 2nd, enervation twice a day at character level; four times at 5th, six at 8th.",
+   "page": 2,
+   "db": "Enervation (Sp)",
+   "ref": "classes/prestige.md:8029-8111",
+   "source": "Book of the Damned, Book of the Damned - Volume 3: Horsemen of the Apocalypse",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Souldrinker"
+  },
+  "feature:Soul Pool": {
+   "rating": 4,
+   "note": "At 2nd, gain 1 soul point (up to class level) per negative level you inflict; spend them for 500 gp of crafting each, to regain a spell slot (2 per spell level), or to block a negative level.",
+   "page": 2,
+   "db": "Soul Pool (Su)",
+   "ref": "classes/prestige.md:8029-8111",
+   "source": "Book of the Damned, Book of the Damned - Volume 3: Horsemen of the Apocalypse",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Souldrinker"
+  },
+  "feature:Daemonic Boon": {
+   "rating": 4,
+   "note": "Your patron's three boons at 3rd, 6th and 9th instead of at 12, 16 and 20 Hit Dice; you choose evangelist, exalted or sentinel boons at 1st.",
+   "page": 2,
+   "db": "Daemonic Boon (Ex, Sp, or Su)",
+   "ref": "classes/prestige.md:8029-8111",
+   "source": "Book of the Damned, Book of the Damned - Volume 3: Horsemen of the Apocalypse",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Souldrinker"
+  },
+  "feature:Greater Oblivion": {
+   "rating": 3,
+   "note": "At 10th, an at-will spell-like ability by Horseman (plague storm, wither limb, blade barrier or quickened feast of ashes) for 3 soul points a use.",
+   "page": 2,
+   "db": "Greater Oblivion (Sp)",
+   "ref": "classes/prestige.md:8029-8111",
+   "source": "Book of the Damned, Book of the Damned - Volume 3: Horsemen of the Apocalypse",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Souldrinker"
+  },
+  "feature:Cacodaemon Familiar": {
+   "rating": 3,
+   "note": "A cacodaemon familiar (as Improved Familiar), replacing any familiar you had.",
+   "page": 2,
+   "db": "Cacodaemon Familiar (Ex)",
+   "ref": "classes/prestige.md:8029-8111",
+   "source": "Book of the Damned, Book of the Damned - Volume 3: Horsemen of the Apocalypse",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Souldrinker"
+  },
+  "feature:Oblivion": {
+   "rating": 2,
+   "note": "At 7th, an at-will spell-like ability by Horseman (contagion, vampiric touch, rage or bestow curse) for 1 soul point a use.",
+   "page": 2,
+   "db": "Oblivion (Sp)",
+   "ref": "classes/prestige.md:8029-8111",
+   "source": "Book of the Damned, Book of the Damned - Volume 3: Horsemen of the Apocalypse",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Souldrinker"
+  },
+  "feature:Lesser Oblivion": {
+   "rating": 2,
+   "note": "At 4th, an immunity by Horseman: disease; aging and Con damage; bleed and Str damage; or ingested and inhaled poison.",
+   "page": 2,
+   "db": "Lesser Oblivion (Su)",
+   "ref": "classes/prestige.md:8029-8111",
+   "source": "Book of the Damned, Book of the Damned - Volume 3: Horsemen of the Apocalypse",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Souldrinker"
+  },
+  "feature:Apocalyptic Vow": {
+   "rating": 2,
+   "note": "+3 on saves against death effects and negative energy; your patron claims your soul, and raising you needs a caster level check.",
+   "page": 2,
+   "db": "Apocalyptic Vow (Ex)",
+   "ref": "classes/prestige.md:8029-8111",
+   "source": "Book of the Damned, Book of the Damned - Volume 3: Horsemen of the Apocalypse",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Souldrinker"
+  },
+  "feature:Obedience": {
+   "rating": 1,
+   "note": "A cost: skip the daily obedience and lose the class's abilities, casting from it included.",
+   "page": 2,
+   "db": "Obedience (Ex)",
+   "ref": "classes/prestige.md:8029-8111",
+   "source": "Book of the Damned, Book of the Damned - Volume 3: Horsemen of the Apocalypse",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Souldrinker"
+  },
+  "feeder:Wizard": {
+   "rating": 4,
+   "note": "All skills fit; necromancy school and a familiar suit; casting loses two levels.",
+   "page": 3,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "All skills fit; enervation adds ranged offense; channel and domains stall.",
+   "page": 3,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Witch": {
+   "rating": 3,
+   "note": "All skills fit, but the cacodaemon devours your patron familiar, which holds your spells.",
+   "page": 3,
+   "db": "Witch",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Witch"
+  },
+  "feeder:Sorcerer": {
+   "rating": 2,
+   "note": "Knowledge (planes) is cross-class and necromancy spells known are few.",
+   "page": 3,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Drinker of souls",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Souldrinker",
+     10
+    ]
+   ],
+   "summary": "A human necromancer wizard 7 who enters at 8th, takes all ten souldrinker levels, and finishes as a wizard."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Drinker of souls",
+   "rating": 4,
+   "pitch": "A human necromancer wizard 7 who enters at 8th, takes all ten souldrinker levels, and finishes as a wizard.",
+   "online": "Online at 8th (cacodaemon familiar); enervation and soul pool at 9th; first boon at 10th; second boon at 13th; oblivion at 14th; third boon at 16th; greater oblivion at 17th.",
+   "round": "Enervation from the spell-like ability to drain foes and fill the soul pool; spend soul points to regain your best spent slot; cast as a wizard.",
+   "tags": [
+    "casting",
+    "debuff"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 18 (16 + 2), Wis 14, Cha 12."
+    },
+    {
+     "what": "Classes",
+     "text": "Wizard 7, Souldrinker 10, wizard 3."
+    },
+    {
+     "what": "Alignment",
+     "text": "Neutral evil."
+    }
+   ],
+   "multiclass": "Wizard to 7, all ten souldrinker levels, then wizard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Wizard 1: Great Fortitude, Spell Focus (necromancy) (human); Scribe Scroll (bonus) from wizard. Abyssal as a bonus language."
+    },
+    {
+     "lvl": 3,
+     "text": "Wizard 3: Fiendish Obedience. 3 ranks in Knowledge (religion)."
+    },
+    {
+     "lvl": 5,
+     "text": "Wizard 5: Toughness; Extend Spell (bonus) from wizard."
+    },
+    {
+     "lvl": 7,
+     "text": "Wizard 7: Greater Spell Focus (necromancy). 7 ranks each in Knowledge (arcana), Knowledge (planes) and Spellcraft."
+    },
+    {
+     "lvl": 8,
+     "text": "Souldrinker 1: apocalyptic vow, cacodaemon familiar, obedience."
+    },
+    {
+     "lvl": 9,
+     "text": "Souldrinker 2: Improved Initiative. Enervation 2/day, soul pool."
+    },
+    {
+     "lvl": 10,
+     "text": "Souldrinker 3: daemonic boon 1."
+    },
+    {
+     "lvl": 11,
+     "text": "Souldrinker 4: Spell Penetration. Lesser oblivion."
+    },
+    {
+     "lvl": 12,
+     "text": "Souldrinker 5: enervation 4/day."
+    },
+    {
+     "lvl": 13,
+     "text": "Souldrinker 6: Greater Spell Penetration. Daemonic boon 2."
+    },
+    {
+     "lvl": 14,
+     "text": "Souldrinker 7: oblivion."
+    },
+    {
+     "lvl": 15,
+     "text": "Souldrinker 8: Quicken Spell. Enervation 6/day."
+    },
+    {
+     "lvl": 16,
+     "text": "Souldrinker 9: daemonic boon 3."
+    },
+    {
+     "lvl": 17,
+     "text": "Souldrinker 10: Iron Will. Greater oblivion."
+    },
+    {
+     "lvl": 19,
+     "text": "Wizard 9: Maximize Spell."
+    },
+    {
+     "lvl": 20,
+     "text": "Wizard 10: Persistent Spell (bonus) from wizard."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Spell DCs and bonus spells."
+    },
+    {
+     "item": "Rod of extend metamagic",
+     "why": "Longer buffs and necromancy."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Two caster levels lost.",
+    "Miss the obedience and lose the class.",
+    "Neutral evil only, with a patron and a past death required."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Souldrinker",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Your patron, its boons and the soul-leaving requirement",
+   "text": "Entry needs worship of one of the Four Horsemen or a daemon harbinger, and a past death or soul journey (magic jar counts). The patron's obedience, boons and favored weapon are in Book of the Damned, outside the reference files. Agree them with your GM, and how your character meets the death or soul requirement.",
+   "entries": [
+    "Drinker of souls"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 8,
+   "qualifies_at": 7,
+   "levels": 10,
+   "routes": {
+    "Wizard 7": 8,
+    "Cleric 7": 8,
+    "Witch 7": 8,
+    "Sorcerer 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_souldrinker/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

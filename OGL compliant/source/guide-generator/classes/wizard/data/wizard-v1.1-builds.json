@@ -1,0 +1,1103 @@
+[
+ {
+  "name": "Maelis Corvane: the Quiet Door, teleportation-school controller",
+  "level": 12,
+  "standard": "Vessa level-12",
+  "classes": [
+   [
+    "Wizard",
+    12,
+    "Teleportation School (conjuration)"
+   ]
+  ],
+  "alignment": "N",
+  "size": "Medium",
+  "point_buy": {
+   "Str": 8,
+   "Dex": 14,
+   "Con": 14,
+   "Int": 18,
+   "Wis": 12,
+   "Cha": 8
+  },
+  "ability_increases": {
+   "4": "Int",
+   "8": "Int",
+   "12": "Int"
+  },
+  "race": {
+   "name": "Vaelith",
+   "custom": true,
+   "rp": 25,
+   "power": "monstrous",
+   "traits": [
+    {
+     "category": "Type",
+     "choice": "Humanoid (vaelith subtype)",
+     "rp": 0,
+     "effect": "Humanoid with its own subtype."
+    },
+    {
+     "category": "Size",
+     "choice": "Medium",
+     "rp": 0,
+     "effect": "No size modifiers."
+    },
+    {
+     "category": "Base speed",
+     "choice": "Normal",
+     "rp": 0,
+     "effect": "30 ft."
+    },
+    {
+     "category": "Languages",
+     "choice": "Standard",
+     "rp": 0,
+     "effect": "Common and one racial language."
+    },
+    {
+     "category": "Ability score modifiers",
+     "choice": "Advanced (physical)",
+     "rp": 4,
+     "effect": "+2 Str, Dex, Con; +4 Int; –2 Cha."
+    },
+    {
+     "category": "Ability trait",
+     "choice": "Advanced Intelligence",
+     "rp": 4,
+     "effect": "+2 Int."
+    },
+    {
+     "category": "Ability trait",
+     "choice": "Advanced Intelligence (second time)",
+     "rp": 5,
+     "effect": "+2 more Int. Costs 1 RP more the second time."
+    },
+    {
+     "category": "Feat and skill trait",
+     "choice": "Flexible Bonus Feat",
+     "rp": 4,
+     "effect": "One extra feat at 1st level (Extend Spell)."
+    },
+    {
+     "category": "Feat and skill trait",
+     "choice": "Quick Reactions",
+     "rp": 2,
+     "effect": "Improved Initiative as a bonus feat."
+    },
+    {
+     "category": "Defense trait",
+     "choice": "Lucky, Greater",
+     "rp": 4,
+     "effect": "+2 racial bonus on all saving throws."
+    },
+    {
+     "category": "Senses trait",
+     "choice": "Darkvision 60 feet",
+     "rp": 2,
+     "effect": "See in the dark to 60 ft."
+    }
+   ]
+  },
+  "traits": [
+   "Reactionary",
+   "Magical Lineage (glitterdust)"
+  ],
+  "favored_class_bonus": "Wizard: +1 hit point at each wizard level",
+  "wizard": {
+   "school": "Teleportation School (conjuration focused school)",
+   "opposition": [
+    "Enchantment",
+    "Necromancy"
+   ],
+   "arcane_bond": "Amulet of Natural Armor +2"
+  },
+  "levels": [
+   {
+    "lvl": 1,
+    "class": "Wizard",
+    "feats": [
+     "Spell Focus (conjuration)",
+     "Extend Spell",
+     "Improved Initiative",
+     "Scribe Scroll"
+    ]
+   },
+   {
+    "lvl": 2,
+    "class": "Wizard",
+    "feats": []
+   },
+   {
+    "lvl": 3,
+    "class": "Wizard",
+    "feats": [
+     "Craft Wondrous Item"
+    ]
+   },
+   {
+    "lvl": 4,
+    "class": "Wizard",
+    "feats": []
+   },
+   {
+    "lvl": 5,
+    "class": "Wizard",
+    "feats": [
+     "Augment Summoning",
+     "Persistent Spell"
+    ]
+   },
+   {
+    "lvl": 6,
+    "class": "Wizard",
+    "feats": []
+   },
+   {
+    "lvl": 7,
+    "class": "Wizard",
+    "feats": [
+     "Greater Spell Focus (conjuration)"
+    ]
+   },
+   {
+    "lvl": 8,
+    "class": "Wizard",
+    "feats": []
+   },
+   {
+    "lvl": 9,
+    "class": "Wizard",
+    "feats": [
+     "Quicken Spell"
+    ]
+   },
+   {
+    "lvl": 10,
+    "class": "Wizard",
+    "feats": [
+     "Forge Ring"
+    ]
+   },
+   {
+    "lvl": 11,
+    "class": "Wizard",
+    "feats": [
+     "Spell Penetration"
+    ]
+   },
+   {
+    "lvl": 12,
+    "class": "Wizard",
+    "feats": []
+   }
+  ],
+  "skills": {
+   "Spellcraft": 12,
+   "Knowledge (arcana)": 12,
+   "Knowledge (planes)": 12,
+   "Knowledge (dungeoneering)": 12,
+   "Knowledge (nature)": 12,
+   "Knowledge (religion)": 12,
+   "Knowledge (local)": 12,
+   "Knowledge (history)": 12,
+   "Fly": 12,
+   "Perception": 12,
+   "Linguistics": 5
+  },
+  "headband_skills": [
+   "Knowledge (engineering)",
+   "Knowledge (geography)",
+   "Knowledge (nobility)"
+  ],
+  "gear": [
+   {
+    "item": "headband of vast intelligence +6",
+    "market": 36000,
+    "paid": 18000,
+    "how": "crafted",
+    "note": "Knowledge (engineering, geography, nobility)."
+   },
+   {
+    "item": "belt of physical might +4 (Dex, Con)",
+    "market": 40000,
+    "paid": 20000,
+    "how": "crafted",
+    "note": "Largest item: under half of 108,000."
+   },
+   {
+    "item": "cloak of resistance +4",
+    "market": 16000,
+    "paid": 8000,
+    "how": "crafted",
+    "note": "Needs caster level 12 (3 × bonus)."
+   },
+   {
+    "item": "ring of protection +2",
+    "market": 8000,
+    "paid": 4000,
+    "how": "crafted",
+    "note": "Forge Ring; shield of faith is not on your list: +5 DC."
+   },
+   {
+    "item": "amulet of natural armor +2 (bonded object)",
+    "market": 8000,
+    "paid": 4000,
+    "how": "crafted",
+    "note": "Bonded object; barkskin missing: +5 DC."
+   },
+   {
+    "item": "pearl of power (4th)",
+    "market": 16000,
+    "paid": 8000,
+    "how": "crafted"
+   },
+   {
+    "item": "pearl of power (3rd)",
+    "market": 9000,
+    "paid": 4500,
+    "how": "crafted"
+   },
+   {
+    "item": "pearl of power (2nd) ×2",
+    "market": 8000,
+    "paid": 4000,
+    "how": "crafted"
+   },
+   {
+    "item": "pearl of power (1st) ×2",
+    "market": 2000,
+    "paid": 1000,
+    "how": "crafted"
+   },
+   {
+    "item": "boots of speed",
+    "market": 12000,
+    "paid": 6000,
+    "how": "crafted"
+   },
+   {
+    "item": "blessed book",
+    "market": 12500,
+    "paid": 6250,
+    "how": "crafted",
+    "note": "Free spell inscription for 1,000 pages."
+   },
+   {
+    "item": "lesser rod of extend metamagic",
+    "market": 3000,
+    "paid": 3000,
+    "how": "bought",
+    "note": "No Craft Rod."
+   },
+   {
+    "item": "handy haversack",
+    "market": 2000,
+    "paid": 1000,
+    "how": "crafted"
+   },
+   {
+    "item": "hat of disguise",
+    "market": 1800,
+    "paid": 900,
+    "how": "crafted"
+   },
+   {
+    "item": "ivory statuette (contingency focus)",
+    "market": 1500,
+    "paid": 1500,
+    "how": "bought",
+    "note": "Focus for contingency."
+   },
+   {
+    "item": "Scroll of dispel magic ×2 (CL 5)",
+    "market": 750,
+    "paid": 375,
+    "how": "crafted",
+    "note": "3 × 5 × 25 gp each."
+   },
+   {
+    "item": "Scroll of teleport (CL 9)",
+    "market": 1125,
+    "paid": 562.5,
+    "how": "crafted",
+    "note": "5 × 9 × 25 gp."
+   },
+   {
+    "item": "diamond dust (250 gp) ×2",
+    "market": 500,
+    "paid": 500,
+    "how": "bought",
+    "note": "Stoneskin material component."
+   },
+   {
+    "item": "true seeing ointment (250 gp)",
+    "market": 250,
+    "paid": 250,
+    "how": "bought",
+    "note": "True seeing material component."
+   }
+  ],
+  "gear_totals": {
+   "market": 178425,
+   "paid": 91837.5,
+   "unspent": 16162.5
+  },
+  "spells_prepared": {
+   "0": [
+    "detect magic",
+    "prestidigitation",
+    "mage hand",
+    "message"
+   ],
+   "1": [
+    "mage armor",
+    "grease",
+    "shield",
+    "silent image",
+    "feather fall",
+    "liberating command",
+    "protection from evil",
+    "enlarge person"
+   ],
+   "2": [
+    "glitterdust",
+    "glitterdust",
+    "web",
+    "create pit",
+    "mirror image",
+    "see invisibility",
+    "resist energy",
+    "invisibility"
+   ],
+   "3": [
+    "stinking cloud",
+    "stinking cloud",
+    "haste",
+    "slow",
+    "fly",
+    "dispel magic",
+    "displacement",
+    "persistent glitterdust"
+   ],
+   "4": [
+    "black tentacles",
+    "black tentacles",
+    "dimension door",
+    "greater invisibility",
+    "resilient sphere",
+    "stoneskin",
+    "solid fog"
+   ],
+   "5": [
+    "wall of stone",
+    "wall of force",
+    "teleport",
+    "overland flight",
+    "quickened glitterdust",
+    "baleful polymorph"
+   ],
+   "6": [
+    "acid fog",
+    "mislead",
+    "disintegrate",
+    "greater dispel magic",
+    "true seeing"
+   ]
+  },
+  "summary": {
+   "hp_raw": 116,
+   "hp_house_rule": 122,
+   "ac": 23,
+   "touch": 17,
+   "flat_footed": 18,
+   "init": 11,
+   "fort": 15,
+   "ref": 15,
+   "will": 15,
+   "bab": "+6/+1",
+   "cmb": 6,
+   "cmd": 23,
+   "caster_level": 12,
+   "concentration": 24,
+   "dc_6th_conjuration": 30,
+   "shift_per_day": 15
+  },
+  "rulings": [
+   "Custom race: Vaelith is a 25 RP custom race at the monstrous power level, as the level-12 standard allows. Other tables may cap RP lower.",
+   "HOUSE RULE: 116 RAW (average rounded down); 122 HOUSE RULE (Gambit: average rounded up after 1st).",
+   "Magical Lineage: Official FAQ: it cannot lower a spell below its original level. Glitterdust stays 2nd-level or higher.",
+   "Bonded amulet crafting: The bonded amulet is enchanted as if the wizard had Craft Wondrous Item; barkskin is not on the list, so +5 DC.",
+   "Headband skills: Its skill ranks are the retroactive ranks for the Int bonus (official FAQ). The build fixes three Knowledge skills.",
+   "Contingent dimension door: Contingency's companion spell must affect you; agree the trigger and destination in advance (Ask your GM #4).",
+   "Shift: Swift action, line of sight to the space, no other creatures except familiars.",
+   "Crafting checks: Take 10 on Spellcraft (official FAQ): 27 + 10 = 37. –4 for an opposition-school requirement; +5 for each missing spell.",
+   "Crafting time: Ignored by the level-12 standard; in a campaign it is 1 day per 1,000 gp of price.",
+   "ASK YOUR GM: contingency with dimension door as the companion spell"
+  ],
+  "page": 21
+ },
+ {
+  "name": "Maelis Corvane at 20th level: the Quiet Door",
+  "level": 20,
+  "standard": "Vessa level-20 (25-point buy, 25 RP race, 880,000 gp)",
+  "based_on": "Maelis Corvane: the Quiet Door, teleportation-school controller",
+  "classes": [
+   [
+    "Wizard",
+    20,
+    "Teleportation School (conjuration)"
+   ]
+  ],
+  "alignment": "N",
+  "size": "Medium",
+  "point_buy": {
+   "Str": 8,
+   "Dex": 14,
+   "Con": 14,
+   "Int": 18,
+   "Wis": 12,
+   "Cha": 8
+  },
+  "ability_increases": {
+   "4": "Int",
+   "8": "Int",
+   "12": "Int",
+   "16": "Int",
+   "20": "Int"
+  },
+  "inherent_bonuses": {
+   "Int": 5,
+   "Con": 5
+  },
+  "race": {
+   "name": "Vaelith",
+   "custom": true,
+   "rp": 25,
+   "power": "monstrous",
+   "traits": [
+    {
+     "category": "Type",
+     "choice": "Humanoid (vaelith subtype)",
+     "rp": 0,
+     "effect": "Humanoid with its own subtype."
+    },
+    {
+     "category": "Size",
+     "choice": "Medium",
+     "rp": 0,
+     "effect": "No size modifiers."
+    },
+    {
+     "category": "Base speed",
+     "choice": "Normal",
+     "rp": 0,
+     "effect": "30 ft."
+    },
+    {
+     "category": "Languages",
+     "choice": "Standard",
+     "rp": 0,
+     "effect": "Common and one racial language."
+    },
+    {
+     "category": "Ability score modifiers",
+     "choice": "Advanced (physical)",
+     "rp": 4,
+     "effect": "+2 Str, Dex, Con; +4 Int; –2 Cha."
+    },
+    {
+     "category": "Ability trait",
+     "choice": "Advanced Intelligence",
+     "rp": 4,
+     "effect": "+2 Int."
+    },
+    {
+     "category": "Ability trait",
+     "choice": "Advanced Intelligence (second time)",
+     "rp": 5,
+     "effect": "+2 more Int. Costs 1 RP more the second time."
+    },
+    {
+     "category": "Feat and skill trait",
+     "choice": "Flexible Bonus Feat",
+     "rp": 4,
+     "effect": "One extra feat at 1st level (Extend Spell)."
+    },
+    {
+     "category": "Feat and skill trait",
+     "choice": "Quick Reactions",
+     "rp": 2,
+     "effect": "Improved Initiative as a bonus feat."
+    },
+    {
+     "category": "Defense trait",
+     "choice": "Lucky, Greater",
+     "rp": 4,
+     "effect": "+2 racial bonus on all saving throws."
+    },
+    {
+     "category": "Senses trait",
+     "choice": "Darkvision 60 feet",
+     "rp": 2,
+     "effect": "See in the dark to 60 ft."
+    }
+   ]
+  },
+  "traits": [
+   "Reactionary",
+   "Magical Lineage (glitterdust)"
+  ],
+  "favored_class_bonus": "Wizard: +1 hit point at each wizard level",
+  "wizard": {
+   "school": "Teleportation School (conjuration focused school)",
+   "opposition": [
+    "Enchantment",
+    "Necromancy"
+   ],
+   "arcane_bond": "Amulet of Natural Armor +5",
+   "spell_perfection": "stinking cloud"
+  },
+  "levels": [
+   {
+    "lvl": 1,
+    "class": "Wizard",
+    "feats": [
+     "Spell Focus (conjuration)",
+     "Extend Spell",
+     "Improved Initiative",
+     "Scribe Scroll"
+    ]
+   },
+   {
+    "lvl": 2,
+    "class": "Wizard",
+    "feats": []
+   },
+   {
+    "lvl": 3,
+    "class": "Wizard",
+    "feats": [
+     "Craft Wondrous Item"
+    ]
+   },
+   {
+    "lvl": 4,
+    "class": "Wizard",
+    "feats": []
+   },
+   {
+    "lvl": 5,
+    "class": "Wizard",
+    "feats": [
+     "Augment Summoning",
+     "Persistent Spell"
+    ]
+   },
+   {
+    "lvl": 6,
+    "class": "Wizard",
+    "feats": []
+   },
+   {
+    "lvl": 7,
+    "class": "Wizard",
+    "feats": [
+     "Greater Spell Focus (conjuration)"
+    ]
+   },
+   {
+    "lvl": 8,
+    "class": "Wizard",
+    "feats": []
+   },
+   {
+    "lvl": 9,
+    "class": "Wizard",
+    "feats": [
+     "Quicken Spell"
+    ]
+   },
+   {
+    "lvl": 10,
+    "class": "Wizard",
+    "feats": [
+     "Forge Ring"
+    ]
+   },
+   {
+    "lvl": 11,
+    "class": "Wizard",
+    "feats": [
+     "Spell Penetration"
+    ]
+   },
+   {
+    "lvl": 12,
+    "class": "Wizard",
+    "feats": []
+   },
+   {
+    "lvl": 13,
+    "class": "Wizard",
+    "feats": [
+     "Greater Spell Penetration"
+    ]
+   },
+   {
+    "lvl": 14,
+    "class": "Wizard",
+    "feats": []
+   },
+   {
+    "lvl": 15,
+    "class": "Wizard",
+    "feats": [
+     "Spell Perfection (stinking cloud)",
+     "Craft Rod"
+    ]
+   },
+   {
+    "lvl": 16,
+    "class": "Wizard",
+    "feats": [],
+    "ability_increase": "Int"
+   },
+   {
+    "lvl": 17,
+    "class": "Wizard",
+    "feats": [
+     "Dazing Spell"
+    ]
+   },
+   {
+    "lvl": 18,
+    "class": "Wizard",
+    "feats": []
+   },
+   {
+    "lvl": 19,
+    "class": "Wizard",
+    "feats": [
+     "Toughness"
+    ]
+   },
+   {
+    "lvl": 20,
+    "class": "Wizard",
+    "feats": [
+     "Maximize Spell"
+    ],
+    "ability_increase": "Int"
+   }
+  ],
+  "skills": {
+   "Spellcraft": 20,
+   "Knowledge (arcana)": 20,
+   "Knowledge (planes)": 20,
+   "Knowledge (dungeoneering)": 20,
+   "Knowledge (nature)": 20,
+   "Knowledge (religion)": 20,
+   "Knowledge (local)": 20,
+   "Knowledge (history)": 20,
+   "Fly": 20,
+   "Perception": 20,
+   "Linguistics": 20,
+   "Appraise": 1
+  },
+  "headband_skills": [
+   "Knowledge (engineering)",
+   "Knowledge (geography)",
+   "Knowledge (nobility)"
+  ],
+  "gear": [
+   {
+    "item": "tome of clear thought +5 (read)",
+    "market": 137500,
+    "paid": 137500,
+    "how": "bought",
+    "note": "+5 inherent Int. You can cast wish, so crafting is possible: Ask your GM."
+   },
+   {
+    "item": "manual of bodily health +5 (read)",
+    "market": 137500,
+    "paid": 137500,
+    "how": "bought",
+    "note": "+5 inherent Con."
+   },
+   {
+    "item": "belt of physical might +6 (Dex, Con)",
+    "market": 90000,
+    "paid": 45000.0,
+    "how": "crafted",
+    "note": "Bull's strength, cat's grace and bear's endurance are all on your list."
+   },
+   {
+    "item": "pearl of power (9th)",
+    "market": 81000,
+    "paid": 40500.0,
+    "how": "crafted"
+   },
+   {
+    "item": "mantle of faith",
+    "market": 76000,
+    "paid": 38000.0,
+    "how": "crafted",
+    "note": "DR 5/evil. Stoneskin is on your list."
+   },
+   {
+    "item": "rod of quicken metamagic",
+    "market": 75500,
+    "paid": 37750.0,
+    "how": "crafted",
+    "note": "Craft Rod (15th). 6th level or lower, 3/day."
+   },
+   {
+    "item": "bracers of armor +8",
+    "market": 64000,
+    "paid": 32000.0,
+    "how": "crafted",
+    "note": "Replaces mage armor: armor +8 all day."
+   },
+   {
+    "item": "pearl of power (8th)",
+    "market": 64000,
+    "paid": 32000.0,
+    "how": "crafted"
+   },
+   {
+    "item": "ring of protection +5",
+    "market": 50000,
+    "paid": 25000.0,
+    "how": "crafted",
+    "note": "Forge Ring; shield of faith is not on your list: +5 DC."
+   },
+   {
+    "item": "amulet of natural armor +5 (bonded object)",
+    "market": 50000,
+    "paid": 25000.0,
+    "how": "crafted",
+    "note": "Bonded object; barkskin missing: +5 DC."
+   },
+   {
+    "item": "pearl of power (7th)",
+    "market": 49000,
+    "paid": 24500.0,
+    "how": "crafted"
+   },
+   {
+    "item": "ring of freedom of movement",
+    "market": 40000,
+    "paid": 20000.0,
+    "how": "crafted",
+    "note": "Forge Ring; freedom of movement is not on your list: +5 DC."
+   },
+   {
+    "item": "headband of vast intelligence +6",
+    "market": 36000,
+    "paid": 18000.0,
+    "how": "crafted",
+    "note": "Kept from 12th level: Knowledge (engineering, geography, nobility)."
+   },
+   {
+    "item": "pearl of power (6th)",
+    "market": 36000,
+    "paid": 18000.0,
+    "how": "crafted"
+   },
+   {
+    "item": "orange prism ioun stone",
+    "market": 30000,
+    "paid": 15000.0,
+    "how": "crafted",
+    "note": "+1 caster level."
+   },
+   {
+    "item": "cloak of resistance +5",
+    "market": 25000,
+    "paid": 12500.0,
+    "how": "crafted",
+    "note": "Needs caster level 15."
+   },
+   {
+    "item": "pearl of power (5th)",
+    "market": 25000,
+    "paid": 12500.0,
+    "how": "crafted"
+   },
+   {
+    "item": "pearl of power (4th)",
+    "market": 16000,
+    "paid": 8000.0,
+    "how": "crafted"
+   },
+   {
+    "item": "blessed book",
+    "market": 12500,
+    "paid": 6250.0,
+    "how": "crafted"
+   },
+   {
+    "item": "boots of speed",
+    "market": 12000,
+    "paid": 6000.0,
+    "how": "crafted"
+   },
+   {
+    "item": "rod of extend metamagic",
+    "market": 11000,
+    "paid": 5500.0,
+    "how": "crafted",
+    "note": "6th level or lower, 3/day."
+   },
+   {
+    "item": "pearl of power (3rd)",
+    "market": 9000,
+    "paid": 4500.0,
+    "how": "crafted"
+   },
+   {
+    "item": "pearl of power (2nd) ×2",
+    "market": 8000,
+    "paid": 4000.0,
+    "how": "crafted"
+   },
+   {
+    "item": "dusty rose prism ioun stone",
+    "market": 5000,
+    "paid": 2500.0,
+    "how": "crafted",
+    "note": "+1 insight AC."
+   },
+   {
+    "item": "pearl of power (two spells)",
+    "market": 70000,
+    "paid": 35000.0,
+    "how": "crafted",
+    "note": "Recall two spells a day, each of a different level, 6th or lower."
+   },
+   {
+    "item": "lesser rod of quicken metamagic",
+    "market": 35000,
+    "paid": 17500.0,
+    "how": "crafted",
+    "note": "3rd level or lower, 3/day: stinking cloud needs no rod."
+   },
+   {
+    "item": "rod of maximize metamagic",
+    "market": 54000,
+    "paid": 27000.0,
+    "how": "crafted",
+    "note": "6th level or lower: maximized disintegrate without the feat slot."
+   },
+   {
+    "item": "lesser rod of extend metamagic",
+    "market": 3000,
+    "paid": 3000,
+    "how": "bought",
+    "note": "Bought at 12th, before Craft Rod."
+   },
+   {
+    "item": "pearl of power (1st) ×2",
+    "market": 2000,
+    "paid": 1000.0,
+    "how": "crafted"
+   },
+   {
+    "item": "handy haversack",
+    "market": 2000,
+    "paid": 1000.0,
+    "how": "crafted",
+    "note": "Secret chest is on your list."
+   },
+   {
+    "item": "hat of disguise",
+    "market": 1800,
+    "paid": 900.0,
+    "how": "crafted"
+   },
+   {
+    "item": "ivory statuette (contingency focus)",
+    "market": 1500,
+    "paid": 1500,
+    "how": "bought",
+    "note": "Focus for contingency."
+   },
+   {
+    "item": "diamond dust (250 gp) ×4",
+    "market": 1000,
+    "paid": 1000,
+    "how": "bought",
+    "note": "Stoneskin."
+   },
+   {
+    "item": "true seeing ointment (250 gp)",
+    "market": 250,
+    "paid": 250,
+    "how": "bought"
+   }
+  ],
+  "gear_totals": {
+   "market": 1310550,
+   "paid": 795650.0,
+   "unspent": 84350.0,
+   "budget": 880000
+  },
+  "spells_prepared": {
+   "0": [
+    "detect magic",
+    "prestidigitation",
+    "mage hand",
+    "message"
+   ],
+   "1": [
+    "mage armor",
+    "grease",
+    "shield",
+    "silent image",
+    "feather fall",
+    "liberating command",
+    "protection from evil",
+    "enlarge person",
+    "comprehend languages"
+   ],
+   "2": [
+    "glitterdust",
+    "glitterdust",
+    "web",
+    "create pit",
+    "mirror image",
+    "see invisibility",
+    "resist energy",
+    "invisibility",
+    "blur"
+   ],
+   "3": [
+    "stinking cloud",
+    "stinking cloud",
+    "haste",
+    "slow",
+    "fly",
+    "dispel magic",
+    "displacement",
+    "persistent glitterdust",
+    "tongues"
+   ],
+   "4": [
+    "black tentacles",
+    "black tentacles",
+    "dimension door",
+    "greater invisibility",
+    "resilient sphere",
+    "stoneskin",
+    "solid fog",
+    "persistent web",
+    "dimensional anchor"
+   ],
+   "5": [
+    "wall of stone",
+    "wall of force",
+    "teleport",
+    "overland flight",
+    "quickened glitterdust",
+    "baleful polymorph",
+    "dismissal",
+    "telekinesis"
+   ],
+   "6": [
+    "acid fog",
+    "mislead",
+    "disintegrate",
+    "greater dispel magic",
+    "true seeing",
+    "wall of iron",
+    "quickened web",
+    "forceful hand"
+   ],
+   "7": [
+    "greater teleport",
+    "plane shift",
+    "forcecage",
+    "reverse gravity",
+    "spell turning",
+    "prismatic spray",
+    "banishment",
+    "mage's magnificent mansion"
+   ],
+   "8": [
+    "maze",
+    "maze",
+    "incendiary cloud",
+    "dimensional lock",
+    "mind blank",
+    "polar ray",
+    "moment of prescience",
+    "prismatic wall"
+   ],
+   "9": [
+    "gate",
+    "time stop",
+    "wish",
+    "foresight",
+    "mage's disjunction",
+    "teleportation circle",
+    "prismatic sphere"
+   ]
+  },
+  "spells_per_day": {
+   "0": 4,
+   "1": 8,
+   "2": 8,
+   "3": 8,
+   "4": 8,
+   "5": 7,
+   "6": 7,
+   "7": 7,
+   "8": 7,
+   "9": 6
+  },
+  "summary": {
+   "hp_raw": 272,
+   "hp_house_rule": 282,
+   "ac": 35,
+   "touch": 22,
+   "flat_footed": 29,
+   "init": 12,
+   "fort": 21,
+   "ref": 19,
+   "will": 20,
+   "bab": "+10/+5",
+   "cmb": 10,
+   "cmd": 32,
+   "caster_level": 21,
+   "concentration": 37,
+   "dc_9th_conjuration": 37,
+   "shift_per_day": 19,
+   "dimensional_steps_ft": 600,
+   "final_scores": {
+    "Str": 10,
+    "Dex": 22,
+    "Con": 27,
+    "Int": 42,
+    "Wis": 12,
+    "Cha": 6
+   }
+  },
+  "rulings": [
+   "Custom race: Vaelith is a 25 RP custom race at the monstrous power level, as the Vessa standard allows. Other tables may cap RP lower.",
+   "HOUSE RULE: 272 RAW (average rounded down); 282 HOUSE RULE (Gambit: average rounded up after 1st).",
+   "Magical Lineage: Official FAQ: it cannot lower a spell below its original level. Glitterdust stays 2nd-level or higher.",
+   "Bonded amulet crafting: The bonded amulet is enchanted as if the wizard had Craft Wondrous Item; barkskin is not on the list, so +5 DC.",
+   "Headband skills: Its skill ranks are the retroactive ranks for the Int bonus (official FAQ). The build fixes three Knowledge skills.",
+   "Contingent dimension door: Contingency's companion spell must affect you; agree the trigger and destination in advance (Ask your GM #4).",
+   "Shift: Swift action, line of sight to the space, no other creatures except familiars.",
+   "Crafting checks: Take 10 on Spellcraft (official FAQ): 39 + 10 = 49. –4 for an opposition-school requirement; +5 for each missing spell.",
+   "Crafting time: Ignored by the Vessa standard; in a campaign it is 1 day per 1,000 gp of price.",
+   "ASK YOUR GM: contingency with dimension door as the companion spell",
+   "ASK YOUR GM: crafting a tome of clear thought with your own wish (cost halved; wish's own material cost on top). The build buys it instead.",
+   "RAW: Spell Perfection allows the free metamagic only while the slot stays 9th or lower; quickened stinking cloud is 7th, so it qualifies.",
+   "RAW: the tome's +5 Int gives skill ranks only from the level it is read (20th here), not retroactively."
+  ],
+  "page": 65
+ }
+]

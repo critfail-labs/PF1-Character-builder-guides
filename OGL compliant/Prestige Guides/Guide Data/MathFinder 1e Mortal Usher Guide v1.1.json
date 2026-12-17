@@ -1,0 +1,356 @@
+{
+ "guide": "MathFinder 1e Mortal Usher Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Mortal Usher Guide (MF1)",
+ "classes": [
+  "Mortal Usher"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Mortal Talents": {
+   "rating": 5,
+   "note": "At 2nd, 4th, 6th, 8th and 10th, gain every class feature (spells included) of one more level of a class you had before entering.",
+   "page": 2,
+   "db": "Mortal Talents",
+   "ref": "classes/prestige.md:5290-5348",
+   "source": "MathFinder #144: Midwives to Death",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mortal%20Usher"
+  },
+  "feature:Reaping Strike": {
+   "rating": 4,
+   "note": "+1d6 energy damage (negative to the living, positive to undead) when you deal damage with the attack action, a single-target spell or a thrown alchemical item; +1d6 every 2 levels to +5d6.",
+   "page": 2,
+   "db": "Reaping Strike (Su)",
+   "ref": "classes/prestige.md:5290-5348",
+   "source": "MathFinder #144: Midwives to Death",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mortal%20Usher"
+  },
+  "feature:Vital Strike": {
+   "rating": 4,
+   "note": "Vital Strike at 1st and Improved Vital Strike at 6th as bonus feats; class level counts as BAB for Vital Strike feats.",
+   "page": 2,
+   "db": "Vital Strike",
+   "ref": "classes/prestige.md:5290-5348",
+   "source": "MathFinder #144: Midwives to Death",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mortal%20Usher"
+  },
+  "feature:Vanth Wings": {
+   "rating": 3,
+   "note": "At 9th, fly 60 ft. (good), cold resistance 10 + class level, +5 on Acrobatics and concentration.",
+   "page": 2,
+   "db": "Vanth Wings (Ex)",
+   "ref": "classes/prestige.md:5290-5348",
+   "source": "MathFinder #144: Midwives to Death",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mortal%20Usher"
+  },
+  "feature:Yamaraj-Feather Cloak": {
+   "rating": 3,
+   "note": "At 10th, immune to electricity and death effects, and electricity heals you.",
+   "page": 2,
+   "db": "Yamaraj-Feather Cloak (Su)",
+   "ref": "classes/prestige.md:5290-5348",
+   "source": "MathFinder #144: Midwives to Death",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mortal%20Usher"
+  },
+  "feature:Nosoi Plague Mask": {
+   "rating": 3,
+   "note": "At 3rd, a mask that gives invisibility at will, or fascinates everyone within 60 ft. (Will DC 15 + class level).",
+   "page": 2,
+   "db": "Nosoi Plague Mask (Su)",
+   "ref": "classes/prestige.md:5290-5348",
+   "source": "MathFinder #144: Midwives to Death",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mortal%20Usher"
+  },
+  "feature:Morrigna Wrappings": {
+   "rating": 2,
+   "note": "At 7th, a garment gives natural armor of half your class level and works as a whip with + class level enhancement.",
+   "page": 2,
+   "db": "Morrigna Wrappings (Su)",
+   "ref": "classes/prestige.md:5290-5348",
+   "source": "MathFinder #144: Midwives to Death",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mortal%20Usher"
+  },
+  "feeder:Inquisitor": {
+   "rating": 4,
+   "note": "Both skills fit; judgments, bane and spells keep rising at half speed; Vital Strike suits a bow or a two-handed weapon.",
+   "page": 2,
+   "db": "Inquisitor",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Inquisitor"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "Reaping strike adds to every single-target damage spell; channel keeps rising at half speed.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Wizard": {
+   "rating": 3,
+   "note": "Single-target damage spells gain reaping strike; spells rise at half speed.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Fighter": {
+   "rating": 3,
+   "note": "Vital Strike and reaping strike stack on one big hit; bonus feats keep coming.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Psychopomp's archer",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Inquisitor",
+     10
+    ],
+    [
+     "Mortal Usher",
+     10
+    ]
+   ],
+   "summary": "A human inquisitor 6 with a longbow who enters at 7th, adds reaping strike to Vital Strike shots, and keeps inquisitor features rising through mortal talents."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Psychopomp's archer",
+   "rating": 4,
+   "pitch": "A human inquisitor 6 with a longbow who enters at 7th, adds reaping strike to Vital Strike shots, and keeps inquisitor features rising through mortal talents.",
+   "online": "Online at 7th (Vital Strike, reaping strike 1d6); plague mask at 9th; Improved Vital Strike at 12th; wings at 15th; death immunity at 16th.",
+   "round": "Move and Vital Strike with the bow for reaping strike damage; stand and full attack when you can; turn invisible with the mask to reposition.",
+   "tags": [
+    "ranged",
+    "casting"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16 (14 + 2), Dex 14, Con 14, Int 10, Wis 16, Cha 10."
+    },
+    {
+     "what": "Classes",
+     "text": "Inquisitor 6, Mortal Usher 10, inquisitor 4."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any neutral."
+    }
+   ],
+   "multiclass": "Inquisitor to 6, all ten usher levels, then inquisitor.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Inquisitor 1: Point-Blank Shot, Precise Shot (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Inquisitor 3: Weapon Focus (longbow); Coordinated Shot (bonus) from teamwork feat."
+    },
+    {
+     "lvl": 5,
+     "text": "Inquisitor 5: Deadly Aim."
+    },
+    {
+     "lvl": 6,
+     "text": "Inquisitor 6: Paired Opportunists (bonus) from teamwork feat. 6 ranks each in Knowledge (planes) and (religion)."
+    },
+    {
+     "lvl": 7,
+     "text": "Mortal Usher 1: Improved Initiative; Vital Strike (bonus); reaping strike 1d6."
+    },
+    {
+     "lvl": 8,
+     "text": "Mortal Usher 2: mortal talents (inquisitor 7 features)."
+    },
+    {
+     "lvl": 9,
+     "text": "Mortal Usher 3: Toughness. Nosoi plague mask, reaping strike 2d6."
+    },
+    {
+     "lvl": 11,
+     "text": "Mortal Usher 5: Iron Will. Reaping strike 3d6."
+    },
+    {
+     "lvl": 12,
+     "text": "Mortal Usher 6: Improved Vital Strike (bonus); Target of Opportunity (bonus) from teamwork feat; mortal talents (inquisitor 9 features)."
+    },
+    {
+     "lvl": 13,
+     "text": "Mortal Usher 7: Improved Critical (longbow). Morrigna wrappings, reaping strike 4d6."
+    },
+    {
+     "lvl": 15,
+     "text": "Mortal Usher 9: Clustered Shots. Vanth wings, reaping strike 5d6."
+    },
+    {
+     "lvl": 16,
+     "text": "Mortal Usher 10: mortal talents (inquisitor 11 features), yamaraj-feather cloak."
+    },
+    {
+     "lvl": 17,
+     "text": "Inquisitor 7: Lightning Reflexes; Enfilading Fire (bonus) from teamwork feat (inquisitor 12 features)."
+    },
+    {
+     "lvl": 19,
+     "text": "Inquisitor 9: Great Fortitude."
+    },
+    {
+     "lvl": 20,
+     "text": "Inquisitor 10: Shake It Off (bonus) from teamwork feat (inquisitor 15 features)."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 composite longbow (Str 16)",
+     "why": "Vital Strike dice and Strength damage."
+    },
+    {
+     "item": "Headband of inspired wisdom",
+     "why": "Spells and judgments."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Half your class progress is lost across ten levels.",
+    "Reaping strike does nothing to constructs.",
+    "The plague mask and calm aura can catch allies."
+   ],
+   "eitr": "Under EitR, Deadly Aim is removed (Risky Strike covers ranged attacks), Point-Blank Shot needs Precise Shot (both are taken at 1st), and Weapon Focus and Improved Critical cover all bows.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Inquisitor",
+     10
+    ],
+    [
+     "Mortal Usher",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "The psychopomp or the deed",
+   "text": "Entry needs a psychopomp friend or a great deed for the natural order of life and death. Agree with your GM what qualifies in your campaign.",
+   "entries": [
+    "Psychopomp's archer"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Mortal talents and the levels after",
+   "text": "Mortal talents give the features of extra class levels. Agree with your GM how later levels of the same class count; this guide assumes the sample's inquisitor 7 to 10 give the features of inquisitor 12 to 15.",
+   "entries": [
+    "Psychopomp's archer"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Psychopomp's archer"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Psychopomp's archer"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 7,
+   "qualifies_at": 6,
+   "levels": 10,
+   "routes": {
+    "Inquisitor 6": 7,
+    "Cleric 6": 7,
+    "Wizard 6": 7,
+    "Fighter 6": 7
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_mortal_usher/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (fourth rules pass: sample build names the inquisitor teamwork feats from mortal talents and the later inquisitor levels)"
+ }
+}

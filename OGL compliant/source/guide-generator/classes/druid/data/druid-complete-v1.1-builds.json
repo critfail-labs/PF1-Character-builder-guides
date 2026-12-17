@@ -1,0 +1,1430 @@
+[
+ {
+  "name": "Build A: Human storm-and-summons controller with a tiger",
+  "level": 12,
+  "standard": "General: 20-point buy, Core races, Core Rulebook wealth (108,000 gp), full price",
+  "classes": [
+   [
+    "Druid",
+    12
+   ]
+  ],
+  "alignment": "N",
+  "size": "Medium",
+  "nature_bond": {
+   "choice": "Animal companion",
+   "companion": "Tiger",
+   "type": "Cat, Big (Lion, Tiger)",
+   "form": "tiger",
+   "hd": 10
+  },
+  "point_buy": {
+   "Str": 11,
+   "Dex": 14,
+   "Con": 14,
+   "Int": 8,
+   "Wis": 17,
+   "Cha": 8
+  },
+  "ability_increases": {
+   "4": "Wis",
+   "8": "Wis",
+   "12": "Wis"
+  },
+  "race": {
+   "name": "Human",
+   "racial": "+2 Wis",
+   "bonus_feat": "Augment Summoning"
+  },
+  "traits": [
+   "Reactionary",
+   "Indomitable Faith"
+  ],
+  "favored_class_bonus": "+1 hit point each level",
+  "levels": [
+   {
+    "lvl": 1,
+    "feats": [
+     "Spell Focus (conjuration)",
+     "Augment Summoning"
+    ],
+    "feat_slots": {
+     "Spell Focus (conjuration)": "1st level; human bonus feat",
+     "Augment Summoning": "1st level; human bonus feat"
+    },
+    "features": [
+     "Nature bond",
+     "orisons",
+     "spontaneous casting",
+     "nature sense",
+     "wild empathy"
+    ]
+   },
+   {
+    "lvl": 2,
+    "features": [
+     "Woodland stride"
+    ]
+   },
+   {
+    "lvl": 3,
+    "feats": [
+     "Improved Initiative"
+    ],
+    "feat_slots": {
+     "Improved Initiative": "3rd level"
+    },
+    "features": [
+     "Trackless step"
+    ]
+   },
+   {
+    "lvl": 4,
+    "features": [
+     "Resist nature's lure",
+     "wild shape 1/day; Wis +1"
+    ]
+   },
+   {
+    "lvl": 5,
+    "feats": [
+     "Natural Spell"
+    ],
+    "feat_slots": {
+     "Natural Spell": "5th level"
+    },
+    "features": []
+   },
+   {
+    "lvl": 6,
+    "features": [
+     "Wild shape 2/day"
+    ]
+   },
+   {
+    "lvl": 7,
+    "feats": [
+     "Superior Summoning"
+    ],
+    "feat_slots": {
+     "Superior Summoning": "7th level"
+    },
+    "features": [
+     "Companion becomes Large"
+    ]
+   },
+   {
+    "lvl": 8,
+    "features": [
+     "Wild shape 3/day; Wis +1"
+    ]
+   },
+   {
+    "lvl": 9,
+    "feats": [
+     "Quicken Spell"
+    ],
+    "feat_slots": {
+     "Quicken Spell": "9th level"
+    },
+    "features": [
+     "Venom immunity"
+    ]
+   },
+   {
+    "lvl": 10,
+    "features": [
+     "Wild shape 4/day"
+    ]
+   },
+   {
+    "lvl": 11,
+    "feats": [
+     "Extend Spell"
+    ],
+    "feat_slots": {
+     "Extend Spell": "11th level"
+    },
+    "features": []
+   },
+   {
+    "lvl": 12,
+    "features": [
+     "Wild shape 5/day; Wis +1"
+    ]
+   }
+  ],
+  "skills": {
+   "Perception": 12,
+   "Knowledge (nature)": 12,
+   "Spellcraft": 12,
+   "Fly": 6,
+   "Handle Animal": 6
+  },
+  "gear": [
+   {
+    "item": "Headband of Inspired Wisdom +4",
+    "market": 16000,
+    "paid": 16000,
+    "how": "bought"
+   },
+   {
+    "item": "Cloak of Resistance +4",
+    "market": 16000,
+    "paid": 16000,
+    "how": "bought"
+   },
+   {
+    "item": "Pearl of Power (4th)",
+    "market": 16000,
+    "paid": 16000,
+    "how": "bought"
+   },
+   {
+    "item": "Belt of Physical Might +2 (Dex, Con)",
+    "market": 10000,
+    "paid": 10000,
+    "how": "bought"
+   },
+   {
+    "item": "Pearl of Power (3rd)",
+    "market": 9000,
+    "paid": 9000,
+    "how": "bought"
+   },
+   {
+    "item": "Ring of Protection +2",
+    "market": 8000,
+    "paid": 8000,
+    "how": "bought"
+   },
+   {
+    "item": "Boots of Striding and Springing",
+    "market": 5500,
+    "paid": 5500,
+    "how": "bought"
+   },
+   {
+    "item": "+2 leather armor",
+    "market": 4160,
+    "paid": 4160,
+    "how": "bought"
+   },
+   {
+    "item": "Pearl of Power (2nd)",
+    "market": 4000,
+    "paid": 4000,
+    "how": "bought"
+   },
+   {
+    "item": "Cloak of Resistance +2 (for the tiger)",
+    "market": 4000,
+    "paid": 4000,
+    "how": "bought"
+   },
+   {
+    "item": "Druid's Vestment",
+    "market": 3750,
+    "paid": 3750,
+    "how": "bought"
+   },
+   {
+    "item": "Rod of Metamagic, Extend (lesser)",
+    "market": 3000,
+    "paid": 3000,
+    "how": "bought"
+   },
+   {
+    "item": "Amulet of Natural Armor +1",
+    "market": 2000,
+    "paid": 2000,
+    "how": "bought"
+   },
+   {
+    "item": "Handy Haversack",
+    "market": 2000,
+    "paid": 2000,
+    "how": "bought"
+   },
+   {
+    "item": "Pearl of Power (1st) ×2",
+    "market": 2000,
+    "paid": 2000,
+    "how": "bought"
+   },
+   {
+    "item": "Wand of cure light wounds",
+    "market": 750,
+    "paid": 750,
+    "how": "bought"
+   },
+   {
+    "item": "Consumables (potions, scrolls, diamond dust)",
+    "market": 1840,
+    "paid": 1840,
+    "how": "bought"
+   }
+  ],
+  "gear_totals": {
+   "market": 108000,
+   "paid": 108000,
+   "unspent": 0
+  },
+  "spells_prepared": {
+   "0": [
+    "Guidance",
+    "Detect Magic",
+    "Stabilize",
+    "Create Water"
+   ],
+   "1": [
+    "Entangle",
+    "Entangle",
+    "Obscuring Mist",
+    "Faerie Fire",
+    "Feather Step",
+    "Cure Light Wounds"
+   ],
+   "2": [
+    "Barkskin",
+    "Barkskin",
+    "Resist Energy",
+    "Restoration, Lesser",
+    "Stone Call",
+    "Flaming Sphere"
+   ],
+   "3": [
+    "Sleet Storm",
+    "Sleet Storm",
+    "Magic Fang, Greater",
+    "Spike Growth",
+    "Call Lightning",
+    "Protection from Energy"
+   ],
+   "4": [
+    "Ice Storm",
+    "Dispel Magic",
+    "Spike Stones",
+    "Freedom of Movement",
+    "Flame Strike"
+   ],
+   "5": [
+    "Baleful Polymorph",
+    "Baleful Polymorph",
+    "Wall of Thorns",
+    "Stoneskin"
+   ],
+   "6": [
+    "Wall of Stone",
+    "Wall of Stone",
+    "Dispel Magic, Greater"
+   ]
+  },
+  "companion": {
+   "name": "Tiger",
+   "creature": "Cat, Big (Lion, Tiger)",
+   "hd": 10,
+   "size": "Large",
+   "feats": [
+    "Power Attack",
+    "Improved Natural Attack (bite)",
+    "Toughness",
+    "Iron Will",
+    "Improved Initiative",
+    "Multiattack (bonus)"
+   ],
+   "eitr_feats": [
+    "Dodge",
+    "Improved Natural Attack (bite)",
+    "Toughness",
+    "Iron Will",
+    "Improved Initiative",
+    "Multiattack (bonus)"
+   ],
+   "gear": [
+    "Cloak of Resistance +2"
+   ],
+   "hp": 85,
+   "ac": 24
+  },
+  "summary": {
+   "hp": 111,
+   "ac": 20,
+   "touch": 15,
+   "flat_footed": 17,
+   "init": 9,
+   "fort": 15,
+   "ref": 11,
+   "will": 21,
+   "bab": "+9/+4",
+   "cmb": 9,
+   "cmd": 24
+  },
+  "eitr": {
+   "druid": "No change",
+   "companion": "THIRD-PARTY. Under EitR the tiger swaps Power Attack for Dodge (AC 25, +5 more against attacks of opportunity from moving) and still takes the same −2/+4 through Risky Strike. Every other number is the same."
+  },
+  "rulings": [
+   "ASK YOUR GM: Hit points use the fixed rate: maximum at 1st, 5 a level after. The tiger uses 4.5 per Hit Die rounded down.",
+   "ASK YOUR GM: The tiger's cloak assumes a big cat has a shoulders slot.",
+   "ASK YOUR GM: Greater magic fang uses the +3 on the bite option.",
+   "RULE: All gear is bought at full market price; no crafting feats are assumed."
+  ]
+ },
+ {
+  "name": "Build A at 20th level: Human storm-and-summons controller with a tiger",
+  "level": 20,
+  "standard": "General: 20-point buy, Core races, Core Rulebook wealth (880,000 gp), full price",
+  "based_on": "Build A: Human storm-and-summons controller with a tiger",
+  "classes": [
+   [
+    "Druid",
+    20
+   ]
+  ],
+  "alignment": "N",
+  "size": "Medium",
+  "nature_bond": {
+   "choice": "Animal companion",
+   "companion": "Tiger",
+   "type": "Cat, Big (Lion, Tiger)",
+   "form": "tiger",
+   "hd": 16
+  },
+  "point_buy": {
+   "Str": 11,
+   "Dex": 14,
+   "Con": 14,
+   "Int": 8,
+   "Wis": 17,
+   "Cha": 8
+  },
+  "ability_increases": {
+   "4": "Wis",
+   "8": "Wis",
+   "12": "Wis",
+   "16": "Wis",
+   "20": "Wis"
+  },
+  "inherent_bonuses": {
+   "Wis": 5
+  },
+  "race": {
+   "name": "Human",
+   "racial": "+2 Wis",
+   "bonus_feat": "Augment Summoning"
+  },
+  "traits": [
+   "Reactionary",
+   "Indomitable Faith"
+  ],
+  "favored_class_bonus": "+1 hit point each level",
+  "levels": [
+   {
+    "lvl": 1,
+    "feats": [
+     "Spell Focus (conjuration)",
+     "Augment Summoning"
+    ],
+    "feat_slots": {
+     "Spell Focus (conjuration)": "1st level; human bonus feat",
+     "Augment Summoning": "1st level; human bonus feat"
+    },
+    "features": [
+     "Nature bond",
+     "orisons",
+     "spontaneous casting",
+     "nature sense",
+     "wild empathy"
+    ]
+   },
+   {
+    "lvl": 2,
+    "features": [
+     "Woodland stride"
+    ]
+   },
+   {
+    "lvl": 3,
+    "feats": [
+     "Improved Initiative"
+    ],
+    "feat_slots": {
+     "Improved Initiative": "3rd level"
+    },
+    "features": [
+     "Trackless step"
+    ]
+   },
+   {
+    "lvl": 4,
+    "features": [
+     "Resist nature's lure",
+     "wild shape 1/day; Wis +1"
+    ]
+   },
+   {
+    "lvl": 5,
+    "feats": [
+     "Natural Spell"
+    ],
+    "feat_slots": {
+     "Natural Spell": "5th level"
+    },
+    "features": []
+   },
+   {
+    "lvl": 6,
+    "features": [
+     "Wild shape 2/day"
+    ]
+   },
+   {
+    "lvl": 7,
+    "feats": [
+     "Superior Summoning"
+    ],
+    "feat_slots": {
+     "Superior Summoning": "7th level"
+    },
+    "features": [
+     "Companion becomes Large"
+    ]
+   },
+   {
+    "lvl": 8,
+    "features": [
+     "Wild shape 3/day; Wis +1"
+    ]
+   },
+   {
+    "lvl": 9,
+    "feats": [
+     "Quicken Spell"
+    ],
+    "feat_slots": {
+     "Quicken Spell": "9th level"
+    },
+    "features": [
+     "Venom immunity"
+    ]
+   },
+   {
+    "lvl": 10,
+    "features": [
+     "Wild shape 4/day"
+    ]
+   },
+   {
+    "lvl": 11,
+    "feats": [
+     "Extend Spell"
+    ],
+    "feat_slots": {
+     "Extend Spell": "11th level"
+    },
+    "features": []
+   },
+   {
+    "lvl": 12,
+    "features": [
+     "Wild shape 5/day; Wis +1"
+    ]
+   },
+   {
+    "lvl": 13,
+    "feats": [
+     "Spell Penetration"
+    ],
+    "feat_slots": {
+     "Spell Penetration": "13th level"
+    },
+    "features": [
+     "A thousand faces"
+    ]
+   },
+   {
+    "lvl": 14,
+    "features": [
+     "Wild shape 6/day"
+    ]
+   },
+   {
+    "lvl": 15,
+    "feats": [
+     "Greater Spell Penetration"
+    ],
+    "feat_slots": {
+     "Greater Spell Penetration": "15th level"
+    },
+    "features": [
+     "Timeless body"
+    ]
+   },
+   {
+    "lvl": 16,
+    "features": [
+     "Wild shape 7/day; Wis +1"
+    ]
+   },
+   {
+    "lvl": 17,
+    "feats": [
+     "Persistent Spell"
+    ],
+    "feat_slots": {
+     "Persistent Spell": "17th level"
+    },
+    "features": []
+   },
+   {
+    "lvl": 18,
+    "features": [
+     "Wild shape 8/day"
+    ]
+   },
+   {
+    "lvl": 19,
+    "feats": [
+     "Selective Spell"
+    ],
+    "feat_slots": {
+     "Selective Spell": "19th level"
+    },
+    "features": []
+   },
+   {
+    "lvl": 20,
+    "features": [
+     "Wild shape at will; Wis +1"
+    ]
+   }
+  ],
+  "skills": {
+   "Perception": 20,
+   "Knowledge (nature)": 20,
+   "Spellcraft": 20,
+   "Fly": 10,
+   "Handle Animal": 10
+  },
+  "gear": [
+   {
+    "item": "Tome of Understanding +5 (read)",
+    "market": 137500,
+    "paid": 137500,
+    "how": "bought",
+    "note": "+5 inherent Wis."
+   },
+   {
+    "item": "Belt of Physical Might +6 (Dex, Con)",
+    "market": 90000,
+    "paid": 90000,
+    "how": "bought"
+   },
+   {
+    "item": "Pearl of Power (9th)",
+    "market": 81000,
+    "paid": 81000,
+    "how": "bought"
+   },
+   {
+    "item": "Pearl of Power (8th)",
+    "market": 64000,
+    "paid": 64000,
+    "how": "bought"
+   },
+   {
+    "item": "Ring of Protection +5",
+    "market": 50000,
+    "paid": 50000,
+    "how": "bought"
+   },
+   {
+    "item": "Amulet of Natural Armor +5 (for the tiger)",
+    "market": 50000,
+    "paid": 50000,
+    "how": "bought",
+    "note": "Barkskin goes on the druid; the tiger wears the amulet (they do not stack)."
+   },
+   {
+    "item": "Ring of Freedom of Movement",
+    "market": 40000,
+    "paid": 40000,
+    "how": "bought"
+   },
+   {
+    "item": "Headband of Inspired Wisdom +6",
+    "market": 36000,
+    "paid": 36000,
+    "how": "bought"
+   },
+   {
+    "item": "Pearl of Power (6th)",
+    "market": 36000,
+    "paid": 36000,
+    "how": "bought"
+   },
+   {
+    "item": "Orange Prism Ioun Stone",
+    "market": 30000,
+    "paid": 30000,
+    "how": "bought",
+    "note": "+1 caster level."
+   },
+   {
+    "item": "+5 leather armor",
+    "market": 25160,
+    "paid": 25160,
+    "how": "bought",
+    "note": "Leather 10 + masterwork 150 + +5 armor 25,000."
+   },
+   {
+    "item": "Cloak of Resistance +5",
+    "market": 25000,
+    "paid": 25000,
+    "how": "bought"
+   },
+   {
+    "item": "Cloak of Resistance +5 (for the tiger)",
+    "market": 25000,
+    "paid": 25000,
+    "how": "bought"
+   },
+   {
+    "item": "Pearl of Power (5th)",
+    "market": 25000,
+    "paid": 25000,
+    "how": "bought"
+   },
+   {
+    "item": "Pearl of Power (4th)",
+    "market": 16000,
+    "paid": 16000,
+    "how": "bought"
+   },
+   {
+    "item": "Boots of Speed",
+    "market": 12000,
+    "paid": 12000,
+    "how": "bought",
+    "note": "Haste is not a druid spell; 10 rounds a day."
+   },
+   {
+    "item": "Rod of Metamagic, Extend",
+    "market": 11000,
+    "paid": 11000,
+    "how": "bought",
+    "note": "Up to 6th level, 3/day."
+   },
+   {
+    "item": "Pearl of Power (3rd)",
+    "market": 9000,
+    "paid": 9000,
+    "how": "bought"
+   },
+   {
+    "item": "Dusty Rose Prism Ioun Stone",
+    "market": 5000,
+    "paid": 5000,
+    "how": "bought",
+    "note": "+1 insight AC."
+   },
+   {
+    "item": "Pearl of Power (2nd)",
+    "market": 4000,
+    "paid": 4000,
+    "how": "bought"
+   },
+   {
+    "item": "Druid's Vestment",
+    "market": 3750,
+    "paid": 3750,
+    "how": "bought"
+   },
+   {
+    "item": "Rod of Metamagic, Extend (lesser)",
+    "market": 3000,
+    "paid": 3000,
+    "how": "bought"
+   },
+   {
+    "item": "Eyes of the Eagle",
+    "market": 2500,
+    "paid": 2500,
+    "how": "bought",
+    "note": "+5 Perception."
+   },
+   {
+    "item": "Handy Haversack",
+    "market": 2000,
+    "paid": 2000,
+    "how": "bought"
+   },
+   {
+    "item": "Pearl of Power (1st) ×2",
+    "market": 2000,
+    "paid": 2000,
+    "how": "bought"
+   },
+   {
+    "item": "Wand of cure light wounds",
+    "market": 750,
+    "paid": 750,
+    "how": "bought"
+   },
+   {
+    "item": "Consumables (scrolls, potions, diamond dust)",
+    "market": 94340,
+    "paid": 94340,
+    "how": "bought",
+    "note": "Stoneskin needs 250 gp of diamond dust per casting."
+   }
+  ],
+  "gear_totals": {
+   "market": 880000,
+   "paid": 880000,
+   "unspent": 0,
+   "budget": 880000
+  },
+  "spells_prepared": {
+   "0": [
+    "Guidance",
+    "Detect Magic",
+    "Stabilize",
+    "Create Water"
+   ],
+   "1": [
+    "Entangle",
+    "Entangle",
+    "Obscuring Mist",
+    "Faerie Fire",
+    "Feather Step",
+    "Cure Light Wounds",
+    "Longstrider"
+   ],
+   "2": [
+    "Barkskin",
+    "Barkskin",
+    "Resist Energy",
+    "Restoration, Lesser",
+    "Stone Call",
+    "Flaming Sphere",
+    "Fog Cloud"
+   ],
+   "3": [
+    "Sleet Storm",
+    "Sleet Storm",
+    "Magic Fang, Greater",
+    "Spike Growth",
+    "Call Lightning",
+    "Protection from Energy",
+    "Neutralize Poison"
+   ],
+   "4": [
+    "Ice Storm",
+    "Ice Storm",
+    "Dispel Magic",
+    "Spike Stones",
+    "Flame Strike",
+    "Air Walk",
+    "Rusting Grasp"
+   ],
+   "5": [
+    "Baleful Polymorph",
+    "Baleful Polymorph",
+    "Wall of Thorns",
+    "Stoneskin",
+    "Call Lightning Storm",
+    "Death Ward"
+   ],
+   "6": [
+    "Wall of Stone",
+    "Wall of Stone",
+    "Dispel Magic, Greater",
+    "Fire Seeds",
+    "Antilife Shell",
+    "Transport via Plants"
+   ],
+   "7": [
+    "Fire Storm",
+    "Fire Storm",
+    "Sunbeam",
+    "Heal",
+    "Creeping Doom",
+    "Changestaff"
+   ],
+   "8": [
+    "Whirlwind",
+    "Whirlwind",
+    "Sunburst",
+    "Earthquake",
+    "Finger of Death",
+    "Reverse Gravity"
+   ],
+   "9": [
+    "Storm of Vengeance",
+    "Foresight",
+    "Elemental Swarm",
+    "Shambler",
+    "Cure Critical Wounds, Mass"
+   ]
+  },
+  "spells_per_day": {
+   "0": 4,
+   "1": 7,
+   "2": 7,
+   "3": 7,
+   "4": 7,
+   "5": 6,
+   "6": 6,
+   "7": 6,
+   "8": 6,
+   "9": 5
+  },
+  "companion": {
+   "name": "Tiger",
+   "creature": "Cat, Big (Lion, Tiger)",
+   "hd": 16,
+   "size": "Large",
+   "abilities": {
+    "Str": 31,
+    "Dex": 21,
+    "Con": 17,
+    "Int": 2,
+    "Wis": 15,
+    "Cha": 10
+   },
+   "feats": [
+    "Power Attack",
+    "Improved Natural Attack (bite)",
+    "Toughness",
+    "Iron Will",
+    "Improved Initiative",
+    "Multiattack (bonus)",
+    "Weapon Focus (bite)",
+    "Improved Natural Armor",
+    "Improved Natural Armor"
+   ],
+   "eitr_feats": [
+    "Dodge",
+    "Improved Natural Attack (bite)",
+    "Toughness",
+    "Iron Will",
+    "Improved Initiative",
+    "Multiattack (bonus)",
+    "Weapon Focus (bite)",
+    "Improved Natural Armor",
+    "Improved Natural Armor"
+   ],
+   "gear": [
+    "Cloak of Resistance +5",
+    "Amulet of Natural Armor +5"
+   ],
+   "hp": 136,
+   "ac": 36,
+   "touch": 14,
+   "flat_footed": 31,
+   "fort": 18,
+   "ref": 20,
+   "will": 14,
+   "bite": "+27 (2d6+15)",
+   "claws": "2 × +21 (1d6+10)",
+   "cmb": 23,
+   "cmd": 38
+  },
+  "summary": {
+   "hp": 223,
+   "ac": 28,
+   "touch": 21,
+   "flat_footed": 23,
+   "ac_with_barkskin": 33,
+   "init": 11,
+   "fort": 22,
+   "ref": 16,
+   "will": 30,
+   "bab": "+15/+10/+5",
+   "cmb": 15,
+   "cmd": 36,
+   "caster_level": 21,
+   "concentration": 33,
+   "spell_dc_base": 22,
+   "final_scores": {
+    "Str": 11,
+    "Dex": 20,
+    "Con": 20,
+    "Int": 8,
+    "Wis": 35,
+    "Cha": 8
+   }
+  },
+  "eitr": {
+   "druid": "No change",
+   "companion": "THIRD-PARTY. Under EitR the tiger swaps Power Attack for Dodge (+1 AC, and Mobility is folded in) and still takes the same −4/+8 through Risky Strike. Every other number is the same."
+  },
+  "rulings": [
+   "ASK YOUR GM: Hit points use the fixed rate: maximum at 1st, 5 a level after. The tiger uses 4.5 per Hit Die rounded down.",
+   "ASK YOUR GM: The tiger's cloak and amulet assume a big cat has shoulders and neck slots.",
+   "ASK YOUR GM: Greater magic fang uses the +3 on the bite option.",
+   "RULE: All gear is bought at full market price; no crafting feats are assumed.",
+   "ASK YOUR GM: the tiger wears an amulet of natural armor; big cats use the quadruped body type.",
+   "RAW: barkskin and an amulet of natural armor are both enhancement bonuses to natural armor and do not stack, so barkskin goes on the druid.",
+   "RAW: inherent bonus +5 (tome of understanding) is the maximum; it stacks with the headband's enhancement bonus."
+  ]
+ },
+ {
+  "name": "Build B: Half-orc wild shape brawler",
+  "level": 12,
+  "standard": "General: 20-point buy, Core races, Core Rulebook wealth (108,000 gp), full price",
+  "classes": [
+   [
+    "Druid",
+    12
+   ]
+  ],
+  "summary_only": true,
+  "race": {
+   "name": "Half-Orc",
+   "racial": "+2 Wis"
+  },
+  "point_buy": {
+   "Str": 16,
+   "Dex": 12,
+   "Con": 14,
+   "Int": 10,
+   "Wis": 15,
+   "Cha": 7
+  },
+  "ability_increases": {
+   "4": "Wis",
+   "8": "Wis",
+   "12": "Str"
+  },
+  "nature_bond": {
+   "choice": "Domain",
+   "domain": "Plains Domain"
+  },
+  "levels": [
+   {
+    "lvl": 1,
+    "class": "Druid",
+    "feats": [
+     "Improved Initiative"
+    ],
+    "eitr_feats": [
+     "Improved Initiative"
+    ]
+   },
+   {
+    "lvl": 3,
+    "class": "Druid",
+    "feats": [
+     "Power Attack"
+    ],
+    "eitr_feats": [
+     "Powerful Maneuvers"
+    ]
+   },
+   {
+    "lvl": 5,
+    "class": "Druid",
+    "feats": [
+     "Natural Spell"
+    ],
+    "eitr_feats": [
+     "Natural Spell"
+    ]
+   },
+   {
+    "lvl": 7,
+    "class": "Druid",
+    "feats": [
+     "Planar Wild Shape"
+    ],
+    "eitr_feats": [
+     "Planar Wild Shape"
+    ]
+   },
+   {
+    "lvl": 9,
+    "class": "Druid",
+    "feats": [
+     "Powerful Shape"
+    ],
+    "eitr_feats": [
+     "Powerful Shape"
+    ]
+   },
+   {
+    "lvl": 11,
+    "class": "Druid",
+    "feats": [
+     "Mutated Shape"
+    ],
+    "eitr_feats": [
+     "Mutated Shape"
+    ]
+   }
+  ],
+  "gear": [
+   {
+    "item": "Belt of Physical Might +4 (Str, Con)",
+    "market": 40000,
+    "paid": 40000,
+    "how": "bought"
+   },
+   {
+    "item": "+1 wild hide armor",
+    "market": 16165,
+    "paid": 16165,
+    "how": "bought"
+   },
+   {
+    "item": "Amulet of Mighty Fists +2",
+    "market": 16000,
+    "paid": 16000,
+    "how": "bought"
+   },
+   {
+    "item": "Cloak of Resistance +3",
+    "market": 9000,
+    "paid": 9000,
+    "how": "bought"
+   },
+   {
+    "item": "Ring of Protection +2",
+    "market": 8000,
+    "paid": 8000,
+    "how": "bought"
+   },
+   {
+    "item": "Headband of Inspired Wisdom +2",
+    "market": 4000,
+    "paid": 4000,
+    "how": "bought"
+   },
+   {
+    "item": "Pearl of Power (2nd)",
+    "market": 4000,
+    "paid": 4000,
+    "how": "bought"
+   },
+   {
+    "item": "Druid's Vestment",
+    "market": 3750,
+    "paid": 3750,
+    "how": "bought"
+   },
+   {
+    "item": "Handy Haversack",
+    "market": 2000,
+    "paid": 2000,
+    "how": "bought"
+   },
+   {
+    "item": "Pearl of Power (1st) ×2",
+    "market": 2000,
+    "paid": 2000,
+    "how": "bought"
+   },
+   {
+    "item": "Wand of cure light wounds",
+    "market": 750,
+    "paid": 750,
+    "how": "bought"
+   },
+   {
+    "item": "Consumables",
+    "market": 2335,
+    "paid": 2335,
+    "how": "bought"
+   }
+  ],
+  "gear_totals": {
+   "market": 108000,
+   "paid": 108000,
+   "unspent": 0
+  },
+  "eitr": "THIRD-PARTY. Under EitR, take Powerful Maneuvers at 3rd instead of Power Attack: you still get the same −/+ damage trade from Risky Strike, and now bull rush, overrun and hamstring from a Huge form don't provoke. Natural attacks are always finesse, so a Dex form can hit with Dex. Hamstring a fleeing foe instead of chasing it."
+ },
+ {
+  "name": "Build B at 20th level: Half-orc wild shape brawler",
+  "level": 20,
+  "standard": "General: 20-point buy, Core races, Core Rulebook wealth (880,000 gp), full price",
+  "based_on": "Build B: Half-orc wild shape brawler",
+  "classes": [
+   [
+    "Druid",
+    20
+   ]
+  ],
+  "summary_only": true,
+  "race": {
+   "name": "Half-Orc",
+   "racial": "+2 Wis"
+  },
+  "point_buy": {
+   "Str": 16,
+   "Dex": 12,
+   "Con": 14,
+   "Int": 10,
+   "Wis": 15,
+   "Cha": 7
+  },
+  "ability_increases": {
+   "4": "Wis",
+   "8": "Wis",
+   "12": "Str",
+   "16": "Str",
+   "20": "Str"
+  },
+  "inherent_bonuses": {
+   "Str": 5,
+   "Wis": 4,
+   "Con": 3
+  },
+  "nature_bond": {
+   "choice": "Domain",
+   "domain": "Plains Domain"
+  },
+  "levels": [
+   {
+    "lvl": 1,
+    "class": "Druid",
+    "feats": [
+     "Improved Initiative"
+    ],
+    "eitr_feats": [
+     "Improved Initiative"
+    ]
+   },
+   {
+    "lvl": 3,
+    "class": "Druid",
+    "feats": [
+     "Power Attack"
+    ],
+    "eitr_feats": [
+     "Powerful Maneuvers"
+    ]
+   },
+   {
+    "lvl": 5,
+    "class": "Druid",
+    "feats": [
+     "Natural Spell"
+    ],
+    "eitr_feats": [
+     "Natural Spell"
+    ]
+   },
+   {
+    "lvl": 7,
+    "class": "Druid",
+    "feats": [
+     "Planar Wild Shape"
+    ],
+    "eitr_feats": [
+     "Planar Wild Shape"
+    ]
+   },
+   {
+    "lvl": 9,
+    "class": "Druid",
+    "feats": [
+     "Powerful Shape"
+    ],
+    "eitr_feats": [
+     "Powerful Shape"
+    ]
+   },
+   {
+    "lvl": 11,
+    "class": "Druid",
+    "feats": [
+     "Mutated Shape"
+    ],
+    "eitr_feats": [
+     "Mutated Shape"
+    ]
+   },
+   {
+    "lvl": 13,
+    "class": "Druid",
+    "feats": [
+     "Lunge"
+    ],
+    "eitr_feats": [
+     "Scorpion Stance"
+    ]
+   },
+   {
+    "lvl": 15,
+    "class": "Druid",
+    "feats": [
+     "Quicken Spell"
+    ],
+    "eitr_feats": [
+     "Quicken Spell"
+    ]
+   },
+   {
+    "lvl": 17,
+    "class": "Druid",
+    "feats": [
+     "Combat Reflexes"
+    ],
+    "eitr_feats": [
+     "Combat Reflexes"
+    ]
+   },
+   {
+    "lvl": 19,
+    "class": "Druid",
+    "feats": [
+     "Improved Natural Attack (bite)"
+    ],
+    "eitr_feats": [
+     "Lunge"
+    ]
+   }
+  ],
+  "gear": [
+   {
+    "item": "Manual of Gainful Exercise +5 (read)",
+    "market": 137500,
+    "paid": 137500,
+    "how": "bought",
+    "note": "+5 inherent Str."
+   },
+   {
+    "item": "Tome of Understanding +4 (read)",
+    "market": 110000,
+    "paid": 110000,
+    "how": "bought",
+    "note": "+4 inherent Wis."
+   },
+   {
+    "item": "Amulet of Mighty Fists +5",
+    "market": 100000,
+    "paid": 100000,
+    "how": "bought",
+    "note": "Keeps working in wild shape (constant bonus, melded)."
+   },
+   {
+    "item": "Belt of Physical Might +6 (Str, Con)",
+    "market": 90000,
+    "paid": 90000,
+    "how": "bought"
+   },
+   {
+    "item": "Manual of Bodily Health +3 (read)",
+    "market": 82500,
+    "paid": 82500,
+    "how": "bought",
+    "note": "+3 inherent Con."
+   },
+   {
+    "item": "+5 wild hide armor",
+    "market": 64165,
+    "paid": 64165,
+    "how": "bought",
+    "note": "Hide 15 + masterwork 150 + +8 total bonus (+5, wild +3) 64,000."
+   },
+   {
+    "item": "Ring of Protection +5",
+    "market": 50000,
+    "paid": 50000,
+    "how": "bought"
+   },
+   {
+    "item": "Pearl of Power (7th)",
+    "market": 49000,
+    "paid": 49000,
+    "how": "bought"
+   },
+   {
+    "item": "Ring of Freedom of Movement",
+    "market": 40000,
+    "paid": 40000,
+    "how": "bought",
+    "note": "Grapples and paralysis are the brawler's worst enemies."
+   },
+   {
+    "item": "Headband of Inspired Wisdom +6",
+    "market": 36000,
+    "paid": 36000,
+    "how": "bought"
+   },
+   {
+    "item": "Cloak of Resistance +5",
+    "market": 25000,
+    "paid": 25000,
+    "how": "bought"
+   },
+   {
+    "item": "Pearl of Power (5th)",
+    "market": 25000,
+    "paid": 25000,
+    "how": "bought"
+   },
+   {
+    "item": "Dusty Rose Prism Ioun Stone",
+    "market": 5000,
+    "paid": 5000,
+    "how": "bought"
+   },
+   {
+    "item": "Pearl of Power (2nd)",
+    "market": 4000,
+    "paid": 4000,
+    "how": "bought"
+   },
+   {
+    "item": "Druid's Vestment",
+    "market": 3750,
+    "paid": 3750,
+    "how": "bought"
+   },
+   {
+    "item": "Handy Haversack",
+    "market": 2000,
+    "paid": 2000,
+    "how": "bought"
+   },
+   {
+    "item": "Pearl of Power (1st) ×2",
+    "market": 2000,
+    "paid": 2000,
+    "how": "bought"
+   },
+   {
+    "item": "Wand of cure light wounds",
+    "market": 750,
+    "paid": 750,
+    "how": "bought"
+   },
+   {
+    "item": "Consumables",
+    "market": 53335,
+    "paid": 53335,
+    "how": "bought",
+    "note": "Scrolls, potions and diamond dust for stoneskin."
+   }
+  ],
+  "gear_totals": {
+   "market": 880000,
+   "paid": 880000,
+   "unspent": 0,
+   "budget": 880000
+  },
+  "final_scores": {
+   "Str": 30,
+   "Dex": 12,
+   "Con": 23,
+   "Int": 10,
+   "Wis": 29,
+   "Cha": 7
+  },
+  "eitr": "THIRD-PARTY. Same as at 12th (Powerful Maneuvers at 3rd), plus Scorpion Stance at 13th and Lunge at 19th, following the guide's EitR feat plan. Risky Strike at BAB +15: −4 attack, +8 damage per primary natural attack."
+ }
+]

@@ -1,0 +1,382 @@
+{
+ "guide": "MathFinder 1e Sleepless Detective Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Sleepless Detective Guide (MF1)",
+ "classes": [
+  "Sleepless Detective"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Canny Sleuth": {
+   "rating": 4,
+   "note": "Add Int to Perception, Sense Motive and Diplomacy to gather information, on top of the usual modifier.",
+   "page": 2,
+   "db": "Canny Sleuth (Ex)",
+   "ref": "classes/prestige.md:7883-7946",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sleepless%20Detective"
+  },
+  "feature:Pierce Deception": {
+   "rating": 4,
+   "note": "At 9th, true seeing for rounds a day equal to class level, as a free action.",
+   "page": 2,
+   "db": "Pierce Deception (Sp)",
+   "ref": "classes/prestige.md:7883-7946",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sleepless%20Detective"
+  },
+  "feature:Reconstruction": {
+   "rating": 4,
+   "note": "At 10th, once a day, after 10 minutes, see the last 24 hours around a place or item as if scrying, with arcane sight.",
+   "page": 2,
+   "db": "Reconstruction (Su)",
+   "ref": "classes/prestige.md:7883-7946",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sleepless%20Detective"
+  },
+  "feature:Discern Lies": {
+   "rating": 3,
+   "note": "At 7th, discern lies for rounds a day equal to class level, as an immediate action.",
+   "page": 2,
+   "db": "Discern Lies (Sp)",
+   "ref": "classes/prestige.md:7883-7946",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sleepless%20Detective"
+  },
+  "feature:Forensic Thaumaturgy": {
+   "rating": 3,
+   "note": "Detect magic at will; old auras last longer for you, and you can tell how old an aura is.",
+   "page": 2,
+   "db": "Forensic Thaumaturgy (Su)",
+   "ref": "classes/prestige.md:7883-7946",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sleepless%20Detective"
+  },
+  "feature:Sneak Attack": {
+   "rating": 3,
+   "note": "+1d6 at 1st, +2d6 at 4th, +3d6 at 7th, +4d6 at 10th; stacks with other sneak attack.",
+   "page": 2,
+   "db": "Sneak Attack (Ex)",
+   "ref": "classes/prestige.md:7883-7946",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sleepless%20Detective"
+  },
+  "feature:Eye for Detail": {
+   "rating": 3,
+   "note": "At 4th, an automatic Perception check for traps, hidden doors and clues within 10 ft.",
+   "page": 2,
+   "db": "Eye for Detail (Ex)",
+   "ref": "classes/prestige.md:7883-7946",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sleepless%20Detective"
+  },
+  "feature:Predictive Riposte": {
+   "rating": 3,
+   "note": "At 8th, a standard action gives +4 insight AC against one foe within 30 ft.; when it misses you in melee, an immediate-action attack with sneak attack.",
+   "page": 2,
+   "db": "Predictive Riposte (Ex)",
+   "ref": "classes/prestige.md:7883-7946",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sleepless%20Detective"
+  },
+  "feature:Hematomancy": {
+   "rating": 2,
+   "note": "At 5th, blood biography three times a day, from any body fluid or part.",
+   "page": 2,
+   "db": "Hematomancy (Sp)",
+   "ref": "classes/prestige.md:7883-7946",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sleepless%20Detective"
+  },
+  "feature:Deductive Examination": {
+   "rating": 2,
+   "note": "At 3rd, residual tracking three times a day.",
+   "page": 2,
+   "db": "Deductive Examination (Sp)",
+   "ref": "classes/prestige.md:7883-7946",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sleepless%20Detective"
+  },
+  "feature:Follow Clues": {
+   "rating": 2,
+   "note": "At 2nd, track with Perception; with it already, track at full speed without penalty.",
+   "page": 2,
+   "db": "Follow Clues (Ex)",
+   "ref": "classes/prestige.md:7883-7946",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sleepless%20Detective"
+  },
+  "feature:Thoughtful Reexamining": {
+   "rating": 2,
+   "note": "At 6th, the thoughtful reexamining advanced rogue talent; one more use a day if you already have it.",
+   "page": 2,
+   "db": "Thoughtful Reexamining (Ex)",
+   "ref": "classes/prestige.md:7883-7946",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sleepless%20Detective"
+  },
+  "feeder:Investigator": {
+   "rating": 4,
+   "note": "All skills fit, Int powers canny sleuth; inspiration and extracts stall.",
+   "page": 2,
+   "db": "Investigator",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Investigator"
+  },
+  "feeder:Rogue": {
+   "rating": 3,
+   "note": "Sneak attack stacks and all four skills fit; talents stall.",
+   "page": 2,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "feeder:Alchemist": {
+   "rating": 2,
+   "note": "Craft (alchemy) fits; bombs, extracts and discoveries stall.",
+   "page": 2,
+   "db": "Alchemist",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Alchemist"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: The sleuth",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Investigator",
+     10
+    ],
+    [
+     "Sleepless Detective",
+     10
+    ]
+   ],
+   "summary": "A human investigator 5 with a rapier who enters at 6th, takes all ten detective levels, and finishes as an investigator."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "The sleuth",
+   "rating": 3,
+   "pitch": "A human investigator 5 with a rapier who enters at 6th, takes all ten detective levels, and finishes as an investigator.",
+   "online": "Online at 6th (canny sleuth, detect magic at will); residual tracking at 8th; blood biography at 10th; discern lies at 12th; riposte at 13th; true seeing at 14th; reconstruction at 15th.",
+   "round": "Out of combat, read the scene with canny sleuth, detect magic and reconstruction; in combat, predictive riposte on the strongest foe and flank for sneak attack.",
+   "tags": [
+    "skills",
+    "utility"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 16, Con 14, Int 18 (16 + 2), Wis 12, Cha 8."
+    },
+    {
+     "what": "Classes",
+     "text": "Investigator 5, Sleepless Detective 10, investigator 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any."
+    }
+   ],
+   "multiclass": "Investigator to 5, all ten detective levels, then investigator.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Investigator 1: Alertness, Weapon Finesse (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Investigator 3: Weapon Focus (rapier)."
+    },
+    {
+     "lvl": 5,
+     "text": "Investigator 5: Dodge. 5 ranks each in Craft (alchemy), Perception and Sense Motive, 2 in Knowledge (local)."
+    },
+    {
+     "lvl": 6,
+     "text": "Detective 1: canny sleuth, forensic thaumaturgy, sneak attack +1d6."
+    },
+    {
+     "lvl": 7,
+     "text": "Detective 2: Improved Initiative. Follow clues."
+    },
+    {
+     "lvl": 8,
+     "text": "Detective 3: deductive examination."
+    },
+    {
+     "lvl": 9,
+     "text": "Detective 4: Mobility. Eye for detail, sneak attack +2d6."
+    },
+    {
+     "lvl": 10,
+     "text": "Detective 5: hematomancy."
+    },
+    {
+     "lvl": 11,
+     "text": "Detective 6: Toughness. Thoughtful reexamining."
+    },
+    {
+     "lvl": 12,
+     "text": "Detective 7: discern lies, sneak attack +3d6."
+    },
+    {
+     "lvl": 13,
+     "text": "Detective 8: Improved Critical (rapier). Predictive riposte."
+    },
+    {
+     "lvl": 14,
+     "text": "Detective 9: pierce deception."
+    },
+    {
+     "lvl": 15,
+     "text": "Detective 10: Critical Focus. Reconstruction, sneak attack +4d6."
+    },
+    {
+     "lvl": 17,
+     "text": "Investigator 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 19,
+     "text": "Investigator 9: Great Fortitude."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Canny sleuth, skills and investigator features."
+    },
+    {
+     "item": "+1 rapier",
+     "why": "Sneak attack and riposte."
+    },
+    {
+     "item": "Eyes of the eagle",
+     "why": "Perception."
+    }
+   ],
+   "weak_points": [
+    "Low combat power: 3/4 BAB and slow sneak attack.",
+    "Investigator inspiration and extracts stall for ten levels.",
+    "Most features only matter in investigations."
+   ],
+   "eitr": "Under EitR, Weapon Finesse is removed (Dex to hit with light and agile weapons is free), so the 1st-level pick goes elsewhere; Dodge includes Mobility, so the 9th-level pick is free; Weapon Focus and Improved Critical cover the light blades group.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Investigator",
+     10
+    ],
+    [
+     "Sleepless Detective",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Reconstruction and old auras",
+   "text": "Reconstruction and forensic thaumaturgy reveal a lot about past events. Agree with your GM how much detail a 24-hour vision gives, and how mysteries in your campaign handle it.",
+   "entries": [
+    "The sleuth"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: The sleuth"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: The sleuth"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Investigator 5": 6,
+    "Rogue 5": 6,
+    "Alchemist 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_sleepless_detective/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

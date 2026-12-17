@@ -1,0 +1,436 @@
+{
+ "guide": "MathFinder 1e Mammoth Rider Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Mammoth Rider Guide (MF1)",
+ "classes": [
+  "Mammoth Rider"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 3,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 4,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Gigantic Steed": {
+   "rating": 5,
+   "note": "Your steed becomes Huge (-1 attack and AC, -2 Dex, bigger damage, reach 10 ft.) with +2 Str and Con; +2 Str more at 3rd, 5th, 7th and 9th, and +2 Con more at 5th and 9th.",
+   "page": 2,
+   "db": "Gigantic Steed (Ex)",
+   "ref": "classes/prestige.md:5028-5095",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mammoth%20Rider"
+  },
+  "feature:Steed": {
+   "rating": 5,
+   "note": "Pick a steed from a list (mastodon, woolly rhinoceros, triceratops and more); it works as an animal companion, and class levels stack with other companion levels.",
+   "page": 2,
+   "db": "Steed (Ex)",
+   "ref": "classes/prestige.md:5028-5095",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mammoth%20Rider"
+  },
+  "feature:Combined Might": {
+   "rating": 4,
+   "note": "At 8th, once a round on a mounted charge, add half the steed's Str bonus to your damage.",
+   "page": 2,
+   "db": "Combined Might (Ex)",
+   "ref": "classes/prestige.md:5028-5095",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mammoth%20Rider"
+  },
+  "feature:Mammoth Lord": {
+   "rating": 4,
+   "note": "At 10th, immune to dazed, fatigued, shaken, sickened, staggered and stunned; evasion-like protection on Fort and Will; you and the steed both hitting can stun.",
+   "page": 2,
+   "db": "Mammoth Lord (Ex)",
+   "ref": "classes/prestige.md:5028-5095",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mammoth%20Rider"
+  },
+  "feature:Pulverizing Assault": {
+   "rating": 3,
+   "note": "At 9th, the steed's first damage on a charge, trample or similar attack can stagger for 1d4 rounds.",
+   "page": 2,
+   "db": "Pulverizing Assault (Ex)",
+   "ref": "classes/prestige.md:5028-5095",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mammoth%20Rider"
+  },
+  "feature:Steed’s Reach": {
+   "rating": 3,
+   "note": "At 7th, the steed's reach becomes 15 ft.",
+   "page": 2,
+   "db": "Steed’s Reach (Ex)",
+   "ref": "classes/prestige.md:5028-5095",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mammoth%20Rider"
+  },
+  "feature:Hunter’s Instinct": {
+   "rating": 3,
+   "note": "At 6th, the ranger's quarry on any creature, or improved quarry if you have quarry.",
+   "page": 2,
+   "db": "Hunter’s Instinct (Ex)",
+   "ref": "classes/prestige.md:5028-5095",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mammoth%20Rider"
+  },
+  "feature:Born Survivor": {
+   "rating": 3,
+   "note": "At 2nd and 6th, a save feat (Great Fortitude, Iron Will, Lightning Reflexes or the improved versions); prerequisites apply.",
+   "page": 2,
+   "db": "Born Survivor (Ex)",
+   "ref": "classes/prestige.md:5028-5095",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mammoth%20Rider"
+  },
+  "feature:Colossus Hunter": {
+   "rating": 2,
+   "note": "At 2nd, +1 attack and damage against Large and Huge foes, +2 against Gargantuan and Colossal.",
+   "page": 2,
+   "db": "Colossus Hunter (Ex)",
+   "ref": "classes/prestige.md:5028-5095",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mammoth%20Rider"
+  },
+  "feature:Rugged Steed": {
+   "rating": 2,
+   "note": "At 3rd, 5th, 7th and 9th, +1 natural armor for the steed.",
+   "page": 2,
+   "db": "Rugged Steed (Ex)",
+   "ref": "classes/prestige.md:5028-5095",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mammoth%20Rider"
+  },
+  "feature:Mistrust of Magic": {
+   "rating": 2,
+   "note": "At 4th, +2 morale on saves against each kind of spell (arcane, divine, psychic) you cannot cast.",
+   "page": 2,
+   "db": "Mistrust of Magic (Ex)",
+   "ref": "classes/prestige.md:5028-5095",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mammoth%20Rider"
+  },
+  "feature:Wild Coercion": {
+   "rating": 2,
+   "note": "Wild empathy (stacking with other classes), which can also demoralize or intimidate animals, adding Strength.",
+   "page": 2,
+   "db": "Wild Coercion (Ex)",
+   "ref": "classes/prestige.md:5028-5095",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mammoth%20Rider"
+  },
+  "feature:Valiant Devotion": {
+   "rating": 1,
+   "note": "At 5th, the steed gets +4 morale against charm, compulsion and fear.",
+   "page": 2,
+   "db": "Valiant Devotion (Ex)",
+   "ref": "classes/prestige.md:5028-5095",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mammoth%20Rider"
+  },
+  "feature:Undaunted": {
+   "rating": 1,
+   "note": "At 4th, add Strength to the DC to intimidate you, and larger foes get no bonus to do so.",
+   "page": 2,
+   "db": "Undaunted (Ex)",
+   "ref": "classes/prestige.md:5028-5095",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mammoth%20Rider"
+  },
+  "feature:Rapid Straddle": {
+   "rating": 1,
+   "note": "At 3rd, fast mount or dismount even on a much larger steed.",
+   "page": 2,
+   "db": "Rapid Straddle (Ex)",
+   "ref": "classes/prestige.md:5028-5095",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mammoth%20Rider"
+  },
+  "feeder:Cavalier": {
+   "rating": 4,
+   "note": "Mounted feats and skills fit; order and challenge stall (ASK YOUR GM #1).",
+   "page": 3,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feeder:Hunter": {
+   "rating": 4,
+   "note": "Full companion and skills; spells stall, but mistrust of magic loses the divine bonus.",
+   "page": 3,
+   "db": "Hunter",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Hunter"
+  },
+  "feeder:Druid": {
+   "rating": 3,
+   "note": "Full companion and skills; strong spells and wild shape stall.",
+   "page": 3,
+   "db": "Druid",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid"
+  },
+  "feeder:Ranger": {
+   "rating": 2,
+   "note": "The companion lags three levels; check its Hit Dice before entry.",
+   "page": 3,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Mastodon lancer",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Cavalier",
+     10
+    ],
+    [
+     "Mammoth Rider",
+     10
+    ]
+   ],
+   "summary": "A human cavalier 9 with a lance who enters at 10th, trades the horse for a woolly mammoth, and charges for huge damage."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Mastodon lancer",
+   "rating": 4,
+   "pitch": "A human cavalier 9 with a lance who enters at 10th, trades the horse for a woolly mammoth, and charges for huge damage.",
+   "online": "Online at 10th (Huge steed); colossus hunter at 11th; reach 15 ft. at 16th; combined might at 17th; pulverizing assault at 18th; mammoth lord at 19th.",
+   "round": "Charge on the mammoth with Spirited Charge and the lance; let the steed trample or gore; use quarry on the main target.",
+   "tags": [
+    "melee",
+    "mounted"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 14, Int 10, Wis 12, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Cavalier 9, Mammoth Rider 10, cavalier 1."
+    },
+    {
+     "what": "Steed",
+     "text": "Woolly mammoth (mastodon statistics)."
+    }
+   ],
+   "multiclass": "Cavalier to 9, all ten mammoth rider levels, then cavalier.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Cavalier 1: Mounted Combat, Power Attack (human); Precise Strike (bonus) from tactician."
+    },
+    {
+     "lvl": 3,
+     "text": "Cavalier 3: Ride-By Attack."
+    },
+    {
+     "lvl": 5,
+     "text": "Cavalier 5: Spirited Charge."
+    },
+    {
+     "lvl": 6,
+     "text": "Cavalier 6: Weapon Focus (lance) (bonus)."
+    },
+    {
+     "lvl": 7,
+     "text": "Cavalier 7: Toughness."
+    },
+    {
+     "lvl": 9,
+     "text": "Cavalier 9: Improved Critical (lance); Outflank (bonus) from greater tactician. 9 ranks each in Handle Animal and Ride, 5 in Survival."
+    },
+    {
+     "lvl": 10,
+     "text": "Mammoth Rider 1: gigantic steed, steed, wild coercion."
+    },
+    {
+     "lvl": 11,
+     "text": "Mammoth Rider 2: Critical Focus; Iron Will (bonus) from born survivor; colossus hunter."
+    },
+    {
+     "lvl": 12,
+     "text": "Mammoth Rider 3: rapid straddle, rugged steed."
+    },
+    {
+     "lvl": 13,
+     "text": "Mammoth Rider 4: Trample. Mistrust of magic, undaunted."
+    },
+    {
+     "lvl": 14,
+     "text": "Mammoth Rider 5: gigantic steed (+6 Str, +4 Con), rugged steed +2, valiant devotion."
+    },
+    {
+     "lvl": 15,
+     "text": "Mammoth Rider 6: Staggering Critical; Improved Iron Will (bonus) from born survivor; hunter's instinct."
+    },
+    {
+     "lvl": 16,
+     "text": "Mammoth Rider 7: steed's reach."
+    },
+    {
+     "lvl": 17,
+     "text": "Mammoth Rider 8: Lightning Reflexes. Combined might."
+    },
+    {
+     "lvl": 18,
+     "text": "Mammoth Rider 9: pulverizing assault."
+    },
+    {
+     "lvl": 19,
+     "text": "Mammoth Rider 10: Great Fortitude. Mammoth lord."
+    },
+    {
+     "lvl": 20,
+     "text": "Cavalier 10: challenge 4/day."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 lance",
+     "why": "Charges and crits."
+    },
+    {
+     "item": "Barding for the mammoth",
+     "why": "Its AC drops with size."
+    },
+    {
+     "item": "Belt of giant strength",
+     "why": "Attack and damage."
+    }
+   ],
+   "weak_points": [
+    "Order and challenge stall for ten levels.",
+    "A Huge steed cannot follow you into tight spaces.",
+    "Entry waits until 10th."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike is a free option), and Weapon Focus and Improved Critical cover a whole weapon group; take Iron Will at 1st instead.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Cavalier",
+     10
+    ],
+    [
+     "Mammoth Rider",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "A cavalier's mount as the steed",
+   "text": "Entry allows a mount that progresses as an animal companion, and the steed's levels stack with classes that grant an animal companion. Agree with your GM that cavalier levels stack, and that a Medium rider can ride the Huge steed.",
+   "entries": [
+    "Mastodon lancer"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Room for a Huge steed",
+   "text": "A Huge steed needs a 15-foot space. Agree with your GM how often the campaign allows it, and what happens indoors.",
+   "entries": [
+    "Mastodon lancer"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 4,
+  "depends_page": 4,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Mastodon lancer"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 4,
+  "depends_page": 4,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Mastodon lancer"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 10,
+   "qualifies_at": 9,
+   "levels": 10,
+   "routes": {
+    "Cavalier 9": 10,
+    "Hunter 9": 10,
+    "Druid 9": 10,
+    "Ranger 9": 10
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_mammoth_rider/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (fourth rules pass: sample build names the tactician and greater tactician teamwork feats and adds the 14th- and 20th-level rows)"
+ }
+}

@@ -1,0 +1,302 @@
+{
+ "guide": "MathFinder 1e Argent Dramaturge Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Argent Dramaturge Guide (MF1)",
+ "classes": [
+  "Argent Dramaturge"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Argent Performance": {
+   "rating": 5,
+   "note": "2 rounds a day per level, shared both ways with bardic performance; DC 10 + class level + Cha. \"Song of Silver\" (1st): weapons within 30 feet count as silver, and Cha-modifier allies become immune to fear and get +4 against charm and compulsion; at 5th, 60 feet and a daily breath of life. Anchoring aria (3rd): evil outsiders need a caster level check to teleport near you, and those arriving may be staggered. Righteous chord (9th): banishment on one evil outsider within 60 feet, as a standard action costing 2 rounds of performance.",
+   "page": 2,
+   "db": "Argent Performance",
+   "ref": "classes/prestige.md:360-430",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Argent%20Dramaturge"
+  },
+  "feature:Dramaturgical Flourish": {
+   "rating": 4,
+   "note": "Five, at 2nd, 4th, 6th, 8th and 10th: ultimate courage (double inspire courage's save bonus against fear and charm), sudden competence (immediate-action inspire competence, even after a failed check), reactive performance (immediate countersong or distraction), heartening song (wider countersong), and free bardic masterpieces.",
+   "page": 2,
+   "db": "Dramaturgical Flourish (Su)",
+   "ref": "classes/prestige.md:360-430",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Argent%20Dramaturge"
+  },
+  "feeder:Bard": {
+   "rating": 4,
+   "note": "Shares performance rounds, and has inspire courage, countersong and the rest for the flourishes; bardic performances stop improving.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Skald": {
+   "rating": 3,
+   "note": "Same skills and casting, but most flourishes need bard performances.",
+   "page": 2,
+   "db": "Skald",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Skald"
+  },
+  "feeder:Sorcerer": {
+   "rating": 2,
+   "note": "Full casting kept, but no bard performances for the flourishes.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  },
+  "feeder:Cleric": {
+   "rating": 2,
+   "note": "Full casting kept; good against fiends; Perform and the flourishes are a stretch.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Silver-voiced bard",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Bard",
+     10
+    ],
+    [
+     "Argent Dramaturge",
+     10
+    ]
+   ],
+   "summary": "A human bard 6 who enters at 7th, sings the \"Song of Silver\" against devils, and finishes as a bard."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Silver-voiced bard",
+   "rating": 3,
+   "pitch": "A human bard 6 who enters at 7th, sings the \"Song of Silver\" against devils, and finishes as a bard.",
+   "online": "Online at 7th (Song of Silver); anchoring aria at 9th; breath of life at 11th; righteous chord at 15th.",
+   "round": "Start the Song of Silver (move action), cast or fight; switch to anchoring aria when fiends teleport; banish the worst one with righteous chord.",
+   "tags": [
+    "support",
+    "casting"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 14, Con 14, Int 12, Wis 10, Cha 19 (17 + 2)."
+    },
+    {
+     "what": "Classes",
+     "text": "Bard 6, argent dramaturge 10, bard 4."
+    },
+    {
+     "what": "Gear",
+     "text": "Silvered rapier and a chain shirt."
+    }
+   ],
+   "multiclass": "Bard to 6, all ten dramaturge levels, then bard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Bard 1: Skill Focus (Perform (sing)), Spell Focus (enchantment) (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Bard 3: Lingering Performance."
+    },
+    {
+     "lvl": 5,
+     "text": "Bard 5: Extra Performance."
+    },
+    {
+     "lvl": 6,
+     "text": "Bard 6: six ranks each in Perform (sing) and Spellcraft."
+    },
+    {
+     "lvl": 7,
+     "text": "Argent dramaturge 1: Improved Initiative. Song of Silver."
+    },
+    {
+     "lvl": 8,
+     "text": "Argent dramaturge 2: flourish (ultimate courage)."
+    },
+    {
+     "lvl": 9,
+     "text": "Argent dramaturge 3: Toughness. Anchoring aria."
+    },
+    {
+     "lvl": 11,
+     "text": "Argent dramaturge 5: Spell Penetration. Breath of life."
+    },
+    {
+     "lvl": 13,
+     "text": "Argent dramaturge 7: Greater Spell Focus (enchantment)."
+    },
+    {
+     "lvl": 15,
+     "text": "Argent dramaturge 9: Quicken Spell. Righteous chord."
+    },
+    {
+     "lvl": 17,
+     "text": "Bard 7: Iron Will."
+    },
+    {
+     "lvl": 19,
+     "text": "Bard 9: Combat Casting."
+    },
+    {
+     "lvl": 20,
+     "text": "Bard 10: caster level 20; 6th-level arcane spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of alluring charisma",
+     "why": "Performance DCs, spells and Song of Silver targets."
+    },
+    {
+     "item": "Silvered and cold iron weapons",
+     "why": "For non-devil fiends the song does not cover."
+    },
+    {
+     "item": "Masterwork instrument",
+     "why": "A bonus on Perform checks, including righteous chord's."
+    }
+   ],
+   "weak_points": [
+    "Bard performances stop improving: inspire courage stays at +2 and inspire greatness waits until 19th.",
+    "Most features only affect evil outsiders.",
+    "A support caster with d6 hit points."
+   ],
+   "eitr": "Nothing in the dramaturge or this build depends on EitR.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Bard",
+     10
+    ],
+    [
+     "Argent Dramaturge",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Will the campaign have fiends",
+   "text": "The class is built for a campaign against devils and other evil outsiders. Check with your GM that they will appear often enough to pay for ten levels.",
+   "entries": [
+    "Silver-voiced bard"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "When argent performance becomes a swift action",
+   "text": "The class table lists it at 7th level, but the text says \"at 13th level\". Agree which applies (7th class level is the likelier reading).",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Silver-voiced bard"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Silver-voiced bard"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 7,
+   "qualifies_at": 6,
+   "levels": 10,
+   "routes": {
+    "Bard 6": 7,
+    "Skald 6": 7,
+    "Sorcerer 6": 7,
+    "Cleric 6": 7
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_argent_dramaturge/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: righteous chord costs 2 rounds of performance; it does not last 2 rounds)"
+ }
+}

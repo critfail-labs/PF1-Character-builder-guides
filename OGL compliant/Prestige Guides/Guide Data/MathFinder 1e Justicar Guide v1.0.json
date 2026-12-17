@@ -1,0 +1,326 @@
+{
+ "guide": "MathFinder 1e Justicar Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Justicar Guide (MF1)",
+ "classes": [
+  "Justicar"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 2,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Authority": {
+   "rating": 3,
+   "note": "Absolute authority to enforce your code; +4 on Diplomacy and Intimidate over the law and your authority, where your code applies; flawless knowledge of the code and take 10 on Knowledge checks about it.",
+   "page": 2,
+   "db": "Authority (Su)",
+   "ref": "classes/prestige.md:4352-4411",
+   "source": "MathFinder #8: Seven Days to the Grave",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Justicar"
+  },
+  "feature:Oathmark": {
+   "rating": 3,
+   "note": "At 3rd, three times a day, link two willing creatures to an agreement; the one who breaks it is branded with a mark (-4 on some social checks) that resists remove curse.",
+   "page": 2,
+   "db": "Oathmark (Su)",
+   "ref": "classes/prestige.md:4352-4411",
+   "source": "MathFinder #8: Seven Days to the Grave",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Justicar"
+  },
+  "feature:Sure Shot": {
+   "rating": 2,
+   "note": "At 2nd, class level times a day, add Charisma to a crossbow attack roll and +1 damage per class level.",
+   "page": 2,
+   "db": "Sure Shot",
+   "ref": "classes/prestige.md:4352-4411",
+   "source": "MathFinder #8: Seven Days to the Grave",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Justicar"
+  },
+  "feature:Aura of Law": {
+   "rating": 1,
+   "note": "Your aura of law is as strong as your character level (+4 with cleric or paladin levels).",
+   "page": 2,
+   "db": "Aura of Law (Ex)",
+   "ref": "classes/prestige.md:4352-4411",
+   "source": "MathFinder #8: Seven Days to the Grave",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Justicar"
+  },
+  "feature:Lawkeeper": {
+   "rating": 1,
+   "note": "Breaking your code, an oath or a contract, even in spirit, costs every class feature until atonement or a pardon.",
+   "page": 2,
+   "db": "Lawkeeper",
+   "ref": "classes/prestige.md:4352-4411",
+   "source": "MathFinder #8: Seven Days to the Grave",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Justicar"
+  },
+  "feeder:Investigator": {
+   "rating": 3,
+   "note": "Every listed skill is a class skill and Intelligence pays for the ranks; studied combat stalls.",
+   "page": 2,
+   "db": "Investigator",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Investigator"
+  },
+  "feeder:Rogue": {
+   "rating": 3,
+   "note": "Skills fit; sneak attack stalls three levels.",
+   "page": 2,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "feeder:Bard": {
+   "rating": 2,
+   "note": "Skills and Charisma fit; three caster levels are lost.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Cleric": {
+   "rating": 2,
+   "note": "Stronger aura of law; Knowledge (local) is cross-class and casting stalls.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Crossbow magistrate",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Investigator",
+     17
+    ],
+    [
+     "Justicar",
+     3
+    ]
+   ],
+   "summary": "A human investigator 8 with a light crossbow who enters at 9th, takes all three justicar levels, and finishes as an investigator."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Crossbow magistrate",
+   "rating": 2,
+   "pitch": "A human investigator 8 with a light crossbow who enters at 9th, takes all three justicar levels, and finishes as an investigator.",
+   "online": "Online at 9th (authority); sure shot at 10th; oathmark at 11th.",
+   "round": "Talk first with authority; in a fight, Rapid Shot with the crossbow and spend sure shot on the important hit.",
+   "tags": [
+    "ranged",
+    "social"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 16, Con 14, Int 16 (14 + 2), Wis 12, Cha 13."
+    },
+    {
+     "what": "Classes",
+     "text": "Investigator 8, Justicar 3, investigator 9."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any lawful."
+    }
+   ],
+   "multiclass": "Investigator to 8, all three justicar levels, then investigator.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Investigator 1: Point-Blank Shot, Persuasive (human, stand-in for Negotiator)."
+    },
+    {
+     "lvl": 3,
+     "text": "Investigator 3: Precise Shot."
+    },
+    {
+     "lvl": 5,
+     "text": "Investigator 5: Rapid Reload (light crossbow)."
+    },
+    {
+     "lvl": 7,
+     "text": "Investigator 7: Weapon Focus (light crossbow)."
+    },
+    {
+     "lvl": 8,
+     "text": "Investigator 8: 8 ranks in Knowledge (local), 4 in Diplomacy, 6 in Profession."
+    },
+    {
+     "lvl": 9,
+     "text": "Justicar 1: Rapid Shot. Aura of law, authority, lawkeeper."
+    },
+    {
+     "lvl": 10,
+     "text": "Justicar 2: sure shot."
+    },
+    {
+     "lvl": 11,
+     "text": "Justicar 3: Deadly Aim. Oathmark."
+    },
+    {
+     "lvl": 13,
+     "text": "Investigator 10: Improved Critical (light crossbow)."
+    },
+    {
+     "lvl": 15,
+     "text": "Investigator 12: Clustered Shots."
+    },
+    {
+     "lvl": 17,
+     "text": "Investigator 14: Iron Will."
+    },
+    {
+     "lvl": 19,
+     "text": "Investigator 16: Toughness."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 light crossbow",
+     "why": "Sure shot needs a crossbow."
+    },
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Investigator features and skills."
+    },
+    {
+     "item": "Circlet of persuasion",
+     "why": "Diplomacy and Intimidate."
+    }
+   ],
+   "weak_points": [
+    "Sure shot adds little with a modest Charisma.",
+    "Three levels of investigator progress delayed.",
+    "Breaking your code or an oath costs every class feature."
+   ],
+   "eitr": "Under EitR, Deadly Aim is removed (Risky Strike covers ranged attacks), Point-Blank Shot needs Precise Shot (swap the 1st- and 3rd-level picks), and Weapon Focus and Improved Critical cover all crossbows.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Investigator",
+     17
+    ],
+    [
+     "Justicar",
+     3
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Converting a 3.5-era class",
+   "text": "The class uses 3.5 skills (Gather Information, Speak Language, Knowledge (architecture and engineering)) and the 3.5 feats Investigator and Negotiator. Agree a conversion before play; this guide uses Persuasive for the feat, Diplomacy for Gather Information and Linguistics for Speak Language.",
+   "entries": [
+    "Crossbow magistrate"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "The appointment",
+   "text": "Entry needs an appointment by a lawful authority who outranks you, and your authority applies only where your code has force. Agree with your GM who appoints you and where your code applies.",
+   "entries": [
+    "Crossbow magistrate"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Crossbow magistrate"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Crossbow magistrate"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 9,
+   "qualifies_at": 8,
+   "levels": 3,
+   "routes": {
+    "Investigator 8": 9,
+    "Rogue 8": 9,
+    "Bard 8": 9,
+    "Cleric 8": 9
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_justicar/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

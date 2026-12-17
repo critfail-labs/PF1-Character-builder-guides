@@ -1,0 +1,38 @@
+"""Shifter tome: all 14 shifter archetypes, rated, with what each replaces.
+
+Replaced features are from each archetype's text in builder-ref (dump in /tmp/shf/arch.txt); the repl/mod fields are messy for several
+of them, so replaces= is written out here. Elementalist aspects (air, earth, fire, water) and the leafshifter's plant focus abilities are
+printed inside their archetypes, not in the shifter-aspects group, so they are described here.
+"""
+
+
+def archetypes(g, ask):
+    c = g.chapter('Archetypes', 'All 14 shifter archetypes, rated, with what each one replaces', key='archetypes')
+    c.bottom('The [[Weretouched]] is the strongest melee pick: one aspect for life, but a hybrid form that keeps your gear, your size, your '
+             'claws and the major form\'s attacks. The [[Rageshaper]] trades every aspect for a growing rage. The [[Adaptive Shifter]] swaps '
+             'aspects for quick reactive forms and the druid\'s own wild shape. Most others are themes: dragon, fey, fiend, ooze, plant, swarm '
+             'or element.')
+    c.p(f'Two archetypes combine only if they don\'t replace or change the same feature; almost every shifter archetype rewrites shifter aspect '
+        f'or wild shape, so few combine. Setting-bound archetypes are Ask Your GM #{ask["regional"]}.', 'small')
+    c.rated('archetype', f'''
+5 | Weretouched | One aspect only, for good. Hybrid form at 4th: wild shape into a mix of you and your major form with +2 Str, +2 natural armor and all the form\'s attacks and abilities, at your own size, without melding gear, and you can still extend shifter claws. DR/silver equal to half your level from 5th. Lycanthropic empathy (+4) with your animal. A dire tiger hybrid that keeps every item it wears. | replaces=changes shifter aspect, wild empathy, wild shape
+4 | Rageshaper | Nonlawful. Devastating form: a barbarian\'s rage that also grows you one size (two at 10th with greater rage, three at 20th with mighty rage), for rounds a day equal to your level; entering it is a full-round action and you need a Will save to stop. Slams in place of claws that ignore hardness. +2 natural armor and DR 2/— in devastating form, a free leap at 5th. | replaces=shifter aspect, wild shape, chimeric aspects, defensive instinct, woodland stride, trackless step
+4 | Adaptive Shifter | Reactive aspect: an immediate or swift action takes one of your reactive forms (a save bonus, climb, swim, flight from 6th, DR 5/adamantine from 8th, spikes, enlarge, healing) until your next turn, 3 + Wis + level times a day; two at 9th, three at 14th. Lasting adaptations at 5th. A druid\'s wild shape (no elementals) for half your level in hours from 6th. One adaptive claw (bite, gore or tail slap). | replaces=shifter aspect and its improvements, wild empathy, track, woodland stride, trackless step, wild shape (changes shifter claws)
+3 | Oozemorph | An ooze body immune to critical hits and precision damage that can\'t be flanked, but with no item slots; alter self into your humanoid form a few times a day, beast shape I at 8th, beast shape II or giant shape I at 15th. Morphic weapons (two primary 1d6, three at 6th, four at 15th), compression, DR/slashing, a climb speed. Simple weapons and light armor only. | replaces=weapon and armor proficiencies, shifter aspect, wild shape, chimeric aspects, shifter claws, defensive instinct, woodland stride; ask={ask["ooze"]}
+3 | Feyform Shifter | A fey aspect (swift action, minutes a day): low-light vision, DR/cold iron (1 rising to 10), and concealment; butterfly wings with fly 30 ft. at 5th; +4 against enchantments at 10th. Fey form I to IV in place of beast shapes, for 1 minute per use. Animal aspects come back at 9th beside the fey one. | replaces=changes shifter aspect, wild shape, chimeric aspects, final aspect
+3 | Dragonblood Shifter | A draconic aspect: energy resistance 5 (up to 20) of one dragon type; a breath weapon (1d6 per level, 30-ft. cone) once a day at 10th, more later. Wild shape only from 9th, as form of the dragon I (II at 14th), for minutes a day. Immunity and SR at 20th. | replaces=shifter aspect, chimeric aspects, final aspect (changes wild shape)
+3 | Fiendflesh Shifter | Evil only. A fiendish aspect: darkvision, a gore, DR/good (1 rising to 10), bat wings with fly 30 ft. at 5th (60 at 15th). Fiendish resilience in place of defensive instinct: natural armor and electricity and fire resistance. Chimeric fiend picks at 9th and 14th (+4 Str, Dex or Con at 14th). Claws count as evil. | replaces=shifter aspect, wild shape, defensive instinct, chimeric aspects
+3 | Style Shifter | Bonus style feats at 1st, 5th and every 5 levels without prerequisites (or wildcard style slots); your claws count for Improved Unarmed Strike feats. Style aspects add to eight style stances. A druid\'s wild shape for a third of your level in hours from 6th. No medium armor or shields. | replaces=shifter aspect, chimeric aspects, final aspect (changes wild shape, armor proficiency); ask={ask["regional"]}
+3 | Wild Effigy | Your minor and major forms are living stone: an enhancement bonus to natural armor and DR/adamantine equal to half your level while shifted; a 25% chance to ignore crits and precision damage at 4th (50% at 9th, 75% at 15th); adamantine claws 3 times a day at 6th. | replaces=wild empathy, track, woodland stride, trackless step, defensive instinct
+3 | Elementalist Shifter | Elemental aspects (air and fire for Dex, earth for Con, water for Str) and elemental body I in place of beast shape II. Elemental strike adds 1d6 energy to every melee attack (up to 6d6) as a swift action, in place of claws. Paired minor forms make ash storms, mudslides or steam at 9th. | replaces=wild empathy, shifter claws, chimeric aspects (changes shifter aspect, wild shape)
+3 | Holy Beast | Must worship a deity. Favored enemy against one outsider type, rising every 5 levels; trade an aspect for another outsider type. Claws count as one aligned type from 3rd. | replaces=wild empathy, track, woodland stride, trackless step (changes shifter claws); ask={ask["deity"]}
+2 | Swarm Shifter | A vermin aspect: you become a swarm one size larger that shares any space, +2 natural armor; immune to bull rush, grapple and trip at 5th. Swarming hands: a 1d6 touch attack that rises to 6d6 but adds no Strength. Fly, climb or burrow at 9th. | replaces=shifter aspect, wild shape, chimeric aspects (changes final aspect)
+2 | Verdant Shifter | A plant body: 25% (50% at 8th) immunity to crits and precision damage, +2 to +6 Con. Natural armor +2 to +7 in place of defensive instinct. Plant shape only from 6th, for rounds. Speak with plants. | replaces=wild empathy, shifter aspect, defensive instinct, chimeric aspects (changes wild shape)
+2 | Leafshifter | Slams in place of claws (B and P). No minor forms: each aspect gives one plant focus ability instead (+2 to +4 grapple, brambles that hurt attackers, +2 to +6 CMD, darkvision and others). | replaces=changes shifter claws, shifter aspect
+''')
+    c.callout('tip', 'Which archetypes combine?',
+              'Weretouched, adaptive, dragonblood, elementalist, feyform, fiendflesh, oozemorph, rageshaper, style, swarm and verdant shifters '
+              'all rewrite shifter aspect or wild shape, so none of them combine with each other. Holy beast and wild effigy replace the '
+              'same skill features (wild empathy, track, woodland stride, trackless step), so they don\'t combine with each other either. Wild '
+              'effigy keeps aspects and wild shape, so it combines with weretouched or leafshifter only where they don\'t share a feature: '
+              'weretouched changes wild empathy, so not with it.')

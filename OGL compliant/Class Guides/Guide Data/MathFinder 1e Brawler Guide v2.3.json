@@ -1,0 +1,5166 @@
+{
+ "guide": "MathFinder 1e Brawler Guide v2.3.pdf",
+ "version": "2.3",
+ "title": "Brawler Guide (MF1)",
+ "classes": [
+  "Brawler"
+ ],
+ "covers": [
+  "Every class feature and capstone",
+  "Martial flexibility, with ready-made packages",
+  "Combat maneuvers",
+  "All 19 archetypes",
+  "Style, flurry, maneuver and defence feats",
+  "Feat plans to 20th",
+  "Twelve Build Paths",
+  "Sample builds at 12th and 20th",
+  "The Elephant in the Room (THIRD-PARTY)",
+  "Gambit house rules"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "How to Use This Tome": 3,
+  "The Brawler at a Glance": 4,
+  "Ability Scores, Races and Traits": 6,
+  "Class Features and Capstones": 8,
+  "Martial Flexibility": 10,
+  "Combat Maneuvers": 11,
+  "Archetypes": 12,
+  "Feats": 14,
+  "Multiclassing and Prestige Classes": 20,
+  "Gear and Magic Items": 21,
+  "Build Paths": 22,
+  "Sample Builds": 35,
+  "Official FAQs Every Brawler Needs": 39,
+  "Traps and Common Misreadings": 40,
+  "Gambit House Rules for a Brawler": 41,
+  "The Elephant in the Room": 42,
+  "Ask Your GM": 44,
+  "Sources and Method": 45,
+  "Index": 46
+ },
+ "ratings": {
+  "role:Flurry striker (Jabbing and Pummeling)": {
+   "rating": 5,
+   "note": "Jabbing Master for damage on full attacks, Pummeling Charge to full attack after a charge. The sample build.",
+   "page": 4
+  },
+  "role:Grappler and caster-killer": {
+   "rating": 4,
+   "note": "Improved Grapple, Greater Grapple, Kraken Style and Chokehold; brawling armor adds +2. Shuts down casters and single brutes.",
+   "page": 4
+  },
+  "role:Tripper and battlefield controller": {
+   "rating": 4,
+   "note": "Improved Trip, Greater Trip, Combat Reflexes and Vicious Stomp. Large size and reach make it brutal.",
+   "page": 4
+  },
+  "role:Mutagen mauler": {
+   "rating": 4,
+   "note": "The Mutagenic Mauler trades martial flexibility for an alchemist mutagen: +4 Strength and natural armor every fight. Simple and strong.",
+   "page": 4
+  },
+  "role:Flanking sneak-attacker": {
+   "rating": 3,
+   "note": "The Snakebite Striker adds sneak attack to every flurry hit. Needs a flanking partner; loses flexibility.",
+   "page": 4
+  },
+  "role:Party leader": {
+   "rating": 3,
+   "note": "The Exemplar trades the big unarmed dice for inspire courage and teamwork feats handed to the party.",
+   "page": 4
+  },
+  "role:Shield thrower": {
+   "rating": 3,
+   "note": "The Shield Champion throws its shield as a flurry weapon and gets it back. A ranged option for the class.",
+   "page": 4
+  },
+  "role:Dexterity brawler": {
+   "rating": 2,
+   "note": "Brawler's flurry adds full Strength to damage, so Dexterity adds nothing to it. Only for a race that can't raise Strength.",
+   "page": 4
+  },
+  "race:Human": {
+   "rating": 5,
+   "note": "A bonus feat at 1st, so a style chain starts a level early. +2 to Strength. Favored class: +1 CMD against two combat maneuvers of your choice.",
+   "page": 6,
+   "db": "Human",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Human",
+   "abilities": "+2 any",
+   "community": "Debuffing with Style Blue"
+  },
+  "race:Half-Orc": {
+   "rating": 4,
+   "note": "+2 to any score, darkvision. Sacred Tattoo (replaces orc ferocity) gives +1 luck on all saves. Favored class: +1/4 level for unarmed strike damage.",
+   "page": 6,
+   "db": "Half-Orc",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Half-Orc",
+   "abilities": "+2 any"
+  },
+  "race:Orc": {
+   "rating": 4,
+   "note": "The biggest Strength bonus. The Wisdom penalty hurts Will and Snake Style, and light sensitivity hurts in daylight. No brawler favored class entry.",
+   "page": 6,
+   "db": "Orc",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Orc",
+   "abilities": "+4 Str, –2 Int, –2 Wis, –2 Cha"
+  },
+  "race:Half-Elf": {
+   "rating": 3,
+   "note": "+2 to any score and elven immunities. Favored class: +1 CMD against trip and overrun.",
+   "page": 6,
+   "db": "Half-Elf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Half-Elf",
+   "abilities": "+2 any",
+   "community": "Debuffing with Style Green"
+  },
+  "race:Oread": {
+   "rating": 3,
+   "note": "Strength and Wisdom together: good for Stunning Fist and Kraken Style. Speed 20 ft. hurts. No brawler favored class entry.",
+   "page": 6,
+   "db": "Oread",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Oread",
+   "abilities": "+2 Str, +2 Wis, –2 Cha"
+  },
+  "race:Dwarf": {
+   "rating": 3,
+   "note": "Tough and wise, with stability against bull rush and trip. No Strength. Favored class: unarmed strikes lower the hardness of stone and metal objects.",
+   "page": 6,
+   "db": "Dwarf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Dwarf",
+   "abilities": "+2 Con, +2 Wis, –2 Cha",
+   "community": "Debuffing with Style Orange"
+  },
+  "race:Hobgoblin": {
+   "rating": 3,
+   "note": "Dex and Con: sturdy, and Dex 13 comes free. No brawler favored class entry.",
+   "page": 6,
+   "db": "Hobgoblin",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Hobgoblin",
+   "abilities": "+2 Dex, +2 Con"
+  },
+  "race:Strix": {
+   "rating": 3,
+   "note": "Wings, and the same unarmed damage favored class bonus as the half-orc.",
+   "page": 6,
+   "db": "Strix",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Strix",
+   "abilities": "+2 Dex, –2 Cha"
+  },
+  "race:Vanara": {
+   "rating": 3,
+   "note": "Dex and Wis, a climb speed and a prehensile tail. Favored class: 1/5 of a Fleet feat.",
+   "page": 7,
+   "db": "Vanara",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Vanara",
+   "abilities": "+2 Dex, +2 Wis, –2 Cha"
+  },
+  "race:Gnome": {
+   "rating": 2,
+   "note": "Small and –2 Str. Favored class: +1/4 martial flexibility use a day.",
+   "page": 7,
+   "db": "Gnome",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Gnome",
+   "abilities": "+2 Con, +2 Cha, –2 Str",
+   "community": "Debuffing with Style Red"
+  },
+  "race:Kitsune": {
+   "rating": 2,
+   "note": "The kitsune bite can't join a brawler's flurry. Favored class: +1/4 martial flexibility use, or 1/6 of a Magical Tail feat.",
+   "page": 7,
+   "db": "Kitsune",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Kitsune",
+   "abilities": "+2 Dex, +2 Cha, –2 Str"
+  },
+  "race:Elf": {
+   "rating": 2,
+   "note": "–2 Con. Favored class: +1 ft. of speed (counts only every 5).",
+   "page": 7,
+   "db": "Elf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Elf",
+   "abilities": "+2 Dex, +2 Int, –2 Con",
+   "community": "Debuffing with Style Red"
+  },
+  "race:Halfling": {
+   "rating": 1,
+   "note": "Small and –2 Str. Favored class: +1 CMD against grapple and overrun.",
+   "page": 7,
+   "db": "Halfling",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Halfling",
+   "abilities": "+2 Dex, +2 Cha, –2 Str",
+   "community": "Debuffing with Style Red"
+  },
+  "race:Tengu": {
+   "rating": 1,
+   "note": "–2 Con; its beak can't join the flurry. Favored class: insight bonus on beak attacks.",
+   "page": 7,
+   "db": "Tengu",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Tengu",
+   "abilities": "+2 Dex, +2 Wis, –2 Con"
+  },
+  "trait:Reactionary": {
+   "rating": 4,
+   "note": "+2 initiative. Acting first lets you reach the caster before it casts.",
+   "page": 7,
+   "db": "Reactionary",
+   "ref": "traits/basic-combat.md:1466-1481",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Reactionary"
+  },
+  "trait:Indomitable Faith": {
+   "rating": 4,
+   "note": "+1 Will, your weak save.",
+   "page": 7,
+   "db": "Indomitable Faith",
+   "ref": "traits/basic-faith.md:762-780",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Indomitable%20Faith"
+  },
+  "trait:Dirty Fighter": {
+   "rating": 3,
+   "note": "+1 damage on each hit against a foe you flank: up to +5 a flurry.",
+   "page": 7,
+   "db": "Dirty Fighter",
+   "ref": "traits/basic-combat.md:601-624",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Dirty%20Fighter"
+  },
+  "trait:Deft Dodger": {
+   "rating": 2,
+   "note": "+1 Reflex.",
+   "page": 7,
+   "db": "Deft Dodger",
+   "ref": "traits/basic-combat.md:542-555",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Deft%20Dodger"
+  },
+  "trait:Fate's Favored": {
+   "rating": 2,
+   "note": "+1 to any luck bonus. Better with a half-orc's Sacred Tattoo.",
+   "page": 7,
+   "db": "Fate's Favored",
+   "ref": "traits/basic-faith.md:588-598",
+   "source": "UCam",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Fate%27s%20Favored"
+  },
+  "trait:Surprise Weapon": {
+   "rating": 2,
+   "note": "+2 on attack rolls with improvised weapons. For the Hinyasi only.",
+   "page": 7,
+   "db": "Surprise Weapon",
+   "ref": "traits/basic-combat.md:1797-1807",
+   "source": "UCam",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Surprise%20Weapon"
+  },
+  "feature:Unarmed strike": {
+   "rating": 5,
+   "note": "Improved Unarmed Strike free at 1st; strike with hands full; full Str on every unarmed hit. Damage 1d6 rising to 2d10 (Large 1d8 to 4d8). Counts as both a manufactured and a natural weapon for spells and effects.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Brawler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler",
+   "community": "Debuffing with Style Green"
+  },
+  "feature:Brawler's flurry": {
+   "rating": 5,
+   "note": "A full attack with Two-Weapon Fighting (Improved at 8th, Greater at 15th) using unarmed strikes, close weapons or monk weapons, one weapon or several. Full Str on every attack. Trip, disarm or sunder can replace attacks. No natural weapons.",
+   "page": 8,
+   "min_level": 2,
+   "db": "Brawler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler",
+   "community": "Debuffing with Style Blue"
+  },
+  "feature:Martial flexibility": {
+   "rating": 5,
+   "note": "A move action gives you a combat feat you lack for 1 minute, 3 + 1/2 level times a day. Two feats at 6th, three at 10th; faster actions at 6th, 10th and 12th; any number at 20th. See chapter 4.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Brawler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler",
+   "community": "Debuffing with Style Blue"
+  },
+  "feature:Bonus combat feats": {
+   "rating": 5,
+   "note": "At 2nd and every 3 levels: feats that improve your defences or melee attacks. From 5th you can swap one old bonus feat for a new one each time you gain one. Where the style chains go.",
+   "page": 8,
+   "min_level": 2,
+   "db": "Brawler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler",
+   "community": "Debuffing with Style Green"
+  },
+  "feature:Martial training": {
+   "rating": 4,
+   "note": "Brawler levels count as fighter and monk levels for feats, and you count as a fighter and a monk for feats and items that care (Stunning Fist, monk's robe). Opens Weapon Specialization and the monk-level style feats.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Brawler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler",
+   "community": "Debuffing with Style Orange"
+  },
+  "feature:Knockout": {
+   "rating": 4,
+   "note": "Declare before the roll; on a damaging hit, Fort DC 10 + 1/2 level + Str or Dex modifier or unconscious for 1d6 rounds. 1/day, 2/day at 10th, 3/day at 16th. Immune: creatures immune to crits or nonlethal damage.",
+   "page": 8,
+   "min_level": 4,
+   "db": "Brawler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler",
+   "community": "Debuffing with Style Green"
+  },
+  "feature:Brawler's cunning": {
+   "rating": 3,
+   "note": "Int counts as 13 for combat feat prerequisites: Combat Expertise and the trip, disarm and dirty trick chains with Int 8.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Brawler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler",
+   "community": "Debuffing with Style Green"
+  },
+  "feature:Maneuver training": {
+   "rating": 3,
+   "note": "+1 CMB and CMD with one maneuver at 3rd; a new one at 7th, 11th, 15th and 19th, and older ones rise by 1.",
+   "page": 8,
+   "min_level": 3,
+   "db": "Brawler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler",
+   "community": "Debuffing with Style Orange"
+  },
+  "feature:AC bonus": {
+   "rating": 3,
+   "note": "+1 dodge AC and CMD in light or no armor, rising at 9th, 13th and 18th. Works against touch attacks. Lost in medium armor or with a medium load.",
+   "page": 8,
+   "min_level": 4,
+   "db": "Brawler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler",
+   "community": "Debuffing with Style Orange"
+  },
+  "feature:Brawler's strike": {
+   "rating": 3,
+   "note": "Unarmed strikes count as magic (5th), cold iron and silver (9th), one alignment (12th) and adamantine (17th) for DR.",
+   "page": 8,
+   "min_level": 5,
+   "db": "Brawler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler",
+   "community": "Debuffing with Style Green"
+  },
+  "feature:Close weapon mastery": {
+   "rating": 2,
+   "note": "Close weapons use the unarmed damage of a brawler 4 levels lower. Any close weapon (punching dagger, cestus, spiked gauntlet, a shield); it matters only if you fight with one instead of your fists.",
+   "page": 8,
+   "min_level": 5,
+   "db": "Brawler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler",
+   "community": "Debuffing with Style Orange"
+  },
+  "feature:Awesome blow": {
+   "rating": 3,
+   "note": "Standard action: damage, knock the foe 10 ft. and prone; your size or smaller. At 20th it becomes an attack and works on any size.",
+   "page": 8,
+   "min_level": 16,
+   "db": "Brawler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler"
+  },
+  "capstone:Old Dog, New Tricks": {
+   "rating": 4,
+   "note": "Four combat feats. A brawler already flexes into most feats, so pick ones you use every fight.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Brawler",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Perfect Body, Flawless Mind": {
+   "rating": 4,
+   "note": "+8 to ability scores, split as you like. Strength and Constitution.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Brawler",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Perfect Warrior": {
+   "rating": 3,
+   "note": "Maneuver training +2 and AC bonus +2, in place of the 20th-level martial flexibility step.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Brawler",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Improved awesome blow (default)": {
+   "rating": 3,
+   "note": "Awesome blow as an attack instead of a standard action, on any size, and it can crit. Comes with martial flexibility for any number of feats as a swift action.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Brawler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler"
+  },
+  "capstone:Won't Stay Dead": {
+   "rating": 2,
+   "note": "Once a week you survive being killed or removed from play. GM-driven.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Brawler",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler",
+   "src": "Chronicle of Legends"
+  },
+  "maneuver:Trip": {
+   "rating": 4,
+   "note": "Replaces a flurry attack. Greater Trip and Vicious Stomp add two free attacks each time a foe falls (official FAQ). Large size and reach make it brutal. Useless against flyers, oozes and many-legged foes.",
+   "page": 11
+  },
+  "maneuver:Grapple": {
+   "rating": 4,
+   "note": "Shuts down casters: a grappled foe must make concentration checks, and Chokehold stops speech. Greater Grapple makes maintaining a move action, so you can damage twice a round. Brawling armor adds +2.",
+   "page": 11
+  },
+  "maneuver:Dirty trick": {
+   "rating": 3,
+   "note": "Blind or entangle almost anything. Quick Dirty Trick folds it into your flurry.",
+   "page": 11
+  },
+  "maneuver:Disarm": {
+   "rating": 2,
+   "note": "Replaces a flurry attack. Good against one-weapon bosses; most monsters carry no weapon.",
+   "page": 11
+  },
+  "maneuver:Reposition": {
+   "rating": 2,
+   "note": "Pull a foe into a flank. Pummeling Bully makes it free.",
+   "page": 11
+  },
+  "maneuver:Bull rush and overrun": {
+   "rating": 2,
+   "note": "For the Living Avalanche and charge builds; a Large brawler pushes well.",
+   "page": 11
+  },
+  "maneuver:Sunder": {
+   "rating": 1,
+   "note": "Replaces a flurry attack, but destroys the loot.",
+   "page": 11
+  },
+  "maneuver:Steal and drag": {
+   "rating": 1,
+   "note": "Rarely worth an action.",
+   "page": 11
+  },
+  "archetype:Mutagenic Mauler": {
+   "rating": 4,
+   "note": "Alchemist mutagen at brawler level (+4 alchemical bonus to Str, Dex or Con, –2 to a mental score, +2 natural armor), +2 melee damage in mutagen form from 6th (+4 at 16th), a discovery at 10th and greater mutagen at 12th. Beastmorph adds speed, darkvision, climb and scent. Simple and strong; loses the toolbox.",
+   "page": 12,
+   "db": "Mutagenic Mauler",
+   "ref": "classes/brawler-archetypes.md:202-215",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Mutagenic%20Mauler",
+   "replaces": "replaces martial flexibility, AC bonus"
+  },
+  "archetype:Snakebite Striker": {
+   "rating": 3,
+   "note": "Sneak attack +1d6 rising to +5d6 by 20th on every flurry hit while flanking, move-and-feint at 3rd, extra flanking squares at 11th, opportunist at 11th. Needs a flanking partner. Loses martial flexibility and most maneuver training.",
+   "page": 12,
+   "db": "Snakebite Striker",
+   "ref": "classes/brawler-archetypes.md:244-257",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Snakebite%20Striker",
+   "replaces": "replaces martial flexibility, maneuver training gained at 3rd, 7th levels, maneuver training gained at 11th, 19th levels"
+  },
+  "archetype:Exemplar": {
+   "rating": 3,
+   "note": "Inspiring prowess: inspire courage at brawler level –2 from 3rd, greatness at 11th, heroics at 15th; call to arms; field instruction hands a teamwork feat to the party. Loses the unarmed strike feature (and its free feat and damage), maneuver training, AC bonus and brawler's strike. A leader, not a striker.",
+   "page": 12,
+   "db": "Exemplar",
+   "ref": "classes/brawler-archetypes.md:104-115",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Exemplar",
+   "replaces": "replaces unarmed strike, close weapon mastery, maneuver training, AC bonus, strike",
+   "community": "Debuffing with Style Orange"
+  },
+  "archetype:Strangler": {
+   "rating": 3,
+   "note": "Strangle adds sneak attack dice to grapple checks to damage or pin; sleeper hold knocks out a pinned foe without a damage roll; neckbreaker at 16th. Loses the flurry and the bigger unarmed dice. A pure grappler.",
+   "page": 12,
+   "db": "Strangler",
+   "ref": "classes/brawler-archetypes.md:278-293",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Strangler",
+   "replaces": "replaces unarmed strike, brawler’s flurry, AC bonus, awesome blow, improved awesome blow; changes knockout",
+   "community": "Debuffing with Style Orange"
+  },
+  "archetype:Venomfist": {
+   "rating": 3,
+   "note": "Poison on your first hit each round: Con modifier damage that repeats on failed saves, a condition from 5th, 1d3 ability damage from 10th, dazed or stunned at 16th. Unarmed dice drop one size, and knockout is gone.",
+   "page": 12,
+   "db": "Venomfist",
+   "ref": "classes/brawler-archetypes.md:352-371",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Venomfist",
+   "replaces": "changes unarmed strike, replaces knockout, close weapon mastery"
+  },
+  "archetype:Verdant Grappler": {
+   "rating": 3,
+   "note": "Free Improved Grapple at 2nd; a pinned foe is tied up with vines that keep it held; thorns damage it each round from 5th; plant resistances at 11th.",
+   "page": 12,
+   "db": "Verdant Grappler",
+   "ref": "classes/brawler-archetypes.md:375-392",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Verdant%20Grappler",
+   "replaces": "replaces bonus feat gained at 2nd level, alters maneuver training, close weapon mastery, combat feat gained at 11th level"
+  },
+  "archetype:Living Avalanche": {
+   "rating": 3,
+   "note": "Free Improved Overrun (2nd) and Improved Bull Rush (5th) without prerequisites, DR/adamantine in light armor in place of the AC bonus, and a mass overrun at 16th. Locks maneuver training into overrun and bull rush.",
+   "page": 12,
+   "db": "Living Avalanche",
+   "ref": "classes/brawler-archetypes.md:167-198",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Living%20Avalanche",
+   "replaces": "replaces bonus feats gained at 2nd, 5th levels, AC bonus, awesome blow, improved awesome blow; changes maneuver training"
+  },
+  "archetype:Shield Champion": {
+   "rating": 3,
+   "note": "Throws a light or heavy shield as a real thrown weapon from 3rd, with maneuvers at 7th and Shield Master at 11th; returning shield at 5th; champion defense at 15th. A ranged brawler. Loses close weapon proficiencies.",
+   "page": 12,
+   "db": "Shield Champion",
+   "ref": "classes/brawler-archetypes.md:219-240",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Shield%20Champion",
+   "replaces": "replaces weapon, armor proficiencies, maneuver training at 3rd, 7th, 11th levels, maneuver training gained at 15th, 19th levels, strike",
+   "community": "Debuffing with Style Green"
+  },
+  "archetype:Winding Path Renegade": {
+   "rating": 3,
+   "note": "A monastery mystery at 2nd (speed, Deflect Arrows and range, or masterwork metal gear) and monk moves from 4th: martial flexibility can pick monk class abilities (at your brawler level as monk level) as well as feats. Loses three bonus feats and the AC bonus.",
+   "page": 12,
+   "db": "Winding Path Renegade",
+   "ref": "classes/brawler-archetypes.md:415-443",
+   "source": "Adventurer's Guide, Advanced Class Origins",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Winding%20Path%20Renegade",
+   "replaces": "replaces bonus feats gained at 2nd, 8th, 14th levels, AC bonus",
+   "community": "Debuffing with Style Blue"
+  },
+  "archetype:Constructed Pugilist": {
+   "rating": 3,
+   "note": "A prosthetic limb that counts as an unarmed strike, with modifications at 1st, 6th, 10th, 12th and 20th (reach, shield bonus, grapple bonus, blades or spikes). Loses martial flexibility.",
+   "page": 12,
+   "db": "Constructed Pugilist",
+   "ref": "classes/brawler-archetypes.md:65-100",
+   "source": "People of the Wastes",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Constructed%20Pugilist",
+   "replaces": "replaces martial flexibility; changes class skills, bonus combat feats"
+  },
+  "archetype:Battle Dancer": {
+   "rating": 2,
+   "note": "Cha replaces Int for combat feats, Perform (dance) to feint, and a rolling flurry that forces a 5-ft. move before each attack. Dancing dodge spends attacks of opportunity for AC. The forced moves fight Pummeling Charge.",
+   "page": 12,
+   "db": "Battle Dancer",
+   "ref": "classes/brawler-archetypes.md:7-36",
+   "source": "Martial Arts Handbook",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Battle%20Dancer",
+   "replaces": "replaces cunning, AC bonus, knockout; changes class skills, armor proficiencies, flurry"
+  },
+  "archetype:Hinyasi": {
+   "rating": 2,
+   "note": "Improvised weapons count as close weapons and deal unarmed damage; a free maneuver on an improvised hit from 4th; +2 with one improvised size at 5th. A tavern-brawl theme.",
+   "page": 13,
+   "db": "Hinyasi",
+   "ref": "classes/brawler-archetypes.md:140-163",
+   "source": "Blood of the Ancients",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Hinyasi",
+   "replaces": "replaces bonus combat feat gained at 2nd level, knockout, close weapon mastery; changes armor proficiencies"
+  },
+  "archetype:Feral Striker": {
+   "rating": 2,
+   "note": "Shifter minor aspects (bear, bull, falcon, snake, stag, tiger, wolf) in place of martial flexibility. Small static bonuses for the class's signature trick.",
+   "page": 13,
+   "db": "Feral Striker",
+   "ref": "classes/brawler-archetypes.md:119-136",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Feral%20Striker",
+   "replaces": "replaces martial flexibility"
+  },
+  "archetype:Strong-Side Boxer": {
+   "rating": 2,
+   "note": "Off hand as a buckler for natural armor (+1 to +5), bleed on unarmed strikes, a chain-wrapped leg that counts as a chain shirt at 5th. Loses AC bonus and maneuver training.",
+   "page": 13,
+   "db": "Strong-Side Boxer",
+   "ref": "classes/brawler-archetypes.md:297-314",
+   "source": "Martial Arts Handbook",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Strong-Side%20Boxer",
+   "replaces": "replaces AC bonus, maneuver training, close weapon mastery"
+  },
+  "archetype:Steel-Breaker": {
+   "rating": 2,
+   "note": "Exploit weakness at 5th (swift action: a Wisdom check for +2 to hit and to ignore DR or hardness this turn), sunder and disarm training in place of maneuver training. Loses brawler's strike.",
+   "page": 13,
+   "db": "Steel-Breaker",
+   "ref": "classes/brawler-archetypes.md:261-274",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Steel-Breaker",
+   "replaces": "replaces strike; changes maneuver training",
+   "community": "Debuffing with Style Red"
+  },
+  "archetype:Turfer": {
+   "rating": 2,
+   "note": "Favored terrain: +2 initiative, +1 CMB and CMD, speed and endure elements there. Depends entirely on where the campaign goes.",
+   "page": 13,
+   "db": "Turfer",
+   "ref": "classes/brawler-archetypes.md:318-333",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Turfer",
+   "replaces": "replaces maneuver training, knockout"
+  },
+  "archetype:Hidden Viking Beast-Wrestler": {
+   "rating": 2,
+   "note": "Beast training: +2 CMB and CMD against a chosen creature type, rising, and AC against them. Strong in a giant or dragon campaign.",
+   "page": 13,
+   "db": "Hidden Viking Beast-Wrestler",
+   "ref": "classes/brawler-archetypes.md:337-348",
+   "source": "Advanced Class Origins",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Ulfen%20Beast-Wrestler",
+   "replaces": "replaces maneuver training, AC bonus"
+  },
+  "archetype:Wild Child": {
+   "rating": 2,
+   "note": "An animal companion at your full brawler level, and hunter's tricks from 5th. Paid for with all seven bonus combat feats and close weapon mastery.",
+   "page": 13,
+   "db": "Wild Child",
+   "ref": "classes/brawler-archetypes.md:396-411",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Wild%20Child",
+   "replaces": "replaces bonus combat feats gained at 2nd, 8th, 14th, 20th levels, close weapon mastery, bonus combat feats gained at 5th, 11th, 17th levels; changes maneuver training",
+   "community": "Debuffing with Style Red"
+  },
+  "archetype:Bouncer": {
+   "rating": 1,
+   "note": "Only matters in the bar-fight subsystem. Martial flexibility drops to 2 + 1/2 level a day, and you lose the 2nd-level bonus feat.",
+   "page": 13,
+   "db": "Bouncer",
+   "ref": "classes/brawler-archetypes.md:40-61",
+   "source": "Hidden Middle Sea Taverns",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Brawler%20Bouncer",
+   "replaces": "replaces bonus feat gained at 2nd level; changes martial flexibility, close weapon mastery"
+  },
+  "feat:Improved Unarmed Strike": {
+   "rating": 5,
+   "note": "Free at 1st from the unarmed strike class feature. Listed because so many feats need it.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Improved Unarmed Strike",
+   "ref": "feats/feats-i.md:2103-2126",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Unarmed%20Strike",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Becomes Unarmed Combatant (Ask Your GM #10), which adds the Improved Grapple benefits.",
+    "page": 42
+   }
+  },
+  "feat:Power Attack": {
+   "rating": 5,
+   "note": "–4/+8 at 12th on every flurry attack. Off-hand flurry attacks get half the damage by RAW (Ask Your GM #4).",
+   "page": 14,
+   "min_level": 1,
+   "db": "Power Attack",
+   "ref": "feats/feats-p.md:2136-2173",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Power%20Attack",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Risky Strike is a free option at BAB +1 with the same numbers.",
+    "page": 42
+   },
+   "community": "Debuffing with Style Blue"
+  },
+  "feat:Improved Initiative": {
+   "rating": 4,
+   "note": "+4 initiative. A brawler who acts first reaches the caster before it casts.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Improved Initiative",
+   "ref": "feats/feats-i.md:1179-1200",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Initiative",
+   "community": "Debuffing with Style Green"
+  },
+  "feat:Stunning Fist": {
+   "rating": 4,
+   "note": "Martial training counts you as a monk, so you get one attempt per brawler level a day. DC 10 + 1/2 level + Wis.",
+   "page": 14,
+   "min_level": 8,
+   "db": "Stunning Fist",
+   "ref": "feats/feats-s.md:7087-7112",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Stunning%20Fist"
+  },
+  "feat:Weapon Focus": {
+   "rating": 3,
+   "note": "Take it for unarmed strike: +1 on every flurry attack.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Weapon Focus",
+   "ref": "feats/feats-w.md:433-460",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Focus",
+   "community": "Debuffing with Style Blue"
+  },
+  "feat:Weapon Specialization": {
+   "rating": 3,
+   "note": "+2 damage per hit: +10 to +14 on a full flurry. Martial training makes brawler levels count as fighter levels.",
+   "page": 14,
+   "min_level": 4,
+   "db": "Weapon Specialization",
+   "ref": "feats/feats-w.md:526-561",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Specialization",
+   "community": "Debuffing with Style Green"
+  },
+  "feat:Medusa's Wrath": {
+   "rating": 3,
+   "note": "Two extra unarmed strikes at full BAB on a full attack against a dazed, flat-footed, paralyzed, staggered, stunned or unconscious foe. Pairs with Stunning Fist and knockout.",
+   "page": 14,
+   "min_level": 11,
+   "db": "Medusa's Wrath",
+   "ref": "feats/feats-m.md:1221-1244",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Medusa%27s%20Wrath"
+  },
+  "feat:Dazing Assault": {
+   "rating": 3,
+   "note": "–5 on every attack to daze each foe you hit (Fort DC 10 + BAB). A great borrow against a crowd.",
+   "page": 14,
+   "min_level": 11,
+   "db": "Dazing Assault",
+   "ref": "feats/feats-d.md:304-318",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dazing%20Assault"
+  },
+  "feat:Intimidating Prowess": {
+   "rating": 3,
+   "note": "Adds Strength to Intimidate. With Str 29 you demoralize like a bard.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Intimidating Prowess",
+   "ref": "feats/feats-i.md:3152-3173",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Intimidating%20Prowess"
+  },
+  "feat:Combat Reflexes": {
+   "rating": 3,
+   "note": "More attacks of opportunity with reach. Needed for Vicious Stomp and Bodyguard.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Combat Reflexes",
+   "ref": "feats/feats-c.md:2176-2201",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Reflexes",
+   "community": "Debuffing with Style Orange"
+  },
+  "feat:Extra Martial Flexibility": {
+   "rating": 3,
+   "note": "Three more martial flexibility uses a day. Not a combat feat, so it takes a character-level slot.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Extra Martial Flexibility",
+   "ref": "feats/feats-e.md:3391-3400",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Martial%20Flexibility"
+  },
+  "feat:Combat Stamina": {
+   "rating": 3,
+   "note": "A stamina pool for combat tricks; Barroom Brawler's trick speeds up flexibility. Optional rule (Ask Your GM #9).",
+   "page": 14,
+   "min_level": 1,
+   "db": "Combat Stamina",
+   "ref": "feats/feats-c.md:2218-2229",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Stamina"
+  },
+  "feat:Greater Weapon Focus": {
+   "rating": 2,
+   "note": "Another +1 to hit. Fine for a late bonus feat once the style chain is done.",
+   "page": 14,
+   "min_level": 8,
+   "db": "Greater Weapon Focus",
+   "ref": "feats/feats-g.md:2018-2034",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Weapon%20Focus"
+  },
+  "feat:Greater Weapon Specialization": {
+   "rating": 2,
+   "note": "+2 more damage per hit, for a fourth feat in the chain. A long campaign only.",
+   "page": 14,
+   "min_level": 12,
+   "db": "Greater Weapon Specialization",
+   "ref": "feats/feats-g.md:2069-2085",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Weapon%20Specialization",
+   "community": "Debuffing with Style Orange"
+  },
+  "feat:Improved Critical": {
+   "rating": 2,
+   "note": "Unarmed strikes threaten on a 20 only, so this doubles a small number.",
+   "page": 14,
+   "min_level": 8,
+   "db": "Improved Critical",
+   "ref": "feats/feats-i.md:592-619",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Critical"
+  },
+  "feat:Gorgon's Fist": {
+   "rating": 2,
+   "note": "A standard-action stagger. Mostly a step towards Medusa's Wrath.",
+   "page": 14,
+   "min_level": 6,
+   "db": "Gorgon's Fist",
+   "ref": "feats/feats-g.md:709-732",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Gorgon%27s%20Fist"
+  },
+  "feat:Scorpion Style": {
+   "rating": 2,
+   "note": "A standard-action unarmed strike that cuts speed to 5 ft. A tax for Medusa's Wrath.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Scorpion Style",
+   "ref": "feats/feats-s.md:717-740",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Scorpion%20Style",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Replaced by Scorpion Stance.",
+    "page": 42
+   }
+  },
+  "feat:One-Inch Punch": {
+   "rating": 2,
+   "note": "Trade flurry attacks for one big hit and a bull rush. A full flurry almost always does more.",
+   "page": 15,
+   "min_level": 6,
+   "db": "One-Inch Punch",
+   "ref": "feats/feats-o.md:319-328",
+   "source": "Martial Arts Handbook",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=One-Inch%20Punch"
+  },
+  "feat:Elemental Fist": {
+   "rating": 2,
+   "note": "+1d6 energy a few times a day. Too small to spend a feat on.",
+   "page": 15,
+   "min_level": 8,
+   "db": "Elemental Fist",
+   "ref": "feats/feats-e.md:633-658",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Elemental%20Fist"
+  },
+  "feat:Feral Combat Training": {
+   "rating": 2,
+   "note": "Its FAQ lets a monk flurry with a natural attack, but brawler's flurry bans natural weapons (Ask Your GM #6).",
+   "page": 15,
+   "min_level": 1,
+   "db": "Feral Combat Training",
+   "ref": "feats/feats-f.md:881-905",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Feral%20Combat%20Training"
+  },
+  "feat:Cornugon Smash": {
+   "rating": 2,
+   "note": "A free demoralize on a Power Attack hit. Low-Cha brawlers fail the check.",
+   "page": 15,
+   "min_level": 6,
+   "db": "Cornugon Smash",
+   "ref": "feats/feats-c.md:2993-3002",
+   "source": "Hidden Devil Empire, Empire of Devils",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Cornugon%20Smash"
+  },
+  "feat:Lunge": {
+   "rating": 2,
+   "note": "+5 ft. reach for a turn at –2 AC. Better as a borrow.",
+   "page": 15,
+   "min_level": 6,
+   "db": "Lunge",
+   "ref": "feats/feats-l.md:1389-1412",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lunge"
+  },
+  "feat:Barroom Brawler": {
+   "rating": 2,
+   "note": "For a brawler: one more martial flexibility use a day. Not a combat feat.",
+   "page": 15,
+   "min_level": 4,
+   "db": "Barroom Brawler",
+   "ref": "feats/feats-b.md:188-204",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Barroom%20Brawler"
+  },
+  "feat:Vital Strike": {
+   "rating": 1,
+   "note": "Needs the attack action: no help on a full attack, and not on a charge (official FAQ). You always want to flurry.",
+   "page": 15,
+   "min_level": 6,
+   "db": "Vital Strike",
+   "ref": "feats/feats-v.md:900-932",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Vital%20Strike"
+  },
+  "feat:Furious Focus": {
+   "rating": 1,
+   "note": "Needs a two-handed weapon or a one-handed weapon in two hands. No help to unarmed strikes.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Furious Focus",
+   "ref": "feats/feats-f.md:3003-3026",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Furious%20Focus",
+   "community": "Debuffing with Style Red"
+  },
+  "feat:Jabbing Style": {
+   "rating": 5,
+   "note": "+1d6 each time you hit a foe you already hit with an unarmed strike this round. Built for flurries.",
+   "page": 15,
+   "min_level": 2,
+   "db": "Jabbing Style",
+   "ref": "feats/feats-j.md:43-57",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Jabbing%20Style"
+  },
+  "feat:Jabbing Master": {
+   "rating": 5,
+   "note": "The Jabbing Style bonus becomes 2d6 on the second hit and 4d6 on the third and later hits (Ask Your GM #5): about +40 damage on a full flurry.",
+   "page": 15,
+   "min_level": 8,
+   "db": "Jabbing Master",
+   "ref": "feats/feats-j.md:25-39",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Jabbing%20Master",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Still names Power Attack and Mobility (Ask Your GM #10).",
+    "page": 42
+   }
+  },
+  "feat:Pummeling Charge": {
+   "rating": 5,
+   "note": "A full attack at the end of a charge: pounce for a brawler. Every attack must qualify for Pummeling Style.",
+   "page": 15,
+   "min_level": 8,
+   "db": "Pummeling Charge",
+   "ref": "feats/feats-p.md:2915-2931",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Pummeling%20Charge"
+  },
+  "feat:Pummeling Style": {
+   "rating": 4,
+   "note": "Total all hits on one foe before damage reduction. Unarmed strikes only (official FAQ).",
+   "page": 15,
+   "min_level": 2,
+   "db": "Pummeling Style",
+   "ref": "feats/feats-p.md:2935-2956",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Pummeling%20Style"
+  },
+  "feat:Jabbing Dancer": {
+   "rating": 3,
+   "note": "A free 5-ft. step around the foe on each hit. Mostly a step to Jabbing Master.",
+   "page": 15,
+   "min_level": 5,
+   "db": "Jabbing Dancer",
+   "ref": "feats/feats-j.md:7-21",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Jabbing%20Dancer",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Needs Mobility, which EitR folds into Dodge (Ask Your GM).",
+    "page": 42
+   }
+  },
+  "feat:Pummeling Bully": {
+   "rating": 3,
+   "note": "A free trip or reposition after a Pummeling full attack. Costs Improved Trip and Improved Reposition, so borrow them.",
+   "page": 15,
+   "min_level": 5,
+   "db": "Pummeling Bully",
+   "ref": "feats/feats-p.md:2897-2911",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Pummeling%20Bully",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Needs Deft Maneuvers in place of the two removed feats (Ask Your GM).",
+    "page": 42
+   }
+  },
+  "feat:Dragon Style": {
+   "rating": 3,
+   "note": "1.5 × Str on the first unarmed hit each round, charge through allies and difficult terrain, +2 on saves against sleep, paralysis and stun. Needs Str 15 and Acrobatics 3 ranks.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Dragon Style",
+   "ref": "feats/feats-d.md:3683-3699",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dragon%20Style"
+  },
+  "feat:Snake Style": {
+   "rating": 3,
+   "note": "Immediate action: a Sense Motive check as your AC or touch AC against one attack. Wis brawlers love it.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Snake Style",
+   "ref": "feats/feats-s.md:3917-3933",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Snake%20Style"
+  },
+  "feat:Snake Fang": {
+   "rating": 3,
+   "note": "An attack of opportunity when a foe misses you, and a second strike if it hits. Needs Sense Motive 9 ranks.",
+   "page": 15,
+   "min_level": 9,
+   "db": "Snake Fang",
+   "ref": "feats/feats-s.md:3879-3893",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Snake%20Fang"
+  },
+  "feat:Crane Wing": {
+   "rating": 3,
+   "note": "+4 dodge AC against melee while fighting defensively with a hand free. Borrow it against one big melee brute.",
+   "page": 15,
+   "min_level": 5,
+   "db": "Crane Wing",
+   "ref": "feats/feats-c.md:3634-3648",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Crane%20Wing"
+  },
+  "feat:Kraken Style": {
+   "rating": 3,
+   "note": "Wis to damage on each successful grapple check. The grappler's style.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Kraken Style",
+   "ref": "feats/feats-k.md:537-546",
+   "source": "Melee Tactics Toolbox",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Kraken%20Style"
+  },
+  "feat:Grabbing Style": {
+   "rating": 3,
+   "note": "Grapple one-handed without the –4, and keep your Dex bonus to AC while pinning.",
+   "page": 15,
+   "min_level": 2,
+   "db": "Grabbing Style",
+   "ref": "feats/feats-g.md:823-839",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Grabbing%20Style"
+  },
+  "feat:Dragon Ferocity": {
+   "rating": 2,
+   "note": "Per the official FAQ, 2 × Str on the first hit and 1.5 × Str on the rest. Needs Stunning Fist and Acrobatics 5 ranks.",
+   "page": 15,
+   "min_level": 8,
+   "db": "Dragon Ferocity",
+   "ref": "feats/feats-d.md:3610-3633",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dragon%20Ferocity"
+  },
+  "feat:Snake Sidewind": {
+   "rating": 2,
+   "note": "+4 CMD against trip and a critical-confirmation trick. A step to Snake Fang.",
+   "page": 15,
+   "min_level": 6,
+   "db": "Snake Sidewind",
+   "ref": "feats/feats-s.md:3897-3913",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Snake%20Sidewind"
+  },
+  "feat:Crane Style": {
+   "rating": 2,
+   "note": "Fighting defensively costs only –2, with +1 more dodge AC. A defensive borrow.",
+   "page": 16,
+   "min_level": 2,
+   "db": "Crane Style",
+   "ref": "feats/feats-c.md:3616-3630",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Crane%20Style"
+  },
+  "feat:Crane Riposte": {
+   "rating": 2,
+   "note": "A counterattack after Crane Wing deflects. Defensive brawlers only.",
+   "page": 16,
+   "min_level": 7,
+   "db": "Crane Riposte",
+   "ref": "feats/feats-c.md:3598-3612",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Crane%20Riposte"
+  },
+  "feat:Boar Style": {
+   "rating": 2,
+   "note": "2d6 once a round when two unarmed hits land on one foe (official FAQ: not ongoing bleed). Jabbing Style does more.",
+   "page": 16,
+   "min_level": 3,
+   "db": "Boar Style",
+   "ref": "feats/feats-b.md:1981-2002",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Boar%20Style"
+  },
+  "feat:Tiger Style": {
+   "rating": 2,
+   "note": "Slashing unarmed strikes, bleed on a crit and +2 CMD against bull rush, overrun and trip.",
+   "page": 16,
+   "min_level": 3,
+   "db": "Tiger Style",
+   "ref": "feats/feats-t.md:1282-1298",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Tiger%20Style"
+  },
+  "feat:Tiger Claws": {
+   "rating": 2,
+   "note": "A standard-action two-handed strike with a free bull rush. The Dragon Ferocity FAQ corrects its Strength wording.",
+   "page": 16,
+   "min_level": 5,
+   "db": "Tiger Claws",
+   "ref": "feats/feats-t.md:1239-1260",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Tiger%20Claws"
+  },
+  "feat:Kraken Wrack": {
+   "rating": 2,
+   "note": "Kraken damage rises to Wis + 4, and you can crush the foe when you maintain. Grappler only.",
+   "page": 16,
+   "min_level": 7,
+   "db": "Kraken Wrack",
+   "ref": "feats/feats-k.md:565-574",
+   "source": "Melee Tactics Toolbox",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Kraken%20Wrack"
+  },
+  "feat:Panther Style": {
+   "rating": 2,
+   "note": "A swift-action unarmed strike back when a foe takes an attack of opportunity on your movement. Needs Wis 13 and Combat Reflexes.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Panther Style",
+   "ref": "feats/feats-p.md:309-323",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Panther%20Style"
+  },
+  "feat:Snapping Turtle Style": {
+   "rating": 2,
+   "note": "+1 shield AC with a hand free. A cheap early defence.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Snapping Turtle Style",
+   "ref": "feats/feats-s.md:4026-4040",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Snapping%20Turtle%20Style"
+  },
+  "feat:Combat Style Master": {
+   "rating": 2,
+   "note": "Switch style as a free action and start combat in one. You still use one style at a time.",
+   "page": 16,
+   "min_level": 5,
+   "db": "Combat Style Master",
+   "ref": "feats/feats-c.md:2233-2249",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Style%20Master"
+  },
+  "feat:Boar Ferocity": {
+   "rating": 1,
+   "note": "Piercing damage and a demoralize. Weak.",
+   "page": 16,
+   "min_level": 6,
+   "db": "Boar Ferocity",
+   "ref": "feats/feats-b.md:1945-1959",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Boar%20Ferocity"
+  },
+  "feat:Charging Stag Style": {
+   "rating": 1,
+   "note": "Charge around corners and through allies, but only one attack at the end: the opposite of Pummeling Charge.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Charging Stag Style",
+   "ref": "feats/feats-c.md:1264-1275",
+   "source": "Heroes of the Wild",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Charging%20Stag%20Style"
+  },
+  "feat:Outslug Style": {
+   "rating": 1,
+   "note": "Close weapons only, not unarmed strikes.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Outslug Style",
+   "ref": "feats/feats-o.md:790-801",
+   "source": "Weapon Master's Handbook",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Outslug%20Style"
+  },
+  "feat:Improved Trip": {
+   "rating": 4,
+   "note": "Trip in place of flurry attacks without provoking, +2. Large brawlers trip almost anything.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Improved Trip",
+   "ref": "feats/feats-i.md:2021-2048",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Trip",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Folded into Deft Maneuvers.",
+    "page": 42
+   }
+  },
+  "feat:Greater Trip": {
+   "rating": 4,
+   "note": "A tripped foe provokes. With reach and Combat Reflexes that is a free hit each trip.",
+   "page": 16,
+   "min_level": 6,
+   "db": "Greater Trip",
+   "ref": "feats/feats-g.md:1938-1963",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Trip",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Needs Deft Maneuvers.",
+    "page": 42
+   }
+  },
+  "feat:Improved Grapple": {
+   "rating": 4,
+   "note": "Grapple without provoking, +2. The best borrow against a caster. Needs Dex 13.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Improved Grapple",
+   "ref": "feats/feats-i.md:1048-1075",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Grapple",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Folded into Unarmed Combatant.",
+    "page": 42
+   }
+  },
+  "feat:Quick Dirty Trick": {
+   "rating": 4,
+   "note": "A dirty trick in place of your first flurry attack: blind the foe, then hit it.",
+   "page": 16,
+   "min_level": 6,
+   "db": "Quick Dirty Trick",
+   "ref": "feats/feats-q.md:87-103",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Quick%20Dirty%20Trick"
+  },
+  "feat:Combat Expertise": {
+   "rating": 3,
+   "note": "The gate to trip, disarm, dirty trick, reposition and steal. Owning it makes every borrow in those trees one use cheaper.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Combat Expertise",
+   "ref": "feats/feats-c.md:2105-2128",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Expertise",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Defensive Stance is a free option at BAB +1.",
+    "page": 42
+   }
+  },
+  "feat:Vicious Stomp": {
+   "rating": 3,
+   "note": "An unarmed attack of opportunity whenever a foe falls prone next to you. With Greater Trip a trip provokes twice (official FAQ).",
+   "page": 16,
+   "min_level": 1,
+   "db": "Vicious Stomp",
+   "ref": "feats/feats-v.md:596-626",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Vicious%20Stomp"
+  },
+  "feat:Greater Grapple": {
+   "rating": 3,
+   "note": "Maintain as a move action, so you can grapple and damage twice a round.",
+   "page": 16,
+   "min_level": 6,
+   "db": "Greater Grapple",
+   "ref": "feats/feats-g.md:1479-1495",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Grapple"
+  },
+  "feat:Chokehold": {
+   "rating": 3,
+   "note": "A pinned foe can't breathe or speak, so no verbal spells. The caster killer.",
+   "page": 16,
+   "min_level": 5,
+   "db": "Chokehold",
+   "ref": "feats/feats-c.md:1422-1436",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Chokehold"
+  },
+  "feat:Improved Dirty Trick": {
+   "rating": 3,
+   "note": "Blind, entangle, sicken, deafen or shake without provoking, +2.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Improved Dirty Trick",
+   "ref": "feats/feats-i.md:701-728",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Dirty%20Trick",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Folded into Deft Maneuvers.",
+    "page": 42
+   }
+  },
+  "feat:Greater Dirty Trick": {
+   "rating": 3,
+   "note": "The condition lasts 1d4 rounds and takes a standard action to remove.",
+   "page": 16,
+   "min_level": 6,
+   "db": "Greater Dirty Trick",
+   "ref": "feats/feats-g.md:1325-1341",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Dirty%20Trick"
+  },
+  "feat:Dirty Fighting": {
+   "rating": 3,
+   "note": "When you flank, your maneuver doesn't provoke, or the flanking bonus on it doubles to +4.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Dirty Fighting",
+   "ref": "feats/feats-d.md:2013-2022",
+   "source": "Dirty Tactics Toolbox",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dirty%20Fighting"
+  },
+  "feat:Ki Throw": {
+   "rating": 2,
+   "note": "Choose where the tripped foe lands: into a flank or away from the wizard.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Ki Throw",
+   "ref": "feats/feats-k.md:89-105",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Ki%20Throw"
+  },
+  "feat:Felling Smash": {
+   "rating": 2,
+   "note": "A swift-action trip after a Power Attack hit with the attack action. For standard-action rounds only.",
+   "page": 17,
+   "min_level": 6,
+   "db": "Felling Smash",
+   "ref": "feats/feats-f.md:848-862",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Felling%20Smash"
+  },
+  "feat:Rapid Grappler": {
+   "rating": 2,
+   "note": "After a Greater Grapple maintain, a swift-action grapple check at –5.",
+   "page": 17,
+   "min_level": 9,
+   "db": "Rapid Grappler",
+   "ref": "feats/feats-r.md:343-357",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Rapid%20Grappler"
+  },
+  "feat:Pinning Knockout": {
+   "rating": 2,
+   "note": "Double nonlethal damage against a pinned foe. For taking prisoners.",
+   "page": 17,
+   "min_level": 9,
+   "db": "Pinning Knockout",
+   "ref": "feats/feats-p.md:1099-1113",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Pinning%20Knockout"
+  },
+  "feat:Stunning Pin": {
+   "rating": 2,
+   "note": "Spend a Stunning Fist use when you pin.",
+   "page": 17,
+   "min_level": 8,
+   "db": "Stunning Pin",
+   "ref": "feats/feats-s.md:7142-7156",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Stunning%20Pin"
+  },
+  "feat:Improved Disarm": {
+   "rating": 2,
+   "note": "Disarm without provoking, +2.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Improved Disarm",
+   "ref": "feats/feats-i.md:732-759",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Disarm",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Folded into Deft Maneuvers.",
+    "page": 42
+   }
+  },
+  "feat:Disarming Strike": {
+   "rating": 2,
+   "note": "A free disarm on a critical hit. You rarely crit.",
+   "page": 17,
+   "min_level": 9,
+   "db": "Disarming Strike",
+   "ref": "feats/feats-d.md:2078-2096",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Disarming%20Strike"
+  },
+  "feat:Improved Reposition": {
+   "rating": 2,
+   "note": "Pull a foe into a flank or away from an ally. Pummeling Bully needs it.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Improved Reposition",
+   "ref": "feats/feats-i.md:1600-1627",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Reposition",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Folded into Deft Maneuvers.",
+    "page": 42
+   }
+  },
+  "feat:Improved Bull Rush": {
+   "rating": 2,
+   "note": "Bull rush without provoking. Free to the Living Avalanche.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Improved Bull Rush",
+   "ref": "feats/feats-i.md:423-450",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Bull%20Rush",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Folded into Powerful Maneuvers.",
+    "page": 42
+   }
+  },
+  "feat:Greater Bull Rush": {
+   "rating": 2,
+   "note": "A bull-rushed foe provokes from your allies.",
+   "page": 17,
+   "min_level": 6,
+   "db": "Greater Bull Rush",
+   "ref": "feats/feats-g.md:1236-1252",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Bull%20Rush"
+  },
+  "feat:Improved Overrun": {
+   "rating": 2,
+   "note": "Run through a line of foes. Living Avalanche territory.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Improved Overrun",
+   "ref": "feats/feats-i.md:1411-1438",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Overrun",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Folded into Powerful Maneuvers.",
+    "page": 42
+   }
+  },
+  "feat:Improved Steal": {
+   "rating": 2,
+   "note": "Take a holy symbol, wand or component pouch.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Improved Steal",
+   "ref": "feats/feats-i.md:1832-1859",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Steal",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Folded into Deft Maneuvers.",
+    "page": 42
+   }
+  },
+  "feat:Agile Maneuvers": {
+   "rating": 2,
+   "note": "Dex instead of Str to CMB: essential for a Dex brawler, useless for a Str one.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Agile Maneuvers",
+   "ref": "feats/feats-a.md:557-571",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Agile%20Maneuvers",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Renamed Agile Combatant.",
+    "page": 42
+   },
+   "community": "Debuffing with Style Blue"
+  },
+  "feat:Improved Sunder": {
+   "rating": 1,
+   "note": "Destroys the loot you came for.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Improved Sunder",
+   "ref": "feats/feats-i.md:1924-1951",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Sunder",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Folded into Powerful Maneuvers.",
+    "page": 42
+   }
+  },
+  "feat:Iron Will": {
+   "rating": 4,
+   "note": "+2 to your weakest save. A dominated brawler is the party's worst enemy.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Iron Will",
+   "ref": "feats/feats-i.md:3311-3327",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Iron%20Will",
+   "community": "Debuffing with Style Green"
+  },
+  "feat:Dodge": {
+   "rating": 3,
+   "note": "+1 dodge AC. A step to Mobility and the Jabbing chain. Needs Dex 13.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Dodge",
+   "ref": "feats/feats-d.md:3175-3198",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dodge",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Includes Mobility.",
+    "page": 42
+   },
+   "community": "Debuffing with Style Green"
+  },
+  "feat:Improved Iron Will": {
+   "rating": 3,
+   "note": "One Will reroll a day.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Improved Iron Will",
+   "ref": "feats/feats-i.md:1217-1226",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Iron%20Will"
+  },
+  "feat:Step Up": {
+   "rating": 3,
+   "note": "Follow a foe that 5-ft. steps away, so it can't escape your flurry.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Step Up",
+   "ref": "feats/feats-s.md:6149-6163",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Step%20Up",
+   "community": "Debuffing with Style Orange"
+  },
+  "feat:Step Up and Strike": {
+   "rating": 3,
+   "note": "Attack the foe as you follow it.",
+   "page": 17,
+   "min_level": 6,
+   "db": "Step Up and Strike",
+   "ref": "feats/feats-s.md:6167-6183",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Step%20Up%20and%20Strike"
+  },
+  "feat:Deflect Arrows": {
+   "rating": 3,
+   "note": "Stop one ranged weapon attack a round with a free hand. Borrow it against archers. Needs Dex 13.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Deflect Arrows",
+   "ref": "feats/feats-d.md:1062-1085",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deflect%20Arrows"
+  },
+  "feat:Blind-Fight": {
+   "rating": 3,
+   "note": "Reroll concealment misses. The borrow against invisible foes and darkness.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Blind-Fight",
+   "ref": "feats/feats-b.md:1306-1335",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Blind-Fight"
+  },
+  "feat:Disruptive": {
+   "rating": 3,
+   "note": "+4 to the DC for foes casting defensively next to you. With reach you cover a lot of squares. Needs 6th-level fighter: martial training covers it.",
+   "page": 17,
+   "min_level": 6,
+   "db": "Disruptive",
+   "ref": "feats/feats-d.md:2443-2466",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Disruptive"
+  },
+  "feat:Spellbreaker": {
+   "rating": 3,
+   "note": "Foes who fail to cast defensively provoke from you. Needs 10th-level fighter.",
+   "page": 17,
+   "min_level": 10,
+   "db": "Spellbreaker",
+   "ref": "feats/feats-s.md:4836-4863",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spellbreaker"
+  },
+  "feat:Bodyguard": {
+   "rating": 3,
+   "note": "Use an attack of opportunity to aid an adjacent ally's AC.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Bodyguard",
+   "ref": "feats/feats-b.md:2050-2073",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Bodyguard"
+  },
+  "feat:In Harm's Way": {
+   "rating": 3,
+   "note": "Take the hit for an ally. Big hit points make you a good shield.",
+   "page": 18,
+   "min_level": 1,
+   "db": "In Harm's Way",
+   "ref": "feats/feats-i.md:2319-2333",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=In%20Harm%27s%20Way"
+  },
+  "feat:Shatter Defenses": {
+   "rating": 3,
+   "note": "Shaken foes are flat-footed against you, which also turns on Medusa's Wrath.",
+   "page": 18,
+   "min_level": 6,
+   "db": "Shatter Defenses",
+   "ref": "feats/feats-s.md:2138-2161",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shatter%20Defenses"
+  },
+  "feat:Mobility": {
+   "rating": 2,
+   "note": "+4 AC against attacks of opportunity from movement. Taken for Jabbing Dancer.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Mobility",
+   "ref": "feats/feats-m.md:1804-1829",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mobility",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Merged into Dodge.",
+    "page": 42
+   }
+  },
+  "feat:Lightning Reflexes": {
+   "rating": 2,
+   "note": "+2 Reflex. Take Iron Will first.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Lightning Reflexes",
+   "ref": "feats/feats-l.md:812-828",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lightning%20Reflexes"
+  },
+  "feat:Toughness": {
+   "rating": 2,
+   "note": "+15 hit points at 12th. Fine, never exciting.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Toughness",
+   "ref": "feats/feats-t.md:1668-1684",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Toughness"
+  },
+  "feat:Following Step": {
+   "rating": 2,
+   "note": "Follow up to 10 ft.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Following Step",
+   "ref": "feats/feats-f.md:2418-2434",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Following%20Step"
+  },
+  "feat:Dazzling Display": {
+   "rating": 2,
+   "note": "Demoralize every foe within 30 ft. as a full-round action. A step to Shatter Defenses.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Dazzling Display",
+   "ref": "feats/feats-d.md:351-374",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dazzling%20Display"
+  },
+  "feat:Enforcer": {
+   "rating": 2,
+   "note": "A free demoralize when you deal nonlethal damage, which a brawler can switch to with no penalty.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Enforcer",
+   "ref": "feats/feats-e.md:1326-1343",
+   "source": "APG, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Enforcer"
+  },
+  "feat:Spring Attack": {
+   "rating": 1,
+   "note": "A single attack: you give up your flurry.",
+   "page": 18,
+   "min_level": 4,
+   "db": "Spring Attack",
+   "ref": "feats/feats-s.md:5483-5520",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spring%20Attack"
+  },
+  "feat:Great Fortitude": {
+   "rating": 1,
+   "note": "Fortitude is already your best save.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Great Fortitude",
+   "ref": "feats/feats-g.md:1079-1095",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Great%20Fortitude"
+  },
+  "feat:Snatch Arrows": {
+   "rating": 1,
+   "note": "Dex 15 is hard for a Strength brawler.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Snatch Arrows",
+   "ref": "feats/feats-s.md:4074-4099",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Snatch%20Arrows"
+  },
+  "feat:Outflank": {
+   "rating": 3,
+   "note": "+4 flanking bonus with an ally who has it. An Exemplar can hand it to the party.",
+   "page": 18,
+   "min_level": 4,
+   "db": "Outflank",
+   "ref": "feats/feats-o.md:759-773",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Outflank"
+  },
+  "feat:Paired Opportunists": {
+   "rating": 2,
+   "note": "Attacks of opportunity with an adjacent ally who has it.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Paired Opportunists",
+   "ref": "feats/feats-p.md:176-188",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Paired%20Opportunists"
+  },
+  "feat:Gang Up": {
+   "rating": 2,
+   "note": "Flank whenever two allies threaten the foe. Needs Combat Expertise.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Gang Up",
+   "ref": "feats/feats-g.md:23-46",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Gang%20Up"
+  },
+  "feat:Feint Partner": {
+   "rating": 2,
+   "note": "When an ally with the feat feints, the foe loses its Dex bonus against your next attack too.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Feint Partner",
+   "ref": "feats/feats-f.md:786-800",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Feint%20Partner"
+  },
+  "feat:Precise Strike": {
+   "rating": 2,
+   "note": "+1d6 precision damage on each hit while you and an ally with the feat flank the same foe. Needs Dex 13.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Precise Strike",
+   "ref": "feats/feats-p.md:2342-2356",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Precise%20Strike"
+  },
+  "feat:Shield Master": {
+   "rating": 3,
+   "note": "No penalties for bashing while you hold another weapon, and the shield's enhancement bonus applies to bashes. Free to the Shield Champion at 11th if you qualify.",
+   "page": 18,
+   "min_level": 11,
+   "db": "Shield Master",
+   "ref": "feats/feats-s.md:2282-2303",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shield%20Master"
+  },
+  "feat:Improved Shield Bash": {
+   "rating": 2,
+   "note": "Keep your shield's AC bonus when you bash. The Shield Champion's first feat.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Improved Shield Bash",
+   "ref": "feats/feats-i.md:1711-1727",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Shield%20Bash"
+  },
+  "feat:Shield Focus": {
+   "rating": 2,
+   "note": "+1 shield AC.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Shield Focus",
+   "ref": "feats/feats-s.md:2242-2265",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shield%20Focus"
+  },
+  "feat:Shield Slam": {
+   "rating": 2,
+   "note": "A free bull rush on every shield bash hit. Needs Two-Weapon Fighting.",
+   "page": 18,
+   "min_level": 6,
+   "db": "Shield Slam",
+   "ref": "feats/feats-s.md:2372-2395",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shield%20Slam"
+  },
+  "feat:Bashing Finish": {
+   "rating": 2,
+   "note": "A free shield bash when you confirm a critical hit.",
+   "page": 18,
+   "min_level": 11,
+   "db": "Bashing Finish",
+   "ref": "feats/feats-b.md:208-222",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Bashing%20Finish"
+  },
+  "feat:Greater Overrun": {
+   "rating": 2,
+   "note": "+2 more on overrun, and a foe knocked prone by your overrun provokes attacks of opportunity. For the Living Avalanche.",
+   "page": 18,
+   "min_level": 6,
+   "db": "Greater Overrun",
+   "ref": "feats/feats-g.md:1573-1589",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Overrun"
+  },
+  "feat:Extra Performance": {
+   "rating": 2,
+   "note": "Exemplar only: +6 rounds of inspiring prowess a day. Agree that the exemplar qualifies (its prowess counts as bardic performance for feats).",
+   "page": 19,
+   "min_level": 1,
+   "db": "Extra Performance",
+   "ref": "feats/feats-e.md:3501-3512",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Performance"
+  },
+  "feat:Lingering Performance": {
+   "rating": 2,
+   "note": "Exemplar only: inspire courage lasts 2 rounds after you stop. Same qualification question as Extra Performance.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Lingering Performance",
+   "ref": "feats/feats-l.md:876-885",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lingering%20Performance"
+  },
+  "feat:Two-Weapon Fighting": {
+   "rating": 1,
+   "note": "Brawler's flurry already gives it while you flurry. Take it as a real feat only for the shield feats (Dex 15).",
+   "page": 19,
+   "min_level": 1,
+   "db": "Two-Weapon Fighting",
+   "ref": "feats/feats-t.md:2823-2848",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Two-Weapon%20Fighting",
+   "eitr": {
+    "rating": 1,
+    "removed": false,
+    "note": "Prerequisite stays Dex 15.",
+    "page": 42
+   }
+  },
+  "multiclass:Barbarian 1": {
+   "rating": 3,
+   "note": "Rage: +4 Str and Con, +2 Will, for a few rounds a day, and fast movement. Every flurry hit gains the Str. Costs a step of unarmed damage and a later flexibility step for a long time.",
+   "page": 20
+  },
+  "multiclass:Fighter 1 or 2": {
+   "rating": 2,
+   "note": "A bonus combat feat and heavy armor proficiency. Martial training already counts brawler levels as fighter levels, so this is rarely worth it.",
+   "page": 20
+  },
+  "multiclass:Monk 1 (or Unchained Monk 1)": {
+   "rating": 2,
+   "note": "Wis to AC in no armor and a bonus feat. Monk and brawler flurries don't combine.",
+   "page": 20
+  },
+  "multiclass:Alchemist 1": {
+   "rating": 2,
+   "note": "Mutagen (+4 alchemical bonus, +2 natural armor) and extracts, keeping martial flexibility. Alchemist levels stack with a Mutagenic Mauler's for its mutagen.",
+   "page": 20
+  },
+  "multiclass:Any class past 2nd level": {
+   "rating": 1,
+   "note": "Every level away from brawler delays your next unarmed die, flurry step and flexibility step.",
+   "page": 20
+  },
+  "prestige:Stalwart Defender": {
+   "rating": 3,
+   "note": "d12, full BAB, an AC bonus, a defensive stance and DR up to 5/–. A tank that stops moving. Its levels don't raise your unarmed damage or flurry.",
+   "page": 20,
+   "db": "Stalwart Defender",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Stalwart%20Defender"
+  },
+  "prestige:Pit Fighter": {
+   "rating": 3,
+   "note": "Full BAB, showmanship, arena weapon expertise and weapon tricks for a gladiator. Needs Dazzling Display, Intimidate 5 ranks, Perform 3 ranks and rage or orc ferocity (a half-orc qualifies). Doesn't advance brawler features.",
+   "page": 20,
+   "db": "Pit Fighter",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Pit%20Fighter"
+  },
+  "prestige:Champion of Hidden Perfection God": {
+   "rating": 1,
+   "note": "Needs the smite evil and still mind class features, so a brawler can't qualify without paladin and monk levels.",
+   "page": 20,
+   "db": "Champion of Hidden Perfection God",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Champion%20of%20Hidden%20Perfection%20God"
+  },
+  "prestige:Sentinel": {
+   "rating": 2,
+   "note": "Full BAB, symbolic weapon, divine boons and bonus feats. Needs Deific Obedience and Weapon Focus with your deity's favored weapon (unarmed strike for Hidden Perfection God).",
+   "page": 20,
+   "db": "Sentinel",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sentinel"
+  },
+  "prestige:Student of War": {
+   "rating": 2,
+   "note": "Full BAB, know your enemy, extra skills and combat feats. Read its requirements before you plan on it.",
+   "page": 20,
+   "db": "Student of War",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Student%20of%20War"
+  },
+  "prestige:Hidden Viking Guard": {
+   "rating": 2,
+   "note": "Rage and bodyguard features for a Hidden Viking-themed defender.",
+   "page": 20,
+   "db": "Hidden Viking Guard",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Viking%20Guard"
+  },
+  "prestige:Shadowdancer": {
+   "rating": 1,
+   "note": "Hide in plain sight and shadow jumps; 3/4 BAB and no brawler progression.",
+   "page": 20,
+   "db": "Shadowdancer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shadowdancer"
+  },
+  "item:Amulet of Mighty Fists": {
+   "rating": 5,
+   "note": "Enhancement bonus on unarmed attack and damage rolls; can carry weapon special abilities instead. Official FAQ price: 4,000 / 16,000 / 36,000 / 64,000 / 100,000 gp.",
+   "page": 21,
+   "db": "Amulet of Mighty Fists",
+   "ref": "magic-items/wondrous-neck.md:375-425",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Amulet%20of%20Mighty%20Fists1"
+  },
+  "item:Brawling": {
+   "rating": 5,
+   "note": "Armor quality (+3 bonus price): +2 on unarmed attack and damage rolls and on grapple checks, and unarmed strikes count as magic. Not an enhancement bonus, so it stacks with the amulet.",
+   "page": 21,
+   "db": "Brawling",
+   "ref": "magic-items/armor-and-shields-a-l.md:908-922",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicArmorDisplay.aspx?ItemName=Brawling"
+  },
+  "item:Belt of Physical Might": {
+   "rating": 5,
+   "note": "+2/+4/+6 to two physical scores: Str and Con. 10,000 / 40,000 / 90,000 gp.",
+   "page": 21,
+   "db": "Belt of Physical Might",
+   "ref": "magic-items/wondrous-belts.md:324-347",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Belt%20of%20Physical%20Might2"
+  },
+  "item:Boots of Speed": {
+   "rating": 4,
+   "note": "Haste for 10 rounds a day, started as a free action: one more flurry attack at full bonus. 12,000 gp.",
+   "page": 21,
+   "db": "Boots of Speed",
+   "ref": "magic-items/wondrous-feet.md:389-408",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Boots%20of%20Speed"
+  },
+  "item:Cloak of Resistance": {
+   "rating": 4,
+   "note": "Saves. Every martial needs one.",
+   "page": 21,
+   "db": "Cloak of Resistance",
+   "ref": "magic-items/wondrous-shoulders.md:683-705",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Cloak%20of%20Resistance1"
+  },
+  "item:Mithral": {
+   "rating": 4,
+   "note": "Armor one category lighter for class limits (official FAQ): a mithral breastplate keeps your AC bonus. A mithral chain shirt has max Dex +6.",
+   "page": 21,
+   "db": "Mithral",
+   "ref": "equipment/special-materials.md:745-792",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/SpecialMaterials.aspx"
+  },
+  "item:Chain Shirt": {
+   "rating": 3,
+   "note": "The best cheap light armor; carries the brawling quality.",
+   "page": 21,
+   "db": "Chain shirt",
+   "ref": "equipment/armor-light.md:28-42",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentArmorDisplay.aspx?ItemName=Chain%20shirt"
+  },
+  "item:Ring of Protection": {
+   "rating": 3,
+   "note": "Deflection AC and CMD.",
+   "page": 21,
+   "db": "Ring of Protection",
+   "ref": "magic-items/rings.md:1806-1825",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Protection1"
+  },
+  "item:Headband of Inspired Wisdom": {
+   "rating": 3,
+   "note": "Wis for Will, Perception and the Stunning Fist DC.",
+   "page": 21,
+   "db": "Headband of Inspired Wisdom",
+   "ref": "magic-items/wondrous-headband.md:403-426",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Headband%20of%20Inspired%20Wisdom2"
+  },
+  "item:Ring of Freedom of Movement": {
+   "rating": 3,
+   "note": "Nothing grapples or paralyzes you. 40,000 gp, so later.",
+   "page": 21,
+   "db": "Ring of Freedom of Movement",
+   "ref": "magic-items/rings.md:1340-1354",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Freedom%20of%20Movement"
+  },
+  "item:Manual of Gainful Exercise": {
+   "rating": 3,
+   "note": "Inherent Str for the late game.",
+   "page": 21,
+   "db": "Manual of Gainful Exercise",
+   "ref": "magic-items/wondrous-other-h-m.md:3784-3816",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Manual%20of%20Gainful%20Exercise1"
+  },
+  "item:Manual of Bodily Health": {
+   "rating": 3,
+   "note": "Inherent Con for the late game.",
+   "page": 21,
+   "db": "Manual of Bodily Health",
+   "ref": "magic-items/wondrous-other-h-m.md:3728-3762",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Manual%20of%20Bodily%20Health1"
+  },
+  "item:Monk's Robe": {
+   "rating": 2,
+   "note": "One more Stunning Fist a day, and a non-monk gets the AC and unarmed damage of a 5th-level monk (Ask Your GM #7). 13,000 gp.",
+   "page": 21,
+   "db": "Monk's Robe",
+   "ref": "magic-items/wondrous-body.md:706-728",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Monk%27s%20Robe"
+  },
+  "item:Bracers of Armor": {
+   "rating": 1,
+   "note": "An armor bonus that doesn't stack with your mithral shirt and can't carry brawling.",
+   "page": 21,
+   "db": "Bracers of Armor",
+   "ref": "magic-items/wondrous-wrist.md:393-441",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Bracers%20of%20Armor1"
+  },
+  "item:Cestus": {
+   "rating": 2,
+   "note": "A close weapon: close weapon mastery raises its damage, but Pummeling Style and Jabbing Style need unarmed strikes.",
+   "page": 21,
+   "db": "Cestus",
+   "ref": "equipment/weapons-simple.md:161-176",
+   "source": "UE, Adventurer's Armory, APG",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Cestus"
+  },
+  "item:Spiked Gauntlet": {
+   "rating": 2,
+   "note": "A close weapon that can't be disarmed. Same problem as the cestus.",
+   "page": 21,
+   "db": "Spiked gauntlet",
+   "ref": "equipment/weapons-simple.md:676-691",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Spiked%20gauntlet"
+  },
+  "item:Gloves of Dueling": {
+   "rating": 2,
+   "note": "+4 CMD against disarm and sunder, and you keep your grip when stunned. Mostly for weapon users.",
+   "page": 21,
+   "db": "Gloves of Dueling",
+   "ref": "magic-items/wondrous-hands.md:850-873",
+   "source": "UE, APG",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Gloves%20of%20Dueling"
+  }
+ },
+ "builds": [
+  {
+   "name": "Brakka Vold: the Iron Jaw, Jabbing and Pummeling striker",
+   "level": 12,
+   "standard": "Vessa level-12",
+   "classes": [
+    [
+     "Brawler",
+     12
+    ]
+   ],
+   "alignment": "CN",
+   "size": "Large",
+   "point_buy": {
+    "Str": 18,
+    "Dex": 14,
+    "Con": 14,
+    "Int": 8,
+    "Wis": 12,
+    "Cha": 8
+   },
+   "ability_increases": {
+    "4": "Str",
+    "8": "Str",
+    "12": "Str"
+   },
+   "race": {
+    "name": "Gravelborn",
+    "custom": true,
+    "rp": 25,
+    "power": "monstrous",
+    "traits": [
+     {
+      "category": "Type",
+      "choice": "Humanoid (giant subtype)",
+      "rp": 0,
+      "effect": "The giant subtype is required for Large."
+     },
+     {
+      "category": "Size",
+      "choice": "Large",
+      "rp": 7,
+      "effect": "+2 Str, -2 Dex; -1 AC and attack; +1 CMB and CMD; -4 Stealth; 10-ft. space, reach 5 ft."
+     },
+     {
+      "category": "Base speed",
+      "choice": "Normal",
+      "rp": 0,
+      "effect": "30 ft."
+     },
+     {
+      "category": "Ability score modifiers",
+      "choice": "Advanced (physical)",
+      "rp": 4,
+      "effect": "+2 Str, Dex, Con; +4 Wis; -2 Cha."
+     },
+     {
+      "category": "Languages",
+      "choice": "Standard",
+      "rp": 0,
+      "effect": "Common and Gravelborn."
+     },
+     {
+      "category": "Offense",
+      "choice": "Reach",
+      "rp": 1,
+      "effect": "Reach 10 ft. (needs Large)."
+     },
+     {
+      "category": "Feat and skill",
+      "choice": "Flexible Bonus Feat",
+      "rp": 4,
+      "effect": "One extra feat at 1st level: Improved Initiative."
+     },
+     {
+      "category": "Defense",
+      "choice": "Lucky, Greater",
+      "rp": 4,
+      "effect": "+2 racial bonus on all saving throws."
+     },
+     {
+      "category": "Defense",
+      "choice": "Natural Armor",
+      "rp": 2,
+      "effect": "+1 natural armor."
+     },
+     {
+      "category": "Defense",
+      "choice": "Improved Natural Armor",
+      "rp": 1,
+      "effect": "+1 natural armor (total +2)."
+     },
+     {
+      "category": "Senses",
+      "choice": "Darkvision 60 Feet",
+      "rp": 2,
+      "effect": "See in the dark up to 60 ft."
+     }
+    ]
+   },
+   "traits": [
+    "Reactionary",
+    "Indomitable Faith"
+   ],
+   "favored_class_bonus": "Brawler: +1 hit point at each brawler level",
+   "brawler": {
+    "maneuver_training": {
+     "3": "trip",
+     "7": "grapple",
+     "11": "disarm"
+    },
+    "brawlers_strike_alignment": "chaotic",
+    "martial_flexibility_per_day": 9,
+    "styles": {
+     "round 1": "Pummeling Style (Pummeling Charge)",
+     "round 2+": "Jabbing Style"
+    }
+   },
+   "levels": [
+    {
+     "lvl": 1,
+     "class": "Brawler",
+     "feats": [
+      "Improved Unarmed Strike",
+      "Power Attack",
+      "Improved Initiative"
+     ],
+     "feat_slots": {
+      "Improved Unarmed Strike": "class (unarmed strike)",
+      "Power Attack": "character 1st",
+      "Improved Initiative": "race (Flexible Bonus Feat)"
+     },
+     "features": "Brawler's cunning, martial flexibility, martial training, unarmed strike"
+    },
+    {
+     "lvl": 2,
+     "class": "Brawler",
+     "feats": [
+      "Jabbing Style"
+     ],
+     "feat_slots": {
+      "Jabbing Style": "brawler bonus"
+     },
+     "features": "Brawler's flurry (Two-Weapon Fighting)"
+    },
+    {
+     "lvl": 3,
+     "class": "Brawler",
+     "feats": [
+      "Dodge"
+     ],
+     "feat_slots": {
+      "Dodge": "character 3rd"
+     },
+     "features": "Maneuver training: trip"
+    },
+    {
+     "lvl": 4,
+     "class": "Brawler",
+     "feats": [],
+     "feat_slots": {},
+     "features": "AC bonus +1, knockout 1/day"
+    },
+    {
+     "lvl": 5,
+     "class": "Brawler",
+     "feats": [
+      "Mobility",
+      "Jabbing Dancer"
+     ],
+     "feat_slots": {
+      "Mobility": "character 5th",
+      "Jabbing Dancer": "brawler bonus"
+     },
+     "features": "Brawler's strike (magic), close weapon mastery"
+    },
+    {
+     "lvl": 6,
+     "class": "Brawler",
+     "feats": [],
+     "feat_slots": {},
+     "features": "Martial flexibility: two feats, swift action for one"
+    },
+    {
+     "lvl": 7,
+     "class": "Brawler",
+     "feats": [
+      "Pummeling Style"
+     ],
+     "feat_slots": {
+      "Pummeling Style": "character 7th"
+     },
+     "features": "Maneuver training: grapple"
+    },
+    {
+     "lvl": 8,
+     "class": "Brawler",
+     "feats": [
+      "Jabbing Master"
+     ],
+     "feat_slots": {
+      "Jabbing Master": "brawler bonus"
+     },
+     "features": "Brawler's flurry (Improved Two-Weapon Fighting); flex Pummeling Charge"
+    },
+    {
+     "lvl": 9,
+     "class": "Brawler",
+     "feats": [
+      "Weapon Focus (unarmed strike)"
+     ],
+     "feat_slots": {
+      "Weapon Focus (unarmed strike)": "character 9th"
+     },
+     "features": "AC bonus +2; brawler's strike (cold iron, silver)"
+    },
+    {
+     "lvl": 10,
+     "class": "Brawler",
+     "feats": [],
+     "feat_slots": {},
+     "features": "Martial flexibility: three feats, free action for one; knockout 2/day"
+    },
+    {
+     "lvl": 11,
+     "class": "Brawler",
+     "feats": [
+      "Pummeling Charge",
+      "Iron Will"
+     ],
+     "feat_slots": {
+      "Pummeling Charge": "brawler bonus",
+      "Iron Will": "character 11th"
+     },
+     "features": "Maneuver training: disarm"
+    },
+    {
+     "lvl": 12,
+     "class": "Brawler",
+     "feats": [],
+     "feat_slots": {},
+     "features": "Brawler's strike (chaotic); martial flexibility as an immediate action"
+    }
+   ],
+   "skills": {
+    "Perception": 12,
+    "Acrobatics": 12,
+    "Sense Motive": 6,
+    "Intimidate": 6
+   },
+   "gear": [
+    {
+     "item": "belt of physical might +4 (Str, Con)",
+     "market": 40000,
+     "paid": 40000,
+     "how": "bought",
+     "note": "Largest item: 40,000 is no more than half of 108,000."
+    },
+    {
+     "item": "+1 brawling mithral chain shirt (Large)",
+     "market": 17200,
+     "paid": 17200,
+     "how": "bought",
+     "note": "Chain shirt 100 x 2 (Large) + mithral 1,000 + 16,000 (+4 total bonus)."
+    },
+    {
+     "item": "amulet of mighty fists +2",
+     "market": 16000,
+     "paid": 16000,
+     "how": "bought",
+     "note": "FAQ price."
+    },
+    {
+     "item": "boots of speed",
+     "market": 12000,
+     "paid": 12000,
+     "how": "bought"
+    },
+    {
+     "item": "cloak of resistance +3",
+     "market": 9000,
+     "paid": 9000,
+     "how": "bought"
+    },
+    {
+     "item": "ring of protection +2",
+     "market": 8000,
+     "paid": 8000,
+     "how": "bought"
+    },
+    {
+     "item": "headband of inspired wisdom +2",
+     "market": 4000,
+     "paid": 4000,
+     "how": "bought"
+    },
+    {
+     "item": "potion of fly (CL 5)",
+     "market": 750,
+     "paid": 750,
+     "how": "bought",
+     "note": "3 x 5 x 50 gp."
+    },
+    {
+     "item": "potion of cure moderate wounds (CL 3)",
+     "market": 300,
+     "paid": 300,
+     "how": "bought"
+    },
+    {
+     "item": "potion of cure moderate wounds (CL 3)",
+     "market": 300,
+     "paid": 300,
+     "how": "bought"
+    }
+   ],
+   "gear_totals": {
+    "market": 107550,
+    "paid": 107550,
+    "unspent": 450
+   },
+   "summary": {
+    "hp_raw": 142,
+    "hp_house_rule": 148,
+    "ac": 23,
+    "touch": 16,
+    "flat_footed": 18,
+    "init": 8,
+    "fort": 18,
+    "ref": 15,
+    "will": 16,
+    "bab": "+12/+7/+2",
+    "cmb": 22,
+    "cmd": 39,
+    "flurry": "+19/+19/+14/+14/+9",
+    "damage": "3d6+21 main, 3d6+17 off-hand (Power Attack on)",
+    "knockout_dc": 25,
+    "space_reach": "10 ft. / 10 ft.",
+    "speed": "30 ft. (60 ft. hasted)"
+   },
+   "rulings": [
+    "ASK YOUR GM: Large 25 RP custom race with Reach at the monstrous power level, as the level-12 standard allows.",
+    "ASK YOUR GM: Power Attack on off-hand flurry attacks counted at half (+4).",
+    "ASK YOUR GM: Jabbing Master read as +2d6 on the second hit and +4d6 on each later hit.",
+    "ASK YOUR GM: Amulet, brawling and Weapon Focus not added to maneuvers that replace flurry attacks.",
+    "HOUSE RULE: Hit points 148 (average rounded up after 1st); RAW 142.",
+    "HOUSE RULE: The Gambit uses The Elephant in the Room (R0001); the Elephant in the Room chapter lists what changes for this build."
+   ],
+   "page": 35
+  },
+  {
+   "name": "Brakka Vold at 20th level: the Iron Jaw",
+   "level": 20,
+   "standard": "Vessa level-20 (25-point buy, 25 RP race, 880,000 gp)",
+   "based_on": "Brakka Vold: the Iron Jaw, Jabbing and Pummeling striker",
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ],
+   "alignment": "CN",
+   "size": "Large",
+   "point_buy": {
+    "Str": 18,
+    "Dex": 14,
+    "Con": 14,
+    "Int": 8,
+    "Wis": 12,
+    "Cha": 8
+   },
+   "ability_increases": {
+    "4": "Str",
+    "8": "Str",
+    "12": "Str",
+    "16": "Str",
+    "20": "Str"
+   },
+   "inherent_bonuses": {
+    "Str": 5,
+    "Con": 5,
+    "Wis": 3
+   },
+   "race": {
+    "name": "Gravelborn",
+    "custom": true,
+    "rp": 25,
+    "power": "monstrous",
+    "traits": [
+     {
+      "category": "Type",
+      "choice": "Humanoid (giant subtype)",
+      "rp": 0,
+      "effect": "The giant subtype is required for Large."
+     },
+     {
+      "category": "Size",
+      "choice": "Large",
+      "rp": 7,
+      "effect": "+2 Str, -2 Dex; -1 AC and attack; +1 CMB and CMD; -4 Stealth; 10-ft. space, reach 5 ft."
+     },
+     {
+      "category": "Base speed",
+      "choice": "Normal",
+      "rp": 0,
+      "effect": "30 ft."
+     },
+     {
+      "category": "Ability score modifiers",
+      "choice": "Advanced (physical)",
+      "rp": 4,
+      "effect": "+2 Str, Dex, Con; +4 Wis; -2 Cha."
+     },
+     {
+      "category": "Languages",
+      "choice": "Standard",
+      "rp": 0,
+      "effect": "Common and Gravelborn."
+     },
+     {
+      "category": "Offense",
+      "choice": "Reach",
+      "rp": 1,
+      "effect": "Reach 10 ft. (needs Large)."
+     },
+     {
+      "category": "Feat and skill",
+      "choice": "Flexible Bonus Feat",
+      "rp": 4,
+      "effect": "One extra feat at 1st level: Improved Initiative."
+     },
+     {
+      "category": "Defense",
+      "choice": "Lucky, Greater",
+      "rp": 4,
+      "effect": "+2 racial bonus on all saving throws."
+     },
+     {
+      "category": "Defense",
+      "choice": "Natural Armor",
+      "rp": 2,
+      "effect": "+1 natural armor."
+     },
+     {
+      "category": "Defense",
+      "choice": "Improved Natural Armor",
+      "rp": 1,
+      "effect": "+1 natural armor (total +2)."
+     },
+     {
+      "category": "Senses",
+      "choice": "Darkvision 60 Feet",
+      "rp": 2,
+      "effect": "See in the dark up to 60 ft."
+     }
+    ]
+   },
+   "traits": [
+    "Reactionary",
+    "Indomitable Faith"
+   ],
+   "favored_class_bonus": "Brawler: +1 hit point at each brawler level",
+   "brawler": {
+    "maneuver_training": {
+     "3": "trip",
+     "7": "grapple",
+     "11": "disarm",
+     "15": "bull rush",
+     "19": "reposition"
+    },
+    "brawlers_strike_alignment": "chaotic",
+    "martial_flexibility_per_day": 13,
+    "styles": {
+     "round 1": "Pummeling Style (Pummeling Charge)",
+     "round 2+": "Jabbing Style"
+    }
+   },
+   "levels": [
+    {
+     "lvl": 1,
+     "class": "Brawler",
+     "feats": [
+      "Improved Unarmed Strike",
+      "Power Attack",
+      "Improved Initiative"
+     ],
+     "feat_slots": {
+      "Improved Unarmed Strike": "class (unarmed strike)",
+      "Power Attack": "character 1st",
+      "Improved Initiative": "race (Flexible Bonus Feat)"
+     },
+     "features": "Brawler's cunning, martial flexibility, martial training, unarmed strike"
+    },
+    {
+     "lvl": 2,
+     "class": "Brawler",
+     "feats": [
+      "Jabbing Style"
+     ],
+     "feat_slots": {
+      "Jabbing Style": "brawler bonus"
+     },
+     "features": "Brawler's flurry (Two-Weapon Fighting)"
+    },
+    {
+     "lvl": 3,
+     "class": "Brawler",
+     "feats": [
+      "Dodge"
+     ],
+     "feat_slots": {
+      "Dodge": "character 3rd"
+     },
+     "features": "Maneuver training: trip"
+    },
+    {
+     "lvl": 4,
+     "class": "Brawler",
+     "feats": [],
+     "feat_slots": {},
+     "features": "AC bonus +1, knockout 1/day"
+    },
+    {
+     "lvl": 5,
+     "class": "Brawler",
+     "feats": [
+      "Mobility",
+      "Jabbing Dancer"
+     ],
+     "feat_slots": {
+      "Mobility": "character 5th",
+      "Jabbing Dancer": "brawler bonus"
+     },
+     "features": "Brawler's strike (magic), close weapon mastery"
+    },
+    {
+     "lvl": 6,
+     "class": "Brawler",
+     "feats": [],
+     "feat_slots": {},
+     "features": "Martial flexibility: two feats, swift action for one"
+    },
+    {
+     "lvl": 7,
+     "class": "Brawler",
+     "feats": [
+      "Pummeling Style"
+     ],
+     "feat_slots": {
+      "Pummeling Style": "character 7th"
+     },
+     "features": "Maneuver training: grapple"
+    },
+    {
+     "lvl": 8,
+     "class": "Brawler",
+     "feats": [
+      "Jabbing Master"
+     ],
+     "feat_slots": {
+      "Jabbing Master": "brawler bonus"
+     },
+     "features": "Brawler's flurry (Improved Two-Weapon Fighting); flex Pummeling Charge"
+    },
+    {
+     "lvl": 9,
+     "class": "Brawler",
+     "feats": [
+      "Weapon Focus (unarmed strike)"
+     ],
+     "feat_slots": {
+      "Weapon Focus (unarmed strike)": "character 9th"
+     },
+     "features": "AC bonus +2; brawler's strike (cold iron, silver)"
+    },
+    {
+     "lvl": 10,
+     "class": "Brawler",
+     "feats": [],
+     "feat_slots": {},
+     "features": "Martial flexibility: three feats, free action for one; knockout 2/day"
+    },
+    {
+     "lvl": 11,
+     "class": "Brawler",
+     "feats": [
+      "Pummeling Charge",
+      "Iron Will"
+     ],
+     "feat_slots": {
+      "Pummeling Charge": "brawler bonus",
+      "Iron Will": "character 11th"
+     },
+     "features": "Maneuver training: disarm"
+    },
+    {
+     "lvl": 12,
+     "class": "Brawler",
+     "feats": [],
+     "feat_slots": {},
+     "features": "Brawler's strike (chaotic); martial flexibility as an immediate action"
+    },
+    {
+     "lvl": 13,
+     "class": "Brawler",
+     "feats": [
+      "Weapon Specialization (unarmed strike)"
+     ],
+     "feat_slots": {
+      "Weapon Specialization (unarmed strike)": "character 13th"
+     },
+     "features": "AC bonus +3"
+    },
+    {
+     "lvl": 14,
+     "class": "Brawler",
+     "feats": [
+      "Greater Weapon Focus (unarmed strike)"
+     ],
+     "feat_slots": {
+      "Greater Weapon Focus (unarmed strike)": "brawler bonus"
+     },
+     "features": "Bonus combat feat"
+    },
+    {
+     "lvl": 15,
+     "class": "Brawler",
+     "feats": [
+      "Greater Weapon Specialization (unarmed strike)"
+     ],
+     "feat_slots": {
+      "Greater Weapon Specialization (unarmed strike)": "character 15th"
+     },
+     "features": "Brawler's flurry (Greater Two-Weapon Fighting); maneuver training: bull rush"
+    },
+    {
+     "lvl": 16,
+     "class": "Brawler",
+     "feats": [],
+     "feat_slots": {},
+     "features": "Awesome blow; knockout 3/day; unarmed 3d8 (Large)",
+     "ability_increase": "Str"
+    },
+    {
+     "lvl": 17,
+     "class": "Brawler",
+     "feats": [
+      "Improved Critical (unarmed strike)",
+      "Combat Reflexes"
+     ],
+     "feat_slots": {
+      "Improved Critical (unarmed strike)": "character 17th",
+      "Combat Reflexes": "brawler bonus"
+     },
+     "features": "Bonus combat feat; brawler's strike (adamantine)"
+    },
+    {
+     "lvl": 18,
+     "class": "Brawler",
+     "feats": [],
+     "feat_slots": {},
+     "features": "AC bonus +4"
+    },
+    {
+     "lvl": 19,
+     "class": "Brawler",
+     "feats": [
+      "Improved Iron Will"
+     ],
+     "feat_slots": {
+      "Improved Iron Will": "character 19th"
+     },
+     "features": "Maneuver training: reposition"
+    },
+    {
+     "lvl": 20,
+     "class": "Brawler",
+     "feats": [
+      "Stunning Fist"
+     ],
+     "feat_slots": {
+      "Stunning Fist": "brawler bonus"
+     },
+     "features": "Bonus combat feat; improved awesome blow; martial flexibility (any number); unarmed 4d8 (Large)",
+     "ability_increase": "Str"
+    }
+   ],
+   "skills": {
+    "Perception": 20,
+    "Acrobatics": 20,
+    "Sense Motive": 10,
+    "Intimidate": 10
+   },
+   "gear": [
+    {
+     "item": "Manual of Gainful Exercise +5 (read)",
+     "market": 137500,
+     "paid": 137500,
+     "how": "bought",
+     "note": "+5 inherent Str."
+    },
+    {
+     "item": "Manual of Bodily Health +5 (read)",
+     "market": 137500,
+     "paid": 137500,
+     "how": "bought",
+     "note": "+5 inherent Con."
+    },
+    {
+     "item": "Amulet of Mighty Fists +5",
+     "market": 100000,
+     "paid": 100000,
+     "how": "bought",
+     "note": "+5 on unarmed attack and damage."
+    },
+    {
+     "item": "Belt of Physical Might +6 (Str, Con)",
+     "market": 90000,
+     "paid": 90000,
+     "how": "bought"
+    },
+    {
+     "item": "Tome of Understanding +3 (read)",
+     "market": 82500,
+     "paid": 82500,
+     "how": "bought",
+     "note": "+3 inherent Wis."
+    },
+    {
+     "item": "Mantle of Faith",
+     "market": 76000,
+     "paid": 76000,
+     "how": "bought",
+     "note": "DR 5/evil. Chest slot."
+    },
+    {
+     "item": "+5 brawling mithral chain shirt (Large)",
+     "market": 65200,
+     "paid": 65200,
+     "how": "bought",
+     "note": "Chain shirt 100 × 2 (Large) + mithral 1,000 + 64,000 (+8 total bonus: +5, brawling +3)."
+    },
+    {
+     "item": "Ring of Protection +5",
+     "market": 50000,
+     "paid": 50000,
+     "how": "bought"
+    },
+    {
+     "item": "Ring of Freedom of Movement",
+     "market": 40000,
+     "paid": 40000,
+     "how": "bought",
+     "note": "Nothing grapples or paralyzes the grappler."
+    },
+    {
+     "item": "Headband of Inspired Wisdom +6",
+     "market": 36000,
+     "paid": 36000,
+     "how": "bought"
+    },
+    {
+     "item": "Cloak of Resistance +5",
+     "market": 25000,
+     "paid": 25000,
+     "how": "bought"
+    },
+    {
+     "item": "Boots of Speed",
+     "market": 12000,
+     "paid": 12000,
+     "how": "bought"
+    },
+    {
+     "item": "Dusty Rose Prism Ioun Stone",
+     "market": 5000,
+     "paid": 5000,
+     "how": "bought",
+     "note": "+1 insight AC."
+    },
+    {
+     "item": "Eyes of the Eagle",
+     "market": 2500,
+     "paid": 2500,
+     "how": "bought",
+     "note": "+5 Perception."
+    },
+    {
+     "item": "Potions of fly (CL 5) ×4",
+     "market": 3000,
+     "paid": 3000,
+     "how": "bought",
+     "note": "3 × 5 × 50 gp each."
+    },
+    {
+     "item": "Potions of cure moderate wounds (CL 3) ×4",
+     "market": 1200,
+     "paid": 1200,
+     "how": "bought",
+     "note": "2 × 3 × 50 gp each."
+    }
+   ],
+   "gear_totals": {
+    "market": 863400,
+    "paid": 863400,
+    "unspent": 16600,
+    "budget": 880000
+   },
+   "summary": {
+    "hp_raw": 294,
+    "hp_house_rule": 304,
+    "ac": 33,
+    "touch": 22,
+    "flat_footed": 26,
+    "init": 8,
+    "fort": 27,
+    "ref": 21,
+    "will": 23,
+    "bab": "+20/+15/+10/+5",
+    "cmb": 35,
+    "cmd": 58,
+    "flurry": "+34/+34/+29/+29/+24/+24/+19",
+    "damage": "4d8+37 main, 4d8+31 off-hand (Power Attack on)",
+    "knockout_dc": 34,
+    "stunning_fist_dc": 27,
+    "space_reach": "10 ft. / 10 ft.",
+    "speed": "30 ft. (60 ft. hasted)",
+    "dr": "5/evil",
+    "final_scores": {
+     "Str": 38,
+     "Dex": 14,
+     "Con": 27,
+     "Int": 8,
+     "Wis": 25,
+     "Cha": 6
+    }
+   },
+   "rulings": [
+    "ASK YOUR GM: Large 25 RP custom race with Reach at the monstrous power level, as the level-12 standard allows, carried over to 20th.",
+    "ASK YOUR GM: Jabbing Master read as +2d6 on the second hit and +4d6 on each later hit.",
+    "ASK YOUR GM: Amulet, brawling and Weapon Focus not added to maneuvers that replace flurry attacks.",
+    "HOUSE RULE: Hit points 304 (average rounded up after 1st); RAW 294.",
+    "HOUSE RULE: The Gambit uses The Elephant in the Room (R0001); the Elephant in the Room chapter lists what changes for this build.",
+    "ASK YOUR GM: Power Attack on off-hand flurry attacks counted at half (+6 at BAB +20), as at 12th.",
+    "RAW: martial training names Stunning Fist, so its uses per day count brawler levels as monk levels.",
+    "RAW: improved awesome blow is an attack, so it can replace one flurry attack; awesome blow at 16th is a standard action."
+   ],
+   "page": 36
+  },
+  {
+   "name": "Build path 1: The Jabbing Pummeler",
+   "level": 20,
+   "summary_only": true,
+   "page": 23,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ],
+   "summary": "The classic brawler: charge in with a full flurry, then pile dice on every hit after the first. Borrows grapple and trip when the fight needs them. The sample build."
+  },
+  {
+   "name": "Build path 2: The Caster-Killer Grappler",
+   "level": 20,
+   "summary_only": true,
+   "page": 24,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ],
+   "summary": "Grab the wizard, pin it and choke it so it can't speak. A grappler with Kraken Style deals real damage every time a grapple check succeeds."
+  },
+  {
+   "name": "Build path 3: The Reach Tripper",
+   "level": 20,
+   "summary_only": true,
+   "page": 25,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ],
+   "summary": "Knock everything down. Each trip replaces a flurry attack, and with Greater Trip and Vicious Stomp every fall gives you two more attacks."
+  },
+  {
+   "name": "Build path 4: The Mutagenic Mauler",
+   "level": 20,
+   "summary_only": true,
+   "page": 26,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ],
+   "summary": "Drink a mutagen before every fight: +4 Strength, +2 natural armor and, from 6th, extra damage on every hit. Simple, strong, and no toolbox to manage."
+  },
+  {
+   "name": "Build path 5: The Snakebite Flanker",
+   "level": 20,
+   "summary_only": true,
+   "page": 27,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ],
+   "summary": "Sneak attack on every flurry hit. With a flanking partner a 12th-level snakebite striker adds +4d6 to five attacks a round."
+  },
+  {
+   "name": "Build path 6: The Exemplar Captain",
+   "level": 20,
+   "summary_only": true,
+   "page": 28,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ],
+   "summary": "Lead from the front: inspire courage for the party, hand out teamwork feats, and fight with a reach weapon instead of fists, because the exemplar gives up the unarmed strike feature."
+  },
+  {
+   "name": "Build path 7: The Shield Champion",
+   "level": 20,
+   "summary_only": true,
+   "page": 29,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ],
+   "summary": "A shield is your weapon, your armor and your ranged attack. Bash in a flurry up close, throw it and get it back at range."
+  },
+  {
+   "name": "Build path 8: The Strangler",
+   "level": 20,
+   "summary_only": true,
+   "page": 30,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ],
+   "summary": "No flurry, no big fists: you grab, and every grapple check to damage or pin adds sneak attack. Sleeper hold knocks out a pinned foe; neckbreaker kills one."
+  },
+  {
+   "name": "Build path 9: The Living Avalanche",
+   "level": 20,
+   "summary_only": true,
+   "page": 31,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ],
+   "summary": "Run through the enemy line. Free Improved Overrun and Improved Bull Rush, damage reduction in light armor, and at 16th an overrun against everyone in a line."
+  },
+  {
+   "name": "Build path 10: The Medusa Stunner",
+   "level": 20,
+   "summary_only": true,
+   "page": 32,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ],
+   "summary": "Stun, daze or knock the foe out, then take two extra unarmed strikes at full bonus every full attack with Medusa's Wrath."
+  },
+  {
+   "name": "Build path 11: The Untouchable",
+   "level": 20,
+   "summary_only": true,
+   "page": 33,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ],
+   "summary": "A Wisdom brawler who blocks with Sense Motive and punishes every miss: Snake Style and Snake Fang, plus Crane Wing when one big hitter targets you."
+  },
+  {
+   "name": "Build path 12: The Venomfist",
+   "level": 20,
+   "summary_only": true,
+   "page": 34,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ],
+   "summary": "Your first hit each round poisons: extra damage that repeats, a condition from 5th, ability damage from 10th, and stunned or dazed at 16th."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "The Jabbing Pummeler",
+   "rating": 5,
+   "pitch": "The classic brawler: charge in with a full flurry, then pile dice on every hit after the first. Borrows grapple and trip when the fight needs them. The sample build.",
+   "online": "2nd (Jabbing Style and the flurry); big steps at 8th (Jabbing Master) and 11th (Pummeling Charge).",
+   "round": "Round 1: charge in Pummeling Style for a full flurry (from 11th); before that, move and attack or let the foe come to you. Round 2+: swap to Jabbing Style (swift action from 6th) and flurry. Knockout on the first attack against a weak Fortitude save.",
+   "tags": [
+    "melee",
+    "default"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human, or a Large 25 RP custom race with reach (the sample build)."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18, Dex 14, Con 14, Int 8, Wis 12, Cha 8."
+    },
+    {
+     "what": "Archetype",
+     "text": "None. Martial flexibility is the toolbox."
+    },
+    {
+     "what": "Traits",
+     "text": "Reactionary, Indomitable Faith."
+    },
+    {
+     "what": "Maneuver training",
+     "text": "Trip (3rd), grapple (7th), disarm (11th)."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Improved Initiative, Jabbing Style, Dodge, Mobility, Jabbing Dancer, Pummeling Style, Jabbing Master, Weapon Focus, Iron Will, Pummeling Charge."
+    },
+    {
+     "what": "Borrow",
+     "text": "Improved Grapple + Greater Grapple against casters, Combat Expertise + Improved Trip against brutes, Deflect Arrows against archers."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Improved Initiative (race)"
+    },
+    {
+     "lvl": 2,
+     "text": "Jabbing Style (B); flurry"
+    },
+    {
+     "lvl": 3,
+     "text": "Dodge; trip training"
+    },
+    {
+     "lvl": 4,
+     "text": "Knockout 1/day; AC +1"
+    },
+    {
+     "lvl": 5,
+     "text": "Mobility, Jabbing Dancer (B)"
+    },
+    {
+     "lvl": 6,
+     "text": "Two borrowed feats; swift-action flexibility"
+    },
+    {
+     "lvl": 7,
+     "text": "Pummeling Style; grapple training"
+    },
+    {
+     "lvl": 8,
+     "text": "Jabbing Master (B); flurry with Improved Two-Weapon Fighting"
+    },
+    {
+     "lvl": 9,
+     "text": "Weapon Focus (unarmed strike)"
+    },
+    {
+     "lvl": 10,
+     "text": "Three borrowed feats; knockout 2/day"
+    },
+    {
+     "lvl": 11,
+     "text": "Iron Will, Pummeling Charge (B); disarm training"
+    },
+    {
+     "lvl": 12,
+     "text": "Immediate-action flexibility; 2d6 unarmed"
+    },
+    {
+     "lvl": 13,
+     "text": "Weapon Specialization (unarmed strike)"
+    },
+    {
+     "lvl": 14,
+     "text": "Greater Weapon Focus (unarmed strike) (B)"
+    },
+    {
+     "lvl": 15,
+     "text": "Greater Weapon Specialization (unarmed strike); Greater Two-Weapon Fighting in the flurry"
+    },
+    {
+     "lvl": 16,
+     "text": "Awesome blow; knockout 3/day"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Critical, Combat Reflexes (B)"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Critical Focus (B); any-number flexibility"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "your weapon"
+    },
+    {
+     "item": "Brawling mithral Chain Shirt",
+     "why": "+2 attack and damage"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    },
+    {
+     "item": "Boots of Speed",
+     "why": "one more flurry attack"
+    }
+   ],
+   "weak_points": [
+    "Flyers and foes who stay mobile deny full attacks until Pummeling Charge at 11th.",
+    "Your Will save is weak: Iron Will, a cloak and a Wisdom headband matter."
+   ],
+   "eitr": "Power Attack is a free option and Dodge includes Mobility. Jabbing Master still names both (Ask Your GM #10).",
+   "ask_your_gm": [
+    5,
+    4
+   ],
+   "page": 23,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "name": "The Caster-Killer Grappler",
+   "rating": 4,
+   "pitch": "Grab the wizard, pin it and choke it so it can't speak. A grappler with Kraken Style deals real damage every time a grapple check succeeds.",
+   "online": "1st (Improved Grapple); real at 6th (Greater Grapple and Chokehold); peaks at 9th with Rapid Grappler.",
+   "round": "Round 1: reach the caster and grapple (a standard action). Round 2: maintain as a move action (Greater Grapple) to pin, then maintain again to damage; from 9th add a third check as a swift action. A pinned foe under Chokehold can't cast verbal spells.",
+   "tags": [
+    "control",
+    "melee"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 17, Dex 14, Con 14, Int 9, Wis 14, Cha 8."
+    },
+    {
+     "what": "Archetype",
+     "text": "None, or Verdant Grappler (free Improved Grapple and vines that keep a pinned foe tied up)."
+    },
+    {
+     "what": "Traits",
+     "text": "Reactionary, Indomitable Faith."
+    },
+    {
+     "what": "Maneuver training",
+     "text": "Grapple (3rd), trip (7th), reposition (11th)."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Improved Grapple, Grabbing Style, Kraken Style, Pummeling Style, Greater Grapple, Pummeling Charge, Chokehold, Kraken Wrack, Rapid Grappler."
+    },
+    {
+     "what": "Borrow",
+     "text": "Combat Expertise + Improved Trip when the foe is too big to grapple; Blind-Fight against displacement."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Improved Grapple (race)"
+    },
+    {
+     "lvl": 2,
+     "text": "Grabbing Style (B)"
+    },
+    {
+     "lvl": 3,
+     "text": "Kraken Style; grapple training"
+    },
+    {
+     "lvl": 4,
+     "text": "Knockout"
+    },
+    {
+     "lvl": 5,
+     "text": "Iron Will, Pummeling Style (B)"
+    },
+    {
+     "lvl": 7,
+     "text": "Greater Grapple"
+    },
+    {
+     "lvl": 8,
+     "text": "Pummeling Charge (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Chokehold"
+    },
+    {
+     "lvl": 11,
+     "text": "Kraken Wrack, Rapid Grappler (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Stunning Fist"
+    },
+    {
+     "lvl": 14,
+     "text": "Stunning Pin (B)"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 17,
+     "text": "Weapon Focus (unarmed strike), Dazing Assault (B)"
+    },
+    {
+     "lvl": 19,
+     "text": "Weapon Specialization (unarmed strike)"
+    },
+    {
+     "lvl": 20,
+     "text": "Greater Weapon Focus (unarmed strike) (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Brawling armor",
+     "why": "+2 on grapple checks"
+    },
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "Kraken damage and Will"
+    },
+    {
+     "item": "Ring of Freedom of Movement",
+     "why": "so nothing grapples you back"
+    },
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Freedom of movement, oozes and huge foes beat grapples. Chokehold works only up to one size larger, and not on foes that don't breathe.",
+    "While you hold one foe, the rest of the fight is up to your party."
+   ],
+   "eitr": "Unarmed Combatant includes Improved Grapple, so the 1st-level feat is free if your GM grants it for unarmed strike.",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 24,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "name": "The Reach Tripper",
+   "rating": 4,
+   "pitch": "Knock everything down. Each trip replaces a flurry attack, and with Greater Trip and Vicious Stomp every fall gives you two more attacks.",
+   "online": "2nd (Improved Trip in the flurry); real at 6th (Greater Trip with Vicious Stomp); a Large body or Lunge adds reach.",
+   "round": "Flurry: trip with the first attack, then the foe provokes twice as it falls (Greater Trip and Vicious Stomp, official FAQ). Keep hitting it while it's prone (–4 AC against melee). From 11th, Pummeling Charge to start the round.",
+   "tags": [
+    "control",
+    "melee"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "A Large 25 RP custom race with reach, or Human with Lunge borrowed."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18, Dex 13, Con 14, Int 10, Wis 12, Cha 8."
+    },
+    {
+     "what": "Archetype",
+     "text": "None."
+    },
+    {
+     "what": "Traits",
+     "text": "Dirty Fighter, Indomitable Faith (two combat traits can't be combined)."
+    },
+    {
+     "what": "Maneuver training",
+     "text": "Trip (3rd), then grapple, reposition and dirty trick."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Combat Expertise, Improved Trip, Combat Reflexes, Vicious Stomp, Jabbing Style, Greater Trip, Pummeling Style, Iron Will, Dazing Assault, Pummeling Charge, Ki Throw."
+    },
+    {
+     "what": "Borrow",
+     "text": "Improved Grapple for a caster; Improved Dirty Trick against a foe that can't be tripped."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Combat Expertise (race)"
+    },
+    {
+     "lvl": 2,
+     "text": "Improved Trip (B)"
+    },
+    {
+     "lvl": 3,
+     "text": "Combat Reflexes; trip training"
+    },
+    {
+     "lvl": 4,
+     "text": "Knockout"
+    },
+    {
+     "lvl": 5,
+     "text": "Vicious Stomp, Jabbing Style (B)"
+    },
+    {
+     "lvl": 7,
+     "text": "Greater Trip"
+    },
+    {
+     "lvl": 8,
+     "text": "Pummeling Style (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 11,
+     "text": "Dazing Assault, Pummeling Charge (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Weapon Focus (unarmed strike)"
+    },
+    {
+     "lvl": 14,
+     "text": "Ki Throw (B)"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 17,
+     "text": "Weapon Specialization (unarmed strike), Disruptive (B)"
+    },
+    {
+     "lvl": 19,
+     "text": "Spellbreaker"
+    },
+    {
+     "lvl": 20,
+     "text": "Greater Weapon Focus (unarmed strike) (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": ""
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str for CMB"
+    },
+    {
+     "item": "Boots of Speed",
+     "why": "one more trip a round"
+    }
+   ],
+   "weak_points": [
+    "Flyers, oozes and creatures with many legs can't be tripped or resist it well. Keep a grapple or dirty trick borrow ready.",
+    "Huge and larger foes have a high CMD: a Large body helps."
+   ],
+   "eitr": "Deft Maneuvers replaces Combat Expertise and Improved Trip as Greater Trip's prerequisite: one feat less.",
+   "ask_your_gm": [
+    8
+   ],
+   "page": 25,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "name": "The Mutagenic Mauler",
+   "rating": 4,
+   "pitch": "Drink a mutagen before every fight: +4 Strength, +2 natural armor and, from 6th, extra damage on every hit. Simple, strong, and no toolbox to manage.",
+   "online": "1st (mutagen); 6th (+2 melee damage in mutagen form); 12th (greater mutagen).",
+   "round": "Before the fight: mutagen (it lasts 10 minutes per level). Then the Jabbing Pummeler's rounds: charge with Pummeling Charge from 11th, flurry in Jabbing Style.",
+   "tags": [
+    "melee",
+    "simple"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18, Dex 14, Con 14, Int 8, Wis 12, Cha 8. A Strength mutagen costs –2 Int."
+    },
+    {
+     "what": "Archetype",
+     "text": "Mutagenic Mauler. Discovery at 10th: spontaneous healing or preserve organs."
+    },
+    {
+     "what": "Traits",
+     "text": "Reactionary, Indomitable Faith."
+    },
+    {
+     "what": "Feats",
+     "text": "The Mutagenic Mauler column of the feat plans: the Jabbing and Pummeling chains, then owned trip and grapple feats (Improved Grapple, Combat Expertise, Improved Trip, Greater Trip, Vicious Stomp) because you can't borrow them."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Improved Initiative (race); mutagen"
+    },
+    {
+     "lvl": 2,
+     "text": "Jabbing Style (B)"
+    },
+    {
+     "lvl": 3,
+     "text": "Dodge; maneuver training"
+    },
+    {
+     "lvl": 4,
+     "text": "Knockout; beastmorph (speed +10 ft.)"
+    },
+    {
+     "lvl": 5,
+     "text": "Mobility, Jabbing Dancer (B)"
+    },
+    {
+     "lvl": 6,
+     "text": "+2 damage in mutagen form"
+    },
+    {
+     "lvl": 7,
+     "text": "Pummeling Style"
+    },
+    {
+     "lvl": 8,
+     "text": "Jabbing Master (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Grapple; beastmorph (darkvision, climb)"
+    },
+    {
+     "lvl": 10,
+     "text": "Discovery"
+    },
+    {
+     "lvl": 11,
+     "text": "Iron Will, Pummeling Charge (B); +3 damage"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater mutagen"
+    },
+    {
+     "lvl": 13,
+     "text": "Combat Expertise"
+    },
+    {
+     "lvl": 14,
+     "text": "Improved Trip (B)"
+    },
+    {
+     "lvl": 15,
+     "text": "Greater Trip"
+    },
+    {
+     "lvl": 16,
+     "text": "+4 damage"
+    },
+    {
+     "lvl": 17,
+     "text": "Combat Reflexes, Vicious Stomp (B)"
+    },
+    {
+     "lvl": 19,
+     "text": "Weapon Focus (unarmed strike)"
+    },
+    {
+     "lvl": 20,
+     "text": "Dazing Assault (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": ""
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con: the mutagen's alchemical bonus stacks with the belt's enhancement bonus"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "No martial flexibility: an archer or a flying caster is a hard day.",
+    "Drinking the mutagen is a standard action: drink it before the fight, and keep only one dose at a time."
+   ],
+   "eitr": "Dodge includes Mobility. Deft Maneuvers covers the trip feats you must own.",
+   "ask_your_gm": [
+    5
+   ],
+   "page": 26,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "name": "The Snakebite Flanker",
+   "rating": 3,
+   "pitch": "Sneak attack on every flurry hit. With a flanking partner a 12th-level snakebite striker adds +4d6 to five attacks a round.",
+   "online": "1st (sneak attack +1d6); rises at 6th, 10th, 12th and 20th; 11th adds opportunist and extra flanking squares.",
+   "round": "Move into a flank with your partner, then flurry: every hit adds sneak attack, and Jabbing Style adds more. Opportunist gives you an extra attack when an ally hits.",
+   "tags": [
+    "melee",
+    "team"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 17, Dex 14, Con 14, Int 10, Wis 12, Cha 10."
+    },
+    {
+     "what": "Archetype",
+     "text": "Snakebite Striker."
+    },
+    {
+     "what": "Traits",
+     "text": "Dirty Fighter, Indomitable Faith (two combat traits can't be combined)."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Improved Initiative, Jabbing Style, Dodge, Mobility, Jabbing Dancer, Pummeling Style, Jabbing Master, Outflank, Iron Will, Pummeling Charge."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Improved Initiative (race); sneak attack +1d6"
+    },
+    {
+     "lvl": 2,
+     "text": "Jabbing Style (B)"
+    },
+    {
+     "lvl": 3,
+     "text": "Dodge; snake feint"
+    },
+    {
+     "lvl": 4,
+     "text": "Knockout"
+    },
+    {
+     "lvl": 5,
+     "text": "Mobility, Jabbing Dancer (B)"
+    },
+    {
+     "lvl": 6,
+     "text": "Sneak attack +2d6"
+    },
+    {
+     "lvl": 7,
+     "text": "Pummeling Style"
+    },
+    {
+     "lvl": 8,
+     "text": "Jabbing Master (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Outflank"
+    },
+    {
+     "lvl": 10,
+     "text": "Sneak attack +3d6"
+    },
+    {
+     "lvl": 11,
+     "text": "Iron Will, Pummeling Charge (B); opportunist"
+    },
+    {
+     "lvl": 12,
+     "text": "Sneak attack +4d6"
+    },
+    {
+     "lvl": 13,
+     "text": "Weapon Focus (unarmed strike)"
+    },
+    {
+     "lvl": 14,
+     "text": "Weapon Specialization (unarmed strike) (B)"
+    },
+    {
+     "lvl": 15,
+     "text": "Combat Reflexes"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Iron Will, Greater Weapon Focus (unarmed strike) (B)"
+    },
+    {
+     "lvl": 19,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 20,
+     "text": "Sneak attack +5d6; Greater Weapon Specialization (unarmed strike) (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": ""
+    },
+    {
+     "item": "Boots of Speed",
+     "why": ""
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Creatures immune to precision damage ignore the sneak attack.",
+    "Without a flanking partner you are a brawler with no toolbox."
+   ],
+   "eitr": "Dodge includes Mobility; Power Attack is a free option.",
+   "ask_your_gm": [
+    5
+   ],
+   "page": 27,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "name": "The Exemplar Captain",
+   "rating": 3,
+   "pitch": "Lead from the front: inspire courage for the party, hand out teamwork feats, and fight with a reach weapon instead of fists, because the exemplar gives up the unarmed strike feature.",
+   "online": "3rd (inspire courage); 5th (field instruction); 11th (inspire greatness); 15th (inspire heroics).",
+   "round": "Round 1: start inspiring prowess (inspire courage) and use field instruction to give the party Outflank. Round 2+: fight with a longspear and Power Attack; call to arms stops the party being flat-footed in a surprise round.",
+   "tags": [
+    "buff",
+    "team"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 17, Dex 13, Con 14, Int 9, Wis 10, Cha 14."
+    },
+    {
+     "what": "Archetype",
+     "text": "Exemplar. You lose the free Improved Unarmed Strike and the unarmed damage table, so use a weapon."
+    },
+    {
+     "what": "Weapon",
+     "text": "A longspear (simple, reach). The flurry needs close weapons or unarmed strikes, so you make normal full attacks."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Combat Reflexes, Weapon Focus, Precise Strike, Outflank, Paired Opportunists, Iron Will, Extra Performance, Dazing Assault."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Combat Reflexes (race); call to arms"
+    },
+    {
+     "lvl": 2,
+     "text": "Weapon Focus (longspear) (B)"
+    },
+    {
+     "lvl": 3,
+     "text": "Precise Strike; inspire courage"
+    },
+    {
+     "lvl": 5,
+     "text": "Outflank (B); Iron Will; field instruction"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Performance"
+    },
+    {
+     "lvl": 8,
+     "text": "Paired Opportunists (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 11,
+     "text": "Dazing Assault (B); Improved Iron Will; inspire greatness"
+    },
+    {
+     "lvl": 13,
+     "text": "Weapon Specialization (longspear)"
+    },
+    {
+     "lvl": 14,
+     "text": "Greater Weapon Focus (longspear) (B)"
+    },
+    {
+     "lvl": 15,
+     "text": "Extra Performance; inspire heroics"
+    },
+    {
+     "lvl": 17,
+     "text": "Step Up, Lunge (B)"
+    },
+    {
+     "lvl": 19,
+     "text": "Lightning Reflexes"
+    },
+    {
+     "lvl": 20,
+     "text": "Greater Weapon Specialization (longspear) (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Cloak of Resistance",
+     "why": ""
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": ""
+    },
+    {
+     "item": "Headband of alluring charisma",
+     "why": "more rounds"
+    }
+   ],
+   "weak_points": [
+    "Your own damage is modest: you win by making the party better.",
+    "Teamwork feats need allies who stand in the right squares."
+   ],
+   "eitr": "Power Attack is a free option, so the 1st-level feat goes to Weapon Focus.",
+   "ask_your_gm": [],
+   "page": 28,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "name": "The Shield Champion",
+   "rating": 3,
+   "pitch": "A shield is your weapon, your armor and your ranged attack. Bash in a flurry up close, throw it and get it back at range.",
+   "online": "3rd (throw shield); 5th (returning shield); 11th (Shield Master free).",
+   "round": "At range: throw the shield (it returns at the end of your turn). Up close: flurry with shield bashes; with Shield Slam each hit bull rushes the foe. From 7th a thrown shield can trip, disarm or reposition.",
+   "tags": [
+    "ranged",
+    "defence"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18, Dex 15, Con 14, Int 8, Wis 10, Cha 8. Dex 15 for Two-Weapon Fighting."
+    },
+    {
+     "what": "Archetype",
+     "text": "Shield Champion. Proficient with heavy shields; close weapon mastery raises shield bash damage."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Improved Shield Bash, Shield Focus, Two-Weapon Fighting, Shield Slam, Shield Master, Bashing Finish, Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Improved Shield Bash (race)"
+    },
+    {
+     "lvl": 2,
+     "text": "Shield Focus (B)"
+    },
+    {
+     "lvl": 3,
+     "text": "Two-Weapon Fighting; throw shield"
+    },
+    {
+     "lvl": 4,
+     "text": "Knockout"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Focus (heavy shield), Dodge (B); returning shield"
+    },
+    {
+     "lvl": 7,
+     "text": "Shield Slam; thrown maneuvers"
+    },
+    {
+     "lvl": 8,
+     "text": "Weapon Specialization (heavy shield) (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 11,
+     "text": "Shield Master (free); Combat Reflexes, Greater Weapon Focus (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Bashing Finish"
+    },
+    {
+     "lvl": 14,
+     "text": "Improved Critical (B)"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Iron Will; champion defense"
+    },
+    {
+     "lvl": 17,
+     "text": "Toughness, Greater Weapon Specialization (B)"
+    },
+    {
+     "lvl": 19,
+     "text": "Lightning Reflexes"
+    },
+    {
+     "lvl": 20,
+     "text": "Step Up (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Enhanced heavy shield",
+     "why": "its enhancement applies to bashes with Shield Master"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": ""
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Shield bonuses apply to the shield's weapon enhancement only through Shield Master: until 11th, pay for both.",
+    "Ranged damage is one throw a turn."
+   ],
+   "eitr": "Two-Weapon Fighting keeps Dex 15. Shield feats are unchanged.",
+   "ask_your_gm": [
+    3
+   ],
+   "page": 29,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "name": "The Strangler",
+   "rating": 3,
+   "pitch": "No flurry, no big fists: you grab, and every grapple check to damage or pin adds sneak attack. Sleeper hold knocks out a pinned foe; neckbreaker kills one.",
+   "online": "1st (strangle +1d6); 4th (sleeper hold); 6th to 9th the Greater Grapple chain; 16th (neckbreaker).",
+   "round": "Grapple (standard action), then maintain as a move action with Greater Grapple to pin or damage, adding strangle dice. Sleeper hold on a pinned foe. Stay hidden first: Stealth is a class skill.",
+   "tags": [
+    "control",
+    "stealth"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 17, Dex 14, Con 14, Int 9, Wis 14, Cha 8."
+    },
+    {
+     "what": "Archetype",
+     "text": "Strangler. You lose the free Improved Unarmed Strike, so take it at 1st."
+    },
+    {
+     "what": "Feats",
+     "text": "Improved Unarmed Strike, Improved Grapple, Weapon Focus, Kraken Style, Chokehold, Greater Grapple, Kraken Wrack, Rapid Grappler, Grabbing Style."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Improved Unarmed Strike, Improved Grapple (race); strangle +1d6"
+    },
+    {
+     "lvl": 2,
+     "text": "Weapon Focus (unarmed strike) (B); strangle +2d6"
+    },
+    {
+     "lvl": 3,
+     "text": "Kraken Style"
+    },
+    {
+     "lvl": 4,
+     "text": "sleeper hold"
+    },
+    {
+     "lvl": 5,
+     "text": "Iron Will, Chokehold (B)"
+    },
+    {
+     "lvl": 7,
+     "text": "Greater Grapple"
+    },
+    {
+     "lvl": 8,
+     "text": "Kraken Wrack (B); strangle +3d6"
+    },
+    {
+     "lvl": 9,
+     "text": "Rapid Grappler"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Initiative, Grabbing Style (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 14,
+     "text": "Weapon Specialization (unarmed strike) (B)"
+    },
+    {
+     "lvl": 15,
+     "text": "Toughness; strangle +4d6"
+    },
+    {
+     "lvl": 16,
+     "text": "neckbreaker"
+    },
+    {
+     "lvl": 17,
+     "text": "Combat Reflexes, Greater Weapon Focus (unarmed strike) (B)"
+    },
+    {
+     "lvl": 19,
+     "text": "Lightning Reflexes"
+    },
+    {
+     "lvl": 20,
+     "text": "Greater Weapon Specialization (unarmed strike) (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Brawling armor",
+     "why": "+2 on grapple checks"
+    },
+    {
+     "item": "Ring of Freedom of Movement",
+     "why": ""
+    },
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Creatures that don't breathe or are immune to critical hits ignore sleeper hold and neckbreaker.",
+    "One foe at a time."
+   ],
+   "eitr": "Unarmed Combatant replaces both 1st-level feats in one.",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 30,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "name": "The Living Avalanche",
+   "rating": 3,
+   "pitch": "Run through the enemy line. Free Improved Overrun and Improved Bull Rush, damage reduction in light armor, and at 16th an overrun against everyone in a line.",
+   "online": "2nd (Improved Overrun free); 5th (Improved Bull Rush free); 16th (avalanche).",
+   "round": "Overrun a weak foe to reach the one behind it; a foe knocked prone provokes with Greater Overrun. From 11th, Pummeling Charge for a full flurry. From 16th, avalanche through a whole line.",
+   "tags": [
+    "melee",
+    "control"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "A Large 25 RP custom race, or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18, Dex 14, Con 14, Int 8, Wis 12, Cha 8."
+    },
+    {
+     "what": "Archetype",
+     "text": "Living Avalanche. You lose the 2nd- and 5th-level bonus feats and the AC bonus."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Improved Initiative, Pummeling Style, Greater Overrun, Pummeling Charge, Greater Bull Rush, Jabbing Style, Vicious Stomp."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Improved Initiative (race)"
+    },
+    {
+     "lvl": 2,
+     "text": "Improved Overrun (free)"
+    },
+    {
+     "lvl": 3,
+     "text": "Dodge; overrun training"
+    },
+    {
+     "lvl": 4,
+     "text": "Knockout; DR 1/adamantine"
+    },
+    {
+     "lvl": 5,
+     "text": "Pummeling Style; Improved Bull Rush (free)"
+    },
+    {
+     "lvl": 7,
+     "text": "Greater Overrun; bull rush training"
+    },
+    {
+     "lvl": 8,
+     "text": "Pummeling Charge (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Greater Bull Rush; DR 2/adamantine"
+    },
+    {
+     "lvl": 11,
+     "text": "Iron Will, Jabbing Style (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Weapon Focus (unarmed strike); DR 3/adamantine"
+    },
+    {
+     "lvl": 14,
+     "text": "Weapon Specialization (unarmed strike) (B)"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 16,
+     "text": "Avalanche"
+    },
+    {
+     "lvl": 17,
+     "text": "Combat Reflexes, Greater Weapon Focus (unarmed strike) (B)"
+    },
+    {
+     "lvl": 18,
+     "text": "DR 4/adamantine"
+    },
+    {
+     "lvl": 19,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 20,
+     "text": "Improved avalanche; Vicious Stomp (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str for CMB"
+    },
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": ""
+    },
+    {
+     "item": "Boots of Speed",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Maneuver training is locked to overrun and bull rush, and stops after 7th.",
+    "A crowd of Large foes resists overrun."
+   ],
+   "eitr": "Powerful Maneuvers replaces both free feats: agree what the archetype grants.",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 31,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "name": "The Medusa Stunner",
+   "rating": 3,
+   "pitch": "Stun, daze or knock the foe out, then take two extra unarmed strikes at full bonus every full attack with Medusa's Wrath.",
+   "online": "8th (Stunning Fist with one use per brawler level); 11th (Medusa's Wrath and Dazing Assault).",
+   "round": "First flurry attack: Stunning Fist, knockout, or Dazing Assault on every attack. Then Medusa's Wrath adds two strikes against the stunned, dazed or unconscious foe. Flat-footed foes in a surprise round count too.",
+   "tags": [
+    "melee",
+    "control"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Dwarf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16, Dex 13, Con 14, Int 9, Wis 16, Cha 8. Wis raises the Stunning Fist DC."
+    },
+    {
+     "what": "Archetype",
+     "text": "None."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Scorpion Style, Jabbing Style, Iron Will, Weapon Focus, Pummeling Style, Gorgon's Fist, Stunning Fist, Medusa's Wrath, Pummeling Charge."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Scorpion Style (race)"
+    },
+    {
+     "lvl": 2,
+     "text": "Jabbing Style (B)"
+    },
+    {
+     "lvl": 3,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 4,
+     "text": "Knockout"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Focus (unarmed strike), Pummeling Style (B)"
+    },
+    {
+     "lvl": 7,
+     "text": "Gorgon's Fist"
+    },
+    {
+     "lvl": 8,
+     "text": "Stunning Fist (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Dodge"
+    },
+    {
+     "lvl": 11,
+     "text": "Medusa's Wrath, Pummeling Charge (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Mobility"
+    },
+    {
+     "lvl": 14,
+     "text": "Jabbing Dancer (B)"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 17,
+     "text": "Weapon Specialization (unarmed strike), Jabbing Master (B)"
+    },
+    {
+     "lvl": 19,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 20,
+     "text": "Greater Weapon Focus (unarmed strike) (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "Stunning Fist DC"
+    },
+    {
+     "item": "Monk's Robe",
+     "why": "one more stun a day"
+    },
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Creatures immune to stun or critical hits ignore Stunning Fist; constructs and undead are hard days.",
+    "Scorpion Style and Gorgon's Fist are feat taxes."
+   ],
+   "eitr": "Scorpion Style becomes Scorpion Stance. Dodge includes Mobility.",
+   "ask_your_gm": [
+    7
+   ],
+   "page": 32,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "name": "The Untouchable",
+   "rating": 3,
+   "pitch": "A Wisdom brawler who blocks with Sense Motive and punishes every miss: Snake Style and Snake Fang, plus Crane Wing when one big hitter targets you.",
+   "online": "3rd (Snake Style); 5th (Crane Wing); 9th (Snake Fang).",
+   "round": "Stay in Snake Style: an immediate action uses your Sense Motive as AC against one attack, and every miss gives you an attack of opportunity (Snake Fang). Against one brute, fight defensively with a hand free for Crane Wing's +4.",
+   "tags": [
+    "defence",
+    "melee"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human, Dwarf or Oread."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16, Dex 15, Con 14, Int 8, Wis 15, Cha 8."
+    },
+    {
+     "what": "Archetype",
+     "text": "None."
+    },
+    {
+     "what": "Skills",
+     "text": "Max ranks in Sense Motive and Acrobatics."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Dodge, Crane Style, Snake Style, Combat Reflexes, Crane Wing, Iron Will, Snake Sidewind, Snake Fang, Combat Style Master, Panther Style."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Dodge (race)"
+    },
+    {
+     "lvl": 2,
+     "text": "Crane Style (B)"
+    },
+    {
+     "lvl": 3,
+     "text": "Snake Style"
+    },
+    {
+     "lvl": 4,
+     "text": "Knockout; AC +1"
+    },
+    {
+     "lvl": 5,
+     "text": "Combat Reflexes, Crane Wing (B)"
+    },
+    {
+     "lvl": 7,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 8,
+     "text": "Snake Sidewind (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Snake Fang; AC +2"
+    },
+    {
+     "lvl": 11,
+     "text": "Panther Style, Combat Style Master (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 14,
+     "text": "Crane Riposte (B)"
+    },
+    {
+     "lvl": 15,
+     "text": "Mobility"
+    },
+    {
+     "lvl": 17,
+     "text": "Weapon Focus (unarmed strike), Jabbing Style (B)"
+    },
+    {
+     "lvl": 19,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 20,
+     "text": "Weapon Specialization (unarmed strike) (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "Sense Motive and Will"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": ""
+    },
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Your damage is lower than a Jabbing Pummeler's.",
+    "Snake Style's check costs your immediate action, one attack a round."
+   ],
+   "eitr": "Dodge includes Mobility; Power Attack is a free option, so two feats move to the style chains.",
+   "ask_your_gm": [],
+   "page": 33,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "name": "The Venomfist",
+   "rating": 3,
+   "pitch": "Your first hit each round poisons: extra damage that repeats, a condition from 5th, ability damage from 10th, and stunned or dazed at 16th.",
+   "online": "1st (venom); 5th (a condition); 10th (ability damage or staggered); 16th (dazed or stunned).",
+   "round": "Flurry as a striker. The first hit forces a Fortitude save (DC 10 + 1/2 level + Con modifier); on a failure the venom repeats each round until a save succeeds.",
+   "tags": [
+    "melee",
+    "debuff"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 17, Dex 14, Con 16, Int 9, Wis 10, Cha 8. Con sets the DC and the damage."
+    },
+    {
+     "what": "Archetype",
+     "text": "Venomfist. Unarmed dice drop one size, and you lose knockout."
+    },
+    {
+     "what": "Feats",
+     "text": "The Jabbing Pummeler's feats; Toughness fits."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Improved Initiative (race); venomous strike"
+    },
+    {
+     "lvl": 2,
+     "text": "Jabbing Style (B)"
+    },
+    {
+     "lvl": 3,
+     "text": "Dodge"
+    },
+    {
+     "lvl": 4,
+     "text": "Venom repeats"
+    },
+    {
+     "lvl": 5,
+     "text": "Mobility, Jabbing Dancer (B); secondary condition (sickened)"
+    },
+    {
+     "lvl": 7,
+     "text": "Pummeling Style"
+    },
+    {
+     "lvl": 8,
+     "text": "Jabbing Master (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 10,
+     "text": "Ability damage or staggered"
+    },
+    {
+     "lvl": 11,
+     "text": "Toughness, Pummeling Charge (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Weapon Focus (unarmed strike)"
+    },
+    {
+     "lvl": 14,
+     "text": "Weapon Specialization (unarmed strike) (B)"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 16,
+     "text": "Two saves to cure; dazed or stunned"
+    },
+    {
+     "lvl": 17,
+     "text": "Greater Weapon Focus (unarmed strike), Combat Reflexes (B)"
+    },
+    {
+     "lvl": 19,
+     "text": "Lightning Reflexes"
+    },
+    {
+     "lvl": 20,
+     "text": "Greater Weapon Specialization (unarmed strike) (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    },
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": ""
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Undead, constructs and anything immune to poison ignore the venom.",
+    "Smaller unarmed dice than a core brawler."
+   ],
+   "eitr": "Dodge includes Mobility. Jabbing Master still names Power Attack and Mobility.",
+   "ask_your_gm": [
+    5
+   ],
+   "page": 34,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {
+  "page": null,
+  "columns": [
+   "Striker (sample build)",
+   "Grappler",
+   "Tripper",
+   "Mutagenic Mauler"
+  ],
+  "rows": [
+   {
+    "lvl": "1",
+    "plans": [
+     "Power Attack · Improved Initiative (race)",
+     "Power Attack · Improved Grapple (race)",
+     "Power Attack · Combat Expertise (race)",
+     "Power Attack · Improved Initiative (race)"
+    ]
+   },
+   {
+    "lvl": "2",
+    "plans": [
+     "Jabbing Style (B)",
+     "Grabbing Style (B)",
+     "Improved Trip (B)",
+     "Jabbing Style (B)"
+    ]
+   },
+   {
+    "lvl": "3",
+    "plans": [
+     "Dodge",
+     "Kraken Style",
+     "Combat Reflexes",
+     "Dodge"
+    ]
+   },
+   {
+    "lvl": "5",
+    "plans": [
+     "Mobility · Jabbing Dancer (B)",
+     "Iron Will · Pummeling Style (B)",
+     "Vicious Stomp · Jabbing Style (B)",
+     "Mobility · Jabbing Dancer (B)"
+    ]
+   },
+   {
+    "lvl": "7",
+    "plans": [
+     "Pummeling Style",
+     "Greater Grapple",
+     "Greater Trip",
+     "Pummeling Style"
+    ]
+   },
+   {
+    "lvl": "8",
+    "plans": [
+     "Jabbing Master (B)",
+     "Pummeling Charge (B)",
+     "Pummeling Style (B)",
+     "Jabbing Master (B)"
+    ]
+   },
+   {
+    "lvl": "9",
+    "plans": [
+     "Weapon Focus (unarmed strike)",
+     "Chokehold",
+     "Iron Will",
+     "Improved Grapple"
+    ]
+   },
+   {
+    "lvl": "11",
+    "plans": [
+     "Iron Will · Pummeling Charge (B)",
+     "Kraken Wrack · Rapid Grappler (B)",
+     "Dazing Assault · Pummeling Charge (B)",
+     "Iron Will · Pummeling Charge (B)"
+    ]
+   },
+   {
+    "lvl": "13",
+    "plans": [
+     "Weapon Specialization",
+     "Stunning Fist",
+     "Weapon Focus (unarmed strike)",
+     "Combat Expertise"
+    ]
+   },
+   {
+    "lvl": "14",
+    "plans": [
+     "Greater Weapon Focus (B)",
+     "Stunning Pin (B)",
+     "Ki Throw (B)",
+     "Improved Trip (B)"
+    ]
+   },
+   {
+    "lvl": "15",
+    "plans": [
+     "Greater Weapon Specialization",
+     "Improved Iron Will",
+     "Improved Iron Will",
+     "Greater Trip"
+    ]
+   },
+   {
+    "lvl": "17",
+    "plans": [
+     "Improved Critical · Combat Reflexes (B)",
+     "Weapon Focus (unarmed strike) · Dazing Assault (B)",
+     "Weapon Specialization · Disruptive (B)",
+     "Combat Reflexes · Vicious Stomp (B)"
+    ]
+   },
+   {
+    "lvl": "19",
+    "plans": [
+     "Improved Iron Will",
+     "Weapon Specialization",
+     "Spellbreaker",
+     "Weapon Focus (unarmed strike)"
+    ]
+   },
+   {
+    "lvl": "20",
+    "plans": [
+     "Stunning Fist (B)",
+     "Greater Weapon Focus (B)",
+     "Greater Weapon Focus (B)",
+     "Dazing Assault (B)"
+    ]
+   }
+  ]
+ },
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Custom races and the level-12 standard",
+   "text": "The sample builds use a 25 RP custom race with the Advanced ability score quality, which needs the advanced or monstrous power level. Confirm custom races at any other table.",
+   "entries": [],
+   "page": 44
+  },
+  {
+   "n": 2,
+   "title": "Hit points",
+   "text": "RAW hit points are rolled. The samples show the average rounded down (RAW) and the Gambit HOUSE RULE value (average rounded up after 1st). Confirm which your table uses.",
+   "entries": [],
+   "page": 44
+  },
+  {
+   "n": 3,
+   "title": "Flurry feats as prerequisites",
+   "text": "Brawler's flurry gives you Two-Weapon Fighting (and later Improved and Greater) only while you flurry. Most tables do not let it count as a prerequisite for feats like Double Slice or Two-Weapon Rend. Confirm before you plan around it.",
+   "entries": [
+    "The Shield Champion"
+   ],
+   "page": 44
+  },
+  {
+   "n": 4,
+   "title": "Power Attack on off-hand flurry attacks",
+   "text": "Power Attack halves its damage bonus on off-hand attacks. Brawler's flurry gives full Strength on every attack, not full Power Attack, so this tome counts half on the off-hand attacks. Some tables give the full bonus.",
+   "entries": [
+    "The Jabbing Pummeler"
+   ],
+   "page": 44
+  },
+  {
+   "n": 5,
+   "title": "How Jabbing Master adds up",
+   "text": "This tome reads it as +2d6 on the second hit and +4d6 on each later hit against the same foe in a round. A stricter reading gives +4d6 once. Agree on one before the first fight.",
+   "entries": [
+    "The Jabbing Pummeler",
+    "The Mutagenic Mauler",
+    "The Snakebite Flanker",
+    "The Venomfist"
+   ],
+   "page": 44
+  },
+  {
+   "n": 6,
+   "title": "Feral Combat Training with brawler's flurry",
+   "text": "The feat's official FAQ lets a monk use the chosen natural attack in a flurry as if it were a monk weapon. Brawler's flurry allows monk weapons, but also says a brawler can't use natural weapons as part of it. Ask before you take the feat for a flurry.",
+   "entries": [],
+   "page": 44
+  },
+  {
+   "n": 7,
+   "title": "Monk's robe on a brawler",
+   "text": "Martial training names the monk's robe. Ask whether you get the unarmed damage of a 5th-level monk (lower than yours) or of a monk 5 levels higher than your brawler level, and whether the robe's AC bonus applies.",
+   "entries": [
+    "The Medusa Stunner"
+   ],
+   "page": 44
+  },
+  {
+   "n": 8,
+   "title": "Amulet and Weapon Focus on flurry maneuvers",
+   "text": "When a trip, disarm or sunder replaces an unarmed attack in a flurry, ask whether the amulet of mighty fists, brawling armor and Weapon Focus add to the check. This tome doesn't add them.",
+   "entries": [
+    "The Reach Tripper"
+   ],
+   "page": 44
+  },
+  {
+   "n": 9,
+   "title": "Combat Stamina",
+   "text": "Stamina and combat tricks are an optional subsystem from MathFinder Unchained. Confirm your table uses it before taking the feat.",
+   "entries": [],
+   "page": 44
+  },
+  {
+   "n": 10,
+   "title": "The brawler under The Elephant in the Room",
+   "text": "EitR rewrites Core feats but not the brawler. Agree whether unarmed strike grants Unarmed Combatant (as EitR does for the monk), what brawler's flurry grants at 8th now that Improved Two-Weapon Fighting is gone, and how feats that still name removed feats (Jabbing Master, Pummeling Bully, Quick Dirty Trick) are met.",
+   "entries": [
+    "The Caster-Killer Grappler",
+    "The Strangler",
+    "The Living Avalanche"
+   ],
+   "page": 44
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 42,
+  "depends_page": 42,
+  "depends_on_eitr": {
+   "Improved Unarmed Strike": "Rating 5 under The Elephant in the Room: Becomes Unarmed Combatant (Ask Your GM #10), which adds the Improved Grapple benefits.",
+   "Power Attack": "Removed under The Elephant in the Room: Risky Strike is a free option at BAB +1 with the same numbers.",
+   "Scorpion Style": "Rating 2 under The Elephant in the Room: Replaced by Scorpion Stance.",
+   "Jabbing Master": "Rating 5 under The Elephant in the Room: Still names Power Attack and Mobility (Ask Your GM #10).",
+   "Jabbing Dancer": "Rating 3 under The Elephant in the Room: Needs Mobility, which EitR folds into Dodge (Ask Your GM).",
+   "Pummeling Bully": "Rating 3 under The Elephant in the Room: Needs Deft Maneuvers in place of the two removed feats (Ask Your GM).",
+   "Improved Trip": "Removed under The Elephant in the Room: Folded into Deft Maneuvers.",
+   "Greater Trip": "Rating 4 under The Elephant in the Room: Needs Deft Maneuvers.",
+   "Improved Grapple": "Removed under The Elephant in the Room: Folded into Unarmed Combatant.",
+   "Combat Expertise": "Removed under The Elephant in the Room: Defensive Stance is a free option at BAB +1.",
+   "Improved Dirty Trick": "Removed under The Elephant in the Room: Folded into Deft Maneuvers.",
+   "Improved Disarm": "Removed under The Elephant in the Room: Folded into Deft Maneuvers.",
+   "Improved Reposition": "Removed under The Elephant in the Room: Folded into Deft Maneuvers.",
+   "Improved Bull Rush": "Removed under The Elephant in the Room: Folded into Powerful Maneuvers.",
+   "Improved Overrun": "Removed under The Elephant in the Room: Folded into Powerful Maneuvers.",
+   "Improved Steal": "Removed under The Elephant in the Room: Folded into Deft Maneuvers.",
+   "Agile Maneuvers": "Rating 2 under The Elephant in the Room: Renamed Agile Combatant.",
+   "Improved Sunder": "Removed under The Elephant in the Room: Folded into Powerful Maneuvers.",
+   "Dodge": "Rating 4 under The Elephant in the Room: Includes Mobility.",
+   "Mobility": "Removed under The Elephant in the Room: Merged into Dodge.",
+   "Two-Weapon Fighting": "Rating 1 under The Elephant in the Room: Prerequisite stays Dex 15."
+  },
+  "dependent_keys": [
+   "feat:Improved Unarmed Strike",
+   "feat:Power Attack",
+   "feat:Scorpion Style",
+   "feat:Jabbing Master",
+   "feat:Jabbing Dancer",
+   "feat:Pummeling Bully",
+   "feat:Improved Trip",
+   "feat:Greater Trip",
+   "feat:Improved Grapple",
+   "feat:Combat Expertise",
+   "feat:Improved Dirty Trick",
+   "feat:Improved Disarm",
+   "feat:Improved Reposition",
+   "feat:Improved Bull Rush",
+   "feat:Improved Overrun",
+   "feat:Improved Steal",
+   "feat:Agile Maneuvers",
+   "feat:Improved Sunder",
+   "feat:Dodge",
+   "feat:Mobility",
+   "feat:Two-Weapon Fighting"
+  ],
+  "dependent": [
+   "feat:Improved Unarmed Strike",
+   "feat:Power Attack",
+   "feat:Scorpion Style",
+   "feat:Jabbing Master",
+   "feat:Jabbing Dancer",
+   "feat:Pummeling Bully",
+   "feat:Improved Trip",
+   "feat:Greater Trip",
+   "feat:Improved Grapple",
+   "feat:Combat Expertise",
+   "feat:Improved Dirty Trick",
+   "feat:Improved Disarm",
+   "feat:Improved Reposition",
+   "feat:Improved Bull Rush",
+   "feat:Improved Overrun",
+   "feat:Improved Steal",
+   "feat:Agile Maneuvers",
+   "feat:Improved Sunder",
+   "feat:Dodge",
+   "feat:Mobility",
+   "feat:Two-Weapon Fighting",
+   "Build path: The Jabbing Pummeler",
+   "Build path: The Caster-Killer Grappler",
+   "Build path: The Reach Tripper",
+   "Build path: The Mutagenic Mauler",
+   "Build path: The Snakebite Flanker",
+   "Build path: The Exemplar Captain",
+   "Build path: The Shield Champion",
+   "Build path: The Strangler",
+   "Build path: The Living Avalanche",
+   "Build path: The Medusa Stunner",
+   "Build path: The Untouchable",
+   "Build path: The Venomfist"
+  ],
+  "not_dependent": [
+   "Class features other than the free feats",
+   "Martial flexibility (it lends whatever feats exist at your table)",
+   "Style feat benefits",
+   "Archetypes",
+   "Gear"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 42,
+  "depends_page": 42,
+  "depends_on_eitr": {
+   "Improved Unarmed Strike": "Rating 5 under The Elephant in the Room: Becomes Unarmed Combatant (Ask Your GM #10), which adds the Improved Grapple benefits.",
+   "Power Attack": "Removed under The Elephant in the Room: Risky Strike is a free option at BAB +1 with the same numbers.",
+   "Scorpion Style": "Rating 2 under The Elephant in the Room: Replaced by Scorpion Stance.",
+   "Jabbing Master": "Rating 5 under The Elephant in the Room: Still names Power Attack and Mobility (Ask Your GM #10).",
+   "Jabbing Dancer": "Rating 3 under The Elephant in the Room: Needs Mobility, which EitR folds into Dodge (Ask Your GM).",
+   "Pummeling Bully": "Rating 3 under The Elephant in the Room: Needs Deft Maneuvers in place of the two removed feats (Ask Your GM).",
+   "Improved Trip": "Removed under The Elephant in the Room: Folded into Deft Maneuvers.",
+   "Greater Trip": "Rating 4 under The Elephant in the Room: Needs Deft Maneuvers.",
+   "Improved Grapple": "Removed under The Elephant in the Room: Folded into Unarmed Combatant.",
+   "Combat Expertise": "Removed under The Elephant in the Room: Defensive Stance is a free option at BAB +1.",
+   "Improved Dirty Trick": "Removed under The Elephant in the Room: Folded into Deft Maneuvers.",
+   "Improved Disarm": "Removed under The Elephant in the Room: Folded into Deft Maneuvers.",
+   "Improved Reposition": "Removed under The Elephant in the Room: Folded into Deft Maneuvers.",
+   "Improved Bull Rush": "Removed under The Elephant in the Room: Folded into Powerful Maneuvers.",
+   "Improved Overrun": "Removed under The Elephant in the Room: Folded into Powerful Maneuvers.",
+   "Improved Steal": "Removed under The Elephant in the Room: Folded into Deft Maneuvers.",
+   "Agile Maneuvers": "Rating 2 under The Elephant in the Room: Renamed Agile Combatant.",
+   "Improved Sunder": "Removed under The Elephant in the Room: Folded into Powerful Maneuvers.",
+   "Dodge": "Rating 4 under The Elephant in the Room: Includes Mobility.",
+   "Mobility": "Removed under The Elephant in the Room: Merged into Dodge.",
+   "Two-Weapon Fighting": "Rating 1 under The Elephant in the Room: Prerequisite stays Dex 15."
+  },
+  "dependent_keys": [
+   "feat:Improved Unarmed Strike",
+   "feat:Power Attack",
+   "feat:Scorpion Style",
+   "feat:Jabbing Master",
+   "feat:Jabbing Dancer",
+   "feat:Pummeling Bully",
+   "feat:Improved Trip",
+   "feat:Greater Trip",
+   "feat:Improved Grapple",
+   "feat:Combat Expertise",
+   "feat:Improved Dirty Trick",
+   "feat:Improved Disarm",
+   "feat:Improved Reposition",
+   "feat:Improved Bull Rush",
+   "feat:Improved Overrun",
+   "feat:Improved Steal",
+   "feat:Agile Maneuvers",
+   "feat:Improved Sunder",
+   "feat:Dodge",
+   "feat:Mobility",
+   "feat:Two-Weapon Fighting"
+  ],
+  "dependent": [
+   "feat:Improved Unarmed Strike",
+   "feat:Power Attack",
+   "feat:Scorpion Style",
+   "feat:Jabbing Master",
+   "feat:Jabbing Dancer",
+   "feat:Pummeling Bully",
+   "feat:Improved Trip",
+   "feat:Greater Trip",
+   "feat:Improved Grapple",
+   "feat:Combat Expertise",
+   "feat:Improved Dirty Trick",
+   "feat:Improved Disarm",
+   "feat:Improved Reposition",
+   "feat:Improved Bull Rush",
+   "feat:Improved Overrun",
+   "feat:Improved Steal",
+   "feat:Agile Maneuvers",
+   "feat:Improved Sunder",
+   "feat:Dodge",
+   "feat:Mobility",
+   "feat:Two-Weapon Fighting",
+   "Build path: The Jabbing Pummeler",
+   "Build path: The Caster-Killer Grappler",
+   "Build path: The Reach Tripper",
+   "Build path: The Mutagenic Mauler",
+   "Build path: The Snakebite Flanker",
+   "Build path: The Exemplar Captain",
+   "Build path: The Shield Champion",
+   "Build path: The Strangler",
+   "Build path: The Living Avalanche",
+   "Build path: The Medusa Stunner",
+   "Build path: The Untouchable",
+   "Build path: The Venomfist"
+  ],
+  "not_dependent": [
+   "Class features other than the free feats",
+   "Martial flexibility (it lends whatever feats exist at your table)",
+   "Style feat benefits",
+   "Archetypes",
+   "Gear"
+  ]
+ },
+ "meta": {
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/brawler/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings. Grey community ratings are colours from the guide \"Brawlers: Debuffing with Style\" (Red poor, Orange OK, Green recommended, Blue must-have).",
+  "previous_version": "MathFinder 1e Brawler Guide v2.2.pdf (v2.3 tags the Chronicle of Legends capstones with their book; v2.2 fixes close weapon mastery, which works with any close weapon, not only a cestus, spiked gauntlet or shield; v2.1 fixed the ability arrays and Build Path scores, Stunning Fist with too little Wis, a feat level, and named the weapon for each Weapon Focus line; v2.0 replaced the Brawler Guide v1.1)"
+ }
+}

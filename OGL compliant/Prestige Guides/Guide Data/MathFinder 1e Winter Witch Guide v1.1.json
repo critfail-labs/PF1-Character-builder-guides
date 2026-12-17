@@ -1,0 +1,370 @@
+{
+ "guide": "MathFinder 1e Winter Witch Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Winter Witch Guide (MF1)",
+ "classes": [
+  "Winter Witch"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Winter Witchcraft": {
+   "rating": 5,
+   "note": "Class levels stack with witch levels for new hexes, hex effects, the familiar, and major and grand hexes.",
+   "page": 2,
+   "db": "Winter Witchcraft",
+   "ref": "classes/prestige.md:9314-9382",
+   "source": "Reign of Winter Player's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Winter%20Witch"
+  },
+  "feature:Unearthly Cold": {
+   "rating": 4,
+   "note": "At 8th, half the cold damage of your spells and abilities ignores cold resistance and immunity.",
+   "page": 2,
+   "db": "Unearthly Cold (Su)",
+   "ref": "classes/prestige.md:9314-9382",
+   "source": "Reign of Winter Player's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Winter%20Witch"
+  },
+  "feature:Unnatural Cold": {
+   "rating": 3,
+   "note": "At 3rd, targets count as having half their cold resistance against your cold damage.",
+   "page": 2,
+   "db": "Unnatural Cold (Su)",
+   "ref": "classes/prestige.md:9314-9382",
+   "source": "Reign of Winter Player's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Winter%20Witch"
+  },
+  "feature:Inexorable Cold": {
+   "rating": 3,
+   "note": "At 10th, +1 caster level with cold spells, +1 on caster level checks with them, and +1 to the DC to dispel them.",
+   "page": 2,
+   "db": "Inexorable Cold (Su)",
+   "ref": "classes/prestige.md:9314-9382",
+   "source": "Reign of Winter Player's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Winter%20Witch"
+  },
+  "feature:Hyperboreal Patronage": {
+   "rating": 3,
+   "note": "Wall of ice at 3rd, icy prison at 5th and freezing sphere at 7th join your spell list (not learned free).",
+   "page": 2,
+   "db": "Hyperboreal Patronage",
+   "ref": "classes/prestige.md:9314-9382",
+   "source": "Reign of Winter Player's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Winter%20Witch"
+  },
+  "feature:Winter Hex": {
+   "rating": 2,
+   "note": "From 5th, your major hexes must be ice tomb, hoarfrost and numbing chill (a swift-action Dex damage and stagger rider on cold spells) until you have all three.",
+   "page": 2,
+   "db": "Winter Hex",
+   "ref": "classes/prestige.md:9314-9382",
+   "source": "Reign of Winter Player's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Winter%20Witch"
+  },
+  "feature:Sculpt Ice and Snow": {
+   "rating": 2,
+   "note": "At 4th, stone shape for ice and snow, half class level times a day; fabricate with ice at 7th.",
+   "page": 2,
+   "db": "Sculpt Ice and Snow (Sp)",
+   "ref": "classes/prestige.md:9314-9382",
+   "source": "Reign of Winter Player's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Winter%20Witch"
+  },
+  "feature:Iceglide": {
+   "rating": 2,
+   "note": "At 10th, move through ice and snow at your land speed for 10 minutes a day.",
+   "page": 2,
+   "db": "Iceglide (Su)",
+   "ref": "classes/prestige.md:9314-9382",
+   "source": "Reign of Winter Player's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Winter%20Witch"
+  },
+  "feature:Blizzard Sight": {
+   "rating": 1,
+   "note": "At 6th, see normally in rain, fog, snow and blizzards.",
+   "page": 2,
+   "db": "Blizzard Sight (Su)",
+   "ref": "classes/prestige.md:9314-9382",
+   "source": "Reign of Winter Player's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Winter%20Witch"
+  },
+  "feature:Freeze and Thaw": {
+   "rating": 1,
+   "note": "At 2nd, melt or freeze small amounts of water with a touch.",
+   "page": 2,
+   "db": "Freeze and Thaw (Su)",
+   "ref": "classes/prestige.md:9314-9382",
+   "source": "Reign of Winter Player's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Winter%20Witch"
+  },
+  "feeder:Witch": {
+   "rating": 5,
+   "note": "The winter witch archetype is the only way in, and almost nothing stalls.",
+   "page": 2,
+   "db": "Witch",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Witch"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Daughter of the long winter",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Witch",
+     10
+    ],
+    [
+     "Winter Witch",
+     10
+    ]
+   ],
+   "summary": "A human winter witch 5 who enters at 6th, keeps every hex, blasts with cold that ignores resistance, and finishes as a witch."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Daughter of the long winter",
+   "rating": 4,
+   "pitch": "A human winter witch 5 who enters at 6th, keeps every hex, blasts with cold that ignores resistance, and finishes as a witch.",
+   "online": "Online at 6th (hexes keep coming); unnatural cold at 8th; wall of ice on the list at 8th; ice tomb at 10th; unearthly cold at 13th; inexorable cold at 15th.",
+   "round": "Open with a hex (slumber or misfortune) or a cold area spell; add numbing chill to a cold spell to stagger a key foe; use ice walls to split the fight.",
+   "tags": [
+    "blasting",
+    "control"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 18 (16 + 2), Wis 12, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Witch (winter witch) 5, Winter Witch 10, witch 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any."
+    }
+   ],
+   "multiclass": "Winter witch to 5, all ten prestige levels, then witch.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Witch 1: Spell Focus (evocation), Improved Initiative (human). Slumber (hex)."
+    },
+    {
+     "lvl": 2,
+     "text": "Witch 2: misfortune (hex)."
+    },
+    {
+     "lvl": 3,
+     "text": "Witch 3: Extra Hex. Evil eye (hex)."
+    },
+    {
+     "lvl": 5,
+     "text": "Witch 5: Spell Penetration. 3rd-level spells (sleet storm or ice spears); 5 ranks in Knowledge (arcana) and Spellcraft."
+    },
+    {
+     "lvl": 6,
+     "text": "Winter Witch 1: hyperboreal patronage, winter witchcraft; frostfoot (hex)."
+    },
+    {
+     "lvl": 7,
+     "text": "Winter Witch 2: Extend Spell. Freeze and thaw."
+    },
+    {
+     "lvl": 8,
+     "text": "Winter Witch 3: unnatural cold; frozen caress (hex)."
+    },
+    {
+     "lvl": 9,
+     "text": "Winter Witch 4: Quicken Spell. Sculpt ice and snow."
+    },
+    {
+     "lvl": 10,
+     "text": "Winter Witch 5: ice tomb (hex)."
+    },
+    {
+     "lvl": 11,
+     "text": "Winter Witch 6: Greater Spell Penetration. Blizzard sight."
+    },
+    {
+     "lvl": 12,
+     "text": "Winter Witch 7: hoarfrost (hex)."
+    },
+    {
+     "lvl": 13,
+     "text": "Winter Witch 8: Toughness. Unearthly cold."
+    },
+    {
+     "lvl": 14,
+     "text": "Winter Witch 9: numbing chill (hex)."
+    },
+    {
+     "lvl": 15,
+     "text": "Winter Witch 10: Iron Will. Iceglide, inexorable cold."
+    },
+    {
+     "lvl": 16,
+     "text": "Witch 6: major hex: retribution (hex)."
+    },
+    {
+     "lvl": 17,
+     "text": "Witch 7: Combat Casting."
+    },
+    {
+     "lvl": 18,
+     "text": "Witch 8: grand hex: eternal slumber (hex)."
+    },
+    {
+     "lvl": 19,
+     "text": "Witch 9: Maximize Spell."
+    },
+    {
+     "lvl": 20,
+     "text": "Witch 10: major hex: waxen image (hex). Witch caster level 19; 9th-level spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Spells, hex DCs and skill points."
+    },
+    {
+     "item": "Rod of extend metamagic",
+     "why": "Longer walls and buffs without higher slots."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Only the winter witch archetype qualifies, and it can never cast fire spells.",
+    "The first three major hexes are chosen for you.",
+    "Ice and snow features do little outside cold climates."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Witch",
+     10
+    ],
+    [
+     "Winter Witch",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Hexes from Ultimate Magic",
+   "text": "Ice tomb, hoarfrost and several winter witch hexes come from Ultimate Magic and are not fully in the reference files. Agree with your GM how they work, and whether hoarfrost counts as a major hex for winter hex.",
+   "entries": [
+    "Daughter of the long winter"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Which spells count as cold spells?",
+   "text": "Entry needs three spells with the cold descriptor. Agree whether a spell made cold by the frozen caress hex, or a cantrip such as ray of frost, counts.",
+   "entries": [
+    "Daughter of the long winter"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Winter witch 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_winter_witch/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: the sample build now lists the hexes at 16th, 18th and 20th, with a grand hex at 18th)"
+ }
+}

@@ -1,0 +1,329 @@
+{
+ "guide": "MathFinder 1e MathFinder Field Agent Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "MathFinder Field Agent Guide (MF1)",
+ "classes": [
+  "MathFinder Field Agent"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:MathFinder Training": {
+   "rating": 3,
+   "note": "At 1st, 3rd, 6th and 9th, one training, each once unless noted: animal magnetism (wild empathy), deft defender, eidetic memory (+ half level on Knowledge), greater casting (+1 spellcasting level), know thy enemy, a rogue talent, skill specialization, sneak attack +1d6 (from 3rd) or trapfinding.",
+   "page": 2,
+   "db": "MathFinder Training",
+   "ref": "classes/prestige.md:6040-6234",
+   "source": "MathFinder Society Primer",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Field%20Agent"
+  },
+  "feature:Bonus Feat": {
+   "rating": 2,
+   "note": "At 2nd, 5th and 8th, Skill Focus or a teamwork feat; prerequisites apply.",
+   "page": 2,
+   "db": "Bonus Feat",
+   "ref": "classes/prestige.md:6040-6234",
+   "source": "MathFinder Society Primer",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Field%20Agent"
+  },
+  "feature:Wayfinder Upgrade": {
+   "rating": 2,
+   "note": "At 1st, 4th, 7th and 10th, a wayfinder upgrade: daylight, silence, +2 deflection shielding, a hidden flask, message, stabilize and more.",
+   "page": 2,
+   "db": "Wayfinder Upgrade",
+   "ref": "classes/prestige.md:6040-6234",
+   "source": "MathFinder Society Primer",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Field%20Agent"
+  },
+  "feature:Legends Uncovered": {
+   "rating": 2,
+   "note": "At 10th, legend lore once a day when researching something ancient.",
+   "page": 2,
+   "db": "Legends Uncovered (Su)",
+   "ref": "classes/prestige.md:6040-6234",
+   "source": "MathFinder Society Primer",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Field%20Agent"
+  },
+  "feeder:Rogue": {
+   "rating": 3,
+   "note": "Training adds a rogue talent and stacks sneak attack; skills fit.",
+   "page": 2,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "feeder:Bard": {
+   "rating": 2,
+   "note": "Greater casting returns one caster level; skills fit.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Investigator": {
+   "rating": 2,
+   "note": "Skills fit; inspiration and studied combat stall.",
+   "page": 2,
+   "db": "Investigator",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Investigator"
+  },
+  "feeder:Wizard": {
+   "rating": 1,
+   "note": "Only one caster level returns across ten levels.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Society agent",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Rogue",
+     10
+    ],
+    [
+     "MathFinder Field Agent",
+     10
+    ]
+   ],
+   "summary": "A human rogue 5 who enters at 6th, takes all ten agent levels for training, teamwork feats and wayfinder tricks, and finishes as a rogue."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Society agent",
+   "rating": 2,
+   "pitch": "A human rogue 5 who enters at 6th, takes all ten agent levels for training, teamwork feats and wayfinder tricks, and finishes as a rogue.",
+   "online": "Online at 6th (a rogue talent, shielding wayfinder); sneak attack at 8th; Outflank at 10th; eidetic memory at 11th; legend lore at 15th.",
+   "round": "Flank with an ally who shares your teamwork feats for sneak attack; use the wayfinder for silence or shielding.",
+   "tags": [
+    "skills",
+    "skirmisher"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 18 (16 + 2), Con 14, Int 14, Wis 13, Cha 12."
+    },
+    {
+     "what": "Classes",
+     "text": "Rogue 5, MathFinder Field Agent 10, rogue 5."
+    },
+    {
+     "what": "Membership",
+     "text": "MathFinder Society, with a wayfinder."
+    }
+   ],
+   "multiclass": "Rogue to 5, all ten field agent levels, then rogue.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rogue 1: Skill Focus (Perception), Weapon Finesse (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Rogue 3: Weapon Focus (rapier)."
+    },
+    {
+     "lvl": 5,
+     "text": "Rogue 5: Dodge. 5 ranks in Knowledge (history), 1 each in Linguistics and Perception."
+    },
+    {
+     "lvl": 6,
+     "text": "Field Agent 1: MathFinder training (a rogue talent); wayfinder upgrade (shielding)."
+    },
+    {
+     "lvl": 7,
+     "text": "Field Agent 2: Mobility; Skill Focus (Stealth) (bonus)."
+    },
+    {
+     "lvl": 8,
+     "text": "Field Agent 3: MathFinder training (sneak attack +1d6)."
+    },
+    {
+     "lvl": 9,
+     "text": "Field Agent 4: Combat Reflexes. Wayfinder upgrade (silence)."
+    },
+    {
+     "lvl": 10,
+     "text": "Field Agent 5: Outflank (bonus)."
+    },
+    {
+     "lvl": 11,
+     "text": "Field Agent 6: Iron Will. MathFinder training (eidetic memory)."
+    },
+    {
+     "lvl": 12,
+     "text": "Field Agent 7: wayfinder upgrade (message)."
+    },
+    {
+     "lvl": 13,
+     "text": "Field Agent 8: Improved Critical (rapier); Precise Strike (bonus)."
+    },
+    {
+     "lvl": 14,
+     "text": "Field Agent 9: MathFinder training (skill specialization)."
+    },
+    {
+     "lvl": 15,
+     "text": "Field Agent 10: Toughness. Legends uncovered; wayfinder upgrade (daylight)."
+    },
+    {
+     "lvl": 17,
+     "text": "Rogue 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 19,
+     "text": "Rogue 9: Great Fortitude."
+    }
+   ],
+   "items": [
+    {
+     "item": "Wayfinder",
+     "why": "Required, and the base for every upgrade."
+    },
+    {
+     "item": "+1 agile rapier",
+     "why": "Dex to damage."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Rogue sneak attack and talents stall; training returns only one die and one talent.",
+    "Teamwork feats need an ally who shares them.",
+    "Little combat power of its own."
+   ],
+   "eitr": "Under EitR, Weapon Finesse is removed (the rapier uses Dex to hit anyway) and Mobility merges into Dodge, so the 1st- and 7th-level picks go to other feats.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Rogue",
+     10
+    ],
+    [
+     "MathFinder Field Agent",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Society membership",
+   "text": "Entry needs active MathFinder Society membership and a wayfinder. Agree with your GM how your character joined and what the Society asks in return.",
+   "entries": [
+    "Society agent"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Teamwork feats without a partner",
+   "text": "The bonus feats must be Skill Focus or teamwork feats, and teamwork feats need an ally who shares them. Agree with your GM whether a party member or cohort will take them.",
+   "entries": [
+    "Society agent"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Society agent"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Society agent"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Rogue 5": 6,
+    "Bard 5": 6,
+    "Investigator 5": 6,
+    "Wizard 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_pathfinder_field_agent/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

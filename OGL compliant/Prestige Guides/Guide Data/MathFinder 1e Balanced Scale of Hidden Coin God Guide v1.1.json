@@ -1,0 +1,308 @@
+{
+ "guide": "MathFinder 1e Balanced Scale of Hidden Coin God Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Balanced Scale of Hidden Coin God Guide (MF1)",
+ "classes": [
+  "Balanced Scale of Hidden Coin God"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 2,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 3
+ },
+ "ratings": {
+  "feature:Access the Vault": {
+   "rating": 4,
+   "note": "At 3rd, once a week, borrow a perfect non-magical item worth up to 500 gp per divine caster level for a minute per level; magic items from 5th. Selling them is frowned on by your church.",
+   "page": 2,
+   "db": "Access the Vault (Su)",
+   "ref": "classes/prestige.md:731-796",
+   "source": "Dark Markets - A Guide to Hidden Trade City",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Balanced%20Scale%20of%20Hidden%20Coin%20God"
+  },
+  "feature:Vault Jump": {
+   "rating": 4,
+   "note": "At 6th, once a day, dimension door to a place you have been, or word of recall to the nearest temple of Hidden Coin God; you arrive 1d4+1 rounds later and may be nauseated.",
+   "page": 2,
+   "db": "Vault Jump (Sp)",
+   "ref": "classes/prestige.md:731-796",
+   "source": "Dark Markets - A Guide to Hidden Trade City",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Balanced%20Scale%20of%20Hidden%20Coin%20God"
+  },
+  "feature:Bottomless Bag": {
+   "rating": 3,
+   "note": "At 3rd, once a day, a sack becomes a bag of holding type II for an hour per level (type III, or two type II, at 6th).",
+   "page": 2,
+   "db": "Bottomless Bag (Su)",
+   "ref": "classes/prestige.md:731-796",
+   "source": "Dark Markets - A Guide to Hidden Trade City",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Balanced%20Scale%20of%20Hidden%20Coin%20God"
+  },
+  "feature:Bypass Ward": {
+   "rating": 3,
+   "note": "+2 sacred on the lock skill; pick arcane-locked doors at +10 DC; disable a magical trap such as glyph of warding for a minute.",
+   "page": 2,
+   "db": "Bypass Ward (Ex)",
+   "ref": "classes/prestige.md:731-796",
+   "source": "Dark Markets - A Guide to Hidden Trade City",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Balanced%20Scale%20of%20Hidden%20Coin%20God"
+  },
+  "feature:Appraising Eye": {
+   "rating": 2,
+   "note": "At 2nd, +2 sacred on Appraise, and appraise in a full-round action at -10.",
+   "page": 2,
+   "db": "Appraising Eye (Ex)",
+   "ref": "classes/prestige.md:731-796",
+   "source": "Dark Markets - A Guide to Hidden Trade City",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Balanced%20Scale%20of%20Hidden%20Coin%20God"
+  },
+  "feeder:Cleric": {
+   "rating": 3,
+   "note": "Fastest entry; domains and channel stall for six levels.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Inquisitor": {
+   "rating": 2,
+   "note": "Good skills, but enters at 8th.",
+   "page": 2,
+   "db": "Inquisitor",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Inquisitor"
+  },
+  "feeder:Oracle": {
+   "rating": 2,
+   "note": "Enters at 7th; lock and Appraise ranks are cross-class.",
+   "page": 2,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Vault-keeper",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     14
+    ],
+    [
+     "Balanced Scale of Hidden Coin God",
+     6
+    ]
+   ],
+   "summary": "A human cleric 5 who enters at 6th, takes all six levels, and finishes as a cleric."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Vault-keeper",
+   "rating": 2,
+   "pitch": "A human cleric 5 who enters at 6th, takes all six levels, and finishes as a cleric.",
+   "online": "Online at 6th (bypass ward); bottomless bag and the Vault at 8th; magic items from the Vault at 10th; vault jump at 11th.",
+   "round": "Cast as a cleric; out of combat, open sealed doors, borrow the tool you need from the Vault, and haul treasure in the bottomless bag.",
+   "tags": [
+    "casting",
+    "utility"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 12, Dex 12, Con 14, Int 12, Wis 19 (17 + 2), Cha 11."
+    },
+    {
+     "what": "Classes",
+     "text": "Cleric 5, balanced scale of Hidden Coin God 6, cleric 9."
+    },
+    {
+     "what": "Gear",
+     "text": "Masterwork thieves' tools, a breastplate and a crossbow."
+    }
+   ],
+   "multiclass": "Cleric to 5, all six balanced scale levels, then cleric.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Cleric 1: Improved Initiative, Toughness (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Cleric 3: Extra Channel."
+    },
+    {
+     "lvl": 5,
+     "text": "Cleric 5: Spell Focus (conjuration). Four ranks each in Appraise and Disable Device."
+    },
+    {
+     "lvl": 6,
+     "text": "Balanced scale 1: bypass ward."
+    },
+    {
+     "lvl": 7,
+     "text": "Balanced scale 2: Augment Summoning."
+    },
+    {
+     "lvl": 9,
+     "text": "Balanced scale 4: Iron Will."
+    },
+    {
+     "lvl": 11,
+     "text": "Balanced scale 6: Quicken Spell. Vault jump."
+    },
+    {
+     "lvl": 13,
+     "text": "Cleric 7: Spell Penetration."
+    },
+    {
+     "lvl": 15,
+     "text": "Cleric 9: Greater Spell Penetration."
+    },
+    {
+     "lvl": 17,
+     "text": "Cleric 11: Extend Spell."
+    },
+    {
+     "lvl": 19,
+     "text": "Cleric 13: Persistent Spell."
+    }
+   ],
+   "items": [
+    {
+     "item": "Masterwork thieves' tools",
+     "why": "For the lock and trap checks."
+    },
+    {
+     "item": "Headband of inspired wisdom",
+     "why": "Spells and save DCs."
+    },
+    {
+     "item": "Handy haversack",
+     "why": "For when the bottomless bag runs out."
+    }
+   ],
+   "weak_points": [
+    "Needs a GM conversion before play.",
+    "No new spells per day at 1st (caster level still rises).",
+    "Little that helps in a fight."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     14
+    ],
+    [
+     "Balanced Scale of Hidden Coin God",
+     6
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Converting a 3.5-era class",
+   "text": "The class uses 3.5 skills. Agree a conversion before play; the usual one is Open Lock and its bonuses to Disable Device, Search to Perception, Gather Information to Diplomacy, and Concentration dropped from the class skills.",
+   "entries": [
+    "Vault-keeper"
+   ],
+   "page": 3
+  },
+  {
+   "n": 2,
+   "title": "Borrowing from the First Vault",
+   "text": "Items from the Vault are obviously perfect and radiate magic, vanish after a minute per level, and selling them can cost you access until you atone. Agree how your GM will handle the 1% chance an item is already borrowed.",
+   "entries": [],
+   "page": 3
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 6,
+   "routes": {
+    "Cleric 5": 6,
+    "Oracle 6": 7,
+    "Inquisitor 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_balanced_scale_of_abadar/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

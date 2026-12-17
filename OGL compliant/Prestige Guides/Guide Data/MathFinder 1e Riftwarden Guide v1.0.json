@@ -1,0 +1,365 @@
+{
+ "guide": "MathFinder 1e Riftwarden Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Riftwarden Guide (MF1)",
+ "classes": [
+  "Riftwarden"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Planar Purge": {
+   "rating": 4,
+   "note": "At 8th, an extraplanar creature that fails its save against planar channel is banished to its home plane (no further save), unless its HD exceed twice your class level.",
+   "page": 2,
+   "db": "Planar Purge (Su)",
+   "ref": "classes/prestige.md:6865-6933",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Riftwarden"
+  },
+  "feature:Planar Channel": {
+   "rating": 3,
+   "note": "At 2nd, channel energy that harms only extraplanar creatures, as a cleric of your highest caster level; 3 + casting modifier times a day; no channel feats.",
+   "page": 2,
+   "db": "Planar Channel (Su)",
+   "ref": "classes/prestige.md:6865-6933",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Riftwarden"
+  },
+  "feature:Eradication": {
+   "rating": 3,
+   "note": "At 3rd, +1 sacred on saves against outsiders, and +1 DC and caster level on effects against outsiders or that stop planar travel and teleports; +2 at 6th, +3 at 9th.",
+   "page": 2,
+   "db": "Eradication (Su)",
+   "ref": "classes/prestige.md:6865-6933",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Riftwarden"
+  },
+  "feature:Planar Scourge": {
+   "rating": 3,
+   "note": "At 5th, a failed save against planar channel also panics, sickens or staggers for 1d4 rounds.",
+   "page": 2,
+   "db": "Planar Scourge (Su)",
+   "ref": "classes/prestige.md:6865-6933",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Riftwarden"
+  },
+  "feature:Counter-Summons": {
+   "rating": 2,
+   "note": "Ready a summon monster spell as a quickened counterspell against conjuration (summoning) of its level or lower; an immediate action from 5th.",
+   "page": 2,
+   "db": "Counter-Summons (Su)",
+   "ref": "classes/prestige.md:6865-6933",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Riftwarden"
+  },
+  "feature:Counterport": {
+   "rating": 2,
+   "note": "At 4th, ready an action to counter a teleport into or out of 30 ft., with the same spell or any conjuration spell a level higher.",
+   "page": 2,
+   "db": "Counterport (Su)",
+   "ref": "classes/prestige.md:6865-6933",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Riftwarden"
+  },
+  "feature:Improved Counterport": {
+   "rating": 2,
+   "note": "At 7th, redirect a teleporting creature within 30 ft. for 1d6 damage per class level (Fort halves and negates); summoned creatures in your reach provoke.",
+   "page": 2,
+   "db": "Improved Counterport (Su)",
+   "ref": "classes/prestige.md:6865-6933",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Riftwarden"
+  },
+  "feature:Greater Counterport": {
+   "rating": 2,
+   "note": "At 10th, counterport as an immediate action; spend two planar channels to pull back a creature that just teleported away.",
+   "page": 2,
+   "db": "Greater Counterport (Su)",
+   "ref": "classes/prestige.md:6865-6933",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Riftwarden"
+  },
+  "feature:Planar Guide": {
+   "rating": 2,
+   "note": "At 1st, 4th, 7th and 10th, an outsider favored enemy, a planar favored terrain, or terrain mastery for a plane; the bonuses do not escalate.",
+   "page": 2,
+   "db": "Planar Guide (Ex)",
+   "ref": "classes/prestige.md:6865-6933",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Riftwarden"
+  },
+  "feeder:Wizard": {
+   "rating": 4,
+   "note": "Earliest entry; Knowledge (planes) and languages come easily; the summon monster list feeds counter-summons.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "Earliest entry; planar channel adds harmful channels; summon monster on the list.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Oracle": {
+   "rating": 3,
+   "note": "Knowledge (planes) fits; summon monster and magic circle must be spells known.",
+   "page": 2,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  },
+  "feeder:Sorcerer": {
+   "rating": 2,
+   "note": "Enters a level later; few spells known to spare for counters.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Rift sealer",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Riftwarden",
+     10
+    ]
+   ],
+   "summary": "A human wizard 5 who enters at 6th, takes all ten riftwarden levels to fight outsiders and summoners, and finishes as a wizard."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Rift sealer",
+   "rating": 3,
+   "pitch": "A human wizard 5 who enters at 6th, takes all ten riftwarden levels to fight outsiders and summoners, and finishes as a wizard.",
+   "online": "Online at 7th (planar channel); eradication at 8th; counterport at 9th; planar scourge at 10th; planar purge at 13th; greater counterport at 15th.",
+   "round": "Planar channel against a crowd of outsiders, which panics them and later banishes the ones that fail; keep a summon monster spell ready to counter an enemy summoner.",
+   "tags": [
+    "casting",
+    "control"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 18 (16 + 2), Wis 12, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Wizard 5, Riftwarden 10, wizard 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any nonevil."
+    }
+   ],
+   "multiclass": "Wizard to 5, all ten riftwarden levels, then wizard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Wizard 1: Spell Focus (abjuration), Spell Penetration (human); Scribe Scroll (bonus) from wizard. Abyssal and Infernal as bonus languages."
+    },
+    {
+     "lvl": 3,
+     "text": "Wizard 3: Improved Initiative."
+    },
+    {
+     "lvl": 5,
+     "text": "Wizard 5: Toughness; Extend Spell (bonus) from wizard. 5 ranks in Knowledge (planes)."
+    },
+    {
+     "lvl": 6,
+     "text": "Riftwarden 1: counter-summons, planar guide (favored enemy)."
+    },
+    {
+     "lvl": 7,
+     "text": "Riftwarden 2: Greater Spell Penetration. Planar channel."
+    },
+    {
+     "lvl": 8,
+     "text": "Riftwarden 3: eradication +1."
+    },
+    {
+     "lvl": 9,
+     "text": "Riftwarden 4: Spell Focus (conjuration). Counterport, planar guide."
+    },
+    {
+     "lvl": 10,
+     "text": "Riftwarden 5: planar scourge."
+    },
+    {
+     "lvl": 11,
+     "text": "Riftwarden 6: Augment Summoning. Eradication +2."
+    },
+    {
+     "lvl": 13,
+     "text": "Riftwarden 8: Quicken Spell. Planar purge."
+    },
+    {
+     "lvl": 15,
+     "text": "Riftwarden 10: Iron Will. Greater counterport, planar guide."
+    },
+    {
+     "lvl": 17,
+     "text": "Wizard 7: Heighten Spell."
+    },
+    {
+     "lvl": 19,
+     "text": "Wizard 9: Lightning Reflexes."
+    },
+    {
+     "lvl": 20,
+     "text": "Wizard 10: Maximize Spell (bonus) from wizard."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Spell DCs and planar channel uses."
+    },
+    {
+     "item": "Metamagic rod of extend",
+     "why": "Longer magic circles and protections."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Three caster levels lost.",
+    "Narrow away from outsiders and summoners.",
+    "Counter-summons and counterport need readied actions early on."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Riftwarden",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Counterspelling with summon monster and teleports",
+   "text": "Counter-summons and counterport use the counterspell rules in unusual ways. Agree with your GM how you identify the incoming spell (Spellcraft), which summon monster level counters which spell, and how many readied actions you need before 5th and 10th.",
+   "entries": [
+    "Rift sealer"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Planar purge and planar channel saves",
+   "text": "Planar purge banishes on a failed save against planar channel. Agree with your GM the planar channel save DC (as a cleric's channel: 10 + half the level used + your casting modifier is the usual reading) and which creatures count as extraplanar on their home plane.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Wizard 5": 6,
+    "Cleric 5": 6,
+    "Sorcerer 6": 7,
+    "Oracle 6": 7
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_riftwarden/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

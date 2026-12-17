@@ -1,0 +1,4755 @@
+{
+ "guide": "MathFinder 1e Swashbuckler Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Swashbuckler Guide (MF1)",
+ "classes": [
+  "Swashbuckler"
+ ],
+ "covers": [
+  "Every class feature and capstone",
+  "Panache and all 23 swashbuckler deeds",
+  "The 4 dares",
+  "Precise strike: which weapons qualify",
+  "Dexterity to damage: Fencing Grace, Slashing Grace and the rest",
+  "All 20 swashbuckler archetypes",
+  "Panache feats and feats by role, plans to 20th",
+  "Multiclassing and prestige classes",
+  "Fifteen Build Paths",
+  "The Elephant in the Room (THIRD-PARTY)",
+  "Gambit house rules"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "How to Use This Tome": 3,
+  "The Swashbuckler at a Glance": 4,
+  "Ability Scores, Races and Traits": 6,
+  "Class Features and Capstones": 10,
+  "Deeds and Dares": 14,
+  "Playing a Swashbuckler": 16,
+  "Archetypes": 19,
+  "Feats": 21,
+  "Multiclassing and Prestige Classes": 26,
+  "Gear and Magic Items": 28,
+  "Build Paths": 30,
+  "Official FAQs Every Swashbuckler Needs": 46,
+  "Traps and Common Misreadings": 47,
+  "Gambit House Rules for a Swashbuckler": 48,
+  "The Elephant in the Room": 49,
+  "Ask Your GM": 51,
+  "Sources and Method": 52,
+  "Index": 53
+ },
+ "ratings": {
+  "role:One-on-one duelist": {
+   "rating": 5,
+   "note": "A rapier, Fencing Grace and precise strike: the most reliable single-target damage the class has, with parry and riposte to blunt the enemy's best attack.",
+   "page": 4
+  },
+  "role:Defender of a caster": {
+   "rating": 4,
+   "note": "Stand next to the wizard, parry what reaches you, and punish whoever closes. Combat Reflexes gives you more parries a round.",
+   "page": 4
+  },
+  "role:Mobile skirmisher": {
+   "rating": 4,
+   "note": "Dodge, Mobility and Spring Attack, nimble and swashbuckler's grace: in and out of the fray, hard to pin down.",
+   "page": 4
+  },
+  "role:Face and social fencer": {
+   "rating": 3,
+   "note": "Cha, Bluff, Diplomacy, Intimidate and Sense Motive are class skills; the Noble Fencer adds a d6 to social checks.",
+   "page": 4
+  },
+  "role:Thrown or ranged blade": {
+   "rating": 3,
+   "note": "The Flying Blade throws daggers or starknives with precise strike out to 60 ft.; the Arrow Champion adds a bow.",
+   "page": 4
+  },
+  "role:Team captain": {
+   "rating": 3,
+   "note": "The Guiding Blade shares teamwork feats and charmed life with allies. Less personal damage.",
+   "page": 4
+  },
+  "role:Two-weapon fighter": {
+   "rating": 2,
+   "note": "Precise strike is off whenever you attack with an off-hand weapon. Only the Picaroon (rapier and pistol) makes two weapons work.",
+   "page": 4
+  },
+  "race:Human": {
+   "rating": 5,
+   "note": "A bonus feat at 1st (Weapon Focus and Fencing Grace together) and a flexible +2. Favored class: +1/4 panache point, so +5 at 20th.",
+   "page": 6,
+   "db": "Human",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Human",
+   "abilities": "+2 any"
+  },
+  "race:Half-Elf": {
+   "rating": 5,
+   "note": "A flexible +2, Skill Focus and low-light vision. Favored class: +1/4 use of charmed life a day.",
+   "page": 6,
+   "db": "Half-Elf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Half-Elf",
+   "abilities": "+2 any"
+  },
+  "race:Kitsune": {
+   "rating": 4,
+   "note": "Dex and Cha, the two scores you want; Str penalty doesn't matter. Favored class: +1/4 panache point.",
+   "page": 6,
+   "db": "Kitsune",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Kitsune",
+   "ask_your_gm": [
+    3
+   ],
+   "abilities": "+2 Dex, +2 Cha, –2 Str"
+  },
+  "race:Halfling": {
+   "rating": 4,
+   "note": "Dex and Cha, Small (+1 attack and AC), luck on saves. Favored class: +1/4 use of charmed life. The Mouser's race.",
+   "page": 6,
+   "db": "Halfling",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Halfling",
+   "abilities": "+2 Dex, +2 Cha, –2 Str"
+  },
+  "race:Elf": {
+   "rating": 4,
+   "note": "Dex and Int, low-light vision. Favored class: +1/4 panache point. The Inspired Blade's race.",
+   "page": 6,
+   "db": "Elf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Elf",
+   "abilities": "+2 Dex, +2 Int, –2 Con"
+  },
+  "race:Half-Orc": {
+   "rating": 4,
+   "note": "A flexible +2, darkvision, orc ferocity. Favored class: +1/3 on critical confirmations while using precise strike (max +5); doesn't stack with Critical Focus.",
+   "page": 6,
+   "db": "Half-Orc",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Half-Orc",
+   "abilities": "+2 any"
+  },
+  "race:Catfolk": {
+   "rating": 4,
+   "note": "Dex and Cha. No swashbuckler favored class entry.",
+   "page": 6,
+   "db": "Catfolk",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Catfolk",
+   "abilities": "+2 Dex, +2 Cha, –2 Wis"
+  },
+  "race:Ifrit": {
+   "rating": 4,
+   "note": "Dex and Cha, fire resistance. The Whirling Dervish's flavour. No swashbuckler favored class entry.",
+   "page": 6,
+   "db": "Ifrit",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Ifrit",
+   "abilities": "+2 Dex, +2 Cha, –2 Wis"
+  },
+  "race:Fetchling": {
+   "rating": 4,
+   "note": "Dex and Cha, darkvision and low-light vision.",
+   "page": 6,
+   "db": "Fetchling",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Fetchling",
+   "abilities": "+2 Dex, +2 Cha, –2 Wis"
+  },
+  "race:Vishkanya": {
+   "rating": 3,
+   "note": "Dex and Cha, poison use.",
+   "page": 7,
+   "db": "Vishkanya",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Vishkanya",
+   "ask_your_gm": [
+    3
+   ],
+   "abilities": "+2 Dex, +2 Cha, –2 Wis"
+  },
+  "race:Drow": {
+   "rating": 3,
+   "note": "Dex and Cha, darkvision, spell resistance; Con penalty.",
+   "page": 7,
+   "db": "Drow",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Drow",
+   "abilities": "+2 Dex, +2 Cha, –2 Con"
+  },
+  "race:Aasimar": {
+   "rating": 3,
+   "note": "Wis and Cha; Dex comes from the point buy.",
+   "page": 7,
+   "db": "Aasimar",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Aasimar",
+   "abilities": "+2 Wis, +2 Cha"
+  },
+  "race:Tengu": {
+   "rating": 3,
+   "note": "Dex and Wis, swordtrained. Favored class: +1/2 on derring-do checks. The Courser is a tengu archetype.",
+   "page": 7,
+   "db": "Tengu",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Tengu",
+   "ask_your_gm": [
+    3
+   ],
+   "abilities": "+2 Dex, +2 Wis, –2 Con"
+  },
+  "race:Gnome": {
+   "rating": 3,
+   "note": "Con and Cha, Small. Favored class: +1/4 use of charmed life. Slow speed.",
+   "page": 7,
+   "db": "Gnome",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Gnome",
+   "abilities": "+2 Con, +2 Cha, –2 Str"
+  },
+  "race:Hobgoblin": {
+   "rating": 3,
+   "note": "Dex and Con with no penalty, darkvision.",
+   "page": 7,
+   "db": "Hobgoblin",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Hobgoblin",
+   "abilities": "+2 Dex, +2 Con"
+  },
+  "race:Grippli": {
+   "rating": 3,
+   "note": "Dex and Wis, Small. Favored class: +1/2 on derring-do checks.",
+   "page": 7,
+   "db": "Grippli",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Grippli",
+   "ask_your_gm": [
+    3
+   ],
+   "abilities": "+2 Dex, +2 Wis, –2 Str"
+  },
+  "race:Ratfolk": {
+   "rating": 2,
+   "note": "Dex and Int, Small. Favored class: +1/4 to the AC bonus from cover.",
+   "page": 7,
+   "db": "Ratfolk",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Ratfolk",
+   "ask_your_gm": [
+    3
+   ],
+   "abilities": "+2 Dex, +2 Int, –2 Str"
+  },
+  "race:Dwarf": {
+   "rating": 2,
+   "note": "Con and Wis, Cha penalty. Favored class: +1/4 level of precise strike with a light or heavy pick (or a battleaxe or handaxe with Slashing Grace). Slow speed.",
+   "page": 7,
+   "db": "Dwarf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Dwarf",
+   "abilities": "+2 Con, +2 Wis, –2 Cha"
+  },
+  "trait:Reactionary": {
+   "rating": 4,
+   "note": "+2 initiative, on top of swashbuckler initiative.",
+   "page": 8,
+   "db": "Reactionary",
+   "ref": "traits/basic-combat.md:1466-1481",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Reactionary"
+  },
+  "trait:Indomitable Faith": {
+   "rating": 4,
+   "note": "+1 Will, your weak save.",
+   "page": 8,
+   "db": "Indomitable Faith",
+   "ref": "traits/basic-faith.md:762-780",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Indomitable%20Faith"
+  },
+  "trait:Elven Reflexes": {
+   "rating": 3,
+   "note": "+2 initiative. Half-elf only.",
+   "page": 8,
+   "db": "Elven Reflexes",
+   "ref": "traits/race-a-i.md:1636-1648",
+   "source": "UCam, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Elven%20Reflexes"
+  },
+  "trait:Anatomist": {
+   "rating": 3,
+   "note": "+1 to confirm critical hits. Crits return panache, and weapon training gives Improved Critical.",
+   "page": 8,
+   "db": "Anatomist",
+   "ref": "traits/basic-combat.md:71-86",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Anatomist"
+  },
+  "trait:Killer": {
+   "rating": 3,
+   "note": "Extra damage equal to your weapon's critical multiplier on a critical hit.",
+   "page": 8,
+   "db": "Killer",
+   "ref": "traits/basic-combat.md:1127-1147",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Killer"
+  },
+  "trait:Fencer": {
+   "rating": 3,
+   "note": "+1 on attacks of opportunity with daggers, swords and similar blades: your parry roll is an attack of opportunity roll.",
+   "page": 8,
+   "db": "Fencer",
+   "ref": "traits/basic-combat.md:808-825",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Fencer"
+  },
+  "trait:Resilient": {
+   "rating": 3,
+   "note": "+1 Fortitude, your other weak save.",
+   "page": 9,
+   "db": "Resilient",
+   "ref": "traits/basic-combat.md:1527-1542",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Resilient"
+  },
+  "trait:Heirloom Weapon": {
+   "rating": 2,
+   "note": "A family weapon: proficiency with it, +1 on attacks of opportunity with it, or +2 on one maneuver with it.",
+   "page": 9,
+   "db": "Heirloom Weapon",
+   "ref": "traits/equipment.md:45-53",
+   "source": "Adventurer's Armory",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Heirloom%20Weapon"
+  },
+  "trait:Fate's Favored": {
+   "rating": 2,
+   "note": "Luck bonuses are 1 higher. Only worth it if your party or gear gives luck bonuses.",
+   "page": 9,
+   "db": "Fate's Favored",
+   "ref": "traits/basic-faith.md:588-598",
+   "source": "UCam",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Fate%27s%20Favored"
+  },
+  "trait:Dangerously Curious": {
+   "rating": 2,
+   "note": "+1 Use Magic Device, and it becomes a class skill. Wands of Cure Light Wounds and Shield.",
+   "page": 9,
+   "db": "Dangerously Curious",
+   "ref": "traits/basic-magic.md:297-317",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Dangerously%20Curious"
+  },
+  "trait:Dueling Cloak Adept": {
+   "rating": 2,
+   "note": "+2 Bluff to feint with a Hidden Dueling School dueling sword while wearing a cloak. For a Hidden South Lands Bravo.",
+   "page": 9,
+   "db": "Dueling Cloak Adept",
+   "ref": "traits/basic-combat.md:705-713",
+   "source": "Knights of the Hidden Middle Sea",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Dueling%20Cloak%20Adept"
+  },
+  "feature:Panache": {
+   "rating": 5,
+   "note": "A pool of Cha modifier points (minimum 1) each day, usually capped at Cha modifier. Regain 1 for a confirmed critical hit or a killing blow with a light or one-handed piercing melee weapon (not against helpless or unaware foes, or foes under half your character level in Hit Dice). Panache and grit share one pool.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Swashbuckler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler"
+  },
+  "feature:Deeds": {
+   "rating": 5,
+   "note": "Spend or hold panache for deeds: three at 1st and more at 3rd, 7th, 11th, 15th and 19th. See chapter 4.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Swashbuckler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler"
+  },
+  "feature:Swashbuckler weapon training": {
+   "rating": 5,
+   "note": "5th: +1 attack and damage with light or one-handed piercing melee weapons, and Improved Critical while wielding one. +1 more every 4 levels (+4 at 17th). More crits mean more panache.",
+   "page": 10,
+   "min_level": 5,
+   "db": "Swashbuckler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler"
+  },
+  "feature:Swashbuckler finesse": {
+   "rating": 4,
+   "note": "Weapon Finesse with light or one-handed piercing melee weapons (counts as the feat for prerequisites), and Cha in place of Int for combat feat prerequisites. Dex to attack, not to damage.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Swashbuckler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler"
+  },
+  "feature:Charmed life": {
+   "rating": 4,
+   "note": "2nd: three times a day, an immediate action before a save to add your Cha modifier to it. One more use at 6th and every 4 levels (7 at 18th).",
+   "page": 10,
+   "min_level": 2,
+   "db": "Swashbuckler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler"
+  },
+  "feature:Bonus feats": {
+   "rating": 4,
+   "note": "A combat feat at 4th and every 4 levels. Swashbuckler levels count as fighter levels for combat feat prerequisites (Weapon Specialization at 4th). You can swap one bonus feat at each of those levels.",
+   "page": 10,
+   "min_level": 4,
+   "db": "Swashbuckler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler"
+  },
+  "feature:Nimble": {
+   "rating": 4,
+   "note": "3rd: +1 dodge AC in light or no armor, +1 more every 4 levels (+5 at 19th). Lost when you lose your Dex bonus.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Swashbuckler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler"
+  },
+  "feature:Swashbuckler weapon mastery": {
+   "rating": 4,
+   "note": "20th: critical threats with light or one-handed piercing melee weapons auto-confirm, and their critical multiplier rises by 1.",
+   "page": 10,
+   "min_level": 20,
+   "db": "Swashbuckler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler"
+  },
+  "feature:Weapon and armor proficiency": {
+   "rating": 2,
+   "note": "Simple and martial weapons, light armor and bucklers. A Mithral chain shirt and a buckler are your armor.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Swashbuckler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler"
+  },
+  "capstone:Perfect Body, Flawless Mind": {
+   "rating": 5,
+   "note": "+8 to ability scores, split as you like: +4 Dex and +4 Cha is more attack, damage, AC, panache and charmed life.",
+   "page": 13,
+   "min_level": 20,
+   "db": "Swashbuckler",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Swashbuckler weapon mastery (default)": {
+   "rating": 4,
+   "note": "Auto-confirmed criticals and a higher multiplier: with Improved Critical a rapier crits on 15–20 and every crit refills panache.",
+   "page": 13,
+   "min_level": 20,
+   "db": "Swashbuckler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler"
+  },
+  "capstone:Incredible Luck": {
+   "rating": 4,
+   "note": "Three more uses of charmed life a day, used as a free action even outside your turn.",
+   "page": 13,
+   "min_level": 20,
+   "db": "Swashbuckler",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Old Dog, New Tricks": {
+   "rating": 4,
+   "note": "Four combat feats. The swashbuckler gets five bonus combat feats, so it qualifies.",
+   "page": 13,
+   "min_level": 20,
+   "db": "Swashbuckler",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Won't Stay Dead": {
+   "rating": 4,
+   "note": "Once a week you survive being killed or removed from play. GM-driven.",
+   "page": 13,
+   "min_level": 20,
+   "db": "Swashbuckler",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:With This Sword": {
+   "rating": 3,
+   "note": "One item becomes a minor artifact with 100,000 gp of new powers, chosen with the GM.",
+   "page": 13,
+   "min_level": 20,
+   "db": "Swashbuckler",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:The Boss": {
+   "rating": 2,
+   "note": "Leadership with ten times the followers.",
+   "page": 13,
+   "min_level": 20,
+   "db": "Swashbuckler",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler",
+   "ask_your_gm": [
+    4
+   ],
+   "src": "Chronicle of Legends"
+  },
+  "deed:Precise Strike": {
+   "rating": 5,
+   "note": "While you hold 1 panache: add your swashbuckler level to damage with a light or one-handed piercing melee weapon (thrown within 30 ft.). Swift action and 1 panache: double it on the next attack this turn. No off-hand weapon attack and no shield but a buckler. Precision damage: creatures immune to sneak attacks are immune, and it isn't multiplied on a crit.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Precise Strike (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:137-145",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Opportune Parry and Riposte": {
+   "rating": 5,
+   "note": "When a foe attacks you in melee, spend 1 panache and an attack of opportunity to make an attack roll (–2 per size the foe is larger). Beat its roll and the attack misses; then, with 1 panache left, attack it as an immediate action. Declare it after the attack is announced, before the roll. Its cost can't be reduced.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Opportune Parry and Riposte (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:117-123",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Evasive": {
+   "rating": 5,
+   "note": "While you hold 1 panache: evasion, uncanny dodge and improved uncanny dodge, as the rogue features (swashbuckler level as rogue level).",
+   "page": 14,
+   "min_level": 11,
+   "db": "Evasive (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:77-83",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Swashbuckler Initiative": {
+   "rating": 4,
+   "note": "While you hold 1 panache: +2 initiative, and with Quick Draw you draw a light or one-handed piercing weapon as part of the check.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Swashbuckler Initiative (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:179-185",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Menacing Swordplay": {
+   "rating": 4,
+   "note": "While you hold 1 panache: when you hit with a light or one-handed piercing weapon, demoralize that foe as a swift action. Shaken foes are easier to hit and to parry.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Menacing Swordplay (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:107-113",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Targeted Strike": {
+   "rating": 4,
+   "note": "Full-round action and 1 panache: one attack that also disarms (arms, no damage), confuses for 1 round (head), knocks prone (legs, not 4+ legs) or staggers for 1 round (torso or wings). Creatures immune to sneak attacks are immune.",
+   "page": 14,
+   "min_level": 7,
+   "db": "Targeted Strike (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:209-220",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Dizzying Defense": {
+   "rating": 4,
+   "note": "1 panache: fight defensively as a swift action with a +4 dodge bonus and only –2 on attacks, wielding a light or one-handed piercing weapon in one hand. Full attack and still get the AC.",
+   "page": 14,
+   "min_level": 15,
+   "db": "Dizzying Defense (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:47-53",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Perfect Thrust": {
+   "rating": 4,
+   "note": "While you hold 1 panache: a full-round action for one attack against touch AC that ignores all damage reduction. Add a doubled precise strike for a huge single hit.",
+   "page": 14,
+   "min_level": 15,
+   "db": "Perfect Thrust (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:127-133",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Stunning Stab": {
+   "rating": 4,
+   "note": "2 panache on a hit: Fortitude save (DC 10 + 1/2 level + Dex) or stunned 1 round. Creatures immune to crits are immune.",
+   "page": 14,
+   "min_level": 19,
+   "db": "Stunning Stab (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:149-155",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Deadly Stab": {
+   "rating": 4,
+   "note": "1 panache on a confirmed critical: Fortitude save (DC 10 + 1/2 level + Dex) or die. A death attack. Doesn't regain panache.",
+   "page": 14,
+   "min_level": 19,
+   "db": "Deadly Stab (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:27-33",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Cheat Death": {
+   "rating": 4,
+   "note": "When reduced to 0 hit points or fewer, spend all your remaining panache (at least 1) to drop to 1 hit point instead. Doesn't stop deaths that deal no hit point damage.",
+   "page": 14,
+   "min_level": 19,
+   "db": "Cheat Death (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:17-23",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Bleeding Wound": {
+   "rating": 3,
+   "note": "1 panache on a hit (free action): bleed equal to your Dex modifier, or 2 panache for 1 point of Str, Dex or Con bleed. Creatures immune to sneak attacks are immune.",
+   "page": 14,
+   "min_level": 11,
+   "db": "Bleeding Wound (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:7-13",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Derring-Do": {
+   "rating": 3,
+   "note": "1 panache after an Acrobatics, Climb, Escape Artist, Fly, Ride or Swim check: add 1d6, exploding on a 6 up to your Dex modifier times.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Derring-Do (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:37-43",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Dodging Panache": {
+   "rating": 3,
+   "note": "Immediate action and 1 panache when attacked in melee: move 5 ft. and add your Cha modifier as a dodge bonus against that attack. Provokes from others; light or no armor and a light load only. Opportune parry is usually better.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Dodging Panache (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:67-73",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Kip-Up": {
+   "rating": 3,
+   "note": "While you hold 1 panache: stand from prone as a move action without provoking; 1 panache to do it as a swift action.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Kip-Up (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:97-103",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Subtle Blade": {
+   "rating": 3,
+   "note": "While you hold 1 panache: immune to disarm, steal and sunder against your light or one-handed piercing weapon.",
+   "page": 15,
+   "min_level": 11,
+   "db": "Subtle Blade (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:159-165",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Swashbuckler's Grace": {
+   "rating": 3,
+   "note": "While you hold 1 panache: no penalty for moving at full speed while using Acrobatics to move through threatened squares or an enemy's space.",
+   "page": 15,
+   "min_level": 7,
+   "db": "Swashbuckler's Grace (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:199-205",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Superior Feint": {
+   "rating": 2,
+   "note": "While you hold 1 panache: a standard action to miss on purpose; the foe is denied its Dex bonus until your next turn. A standard action is a high price; it helps allies with sneak attack more than you.",
+   "page": 15,
+   "min_level": 7,
+   "db": "Superior Feint (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:169-175",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Swashbuckler's Edge": {
+   "rating": 2,
+   "note": "While you hold 1 panache: take 10 on the derring-do skills even when distracted or in danger.",
+   "page": 15,
+   "min_level": 15,
+   "db": "Swashbuckler's Edge (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:189-195",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx"
+  },
+  "deed:Hilt Hammer": {
+   "rating": 3,
+   "note": "Before an attack that benefits from precise strike: deal half the precise strike damage, but not as precision damage, so it hurts oozes, elementals and undead. Alters precise strike and replaces one other 3rd-level deed (kip-up is the usual choice).",
+   "page": 15,
+   "min_level": 3,
+   "db": "Hilt Hammer (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:87-93",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "deed:Dodging Dance": {
+   "rating": 3,
+   "note": "1 panache: move up to half speed as a move action; an attack of opportunity against you can be beaten with Acrobatics against the attacker's CMD, and you get an attack of opportunity back. Replaces swashbuckler's grace and one other 7th-level deed.",
+   "page": 15,
+   "min_level": 7,
+   "db": "Dodging Dance (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:57-63",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "deed:Vengeful Heart": {
+   "rating": 2,
+   "note": "The samurai's resolve, at swashbuckler level; every use also costs 1 panache or a charmed life use. Replaces derring-do and one other 1st-level deed.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Vengeful Heart (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:224-230",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "deed:Vengeful Soul": {
+   "rating": 2,
+   "note": "Greater resolve at 11th and true resolve at 19th. Needs vengeful heart; replaces subtle blade, cheat death and another 11th-level deed.",
+   "page": 15,
+   "min_level": 11,
+   "db": "Vengeful Soul (Ex)",
+   "ref": "classes/swashbuckler-deeds.md:234-240",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/SwashbucklerDeeds.aspx",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "dare:Desperate Evasion": {
+   "rating": 3,
+   "note": "Evasion while active (roll twice on Reflex saves if you already have it). Regain 1 panache after two successful Reflex saves. Covers the gap before evasive at 11th.",
+   "page": 15,
+   "db": "Desperate Evasion (Ex)",
+   "ref": "classes/gunslinger-dares.md:7-13",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/GunslingerDares.aspx",
+   "ask_your_gm": [
+    9
+   ]
+  },
+  "dare:Frantically Nimble": {
+   "rating": 3,
+   "note": "+2 dodge AC while active. Regain 1 panache when attacks against you miss three times in a row.",
+   "page": 15,
+   "db": "Frantically Nimble (Ex)",
+   "ref": "classes/gunslinger-dares.md:17-23",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/GunslingerDares.aspx",
+   "ask_your_gm": [
+    9
+   ]
+  },
+  "dare:Run Like Hell": {
+   "rating": 2,
+   "note": "+10 ft. speed and keep your Dex bonus to AC while running; regain 1 panache the first time you are over 100 ft. from the nearest enemy. An escape tool.",
+   "page": 15,
+   "db": "Run Like Hell (Ex)",
+   "ref": "classes/gunslinger-dares.md:37-43",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/GunslingerDares.aspx",
+   "ask_your_gm": [
+    9
+   ]
+  },
+  "dare:Out for Blood": {
+   "rating": 1,
+   "note": "+1 critical threat range with light or one-handed piercing melee weapons. It doesn't stack with other threat-range effects, and weapon training gives Improved Critical at 5th, so it does nothing after 4th.",
+   "page": 15,
+   "db": "Out for Blood (Ex)",
+   "ref": "classes/gunslinger-dares.md:27-33",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/GunslingerDares.aspx",
+   "ask_your_gm": [
+    9
+   ]
+  },
+  "skill:Acrobatics": {
+   "rating": 5,
+   "note": "Tumble past foes without provoking, stand up, jump; derring-do and swashbuckler's grace make it your signature skill.",
+   "page": 18
+  },
+  "skill:Perception": {
+   "rating": 4,
+   "note": "The most-rolled skill in the game, and a class skill for you.",
+   "page": 18
+  },
+  "skill:Intimidate": {
+   "rating": 4,
+   "note": "Menacing swordplay and Dazzling Display use it; shaken foes are easier to hit and to parry.",
+   "page": 18
+  },
+  "skill:Bluff": {
+   "rating": 4,
+   "note": "Feints (superior feint doesn't need it, Improved Feint does) and lies. Cha-based.",
+   "page": 18
+  },
+  "skill:Sense Motive": {
+   "rating": 3,
+   "note": "Spot lies and feints; the Student of War and Hidden Dueling School Swordlord want ranks.",
+   "page": 18
+  },
+  "skill:Diplomacy": {
+   "rating": 3,
+   "note": "Be the party face. Cha-based.",
+   "page": 18
+  },
+  "skill:Climb and Swim": {
+   "rating": 2,
+   "note": "Derring-do adds to both. A few ranks for adventure use.",
+   "page": 18
+  },
+  "skill:Escape Artist": {
+   "rating": 2,
+   "note": "Escape grapples with derring-do. Light-armored duelists get grappled.",
+   "page": 18
+  },
+  "skill:Perform": {
+   "rating": 2,
+   "note": "2 ranks for the Duelist; dance for Dervish Dance and the Shadowdancer.",
+   "page": 18
+  },
+  "skill:Sleight of Hand": {
+   "rating": 2,
+   "note": "Hide a blade (the Veiled Blade) or steal (the Dashing Thief).",
+   "page": 18
+  },
+  "skill:Knowledge (local or nobility)": {
+   "rating": 1,
+   "note": "Useful in cities and courts; 1 rank each for the class-skill bonus.",
+   "page": 18
+  },
+  "skill:Ride": {
+   "rating": 1,
+   "note": "Derring-do adds to it, but the class has nothing for mounted combat.",
+   "page": 18
+  },
+  "archetype:Inspired Blade": {
+   "rating": 5,
+   "note": "Panache equals Cha plus Int modifier (minimum 1 each), but regained only from rapier crits. Rapier finesse and Weapon Focus (rapier) free at 1st, rapier training (+1 attack and +2 damage, rising to +4/+5, with Improved Critical) at 5th, inspired strike (Int to one attack, and 1 more panache to turn the hit into a threat) at 11th, and a 14–20 auto-confirming rapier at 20th. Rapier only.",
+   "page": 19,
+   "db": "Inspired Blade",
+   "ref": "classes/swashbuckler-archetypes.md:236-255",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Inspired%20Blade",
+   "replaces": "Swashbuckler finesse, bleeding wound, weapon training, weapon mastery. Alters panache"
+  },
+  "archetype:Whirling Dervish": {
+   "rating": 4,
+   "note": "A scimitar counts as a one-handed piercing weapon for every class feature and feat (empty off hand), Dex to damage with it from 4th (counts as Dervish Dance), whirlwind dance (move your speed and attack each foe in reach at full BAB) at 7th, blinding dance of dawn at 11th. Panache from killing blows only on evil outsiders, undead or nonlethal knockouts, or a surrender.",
+   "page": 19,
+   "db": "Whirling Dervish",
+   "ref": "classes/swashbuckler-archetypes.md:521-540",
+   "source": "Advanced Class Origins",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Whirling%20Dervish",
+   "replaces": "Superior feint, targeted strike, bleeding wound, deadly stab. Alters finesse, panache"
+  },
+  "archetype:Mysterious Avenger": {
+   "rating": 4,
+   "note": "Good only. Whip proficiency, and the whip counts for every swashbuckler feature and deed. Secret identity (+4 Disguise, divination saves) at 3rd, three more charmed life uses and charmed life for AC at 4th, and avenger's target at 5th: +1 attack and damage with your weapons and a studied target (+1 more to attack, damage, skills and deed DCs, rising). Loses nimble, a bonus feat, weapon training's Improved Critical and buckler proficiency.",
+   "page": 19,
+   "db": "Mysterious Avenger",
+   "ref": "classes/swashbuckler-archetypes.md:297-320",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Mysterious%20Avenger",
+   "replaces": "Nimble, 4th-level bonus feat, weapon training. Alters proficiencies, class skills, finesse"
+  },
+  "archetype:Hidden Name 153 Corsair": {
+   "rating": 4,
+   "note": "Monk weapons: finesse with light or one-handed monk weapons, which count for every feature and deed even if not piercing (only they do). Ki panache (an extra attack, +20 ft. speed or +4 dodge AC for 1 panache) at 3rd, feather fall by a wall at 7th, high jump at 11th, dimension door for 2 panache at 15th. Swashbuckler levels count as monk levels for combat feats.",
+   "page": 19,
+   "db": "Hidden Name 153 Corsair",
+   "ref": "classes/swashbuckler-archetypes.md:353-392",
+   "source": "Martial Arts Handbook",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Okayo%20Corsair",
+   "replaces": "Proficiencies, finesse, menacing swordplay, superior feint, bleeding wound, dizzying defense. Alters panache, bonus feats"
+  },
+  "archetype:Hidden South Lands Bravo": {
+   "rating": 4,
+   "note": "Hidden Dueling School dueling sword: the exotic proficiency free, no bucklers. Dazzling Display free at 3rd (1 panache to use), a swift-action feint once a round at 7th, dragon's rage (1 panache for an extra attack at full BAB in a full attack) at 11th, and demoralize in a full attack at 15th. The deeds need a Hidden Dueling School dueling sword alone in hand; take Slashing Grace so it counts as piercing.",
+   "page": 19,
+   "db": "Hidden South Lands Bravo",
+   "ref": "classes/swashbuckler-archetypes.md:444-469",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Rostland%20Bravo",
+   "ask_your_gm": [
+    7
+   ],
+   "replaces": "Menacing swordplay, superior feint, bleeding wound, swashbuckler's edge. Alters proficiencies, class skills"
+  },
+  "archetype:Flying Blade": {
+   "rating": 4,
+   "note": "Daggers and starknives thrown: precise strike out to 60 ft. at 3rd, no attacks of opportunity for throwing (1st, all throws from 6th), disrupting counter (an AoO that gives –4 on attacks) at 3rd, targeted and bleeding throws, perfect throw at 15th, flying blade training and mastery. Panache only from dagger or starknife crits and kills.",
+   "page": 19,
+   "db": "Flying Blade",
+   "ref": "classes/swashbuckler-archetypes.md:172-199",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Flying%20Blade",
+   "replaces": "Dodging panache, kip-up, menacing swordplay, targeted strike, perfect thrust, weapon training, weapon mastery. Alters panache, bleeding wound"
+  },
+  "archetype:Mouser": {
+   "rating": 4,
+   "note": "For Small swashbucklers. Underfoot assault (move into a larger foe's space when it misses you: it takes –4 against others and your allies flank it) at 1st, quick steal at 3rd, a staggering dirty trick on a hit at 7th, cat's charge at 11th. All against foes larger than you. Loses opportune parry and riposte.",
+   "page": 19,
+   "db": "Mouser",
+   "ref": "classes/swashbuckler-archetypes.md:259-276",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Mouser",
+   "replaces": "Opportune parry and riposte, menacing swordplay, targeted strike, bleeding wound"
+  },
+  "archetype:Noble Fencer": {
+   "rating": 3,
+   "note": "Social panache (a d6 on Bluff, Diplomacy, Intimidate or Sense Motive, and verbal duel edges) at 1st, +1 Will against mind effects (rising) instead of charmed life, a d6 that also explodes on a 5 at 7th, immune to demoralize at 11th. A face, but charmed life is worth more.",
+   "page": 19,
+   "db": "Noble Fencer",
+   "ref": "classes/swashbuckler-archetypes.md:324-349",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Noble%20Fencer",
+   "replaces": "Dodging panache, superior feint, subtle blade, charmed life"
+  },
+  "archetype:Guiding Blade": {
+   "rating": 3,
+   "note": "A teamwork feat at 1st and every 4 levels, shared with allies within 30 ft. for 1 panache (swift action from 7th, two at a time from 15th); panache from allies' kills. Charmed life on any ally within 30 ft., +1 AC to adjacent allies (rising) and a redirecting riposte for allies. Loses the bonus feats and the 1st-, 7th- and 15th-level deeds.",
+   "page": 19,
+   "db": "Guiding Blade",
+   "ref": "classes/swashbuckler-archetypes.md:203-232",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Guiding%20Blade",
+   "replaces": "Bonus feats, 1st-, 7th- and 15th-level deeds, nimble, kip-up. Alters panache, charmed life"
+  },
+  "archetype:Arrow Champion": {
+   "rating": 3,
+   "note": "A bow beside your blade: panache from bow kills, retaliation (an AoO with a blade or a bow after you are hit) at 1st, precise aim (1/4 level with a bow within 30 ft.; no doubling) at 3rd, swift switch, archer's feint, and the stab deeds through a bow at 5th. Loses weapon training.",
+   "page": 19,
+   "db": "Arrow Champion",
+   "ref": "classes/swashbuckler-archetypes.md:7-42",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Arrow%20Champion",
+   "replaces": "Opportune parry and riposte, initiative, superior feint, weapon training. Alters panache, precise strike, weapon mastery"
+  },
+  "archetype:Courser": {
+   "rating": 3,
+   "note": "Tengu only. Dodge free at 1st and Spring Attack free at 4th, ignoring prerequisites; +5 then +10 ft. speed while holding 1 panache; nimble +1 when you move 20 ft. (–1 if you stand still). Wall run at 3rd, impossible leap at 7th, Spring Attack against two foes at 11th. Loses parry and riposte.",
+   "page": 20,
+   "db": "Courser",
+   "ref": "classes/swashbuckler-archetypes.md:87-116",
+   "source": "Blood of the Beast",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Courser",
+   "ask_your_gm": [
+    3
+   ],
+   "replaces": "Opportune parry and riposte, 4th-level bonus feat, menacing swordplay, superior feint, bleeding wound. Alters nimble"
+  },
+  "archetype:Dashing Thief": {
+   "rating": 3,
+   "note": "Rogue talents (advanced from 12th) in place of bonus feats, panache from stealing valuables in combat instead of kills, derring-do on Disable Device and Sleight of Hand, a dazing kiss after a feint at 3rd and a day-long charm at 15th.",
+   "page": 20,
+   "db": "Dashing Thief",
+   "ref": "classes/swashbuckler-archetypes.md:143-168",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Dashing%20Thief",
+   "replaces": "Bonus feats, menacing swordplay, dizzying defense. Alters class skills, derring-do, edge, panache"
+  },
+  "archetype:Picaroon": {
+   "rating": 3,
+   "note": "One-handed firearm and blade: the Two-Weapon Fighting feat's effect with a light or one-handed piercing weapon and a one-handed firearm, a pistol shot in melee without provoking for 1 panache, quick clear, gun feint and lightning reload. Precise strike still switches off on a turn you attack with the off hand.",
+   "page": 20,
+   "db": "Picaroon",
+   "ref": "classes/swashbuckler-archetypes.md:396-415",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Picaroon",
+   "replaces": "Proficiency, finesse, opportune parry and riposte, kip-up, superior feint, bleeding wound. Alters panache"
+  },
+  "archetype:Azatariel": {
+   "rating": 2,
+   "note": "Chaotic good only. Loses precise strike for whimsical riposte (Cha to parry and riposte rolls, or redirect a parried attack). +10 ft. speed every 4 levels instead of nimble, Cha on saves against mind effects instead of charmed life, paladin mercies instead of bonus feats, and a charge that ends in a full attack at 11th.",
+   "page": 20,
+   "db": "Azatariel",
+   "ref": "classes/swashbuckler-archetypes.md:46-83",
+   "source": "Planar Adventures",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Azatariel",
+   "ask_your_gm": [
+    7
+   ],
+   "replaces": "Precise strike, menacing swordplay, targeted strike, bleeding wound, charmed life, nimble, bonus feats"
+  },
+  "archetype:Daring Infiltrator": {
+   "rating": 2,
+   "note": "Disguise and Stealth class skills, +1 Bluff (rising) instead of charmed life, +2 Disguise and Stealth deed, muting trips and grapples, a Bluff reroll at 11th. Skill feats on the bonus feat list.",
+   "page": 20,
+   "db": "Daring Infiltrator",
+   "ref": "classes/swashbuckler-archetypes.md:120-139",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Daring%20Infiltrator",
+   "replaces": "Charmed life, initiative, menacing swordplay, bleeding wound. Alters class skills, bonus feats"
+  },
+  "archetype:Musketeer": {
+   "rating": 2,
+   "note": "Firearm proficiency, rapier finesse, Rapid Reload and Gunsmithing free, quick clear in place of dodging panache. A musket at range and a rapier in melee; the musket earns no panache.",
+   "page": 20,
+   "db": "Musketeer",
+   "ref": "classes/swashbuckler-archetypes.md:280-293",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Musketeer",
+   "replaces": "Proficiency, finesse, dodging panache"
+  },
+  "archetype:Hidden Name 94 Swashbuckler": {
+   "rating": 2,
+   "note": "Falcata and buckler: the falcata and the buckler count as one-handed piercing weapons, buckler bashes, alternating attacks with both, a sunder on a hit at 11th. Charmed life only from 10th, once a day.",
+   "page": 20,
+   "db": "Hidden Name 94 Swashbuckler",
+   "ref": "classes/swashbuckler-archetypes.md:419-440",
+   "source": "Weapon Master's Handbook",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Rondelero%20Swashbuckler",
+   "ask_your_gm": [
+    7
+   ],
+   "replaces": "Derring-do, kip-up, bleeding wound, perfect thrust. Alters charmed life"
+  },
+  "archetype:Shackles Corsair": {
+   "rating": 2,
+   "note": "Swagger (+1 Intimidate, rising, and a free demoralize after a charmed life save from 7th) instead of nimble, seeing through fog, and plunder (an attack that steals an item) at 7th. Losing nimble costs up to 5 AC.",
+   "page": 20,
+   "db": "Shackles Corsair",
+   "ref": "classes/swashbuckler-archetypes.md:473-488",
+   "source": "Advanced Class Origins",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Shackles%20Corsair",
+   "ask_your_gm": [
+    7
+   ],
+   "replaces": "Nimble, initiative, targeted strike"
+  },
+  "archetype:Veiled Blade": {
+   "rating": 2,
+   "note": "Quick Draw while you hold panache, hide weapons with Sleight of Hand (+4), draw hidden weapons with swashbuckler initiative, and a ghost-brand weapon at 15th. Loses parry and riposte.",
+   "page": 20,
+   "db": "Veiled Blade",
+   "ref": "classes/swashbuckler-archetypes.md:492-517",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Veiled%20Blade",
+   "replaces": "Opportune parry and riposte, menacing swordplay, swashbuckler's grace, edge. Alters class skills"
+  },
+  "archetype:Wildstrider": {
+   "rating": 2,
+   "note": "Wilderness skills, derring-do and edge on Stealth, ignore difficult terrain (one square, or all for 1 panache) and fog or undergrowth concealment. A campaign-specific archetype.",
+   "page": 20,
+   "db": "Wildstrider",
+   "ref": "classes/swashbuckler-archetypes.md:544-567",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Swashbuckler%20Wildstrider",
+   "replaces": "Dodging panache, kip-up, subtle blade. Alters class skills, derring-do, edge"
+  },
+  "feat:Fencing Grace": {
+   "rating": 5,
+   "note": "Dex instead of Str to damage with a rapier wielded one-handed (nothing in the other hand: a buckler is fine by the Slashing Grace FAQ, which shares the wording). Needs Weapon Focus (rapier).",
+   "page": 21,
+   "min_level": 1,
+   "db": "Fencing Grace",
+   "ref": "feats/feats-f.md:866-877",
+   "source": "UI, Advanced Class Origins",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Fencing%20Grace",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Its Weapon Finesse prerequisite is removed by EitR, and a rapier is an agile weapon anyone uses with Dex. ASK YOUR GM.",
+    "page": 49
+   },
+   "ask_your_gm": [
+    5
+   ]
+  },
+  "feat:Slashing Grace": {
+   "rating": 5,
+   "note": "Pick a light or one-handed slashing weapon: Dex to damage with it one-handed, and it counts as a one-handed piercing weapon for every feat and class ability (panache, precise strike, weapon training). Opens the longsword, scimitar, cutlass, Hidden Dueling School sword or temple sword. Melee only.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Slashing Grace",
+   "ref": "feats/feats-s.md:3430-3451",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Slashing%20Grace",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Its Weapon Finesse prerequisite is removed. ASK YOUR GM.",
+    "page": 49
+   },
+   "ask_your_gm": [
+    5
+   ]
+  },
+  "feat:Weapon Focus": {
+   "rating": 5,
+   "note": "+1 attack with one weapon. Opens the Grace feats.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Weapon Focus",
+   "ref": "feats/feats-w.md:433-460",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Focus",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Covers a whole weapon group (light blades: rapier, dagger, short sword, starknife).",
+    "page": 49
+   }
+  },
+  "feat:Weapon Specialization": {
+   "rating": 4,
+   "note": "+2 damage with one weapon. Your swashbuckler levels count as fighter levels, so it is open at 4th.",
+   "page": 21,
+   "min_level": 4,
+   "db": "Weapon Specialization",
+   "ref": "feats/feats-w.md:526-561",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Specialization",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Covers a weapon group.",
+    "page": 49
+   }
+  },
+  "feat:Dervish Dance": {
+   "rating": 4,
+   "note": "Scimitar one-handed: Dex to attack and damage, and it counts as a one-handed piercing weapon. Needs Perform (dance) 2 ranks; nothing in the off hand. The Whirling Dervish gets it free at 4th.",
+   "page": 21,
+   "min_level": 2,
+   "db": "Dervish Dance",
+   "ref": "feats/feats-d.md:1470-1479",
+   "source": "Hidden Middle Sea World Guide, Hidden Desert Satrapy, Gateway to the East",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dervish%20Dance",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Weapon Finesse prerequisite removed. ASK YOUR GM.",
+    "page": 49
+   },
+   "ask_your_gm": [
+    5
+   ]
+  },
+  "feat:Starry Grace": {
+   "rating": 3,
+   "note": "Dex to damage with a starknife. Whether it works when thrown is not stated; the Slashing Grace FAQ says that feat is melee only.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Starry Grace",
+   "ref": "feats/feats-s.md:5877-5888",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Starry%20Grace",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Weapon Finesse prerequisite removed. ASK YOUR GM.",
+    "page": 49
+   },
+   "ask_your_gm": [
+    10
+   ]
+  },
+  "feat:Greater Weapon Focus": {
+   "rating": 3,
+   "note": "Another +1 attack. Needs fighter 8: swashbuckler 8.",
+   "page": 21,
+   "min_level": 8,
+   "db": "Greater Weapon Focus",
+   "ref": "feats/feats-g.md:2018-2034",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Weapon%20Focus",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Covers a weapon group.",
+    "page": 49
+   }
+  },
+  "feat:Greater Weapon Specialization": {
+   "rating": 3,
+   "note": "Another +2 damage. Needs fighter 12: swashbuckler 12.",
+   "page": 21,
+   "min_level": 12,
+   "db": "Greater Weapon Specialization",
+   "ref": "feats/feats-g.md:2069-2085",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Weapon%20Specialization",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Covers a weapon group.",
+    "page": 49
+   }
+  },
+  "feat:Piranha Strike": {
+   "rating": 3,
+   "note": "Light weapons only (not the rapier): –1 attack for +2 damage, rising with BAB. For a short sword, dagger or starknife.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Piranha Strike",
+   "ref": "feats/feats-p.md:1197-1206",
+   "source": "Hidden Colony, the Lost Colony",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Piranha%20Strike",
+   "eitr": {
+    "rating": 1,
+    "removed": false,
+    "note": "Redundant: Risky Strike gives the same trade to everyone.",
+    "page": 49
+   }
+  },
+  "feat:Exotic Weapon Proficiency": {
+   "rating": 2,
+   "note": "For an estoc, wakizashi or Hidden Dueling School dueling sword. The estoc's 2d4 is the best one-handed piercing die, but Fencing Grace names the rapier only.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Exotic Weapon Proficiency",
+   "ref": "feats/feats-e.md:2146-2159",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Exotic%20Weapon%20Proficiency",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Removed. Weapon Proficiency gives a whole fighter weapon group.",
+    "page": 49
+   }
+  },
+  "feat:Improved Critical": {
+   "rating": 1,
+   "note": "Swashbuckler weapon training gives it from 5th with light or one-handed piercing weapons, and it doesn't stack with itself.",
+   "page": 21,
+   "min_level": 8,
+   "db": "Improved Critical",
+   "ref": "feats/feats-i.md:592-619",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Critical"
+  },
+  "feat:Extra Panache": {
+   "rating": 5,
+   "note": "+2 panache at the start of each day and +2 to your maximum. A swashbuckler can take it more than once. The best non-combat feat for the class.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Extra Panache",
+   "ref": "feats/feats-e.md:3473-3484",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Panache"
+  },
+  "feat:Signature Deed": {
+   "rating": 3,
+   "note": "Once a round, one deed you spend panache on costs 1 less (minimum 0), while you hold 1 panache. Precise strike's doubling, parry and riposte and inspired strike can't be reduced: pick targeted strike, bleeding wound or stunning stab. Needs gunslinger 11 (swashbuckler levels count).",
+   "page": 22,
+   "min_level": 11,
+   "db": "Signature Deed",
+   "ref": "feats/feats-s.md:2950-2959",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Signature%20Deed"
+  },
+  "feat:Musketeer's Sidestep": {
+   "rating": 3,
+   "note": "Dodging panache no longer provokes from anyone and gives +2 more dodge AC.",
+   "page": 22,
+   "min_level": 3,
+   "db": "Musketeer's Sidestep",
+   "ref": "feats/feats-m.md:2689-2698",
+   "source": "Villain Codex",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Musketeer%27s%20Sidestep"
+  },
+  "feat:Confounding Tumble Deed": {
+   "rating": 3,
+   "note": "Tumble through a foe's threatened area without provoking and hit it in the same round: 1 panache denies it its Dex bonus until the end of your next turn. Needs Canny Tumble and Acrobatics 7 ranks.",
+   "page": 22,
+   "min_level": 7,
+   "db": "Confounding Tumble Deed",
+   "ref": "feats/feats-c.md:2564-2573",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Confounding%20Tumble%20Deed"
+  },
+  "feat:Dueling Cape Deed": {
+   "rating": 3,
+   "note": "Wrap a cape on your arm as a buckler (move action); when a foe misses you in melee, 1 panache entangles it in the cape. Needs Dodge and Sleight of Hand 1 rank.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Dueling Cape Deed",
+   "ref": "feats/feats-d.md:4149-4163",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dueling%20Cape%20Deed"
+  },
+  "feat:Enrage Opponent": {
+   "rating": 3,
+   "note": "Swift action and 1 panache: demoralize-style Intimidate; on a success the creature takes –2 AC until it attacks you. Draws fire off your allies. Needs Cha 13 and Persuasive.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Enrage Opponent",
+   "ref": "feats/feats-e.md:1461-1470",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Enrage%20Opponent"
+  },
+  "feat:Structural Strike": {
+   "rating": 3,
+   "note": "Your precise strike works (as a single standard-action attack) against a foe otherwise immune to it, and 1 panache adds precise strike to a sunder. Needs Knowledge (engineering) 5 ranks. Your answer to constructs and oozes.",
+   "page": 22,
+   "min_level": 5,
+   "db": "Structural Strike",
+   "ref": "feats/feats-s.md:6945-6956",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Structural%20Strike"
+  },
+  "feat:Musketeer's Daring": {
+   "rating": 2,
+   "note": "Derring-do also explodes on a 5, once per use. Needs Dex 15 and swashbuckler 6.",
+   "page": 22,
+   "min_level": 6,
+   "db": "Musketeer's Daring",
+   "ref": "feats/feats-m.md:2648-2659",
+   "source": "Villain Codex",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Musketeer%27s%20Daring"
+  },
+  "feat:Lightning Draw": {
+   "rating": 2,
+   "note": "1 panache: draw light or one-handed piercing weapons as you roll initiative, even when surprised. Needs Quick Draw and swashbuckler 7.",
+   "page": 22,
+   "min_level": 7,
+   "db": "Lightning Draw",
+   "ref": "feats/feats-l.md:784-795",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lightning%20Draw"
+  },
+  "feat:Pommel Strike Deed": {
+   "rating": 2,
+   "note": "1 panache: a standard-action pommel bash for 1d6 bludgeoning, with your finesse bonuses. Your swashbuckler bonuses don't apply.",
+   "page": 22,
+   "min_level": 3,
+   "db": "Pommel Strike Deed",
+   "ref": "feats/feats-p.md:1959-1968",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Pommel%20Strike%20Deed"
+  },
+  "feat:Dastardly Trick": {
+   "rating": 2,
+   "note": "1 panache on a successful dirty trick: removing the condition takes a Will save. Needs Combat Expertise and Improved Dirty Trick.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Dastardly Trick",
+   "ref": "feats/feats-d.md:265-274",
+   "source": "Dirty Tactics Toolbox",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dastardly%20Trick",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Combat Expertise is removed. ASK YOUR GM.",
+    "page": 49
+   },
+   "ask_your_gm": [
+    5
+   ]
+  },
+  "feat:Daring Exploit": {
+   "rating": 2,
+   "note": "Once a day (more at higher levels), roll the derring-do (or a dare's) bonus die twice and keep the higher.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Daring Exploit",
+   "ref": "feats/feats-d.md:138-147",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Daring%20Exploit"
+  },
+  "feat:Kick Up": {
+   "rating": 2,
+   "note": "Swift action: pick up a light weapon or item from the ground (no foe threatening that square), and +2 on a feint right after. Needs Acrobatic, Acrobatics 1 rank and Dex 12.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Kick Up",
+   "ref": "feats/feats-k.md:109-123",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Kick%20Up"
+  },
+  "feat:Disarming Threat Deed": {
+   "rating": 1,
+   "note": "After an Intimidate check makes a foe friendly, 1 panache leaves it indifferent rather than hostile when the effect ends. Needs Diplomacy and Intimidate 2 ranks.",
+   "page": 22,
+   "min_level": 2,
+   "db": "Disarming Threat Deed",
+   "ref": "feats/feats-d.md:2100-2111",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Disarming%20Threat%20Deed"
+  },
+  "feat:Amateur Swashbuckler": {
+   "rating": 1,
+   "note": "Not for a swashbuckler (it needs no levels in a panache class). For a fighter, slayer or rogue: 1 panache and one 1st-level deed (not parry and riposte); trade it for Extra Panache if you later take swashbuckler levels.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Amateur Swashbuckler",
+   "ref": "feats/feats-a.md:1015-1033",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Amateur%20Swashbuckler"
+  },
+  "feat:Combat Reflexes": {
+   "rating": 5,
+   "note": "More attacks of opportunity a round: each opportune parry costs one. Dex 18 gives four a round.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Combat Reflexes",
+   "ref": "feats/feats-c.md:2176-2201",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Reflexes",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Unchanged.",
+    "page": 49
+   }
+  },
+  "feat:Dodge": {
+   "rating": 4,
+   "note": "+1 dodge AC. Opens Mobility, the stances and Spring Attack, and the Duelist prestige class.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Dodge",
+   "ref": "feats/feats-d.md:3175-3198",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dodge",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Also gives Mobility's +4 against attacks of opportunity from movement.",
+    "page": 49
+   }
+  },
+  "feat:Iron Will": {
+   "rating": 4,
+   "note": "+2 Will, your weakest save.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Iron Will",
+   "ref": "feats/feats-i.md:3311-3327",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Iron%20Will"
+  },
+  "feat:Improved Initiative": {
+   "rating": 4,
+   "note": "+4 initiative; stacks with swashbuckler initiative.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Improved Initiative",
+   "ref": "feats/feats-i.md:1179-1200",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Initiative"
+  },
+  "feat:Mobility": {
+   "rating": 3,
+   "note": "+4 AC against attacks of opportunity from moving. Needed for Spring Attack and the Duelist.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Mobility",
+   "ref": "feats/feats-m.md:1804-1829",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mobility",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Merged into Dodge.",
+    "page": 49
+   }
+  },
+  "feat:Spring Attack": {
+   "rating": 3,
+   "note": "Move, attack and move on. A skirmisher's feat; it gives up your full attack, so precise strike carries the damage.",
+   "page": 23,
+   "min_level": 4,
+   "db": "Spring Attack",
+   "ref": "feats/feats-s.md:5483-5520",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spring%20Attack",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Needs only Dex 13, Dodge and BAB +4.",
+    "page": 49
+   }
+  },
+  "feat:Wind Stance": {
+   "rating": 3,
+   "note": "20% concealment when you move more than 5 ft.",
+   "page": 23,
+   "min_level": 6,
+   "db": "Wind Stance",
+   "ref": "feats/feats-w.md:1156-1170",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Wind%20Stance",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Needs Dex 15, Dodge and BAB +6.",
+    "page": 49
+   }
+  },
+  "feat:Lightning Stance": {
+   "rating": 3,
+   "note": "50% concealment when you take two move actions or a withdraw.",
+   "page": 23,
+   "min_level": 11,
+   "db": "Lightning Stance",
+   "ref": "feats/feats-l.md:832-846",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lightning%20Stance",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Needs Dex 17, Wind Stance and BAB +11.",
+    "page": 49
+   }
+  },
+  "feat:Canny Tumble": {
+   "rating": 3,
+   "note": "Tumbling through a foe's space doesn't provoke, and a foe you tumble past is easier to hit (see its text). Needs Dodge, Mobility and Acrobatics 5 ranks.",
+   "page": 23,
+   "min_level": 5,
+   "db": "Canny Tumble",
+   "ref": "feats/feats-c.md:105-119",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Canny%20Tumble",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Mobility is merged into Dodge. ASK YOUR GM.",
+    "page": 49
+   },
+   "ask_your_gm": [
+    5
+   ]
+  },
+  "feat:Bodyguard": {
+   "rating": 3,
+   "note": "Use an attack of opportunity to aid another for an adjacent ally's AC. Pairs with Combat Reflexes.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Bodyguard",
+   "ref": "feats/feats-b.md:2050-2073",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Bodyguard"
+  },
+  "feat:Great Fortitude": {
+   "rating": 3,
+   "note": "+2 Fortitude, your other weak save.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Great Fortitude",
+   "ref": "feats/feats-g.md:1079-1095",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Great%20Fortitude"
+  },
+  "feat:Toughness": {
+   "rating": 3,
+   "note": "+3 hit points, +1 per Hit Die past 3rd. You live in melee in light armor.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Toughness",
+   "ref": "feats/feats-t.md:1668-1684",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Toughness"
+  },
+  "feat:Improved Iron Will": {
+   "rating": 3,
+   "note": "Reroll a Will save once a day.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Improved Iron Will",
+   "ref": "feats/feats-i.md:1217-1226",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Iron%20Will"
+  },
+  "feat:Quick Draw": {
+   "rating": 3,
+   "note": "Draw a weapon as a free action, and swashbuckler initiative draws it as you roll. Thrown builds need it.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Quick Draw",
+   "ref": "feats/feats-q.md:127-152",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Quick%20Draw"
+  },
+  "feat:In Harm's Way": {
+   "rating": 2,
+   "note": "Take the hit for an ally you protect with Bodyguard.",
+   "page": 23,
+   "min_level": 1,
+   "db": "In Harm's Way",
+   "ref": "feats/feats-i.md:2319-2333",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=In%20Harm%27s%20Way"
+  },
+  "feat:Lightning Reflexes": {
+   "rating": 2,
+   "note": "+2 Reflex, already your good save.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Lightning Reflexes",
+   "ref": "feats/feats-l.md:812-828",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lightning%20Reflexes"
+  },
+  "feat:Acrobatic Steps": {
+   "rating": 2,
+   "note": "Move through 15 ft. of difficult terrain a round as normal terrain. Needs Dex 15 and Nimble Moves.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Acrobatic Steps",
+   "ref": "feats/feats-a.md:283-292",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Acrobatic%20Steps"
+  },
+  "feat:Nimble Moves": {
+   "rating": 1,
+   "note": "Ignore 5 ft. of difficult terrain. Only as a prerequisite.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Nimble Moves",
+   "ref": "feats/feats-n.md:655-673",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Nimble%20Moves"
+  },
+  "feat:Critical Focus": {
+   "rating": 4,
+   "note": "+4 to confirm critical hits. With weapon training's Improved Critical you threaten often; each confirmed crit returns panache.",
+   "page": 23,
+   "min_level": 9,
+   "db": "Critical Focus",
+   "ref": "feats/feats-c.md:3911-3934",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Critical%20Focus",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Unchanged.",
+    "page": 49
+   }
+  },
+  "feat:Dazzling Display": {
+   "rating": 3,
+   "note": "Full-round action: demoralize every foe within 30 ft. that can see you. The Hidden South Lands Bravo gets it free.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Dazzling Display",
+   "ref": "feats/feats-d.md:351-374",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dazzling%20Display"
+  },
+  "feat:Shatter Defenses": {
+   "rating": 3,
+   "note": "Shaken or frightened foes are flat-footed against you. Pairs with menacing swordplay.",
+   "page": 23,
+   "min_level": 6,
+   "db": "Shatter Defenses",
+   "ref": "feats/feats-s.md:2138-2161",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shatter%20Defenses"
+  },
+  "feat:Staggering Critical": {
+   "rating": 3,
+   "note": "Your crits stagger (Fort save negates).",
+   "page": 23,
+   "min_level": 13,
+   "db": "Staggering Critical",
+   "ref": "feats/feats-s.md:5748-5764",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Staggering%20Critical"
+  },
+  "feat:Blinding Critical": {
+   "rating": 3,
+   "note": "Your crits blind permanently (Fort save to only be dazzled).",
+   "page": 23,
+   "min_level": 15,
+   "db": "Blinding Critical",
+   "ref": "feats/feats-b.md:1378-1394",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Blinding%20Critical"
+  },
+  "feat:Sickening Critical": {
+   "rating": 3,
+   "note": "Your crits sicken for 1 minute.",
+   "page": 23,
+   "min_level": 11,
+   "db": "Sickening Critical",
+   "ref": "feats/feats-s.md:2803-2819",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Sickening%20Critical"
+  },
+  "feat:Bleeding Critical": {
+   "rating": 3,
+   "note": "Your crits deal 2d6 bleed.",
+   "page": 23,
+   "min_level": 11,
+   "db": "Bleeding Critical",
+   "ref": "feats/feats-b.md:1079-1106",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Bleeding%20Critical"
+  },
+  "feat:Critical Mastery": {
+   "rating": 3,
+   "note": "Two critical feats on every crit. Needs fighter 14 (swashbuckler 14) and two critical feats.",
+   "page": 23,
+   "min_level": 14,
+   "db": "Critical Mastery",
+   "ref": "feats/feats-c.md:3938-3963",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Critical%20Mastery"
+  },
+  "feat:Tiring Critical": {
+   "rating": 2,
+   "note": "Your crits fatigue.",
+   "page": 23,
+   "min_level": 13,
+   "db": "Tiring Critical",
+   "ref": "feats/feats-t.md:1313-1329",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Tiring%20Critical"
+  },
+  "feat:Deadly Stroke": {
+   "rating": 2,
+   "note": "Standard action: double damage and 1 Con bleed against a stunned or flat-footed foe. A long chain (Greater Weapon Focus, Shatter Defenses).",
+   "page": 24,
+   "min_level": 11,
+   "db": "Deadly Stroke",
+   "ref": "feats/feats-d.md:541-564",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deadly%20Stroke"
+  },
+  "feat:Combat Expertise": {
+   "rating": 2,
+   "note": "–1 attack for +1 dodge AC, rising. Cha counts as Int 13 for you. A prerequisite more than a feat.",
+   "page": 24,
+   "min_level": 1,
+   "db": "Combat Expertise",
+   "ref": "feats/feats-c.md:2105-2128",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Expertise",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Defensive Stance gives the same trade free.",
+    "page": 49
+   }
+  },
+  "feat:Improved Feint": {
+   "rating": 2,
+   "note": "Feint as a move action. Superior feint and the stab deeds like a flat-footed foe.",
+   "page": 24,
+   "min_level": 1,
+   "db": "Improved Feint",
+   "ref": "feats/feats-i.md:909-925",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Feint",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Merged into Deft Maneuvers (Dex 13), which also gives +2 trip and disarm.",
+    "page": 49
+   }
+  },
+  "feat:Greater Feint": {
+   "rating": 2,
+   "note": "Feinted foes lose their Dex bonus for a full round.",
+   "page": 24,
+   "min_level": 6,
+   "db": "Greater Feint",
+   "ref": "feats/feats-g.md:1439-1462",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Feint",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Needs Deft Maneuvers, Dex 13 and BAB +6.",
+    "page": 49
+   }
+  },
+  "feat:Whip Mastery": {
+   "rating": 4,
+   "note": "No attacks of opportunity for whip attacks, lethal damage, and damage through armor. Essential for a Mysterious Avenger. Needs Weapon Focus (whip) and BAB +2.",
+   "page": 24,
+   "min_level": 2,
+   "db": "Whip Mastery",
+   "ref": "feats/feats-w.md:745-761",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Whip%20Mastery"
+  },
+  "feat:Improved Whip Mastery": {
+   "rating": 3,
+   "note": "Threaten with your whip out to your reach plus 5 ft., and grab objects or swing. More parries and attacks of opportunity.",
+   "page": 24,
+   "min_level": 5,
+   "db": "Improved Whip Mastery",
+   "ref": "feats/feats-i.md:2216-2230",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Whip%20Mastery"
+  },
+  "feat:Point-Blank Shot": {
+   "rating": 3,
+   "note": "+1 attack and damage within 30 ft. For thrown daggers or an Arrow Champion's bow.",
+   "page": 24,
+   "min_level": 1,
+   "db": "Point-Blank Shot",
+   "ref": "feats/feats-p.md:1813-1841",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Point-Blank%20Shot",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Needs Precise Shot first.",
+    "page": 49
+   }
+  },
+  "feat:Precise Shot": {
+   "rating": 3,
+   "note": "No –4 for shooting or throwing into melee.",
+   "page": 24,
+   "min_level": 1,
+   "db": "Precise Shot",
+   "ref": "feats/feats-p.md:2324-2338",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Precise%20Shot",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "No prerequisite.",
+    "page": 49
+   }
+  },
+  "feat:Rapid Shot": {
+   "rating": 3,
+   "note": "An extra ranged attack at –2 in a full attack. Works with thrown weapons.",
+   "page": 24,
+   "min_level": 1,
+   "db": "Rapid Shot",
+   "ref": "feats/feats-r.md:427-450",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Rapid%20Shot"
+  },
+  "feat:Outflank": {
+   "rating": 3,
+   "note": "+4 flanking bonus with an ally who has it, and your crits give them an attack of opportunity.",
+   "page": 24,
+   "min_level": 4,
+   "db": "Outflank",
+   "ref": "feats/feats-o.md:759-773",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Outflank"
+  },
+  "feat:Paired Opportunists": {
+   "rating": 3,
+   "note": "+4 on attacks of opportunity next to an ally with it, and you share provocations.",
+   "page": 24,
+   "min_level": 1,
+   "db": "Paired Opportunists",
+   "ref": "feats/feats-p.md:176-188",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Paired%20Opportunists"
+  },
+  "feat:Shake It Off": {
+   "rating": 3,
+   "note": "+1 on saves per adjacent ally with the feat. A Guiding Blade shares it.",
+   "page": 24,
+   "min_level": 1,
+   "db": "Shake It Off",
+   "ref": "feats/feats-s.md:1707-1714",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shake%20It%20Off"
+  },
+  "feat:Hidden Dueling School Dueling Mastery": {
+   "rating": 3,
+   "note": "+2 initiative with the sword drawn and +2 shield AC with a Hidden Dueling School dueling sword alone in hand. Needs Quick Draw and Weapon Focus (Hidden Dueling School dueling sword).",
+   "page": 24,
+   "min_level": 1,
+   "db": "Hidden Dueling School Dueling Mastery",
+   "ref": "feats/feats-a.md:715-732",
+   "source": "Adventurer's Guide, MathFinder Campaign Setting, Hidden Middle Sea World Guide",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Hidden%20Dueling%20School%20Dueling%20Mastery"
+  },
+  "feat:Rapid Reload": {
+   "rating": 2,
+   "note": "Reload a one-handed firearm faster. For a Picaroon or Musketeer.",
+   "page": 24,
+   "min_level": 1,
+   "db": "Rapid Reload",
+   "ref": "feats/feats-r.md:374-410",
+   "source": "UCom, Hidden Middle Sea World Guide, CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Rapid%20Reload"
+  },
+  "feat:Greater Whip Mastery": {
+   "rating": 2,
+   "note": "Grapple with your whip.",
+   "page": 24,
+   "min_level": 8,
+   "db": "Greater Whip Mastery",
+   "ref": "feats/feats-g.md:2089-2111",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Whip%20Mastery"
+  },
+  "feat:Deadly Aim": {
+   "rating": 2,
+   "note": "–1 attack for +2 damage with ranged attacks.",
+   "page": 24,
+   "min_level": 1,
+   "db": "Deadly Aim",
+   "ref": "feats/feats-d.md:436-459",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deadly%20Aim",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Risky Strike covers it.",
+    "page": 49
+   }
+  },
+  "feat:Combat Stamina": {
+   "rating": 2,
+   "note": "Stamina points and a combat trick for each combat feat.",
+   "page": 24,
+   "min_level": 1,
+   "db": "Combat Stamina",
+   "ref": "feats/feats-c.md:2218-2229",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Stamina",
+   "ask_your_gm": [
+    6
+   ]
+  },
+  "multiclass:Paladin 2": {
+   "rating": 3,
+   "note": "Divine grace adds your Cha bonus to every save all day, plus lay on hands and smite evil. But by the official FAQ on ability bonuses, divine grace counts as your Charisma bonus, and charmed life also adds your Cha modifier, so the two don't stack on one save: charmed life becomes nearly useless. Lawful good only.",
+   "page": 26
+  },
+  "multiclass:Fighter 1 to 2": {
+   "rating": 3,
+   "note": "Two more combat feats at once, and heavy armor proficiency you won't wear. Swashbuckler levels count as fighter levels for combat feat prerequisites, so the two add up (Weapon Specialization still comes at character level 4).",
+   "page": 26
+  },
+  "multiclass:Gunslinger 1": {
+   "rating": 3,
+   "note": "Grit and panache share one pool, so the gunslinger's 1st-level deeds (deadeye, gunslinger's dodge, quick clear) cost the same points. Good Fortitude at 1st and a firearm. For a pistol-and-rapier character.",
+   "page": 26
+  },
+  "multiclass:Rogue (Unchained) 3": {
+   "rating": 3,
+   "note": "Finesse training gives Dex to damage with one weapon type at 3rd (no feat), plus 2d6 sneak attack and trapfinding. Expensive: three levels of deeds.",
+   "page": 26
+  },
+  "multiclass:Oracle or Sorcerer 1": {
+   "rating": 2,
+   "note": "Cha casting: Shield from a wand is cheaper, but a 1st-level spell list and a Cha-based class skill or two. Opens prestige classes that want spells.",
+   "page": 26
+  },
+  "multiclass:Cavalier (Daring Champion)": {
+   "rating": 2,
+   "note": "The Daring Champion archetype gets panache and three deeds at 4th; its panache pools with yours. Taking cavalier levels for it is slow, but an order's challenge adds damage.",
+   "page": 26
+  },
+  "multiclass:Any other dip": {
+   "rating": 1,
+   "note": "Every level elsewhere delays precise strike damage, nimble, charmed life and the next deeds.",
+   "page": 26
+  },
+  "dipin:Swashbuckler 1": {
+   "rating": 4,
+   "note": "Panache, three 1st-level deeds (opportune parry and riposte is the prize), swashbuckler finesse and its Cha-for-Int rule, d10 and good Reflex. For a Dex fighter, slayer or paladin.",
+   "page": 26
+  },
+  "dipin:Swashbuckler 3": {
+   "rating": 4,
+   "note": "Adds charmed life (Cha to three saves a day) and precise strike (+3 damage now, but it adds only swashbuckler level).",
+   "page": 26
+  },
+  "dipin:Swashbuckler 4": {
+   "rating": 3,
+   "note": "A bonus combat feat, and swashbuckler levels count as fighter levels for combat feats.",
+   "page": 26
+  },
+  "dipin:Swashbuckler 5": {
+   "rating": 2,
+   "note": "Weapon training +1 and Improved Critical with light or one-handed piercing weapons. By now, stay.",
+   "page": 26
+  },
+  "prestige:Duelist": {
+   "rating": 4,
+   "note": "d10, full BAB, good Reflex. Canny defense (Int to AC, up to duelist level) in light armor without a shield (a buckler is a shield, so drop it), its own precise strike (+duelist level), parry and riposte from a full attack, +2/+4 initiative, Combat Reflexes free, crippling critical at 10th. Needs BAB +6, Acrobatics and Perform 2 ranks, Dodge, Mobility and Weapon Finesse (swashbuckler finesse counts). Entry at swashbuckler 6. Whether the two precise strikes stack is not stated in the reference files: ASK YOUR GM.",
+   "page": 27,
+   "db": "Duelist",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Duelist",
+   "ask_your_gm": [
+    12
+   ]
+  },
+  "prestige:Hidden Dueling School Swordlord": {
+   "rating": 3,
+   "note": "d10, full BAB, good Reflex. Deft strike (Dex to damage with a Hidden Dueling School dueling sword, even two-handed), Quick Draw or Hidden Dueling School Dueling Mastery free, defensive parry, demoralize after crits, a chance to turn crits into normal hits. Needs Dazzling Display, Exotic Weapon Proficiency (Hidden Dueling School dueling sword), Weapon Finesse, Weapon Focus (Hidden Dueling School dueling sword) and Acrobatics 3, Intimidate 5, Knowledge (nobility) 3 and Sense Motive 3 ranks. A Hidden South Lands Bravo has most of it by 5th.",
+   "page": 27,
+   "db": "Hidden Dueling School Swordlord",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Dueling%20School%20Swordlord",
+   "ask_your_gm": [
+    7
+   ]
+  },
+  "prestige:Shadowdancer": {
+   "rating": 3,
+   "note": "3/4 BAB, good Reflex. Hide in plain sight, evasion and uncanny dodge, a shadow companion and shadow jump. Needs Stealth 5 ranks, Perform (dance) 2 ranks, Combat Reflexes, Dodge and Mobility. You already get evasion at 11th; you lose full BAB.",
+   "page": 27,
+   "db": "Shadowdancer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shadowdancer"
+  },
+  "prestige:Student of War": {
+   "rating": 2,
+   "note": "d10, full BAB, good Will. Know your enemy (a bonus to attack and AC after a Knowledge check), combat feats, anticipate. Needs BAB +5, Combat Expertise (Cha counts for its Int 13), Dodge, Skill Focus in a Knowledge skill and two Knowledge skills at 4 ranks. Knowledge is not on your class list.",
+   "page": 27,
+   "db": "Student of War",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Student%20of%20War"
+  },
+  "prestige:Pit Fighter": {
+   "rating": 2,
+   "note": "d10, full BAB, good Fortitude. Showmanship and arena weapon expertise. Needs Dazzling Display, Intimidate 5 ranks, Perform (act, comedy or dance) 3 ranks, and orc ferocity (a half-orc) or rage. Nonlawful.",
+   "page": 27,
+   "db": "Pit Fighter",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Pit%20Fighter"
+  },
+  "prestige:Hidden Republic Agent": {
+   "rating": 2,
+   "note": "Full BAB, good Fortitude. Bonuses against slavers, luck of the eagle and support abilities. Needs a good alignment, Iron Will, Diplomacy and Sense Motive 5 ranks, Knowledge (history) and (local) 2 ranks, and an invitation from the Hidden Eagle Order.",
+   "page": 27,
+   "db": "Hidden Republic Agent",
+   "source": "Adventurer's Guide, Hidden Republic, Spirit of Liberty",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Republic%20Agent",
+   "ask_your_gm": [
+    7
+   ]
+  },
+  "prestige:Hidden Middle Sea Pirate": {
+   "rating": 1,
+   "note": "3/4 BAB and sneak attack; the Shackles Pirate is similar but needs 8 ranks in four skills and sneak attack +2d6. Skill-heavy pirate classes; a Shackles Corsair fits the story better. Nonlawful.",
+   "page": 27,
+   "db": "Hidden Middle Sea Pirate",
+   "source": "Pirates of the Hidden Middle Sea",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Middle%20Sea%20Pirate",
+   "ask_your_gm": [
+    7
+   ]
+  },
+  "item:Belt of Incredible Dexterity": {
+   "rating": 5,
+   "note": "+2 to +6 Dex: attack, damage with a Grace feat, AC, Reflex and initiative.",
+   "page": 29,
+   "db": "Belt of Incredible Dexterity",
+   "ref": "magic-items/wondrous-belts.md:221-243",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Belt%20of%20Incredible%20Dexterity2"
+  },
+  "item:Cloak of Resistance": {
+   "rating": 5,
+   "note": "+1 to +5 on all saves, including your weak Fort and Will.",
+   "page": 29,
+   "db": "Cloak of Resistance",
+   "ref": "magic-items/wondrous-shoulders.md:683-705",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Cloak%20of%20Resistance1"
+  },
+  "item:Headband of Alluring Charisma": {
+   "rating": 4,
+   "note": "+2 to +6 Cha: more panache, a higher cap, a bigger charmed life bonus and better social skills.",
+   "page": 29,
+   "db": "Headband of Alluring Charisma",
+   "ref": "magic-items/wondrous-headband.md:216-238",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Headband%20of%20Alluring%20Charisma2"
+  },
+  "item:Plume of Panache": {
+   "rating": 4,
+   "note": "1,000 gp, head slot: once a day, 1 free panache point for a deed. The cheapest panache in the game.",
+   "page": 29,
+   "db": "Plume of Panache",
+   "ref": "magic-items/wondrous-head.md:3092-3106",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Plume%20of%20Panache"
+  },
+  "item:Mithral": {
+   "rating": 4,
+   "note": "Lighter armor: a mithral chain shirt has a higher maximum Dex bonus and keeps you in light armor for nimble.",
+   "page": 29,
+   "db": "Mithral",
+   "ref": "equipment/special-materials.md:745-792",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/SpecialMaterials.aspx"
+  },
+  "item:Agile": {
+   "rating": 4,
+   "note": "A +1 equivalent weapon ability: with Weapon Finesse (swashbuckler finesse counts), Dex to damage with that weapon. Frees the feat a Grace would cost, or covers a weapon no Grace feat names.",
+   "page": 29,
+   "db": "Agile",
+   "ref": "magic-items/weapons-a-e.md:71-85",
+   "source": "MathFinder #100: A Song of Silver, MathFinder Society Field Guide",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Agile"
+  },
+  "item:Boots of Speed": {
+   "rating": 4,
+   "note": "Haste for up to 10 rounds a day: an extra attack in a full attack, each with precise strike.",
+   "page": 29,
+   "db": "Boots of Speed",
+   "ref": "magic-items/wondrous-feet.md:389-408",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Boots%20of%20Speed"
+  },
+  "item:Ring of Protection": {
+   "rating": 4,
+   "note": "Deflection AC; your armor is light.",
+   "page": 29,
+   "db": "Ring of Protection",
+   "ref": "magic-items/rings.md:1806-1825",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Protection1"
+  },
+  "item:Swordmaster's Flair": {
+   "rating": 3,
+   "note": "Tokens held in the off hand; each grants an ability for 1 panache (the blue scarf adds 5 ft. of reach for 1 minute). The FAQ counts carrying one as a free hand.",
+   "page": 29,
+   "db": "Swordmaster's Flair",
+   "ref": "magic-items/wondrous-other-n-s.md:6368-6390",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Swordmaster%27s%20Flair"
+  },
+  "item:Amulet of Natural Armor": {
+   "rating": 3,
+   "note": "Natural armor AC.",
+   "page": 29,
+   "db": "Amulet of Natural Armor",
+   "ref": "magic-items/wondrous-neck.md:429-455",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Amulet%20of%20Natural%20Armor1"
+  },
+  "item:Swashbuckler's Rapier": {
+   "rating": 3,
+   "note": "A +1 rapier; 1 panache as a swift action gives it bane against one humanoid subtype for 1 round. Good value at 7,320 gp.",
+   "page": 29,
+   "db": "Swashbuckler's Rapier",
+   "ref": "magic-items/weapons-p-t.md:3435-3449",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Swashbuckler%27s%20Rapier"
+  },
+  "item:Dueling": {
+   "rating": 3,
+   "note": "+14,000 gp: +4 initiative with the weapon drawn, +2 on disarm and feint. Expensive for what it gives.",
+   "page": 29,
+   "db": "Dueling",
+   "ref": "magic-items/weapons-a-e.md:3341-3355",
+   "source": "UE, APG",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Dueling"
+  },
+  "item:Ring of Freedom of Movement": {
+   "rating": 3,
+   "note": "Immune to grapples and paralysis; a light-armored duelist hates being grappled.",
+   "page": 29,
+   "db": "Ring of Freedom of Movement",
+   "ref": "magic-items/rings.md:1340-1354",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Freedom%20of%20Movement"
+  },
+  "item:Winged Boots": {
+   "rating": 3,
+   "note": "Fly on command: reach flying foes.",
+   "page": 29,
+   "db": "Winged Boots",
+   "ref": "magic-items/wondrous-feet.md:2085-2103",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Winged%20Boots"
+  },
+  "item:Gloves of Dueling": {
+   "rating": 2,
+   "note": "+4 CMD against disarm and sunder. Its +2 to weapon training is for the fighter's feature; the reference files don't say whether swashbuckler weapon training counts, so it is a GM call.",
+   "page": 29,
+   "db": "Gloves of Dueling",
+   "ref": "magic-items/wondrous-hands.md:850-873",
+   "source": "UE, APG",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Gloves%20of%20Dueling"
+  },
+  "item:Buckler": {
+   "rating": 2,
+   "note": "+1 shield AC that leaves the hand free enough for precise strike. With Fencing Grace see chapter 7.",
+   "page": 29,
+   "db": "Buckler",
+   "ref": "equipment/armor-shield.md:7-21",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentArmorDisplay.aspx?ItemName=Buckler"
+  },
+  "item:Keen": {
+   "rating": 1,
+   "note": "Doesn't stack with the Improved Critical that weapon training gives. Skip it.",
+   "page": 29,
+   "db": "Keen",
+   "ref": "magic-items/weapons-f-o.md:2367-2381",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Keen"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: The Rapier Duelist",
+   "level": 20,
+   "summary_only": true,
+   "page": 31,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ],
+   "summary": "The class as written, and the strongest simple build: a rapier, Dex to damage at 1st, precise strike on every hit, and opportune parry and riposte to turn the enemy's best swing into your free attack."
+  },
+  {
+   "name": "Build path 2: The Inspired Blade",
+   "level": 20,
+   "summary_only": true,
+   "page": 32,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ],
+   "summary": "A rapier scholar: panache from Cha and Int together, Weapon Focus free, and rapier training that adds more damage than normal weapon training. The deepest panache pool in the class."
+  },
+  {
+   "name": "Build path 3: The Whirling Dervish",
+   "level": 20,
+   "summary_only": true,
+   "page": 33,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ],
+   "summary": "A scimitar dancer: the scimitar counts as a piercing blade for everything, Dex to damage comes free at 4th, and whirlwind dance at 7th moves through a crowd striking each foe once at full attack bonus."
+  },
+  {
+   "name": "Build path 4: The Masked Avenger",
+   "level": 20,
+   "summary_only": true,
+   "page": 34,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ],
+   "summary": "A masked hero with a whip: the whip counts for every swashbuckler feature, Whip Mastery makes it lethal, and Improved Whip Mastery lets you threaten the area around you. Avenger's target adds more bonuses on your studied foe."
+  },
+  {
+   "name": "Build path 5: The Flying Blade",
+   "level": 20,
+   "summary_only": true,
+   "page": 35,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ],
+   "summary": "Daggers in a bandolier and precise strike out to 60 feet. A thrower who still parries in melee with the same blades."
+  },
+  {
+   "name": "Build path 6: The Rooftop Courser",
+   "level": 20,
+   "summary_only": true,
+   "page": 36,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ],
+   "summary": "A tengu who runs on walls: Dodge free at 1st, Spring Attack free at 4th, +10 ft. speed while you hold panache, and a nimble bonus that grows when you move. Hit and leave; never stand still."
+  },
+  {
+   "name": "Build path 7: The Hidden South Lands Bravo",
+   "level": 20,
+   "summary_only": true,
+   "page": 37,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ],
+   "summary": "A Hidden Swordlord City duellist with the Hidden Dueling School dueling sword: Slashing Grace makes it a piercing blade, Dazzling Display shakes every foe, and dragon's rage adds an attack at full bonus from 11th."
+  },
+  {
+   "name": "Build path 8: The Parrying Guardian",
+   "level": 20,
+   "summary_only": true,
+   "page": 38,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ],
+   "summary": "Stand beside the wizard and make the enemy miss. Combat Reflexes gives you five attacks of opportunity a round, Bodyguard adds AC to allies, and In Harm's Way takes the hit no one else can."
+  },
+  {
+   "name": "Build path 9: The Guiding Blade Captain",
+   "level": 20,
+   "summary_only": true,
+   "page": 39,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ],
+   "summary": "A captain who shares teamwork feats with the whole party for 1 panache, spends charmed life on allies' saves, and redirects attacks aimed at friends to herself."
+  },
+  {
+   "name": "Build path 10: The Underfoot Mouser",
+   "level": 20,
+   "summary_only": true,
+   "page": 40,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ],
+   "summary": "A halfling who fights from inside a giant's space: when it misses you, move under it, give your allies a flank and make it take –4 against everyone else. Dirty tricks and a staggering hamstring finish the job."
+  },
+  {
+   "name": "Build path 11: The Picaroon Pistolero",
+   "level": 20,
+   "summary_only": true,
+   "page": 41,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ],
+   "summary": "A rapier in one hand and a pistol in the other: free two-weapon fighting with the pair, a pistol shot in melee without provoking for 1 panache, and a feint with the gun from 7th."
+  },
+  {
+   "name": "Build path 12: The Arrow Champion",
+   "level": 20,
+   "summary_only": true,
+   "page": 42,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ],
+   "summary": "A bow at range and a rapier up close, switching as a swift action. Precise aim adds a quarter of your level to arrows within 30 feet, and the stab deeds work through your bow."
+  },
+  {
+   "name": "Build path 13: The Inspired Duelist",
+   "level": 20,
+   "summary_only": true,
+   "page": 43,
+   "classes": [
+    [
+     "Swashbuckler",
+     10
+    ],
+    [
+     "Duelist",
+     10
+    ]
+   ],
+   "summary": "Inspired Blade 6, then ten levels of Duelist: Int to AC on top of Dex and nimble, a duelist's parry and riposte, and a second precise strike if your GM lets them stack."
+  },
+  {
+   "name": "Build path 14: The Feinting Fencer",
+   "level": 20,
+   "summary_only": true,
+   "page": 44,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ],
+   "summary": "Make foes lose their guard for the whole party: Cha counts for Combat Expertise, Improved Feint makes feinting a move action, and Greater Feint denies a foe its Dex bonus against everyone's melee attacks."
+  },
+  {
+   "name": "Build path 15: The Noble Fencer",
+   "level": 20,
+   "summary_only": true,
+   "page": 45,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ],
+   "summary": "A courtier who duels with words as well as steel: 1 panache adds an exploding d6 to Bluff, Diplomacy, Intimidate or Sense Motive, and the same rapier work as any swashbuckler when talk fails."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "The Rapier Duelist",
+   "rating": 5,
+   "pitch": "The class as written, and the strongest simple build: a rapier, Dex to damage at 1st, precise strike on every hit, and opportune parry and riposte to turn the enemy's best swing into your free attack.",
+   "online": "1st (Fencing Grace); strong at 3rd (precise strike), 5th (weapon training and Improved Critical) and 11th (evasive).",
+   "round": "Round 1: swashbuckler initiative usually puts you first. Close and attack, or take a 5-ft. step and full attack if the foe came to you. Round 2+: full attack with precise strike on every hit. Keep 1 panache for precise strike; spend the rest on opportune parry and riposte against big hits, and on a doubled precise strike when a foe is nearly down. Crits (15–20 with a rapier from 5th) and kills refill you.",
+   "tags": [
+    "melee",
+    "damage",
+    "default"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat (Weapon Focus and Fencing Grace at 1st) and +1/4 panache as a favored class bonus."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 19 (17 + 2), Con 14, Int 10, Wis 12, Cha 14. Every increase to Dex; a headband for Cha."
+    },
+    {
+     "what": "Archetype",
+     "text": "None. Every core deed matters here."
+    },
+    {
+     "what": "Weapon",
+     "text": "Rapier and a Buckler (the buckler stays legal for precise strike; see chapter 7 for Fencing Grace)."
+    },
+    {
+     "what": "Feats",
+     "text": "Weapon Focus, Fencing Grace, Combat Reflexes, Weapon Specialization, Dodge, Extra Panache, Greater Weapon Focus, Critical Focus, Iron Will, Greater Weapon Specialization, Staggering Critical, Blinding Critical, Critical Mastery."
+    },
+    {
+     "what": "Skills",
+     "text": "Acrobatics, Perception, Sense Motive, Bluff or Diplomacy."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Focus (rapier), Fencing Grace; opportune parry and riposte, derring-do, dodging panache"
+    },
+    {
+     "lvl": 2,
+     "text": "charmed life 3/day"
+    },
+    {
+     "lvl": 3,
+     "text": "Combat Reflexes; precise strike, menacing swordplay, swashbuckler initiative, kip-up; nimble +1"
+    },
+    {
+     "lvl": 4,
+     "text": "Weapon Specialization (rapier) (B)"
+    },
+    {
+     "lvl": 5,
+     "text": "Dodge; weapon training +1 (rapier threatens 15–20)"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Panache; targeted strike, superior feint, swashbuckler's grace"
+    },
+    {
+     "lvl": 8,
+     "text": "Greater Weapon Focus (rapier) (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 11,
+     "text": "Iron Will; evasive, bleeding wound, subtle blade"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Specialization (rapier) (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 15,
+     "text": "Extra Panache; perfect thrust, dizzying defense, swashbuckler's edge"
+    },
+    {
+     "lvl": 16,
+     "text": "Blinding Critical (B)"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 19,
+     "text": "Toughness; deadly stab, stunning stab, cheat death"
+    },
+    {
+     "lvl": 20,
+     "text": "Critical Mastery (B); weapon mastery"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack, damage, AC"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "panache"
+    },
+    {
+     "item": "Plume of Panache",
+     "why": "a free point a day"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "weak saves"
+    }
+   ],
+   "weak_points": [
+    "Oozes, elementals and incorporeal creatures such as ghosts ignore precise strike. Carry Structural Strike or take the Hilt Hammer renowned deed if your campaign is full of them.",
+    "Fortitude and Will are low. Charmed life helps; buy a cloak early and take Iron Will."
+   ],
+   "eitr": "Weapon Finesse is gone, but Fencing Grace still works (swashbuckler finesse counts as Weapon Finesse). Weapon Focus and Specialization cover all light blades, so a backup dagger shares them. Dodge includes Mobility.",
+   "ask_your_gm": [],
+   "page": 31,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "name": "The Inspired Blade",
+   "rating": 5,
+   "pitch": "A rapier scholar: panache from Cha and Int together, Weapon Focus free, and rapier training that adds more damage than normal weapon training. The deepest panache pool in the class.",
+   "online": "1st (five panache and Fencing Grace); strong at 5th (rapier training +1/+2) and 11th (inspired strike).",
+   "round": "As the Rapier Duelist, with more points to spend: parry freely and double precise strike more often. From 11th, inspired strike adds Int to one attack, and 1 more panache turns the hit into a critical threat (no panache back on that crit).",
+   "tags": [
+    "melee",
+    "damage",
+    "Int"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Elf (+2 Dex, +2 Int). Favored class: +1/4 panache."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 19 (17 + 2), Con 12 (14 – 2), Int 16 (14 + 2), Wis 9, Cha 14. Panache 5 at 1st. Increases to Dex, then Int."
+    },
+    {
+     "what": "Archetype",
+     "text": "Inspired Blade: panache only from rapier crits (no kills), Weapon Focus (rapier) free, rapier training, inspired strike in place of bleeding wound, and rapier weapon mastery (14–20, auto-confirmed) at 20th."
+    },
+    {
+     "what": "Weapon",
+     "text": "Rapier only. Your class features don't work with anything else."
+    },
+    {
+     "what": "Feats",
+     "text": "Fencing Grace, Dodge, Weapon Specialization, Combat Reflexes, Extra Panache, Greater Weapon Focus, Critical Focus, Iron Will, Greater Weapon Specialization, Staggering Critical, Blinding Critical, Critical Mastery."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Fencing Grace; Weapon Focus (archetype); opportune parry and riposte, derring-do, dodging panache"
+    },
+    {
+     "lvl": 3,
+     "text": "Dodge; precise strike, menacing swordplay, swashbuckler initiative, kip-up; nimble +1"
+    },
+    {
+     "lvl": 4,
+     "text": "Weapon Specialization (rapier) (B)"
+    },
+    {
+     "lvl": 5,
+     "text": "Combat Reflexes; rapier training +1/+2"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Panache"
+    },
+    {
+     "lvl": 8,
+     "text": "Greater Weapon Focus (rapier) (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 11,
+     "text": "Iron Will; inspired strike, evasive, subtle blade"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Specialization (rapier) (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Extra Panache"
+    },
+    {
+     "lvl": 15,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 16,
+     "text": "Blinding Critical (B)"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 19,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 20,
+     "text": "Critical Mastery (B); rapier weapon mastery"
+    }
+   ],
+   "items": [
+    {
+     "item": "Swashbuckler's Rapier",
+     "why": "a cheap +1 rapier"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Headband of Mental Prowess",
+     "why": "Int and Cha together"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "No panache from kills: a run of bad luck on crits drains you. Extra Panache matters more here.",
+    "Elf Con penalty and low Wis. Buy hit points (Toughness, Con belt) and a cloak."
+   ],
+   "eitr": "Fencing Grace's Weapon Finesse prerequisite: inspired finesse counts as Weapon Finesse with the rapier, so it still works. Weapon Focus (rapier) becomes Weapon Focus (light blades).",
+   "ask_your_gm": [],
+   "page": 32,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "name": "The Whirling Dervish",
+   "rating": 4,
+   "pitch": "A scimitar dancer: the scimitar counts as a piercing blade for everything, Dex to damage comes free at 4th, and whirlwind dance at 7th moves through a crowd striking each foe once at full attack bonus.",
+   "online": "4th (dervish dance: Dex to damage); strong at 7th (whirlwind dance) and 11th (dance of dawn blinds).",
+   "round": "Round 1: close and attack. Round 2+: full attack a single foe, or against a group spend 1 panache on whirlwind dance: move up to your speed and attack a different creature with each of your attacks, all at your highest bonus (the movement provokes, so parries and nimble matter). From 11th, 1 panache on a hit blinds the target for a round (Fort negates).",
+   "tags": [
+    "melee",
+    "mobile",
+    "scimitar"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Ifrit (+2 Dex, +2 Cha) or Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 19 (17 + 2), Con 14, Int 10, Wis 10 (12 – 2), Cha 16 (14 + 2). Increases to Dex."
+    },
+    {
+     "what": "Archetype",
+     "text": "Whirling Dervish: no panache from killing blows unless the foe is an evil outsider or undead, or the damage was nonlethal (a surrender gives 1). Nothing in the off hand, so no buckler."
+    },
+    {
+     "what": "Weapon",
+     "text": "Scimitar (18–20; 15–20 with weapon training's Improved Critical)."
+    },
+    {
+     "what": "Feats",
+     "text": "Weapon Focus, Dodge, Weapon Specialization, Combat Reflexes, Extra Panache, Greater Weapon Focus, Critical Focus, Iron Will, Greater Weapon Specialization, Staggering Critical, Wind Stance, Blinding Critical, Critical Mastery."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Focus (scimitar); opportune parry and riposte, derring-do, dodging panache"
+    },
+    {
+     "lvl": 3,
+     "text": "Dodge; precise strike, menacing swordplay, swashbuckler initiative, kip-up; nimble +1"
+    },
+    {
+     "lvl": 4,
+     "text": "Weapon Specialization (scimitar) (B); dervish dance (archetype): Dex to damage"
+    },
+    {
+     "lvl": 5,
+     "text": "Combat Reflexes; weapon training +1"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Panache; whirlwind dance, swashbuckler's grace"
+    },
+    {
+     "lvl": 8,
+     "text": "Greater Weapon Focus (scimitar) (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 11,
+     "text": "Iron Will; dance of dawn, evasive"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Specialization (scimitar) (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 15,
+     "text": "Wind Stance"
+    },
+    {
+     "lvl": 16,
+     "text": "Blinding Critical (B)"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 19,
+     "text": "Extra Panache; dance of mercy"
+    },
+    {
+     "lvl": 20,
+     "text": "Critical Mastery (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Mithral chain shirt",
+     "why": "AC"
+    },
+    {
+     "item": "Boots of Speed",
+     "why": "one more attack in a whirlwind dance"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Panache comes back mostly from crits: killing blows count only against evil outsiders, undead or with nonlethal damage.",
+    "Whirlwind dance provokes as you move. Use it when the foes are already engaged by your allies."
+   ],
+   "eitr": "Weapon Focus covers the heavy blades group (scimitar, longsword, falchion). Dervish dance is a class ability, so EitR doesn't touch it.",
+   "ask_your_gm": [
+    3
+   ],
+   "page": 33,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "name": "The Masked Avenger",
+   "rating": 4,
+   "pitch": "A masked hero with a whip: the whip counts for every swashbuckler feature, Whip Mastery makes it lethal, and Improved Whip Mastery lets you threaten the area around you. Avenger's target adds more bonuses on your studied foe.",
+   "online": "3rd (Whip Mastery); strong at 5th (Improved Whip Mastery, avenger's target) and 10th (study as a swift action).",
+   "round": "Before the fight: put on your disguise (+4 Disguise in your avenger identity). Round 1: study the main threat as a move action (swift from 10th) and lash it from 15 ft. Round 2+: full attacks with precise strike from reach; foes closing on you or the casters provoke. Spend charmed life on AC (greater charmed life) as well as saves.",
+   "tags": [
+    "reach",
+    "whip",
+    "control"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human. Good alignment only."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 19 (17 + 2), Con 14, Int 10, Wis 12, Cha 14."
+    },
+    {
+     "what": "Archetype",
+     "text": "Mysterious Avenger: whip proficiency, secret identity in place of nimble, greater charmed life (three more uses, and Cha to AC) in place of the 4th-level bonus feat, avenger's target in place of weapon training (so no free Improved Critical). Loses buckler proficiency."
+    },
+    {
+     "what": "Weapon",
+     "text": "Whip (reach 15 ft.); Slashing Grace for Dex to damage."
+    },
+    {
+     "what": "Feats",
+     "text": "Weapon Focus, Slashing Grace, Whip Mastery, Improved Whip Mastery, Combat Reflexes, Weapon Specialization, Improved Critical, Critical Focus, Greater Weapon Focus, Iron Will, Greater Whip Mastery, Greater Weapon Specialization, Staggering Critical."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Focus (whip), Slashing Grace (whip); opportune parry and riposte, derring-do, dodging panache"
+    },
+    {
+     "lvl": 3,
+     "text": "Whip Mastery; secret identity, precise strike"
+    },
+    {
+     "lvl": 4,
+     "text": "greater charmed life (archetype, no bonus feat)"
+    },
+    {
+     "lvl": 5,
+     "text": "Improved Whip Mastery; avenger's target +1"
+    },
+    {
+     "lvl": 7,
+     "text": "Combat Reflexes"
+    },
+    {
+     "lvl": 8,
+     "text": "Weapon Specialization (whip) (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (whip)"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; evasive"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Focus (whip) (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 15,
+     "text": "Greater Whip Mastery"
+    },
+    {
+     "lvl": 16,
+     "text": "Greater Weapon Specialization (whip) (B)"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Blinding Critical (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "no nimble, so AC from items"
+    },
+    {
+     "item": "Amulet of Natural Armor",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "No nimble and no buckler: your AC trails other swashbucklers by up to 5. Greater charmed life and items close the gap.",
+    "A whip's 1d3 is the smallest die in the tome; precise strike and Dex carry the damage."
+   ],
+   "eitr": "Exotic Weapon Proficiency is gone, but the archetype grants the whip anyway. Weapon Focus covers the whip's group. Slashing Grace keeps its Weapon Finesse prerequisite through avenger finesse.",
+   "ask_your_gm": [],
+   "page": 34,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "name": "The Flying Blade",
+   "rating": 4,
+   "pitch": "Daggers in a bandolier and precise strike out to 60 feet. A thrower who still parries in melee with the same blades.",
+   "online": "3rd (precise throw: precise strike within 60 ft.); strong at 5th (flying blade training) and 6th (subtle throw for a whole round).",
+   "round": "Round 1: swashbuckler initiative, then throw. Round 2+: full attack with thrown daggers (Quick Draw draws each one free, Rapid Shot adds one), each with precise strike. Spend 1 panache on subtle throw when a foe is adjacent (a whole round of throws without provoking from 6th), and disrupting counter (an attack of opportunity; a hit gives –4 on its attacks) when one swings at you.",
+   "tags": [
+    "ranged",
+    "thrown",
+    "dagger"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Halfling: +2 Dex and Cha, Small (+1 attack). Favored class: +1/4 charmed life."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8 (10 – 2), Dex 19 (17 + 2), Con 14, Int 10, Wis 12, Cha 16 (14 + 2)."
+    },
+    {
+     "what": "Archetype",
+     "text": "Flying Blade: panache only from dagger or starknife crits and kills; subtle throw, disrupting counter, precise throw, targeted and perfect throw, flying blade training in place of weapon training. Keeps opportune parry and riposte."
+    },
+    {
+     "what": "Weapon",
+     "text": "A dozen daggers (or starknives, x3 critical); a Blinkback Belt returns them."
+    },
+    {
+     "what": "Feats",
+     "text": "Quick Draw, Point-Blank Shot, Rapid Shot, Precise Shot, Weapon Focus, Weapon Specialization, Critical Focus, Snap Shot, Greater Weapon Focus, Improved Snap Shot, Clustered Shots, Greater Weapon Specialization, Improved Precise Shot, Staggering Critical, Blinding Critical."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Quick Draw; subtle throw, derring-do, opportune parry and riposte"
+    },
+    {
+     "lvl": 3,
+     "text": "Point-Blank Shot; precise throw, disrupting counter"
+    },
+    {
+     "lvl": 4,
+     "text": "Rapid Shot (B)"
+    },
+    {
+     "lvl": 5,
+     "text": "Precise Shot; flying blade training +1"
+    },
+    {
+     "lvl": 7,
+     "text": "Weapon Focus (dagger); targeted throw"
+    },
+    {
+     "lvl": 8,
+     "text": "Weapon Specialization (dagger) (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 11,
+     "text": "Snap Shot; bleeding wound (thrown), evasive"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Focus (dagger) (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Improved Snap Shot"
+    },
+    {
+     "lvl": 15,
+     "text": "Clustered Shots; perfect throw"
+    },
+    {
+     "lvl": 16,
+     "text": "Greater Weapon Specialization (dagger) (B)"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Precise Shot"
+    },
+    {
+     "lvl": 19,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 20,
+     "text": "Blinding Critical (B); flying blade mastery"
+    }
+   ],
+   "items": [
+    {
+     "item": "Blinkback Belt",
+     "why": "daggers come back"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack"
+    },
+    {
+     "item": "Agile daggers",
+     "why": "Dex to damage in melee; thrown is a GM call"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "No Dex to damage when throwing: the Grace feats are melee only. Precise strike and flying blade training carry the damage.",
+    "You need many magic daggers, or a blinkback belt. Price it in."
+   ],
+   "eitr": "Take Precise Shot first: Point-Blank Shot needs it. Weapon Focus covers all light blades (dagger and starknife together).",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 35,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "name": "The Rooftop Courser",
+   "rating": 3,
+   "pitch": "A tengu who runs on walls: Dodge free at 1st, Spring Attack free at 4th, +10 ft. speed while you hold panache, and a nimble bonus that grows when you move. Hit and leave; never stand still.",
+   "online": "4th (Spring Attack); strong at 7th (impossible leap, Wind Stance) and 11th (swift strikes hits two foes).",
+   "round": "Every round: Spring Attack in, strike with precise strike, move away; nimble toes adds 1 AC when you moved 20 ft. From 11th, 1 panache lets one Spring Attack roll hit two foes. Wall run (1 panache) gets you to archers on rooftops.",
+   "tags": [
+    "mobile",
+    "skirmish",
+    "tengu"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Tengu only (+2 Dex, +2 Wis)."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 19 (17 + 2), Con 12 (14 – 2), Int 10, Wis 14 (12 + 2), Cha 14."
+    },
+    {
+     "what": "Archetype",
+     "text": "Courser: loses opportune parry and riposte and the 4th-level bonus feat, menacing swordplay, superior feint and bleeding wound for movement deeds."
+    },
+    {
+     "what": "Weapon",
+     "text": "Rapier with Fencing Grace."
+    },
+    {
+     "what": "Feats",
+     "text": "Weapon Focus, Fencing Grace, Combat Reflexes, Wind Stance, Weapon Specialization, Critical Focus, Lightning Stance, Greater Weapon Focus, Iron Will, Extra Panache, Greater Weapon Specialization, Staggering Critical, Blinding Critical."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Focus (rapier); Dodge (archetype), swift target"
+    },
+    {
+     "lvl": 3,
+     "text": "Fencing Grace; wall run, precise strike, nimble toes"
+    },
+    {
+     "lvl": 4,
+     "text": "Spring Attack (archetype); +10 ft. speed"
+    },
+    {
+     "lvl": 5,
+     "text": "Combat Reflexes; weapon training +1"
+    },
+    {
+     "lvl": 7,
+     "text": "Wind Stance; impossible leap"
+    },
+    {
+     "lvl": 8,
+     "text": "Weapon Specialization (rapier) (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 11,
+     "text": "Lightning Stance; swift strikes, evasive"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Focus (rapier) (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 15,
+     "text": "Extra Panache"
+    },
+    {
+     "lvl": 16,
+     "text": "Greater Weapon Specialization (rapier) (B)"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Blinding Critical (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Boots of Striding and Springing",
+     "why": "more speed and jumps"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack, AC"
+    },
+    {
+     "item": "Winged Boots",
+     "why": "flight"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Spring Attack is one attack a round: you trade the full attack for safety. Your damage lags the Rapier Duelist after 6th.",
+    "No parry and riposte. Move or be hit."
+   ],
+   "eitr": "Dodge includes Mobility, which the archetype skips anyway. Spring Attack is free from the archetype either way.",
+   "ask_your_gm": [
+    3
+   ],
+   "page": 36,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "name": "The Hidden South Lands Bravo",
+   "rating": 4,
+   "pitch": "A Hidden Swordlord City duellist with the Hidden Dueling School dueling sword: Slashing Grace makes it a piercing blade, Dazzling Display shakes every foe, and dragon's rage adds an attack at full bonus from 11th.",
+   "online": "3rd (Dazzling Display for 1 panache); strong at 7th (swift feint) and 11th (dragon's rage).",
+   "round": "Round 1: Dazzling Display (1 panache) to shake every foe within 30 ft. Round 2+: full attack; once a round 1 panache adds an attack at your highest bonus (11th), and a kill with it returns 2 panache. A swift-action feint (1 panache, 7th) and shaken foes set up Shatter Defenses and Deadly Stroke.",
+   "tags": [
+    "melee",
+    "intimidate",
+    "Hidden Dueling School"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 19 (17 + 2), Con 14, Int 10, Wis 12, Cha 14."
+    },
+    {
+     "what": "Archetype",
+     "text": "Hidden South Lands Bravo: Exotic Weapon Proficiency (Hidden Dueling School dueling sword) free, no bucklers. Its deeds work only with a Hidden Dueling School dueling sword alone in hand."
+    },
+    {
+     "what": "Weapon",
+     "text": "Hidden Dueling School dueling sword (1d8, exotic one-handed slashing) with Slashing Grace."
+    },
+    {
+     "what": "Feats",
+     "text": "Weapon Focus, Slashing Grace, Quick Draw, Hidden Dueling School Dueling Mastery, Combat Reflexes, Shatter Defenses, Weapon Specialization, Critical Focus, Iron Will, Greater Weapon Focus, Deadly Stroke, Greater Weapon Specialization."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Focus (Hidden Dueling School dueling sword), Slashing Grace (Hidden Dueling School dueling sword); opportune parry and riposte, derring-do, dodging panache"
+    },
+    {
+     "lvl": 3,
+     "text": "Quick Draw; Dazzling Display (archetype), precise strike"
+    },
+    {
+     "lvl": 4,
+     "text": "Hidden Dueling School Dueling Mastery (B)"
+    },
+    {
+     "lvl": 5,
+     "text": "Combat Reflexes; weapon training +1"
+    },
+    {
+     "lvl": 7,
+     "text": "Shatter Defenses; sweeping wind feint"
+    },
+    {
+     "lvl": 8,
+     "text": "Weapon Specialization (Hidden Dueling School dueling sword) (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 11,
+     "text": "Iron Will; dragon's rage, evasive"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Focus (Hidden Dueling School dueling sword) (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Deadly Stroke"
+    },
+    {
+     "lvl": 15,
+     "text": "Staggering Critical; terror of the great wyrm"
+    },
+    {
+     "lvl": 16,
+     "text": "Greater Weapon Specialization (Hidden Dueling School dueling sword) (B)"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 19,
+     "text": "Extra Panache"
+    },
+    {
+     "lvl": 20,
+     "text": "Blinding Critical (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "Intimidate and panache"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "no buckler"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Mind-affecting immunity stops the Intimidate half of the build.",
+    "Regional archetype: ask your GM. The Hidden Dueling School Swordlord prestige class is a natural next step, but costs deed levels."
+   ],
+   "eitr": "Exotic Weapon Proficiency is gone (the archetype gives the sword anyway); Weapon Focus covers heavy blades. Dazzling Display and Shatter Defenses are unchanged.",
+   "ask_your_gm": [
+    7
+   ],
+   "page": 37,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "name": "The Parrying Guardian",
+   "rating": 4,
+   "pitch": "Stand beside the wizard and make the enemy miss. Combat Reflexes gives you five attacks of opportunity a round, Bodyguard adds AC to allies, and In Harm's Way takes the hit no one else can.",
+   "online": "3rd (Combat Reflexes); strong at 5th (Bodyguard) and 7th (In Harm's Way).",
+   "round": "Round 1: step next to the ally the enemy wants. Every enemy turn: parry attacks against you (1 panache each), use Bodyguard (an attack of opportunity) for an adjacent ally, and riposte when you hold panache. Your turn: full attack with precise strike and crits to win panache back.",
+   "tags": [
+    "defense",
+    "support",
+    "parry"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 19 (17 + 2), Con 14, Int 10, Wis 12, Cha 14."
+    },
+    {
+     "what": "Archetype",
+     "text": "None (opportune parry and riposte is the point)."
+    },
+    {
+     "what": "Weapon",
+     "text": "Rapier and a Buckler."
+    },
+    {
+     "what": "Feats",
+     "text": "Weapon Focus, Fencing Grace, Combat Reflexes, Weapon Specialization, Bodyguard, In Harm's Way, Greater Weapon Focus, Extra Panache, Iron Will, Toughness, Critical Focus."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Focus (rapier), Fencing Grace; opportune parry and riposte, derring-do, dodging panache"
+    },
+    {
+     "lvl": 3,
+     "text": "Combat Reflexes; precise strike, menacing swordplay, swashbuckler initiative, kip-up; nimble +1"
+    },
+    {
+     "lvl": 4,
+     "text": "Weapon Specialization (rapier) (B)"
+    },
+    {
+     "lvl": 5,
+     "text": "Bodyguard; weapon training +1"
+    },
+    {
+     "lvl": 7,
+     "text": "In Harm's Way"
+    },
+    {
+     "lvl": 8,
+     "text": "Greater Weapon Focus (rapier) (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Extra Panache"
+    },
+    {
+     "lvl": 11,
+     "text": "Iron Will; evasive"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Specialization (rapier) (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 15,
+     "text": "Extra Panache; dizzying defense"
+    },
+    {
+     "lvl": 16,
+     "text": "Critical Focus (B)"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 19,
+     "text": "Great Fortitude; cheat death"
+    },
+    {
+     "lvl": 20,
+     "text": "Staggering Critical (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "more attacks of opportunity"
+    },
+    {
+     "item": "Plume of Panache",
+     "why": "one more parry a day"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Panache-hungry: every parry costs a point. Extra Panache twice and a plume keep you going.",
+    "Area spells and ranged attacks go around you."
+   ],
+   "eitr": "Unchanged except Weapon Focus covering light blades. Combat Reflexes, Bodyguard and In Harm's Way are untouched.",
+   "ask_your_gm": [],
+   "page": 38,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "name": "The Guiding Blade Captain",
+   "rating": 3,
+   "pitch": "A captain who shares teamwork feats with the whole party for 1 panache, spends charmed life on allies' saves, and redirects attacks aimed at friends to herself.",
+   "online": "1st (a shared teamwork feat); strong at 3rd (opportune redirection, interfering blade) and 7th (share as a swift action).",
+   "round": "Round 1: standard action and 1 panache to give a teamwork feat to every ally within 30 ft. (swift action from 7th; two feats at a time from 15th). Round 2+: fight beside the party; redirect attacks aimed at adjacent allies to yourself and riposte. You regain panache when an ally drops a foe.",
+   "tags": [
+    "support",
+    "teamwork",
+    "Cha"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Half-Elf (+2 Cha). Favored class: +1/4 charmed life."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 17, Con 14, Int 10, Wis 12, Cha 16 (14 + 2)."
+    },
+    {
+     "what": "Archetype",
+     "text": "Guiding Blade: a teamwork feat at 1st and every 4 levels instead of bonus combat feats; loses the 1st-, 7th- and 15th-level deeds (parry and riposte among them), nimble (interfering blade instead) and kip-up."
+    },
+    {
+     "what": "Weapon",
+     "text": "Rapier with Fencing Grace."
+    },
+    {
+     "what": "Feats",
+     "text": "Teamwork: Paired Opportunists, Outflank, Shake It Off, Coordinated Defense, Swap Places, Lookout. Normal: Weapon Focus, Fencing Grace, Combat Reflexes, Extra Panache, Iron Will, Critical Focus."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Focus (rapier); Paired Opportunists (bonus teamwork)"
+    },
+    {
+     "lvl": 2,
+     "text": "charmed guardian"
+    },
+    {
+     "lvl": 3,
+     "text": "Fencing Grace; opportune redirection, interfering blade, precise strike"
+    },
+    {
+     "lvl": 4,
+     "text": "Outflank (bonus teamwork)"
+    },
+    {
+     "lvl": 5,
+     "text": "Combat Reflexes; weapon training +1"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Panache; daring teamwork as a swift action"
+    },
+    {
+     "lvl": 8,
+     "text": "Shake It Off (bonus teamwork)"
+    },
+    {
+     "lvl": 9,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; evasive"
+    },
+    {
+     "lvl": 12,
+     "text": "Coordinated Defense (bonus teamwork)"
+    },
+    {
+     "lvl": 13,
+     "text": "Extra Panache"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Iron Will; two teamwork feats at once"
+    },
+    {
+     "lvl": 16,
+     "text": "Swap Places (bonus teamwork)"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 19,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 20,
+     "text": "Lookout (bonus teamwork)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "panache and charmed life"
+    },
+    {
+     "item": "Plume of Panache",
+     "why": "a free share"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Mithral chain shirt",
+     "why": "AC without nimble"
+    }
+   ],
+   "weak_points": [
+    "Less personal damage and no Weapon Specialization line (no bonus combat feats, so swashbuckler levels no longer count as fighter levels).",
+    "Shared teamwork feats end at once if you drop to 0 panache."
+   ],
+   "eitr": "Weapon Focus covers light blades. Teamwork feats are untouched.",
+   "ask_your_gm": [],
+   "page": 39,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "name": "The Underfoot Mouser",
+   "rating": 3,
+   "pitch": "A halfling who fights from inside a giant's space: when it misses you, move under it, give your allies a flank and make it take –4 against everyone else. Dirty tricks and a staggering hamstring finish the job.",
+   "online": "1st (underfoot assault); strong at 4th (Improved Dirty Trick) and 7th (hamstring staggers).",
+   "round": "Round 1: close on the biggest foe. When it misses you, 1 panache moves you into its space. Round 2+: full attack with precise strike; your allies adjacent to you and the foe are flanking it. From 7th, a hit while you hold panache lets you attempt a dirty trick to stagger it as a swift action.",
+   "tags": [
+    "control",
+    "Small",
+    "dirty trick"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Halfling (Small). Favored class: +1/4 charmed life."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8 (10 – 2), Dex 19 (17 + 2), Con 14, Int 10, Wis 12, Cha 16 (14 + 2)."
+    },
+    {
+     "what": "Archetype",
+     "text": "Mouser: replaces opportune parry and riposte, menacing swordplay, targeted strike and bleeding wound. Its deeds work only against foes larger than you."
+    },
+    {
+     "what": "Weapon",
+     "text": "Short Sword (light); an Agile one for Dex to damage."
+    },
+    {
+     "what": "Feats",
+     "text": "Weapon Focus, Combat Expertise, Improved Dirty Trick, Dodge, Extra Panache, Weapon Specialization, Greater Dirty Trick, Critical Focus, Greater Weapon Focus, Iron Will, Dastardly Trick, Greater Weapon Specialization."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Focus (short sword); underfoot assault, derring-do, dodging panache"
+    },
+    {
+     "lvl": 3,
+     "text": "Combat Expertise; quick steal, precise strike"
+    },
+    {
+     "lvl": 4,
+     "text": "Improved Dirty Trick (B)"
+    },
+    {
+     "lvl": 5,
+     "text": "Dodge; weapon training +1"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Panache; hamstring"
+    },
+    {
+     "lvl": 8,
+     "text": "Weapon Specialization (short sword) (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Greater Dirty Trick"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; cat's charge, evasive"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Focus (short sword) (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 15,
+     "text": "Dastardly Trick"
+    },
+    {
+     "lvl": 16,
+     "text": "Greater Weapon Specialization (short sword) (B)"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Blinding Critical (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Agile short sword",
+     "why": "Dex to damage"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack and AC"
+    },
+    {
+     "item": "Ring of Freedom of Movement",
+     "why": "big foes grapple"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Useless against Small and Medium foes, who are most humanoids. Keep it for a giant-heavy campaign.",
+    "No parry: being inside a big foe's space is dangerous."
+   ],
+   "eitr": "Combat Expertise and Improved Dirty Trick are gone; Greater Dirty Trick and Dastardly Trick need a ruling (Ask Your GM #5). Spend the freed feats on Dodge and Toughness.",
+   "ask_your_gm": [
+    5
+   ],
+   "page": 40,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "name": "The Picaroon Pistolero",
+   "rating": 3,
+   "pitch": "A rapier in one hand and a pistol in the other: free two-weapon fighting with the pair, a pistol shot in melee without provoking for 1 panache, and a feint with the gun from 7th.",
+   "online": "1st (melee shooter and the Two-Weapon Fighting effect); strong at 7th (Improved Two-Weapon Fighting, gun feint) and 11th (lightning reload).",
+   "round": "Round 1: shoot as foes close. Round 2+: full attack with rapier and pistol; 1 panache (swift) keeps the first shot from provoking. Precise strike stops on any turn you attack with your off hand, so on a single-target round you may do better with the rapier alone and the pistol held.",
+   "tags": [
+    "melee",
+    "firearm",
+    "two-weapon"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 19 (17 + 2), Con 14, Int 10, Wis 12, Cha 14."
+    },
+    {
+     "what": "Archetype",
+     "text": "Picaroon: one-handed firearm proficiency, panache from firearm crits and kills, melee shooter in place of parry and riposte, quick clear, gun feint and lightning reload. Two-weapon finesse replaces swashbuckler finesse (no Cha for Int)."
+    },
+    {
+     "what": "Weapon",
+     "text": "Rapier and a Pistol."
+    },
+    {
+     "what": "Feats",
+     "text": "Weapon Focus, Rapid Reload, Point-Blank Shot, Weapon Specialization, Precise Shot, Improved Two-Weapon Fighting, Greater Weapon Focus, Critical Focus, Two-Weapon Defense, Greater Weapon Specialization, Greater Two-Weapon Fighting."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Focus (rapier), Rapid Reload (pistol); melee shooter, two-weapon finesse"
+    },
+    {
+     "lvl": 3,
+     "text": "Point-Blank Shot; quick clear, precise strike"
+    },
+    {
+     "lvl": 4,
+     "text": "Weapon Specialization (rapier) (B)"
+    },
+    {
+     "lvl": 5,
+     "text": "Precise Shot; weapon training +1"
+    },
+    {
+     "lvl": 7,
+     "text": "Improved Two-Weapon Fighting; gun feint"
+    },
+    {
+     "lvl": 8,
+     "text": "Greater Weapon Focus (rapier) (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 11,
+     "text": "Two-Weapon Defense; lightning reload, evasive"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Specialization (rapier) (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Greater Two-Weapon Fighting"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 16,
+     "text": "Staggering Critical (B)"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 19,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 20,
+     "text": "Blinding Critical (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Alchemical cartridges",
+     "why": "faster reloads"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "both weapons"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "No Dex to damage: the Grace feats stop working with a gun in the other hand.",
+    "Firearm rules (touch attacks, misfires) are only partly in the reference files: see the Gunslinger tome."
+   ],
+   "eitr": "Exotic Weapon Proficiency is gone and Weapon Focus covers light blades. Greater Two-Weapon Fighting absorbs Improved Two-Weapon Fighting: take it at 7th instead.",
+   "ask_your_gm": [],
+   "page": 41,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "name": "The Arrow Champion",
+   "rating": 3,
+   "pitch": "A bow at range and a rapier up close, switching as a swift action. Precise aim adds a quarter of your level to arrows within 30 feet, and the stab deeds work through your bow.",
+   "online": "1st (retaliation); strong at 3rd (precise aim, swift switch) and 5th (weapon versatility).",
+   "round": "Round 1: shoot from 30 ft. or closer. Round 2+: full attack with the bow (Rapid Shot, Manyshot); when a foe closes, swift switch to the rapier and use full precise strike. Retaliation (1 panache) answers any hit with an attack of opportunity, melee or bow.",
+   "tags": [
+    "ranged",
+    "bow",
+    "melee"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 12, Dex 19 (17 + 2), Con 14, Int 10, Wis 10, Cha 14. Str 12 for a +1 composite bow."
+    },
+    {
+     "what": "Archetype",
+     "text": "Arrow Champion: panache from bow kills, retaliation in place of parry and riposte, precise aim (bows get only 1/4 level, never doubled), swift switch in place of initiative, archer's feint, weapon versatility in place of weapon training (no Improved Critical)."
+    },
+    {
+     "what": "Weapon",
+     "text": "Composite Longbow and a Rapier."
+    },
+    {
+     "what": "Feats",
+     "text": "Point-Blank Shot, Precise Shot, Rapid Shot, Quick Draw, Weapon Focus, Deadly Aim, Manyshot, Clustered Shots, Improved Precise Shot, Weapon Specialization, Snap Shot, Greater Weapon Focus, Pinpoint Targeting."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Point-Blank Shot, Precise Shot; retaliation, derring-do, dodging panache"
+    },
+    {
+     "lvl": 3,
+     "text": "Rapid Shot; precise aim, swift switch"
+    },
+    {
+     "lvl": 4,
+     "text": "Quick Draw (B)"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Focus (composite longbow); weapon versatility"
+    },
+    {
+     "lvl": 7,
+     "text": "Deadly Aim; archer's feint"
+    },
+    {
+     "lvl": 8,
+     "text": "Manyshot (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Clustered Shots"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Precise Shot; evasive"
+    },
+    {
+     "lvl": 12,
+     "text": "Weapon Specialization (composite longbow) (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 15,
+     "text": "Snap Shot"
+    },
+    {
+     "lvl": 16,
+     "text": "Greater Weapon Focus (composite longbow) (B)"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Snap Shot"
+    },
+    {
+     "lvl": 19,
+     "text": "Pinpoint Targeting"
+    },
+    {
+     "lvl": 20,
+     "text": "Greater Weapon Specialization (composite longbow) (B); versatile weapon mastery"
+    }
+   ],
+   "items": [
+    {
+     "item": "Adaptive composite longbow",
+     "why": "Str to damage"
+    },
+    {
+     "item": "Efficient Quiver",
+     "why": "special arrows"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Bow damage is low: 1/4 level, not doubled. You are a swashbuckler who also shoots, not an archer.",
+    "Feats split between two weapons; no free Improved Critical."
+   ],
+   "eitr": "Take Precise Shot first. Deadly Aim is gone (Risky Strike works with bows), which frees the 7th-level feat.",
+   "ask_your_gm": [],
+   "page": 42,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "name": "The Inspired Duelist",
+   "rating": 3,
+   "pitch": "Inspired Blade 6, then ten levels of Duelist: Int to AC on top of Dex and nimble, a duelist's parry and riposte, and a second precise strike if your GM lets them stack.",
+   "online": "Duelist 1 (character level 7: canny defense and precise strike); strong at Duelist 4 (Combat Reflexes free) and 5 (riposte).",
+   "round": "As the Inspired Blade. On a full attack, give up one attack to parry later (duelist parry), on top of opportune parry and riposte with panache. Canny defense adds Int to AC (up to your duelist level) in light armor without a shield.",
+   "tags": [
+    "multiclass",
+    "prestige",
+    "Int",
+    "defense"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 19 (17 + 2), Con 12 (14 – 2), Int 16 (14 + 2), Wis 9, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Swashbuckler (Inspired Blade) 6 / Duelist 10 / Swashbuckler 4. Duelist needs BAB +6, Acrobatics and Perform 2 ranks, Dodge, Mobility and Weapon Finesse (inspired finesse counts)."
+    },
+    {
+     "what": "Weapon",
+     "text": "Rapier; no buckler (it is a shield for canny defense)."
+    },
+    {
+     "what": "Feats",
+     "text": "Fencing Grace, Dodge, Weapon Specialization, Mobility, Extra Panache, Critical Focus, Iron Will, Spring Attack, Staggering Critical, Greater Weapon Focus."
+    }
+   ],
+   "multiclass": "Swashbuckler (Inspired Blade) 6 / Duelist 10 / Swashbuckler 4.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Swashbuckler 1: Fencing Grace; Weapon Focus (archetype)"
+    },
+    {
+     "lvl": 3,
+     "text": "Swashbuckler 3: Dodge; precise strike"
+    },
+    {
+     "lvl": 4,
+     "text": "Swashbuckler 4: Weapon Specialization (rapier) (B)"
+    },
+    {
+     "lvl": 5,
+     "text": "Swashbuckler 5: Mobility; rapier training"
+    },
+    {
+     "lvl": 7,
+     "text": "Duelist 1: Extra Panache; canny defense, precise strike"
+    },
+    {
+     "lvl": 9,
+     "text": "Duelist 3: Critical Focus"
+    },
+    {
+     "lvl": 10,
+     "text": "Duelist 4: Combat Reflexes (free)"
+    },
+    {
+     "lvl": 11,
+     "text": "Duelist 5: Iron Will; riposte"
+    },
+    {
+     "lvl": 13,
+     "text": "Duelist 7: Spring Attack"
+    },
+    {
+     "lvl": 15,
+     "text": "Duelist 9: Staggering Critical"
+    },
+    {
+     "lvl": 16,
+     "text": "Duelist 10: crippling critical"
+    },
+    {
+     "lvl": 17,
+     "text": "Swashbuckler 7: Improved Iron Will"
+    },
+    {
+     "lvl": 18,
+     "text": "Swashbuckler 8: Greater Weapon Focus (rapier) (B)"
+    },
+    {
+     "lvl": 19,
+     "text": "Swashbuckler 9: Toughness"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Mental Prowess",
+     "why": "Int and Cha"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack and AC"
+    },
+    {
+     "item": "Mithral chain shirt",
+     "why": "light armor"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "No evasive, no 11th-level deeds, and swashbuckler precise strike stops at +10. Whether the duelist's precise strike stacks decides whether this path is good.",
+    "Rapier training stops at +2/+3."
+   ],
+   "eitr": "Dodge includes Mobility, so the Duelist requirement is met a feat earlier (ASK YOUR GM). Weapon Finesse is gone; inspired finesse counts for it.",
+   "ask_your_gm": [
+    12,
+    5
+   ],
+   "page": 43,
+   "classes": [
+    [
+     "Swashbuckler",
+     10
+    ],
+    [
+     "Duelist",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "name": "The Feinting Fencer",
+   "rating": 3,
+   "pitch": "Make foes lose their guard for the whole party: Cha counts for Combat Expertise, Improved Feint makes feinting a move action, and Greater Feint denies a foe its Dex bonus against everyone's melee attacks.",
+   "online": "5th (Improved Feint); strong at 9th (Greater Feint).",
+   "round": "Round 1: close in. Round 2+: feint as a move action, then attack; with Greater Feint the foe loses its Dex bonus against all melee attacks until your next turn, so the party rogue gets sneak attack.",
+   "tags": [
+    "melee",
+    "feint",
+    "support"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 19 (17 + 2), Con 14, Int 10, Wis 12, Cha 14. Cha counts as Int 13 for the feint feats."
+    },
+    {
+     "what": "Archetype",
+     "text": "None. The Hidden South Lands Bravo adds a swift-action feint at 7th."
+    },
+    {
+     "what": "Weapon",
+     "text": "Rapier with Fencing Grace."
+    },
+    {
+     "what": "Feats",
+     "text": "Weapon Focus, Fencing Grace, Combat Expertise, Weapon Specialization, Improved Feint, Combat Reflexes, Greater Weapon Focus, Greater Feint, Extra Panache, Greater Weapon Specialization, Critical Focus, Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Focus (rapier), Fencing Grace; opportune parry and riposte, derring-do, dodging panache"
+    },
+    {
+     "lvl": 3,
+     "text": "Combat Expertise; precise strike, menacing swordplay, swashbuckler initiative, kip-up; nimble +1"
+    },
+    {
+     "lvl": 4,
+     "text": "Weapon Specialization (rapier) (B)"
+    },
+    {
+     "lvl": 5,
+     "text": "Improved Feint; weapon training +1"
+    },
+    {
+     "lvl": 7,
+     "text": "Combat Reflexes; superior feint"
+    },
+    {
+     "lvl": 8,
+     "text": "Greater Weapon Focus (rapier) (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Greater Feint"
+    },
+    {
+     "lvl": 11,
+     "text": "Extra Panache; evasive"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Specialization (rapier) (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 16,
+     "text": "Staggering Critical (B)"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 19,
+     "text": "Extra Panache; stunning stab"
+    },
+    {
+     "lvl": 20,
+     "text": "Blinding Critical (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Dueling rapier",
+     "why": "+2 on feints"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "Bluff and panache"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "A feint costs your move action, so you can't full attack in the same round. Use it when you would only get one attack anyway.",
+    "Foes that can't be feinted (mindless, Int 0) shrug it off."
+   ],
+   "eitr": "Combat Expertise and Improved Feint merge into Deft Maneuvers (Dex 13, feint as a move action); Greater Feint needs Deft Maneuvers and BAB +6. You save two feats (Ask Your GM #5).",
+   "ask_your_gm": [
+    5
+   ],
+   "page": 44,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 15,
+   "name": "The Noble Fencer",
+   "rating": 3,
+   "pitch": "A courtier who duels with words as well as steel: 1 panache adds an exploding d6 to Bluff, Diplomacy, Intimidate or Sense Motive, and the same rapier work as any swashbuckler when talk fails.",
+   "online": "1st (social panache); strong at 7th (incredible aspirations: 5s explode too) and 11th (can't be demoralized).",
+   "round": "Out of combat: spend panache on the social check that matters, after the roll and before the result. Before a verbal duel, up to 4 panache buys edges. In combat: play as the Rapier Duelist, with Enrage Opponent to draw a foe off a weak ally.",
+   "tags": [
+    "face",
+    "social",
+    "Cha"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Kitsune (+2 Dex, +2 Cha). Favored class: +1/4 panache."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8 (10 – 2), Dex 19 (17 + 2), Con 14, Int 10, Wis 12, Cha 16 (14 + 2)."
+    },
+    {
+     "what": "Archetype",
+     "text": "Noble Fencer: social panache in place of dodging panache, incredible aspirations in place of superior feint, unshakable presence in place of subtle blade, and aristocratic discipline (+1 Will against mind effects, rising) in place of charmed life."
+    },
+    {
+     "what": "Weapon",
+     "text": "Rapier and a Buckler."
+    },
+    {
+     "what": "Feats",
+     "text": "Weapon Focus, Fencing Grace, Weapon Specialization, Persuasive, Enrage Opponent, Greater Weapon Focus, Extra Panache, Critical Focus, Greater Weapon Specialization, Iron Will, Skill Focus."
+    },
+    {
+     "what": "Skills",
+     "text": "Bluff, Diplomacy, Intimidate, Sense Motive, Acrobatics, Perception."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Focus (rapier); social panache, derring-do, opportune parry and riposte"
+    },
+    {
+     "lvl": 2,
+     "text": "aristocratic discipline +1"
+    },
+    {
+     "lvl": 3,
+     "text": "Fencing Grace; precise strike, menacing swordplay, swashbuckler initiative, kip-up; nimble +1"
+    },
+    {
+     "lvl": 4,
+     "text": "Weapon Specialization (rapier) (B)"
+    },
+    {
+     "lvl": 5,
+     "text": "Persuasive; weapon training +1"
+    },
+    {
+     "lvl": 7,
+     "text": "Enrage Opponent; incredible aspirations"
+    },
+    {
+     "lvl": 8,
+     "text": "Greater Weapon Focus (rapier) (B)"
+    },
+    {
+     "lvl": 9,
+     "text": "Extra Panache"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; unshakable presence, evasive"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Specialization (rapier) (B)"
+    },
+    {
+     "lvl": 13,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 15,
+     "text": "Skill Focus (Diplomacy)"
+    },
+    {
+     "lvl": 16,
+     "text": "Staggering Critical (B)"
+    },
+    {
+     "lvl": 17,
+     "text": "Extra Panache"
+    },
+    {
+     "lvl": 19,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 20,
+     "text": "Blinding Critical (B)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "panache and every social skill"
+    },
+    {
+     "item": "Plume of Panache",
+     "why": "a free social die"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "no charmed life, so saves from items"
+    }
+   ],
+   "weak_points": [
+    "No charmed life: Fortitude is weak and only mind-affecting Will saves get the discipline bonus.",
+    "Social panache spends the points you need for parries. Rest between talks and fights if you can."
+   ],
+   "eitr": "Weapon Focus covers light blades. Social feats are untouched.",
+   "ask_your_gm": [
+    3
+   ],
+   "page": 45,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Hit points",
+   "text": "RAW hit points are rolled. The samples show the average rounded down (RAW) and the Gambit HOUSE RULE value (average rounded up after 1st). Confirm which your table uses.",
+   "entries": [],
+   "page": 51
+  },
+  {
+   "n": 2,
+   "title": "Crafting time and discounts",
+   "text": "The level-12 standard ignores crafting time. In a normal campaign crafting takes 1 day per 1,000 gp of price; agree how much downtime you get and whether crafted items cost half price.",
+   "entries": [],
+   "page": 51
+  },
+  {
+   "n": 3,
+   "title": "Uncommon races",
+   "text": "Kitsune, vishkanya, tengu, grippli, ratfolk, catfolk, fetchling and other races printed in bestiaries or regional books need GM approval at many tables, and so do archetypes locked to them (the Courser is a tengu archetype).",
+   "entries": [
+    "Kitsune",
+    "Vishkanya",
+    "Tengu",
+    "Grippli",
+    "Ratfolk",
+    "Courser",
+    "The Whirling Dervish",
+    "The Rooftop Courser",
+    "The Noble Fencer"
+   ],
+   "page": 51
+  },
+  {
+   "n": 4,
+   "title": "Leadership",
+   "text": "Leadership (from The Boss capstone) is banned or limited at many tables. Ask first.",
+   "entries": [
+    "The Boss"
+   ],
+   "page": 51
+  },
+  {
+   "n": 5,
+   "title": "The Elephant in the Room and the Grace feats",
+   "text": "EitR removes Weapon Finesse and Combat Expertise, but Fencing Grace, Slashing Grace, Dervish Dance, Starry Grace and the feint and dirty trick feats still name them. A swashbuckler already counts as having Weapon Finesse (swashbuckler finesse), so the Grace feats stay open, but agree how each of the others works before you pick it.",
+   "entries": [
+    "Fencing Grace",
+    "Slashing Grace",
+    "Dervish Dance",
+    "Dastardly Trick",
+    "Canny Tumble",
+    "The Underfoot Mouser",
+    "The Inspired Duelist",
+    "The Feinting Fencer"
+   ],
+   "page": 51
+  },
+  {
+   "n": 6,
+   "title": "Unchained stamina",
+   "text": "Combat Stamina and its combat tricks are an optional Unchained system. The Gambit uses Unchained (R0004), but confirm that stamina is part of it.",
+   "entries": [
+    "Combat Stamina"
+   ],
+   "page": 51
+  },
+  {
+   "n": 7,
+   "title": "Adventure Path and regional archetypes",
+   "text": "The Azatariel, Hidden Name 94 Swashbuckler, Hidden South Lands Bravo and Shackles Corsair are printed in regional books or Adventure Paths and tied to a place or faith. Ask whether they fit the campaign.",
+   "entries": [
+    "Hidden South Lands Bravo",
+    "Azatariel",
+    "Hidden Name 94 Swashbuckler",
+    "Shackles Corsair",
+    "Hidden Dueling School Swordlord",
+    "Hidden Republic Agent",
+    "Hidden Middle Sea Pirate",
+    "The Hidden South Lands Bravo"
+   ],
+   "page": 51
+  },
+  {
+   "n": 8,
+   "title": "Renowned deeds and archetypes",
+   "text": "The renowned deeds of Chronicle of Legends each replace a named deed plus one more of the same level. Which second deed you give up, and whether an archetype that changed the named deed can still take one, is a ruling.",
+   "entries": [
+    "Hilt Hammer",
+    "Dodging Dance",
+    "Vengeful Heart",
+    "Vengeful Soul"
+   ],
+   "page": 51
+  },
+  {
+   "n": 9,
+   "title": "How a swashbuckler gains a dare",
+   "text": "The four dares in the reference files give their effects and say they work for grit and panache users, but the text that says how a character gains one is not there. Agree with your GM how and when you can take a dare.",
+   "entries": [
+    "Desperate Evasion",
+    "Frantically Nimble",
+    "Run Like Hell",
+    "Out for Blood"
+   ],
+   "page": 51
+  },
+  {
+   "n": 10,
+   "title": "Starry Grace and thrown starknives",
+   "text": "Starry Grace does not say whether it works on thrown attacks, and the Slashing Grace FAQ makes that feat melee only. Agree it before you build a starknife thrower around it.",
+   "entries": [
+    "Starry Grace",
+    "The Flying Blade"
+   ],
+   "page": 51
+  },
+  {
+   "n": 11,
+   "title": "Weapons with more than one damage type",
+   "text": "A dagger deals piercing or slashing damage, a morningstar bludgeoning and piercing. The reference files do not say whether such a weapon counts as a piercing weapon for panache, precise strike and swashbuckler weapon training. Most tables allow it; confirm before you build around one.",
+   "entries": [],
+   "page": 51
+  },
+  {
+   "n": 12,
+   "title": "Two kinds of precise strike",
+   "text": "The Duelist prestige class has its own precise strike (+duelist level). The reference files do not say whether it stacks with the swashbuckler deed of the same name. Agree it before you plan a swashbuckler-duelist.",
+   "entries": [
+    "Duelist",
+    "The Inspired Duelist"
+   ],
+   "page": 51
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 49,
+  "depends_page": 49,
+  "depends_on_eitr": {
+   "Fencing Grace": "Rating 5 under The Elephant in the Room: Its Weapon Finesse prerequisite is removed by EitR, and a rapier is an agile weapon anyone uses with Dex. ASK YOUR GM.",
+   "Slashing Grace": "Rating 5 under The Elephant in the Room: Its Weapon Finesse prerequisite is removed. ASK YOUR GM.",
+   "Weapon Focus": "Rating 5 under The Elephant in the Room: Covers a whole weapon group (light blades: rapier, dagger, short sword, starknife).",
+   "Weapon Specialization": "Rating 4 under The Elephant in the Room: Covers a weapon group.",
+   "Dervish Dance": "Rating 4 under The Elephant in the Room: Weapon Finesse prerequisite removed. ASK YOUR GM.",
+   "Starry Grace": "Rating 3 under The Elephant in the Room: Weapon Finesse prerequisite removed. ASK YOUR GM.",
+   "Greater Weapon Focus": "Rating 3 under The Elephant in the Room: Covers a weapon group.",
+   "Greater Weapon Specialization": "Rating 3 under The Elephant in the Room: Covers a weapon group.",
+   "Piranha Strike": "Rating 1 under The Elephant in the Room: Redundant: Risky Strike gives the same trade to everyone.",
+   "Exotic Weapon Proficiency": "Rating 2 under The Elephant in the Room: Removed. Weapon Proficiency gives a whole fighter weapon group.",
+   "Dastardly Trick": "Rating 2 under The Elephant in the Room: Combat Expertise is removed. ASK YOUR GM.",
+   "Combat Reflexes": "Rating 5 under The Elephant in the Room: Unchanged.",
+   "Dodge": "Rating 5 under The Elephant in the Room: Also gives Mobility's +4 against attacks of opportunity from movement.",
+   "Mobility": "Removed under The Elephant in the Room: Merged into Dodge.",
+   "Spring Attack": "Rating 3 under The Elephant in the Room: Needs only Dex 13, Dodge and BAB +4.",
+   "Wind Stance": "Rating 3 under The Elephant in the Room: Needs Dex 15, Dodge and BAB +6.",
+   "Lightning Stance": "Rating 3 under The Elephant in the Room: Needs Dex 17, Wind Stance and BAB +11.",
+   "Canny Tumble": "Rating 3 under The Elephant in the Room: Mobility is merged into Dodge. ASK YOUR GM.",
+   "Critical Focus": "Rating 4 under The Elephant in the Room: Unchanged.",
+   "Combat Expertise": "Removed under The Elephant in the Room: Defensive Stance gives the same trade free.",
+   "Improved Feint": "Rating 3 under The Elephant in the Room: Merged into Deft Maneuvers (Dex 13), which also gives +2 trip and disarm.",
+   "Greater Feint": "Rating 3 under The Elephant in the Room: Needs Deft Maneuvers, Dex 13 and BAB +6.",
+   "Point-Blank Shot": "Rating 3 under The Elephant in the Room: Needs Precise Shot first.",
+   "Precise Shot": "Rating 4 under The Elephant in the Room: No prerequisite.",
+   "Deadly Aim": "Removed under The Elephant in the Room: Risky Strike covers it."
+  },
+  "dependent_keys": [
+   "feat:Fencing Grace",
+   "feat:Slashing Grace",
+   "feat:Weapon Focus",
+   "feat:Weapon Specialization",
+   "feat:Dervish Dance",
+   "feat:Starry Grace",
+   "feat:Greater Weapon Focus",
+   "feat:Greater Weapon Specialization",
+   "feat:Piranha Strike",
+   "feat:Exotic Weapon Proficiency",
+   "feat:Dastardly Trick",
+   "feat:Combat Reflexes",
+   "feat:Dodge",
+   "feat:Mobility",
+   "feat:Spring Attack",
+   "feat:Wind Stance",
+   "feat:Lightning Stance",
+   "feat:Canny Tumble",
+   "feat:Critical Focus",
+   "feat:Combat Expertise",
+   "feat:Improved Feint",
+   "feat:Greater Feint",
+   "feat:Point-Blank Shot",
+   "feat:Precise Shot",
+   "feat:Deadly Aim"
+  ],
+  "dependent": [
+   "feat:Fencing Grace",
+   "feat:Slashing Grace",
+   "feat:Weapon Focus",
+   "feat:Weapon Specialization",
+   "feat:Dervish Dance",
+   "feat:Starry Grace",
+   "feat:Greater Weapon Focus",
+   "feat:Greater Weapon Specialization",
+   "feat:Piranha Strike",
+   "feat:Exotic Weapon Proficiency",
+   "feat:Dastardly Trick",
+   "feat:Combat Reflexes",
+   "feat:Dodge",
+   "feat:Mobility",
+   "feat:Spring Attack",
+   "feat:Wind Stance",
+   "feat:Lightning Stance",
+   "feat:Canny Tumble",
+   "feat:Critical Focus",
+   "feat:Combat Expertise",
+   "feat:Improved Feint",
+   "feat:Greater Feint",
+   "feat:Point-Blank Shot",
+   "feat:Precise Shot",
+   "feat:Deadly Aim",
+   "Build path: The Rapier Duelist",
+   "Build path: The Inspired Blade",
+   "Build path: The Whirling Dervish",
+   "Build path: The Masked Avenger",
+   "Build path: The Flying Blade",
+   "Build path: The Rooftop Courser",
+   "Build path: The Hidden South Lands Bravo",
+   "Build path: The Parrying Guardian",
+   "Build path: The Guiding Blade Captain",
+   "Build path: The Underfoot Mouser",
+   "Build path: The Picaroon Pistolero",
+   "Build path: The Arrow Champion",
+   "Build path: The Inspired Duelist",
+   "Build path: The Feinting Fencer",
+   "Build path: The Noble Fencer"
+  ],
+  "not_dependent": [
+   "Class features and capstones",
+   "Panache, deeds and dares",
+   "Archetypes",
+   "Races and traits",
+   "Prestige classes",
+   "Gear"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 49,
+  "depends_page": 49,
+  "depends_on_eitr": {
+   "Fencing Grace": "Rating 5 under The Elephant in the Room: Its Weapon Finesse prerequisite is removed by EitR, and a rapier is an agile weapon anyone uses with Dex. ASK YOUR GM.",
+   "Slashing Grace": "Rating 5 under The Elephant in the Room: Its Weapon Finesse prerequisite is removed. ASK YOUR GM.",
+   "Weapon Focus": "Rating 5 under The Elephant in the Room: Covers a whole weapon group (light blades: rapier, dagger, short sword, starknife).",
+   "Weapon Specialization": "Rating 4 under The Elephant in the Room: Covers a weapon group.",
+   "Dervish Dance": "Rating 4 under The Elephant in the Room: Weapon Finesse prerequisite removed. ASK YOUR GM.",
+   "Starry Grace": "Rating 3 under The Elephant in the Room: Weapon Finesse prerequisite removed. ASK YOUR GM.",
+   "Greater Weapon Focus": "Rating 3 under The Elephant in the Room: Covers a weapon group.",
+   "Greater Weapon Specialization": "Rating 3 under The Elephant in the Room: Covers a weapon group.",
+   "Piranha Strike": "Rating 1 under The Elephant in the Room: Redundant: Risky Strike gives the same trade to everyone.",
+   "Exotic Weapon Proficiency": "Rating 2 under The Elephant in the Room: Removed. Weapon Proficiency gives a whole fighter weapon group.",
+   "Dastardly Trick": "Rating 2 under The Elephant in the Room: Combat Expertise is removed. ASK YOUR GM.",
+   "Combat Reflexes": "Rating 5 under The Elephant in the Room: Unchanged.",
+   "Dodge": "Rating 5 under The Elephant in the Room: Also gives Mobility's +4 against attacks of opportunity from movement.",
+   "Mobility": "Removed under The Elephant in the Room: Merged into Dodge.",
+   "Spring Attack": "Rating 3 under The Elephant in the Room: Needs only Dex 13, Dodge and BAB +4.",
+   "Wind Stance": "Rating 3 under The Elephant in the Room: Needs Dex 15, Dodge and BAB +6.",
+   "Lightning Stance": "Rating 3 under The Elephant in the Room: Needs Dex 17, Wind Stance and BAB +11.",
+   "Canny Tumble": "Rating 3 under The Elephant in the Room: Mobility is merged into Dodge. ASK YOUR GM.",
+   "Critical Focus": "Rating 4 under The Elephant in the Room: Unchanged.",
+   "Combat Expertise": "Removed under The Elephant in the Room: Defensive Stance gives the same trade free.",
+   "Improved Feint": "Rating 3 under The Elephant in the Room: Merged into Deft Maneuvers (Dex 13), which also gives +2 trip and disarm.",
+   "Greater Feint": "Rating 3 under The Elephant in the Room: Needs Deft Maneuvers, Dex 13 and BAB +6.",
+   "Point-Blank Shot": "Rating 3 under The Elephant in the Room: Needs Precise Shot first.",
+   "Precise Shot": "Rating 4 under The Elephant in the Room: No prerequisite.",
+   "Deadly Aim": "Removed under The Elephant in the Room: Risky Strike covers it."
+  },
+  "dependent_keys": [
+   "feat:Fencing Grace",
+   "feat:Slashing Grace",
+   "feat:Weapon Focus",
+   "feat:Weapon Specialization",
+   "feat:Dervish Dance",
+   "feat:Starry Grace",
+   "feat:Greater Weapon Focus",
+   "feat:Greater Weapon Specialization",
+   "feat:Piranha Strike",
+   "feat:Exotic Weapon Proficiency",
+   "feat:Dastardly Trick",
+   "feat:Combat Reflexes",
+   "feat:Dodge",
+   "feat:Mobility",
+   "feat:Spring Attack",
+   "feat:Wind Stance",
+   "feat:Lightning Stance",
+   "feat:Canny Tumble",
+   "feat:Critical Focus",
+   "feat:Combat Expertise",
+   "feat:Improved Feint",
+   "feat:Greater Feint",
+   "feat:Point-Blank Shot",
+   "feat:Precise Shot",
+   "feat:Deadly Aim"
+  ],
+  "dependent": [
+   "feat:Fencing Grace",
+   "feat:Slashing Grace",
+   "feat:Weapon Focus",
+   "feat:Weapon Specialization",
+   "feat:Dervish Dance",
+   "feat:Starry Grace",
+   "feat:Greater Weapon Focus",
+   "feat:Greater Weapon Specialization",
+   "feat:Piranha Strike",
+   "feat:Exotic Weapon Proficiency",
+   "feat:Dastardly Trick",
+   "feat:Combat Reflexes",
+   "feat:Dodge",
+   "feat:Mobility",
+   "feat:Spring Attack",
+   "feat:Wind Stance",
+   "feat:Lightning Stance",
+   "feat:Canny Tumble",
+   "feat:Critical Focus",
+   "feat:Combat Expertise",
+   "feat:Improved Feint",
+   "feat:Greater Feint",
+   "feat:Point-Blank Shot",
+   "feat:Precise Shot",
+   "feat:Deadly Aim",
+   "Build path: The Rapier Duelist",
+   "Build path: The Inspired Blade",
+   "Build path: The Whirling Dervish",
+   "Build path: The Masked Avenger",
+   "Build path: The Flying Blade",
+   "Build path: The Rooftop Courser",
+   "Build path: The Hidden South Lands Bravo",
+   "Build path: The Parrying Guardian",
+   "Build path: The Guiding Blade Captain",
+   "Build path: The Underfoot Mouser",
+   "Build path: The Picaroon Pistolero",
+   "Build path: The Arrow Champion",
+   "Build path: The Inspired Duelist",
+   "Build path: The Feinting Fencer",
+   "Build path: The Noble Fencer"
+  ],
+  "not_dependent": [
+   "Class features and capstones",
+   "Panache, deeds and dares",
+   "Archetypes",
+   "Races and traits",
+   "Prestige classes",
+   "Gear"
+  ]
+ },
+ "meta": {
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/swashbuckler/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "MathFinder 1e Swashbuckler Guide v1.1.pdf (v1.2 corrects which creatures are immune to precision damage and critical hits; v1.1 credited the Chronicle of Legends capstones)"
+ }
+}

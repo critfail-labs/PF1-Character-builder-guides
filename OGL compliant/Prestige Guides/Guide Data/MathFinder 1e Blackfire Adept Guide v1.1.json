@@ -1,0 +1,338 @@
+{
+ "guide": "MathFinder 1e Blackfire Adept Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Blackfire Adept Guide (MF1)",
+ "classes": [
+  "Blackfire Adept"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Sacred Summons": {
+   "rating": 4,
+   "note": "Bonus feat at 1st, as if you had an evil aura: summon monster cast as a standard action instead of a full round, only when every alignment subtype of the summons matches your aura: with an evil aura alone, that means evil-only creatures such as daemons, not demons or devils.",
+   "page": 2,
+   "db": "Sacred Summons",
+   "ref": "classes/prestige.md:971-1037",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Blackfire%20Adept"
+  },
+  "feature:Blackfire Taint": {
+   "rating": 4,
+   "note": "At 2nd, a standard action on a foe within 30 feet: +1 on your attacks and caster level checks against it, and -1 on its saves against you (-2 against conjuration), rising to +3/-3 (-4) at 10th; lasts your level in rounds (1 round on a Will save).",
+   "page": 2,
+   "db": "Blackfire Taint (Su)",
+   "ref": "classes/prestige.md:971-1037",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Blackfire%20Adept"
+  },
+  "feature:Blackfire Pact": {
+   "rating": 4,
+   "note": "At 3rd, 6th and 9th, choose an evil outsider subtype: +1 profane on saves, caster level checks and Cha checks against them, and 2 more HD when calling them with planar ally or binding, with temporary hit points and better resistance to banishment.",
+   "page": 2,
+   "db": "Blackfire Pact (Su)",
+   "ref": "classes/prestige.md:971-1037",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Blackfire%20Adept"
+  },
+  "feature:Breaching": {
+   "rating": 4,
+   "note": "At 5th, a swift action and a spell slot of the ward's level negate magic circles, forbiddance or dimensional lock that block your pact summons; at 10th, even antimagic fields and prismatic spheres.",
+   "page": 2,
+   "db": "Breaching (Su)",
+   "ref": "classes/prestige.md:971-1037",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Blackfire%20Adept"
+  },
+  "feature:Blackfire Eruption": {
+   "rating": 3,
+   "note": "At 4th, sacrifice a 4th-level or higher slot for unholy blight with +1d8 maximum damage per level above 4th (2d6 against good outsiders); it ignores hardness and disintegrates what it kills.",
+   "page": 2,
+   "db": "Blackfire Eruption (Sp)",
+   "ref": "classes/prestige.md:971-1037",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Blackfire%20Adept"
+  },
+  "feature:Riftward Breaching": {
+   "rating": 3,
+   "note": "At 10th, an immediate-action eruption on creatures that appear by conjuration within 30 feet; those who fail are sent to an evil Outer Plane.",
+   "page": 2,
+   "db": "Riftward Breaching (Su)",
+   "ref": "classes/prestige.md:971-1037",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Blackfire%20Adept"
+  },
+  "feature:Accursed Sympathy": {
+   "rating": 3,
+   "note": "At 8th, add your level to damage against a tainted target (swift action), and gain temporary hit points when it dies.",
+   "page": 2,
+   "db": "Accursed Sympathy (Su)",
+   "ref": "classes/prestige.md:971-1037",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Blackfire%20Adept"
+  },
+  "feeder:Wizard": {
+   "rating": 4,
+   "note": "Conjurers get the most from taint and pacts; enters at 6th.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Cleric": {
+   "rating": 3,
+   "note": "Summon monster III at 5th and Knowledge (planes) as a class skill; domains and channel stall.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Sorcerer": {
+   "rating": 3,
+   "note": "Enters at 7th; summon monster spells cost spells known.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  },
+  "feeder:Summoner (Unchained)": {
+   "rating": 2,
+   "note": "Its summon monster spell-like ability qualifies: summon monster III at 5th, so it enters at 6th. The eidolon stalls.",
+   "page": 2,
+   "db": "Summoner (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Summoner%20%28Unchained%29"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Fiend-caller",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Blackfire Adept",
+     10
+    ]
+   ],
+   "summary": "A human conjurer wizard 5 who enters at 6th, summons daemons quickly, binds fiends with pacts, and finishes as a wizard."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Fiend-caller",
+   "rating": 3,
+   "pitch": "A human conjurer wizard 5 who enters at 6th, summons daemons quickly, binds fiends with pacts, and finishes as a wizard.",
+   "online": "Online at 6th (Sacred Summons); taint at 7th; first pact at 8th; breaching at 10th; riftward breaching at 15th.",
+   "round": "Summon as a standard action; taint the main foe; then a conjuration save-or-suck spell against its lowered saves.",
+   "tags": [
+    "casting",
+    "summoning"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 19 (17 + 2), Wis 12, Cha 12."
+    },
+    {
+     "what": "Classes",
+     "text": "Wizard 5, Blackfire Adept 10, wizard 5."
+    },
+    {
+     "what": "School",
+     "text": "Conjuration specialist; Abyssal and Infernal as bonus languages."
+    }
+   ],
+   "multiclass": "Wizard to 5, all ten adept levels, then wizard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Wizard 1: Spell Focus (conjuration), Augment Summoning (human), Scribe Scroll (bonus)."
+    },
+    {
+     "lvl": 3,
+     "text": "Wizard 3: Superior Summoning."
+    },
+    {
+     "lvl": 5,
+     "text": "Wizard 5: Improved Initiative, Extend Spell (bonus). Summon monster III."
+    },
+    {
+     "lvl": 6,
+     "text": "Blackfire Adept 1: Sacred Summons (bonus)."
+    },
+    {
+     "lvl": 7,
+     "text": "Blackfire Adept 2: Greater Spell Focus (conjuration). Blackfire taint."
+    },
+    {
+     "lvl": 9,
+     "text": "Blackfire Adept 4: Toughness. Blackfire eruption."
+    },
+    {
+     "lvl": 11,
+     "text": "Blackfire Adept 6: Spell Penetration."
+    },
+    {
+     "lvl": 13,
+     "text": "Blackfire Adept 8: Quicken Spell."
+    },
+    {
+     "lvl": 15,
+     "text": "Blackfire Adept 10: Greater Spell Penetration. Riftward breaching."
+    },
+    {
+     "lvl": 17,
+     "text": "Wizard 7: Iron Will."
+    },
+    {
+     "lvl": 19,
+     "text": "Wizard 9: Maximize Spell."
+    },
+    {
+     "lvl": 20,
+     "text": "Wizard 10: Empower Spell (bonus). Caster level 17; 9th-level arcane spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Spell DCs, and more bonus languages."
+    },
+    {
+     "item": "Magic circle components and a binding diagram",
+     "why": "For planar binding with your pacts."
+    },
+    {
+     "item": "Pearls of power",
+     "why": "Breaching and eruption spend spell slots."
+    }
+   ],
+   "weak_points": [
+    "Three caster levels lost: 9th-level spells only at 20th.",
+    "Calling fiends has story costs in most campaigns.",
+    "Breaching legion's extra summons are not yours to command."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Blackfire Adept",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Calling fiends",
+   "text": "The class is built around summoning and binding evil outsiders. Agree with your GM and the party how much of that the campaign allows, and what it costs in story.",
+   "entries": [
+    "Fiend-caller"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Sacred Summons without an aura",
+   "text": "You get Sacred Summons \"as if she had an evil aura\". The feat needs the summons' alignment subtypes to match your aura exactly, so an evil aura alone covers evil-only creatures (daemons), not chaotic or lawful evil ones (demons, devils). Agree whether your GM reads it that strictly, since the class is built around demons and devils.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Wizard 5": 6,
+    "Cleric 5": 6,
+    "Sorcerer 6": 7
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_blackfire_adept/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

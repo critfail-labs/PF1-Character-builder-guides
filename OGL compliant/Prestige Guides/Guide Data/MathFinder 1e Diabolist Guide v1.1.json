@@ -1,0 +1,410 @@
+{
+ "guide": "MathFinder 1e Diabolist Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Diabolist Guide (MF1)",
+ "classes": [
+  "Diabolist"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 3,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Imp Familiar": {
+   "rating": 4,
+   "note": "An imp familiar, as arcane bond with Improved Familiar; levels stack with other familiar classes. More at-will and daily spell-like abilities for the imp at 5th and 8th, and telepathy to 1 mile.",
+   "page": 2,
+   "db": "Imp Familiar (Ex)",
+   "ref": "classes/prestige.md:2327-2400",
+   "source": "Book of the Damned, Book of the Damned - Volume 1: Princes of Darkness",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Diabolist"
+  },
+  "feature:Diabolic Boon": {
+   "rating": 4,
+   "note": "Your patron's three boons at 3rd, 6th and 9th, in the category you chose. Their text is in each patron's entry (unverified here).",
+   "page": 2,
+   "db": "Diabolic Boon (Ex, Sp, or Su)",
+   "ref": "classes/prestige.md:2327-2400",
+   "source": "Book of the Damned, Book of the Damned - Volume 1: Princes of Darkness",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Diabolist"
+  },
+  "feature:Infernal Transport": {
+   "rating": 4,
+   "note": "At 6th, dimension door twice a day, or both uses for one teleport; it cannot enter or leave areas warded against evil creatures.",
+   "page": 2,
+   "db": "Infernal Transport (Sp)",
+   "ref": "classes/prestige.md:2327-2400",
+   "source": "Book of the Damned, Book of the Damned - Volume 1: Princes of Darkness",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Diabolist"
+  },
+  "feature:Channel Hellfire": {
+   "rating": 3,
+   "note": "At 2nd, Cha-modifier times a day, a free action turns an energy spell's damage to hellfire (lawful, evil). The hellfire rules are outside the reference files (unverified).",
+   "page": 2,
+   "db": "Channel Hellfire (Su)",
+   "ref": "classes/prestige.md:2327-2400",
+   "source": "Book of the Damned, Book of the Damned - Volume 1: Princes of Darkness",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Diabolist"
+  },
+  "feature:Infernal Bargain": {
+   "rating": 3,
+   "note": "At 2nd, an opposed Charisma check halves the price a called devil asks.",
+   "page": 2,
+   "db": "Infernal Bargain (Ex)",
+   "ref": "classes/prestige.md:2327-2400",
+   "source": "Book of the Damned, Book of the Damned - Volume 1: Princes of Darkness",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Diabolist"
+  },
+  "feature:Augment Summoning": {
+   "rating": 3,
+   "note": "Augment Summoning free at 3rd.",
+   "page": 2,
+   "db": "Augment Summoning (Ex)",
+   "ref": "classes/prestige.md:2327-2400",
+   "source": "Book of the Damned, Book of the Damned - Volume 1: Princes of Darkness",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Diabolist"
+  },
+  "feature:Hellfire Ray": {
+   "rating": 3,
+   "note": "At 8th, hellfire ray twice a day as a spell-like ability: a ranged touch ray for 1d6 per caster level (max 15d6), half of it fire and half unholy damage that fire resistance does not reduce; more rays from caster level 15.",
+   "page": 2,
+   "db": "Hellfire Ray (Sp)",
+   "ref": "classes/prestige.md:2327-2400",
+   "source": "Book of the Damned, Book of the Damned - Volume 1: Princes of Darkness",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Diabolist"
+  },
+  "feature:Master Conjurer": {
+   "rating": 3,
+   "note": "At 10th, call a devil whose name you know as a standard action and bargain as a move action, with half your Bluff, Diplomacy or Intimidate.",
+   "page": 2,
+   "db": "Master Conjurer (Ex)",
+   "ref": "classes/prestige.md:2327-2400",
+   "source": "Book of the Damned, Book of the Damned - Volume 1: Princes of Darkness",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Diabolist"
+  },
+  "feature:Hellish Soul": {
+   "rating": 2,
+   "note": "At 5th, you can be resurrected normally unless Hell itself wanted you dead.",
+   "page": 2,
+   "db": "Hellish Soul (Ex)",
+   "ref": "classes/prestige.md:2327-2400",
+   "source": "Book of the Damned, Book of the Damned - Volume 1: Princes of Darkness",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Diabolist"
+  },
+  "feature:Infernal Charisma": {
+   "rating": 2,
+   "note": "+2 on Charisma checks with devils, +4 at 4th, +6 at 7th.",
+   "page": 2,
+   "db": "Infernal Charisma (Ex)",
+   "ref": "classes/prestige.md:2327-2400",
+   "source": "Book of the Damned, Book of the Damned - Volume 1: Princes of Darkness",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Diabolist"
+  },
+  "feature:Obedience": {
+   "rating": 2,
+   "note": "A daily obedience; choose evangelist, exalted or sentinel at 1st. Missing it costs the class's abilities, including the casting it advanced.",
+   "page": 2,
+   "db": "Obedience (Ex)",
+   "ref": "classes/prestige.md:2327-2400",
+   "source": "Book of the Damned, Book of the Damned - Volume 1: Princes of Darkness",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Diabolist"
+  },
+  "feature:Heresy": {
+   "rating": 1,
+   "note": "+2 on research into devils' sigils and true names, +4 at 9th.",
+   "page": 2,
+   "db": "Heresy (Ex)",
+   "ref": "classes/prestige.md:2327-2400",
+   "source": "Book of the Damned, Book of the Damned - Volume 1: Princes of Darkness",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Diabolist"
+  },
+  "feature:Damned": {
+   "rating": 1,
+   "note": "When you die, your soul goes to Hell; resurrection needs a caster level check (DC 10 + your level) until hellish soul at 5th.",
+   "page": 2,
+   "db": "Damned (Ex)",
+   "ref": "classes/prestige.md:2327-2400",
+   "source": "Book of the Damned, Book of the Damned - Volume 1: Princes of Darkness",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Diabolist"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "Enters at 8th; all three skills are class skills and the call comes first. Domains and channel stall.",
+   "page": 3,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Wizard": {
+   "rating": 3,
+   "note": "Enters at 10th; strong conjurer, but school powers stall and the entry is late.",
+   "page": 3,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Oracle": {
+   "rating": 3,
+   "note": "Enters at 9th; revelations stall.",
+   "page": 3,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  },
+  "feeder:Sorcerer": {
+   "rating": 2,
+   "note": "Enters at 11th; the infernal bloodline fits, but entry is very late.",
+   "page": 3,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Hellbound priest",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Diabolist",
+     10
+    ]
+   ],
+   "summary": "A human cleric 7 who calls a devil at 7th, enters at 8th, works with an imp and the patron's boons, and finishes as a cleric."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Hellbound priest",
+   "rating": 3,
+   "pitch": "A human cleric 7 who calls a devil at 7th, enters at 8th, works with an imp and the patron's boons, and finishes as a cleric.",
+   "online": "Online at 8th (imp familiar); hellfire and cheap devils at 9th; Augment Summoning and first boon at 10th; infernal transport at 13th.",
+   "round": "Summon reinforced devils, cast your strongest spell, and let the imp scout and carry messages by telepathy.",
+   "tags": [
+    "casting",
+    "summoning"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 13, Con 14, Int 12, Wis 18 (16 + 2), Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Cleric 7, Diabolist 10, cleric 3."
+    },
+    {
+     "what": "Alignment",
+     "text": "Lawful evil; Infernal from Linguistics or Intelligence."
+    }
+   ],
+   "multiclass": "Cleric to 7, all ten diabolist levels, then cleric.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Cleric 1: Spell Focus (conjuration), Improved Initiative (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Cleric 3: Fiendish Obedience. 3 ranks of Knowledge (religion)."
+    },
+    {
+     "lvl": 5,
+     "text": "Cleric 5: Extend Spell."
+    },
+    {
+     "lvl": 7,
+     "text": "Cleric 7: Toughness. Lesser planar ally; a devil called and commanded."
+    },
+    {
+     "lvl": 8,
+     "text": "Diabolist 1: imp familiar, obedience (exalted), damned."
+    },
+    {
+     "lvl": 9,
+     "text": "Diabolist 2: Quicken Spell. Channel hellfire, infernal bargain."
+    },
+    {
+     "lvl": 10,
+     "text": "Diabolist 3: Augment Summoning (bonus). First boon."
+    },
+    {
+     "lvl": 11,
+     "text": "Diabolist 4: Superior Summoning."
+    },
+    {
+     "lvl": 13,
+     "text": "Diabolist 6: Persistent Spell. Second boon; infernal transport."
+    },
+    {
+     "lvl": 15,
+     "text": "Diabolist 8: Spell Penetration. Hellfire ray."
+    },
+    {
+     "lvl": 16,
+     "text": "Diabolist 9: third boon."
+    },
+    {
+     "lvl": 17,
+     "text": "Diabolist 10: Greater Spell Penetration. Master conjurer."
+    },
+    {
+     "lvl": 19,
+     "text": "Cleric 9: Iron Will."
+    },
+    {
+     "lvl": 20,
+     "text": "Cleric 10: caster level 19; 9th-level divine spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of inspired wisdom",
+     "why": "Spells and DCs."
+    },
+    {
+     "item": "Pearls of power",
+     "why": "Recover the slots spent on calling devils."
+    },
+    {
+     "item": "Amulet of natural armor for the imp",
+     "why": "The familiar is a target."
+    }
+   ],
+   "weak_points": [
+    "Only fits an evil campaign with devil worship.",
+    "Entry not before 8th, and later for arcane casters.",
+    "Domains and channel stay at 7th-level strength until 18th."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Diabolist",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "An evil character in your campaign",
+   "text": "The class is lawful evil and sworn to a power of Hell. Agree with your GM and the group that this fits the campaign.",
+   "entries": [
+    "Hellbound priest"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Your patron's obedience, boons and hellfire",
+   "text": "Boons and the hellfire damage rules are in Book of the Damned, outside the reference files (hellfire ray's spell text is in them). Read them with your GM before choosing evangelist, exalted or sentinel.",
+   "entries": [
+    "Hellbound priest"
+   ],
+   "page": 4
+  },
+  {
+   "n": 3,
+   "title": "Calling the devil for entry",
+   "text": "Entry needs a devil called with lesser planar ally, lesser planar binding \"or a similar spell\". Agree whether a scroll or an ally's casting counts, which could allow earlier entry.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 8,
+   "qualifies_at": 7,
+   "levels": 10,
+   "routes": {
+    "Cleric 7": 8,
+    "Oracle 8": 9,
+    "Wizard 9": 10
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_diabolist/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: hellfire ray's spell text, now in the reference files, is described; infernal transport can neither enter nor leave warded areas)"
+ }
+}

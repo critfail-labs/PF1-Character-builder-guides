@@ -1,0 +1,384 @@
+{
+ "guide": "MathFinder 1e Hidden Name 195 Warden Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Hidden Name 195 Warden Guide (MF1)",
+ "classes": [
+  "Hidden Name 195 Warden"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Aligned Class": {
+   "rating": 5,
+   "note": "At 2nd, 4th, 6th, 8th and 10th, the class features of one more level of a class you had before, but not its BAB, saves, hit dice or skill ranks.",
+   "page": 2,
+   "db": "Aligned Class (Ex)",
+   "ref": "classes/prestige.md:1430-1511",
+   "source": "MathFinder #116: Fangs of War",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%20195%20Warden"
+  },
+  "feature:Guerrilla Tactics": {
+   "rating": 4,
+   "note": "At 3rd, one tactic at a time, switched as a swift action: sneak attack +1d6 (+3d6 at 9th), a free disarm, sunder or trip when you give up a flank bonus, sniping at -16 (later -8), or +4 Acrobatics and Climb in woods.",
+   "page": 2,
+   "db": "Guerrilla Tactics (Ex)",
+   "ref": "classes/prestige.md:1430-1511",
+   "source": "MathFinder #116: Fangs of War",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%20195%20Warden"
+  },
+  "feature:Forest Magic": {
+   "rating": 3,
+   "note": "Spell-like abilities at your class level: one at 1st and one more every 2 levels, from alarm and entangle up to barkskin, lead blades, tree shape and freedom of movement, used up to five times a day.",
+   "page": 2,
+   "db": "Forest Magic (Sp)",
+   "ref": "classes/prestige.md:1430-1511",
+   "source": "MathFinder #116: Fangs of War",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%20195%20Warden"
+  },
+  "feature:Bonus Feats": {
+   "rating": 3,
+   "note": "At 2nd, 5th and 8th, from a list including Spring Attack, Shot on the Run, Whirlwind Attack, Learn Ranger Trap, metamagic and teamwork feats; you must meet prerequisites.",
+   "page": 2,
+   "db": "Bonus Feats",
+   "ref": "classes/prestige.md:1430-1511",
+   "source": "MathFinder #116: Fangs of War",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%20195%20Warden"
+  },
+  "feature:Second Tactic": {
+   "rating": 3,
+   "note": "At 9th, two tactics at once, such as sneak attack and trick shot.",
+   "page": 2,
+   "db": "Second Tactic (Ex)",
+   "ref": "classes/prestige.md:1430-1511",
+   "source": "MathFinder #116: Fangs of War",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%20195%20Warden"
+  },
+  "feature:Phantom Strike": {
+   "rating": 3,
+   "note": "At 10th, move freely through nonmagical difficult terrain and poor visibility; Int-modifier times a day, +2d6 precision damage or 2d6 rounds of cowering on an unaware foe.",
+   "page": 2,
+   "db": "Phantom Strike (Ex)",
+   "ref": "classes/prestige.md:1430-1511",
+   "source": "MathFinder #116: Fangs of War",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%20195%20Warden"
+  },
+  "feature:Advanced Tactics": {
+   "rating": 3,
+   "note": "At 6th, a move and a standard action in the surprise round, or dirty tricks with a ranged weapon at -4 (-2 at 9th).",
+   "page": 2,
+   "db": "Advanced Tactics (Ex)",
+   "ref": "classes/prestige.md:1430-1511",
+   "source": "MathFinder #116: Fangs of War",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%20195%20Warden"
+  },
+  "feature:Unchained Heart": {
+   "rating": 2,
+   "note": "+2 on Will saves against compulsions and mind-affecting effects (+4 at 7th); a success gives +1 attack against the source for 1d4 rounds.",
+   "page": 2,
+   "db": "Unchained Heart (Ex)",
+   "ref": "classes/prestige.md:1430-1511",
+   "source": "MathFinder #116: Fangs of War",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Name%20195%20Warden"
+  },
+  "feeder:Ranger": {
+   "rating": 5,
+   "note": "Enters at 6th; aligned class brings favored enemies, combat style feats and spells (if your GM agrees) on schedule.",
+   "page": 2,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  },
+  "feeder:Slayer": {
+   "rating": 4,
+   "note": "Enters at 6th; studied target and slayer talents stack with guerrilla sneak attack.",
+   "page": 2,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feeder:Fighter": {
+   "rating": 3,
+   "note": "Enters at 6th; aligned class keeps bonus feats coming, but loses full BAB.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Rogue (Unchained)": {
+   "rating": 3,
+   "note": "Enters at 8th; sneak attack stacks with guerrilla tactics.",
+   "page": 2,
+   "db": "Rogue (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue%20%28Unchained%29"
+  },
+  "feeder:Hunter": {
+   "rating": 2,
+   "note": "Enters at 8th; aligned class keeps the companion growing, if spells count (ASK YOUR GM #2).",
+   "page": 2,
+   "db": "Hunter",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Hunter"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Hidden Fang Wood sniper",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Ranger",
+     10
+    ],
+    [
+     "Hidden Name 195 Warden",
+     10
+    ]
+   ],
+   "summary": "A human archer ranger 5 who enters at 6th, keeps ranger features coming through aligned class, and snipes from cover with sneak attack."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Hidden Fang Wood sniper",
+   "rating": 4,
+   "pitch": "A human archer ranger 5 who enters at 6th, keeps ranger features coming through aligned class, and snipes from cover with sneak attack.",
+   "online": "Online at 6th (forest magic); first aligned ranger level at 7th; guerrilla tactics at 8th; trick shot at 11th; two tactics at 14th; phantom strike at 15th.",
+   "round": "From cover, snipe with sneak attack; in the open, full attack with Rapid Shot and Manyshot.",
+   "tags": [
+    "ranged",
+    "stealth"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 14, Dex 18 (16 + 2), Con 14, Int 12, Wis 13, Cha 10."
+    },
+    {
+     "what": "Classes",
+     "text": "Ranger 5, Hidden Name 195 Warden 10, ranger 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Chaotic good or neutral good; archery combat style; aligned class: ranger."
+    }
+   ],
+   "multiclass": "Ranger to 5, all ten warden levels, then ranger.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Ranger 1: Point-Blank Shot, Precise Shot (human). Favored enemy."
+    },
+    {
+     "lvl": 2,
+     "text": "Ranger 2: Rapid Shot (combat style)."
+    },
+    {
+     "lvl": 3,
+     "text": "Ranger 3: Weapon Focus (longbow)."
+    },
+    {
+     "lvl": 5,
+     "text": "Ranger 5: Improved Initiative. BAB +5; 5 ranks each in Stealth and Survival."
+    },
+    {
+     "lvl": 6,
+     "text": "Hidden Name 195 Warden 1: forest magic (longstrider), unchained heart."
+    },
+    {
+     "lvl": 7,
+     "text": "Hidden Name 195 Warden 2: Toughness; Target of Opportunity (bonus). Aligned class: ranger 6 features, Manyshot (combat style)."
+    },
+    {
+     "lvl": 8,
+     "text": "Hidden Name 195 Warden 3: guerrilla tactics; forest magic (spider climb)."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Name 195 Warden 4: Clustered Shots. Aligned class: ranger 7 features."
+    },
+    {
+     "lvl": 10,
+     "text": "Hidden Name 195 Warden 5: Learn Ranger Trap (bonus); forest magic (barkskin)."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Name 195 Warden 6: Iron Will. Advanced tactics; aligned class: ranger 8 features."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Name 195 Warden 8: Lightning Reflexes; Quick Trapper (bonus). Aligned class: ranger 9 features."
+    },
+    {
+     "lvl": 14,
+     "text": "Hidden Name 195 Warden 9: second tactic; forest magic (freedom of movement)."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Name 195 Warden 10: Great Fortitude. Phantom strike; aligned class: ranger 10 features."
+    },
+    {
+     "lvl": 17,
+     "text": "Ranger 7: Skill Focus (Stealth)."
+    },
+    {
+     "lvl": 19,
+     "text": "Ranger 9: Improved Critical (longbow)."
+    },
+    {
+     "lvl": 20,
+     "text": "Ranger 10: further ranger features, as your GM rules for aligned class (Ask Your GM #2)."
+    }
+   ],
+   "items": [
+    {
+     "item": "Adaptive composite longbow",
+     "why": "Adds your Strength to damage as it rises."
+    },
+    {
+     "item": "Belt of incredible dexterity",
+     "why": "Attacks, AC and Stealth."
+    },
+    {
+     "item": "Cloak of elvenkind",
+     "why": "Stealth for sniping."
+    }
+   ],
+   "weak_points": [
+    "3/4 BAB for ten levels: BAB +17 at 20th, not +20.",
+    "The entry deed depends on the campaign.",
+    "Sniping penalties stay large until 9th."
+   ],
+   "eitr": "Under EitR, Precise Shot has no prerequisite and Point-Blank Shot and Rapid Shot need it; Weapon Focus and Improved Critical cover the bow group. The picks stay legal.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Ranger",
+     10
+    ],
+    [
+     "Hidden Name 195 Warden",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "The entry deed",
+   "text": "Entry needs a victory over an evil foe of CR 5 above your level, witnessed by a Hidden Name 195 Ranger. Agree with your GM how and when the campaign offers it.",
+   "entries": [
+    "Hidden Fang Wood sniper"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "What aligned class grants",
+   "text": "Aligned class gives \"all the class features\" of one more level. Agree whether that includes spellcasting, and what level your later levels in that class count as.",
+   "entries": [
+    "Hidden Fang Wood sniper"
+   ],
+   "page": 4
+  },
+  {
+   "n": 3,
+   "title": "Joining the Hidden Name 195 Rangers",
+   "text": "The class belongs to a specific group of freedom fighters. Agree how a character outside that region and campaign can join.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Hidden Fang Wood sniper"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Most class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Hidden Fang Wood sniper"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Most class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Ranger 5": 6,
+    "Slayer 5": 6,
+    "Fighter 5": 6,
+    "Rogue (Unchained) 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_chernasardo_warden/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

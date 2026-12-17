@@ -1,0 +1,333 @@
+{
+ "guide": "MathFinder 1e Prophet of Hidden Prophet of Wealth Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Prophet of Hidden Prophet of Wealth Guide (MF1)",
+ "classes": [
+  "Prophet of Hidden Prophet of Wealth"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Auspicious Display": {
+   "rating": 3,
+   "note": "Wear 1,000 gp of decorative jewelry for +1 dodge AC and +1 morale on saves; +2 for 4,000 gp at 4th, +3 for 9,000 gp at 7th, +4 for 16,000 gp at 10th.",
+   "page": 2,
+   "db": "Auspicious Display (Ex)",
+   "ref": "classes/prestige.md:6460-6542",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Prophet%20of%20Hidden%20Prophet%20of%20Wealth"
+  },
+  "feature:Purchase Spells": {
+   "rating": 2,
+   "note": "From 2nd, cast a known spell after your slots are gone by burning gold on your person: 500 gp for 1st level, up to 5,000 gp for 4th at 10th.",
+   "page": 2,
+   "db": "Purchase Spells (Su)",
+   "ref": "classes/prestige.md:6460-6542",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Prophet%20of%20Hidden%20Prophet%20of%20Wealth"
+  },
+  "feature:Mystical Contacts": {
+   "rating": 2,
+   "note": "At 6th, once a week, buy a spellcasting service at half price (costly components at full price).",
+   "page": 2,
+   "db": "Mystical Contacts (Ex)",
+   "ref": "classes/prestige.md:6460-6542",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Prophet%20of%20Hidden%20Prophet%20of%20Wealth"
+  },
+  "feature:Planar Contacts": {
+   "rating": 2,
+   "note": "At 9th, half-price outsider services for your or an ally's planar ally, and +4 on Charisma checks against planar binding.",
+   "page": 2,
+   "db": "Planar Contacts (Su)",
+   "ref": "classes/prestige.md:6460-6542",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Prophet%20of%20Hidden%20Prophet%20of%20Wealth"
+  },
+  "feature:Business Acumen": {
+   "rating": 2,
+   "note": "At 4th, treat settlements as one size larger for base value and purchase limit; two at 7th, four at 10th.",
+   "page": 2,
+   "db": "Business Acumen (Ex)",
+   "ref": "classes/prestige.md:6460-6542",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Prophet%20of%20Hidden%20Prophet%20of%20Wealth"
+  },
+  "feature:Prophet's Chest": {
+   "rating": 2,
+   "note": "At 8th, a secret chest on the Ethereal Plane (any chest will do), called back up to three times a day.",
+   "page": 2,
+   "db": "Prophet’s Chest (Sp)",
+   "ref": "classes/prestige.md:6460-6542",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Prophet%20of%20Hidden%20Prophet%20of%20Wealth"
+  },
+  "feeder:Rogue": {
+   "rating": 3,
+   "note": "All three skills fit; Charisma rogues use the prophet's spells; sneak attack and talents stall.",
+   "page": 2,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "feeder:Investigator": {
+   "rating": 3,
+   "note": "All three skills fit; Int investigators get little from Charisma spells.",
+   "page": 2,
+   "db": "Investigator",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Investigator"
+  },
+  "feeder:Bard": {
+   "rating": 2,
+   "note": "All three skills fit and Charisma suits, but bard casting, performance and versatile performance stall for ten levels.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Sorcerer": {
+   "rating": 1,
+   "note": "Sorcerer casting stalls for ten levels for a 4th-level list: a poor trade.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Merchant prince",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Rogue",
+     10
+    ],
+    [
+     "Prophet of Hidden Prophet of Wealth",
+     10
+    ]
+   ],
+   "summary": "A human Charisma rogue 5 who enters at 6th, takes all ten prophet levels for auspicious display, gold-bought spells and contacts, and finishes as a rogue."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Merchant prince",
+   "rating": 2,
+   "pitch": "A human Charisma rogue 5 who enters at 6th, takes all ten prophet levels for auspicious display, gold-bought spells and contacts, and finishes as a rogue.",
+   "online": "Online at 6th (auspicious display +1); purchase spells at 7th; display +2 and business acumen at 9th; mystical contacts at 11th; prophet's chest at 13th; display +4 at 15th.",
+   "round": "Talk first: charms and divinations from the prophet list; in a fight, flank for sneak attack and keep auspicious display up.",
+   "tags": [
+    "face",
+    "utility"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 16, Con 14, Int 12, Wis 10, Cha 18 (16 + 2)."
+    },
+    {
+     "what": "Classes",
+     "text": "Rogue 5, Prophet of Hidden Prophet of Wealth 10, rogue 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Lawful neutral."
+    }
+   ],
+   "multiclass": "Rogue to 5, all ten prophet levels, then rogue.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rogue 1: Persuasive, Skill Focus (Diplomacy) (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Rogue 3: Improved Initiative."
+    },
+    {
+     "lvl": 5,
+     "text": "Rogue 5: Spell Focus (enchantment). 5 ranks each in Knowledge (local) and Profession (merchant), 2 in Sense Motive."
+    },
+    {
+     "lvl": 6,
+     "text": "Prophet 1: auspicious display +1."
+    },
+    {
+     "lvl": 7,
+     "text": "Prophet 2: Toughness. Purchase spells."
+    },
+    {
+     "lvl": 9,
+     "text": "Prophet 4: Iron Will. Auspicious display +2, business acumen."
+    },
+    {
+     "lvl": 11,
+     "text": "Prophet 6: Greater Spell Focus (enchantment). Mystical contacts."
+    },
+    {
+     "lvl": 13,
+     "text": "Prophet 8: Lightning Reflexes. Prophet's chest."
+    },
+    {
+     "lvl": 14,
+     "text": "Prophet 9: planar contacts."
+    },
+    {
+     "lvl": 15,
+     "text": "Prophet 10: Great Fortitude. Auspicious display +4."
+    },
+    {
+     "lvl": 17,
+     "text": "Rogue 7: Extend Spell."
+    },
+    {
+     "lvl": 19,
+     "text": "Rogue 9: Combat Casting."
+    }
+   ],
+   "items": [
+    {
+     "item": "Decorative jewelry (16,000 gp by 15th)",
+     "why": "Auspicious display; it is not a magic item."
+    },
+    {
+     "item": "Headband of alluring charisma",
+     "why": "Spell DCs, bonus spells and social skills."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Rogue features stall for ten levels.",
+    "Jewelry and purchased spells cost a large share of your wealth.",
+    "Breaking the vows ends your class features until you atone."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Rogue",
+     10
+    ],
+    [
+     "Prophet of Hidden Prophet of Wealth",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "The Prophecies of Hidden Prophet of Wealth",
+   "text": "Entry needs you to follow the Prophecies of Hidden Prophet of Wealth, and breaking their dietary and sexual rules ends your class features until you atone. The reference files do not give those rules in detail: agree with your GM what they forbid.",
+   "entries": [
+    "Merchant prince"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Jewelry and wealth by level",
+   "text": "Auspicious display needs up to 16,000 gp of jewelry that does nothing else, and purchase spells destroys gold. Agree with your GM how this sits with wealth by level, and whether a magic item can count as decorative.",
+   "entries": [
+    "Merchant prince"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Rogue 5": 6,
+    "Bard 5": 6,
+    "Investigator 5": 6,
+    "Sorcerer 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_prophet_of_kalistrade/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

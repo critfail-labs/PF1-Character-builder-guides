@@ -1,0 +1,353 @@
+{
+ "guide": "MathFinder 1e Halfling Opportunist Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Halfling Opportunist Guide (MF1)",
+ "classes": [
+  "Halfling Opportunist"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Opportunity Attacker": {
+   "rating": 4,
+   "note": "At 5th, your attacks of opportunity deal sneak attack damage even if the target is not flat-footed or denied its Dexterity bonus.",
+   "page": 2,
+   "db": "Opportunity Attacker (Ex)",
+   "ref": "classes/prestige.md:3574-3635",
+   "source": "Halflings of MathFinder World",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Halfling%20Opportunist"
+  },
+  "feature:Exceptionally Lucky": {
+   "rating": 3,
+   "note": "Your halfling racial bonus on saves rises to +2 at 2nd and +3 at 4th.",
+   "page": 2,
+   "db": "Exceptionally Lucky (Ex)",
+   "ref": "classes/prestige.md:3574-3635",
+   "source": "Halflings of MathFinder World",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Halfling%20Opportunist"
+  },
+  "feature:Sneak Attack": {
+   "rating": 3,
+   "note": "+1d6 at 2nd and +2d6 at 4th; stacks with other sneak attack.",
+   "page": 2,
+   "db": "Sneak Attack (Ex)",
+   "ref": "classes/prestige.md:3574-3635",
+   "source": "Halflings of MathFinder World",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Halfling%20Opportunist"
+  },
+  "feature:Exploitive Maneuver": {
+   "rating": 3,
+   "note": "As an immediate action when a foe that can reach you acts, a combat maneuver check against its CMD gives you an aid another bonus on your next skill check, attack or AC, and a penalty on the foe's roll. The GM decides what uses fit, and may allow Dex or Cha instead of Str.",
+   "page": 2,
+   "db": "Exploitive Maneuver (Ex)",
+   "ref": "classes/prestige.md:3574-3635",
+   "source": "Halflings of MathFinder World",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Halfling%20Opportunist"
+  },
+  "feature:Fit In": {
+   "rating": 2,
+   "note": "At 3rd, use Disguise instead of Diplomacy to improve the attitudes of NPCs.",
+   "page": 2,
+   "db": "Fit In (Ex)",
+   "ref": "classes/prestige.md:3574-3635",
+   "source": "Halflings of MathFinder World",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Halfling%20Opportunist"
+  },
+  "feature:Excellent Aid": {
+   "rating": 1,
+   "note": "+1 (+2 at 3rd, +3 at 5th) to the aid another bonus others give you.",
+   "page": 2,
+   "db": "Excellent Aid (Ex)",
+   "ref": "classes/prestige.md:3574-3635",
+   "source": "Halflings of MathFinder World",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Halfling%20Opportunist"
+  },
+  "feature:Trap Spotter": {
+   "rating": 1,
+   "note": "The rogue talent: an automatic Perception check for traps within 10 feet.",
+   "page": 2,
+   "db": "Trap Spotter (Ex)",
+   "ref": "classes/prestige.md:3574-3635",
+   "source": "Halflings of MathFinder World",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Halfling%20Opportunist"
+  },
+  "feature:Improved Trap Spotter": {
+   "rating": 1,
+   "note": "At 2nd, trap spotter works within 20 feet.",
+   "page": 2,
+   "db": "Improved Trap Spotter (Ex)",
+   "ref": "classes/prestige.md:3574-3635",
+   "source": "Halflings of MathFinder World",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Halfling%20Opportunist"
+  },
+  "feeder:Rogue": {
+   "rating": 4,
+   "note": "Sneak attack stacks; only rogue talents stall for five levels.",
+   "page": 2,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "feeder:Slayer": {
+   "rating": 3,
+   "note": "Sneak attack stacks; studied target and slayer talents stall.",
+   "page": 2,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feeder:Ranger": {
+   "rating": 2,
+   "note": "Gains sneak attack; spells, favored enemy and the companion stall.",
+   "page": 2,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  },
+  "feeder:Bard": {
+   "rating": 2,
+   "note": "Gains sneak attack; casting and performances stall.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Lucky sticker",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Rogue",
+     15
+    ],
+    [
+     "Halfling Opportunist",
+     5
+    ]
+   ],
+   "summary": "A halfling rogue 5 who enters at 6th, adds +2d6 sneak attack, and turns every attack of opportunity into a sneak attack from 10th."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Lucky sticker",
+   "rating": 3,
+   "pitch": "A halfling rogue 5 who enters at 6th, adds +2d6 sneak attack, and turns every attack of opportunity into a sneak attack from 10th.",
+   "online": "Online at 6th; +1d6 sneak attack and +2 luck at 7th; fit in at 8th; +2d6 and +3 luck at 9th; opportunity attacker at 10th.",
+   "round": "Flank for sneak attack; with Combat Reflexes, punish every foe who provokes with a full sneak attack.",
+   "tags": [
+    "skirmisher",
+    "sneak attack"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Halfling: +2 Dex, +2 Cha, -2 Str; luck on all saves."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8 (10 - 2), Dex 19 (17 + 2), Con 14, Int 13, Wis 12, Cha 14 (12 + 2)."
+    },
+    {
+     "what": "Classes",
+     "text": "Rogue 5, Halfling Opportunist 5, rogue 10."
+    },
+    {
+     "what": "Weapon",
+     "text": "Short sword, with a buckler."
+    }
+   ],
+   "multiclass": "Rogue to 5, all five opportunist levels, then rogue.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rogue 1: Weapon Finesse."
+    },
+    {
+     "lvl": 3,
+     "text": "Rogue 3: Defensive Combat Training."
+    },
+    {
+     "lvl": 5,
+     "text": "Rogue 5: Combat Reflexes. 5 ranks each in Perception and Stealth."
+    },
+    {
+     "lvl": 6,
+     "text": "Halfling Opportunist 1: exploitive maneuver, trap spotter, excellent aid +1."
+    },
+    {
+     "lvl": 7,
+     "text": "Halfling Opportunist 2: Weapon Focus (short sword). Sneak attack +1d6, exceptionally lucky +2."
+    },
+    {
+     "lvl": 8,
+     "text": "Halfling Opportunist 3: fit in, excellent aid +2."
+    },
+    {
+     "lvl": 9,
+     "text": "Halfling Opportunist 4: Improved Initiative. Sneak attack +2d6, exceptionally lucky +3."
+    },
+    {
+     "lvl": 10,
+     "text": "Halfling Opportunist 5: opportunity attacker, excellent aid +3."
+    },
+    {
+     "lvl": 11,
+     "text": "Rogue 6: Dodge."
+    },
+    {
+     "lvl": 13,
+     "text": "Rogue 8: Improved Critical (short sword)."
+    },
+    {
+     "lvl": 15,
+     "text": "Rogue 10: Iron Will."
+    },
+    {
+     "lvl": 17,
+     "text": "Rogue 12: Toughness."
+    },
+    {
+     "lvl": 19,
+     "text": "Rogue 14: Lightning Reflexes."
+    },
+    {
+     "lvl": 20,
+     "text": "Rogue 15: sneak attack +10d6 in all."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 short sword",
+     "why": "Hits for the sneak attack."
+    },
+    {
+     "item": "Belt of incredible dexterity",
+     "why": "Attack, AC and Reflex."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves, stacking with the luck bonus."
+    }
+   ],
+   "weak_points": [
+    "Rogue talents stall for five levels.",
+    "Exploitive maneuver needs a combat maneuver check and a GM ruling every time.",
+    "Small size and Str 8: low damage per hit beyond sneak attack."
+   ],
+   "eitr": "Under EitR, Weapon Finesse is removed (Dexterity to hit is free), Dodge includes Mobility, and Weapon Focus and Improved Critical cover all light blades.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Rogue",
+     15
+    ],
+    [
+     "Halfling Opportunist",
+     5
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "What exploitive maneuver can do",
+   "text": "Exploitive maneuver lets the GM decide whether a foe's action can help you, and which ability score replaces Strength on the check. Agree with your GM, before play, a few uses that work (a jump off a swinging club, a feint off a missed swing).",
+   "entries": [
+    "Lucky sticker"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Lucky sticker"
+  ],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "Routes and entry levels"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Lucky sticker"
+  ],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "Routes and entry levels"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 5,
+   "routes": {
+    "Rogue 5": 6,
+    "Slayer 5": 6,
+    "Ranger 5": 6,
+    "Bard 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_halfling_opportunist/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

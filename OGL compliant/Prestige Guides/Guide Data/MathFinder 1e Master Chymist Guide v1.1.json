@@ -1,0 +1,314 @@
+{
+ "guide": "MathFinder 1e Master Chymist Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Master Chymist Guide (MF1)",
+ "classes": [
+  "Master Chymist"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 2,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Mutate": {
+   "rating": 5,
+   "note": "Take your mutagenic form 2/day without drinking (3 at 5th, 4 at 8th, 5 at 10th); alchemist and chymist levels add for its duration. A critical hit or failed Fort save can force the change (DC 25 Will).",
+   "page": 2,
+   "db": "Mutate (Su)",
+   "ref": "classes/prestige.md:5099-5205",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Master%20Chymist"
+  },
+  "feature:Advanced Mutagen": {
+   "rating": 5,
+   "note": "Five, at 2nd, 4th, 6th, 8th and 10th. Best: greater mutagen (effective alchemist level 12), grand mutagen (16), restoring change, furious mutagen (11, with feral), dual mind (10), nimble or burly, extended mutagen.",
+   "page": 2,
+   "db": "Advanced Mutagen (Su)",
+   "ref": "classes/prestige.md:5099-5205",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Master%20Chymist"
+  },
+  "feature:Bomb-Thrower": {
+   "rating": 4,
+   "note": "Alchemist and chymist levels add for bomb damage, so bombs never stall.",
+   "page": 2,
+   "db": "Bomb-Thrower (Ex)",
+   "ref": "classes/prestige.md:5099-5205",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Master%20Chymist"
+  },
+  "feature:Brutality": {
+   "rating": 3,
+   "note": "In mutagenic form, +2 damage with simple weapons and natural attacks at 3rd, +4 at 7th, +6 at 9th.",
+   "page": 2,
+   "db": "Brutality (Ex)",
+   "ref": "classes/prestige.md:5099-5205",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Master%20Chymist"
+  },
+  "feeder:Alchemist": {
+   "rating": 5,
+   "note": "The only class with the mutagen and the discoveries; mutagen-focused archetypes fit best.",
+   "page": 2,
+   "db": "Alchemist",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Alchemist"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Feral brute",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Alchemist",
+     10
+    ],
+    [
+     "Master Chymist",
+     10
+    ]
+   ],
+   "summary": "A human alchemist 7 who takes feral mutagen at 2nd, enters at 8th, and fights with claws and bite in mutagenic form."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Feral brute",
+   "rating": 4,
+   "pitch": "A human alchemist 7 who takes feral mutagen at 2nd, enters at 8th, and fights with claws and bite in mutagenic form.",
+   "online": "Online at 2nd (feral mutagen); enters at 8th; furious mutagen at 11th; greater mutagen at 13th; grand mutagen at 17th.",
+   "round": "Mutate before or at the start of a fight; full attack with claws and bite; throw a bomb at foes you cannot reach.",
+   "tags": [
+    "melee",
+    "bombs"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16, Dex 14, Con 14, Int 16 (14 + 2), Wis 10, Cha 10."
+    },
+    {
+     "what": "Classes",
+     "text": "Alchemist 7, master chymist 10, alchemist 3."
+    },
+    {
+     "what": "Gear",
+     "text": "Mithral chain shirt or another light armor; amulet of mighty fists for the natural attacks."
+    }
+   ],
+   "multiclass": "Alchemist to 7, all ten chymist levels, then alchemist.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Alchemist 1: Improved Initiative, Toughness (human). Bombs, mutagen."
+    },
+    {
+     "lvl": 2,
+     "text": "Alchemist 2: discovery: feral mutagen."
+    },
+    {
+     "lvl": 3,
+     "text": "Alchemist 3: Iron Will."
+    },
+    {
+     "lvl": 4,
+     "text": "Alchemist 4: discovery: infuse mutagen."
+    },
+    {
+     "lvl": 5,
+     "text": "Alchemist 5: Dodge."
+    },
+    {
+     "lvl": 7,
+     "text": "Alchemist 7: Improved Iron Will. 3rd-level extracts."
+    },
+    {
+     "lvl": 8,
+     "text": "Master chymist 1: mutagenic form, mutate 2/day."
+    },
+    {
+     "lvl": 9,
+     "text": "Master chymist 2: Weapon Focus (claw). Advanced mutagen: restoring change."
+    },
+    {
+     "lvl": 11,
+     "text": "Master chymist 4: Lightning Reflexes. Advanced mutagen: furious mutagen."
+    },
+    {
+     "lvl": 13,
+     "text": "Master chymist 6: Lunge. Advanced mutagen: greater mutagen."
+    },
+    {
+     "lvl": 15,
+     "text": "Master chymist 8: Combat Reflexes. Advanced mutagen: dual mind."
+    },
+    {
+     "lvl": 17,
+     "text": "Master chymist 10: Critical Focus. Advanced mutagen: grand mutagen."
+    },
+    {
+     "lvl": 19,
+     "text": "Alchemist 9: Improved Critical (claw)."
+    },
+    {
+     "lvl": 20,
+     "text": "Alchemist 10: discovery. 6th-level extracts."
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of mighty fists",
+     "why": "Enhancement for claws and bite."
+    },
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Bombs, extracts and advanced mutagen DCs."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Your Will save is poor, and failed Fort saves can force a change."
+    }
+   ],
+   "weak_points": [
+    "No discoveries for ten levels.",
+    "Poor Will save, in a class whose alter ego can be forced out.",
+    "Mutagenic form penalizes a mental score for its duration."
+   ],
+   "eitr": "Nothing in the chymist's entry changes. The alchemist's 1st-level Throw Anything bonus feat no longer exists under EitR (ASK YOUR GM #3); Weapon Focus and Improved Critical apply to natural attacks as a group.",
+   "ask_your_gm": [
+    3,
+    4
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Alchemist",
+     10
+    ],
+    [
+     "Master Chymist",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Other mutagen sources",
+   "text": "Only the mutagen class feature plus feral or infuse mutagen qualifies as written. Agree whether an investigator, an archetype, or a feat that grants a mutagen counts before you plan on it.",
+   "entries": [],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Playing the alter ego",
+   "text": "Your mutagenic form has its own alignment and personality, chosen by you but different from yours. Agree how the GM will handle its choices and alignment-based effects.",
+   "entries": [],
+   "page": 4
+  },
+  {
+   "n": 3,
+   "title": "Throw Anything under EitR",
+   "text": "EitR removes Throw Anything (absorbed into Catch Off-Guard) and has no alchemist errata. Agree whether an alchemist gets Catch Off-Guard in its place.",
+   "entries": [
+    "Feral brute"
+   ],
+   "page": 4
+  },
+  {
+   "n": 4,
+   "title": "Feats for claws you have only when mutated",
+   "text": "Feral mutagen claws and bite exist only in mutagenic form. Agree that Weapon Focus and Improved Critical (claw) can be taken for them, as the sample does at 9th and 19th.",
+   "entries": [
+    "Feral brute"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Feral brute"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "Bomb damage"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Feral brute"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "Bomb damage"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 8,
+   "qualifies_at": 7,
+   "levels": 10,
+   "routes": {
+    "Alchemist 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_master_chymist/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: sample 7th-level feat, Ask item for claw feats)"
+ }
+}

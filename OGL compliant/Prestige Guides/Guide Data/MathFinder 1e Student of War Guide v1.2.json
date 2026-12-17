@@ -1,0 +1,366 @@
+{
+ "guide": "MathFinder 1e Student of War Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Student of War Guide (MF1)",
+ "classes": [
+  "Student of War"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Know Your Enemy": {
+   "rating": 4,
+   "note": "Move action (swift at 7th): a Knowledge check (DC 10 + HD) gives +1 (+2 at 4th, +3 at 7th) insight in one stance against that foe for 1 minute per level.",
+   "page": 2,
+   "db": "Know Your Enemy (Ex)",
+   "ref": "classes/prestige.md:8666-8731",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Student%20of%20War"
+  },
+  "feature:Combat Feat": {
+   "rating": 4,
+   "note": "Bonus combat feats at 2nd, 5th and 8th.",
+   "page": 2,
+   "db": "Combat Feat",
+   "ref": "classes/prestige.md:8666-8731",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Student%20of%20War"
+  },
+  "feature:Mind Over Metal": {
+   "rating": 3,
+   "note": "At 2nd, in armor or with a shield, use Int instead of Dex for AC (armor's max Dex still applies).",
+   "page": 2,
+   "db": "Mind Over Metal (Ex)",
+   "ref": "classes/prestige.md:8666-8731",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Student%20of%20War"
+  },
+  "feature:Anticipate": {
+   "rating": 3,
+   "note": "At 3rd, once a day (more at 6th and 9th), ignore the remaining effect of a spell or ability you saved against.",
+   "page": 2,
+   "db": "Anticipate (Ex)",
+   "ref": "classes/prestige.md:8666-8731",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Student%20of%20War"
+  },
+  "feature:Deadly Blow": {
+   "rating": 3,
+   "note": "At 10th, beat the Knowledge DC by 10 to ignore natural DR and immunity to critical hits and sneak attacks.",
+   "page": 2,
+   "db": "Deadly Blow (Su)",
+   "ref": "classes/prestige.md:8666-8731",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Student%20of%20War"
+  },
+  "feature:Telling Blow": {
+   "rating": 2,
+   "note": "At 6th, ignore up to 5 typed DR against a studied foe; stacks with Penetrating Strike.",
+   "page": 2,
+   "db": "Telling Blow (Ex)",
+   "ref": "classes/prestige.md:8666-8731",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Student%20of%20War"
+  },
+  "feature:Nemesis": {
+   "rating": 2,
+   "note": "At 9th, once a day, your weapon gains bane against the studied foe for 1 minute.",
+   "page": 2,
+   "db": "Nemesis (Su)",
+   "ref": "classes/prestige.md:8666-8731",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Student%20of%20War"
+  },
+  "feature:Additional Skill": {
+   "rating": 2,
+   "note": "A new class skill at 1st, 3rd, 5th, 7th and 9th.",
+   "page": 2,
+   "db": "Additional Skill",
+   "ref": "classes/prestige.md:8666-8731",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Student%20of%20War"
+  },
+  "feeder:Fighter": {
+   "rating": 4,
+   "note": "Bonus feats pay for entry and keep coming; armor and weapon training stall.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Ranger": {
+   "rating": 3,
+   "note": "Knowledge skills fit; favored enemy and spells stall.",
+   "page": 2,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  },
+  "feeder:Slayer": {
+   "rating": 3,
+   "note": "Skills fit; studied target and sneak attack stall.",
+   "page": 2,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Scholar of the blade",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Student of War",
+     10
+    ]
+   ],
+   "summary": "A human fighter 5 who wields a longsword two-handed (no shield), with high Intelligence, who enters at 6th, trips studied foes, takes all ten levels, and finishes as a fighter."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Scholar of the blade",
+   "rating": 3,
+   "pitch": "A human fighter 5 who wields a longsword two-handed (no shield), with high Intelligence, who enters at 6th, trips studied foes, takes all ten levels, and finishes as a fighter.",
+   "online": "Online at 6th (know your enemy); Int to AC and Improved Trip at 7th; anticipate at 8th; martial stance Critical Focus at 9th; telling blow at 11th; swift study at 12th; nemesis at 14th; deadly blow at 15th.",
+   "round": "Fight two-handed with no shield; study the biggest threat (martial stance for damage, tactical for trips), Power Attack and trip it; use anticipate when a save still leaves an effect.",
+   "tags": [
+    "melee",
+    "control"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 17, Dex 13, Con 14, Int 16 (14 + 2), Wis 11, Cha 8."
+    },
+    {
+     "what": "Classes",
+     "text": "Fighter 5, Student of War 10, fighter 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any."
+    }
+   ],
+   "multiclass": "Fighter to 5, all ten student levels, then fighter.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Fighter 1: Combat Expertise, Power Attack (human); Dodge (bonus) from fighter."
+    },
+    {
+     "lvl": 2,
+     "text": "Fighter 2: Weapon Focus (longsword) (bonus) from fighter."
+    },
+    {
+     "lvl": 3,
+     "text": "Fighter 3: Skill Focus (Knowledge (local))."
+    },
+    {
+     "lvl": 4,
+     "text": "Fighter 4: Weapon Specialization (longsword) (bonus) from fighter. 4 ranks in Knowledge (dungeoneering) and Knowledge (local)."
+    },
+    {
+     "lvl": 5,
+     "text": "Fighter 5: Furious Focus."
+    },
+    {
+     "lvl": 6,
+     "text": "Student 1: know your enemy, additional skill."
+    },
+    {
+     "lvl": 7,
+     "text": "Student 2: Improved Initiative; Improved Trip (bonus) from student of war. Mind over metal."
+    },
+    {
+     "lvl": 8,
+     "text": "Student 3: anticipate, additional skill."
+    },
+    {
+     "lvl": 9,
+     "text": "Student 4: Improved Critical (longsword). Know your enemy +2."
+    },
+    {
+     "lvl": 10,
+     "text": "Student 5: Greater Trip (bonus) from student of war."
+    },
+    {
+     "lvl": 11,
+     "text": "Student 6: Critical Focus. Telling blow."
+    },
+    {
+     "lvl": 12,
+     "text": "Student 7: swift know your enemy +3."
+    },
+    {
+     "lvl": 13,
+     "text": "Student 8: Lightning Reflexes; Bleeding Critical (bonus) from student of war."
+    },
+    {
+     "lvl": 14,
+     "text": "Student 9: nemesis."
+    },
+    {
+     "lvl": 15,
+     "text": "Student 10: Iron Will. Deadly blow."
+    },
+    {
+     "lvl": 16,
+     "text": "Fighter 6: Vital Strike (bonus) from fighter."
+    },
+    {
+     "lvl": 17,
+     "text": "Fighter 7: Great Fortitude."
+    },
+    {
+     "lvl": 18,
+     "text": "Fighter 8: Greater Weapon Focus (longsword) (bonus) from fighter."
+    },
+    {
+     "lvl": 19,
+     "text": "Fighter 9: Improved Vital Strike."
+    },
+    {
+     "lvl": 20,
+     "text": "Fighter 10: Dazzling Display (bonus) from fighter."
+    }
+   ],
+   "items": [
+    {
+     "item": "Mithral breastplate",
+     "why": "Higher max Dex, so more of your Intelligence counts for AC."
+    },
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Know your enemy checks and AC through mind over metal."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Each foe needs a Knowledge check, and many types need different Knowledge skills.",
+    "Armor and weapon training stall for ten levels.",
+    "Mind over metal is capped by the armor's max Dex."
+   ],
+   "eitr": "Under EitR, Combat Expertise and Power Attack are removed, Improved Trip merges into Deft Maneuvers, and Dodge includes Mobility, so the entry and several picks change (ASK YOUR GM #1); Weapon Focus and Improved Critical cover the heavy blades group.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Student of War",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Student of war entry under EitR",
+   "text": "EitR removes Combat Expertise but never mentions prestige classes. Agree what meets that requirement (EitR replaces it with Defensive Stance, a free option at BAB +1) and whether you need a feat in its place.",
+   "entries": [
+    "Scholar of the blade"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Scholar of the blade"
+  ],
+  "not_dependent": [
+   "Skill and BAB requirements",
+   "Most class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Scholar of the blade"
+  ],
+  "not_dependent": [
+   "Skill and BAB requirements",
+   "Most class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Fighter 5": 6,
+    "Ranger 5": 6,
+    "Slayer 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_student_of_war/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.1 (rules review: the fighter route said only Knowledge (dungeoneering) is a fighter class skill; Knowledge (engineering) is one too). 1.0 (rules review: the sample wields the longsword two-handed with no shield, for Furious Focus)"
+ }
+}

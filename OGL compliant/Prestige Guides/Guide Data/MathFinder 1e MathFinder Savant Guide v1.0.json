@@ -1,0 +1,402 @@
+{
+ "guide": "MathFinder 1e MathFinder Savant Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "MathFinder Savant Guide (MF1)",
+ "classes": [
+  "MathFinder Savant"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Esoteric Magic": {
+   "rating": 5,
+   "note": "From 2nd, each level, add a spell from any class's list to your main class list (1 level higher if your class could not cast it).",
+   "page": 2,
+   "db": "Esoteric Magic (Ex)",
+   "ref": "classes/prestige.md:6238-6301",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Savant"
+  },
+  "feature:Scroll Master": {
+   "rating": 4,
+   "note": "At 3rd, use your caster level, not the item's, for scrolls and other spell-completion items.",
+   "page": 2,
+   "db": "Scroll Master (Su)",
+   "ref": "classes/prestige.md:6238-6301",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Savant"
+  },
+  "feature:Dispelling Master": {
+   "rating": 4,
+   "note": "At 7th, convert prepared spells of 3rd+ into dispel magic and 6th+ into greater dispel magic; spontaneous casters learn both.",
+   "page": 2,
+   "db": "Dispelling Master (Su)",
+   "ref": "classes/prestige.md:6238-6301",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Savant"
+  },
+  "feature:Item Master": {
+   "rating": 3,
+   "note": "At 10th, attune one noncharged activated item so it uses your caster level.",
+   "page": 2,
+   "db": "Item Master (Su)",
+   "ref": "classes/prestige.md:6238-6301",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Savant"
+  },
+  "feature:Adept Activation": {
+   "rating": 3,
+   "note": "Always take 10 on Use Magic Device (not when activating blindly), and a natural 1 is not an automatic failure.",
+   "page": 2,
+   "db": "Adept Activation (Ex)",
+   "ref": "classes/prestige.md:6238-6301",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Savant"
+  },
+  "feature:Silence Master": {
+   "rating": 3,
+   "note": "At 6th, activate items silently; three times a day, cast a spell of 6th level or lower as if silent.",
+   "page": 2,
+   "db": "Silence Master (Su)",
+   "ref": "classes/prestige.md:6238-6301",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Savant"
+  },
+  "feature:Spellcasting Master": {
+   "rating": 3,
+   "note": "At 9th, three times a day as a swift action, your spells that round do not provoke, and concentration spells linger.",
+   "page": 2,
+   "db": "Spellcasting Master (Ex)",
+   "ref": "classes/prestige.md:6238-6301",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Savant"
+  },
+  "feature:Master Scholar": {
+   "rating": 2,
+   "note": "+ half class level on Knowledge (arcana), Spellcraft and Use Magic Device; take 10 on the first two at any time.",
+   "page": 2,
+   "db": "Master Scholar (Ex)",
+   "ref": "classes/prestige.md:6238-6301",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Savant"
+  },
+  "feature:Quick Identification": {
+   "rating": 2,
+   "note": "At 4th, identify as a swift action once a day per 2 class levels.",
+   "page": 2,
+   "db": "Quick Identification (Sp)",
+   "ref": "classes/prestige.md:6238-6301",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Savant"
+  },
+  "feature:Analyze Dweomer": {
+   "rating": 2,
+   "note": "At 6th, analyze dweomer for class level rounds a day.",
+   "page": 2,
+   "db": "Analyze Dweomer (Sp)",
+   "ref": "classes/prestige.md:6238-6301",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Savant"
+  },
+  "feature:Glyph-Finding": {
+   "rating": 1,
+   "note": "At 2nd, find writing-based magical traps with Spellcraft.",
+   "page": 2,
+   "db": "Glyph-Finding (Ex)",
+   "ref": "classes/prestige.md:6238-6301",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Savant"
+  },
+  "feature:Sigil Master": {
+   "rating": 1,
+   "note": "At 5th, + class level on saves against writing-based traps, and a save avoids triggering them.",
+   "page": 2,
+   "db": "Sigil Master (Su)",
+   "ref": "classes/prestige.md:6238-6301",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Savant"
+  },
+  "feature:Symbol Master": {
+   "rating": 1,
+   "note": "At 8th, +2 to your symbol spells' DCs, and once a day double sigil master against a symbol.",
+   "page": 2,
+   "db": "Symbol Master (Su)",
+   "ref": "classes/prestige.md:6238-6301",
+   "source": "Adventurer's Guide, Seekers of Secrets",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Savant"
+  },
+  "feeder:Wizard": {
+   "rating": 4,
+   "note": "Scribe Scroll is free and dispelling master converts prepared spells; one caster level is lost.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Sorcerer": {
+   "rating": 4,
+   "note": "Use Magic Device fits, and esoteric magic widens a small list of spells known.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  },
+  "feeder:Bard": {
+   "rating": 3,
+   "note": "Every skill fits; performance stalls.",
+   "page": 3,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Cleric": {
+   "rating": 2,
+   "note": "Spells climb, but Use Magic Device is cross-class and channel stalls.",
+   "page": 3,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Lodge scholar",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "MathFinder Savant",
+     10
+    ]
+   ],
+   "summary": "A human wizard 5 who enters at 6th, borrows spells from other lists, masters scrolls and wands, and finishes as a wizard."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Lodge scholar",
+   "rating": 3,
+   "pitch": "A human wizard 5 who enters at 6th, borrows spells from other lists, masters scrolls and wands, and finishes as a wizard.",
+   "online": "Online at 6th (adept activation); esoteric magic from 7th; scroll master at 8th; analyze dweomer at 11th; dispelling master at 12th.",
+   "round": "Cast your prepared spells; use scrolls and wands at your own caster level; convert a spare slot into dispel magic when needed.",
+   "tags": [
+    "casting",
+    "utility"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 16, Int 18 (16 + 2), Wis 12, Cha 10."
+    },
+    {
+     "what": "Classes",
+     "text": "Wizard 5, MathFinder Savant 10, wizard 5."
+    },
+    {
+     "what": "Lodge",
+     "text": "Any MathFinder lodge."
+    }
+   ],
+   "multiclass": "Wizard to 5, all ten savant levels, then wizard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Wizard 1: Magical Aptitude, Improved Initiative (human); Scribe Scroll (bonus)."
+    },
+    {
+     "lvl": 3,
+     "text": "Wizard 3: Spell Focus (conjuration)."
+    },
+    {
+     "lvl": 5,
+     "text": "Wizard 5: Augment Summoning; Craft Wondrous Item (bonus). 5 ranks each in Knowledge (arcana), Spellcraft and Use Magic Device."
+    },
+    {
+     "lvl": 6,
+     "text": "MathFinder Savant 1: adept activation, master scholar."
+    },
+    {
+     "lvl": 7,
+     "text": "MathFinder Savant 2: Extend Spell. Esoteric magic, glyph-finding."
+    },
+    {
+     "lvl": 8,
+     "text": "MathFinder Savant 3: scroll master."
+    },
+    {
+     "lvl": 9,
+     "text": "MathFinder Savant 4: Spell Penetration. Quick identification."
+    },
+    {
+     "lvl": 10,
+     "text": "MathFinder Savant 5: sigil master."
+    },
+    {
+     "lvl": 11,
+     "text": "MathFinder Savant 6: Quicken Spell. Analyze dweomer, silence master."
+    },
+    {
+     "lvl": 12,
+     "text": "MathFinder Savant 7: dispelling master."
+    },
+    {
+     "lvl": 13,
+     "text": "MathFinder Savant 8: Greater Spell Penetration. Symbol master."
+    },
+    {
+     "lvl": 14,
+     "text": "MathFinder Savant 9: spellcasting master."
+    },
+    {
+     "lvl": 15,
+     "text": "MathFinder Savant 10: Iron Will. Item master."
+    },
+    {
+     "lvl": 17,
+     "text": "Wizard 7: Toughness."
+    },
+    {
+     "lvl": 19,
+     "text": "Wizard 9: Combat Casting."
+    },
+    {
+     "lvl": 20,
+     "text": "Wizard 10: Maximize Spell (bonus). Wizard caster level 19; 9th-level spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Spells and DCs."
+    },
+    {
+     "item": "Wand and scroll collection",
+     "why": "Scroll master and adept activation pay off."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "One caster level is lost, at 1st.",
+    "Arcane school powers and arcane bond stall for ten levels.",
+    "Magical Aptitude is spent only for entry."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "MathFinder Savant",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Which spells esoteric magic can add",
+   "text": "Esoteric magic adds a spell from any class's list. Agree with your GM on limits, such as spells tied to another class's features, before you plan around them.",
+   "entries": [
+    "Lodge scholar"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Wizard 5": 6,
+    "Sorcerer 5": 6,
+    "Bard 5": 6,
+    "Cleric 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_pathfinder_savant/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

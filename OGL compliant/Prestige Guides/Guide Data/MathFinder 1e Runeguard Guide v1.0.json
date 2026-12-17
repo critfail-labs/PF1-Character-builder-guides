@@ -1,0 +1,331 @@
+{
+ "guide": "MathFinder 1e Runeguard Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Runeguard Guide (MF1)",
+ "classes": [
+  "Runeguard"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Virtuous Rune": {
+   "rating": 4,
+   "note": "One rune at 1st, more at 2nd, 4th, 5th, 6th, 8th and 9th (all seven by 9th), used class level times a day in all: zeal (swift-action metamagic and concentration bonus), generosity and humility (a spell slot becomes an insight bonus), charity (give an ally an abjuration spell), love (status link), temperance (negative energy immunity), kindness (double treat deadly wounds).",
+   "page": 2,
+   "db": "Virtuous Rune (Su)",
+   "ref": "classes/prestige.md:7172-7237",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Runeguard"
+  },
+  "feature:Rune Magic": {
+   "rating": 3,
+   "note": "Every spell with glyph or symbol in its name joins your class list.",
+   "page": 2,
+   "db": "Rune Magic",
+   "ref": "classes/prestige.md:7172-7237",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Runeguard"
+  },
+  "feature:Hidden Star Rune Rune Mastery": {
+   "rating": 3,
+   "note": "At 10th, permanency once a day as a spell-like ability; you still need the spell to make permanent, and only one such effect lasts.",
+   "page": 2,
+   "db": "Hidden Star Rune Rune Mastery (Su)",
+   "ref": "classes/prestige.md:7172-7237",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Runeguard"
+  },
+  "feature:Rune Focus": {
+   "rating": 2,
+   "note": "At 3rd, +1 DC for glyph, symbol and language-dependent spells; +2 at 7th; stacks with Spell Focus.",
+   "page": 2,
+   "db": "Rune Focus",
+   "ref": "classes/prestige.md:7172-7237",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Runeguard"
+  },
+  "feeder:Wizard": {
+   "rating": 4,
+   "note": "Scribe Scroll is free, both skills fit, and the symbol spells join a full arcane list.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "Both skills fit; glyph of warding and the symbols are already cleric spells, so rune focus is pure gain.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Arcanist": {
+   "rating": 3,
+   "note": "Both skills fit; zeal and generosity work well with flexible slots.",
+   "page": 2,
+   "db": "Arcanist",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Arcanist"
+  },
+  "feeder:Sorcerer": {
+   "rating": 2,
+   "note": "Glyph and symbol spells must still be spells known; Linguistics is cross-class.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Keeper of the seven virtues",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Runeguard",
+     10
+    ]
+   ],
+   "summary": "A human wizard 5 who enters at 6th, takes all ten runeguard levels for the runes and symbol spells, and finishes as a wizard."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Keeper of the seven virtues",
+   "rating": 4,
+   "pitch": "A human wizard 5 who enters at 6th, takes all ten runeguard levels for the runes and symbol spells, and finishes as a wizard.",
+   "online": "Online at 6th (glyph and symbol spells on your list, rune of zeal); rune focus at 8th; all seven runes at 14th; permanency at 15th.",
+   "round": "Swift-action zeal to add a +1-level metamagic feat (Extend Spell) to a key spell; generosity to turn a spare low slot into an ally's attack or AC bonus.",
+   "tags": [
+    "casting",
+    "support"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 18 (16 + 2), Wis 14, Cha 12."
+    },
+    {
+     "what": "Classes",
+     "text": "Wizard 5, Runeguard 10, wizard 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Neutral good, worshipping Soralyon."
+    }
+   ],
+   "multiclass": "Wizard to 5, all ten runeguard levels, then wizard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Wizard 1: Spell Focus (abjuration), Improved Initiative (human); Scribe Scroll (bonus) from wizard. Hidden Sin Empire as a bonus language."
+    },
+    {
+     "lvl": 3,
+     "text": "Wizard 3: Extend Spell."
+    },
+    {
+     "lvl": 5,
+     "text": "Wizard 5: Toughness; Empower Spell (bonus) from wizard. 5 ranks each in Linguistics and Spellcraft."
+    },
+    {
+     "lvl": 6,
+     "text": "Runeguard 1: rune magic; virtuous rune (zeal)."
+    },
+    {
+     "lvl": 7,
+     "text": "Runeguard 2: Spell Penetration. Virtuous rune (generosity)."
+    },
+    {
+     "lvl": 8,
+     "text": "Runeguard 3: rune focus +1."
+    },
+    {
+     "lvl": 9,
+     "text": "Runeguard 4: Greater Spell Penetration. Virtuous rune (temperance)."
+    },
+    {
+     "lvl": 10,
+     "text": "Runeguard 5: virtuous rune (humility)."
+    },
+    {
+     "lvl": 11,
+     "text": "Runeguard 6: Quicken Spell. Virtuous rune (charity)."
+    },
+    {
+     "lvl": 12,
+     "text": "Runeguard 7: rune focus +2."
+    },
+    {
+     "lvl": 13,
+     "text": "Runeguard 8: Iron Will. Virtuous rune (love)."
+    },
+    {
+     "lvl": 14,
+     "text": "Runeguard 9: virtuous rune (kindness)."
+    },
+    {
+     "lvl": 15,
+     "text": "Runeguard 10: Heighten Spell. Hidden Star Rune rune mastery."
+    },
+    {
+     "lvl": 17,
+     "text": "Wizard 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 19,
+     "text": "Wizard 9: Maximize Spell."
+    },
+    {
+     "lvl": 20,
+     "text": "Wizard 10: Persistent Spell (bonus) from wizard."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Spell DCs and bonus spells."
+    },
+    {
+     "item": "Pearl of power",
+     "why": "More slots for generosity and humility."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Runeguard 1st level adds no casting.",
+    "Most runes are standard actions that provoke.",
+    "Rune uses are shared: class level a day in all."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Runeguard",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Worshipping Soralyon",
+   "text": "Entry needs a good worshipper of Soralyon. This guide does not describe Soralyon; agree with your GM what the faith expects of you.",
+   "entries": [
+    "Keeper of the seven virtues"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "The rune of zeal",
+   "text": "Zeal lets you add any metamagic feat you know \"provided the metamagic feat only uses up a spell slot 1 level higher\". Agree with your GM whether that means the spell is cast in its normal slot (free metamagic) or still uses the higher slot; this guide assumes the normal slot, which is the reason to take it.",
+   "entries": [
+    "Keeper of the seven virtues"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Wizard 5": 6,
+    "Cleric 5": 6,
+    "Arcanist 6": 7,
+    "Sorcerer 6": 7
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_runeguard/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

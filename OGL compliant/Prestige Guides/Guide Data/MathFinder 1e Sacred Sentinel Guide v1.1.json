@@ -1,0 +1,348 @@
+{
+ "guide": "MathFinder 1e Sacred Sentinel Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Sacred Sentinel Guide (MF1)",
+ "classes": [
+  "Sacred Sentinel"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Renewed Bonds": {
+   "rating": 3,
+   "note": "At 2nd, levels stack with one class's companion, familiar or bond; and a cavalier, paladin or warpriest also adds half sentinel level to challenge, smite evil or blessings uses.",
+   "page": 2,
+   "db": "Renewed Bonds (Ex)",
+   "ref": "classes/prestige.md:7241-7305",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sacred%20Sentinel"
+  },
+  "feature:Healing Touch": {
+   "rating": 3,
+   "note": "At 3rd, 1 + half level times a day, heal 3d8 (4d8 at 6th, 5d8 at 9th), at range on any ally in your aura; counts as lay on hands for prerequisites and mercies.",
+   "page": 2,
+   "db": "Healing Touch (Su)",
+   "ref": "classes/prestige.md:7241-7305",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sacred%20Sentinel"
+  },
+  "feature:Swift Shield Other": {
+   "rating": 3,
+   "note": "At 8th, shield other as a quickened spell-like ability, Cha bonus times a day.",
+   "page": 2,
+   "db": "Swift Shield Other (Sp)",
+   "ref": "classes/prestige.md:7241-7305",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sacred%20Sentinel"
+  },
+  "feature:Strategic Protection": {
+   "rating": 2,
+   "note": "A move action gives up to Cha bonus allies +3 CMD and on stabilization checks within 30 ft.; +4 at 4th, +5 at 7th, +6 at 10th, with a wider aura.",
+   "page": 2,
+   "db": "Strategic Protection (Su)",
+   "ref": "classes/prestige.md:7241-7305",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sacred%20Sentinel"
+  },
+  "feature:Uncanny Dodge": {
+   "rating": 2,
+   "note": "At 5th, uncanny dodge; improved uncanny dodge if you already have it.",
+   "page": 2,
+   "db": "Uncanny Dodge (Ex)",
+   "ref": "classes/prestige.md:7241-7305",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sacred%20Sentinel"
+  },
+  "feature:Unyielding": {
+   "rating": 2,
+   "note": "At 10th, killed while your aura is up, you act until the start of your next turn.",
+   "page": 2,
+   "db": "Unyielding (Su)",
+   "ref": "classes/prestige.md:7241-7305",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sacred%20Sentinel"
+  },
+  "feature:Tempering Touch": {
+   "rating": 1,
+   "note": "At 3rd, allies you heal get +1 deflection AC and +1 sacred on saves while fighting defensively or in total defense; +2 at 6th, +3 at 9th.",
+   "page": 2,
+   "db": "Tempering Touch (Su)",
+   "ref": "classes/prestige.md:7241-7305",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sacred%20Sentinel"
+  },
+  "feature:Code of Hidden Forge God": {
+   "rating": 1,
+   "note": "A cost: break Hidden Forge God's paladin code and lose the class features for 24 hours.",
+   "page": 2,
+   "db": "Code of Hidden Forge God (Su)",
+   "ref": "classes/prestige.md:7241-7305",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sacred%20Sentinel"
+  },
+  "feeder:Paladin": {
+   "rating": 3,
+   "note": "Armor and code fit; renewed bonds keeps smite or the divine bond rising; spells and mercies stall.",
+   "page": 2,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  },
+  "feeder:Cavalier": {
+   "rating": 3,
+   "note": "Renewed bonds keeps the mount or challenge rising; the order edict changes to Hidden Forge God's code.",
+   "page": 2,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feeder:Fighter": {
+   "rating": 2,
+   "note": "Bonus feats pay for entry; armor and weapon training stall and nothing keeps rising.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Warpriest": {
+   "rating": 2,
+   "note": "Blessings uses keep rising, but entry is at 9th and fervor and spells stall.",
+   "page": 2,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Shield of the forge",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Paladin",
+     10
+    ],
+    [
+     "Sacred Sentinel",
+     10
+    ]
+   ],
+   "summary": "A human paladin 6 with a longsword and heavy shield who enters at 7th, takes all ten sentinel levels, and finishes as a paladin."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Shield of the forge",
+   "rating": 2,
+   "pitch": "A human paladin 6 with a longsword and heavy shield who enters at 7th, takes all ten sentinel levels, and finishes as a paladin.",
+   "online": "Online at 7th (strategic protection); renewed bonds at 8th; healing touch at 9th; uncanny dodge at 11th; swift shield other at 14th; unyielding at 16th.",
+   "round": "Move action: strategic protection; standard action: attack, or heal an ally in the aura at range; quickened shield other on the ally most at risk.",
+   "tags": [
+    "defense",
+    "support",
+    "healing"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 10, Con 14, Int 10, Wis 10, Cha 16."
+    },
+    {
+     "what": "Classes",
+     "text": "Paladin 6, Sacred Sentinel 10, paladin 4."
+    },
+    {
+     "what": "Alignment",
+     "text": "Lawful good, worshipping Hidden Forge God."
+    }
+   ],
+   "multiclass": "Paladin to 6, all ten sentinel levels, then paladin.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Paladin 1: Toughness, Power Attack (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Paladin 3: Endurance."
+    },
+    {
+     "lvl": 5,
+     "text": "Paladin 5: Shield Focus."
+    },
+    {
+     "lvl": 7,
+     "text": "Sentinel 1: Weapon Focus (longsword). Code of Hidden Forge God, strategic protection."
+    },
+    {
+     "lvl": 8,
+     "text": "Sentinel 2: renewed bonds (divine bond and smite evil)."
+    },
+    {
+     "lvl": 9,
+     "text": "Sentinel 3: Extra Lay On Hands. Healing touch, tempering touch."
+    },
+    {
+     "lvl": 11,
+     "text": "Sentinel 5: Improved Critical (longsword). Uncanny dodge."
+    },
+    {
+     "lvl": 13,
+     "text": "Sentinel 7: Iron Will. Strategic protection +5."
+    },
+    {
+     "lvl": 14,
+     "text": "Sentinel 8: swift shield other."
+    },
+    {
+     "lvl": 15,
+     "text": "Sentinel 9: Critical Focus. Healing touch 5d8."
+    },
+    {
+     "lvl": 16,
+     "text": "Sentinel 10: unyielding."
+    },
+    {
+     "lvl": 17,
+     "text": "Paladin 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 19,
+     "text": "Paladin 9: Staggering Critical."
+    }
+   ],
+   "items": [
+    {
+     "item": "Heavy steel shield and full plate",
+     "why": "AC for a front-line guardian."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    },
+    {
+     "item": "Headband of alluring charisma",
+     "why": "Strategic protection targets, swift shield other, smite and lay on hands."
+    }
+   ],
+   "weak_points": [
+    "Paladin spells, mercies and aura growth stall for ten levels.",
+    "Strategic protection only raises CMD.",
+    "Tempering touch rarely applies."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike is a free option), so the 1st-level pick goes elsewhere; Shield Focus also gives a big bonus against ranged attacks; Weapon Focus and Improved Critical cover the heavy blades group.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Paladin",
+     10
+    ],
+    [
+     "Sacred Sentinel",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Hidden Forge God and his paladin code",
+   "text": "Entry needs a lawful good worshipper of Hidden Forge God, and every sentinel follows Hidden Forge God's paladin code (from Hidden Middle Sea Gods, outside the reference files). Agree with your GM what the code demands, and for a cavalier, how it replaces your order's edicts.",
+   "entries": [
+    "Shield of the forge"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Shield of the forge"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Shield of the forge"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 7,
+   "qualifies_at": 6,
+   "levels": 10,
+   "routes": {
+    "Paladin 6": 7,
+    "Fighter 6": 7,
+    "Cavalier 6": 7,
+    "Warpriest 8": 9
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_sacred_sentinel/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: renewed bonds gives a paladin both the divine bond stacking and half level to smite evil)"
+ }
+}

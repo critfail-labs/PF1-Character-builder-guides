@@ -1,0 +1,394 @@
+{
+ "guide": "MathFinder 1e Hidden Tarot Reader Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Hidden Tarot Reader Guide (MF1)",
+ "classes": [
+  "Hidden Tarot Reader"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 3,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Hidden Tarot Casting": {
+   "rating": 4,
+   "note": "From 2nd, class level times a day, draw three Hidden Tarot cards as you cast a spell (adds a somatic and a focus component, not casting time). Cards of the suits you have towers for boost it; a card matching your alignment exactly counts twice. Cannot be combined with metamagic.",
+   "page": 2,
+   "db": "Hidden Tarot Casting (Su)",
+   "ref": "classes/prestige.md:3639-3726",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Tarot%20Reader"
+  },
+  "feature:Tower of Charisma": {
+   "rating": 4,
+   "note": "At 4th, +1 to the spell's save DC per Charisma card drawn.",
+   "page": 2,
+   "db": "Tower of Charisma (Su)",
+   "ref": "classes/prestige.md:3639-3726",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Tarot%20Reader"
+  },
+  "feature:Tower of Wisdom": {
+   "rating": 3,
+   "note": "At 9th, +1 caster level per Wisdom card drawn.",
+   "page": 2,
+   "db": "Tower of Wisdom (Su)",
+   "ref": "classes/prestige.md:3639-3726",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Tarot%20Reader"
+  },
+  "feature:Tower of Strength": {
+   "rating": 3,
+   "note": "At 3rd, a damaging spell deals +1 damage per die per Strength card drawn.",
+   "page": 2,
+   "db": "Tower of Strength (Su)",
+   "ref": "classes/prestige.md:3639-3726",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Tarot%20Reader"
+  },
+  "feature:Blessing of the Hidden Tarot": {
+   "rating": 3,
+   "note": "Once a day, a 10-minute reading for you and allies within 20 feet: +1 insight bonus for 24 hours by the most-drawn suit (attacks, AC, damage, skills, saves, or caster level and concentration checks).",
+   "page": 2,
+   "db": "Blessing of the Hidden Tarot (Su)",
+   "ref": "classes/prestige.md:3639-3726",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Tarot%20Reader"
+  },
+  "feature:Spirit Deck": {
+   "rating": 2,
+   "note": "At 5th, 1 + Cha times a day, a standard action: draw class level cards; each exact match deals 5 damage, partial 3, other 1, opposite 0, to one target within 30 feet.",
+   "page": 2,
+   "db": "Spirit Deck (Su)",
+   "ref": "classes/prestige.md:3639-3726",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Tarot%20Reader"
+  },
+  "feature:Divination": {
+   "rating": 2,
+   "note": "At 6th, divination once a day at your character level.",
+   "page": 2,
+   "db": "Divination (Sp)",
+   "ref": "classes/prestige.md:3639-3726",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Tarot%20Reader"
+  },
+  "feature:Reading the Signs": {
+   "rating": 2,
+   "note": "At 10th, draw an extra card and ignore one when harrow casting or using spirit deck or a magic deck (not a harrowing); every 1d4 rounds.",
+   "page": 2,
+   "db": "Reading the Signs (Ex)",
+   "ref": "classes/prestige.md:3639-3726",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Tarot%20Reader"
+  },
+  "feature:Tower of Intelligence": {
+   "rating": 2,
+   "note": "At 2nd, +1 on caster level checks against spell resistance per Intelligence card.",
+   "page": 2,
+   "db": "Tower of Intelligence (Su)",
+   "ref": "classes/prestige.md:3639-3726",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Tarot%20Reader"
+  },
+  "feature:Tower of Constitution": {
+   "rating": 2,
+   "note": "At 7th, heal 1d6 per Constitution card.",
+   "page": 2,
+   "db": "Tower of Constitution (Ex)",
+   "ref": "classes/prestige.md:3639-3726",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Tarot%20Reader"
+  },
+  "feature:Tower of Dexterity": {
+   "rating": 2,
+   "note": "At 8th, +1 on Reflex saves and to AC until your next turn per Dexterity card.",
+   "page": 2,
+   "db": "Tower of Dexterity (Su)",
+   "ref": "classes/prestige.md:3639-3726",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Tarot%20Reader"
+  },
+  "feeder:Bard": {
+   "rating": 4,
+   "note": "Perform and Knowledge are class skills; Charisma suits spirit deck; spells keep coming.",
+   "page": 3,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Sorcerer": {
+   "rating": 3,
+   "note": "Charisma suits spirit deck; bloodline powers stall; Perform is cross-class.",
+   "page": 3,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  },
+  "feeder:Wizard": {
+   "rating": 3,
+   "note": "Full casting; arcane school powers stall; Perform is cross-class.",
+   "page": 3,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Oracle": {
+   "rating": 3,
+   "note": "Full casting; revelations stall; Perform is cross-class.",
+   "page": 3,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Card-reading bard",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Bard",
+     10
+    ],
+    [
+     "Hidden Tarot Reader",
+     10
+    ]
+   ],
+   "summary": "A human chaotic good bard 7 who enters at 8th, keeps every caster level, and adds Hidden Tarot cards to enchantments for higher DCs."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Card-reading bard",
+   "rating": 3,
+   "pitch": "A human chaotic good bard 7 who enters at 8th, keeps every caster level, and adds Hidden Tarot cards to enchantments for higher DCs.",
+   "online": "Online at 8th (blessing); harrow casting at 9th; tower of Charisma at 11th; spirit deck at 12th; divination at 13th; tower of Wisdom at 16th.",
+   "round": "Start inspire courage; then cast your best enchantment with harrow casting for a chance at +1 to +3 DC.",
+   "tags": [
+    "casting",
+    "support"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 14, Wis 12, Cha 18 (16 + 2)."
+    },
+    {
+     "what": "Classes",
+     "text": "Bard 7, Hidden Tarot Reader 10, bard 3."
+    },
+    {
+     "what": "Alignment",
+     "text": "Chaotic good (more exact matches than a partial alignment)."
+    }
+   ],
+   "multiclass": "Bard to 7, all ten harrower levels, then bard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Bard 1: Harrowed, Spell Focus (enchantment) (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Bard 3: Improved Initiative."
+    },
+    {
+     "lvl": 5,
+     "text": "Bard 5: Greater Spell Focus (enchantment). 5 ranks each in Knowledge (arcana) and Perform."
+    },
+    {
+     "lvl": 7,
+     "text": "Bard 7: Spell Penetration. 3rd-level spells, including three divinations."
+    },
+    {
+     "lvl": 8,
+     "text": "Hidden Tarot Reader 1: blessing of the Hidden Tarot."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Tarot Reader 2: Toughness. Hidden Tarot casting, tower of Intelligence."
+    },
+    {
+     "lvl": 10,
+     "text": "Hidden Tarot Reader 3: tower of Strength."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Tarot Reader 4: Iron Will. Tower of Charisma."
+    },
+    {
+     "lvl": 12,
+     "text": "Hidden Tarot Reader 5: spirit deck."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Tarot Reader 6: Greater Spell Penetration. Divination."
+    },
+    {
+     "lvl": 14,
+     "text": "Hidden Tarot Reader 7: tower of Constitution."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Tarot Reader 8: Combat Casting. Tower of Dexterity."
+    },
+    {
+     "lvl": 16,
+     "text": "Hidden Tarot Reader 9: tower of Wisdom."
+    },
+    {
+     "lvl": 17,
+     "text": "Hidden Tarot Reader 10: Lightning Reflexes. Reading the signs."
+    },
+    {
+     "lvl": 19,
+     "text": "Bard 9: Great Fortitude."
+    },
+    {
+     "lvl": 20,
+     "text": "Bard 10: bard caster level 20; 6th-level bard spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of alluring charisma",
+     "why": "Spells, DCs and spirit deck uses."
+    },
+    {
+     "item": "Hidden Tarot deck",
+     "why": "Required for entry and for every card feature."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Bardic performance stalls for ten levels.",
+    "Every boost depends on the draw.",
+    "No metamagic on harrow-cast spells."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Bard",
+     10
+    ],
+    [
+     "Hidden Tarot Reader",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Hidden Tarot decks and how to draw",
+   "text": "The class needs a physical or simulated Hidden Tarot deck. Agree with your GM how draws are made at the table, so harrow casting does not slow play.",
+   "entries": [
+    "Card-reading bard"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Spells known for spontaneous casters",
+   "text": "The harrower's spells text grants new spells per day but, unlike most prestige classes, does not mention spells known. Agree with your GM whether a bard or sorcerer also gains spells known.",
+   "entries": [
+    "Card-reading bard"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Bard 7": 8,
+    "Sorcerer 6": 7,
+    "Wizard 5": 6,
+    "Oracle 6": 7
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_harrower/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.1 (fourth rules pass: bottom line gives the sorcerer entry level (7th))"
+ }
+}

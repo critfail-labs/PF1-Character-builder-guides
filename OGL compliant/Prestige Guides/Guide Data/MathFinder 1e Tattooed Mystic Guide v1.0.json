@@ -1,0 +1,360 @@
+{
+ "guide": "MathFinder 1e Tattooed Mystic Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Tattooed Mystic Guide (MF1)",
+ "classes": [
+  "Tattooed Mystic"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Mystic Tattoo": {
+   "rating": 5,
+   "note": "At 2nd and every 2 levels, a tattoo that uses no slot: pouncing beasts (standard-action summons), blistering bands (energy aura), flickering eye (concealment), and four more; most stack.",
+   "page": 2,
+   "db": "Mystic Tattoo (Su)",
+   "ref": "classes/prestige.md:8735-8802",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Tattooed%20Mystic"
+  },
+  "feature:Familiar Tattoo": {
+   "rating": 3,
+   "note": "A familiar as the tattooed sorcerer's, which can turn into a tattoo on your skin and keep its special ability.",
+   "page": 2,
+   "db": "Familiar Tattoo (Su)",
+   "ref": "classes/prestige.md:8735-8802",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Tattooed%20Mystic"
+  },
+  "feature:Magical Tattoo Artist": {
+   "rating": 2,
+   "note": "At 3rd, Inscribe Magical Tattoo as a bonus feat.",
+   "page": 2,
+   "db": "Magical Tattoo Artist",
+   "ref": "classes/prestige.md:8735-8802",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Tattooed%20Mystic"
+  },
+  "feature:Tattoo Mastery": {
+   "rating": 2,
+   "note": "At 7th, use your own ability modifier, feats and caster level for spell tattoos you craft.",
+   "page": 2,
+   "db": "Tattoo Mastery (Ex)",
+   "ref": "classes/prestige.md:8735-8802",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Tattooed%20Mystic"
+  },
+  "feature:Skillful Tattooist": {
+   "rating": 1,
+   "note": "At 5th, craft magical tattoos on your own body in half the time.",
+   "page": 2,
+   "db": "Skillful Tattooist (Ex)",
+   "ref": "classes/prestige.md:8735-8802",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Tattooed%20Mystic"
+  },
+  "feature:Potent Tattoos": {
+   "rating": 1,
+   "note": "At 9th, +1 caster level when you set a spell tattoo's DC from your caster level.",
+   "page": 2,
+   "db": "Potent Tattoos (Ex)",
+   "ref": "classes/prestige.md:8735-8802",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Tattooed%20Mystic"
+  },
+  "feeder:Sorcerer": {
+   "rating": 4,
+   "note": "The tattooed sorcerer archetype gives Hidden Frontier Tattoo free; Craft is a class skill; bloodline powers stall.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  },
+  "feeder:Wizard": {
+   "rating": 3,
+   "note": "Spell Focus and 2nd-level spells come early; Craft is a class skill; school powers stall.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Druid": {
+   "rating": 3,
+   "note": "Pouncing beasts speeds summon nature's ally; Craft and Spellcraft are class skills; wild shape stalls.",
+   "page": 2,
+   "db": "Druid",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid"
+  },
+  "feeder:Witch": {
+   "rating": 2,
+   "note": "Craft and Spellcraft are class skills; hexes stall.",
+   "page": 2,
+   "db": "Witch",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Witch"
+  },
+  "feeder:Bard": {
+   "rating": 2,
+   "note": "Fits the skills; flickering eye and twisting script suit an illusion or enchantment bard; performances stall.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Inked summoner",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Sorcerer",
+     10
+    ],
+    [
+     "Tattooed Mystic",
+     10
+    ]
+   ],
+   "summary": "A human tattooed sorcerer 5 who enters at 6th, takes pouncing beasts four times so summon monster up to 9th level is a standard action, and finishes as a sorcerer."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Inked summoner",
+   "rating": 3,
+   "pitch": "A human tattooed sorcerer 5 who enters at 6th, takes pouncing beasts four times so summon monster up to 9th level is a standard action, and finishes as a sorcerer.",
+   "online": "Online at 7th (pouncing beasts: summon monster I to III as a standard action); each later pick raises the cap by two spell levels, ahead of the summons you can cast.",
+   "round": "Cast summon monster as a standard action with the summons next to you, then move or act again; keep the familiar safe as a tattoo.",
+   "tags": [
+    "casting",
+    "summoning"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (Hidden Frontier): a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 14, Wis 12, Cha 18 (16 + 2)."
+    },
+    {
+     "what": "Classes",
+     "text": "Sorcerer (tattooed sorcerer) 5, Tattooed Mystic 10, sorcerer 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any."
+    }
+   ],
+   "multiclass": "Tattooed sorcerer to 5, all ten mystic levels, then sorcerer.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Sorcerer 1: Spell Focus (conjuration), Improved Initiative (human); Hidden Frontier Tattoo (bonus) from tattooed sorcerer. Hidden Sin Empire as a bonus language."
+    },
+    {
+     "lvl": 3,
+     "text": "Sorcerer 3: Augment Summoning."
+    },
+    {
+     "lvl": 5,
+     "text": "Sorcerer 5: Superior Summoning. 5 ranks each in Craft (tattoo) and Spellcraft."
+    },
+    {
+     "lvl": 6,
+     "text": "Tattooed Mystic 1: familiar tattoo."
+    },
+    {
+     "lvl": 7,
+     "text": "Tattooed Mystic 2: Greater Spell Focus (conjuration). Mystic tattoo (pouncing beasts)."
+    },
+    {
+     "lvl": 8,
+     "text": "Tattooed Mystic 3: Inscribe Magical Tattoo (bonus) from magical tattoo artist."
+    },
+    {
+     "lvl": 9,
+     "text": "Tattooed Mystic 4: Spell Penetration. Mystic tattoo (pouncing beasts, 5th level)."
+    },
+    {
+     "lvl": 10,
+     "text": "Tattooed Mystic 5: skillful tattooist."
+    },
+    {
+     "lvl": 11,
+     "text": "Tattooed Mystic 6: Extend Spell. Mystic tattoo (pouncing beasts, 7th level)."
+    },
+    {
+     "lvl": 12,
+     "text": "Tattooed Mystic 7: tattoo mastery."
+    },
+    {
+     "lvl": 13,
+     "text": "Tattooed Mystic 8: Greater Spell Penetration. Mystic tattoo (pouncing beasts, 9th level)."
+    },
+    {
+     "lvl": 14,
+     "text": "Tattooed Mystic 9: potent tattoos."
+    },
+    {
+     "lvl": 15,
+     "text": "Tattooed Mystic 10: Iron Will. Mystic tattoo (blistering bands)."
+    },
+    {
+     "lvl": 17,
+     "text": "Sorcerer 7: Toughness."
+    },
+    {
+     "lvl": 19,
+     "text": "Sorcerer 9: Quicken Spell."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of alluring charisma",
+     "why": "More spells and higher DCs."
+    },
+    {
+     "item": "Rod of extend metamagic",
+     "why": "Longer-lasting summons without Extend slots."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Three caster levels are lost (summon monster IX comes late).",
+    "Bloodline powers stall for ten levels.",
+    "Pouncing beasts needs the summons to appear next to you."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Sorcerer",
+     10
+    ],
+    [
+     "Tattooed Mystic",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Hidden Sin Empire as a bonus language",
+   "text": "The class needs you to speak Hidden Sin Empire, a dead language. Agree with your GM whether a Hidden Frontier can take it as a bonus language for high Intelligence or must buy it with a Linguistics rank.",
+   "entries": [
+    "Inked summoner"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Do mystic levels improve the familiar?",
+   "text": "Familiar tattoo is \"exactly like\" the tattooed sorcerer's, which counts sorcerer levels for the familiar. Agree with your GM which levels set your familiar's powers, and whether a tattooed sorcerer gets a second familiar or keeps one.",
+   "entries": [
+    "Inked summoner"
+   ],
+   "page": 4
+  },
+  {
+   "n": 3,
+   "title": "Magic tattoo rules",
+   "text": "Magical tattoo artist, skillful tattooist, tattoo mastery and potent tattoos use the magic and spell tattoo rules from Hidden Middle Sea Magic, which are not in the reference files. Agree with your GM how they work at your table.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Tattooed sorcerer 5": 6,
+    "Wizard 5": 6,
+    "Bard 5": 6,
+    "Druid 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_tattooed_mystic/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

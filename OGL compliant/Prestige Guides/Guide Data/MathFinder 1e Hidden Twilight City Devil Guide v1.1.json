@@ -1,0 +1,345 @@
+{
+ "guide": "MathFinder 1e Hidden Twilight City Devil Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Hidden Twilight City Devil Guide (MF1)",
+ "classes": [
+  "Hidden Twilight City Devil"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Council's Secret": {
+   "rating": 4,
+   "note": "At 2nd and every 2 levels, a rogue talent with character level as rogue level; advanced talents from 6th. Or +1 psychic spellcasting level (up to three times).",
+   "page": 2,
+   "db": "Council’s Secret",
+   "ref": "classes/prestige.md:9241-9310",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Twilight%20City%20Devil"
+  },
+  "feature:Founders' Favor": {
+   "rating": 4,
+   "note": "Class level + Int, Wis or Cha points a day: +1/2 class level on a skill check, and founder powers (see through locks and walls, urban speed, warp wood, water breathing, cure serious wounds, suggestion).",
+   "page": 2,
+   "db": "Founders’ Favor (Su)",
+   "ref": "classes/prestige.md:9241-9310",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Twilight%20City%20Devil"
+  },
+  "feature:Sneak Attack": {
+   "rating": 3,
+   "note": "+1d6 at 3rd, 6th and 9th, stacking with other sneak attack.",
+   "page": 2,
+   "db": "Sneak Attack (Ex)",
+   "ref": "classes/prestige.md:9241-9310",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Twilight%20City%20Devil"
+  },
+  "feature:Classically Trained": {
+   "rating": 3,
+   "note": "Use Weapon Finesse with a longsword held in one hand.",
+   "page": 2,
+   "db": "Classically Trained (Ex)",
+   "ref": "classes/prestige.md:9241-9310",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Twilight%20City%20Devil"
+  },
+  "feeder:Rogue (Unchained)": {
+   "rating": 5,
+   "note": "Weapon Finesse free, Dex to damage at 3rd, and talents continue; finesse training stalls.",
+   "page": 2,
+   "db": "Rogue (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue%20%28Unchained%29"
+  },
+  "feeder:Rogue": {
+   "rating": 4,
+   "note": "Talents continue and sneak attack stacks; needs Weapon Finesse as a feat.",
+   "page": 2,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "feeder:Investigator": {
+   "rating": 3,
+   "note": "Skills fit and talents arrive; inspiration helps skill checks; extracts stall.",
+   "page": 2,
+   "db": "Investigator",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Investigator"
+  },
+  "feeder:Slayer": {
+   "rating": 3,
+   "note": "Sneak attack and studied target; talents continue as rogue talents.",
+   "page": 2,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feeder:Mesmerist": {
+   "rating": 2,
+   "note": "Council's secret can advance psychic casting instead; tricks stall.",
+   "page": 2,
+   "db": "Mesmerist",
+   "source": "OA",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Mesmerist"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Council blade",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Rogue (Unchained)",
+     10
+    ],
+    [
+     "Hidden Twilight City Devil",
+     10
+    ]
+   ],
+   "summary": "A human unchained rogue 5 who enters at 6th, finesses a longsword, keeps taking talents, and finishes as a rogue."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Council blade",
+   "rating": 4,
+   "pitch": "A human unchained rogue 5 who enters at 6th, finesses a longsword, keeps taking talents, and finishes as a rogue.",
+   "online": "Online at 6th (longsword finesse, favor points); a talent at 7th; urban speed and sneak attack at 8th; warp wood at 10th; advanced talents from 11th; healing at 13th.",
+   "round": "Flank or catch a foe flat-footed; hit with a finessed longsword for sneak attack; spend favor on a key Acrobatics or Stealth check.",
+   "tags": [
+    "melee",
+    "skills"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 18 (16 + 2), Con 14, Int 14, Wis 10, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Rogue (Unchained) 5, Hidden Twilight City Devil 10, rogue (unchained) 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any nonlawful."
+    }
+   ],
+   "multiclass": "Unchained rogue to 5, all ten Hidden Twilight City devil levels, then unchained rogue.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rogue 1: Deceitful, Dodge (human); Weapon Finesse (bonus) from finesse training."
+    },
+    {
+     "lvl": 2,
+     "text": "Rogue 2: fast stealth (talent)."
+    },
+    {
+     "lvl": 3,
+     "text": "Rogue 3: Combat Reflexes."
+    },
+    {
+     "lvl": 4,
+     "text": "Rogue 4: trap spotter (talent)."
+    },
+    {
+     "lvl": 5,
+     "text": "Rogue 5: Iron Will. 5 ranks in Knowledge (local), Acrobatics, Bluff and Stealth."
+    },
+    {
+     "lvl": 6,
+     "text": "Hidden Twilight City Devil 1: classically trained, founders' favor (eye of Hidden Name 458)."
+    },
+    {
+     "lvl": 7,
+     "text": "Hidden Twilight City Devil 2: Weapon Focus (longsword); offensive defense (talent)."
+    },
+    {
+     "lvl": 8,
+     "text": "Hidden Twilight City Devil 3: Hidden Name 975's guidance; sneak attack."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Twilight City Devil 4: Mobility; resiliency (talent). Eye of Hidden Name 458 (barriers)."
+    },
+    {
+     "lvl": 10,
+     "text": "Hidden Twilight City Devil 5: Adel's craftsmanship."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Twilight City Devil 6: Toughness; crippling strike (talent)."
+    },
+    {
+     "lvl": 12,
+     "text": "Hidden Twilight City Devil 7: Hidden Name 743's bounty."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Twilight City Devil 8: Improved Critical (longsword); opportunist (talent). Adel's craftsmanship (passwall, statue), Hidden Name 131's recovery."
+    },
+    {
+     "lvl": 14,
+     "text": "Hidden Twilight City Devil 9: Dotara's shroud; sneak attack."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Twilight City Devil 10: Lightning Reflexes; defensive roll (talent)."
+    },
+    {
+     "lvl": 17,
+     "text": "Rogue 7: Spring Attack."
+    },
+    {
+     "lvl": 19,
+     "text": "Rogue 9: Great Fortitude."
+    }
+   ],
+   "items": [
+    {
+     "item": "Agile longsword",
+     "why": "Dex to damage with the finessed longsword, if your GM allows agile on it (see Ask Your GM)."
+    },
+    {
+     "item": "Belt of incredible dexterity",
+     "why": "Attack, AC, Reflex and skills."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Sneak attack grows by only 3d6 in ten levels.",
+    "Unchained finesse training and debilitating injury stall.",
+    "Several founder powers need a city or wood."
+   ],
+   "eitr": "Under EitR, Weapon Finesse no longer exists (ASK YOUR GM #1): the unchained rogue's finesse training grant and the requirement need a ruling, and a longsword is not a finesse weapon. Dodge includes Mobility, so the 9th-level pick goes to Improved Initiative; Spring Attack needs only Dodge; Weapon Focus and Improved Critical cover heavy blades.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Rogue (Unchained)",
+     10
+    ],
+    [
+     "Hidden Twilight City Devil",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Weapon Finesse under EitR",
+   "text": "EitR removes Weapon Finesse. Agree with your GM whether the requirement is waived, met by Agile Combatant (EitR's swap table), or met by the unchained rogue's finesse training; and that classically trained makes a one-handed longsword a finesse weapon for you.",
+   "entries": [
+    "Council blade"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Agile on a longsword",
+   "text": "The agile weapon property normally needs a weapon usable with Weapon Finesse. Agree that classically trained makes your longsword qualify, and whether an unchained rogue can pick the longsword for finesse training's Dex to damage.",
+   "entries": [
+    "Council blade"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Council blade"
+  ],
+  "not_dependent": [
+   "Alignment, religion and skill requirements",
+   "Founders' favor, council's secret and sneak attack"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Council blade"
+  ],
+  "not_dependent": [
+   "Alignment, religion and skill requirements",
+   "Founders' favor, council's secret and sneak attack"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Unchained rogue 5": 6,
+    "Rogue 5": 6,
+    "Slayer 5": 6,
+    "Investigator 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_westcrown_devil/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: the sample build now lists the founders' favor gains at Hidden Twilight City devil 4th and 8th)"
+ }
+}

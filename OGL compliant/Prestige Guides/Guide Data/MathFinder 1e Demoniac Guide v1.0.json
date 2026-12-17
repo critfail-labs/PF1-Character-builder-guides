@@ -1,0 +1,357 @@
+{
+ "guide": "MathFinder 1e Demoniac Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Demoniac Guide (MF1)",
+ "classes": [
+  "Demoniac"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Demonic Mark": {
+   "rating": 4,
+   "note": "Once a day, cast a spell without expending it; the spell gains the chaotic and evil descriptors.",
+   "page": 2,
+   "db": "Demonic Mark (Ex)",
+   "ref": "classes/prestige.md:2179-2249",
+   "source": "Book of the Damned, MathFinder #15: The Armageddon Echo, Book of the Damned - Volume 2: Lords of Chaos",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Demoniac"
+  },
+  "feature:Demonic Boon": {
+   "rating": 4,
+   "note": "Your patron's three boons at 3rd, 6th and 9th, in the category you chose (evangelist, exalted or sentinel). Their text is in each patron's entry (unverified here).",
+   "page": 2,
+   "db": "Demonic Boon (Ex, Sp, or Su)",
+   "ref": "classes/prestige.md:2179-2249",
+   "source": "Book of the Damned, MathFinder #15: The Armageddon Echo, Book of the Damned - Volume 2: Lords of Chaos",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Demoniac"
+  },
+  "feature:Demonic Form": {
+   "rating": 4,
+   "note": "At 10th, a standard action to become a native demon outsider: DR 10/good and cold iron, acid, cold and fire resistance 10, telepathy 100 ft, and wings, gills or another chosen trait.",
+   "page": 2,
+   "db": "Demonic Form (Su)",
+   "ref": "classes/prestige.md:2179-2249",
+   "source": "Book of the Damned, MathFinder #15: The Armageddon Echo, Book of the Damned - Volume 2: Lords of Chaos",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Demoniac"
+  },
+  "feature:Energumen": {
+   "rating": 3,
+   "note": "At 2nd, once a day as a free action, a demonic spirit gives +2 to one ability for your class level in rounds; +4 with electricity resistance at 5th; +6 with electricity and poison immunity at 7th. Afterward you are confused for as many rounds (DC 25 Will each round to end it).",
+   "page": 2,
+   "db": "Energumen (Su)",
+   "ref": "classes/prestige.md:2179-2249",
+   "source": "Book of the Damned, MathFinder #15: The Armageddon Echo, Book of the Damned - Volume 2: Lords of Chaos",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Demoniac"
+  },
+  "feature:Summon Demon": {
+   "rating": 3,
+   "note": "At 4th, summon monster VI once a day for demons; at 8th, summon monster VIII once a day as well.",
+   "page": 2,
+   "db": "Summon Demon (Sp)",
+   "ref": "classes/prestige.md:2179-2249",
+   "source": "Book of the Damned, MathFinder #15: The Armageddon Echo, Book of the Damned - Volume 2: Lords of Chaos",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Demoniac"
+  },
+  "feature:Obedience": {
+   "rating": 2,
+   "note": "A daily obedience to your demon lord; choose evangelist, exalted or sentinel at 1st. Missing it costs the class's abilities, including the casting it advanced.",
+   "page": 2,
+   "db": "Obedience (Ex)",
+   "ref": "classes/prestige.md:2179-2249",
+   "source": "Book of the Damned, MathFinder #15: The Armageddon Echo, Book of the Damned - Volume 2: Lords of Chaos",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Demoniac"
+  },
+  "feature:Damned": {
+   "rating": 1,
+   "note": "When you die, your soul goes to the Abyss; resurrection needs a caster level check (DC 10 + your level).",
+   "page": 2,
+   "db": "Damned (Ex)",
+   "ref": "classes/prestige.md:2179-2249",
+   "source": "Book of the Damned, MathFinder #15: The Armageddon Echo, Book of the Damned - Volume 2: Lords of Chaos",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Demoniac"
+  },
+  "feeder:Sorcerer": {
+   "rating": 4,
+   "note": "Enters at 8th; Charisma for Intimidate, and the abyssal bloodline fits the theme. Bloodline powers stall.",
+   "page": 3,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "Enters at 8th with Knowledge (religion) for the obedience; channel and domains stall.",
+   "page": 3,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Wizard": {
+   "rating": 3,
+   "note": "Enters at 8th; school powers stall; Intimidate is cross-class.",
+   "page": 3,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Bard": {
+   "rating": 3,
+   "note": "Enters at 8th with strong enchantments; bardic performance stalls.",
+   "page": 3,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Abyssal channeler",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Sorcerer",
+     10
+    ],
+    [
+     "Demoniac",
+     10
+    ]
+   ],
+   "summary": "A human abyssal-bloodline sorcerer 7 who enters at 8th, recasts a spell daily, takes the patron's boons early, and finishes as a sorcerer."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Abyssal channeler",
+   "rating": 3,
+   "pitch": "A human abyssal-bloodline sorcerer 7 who enters at 8th, recasts a spell daily, takes the patron's boons early, and finishes as a sorcerer.",
+   "online": "Online at 8th (demonic mark); energumen at 9th; first boon at 10th; summon demon at 11th; demonic form at 17th.",
+   "round": "Cast your strongest enchantment, recast it with demonic mark, and save energumen for the round you need +4 or +6 Charisma.",
+   "tags": [
+    "casting",
+    "enchantment"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 12, Wis 12, Cha 19 (17 + 2)."
+    },
+    {
+     "what": "Classes",
+     "text": "Sorcerer 7, Demoniac 10, sorcerer 3."
+    },
+    {
+     "what": "Bloodline",
+     "text": "Abyssal; Abyssal language from Linguistics or Intelligence."
+    }
+   ],
+   "multiclass": "Sorcerer to 7, all ten demoniac levels, then sorcerer.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Sorcerer 1: Spell Focus (enchantment), Iron Will (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Sorcerer 3: Fiendish Obedience. 3 ranks of Knowledge (religion)."
+    },
+    {
+     "lvl": 5,
+     "text": "Sorcerer 5: Greater Spell Focus (enchantment)."
+    },
+    {
+     "lvl": 7,
+     "text": "Sorcerer 7: Spell Penetration; Empower Spell (bloodline). 7 ranks each in Intimidate, Knowledge (planes) and Spellcraft."
+    },
+    {
+     "lvl": 8,
+     "text": "Demoniac 1: demonic mark, obedience (exalted), damned."
+    },
+    {
+     "lvl": 9,
+     "text": "Demoniac 2: Toughness. Energumen +2."
+    },
+    {
+     "lvl": 10,
+     "text": "Demoniac 3: first demonic boon."
+    },
+    {
+     "lvl": 11,
+     "text": "Demoniac 4: Quicken Spell. Summon demon (summon monster VI)."
+    },
+    {
+     "lvl": 13,
+     "text": "Demoniac 6: Persistent Spell. Second boon."
+    },
+    {
+     "lvl": 15,
+     "text": "Demoniac 8: Greater Spell Penetration. Summon monster VIII."
+    },
+    {
+     "lvl": 16,
+     "text": "Demoniac 9: third boon."
+    },
+    {
+     "lvl": 17,
+     "text": "Demoniac 10: Heighten Spell. Demonic form."
+    },
+    {
+     "lvl": 19,
+     "text": "Sorcerer 9: Improved Initiative."
+    },
+    {
+     "lvl": 20,
+     "text": "Sorcerer 10: caster level 19; 9th-level arcane spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of alluring charisma",
+     "why": "Spell DCs and Intimidate."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves, including the Will save to end energumen's confusion."
+    },
+    {
+     "item": "Scroll of protection from chaos",
+     "why": "Ends energumen early, and its confusion with it."
+    }
+   ],
+   "weak_points": [
+    "Only fits an evil campaign with demon worship.",
+    "Energumen leaves you confused unless you end it with protection from chaos or evil.",
+    "Bloodline powers stay at 7th-level strength until 18th."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Sorcerer",
+     10
+    ],
+    [
+     "Demoniac",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "An evil character in your campaign",
+   "text": "The class is chaotic evil and sworn to a demon lord. Agree with your GM and the group that an evil, demon-worshipping character fits the campaign.",
+   "entries": [
+    "Abyssal channeler"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Your patron's obedience and boons",
+   "text": "Boons come from your demon lord's entry in Book of the Damned or similar books, outside the reference files. Read them with your GM before choosing evangelist, exalted or sentinel.",
+   "entries": [
+    "Abyssal channeler"
+   ],
+   "page": 4
+  },
+  {
+   "n": 3,
+   "title": "The demonic trauma",
+   "text": "Entry needs a demon to drop you below 0 hp, deal 10 ability damage or drain, or control you for a day. Agree how the story provides it.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 8,
+   "qualifies_at": 7,
+   "levels": 10,
+   "routes": {
+    "Sorcerer 7": 8,
+    "Wizard 7": 8,
+    "Cleric 7": 8,
+    "Bard 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_demoniac/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

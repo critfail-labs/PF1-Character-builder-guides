@@ -1,0 +1,367 @@
+{
+ "guide": "MathFinder 1e Nature Warden Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Nature Warden Guide (MF1)",
+ "classes": [
+  "Nature Warden"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Companion Bond": {
+   "rating": 5,
+   "note": "Warden levels stack with every class that grants an animal companion, and you share an empathic link; at 5th, the companion gets your favored terrain benefits.",
+   "page": 2,
+   "db": "Companion Bond (Ex)",
+   "ref": "classes/prestige.md:5616-5698",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Nature%20Warden"
+  },
+  "feature:Silverclaw": {
+   "rating": 4,
+   "note": "At 4th, your companion and summon nature's ally creatures get DR/silver equal to your warden level, and their natural weapons count as silver.",
+   "page": 2,
+   "db": "Silverclaw (Su)",
+   "ref": "classes/prestige.md:5616-5698",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Nature%20Warden"
+  },
+  "feature:Ironpaw": {
+   "rating": 4,
+   "note": "At 8th, the same with cold iron in place of silver; choose per summon, and for the companion with an hour of meditation.",
+   "page": 2,
+   "db": "Ironpaw (Su)",
+   "ref": "classes/prestige.md:5616-5698",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Nature%20Warden"
+  },
+  "feature:Mystic Harmony": {
+   "rating": 3,
+   "note": "At 2nd, in your favored terrain, an insight bonus to AC of half your terrain bonus.",
+   "page": 2,
+   "db": "Mystic Harmony (Su)",
+   "ref": "classes/prestige.md:5616-5698",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Nature%20Warden"
+  },
+  "feature:Favored Terrain": {
+   "rating": 3,
+   "note": "At 5th and 10th, a new favored terrain that stacks with the ranger's.",
+   "page": 2,
+   "db": "Favored Terrain (Ex)",
+   "ref": "classes/prestige.md:5616-5698",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Nature%20Warden"
+  },
+  "feature:Companion Walk": {
+   "rating": 3,
+   "note": "At 7th, your companion shares your druid and ranger travel and polymorph spells, such as tree stride.",
+   "page": 2,
+   "db": "Companion Walk (Su)",
+   "ref": "classes/prestige.md:5616-5698",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Nature%20Warden"
+  },
+  "feature:Guarded Lands": {
+   "rating": 3,
+   "note": "At 9th, after 24 hours of study, a square mile counts as favored terrain (+2) and you gain +2 against one creature type there.",
+   "page": 2,
+   "db": "Guarded Lands (Ex)",
+   "ref": "classes/prestige.md:5616-5698",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Nature%20Warden"
+  },
+  "feature:Companion Soul": {
+   "rating": 3,
+   "note": "At 10th, +8 on the companion's devotion saves, a daily scrying through it, and an 8-hour ritual that raises it.",
+   "page": 2,
+   "db": "Companion Soul (Su)",
+   "ref": "classes/prestige.md:5616-5698",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Nature%20Warden"
+  },
+  "feeder:Druid": {
+   "rating": 4,
+   "note": "Companion, wild empathy and fast casting; needs three ranger levels for favored terrain.",
+   "page": 2,
+   "db": "Druid",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid"
+  },
+  "feeder:Ranger": {
+   "rating": 3,
+   "note": "Has every requirement alone, but enters at 8th with weaker casting.",
+   "page": 2,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  },
+  "feeder:Hunter": {
+   "rating": 3,
+   "note": "Companion and casting; still needs ranger 3 for favored terrain, and teamwork features stall.",
+   "page": 2,
+   "db": "Hunter",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Hunter"
+  },
+  "feeder:Oracle": {
+   "rating": 2,
+   "note": "A nature oracle's bonded mount counts, but you still need wild empathy and favored terrain from other classes.",
+   "page": 2,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Warden of the wood",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Druid",
+     7
+    ],
+    [
+     "Ranger",
+     3
+    ],
+    [
+     "Nature Warden",
+     10
+    ]
+   ],
+   "summary": "A human druid 4 / ranger 3 who enters at 8th with a big cat companion, summons silver-clawed allies, and finishes as a druid."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Warden of the wood",
+   "rating": 3,
+   "pitch": "A human druid 4 / ranger 3 who enters at 8th with a big cat companion, summons silver-clawed allies, and finishes as a druid.",
+   "online": "Online at 4th (wild shape); enters at 8th; silverclaw at 11th; ironpaw at 15th; companion soul at 17th.",
+   "round": "Send the companion in, cast or summon nature's ally, then fight in wild shape with Natural Spell. Choose silverclaw or ironpaw for each summon.",
+   "tags": [
+    "casting",
+    "companion",
+    "summoning"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 14, Dex 14, Con 14, Int 10, Wis 18 (16 + 2), Cha 10."
+    },
+    {
+     "what": "Classes",
+     "text": "Druid 4, ranger 3, nature warden 10, druid 3."
+    },
+    {
+     "what": "Companion",
+     "text": "A big cat or wolf; it advances as if every druid and warden level were druid levels."
+    }
+   ],
+   "multiclass": "Druid to 4, ranger 3, all ten warden levels, then druid.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Druid 1: Spell Focus (conjuration), Augment Summoning (human). Nature bond: animal companion."
+    },
+    {
+     "lvl": 3,
+     "text": "Druid 3: Boon Companion."
+    },
+    {
+     "lvl": 4,
+     "text": "Druid 4: wild shape."
+    },
+    {
+     "lvl": 5,
+     "text": "Ranger 1: Natural Spell."
+    },
+    {
+     "lvl": 6,
+     "text": "Ranger 2: Precise Shot (bonus)."
+    },
+    {
+     "lvl": 7,
+     "text": "Ranger 3: Superior Summoning, Endurance (bonus). Favored terrain: forest."
+    },
+    {
+     "lvl": 8,
+     "text": "Nature warden 1: companion bond."
+    },
+    {
+     "lvl": 9,
+     "text": "Nature warden 2: Toughness. Mystic harmony."
+    },
+    {
+     "lvl": 11,
+     "text": "Nature warden 4: Improved Initiative. Silverclaw."
+    },
+    {
+     "lvl": 13,
+     "text": "Nature warden 6: Lightning Reflexes."
+    },
+    {
+     "lvl": 15,
+     "text": "Nature warden 8: Quicken Spell. Ironpaw."
+    },
+    {
+     "lvl": 17,
+     "text": "Nature warden 10: Great Fortitude. Companion soul."
+    },
+    {
+     "lvl": 19,
+     "text": "Druid 6: Combat Casting."
+    },
+    {
+     "lvl": 20,
+     "text": "Druid 7: caster level 14; 7th-level divine spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Collar or barding for the companion",
+     "why": "Its AC and hit points are your front line."
+    },
+    {
+     "item": "Headband of inspired wisdom",
+     "why": "Spells, save DCs and favored terrain checks."
+    },
+    {
+     "item": "Wilding clasp",
+     "why": "Keep your gear in wild shape."
+    }
+   ],
+   "weak_points": [
+    "Caster level 14 at 20th: druid 9th-level spells are lost.",
+    "The ranger levels add little after favored terrain.",
+    "Half the features need your favored terrain."
+   ],
+   "eitr": "Nothing in the warden's entry changes. EitR revises the druid's animal companion feat list; Boon Companion is unchanged, and Natural Spell now also works with change shape.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Druid",
+     7
+    ],
+    [
+     "Ranger",
+     3
+    ],
+    [
+     "Nature Warden",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Companion levels from several classes",
+   "text": "Companion bond stacks warden levels with \"all classes that grant an animal companion\". Agree whether druid and ranger companion levels also add together (the ranger's effective level is its level -3), or whether you keep one companion advanced by one class plus the warden.",
+   "entries": [
+    "Warden of the wood"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Woodforging and magic items",
+   "text": "Woodforged weapons and armor can be enchanted as if you had Craft Magic Arms and Armor, but are plain wood in others' hands. Agree how resale and loaning them work.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Warden of the wood"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Warden of the wood"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 7,
+   "qualifies_at": 6,
+   "levels": 10,
+   "routes": {
+    "Druid 3 / Ranger 3": 7,
+    "Druid 4 / Ranger 3": 8,
+    "Ranger 7": 8,
+    "Hunter 4 / Ranger 3": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_nature_warden/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.1 (fourth rules pass: EitR note says Natural Spell is altered (it also works with change shape))"
+ }
+}

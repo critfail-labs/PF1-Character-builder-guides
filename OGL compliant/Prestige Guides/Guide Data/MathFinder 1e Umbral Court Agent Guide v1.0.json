@@ -1,0 +1,376 @@
+{
+ "guide": "MathFinder 1e Umbral Court Agent Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Umbral Court Agent Guide (MF1)",
+ "classes": [
+  "Umbral Court Agent"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Blessings of Darkness": {
+   "rating": 4,
+   "note": "The Darkness domain powers at your class level, stacking with a cleric's Darkness domain (no domain spells or slots).",
+   "page": 2,
+   "db": "Blessings of Darkness",
+   "ref": "classes/prestige.md:9099-9163",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Umbral%20Court%20Agent"
+  },
+  "feature:Shadow Chains": {
+   "rating": 4,
+   "note": "At 3rd, one more touch of darkness a day; it gains 5 ft. of reach and entangles for 1d4 rounds (Reflex, DC 10 + level + Wis).",
+   "page": 2,
+   "db": "Shadow Chains (Sp)",
+   "ref": "classes/prestige.md:9099-9163",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Umbral%20Court%20Agent"
+  },
+  "feature:Grasping Darkness": {
+   "rating": 4,
+   "note": "At 6th, another touch of darkness, 10 ft. of reach, and a grapple using Wis that does not provoke (+5 in dim light).",
+   "page": 2,
+   "db": "Grasping Darkness (Sp)",
+   "ref": "classes/prestige.md:9099-9163",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Umbral%20Court%20Agent"
+  },
+  "feature:Tenebrous Magic": {
+   "rating": 4,
+   "note": "Tenebrous Spell free at no spell-level cost; +2 caster level and DC on darkness and shadow spells.",
+   "page": 2,
+   "db": "Tenebrous Magic",
+   "ref": "classes/prestige.md:9099-9163",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Umbral%20Court%20Agent"
+  },
+  "feature:Unnerving Gaze": {
+   "rating": 3,
+   "note": "At 5th, a swift-action gaze for level rounds a day: shaken, then 1d4 rounds at 7th, staggered at 9th (Will, DC 10 + level + Wis).",
+   "page": 2,
+   "db": "Unnerving Gaze (Su)",
+   "ref": "classes/prestige.md:9099-9163",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Umbral%20Court%20Agent"
+  },
+  "feature:Shadow Jump": {
+   "rating": 3,
+   "note": "At 4th, travel between shadows as a shadowdancer: 40 ft. a day, doubling at 6th, 8th and 10th.",
+   "page": 2,
+   "db": "Shadow Jump (Su)",
+   "ref": "classes/prestige.md:9099-9163",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Umbral%20Court%20Agent"
+  },
+  "feature:Crushing Umbra": {
+   "rating": 3,
+   "note": "At 10th, touch of darkness at will, 20 ft. of reach, and 5d6 constriction that strangles.",
+   "page": 2,
+   "db": "Crushing Umbra (Sp)",
+   "ref": "classes/prestige.md:9099-9163",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Umbral%20Court%20Agent"
+  },
+  "feature:Umbral Courtier": {
+   "rating": 2,
+   "note": "+ class level on Bluff, Diplomacy and Knowledge (nobility).",
+   "page": 2,
+   "db": "Umbral Courtier (Ex)",
+   "ref": "classes/prestige.md:9099-9163",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Umbral%20Court%20Agent"
+  },
+  "feature:Darkvision": {
+   "rating": 2,
+   "note": "At 2nd, darkvision 60 ft. (or +30 ft.); another +30 ft. at 7th.",
+   "page": 2,
+   "db": "Darkvision (Ex)",
+   "ref": "classes/prestige.md:9099-9163",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Umbral%20Court%20Agent"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "The Darkness domain stacks and Wisdom runs the chains; Bluff is cross-class.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Inquisitor": {
+   "rating": 3,
+   "note": "Bluff and Wisdom fit; enters at 8th; judgments stall.",
+   "page": 2,
+   "db": "Inquisitor",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Inquisitor"
+  },
+  "feeder:Warpriest": {
+   "rating": 2,
+   "note": "Wisdom and a weapon; blessings and fervor stall; spell levels come slowly.",
+   "page": 2,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  },
+  "feeder:Bard": {
+   "rating": 2,
+   "note": "All skills fit, but Wisdom-based DCs are weak.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Wizard": {
+   "rating": 1,
+   "note": "Gets the domain fresh; Wisdom is not its key score.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Shadow courtier",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Umbral Court Agent",
+     10
+    ]
+   ],
+   "summary": "A human cleric 7 of Hidden Pain God with the Darkness domain who enters at 8th, takes all ten levels for shadow chains, and finishes as a cleric."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Shadow courtier",
+   "rating": 3,
+   "pitch": "A human cleric 7 of Hidden Pain God with the Darkness domain who enters at 8th, takes all ten levels for shadow chains, and finishes as a cleric.",
+   "online": "Online at 8th (Darkness domain powers stack, free Tenebrous Spell); shadow chains at 10th; shadow jump at 11th; unnerving gaze at 12th; grasping darkness at 13th.",
+   "round": "Turn on the gaze as a swift action; grab a foe with touch of darkness chains from range; cast darkness or shadow spells in dim light.",
+   "tags": [
+    "control",
+    "casting"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 13, Con 14, Int 12, Wis 18 (16 + 2), Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Cleric 7, Umbral Court Agent 10, cleric 3."
+    },
+    {
+     "what": "Alignment",
+     "text": "Lawful evil."
+    }
+   ],
+   "multiclass": "Cleric to 7 (Darkness and Law domains), all ten agent levels, then cleric.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Cleric 1: Deceitful, Improved Initiative (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Cleric 3: Combat Casting."
+    },
+    {
+     "lvl": 5,
+     "text": "Cleric 5: Extend Spell."
+    },
+    {
+     "lvl": 7,
+     "text": "Cleric 7: Spell Focus (conjuration). 5 ranks in Bluff, 7 in Knowledge (nobility) and Knowledge (religion)."
+    },
+    {
+     "lvl": 8,
+     "text": "Umbral Court Agent 1: Tenebrous Spell (bonus) from tenebrous magic. Blessings of darkness, umbral courtier."
+    },
+    {
+     "lvl": 9,
+     "text": "Umbral Court Agent 2: Spell Penetration. Darkvision."
+    },
+    {
+     "lvl": 10,
+     "text": "Umbral Court Agent 3: shadow chains."
+    },
+    {
+     "lvl": 11,
+     "text": "Umbral Court Agent 4: Quicken Spell. Shadow jump."
+    },
+    {
+     "lvl": 12,
+     "text": "Umbral Court Agent 5: unnerving gaze."
+    },
+    {
+     "lvl": 13,
+     "text": "Umbral Court Agent 6: Greater Spell Penetration. Grasping darkness."
+    },
+    {
+     "lvl": 15,
+     "text": "Umbral Court Agent 8: Iron Will."
+    },
+    {
+     "lvl": 17,
+     "text": "Umbral Court Agent 10: Toughness. Crushing umbra."
+    },
+    {
+     "lvl": 19,
+     "text": "Cleric 9: Improved Iron Will."
+    },
+    {
+     "lvl": 20,
+     "text": "Cleric 10: cleric caster level 17; 9th-level spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of inspired wisdom",
+     "why": "Chain, gaze and spell DCs."
+    },
+    {
+     "item": "Amulet of natural armor",
+     "why": "AC while you stand in reach of the foes you chain."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Three caster levels are lost.",
+    "Channel energy stalls for ten levels.",
+    "Tenebrous spells need a concentration check in bright light."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Umbral Court Agent",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Worshipping Hidden Pain God",
+   "text": "The class needs you to worship Hidden Pain God. Agree with your GM what that means for a non-divine caster, and what the church of Hidden Shadow Nation expects of an agent.",
+   "entries": [
+    "Shadow courtier"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Blessings of darkness for a non-cleric",
+   "text": "The agent gains the Darkness domain using class level as cleric level. Agree how the domain's powers use Wisdom for a bard or wizard, and that the agent gets no domain spells or slots from it.",
+   "entries": [
+    "Shadow courtier"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 8,
+   "qualifies_at": 7,
+   "levels": 10,
+   "routes": {
+    "Cleric 7": 8,
+    "Inquisitor 7": 8,
+    "Bard 7": 8,
+    "Wizard 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_umbral_court_agent/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

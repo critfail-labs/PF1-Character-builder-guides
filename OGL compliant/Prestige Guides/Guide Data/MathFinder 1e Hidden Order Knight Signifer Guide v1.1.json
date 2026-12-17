@@ -1,0 +1,353 @@
+{
+ "guide": "MathFinder 1e Hidden Order Knight Signifer Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Hidden Order Knight Signifer Guide (MF1)",
+ "classes": [
+  "Hidden Order Knight Signifer"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Catechesis": {
+   "rating": 5,
+   "note": "With Warrior Priest: class levels stack with your divine class for domain powers, inquisitions and mysteries, and count as cleric levels for channel energy; you gain Alignment Channel (chaos).",
+   "page": 2,
+   "db": "Catechesis (Ex)",
+   "ref": "classes/prestige.md:3798-3873",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight%20Signifer"
+  },
+  "feature:Assiduous Gaze": {
+   "rating": 3,
+   "note": "At 4th and 7th, one gaze (swift action, half class level rounds a day, with the mask): elucidation (see active spells), morality (alignment auras), scrutiny (spellcasting), veracity (true seeing; 7th only) or vigilance (see through 5 ft. of stone or wood).",
+   "page": 2,
+   "db": "Assiduous Gaze",
+   "ref": "classes/prestige.md:3798-3873",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight%20Signifer"
+  },
+  "feature:Infernal Resilience": {
+   "rating": 3,
+   "note": "At 9th, DR 5/chaotic and immunity to poison.",
+   "page": 2,
+   "db": "Infernal Resilience (Ex)",
+   "ref": "classes/prestige.md:3798-3873",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight%20Signifer"
+  },
+  "feature:Arcane Armor Expertise": {
+   "rating": 3,
+   "note": "At 2nd, with Arcane Armor Training, Arcane Armor Mastery as a bonus feat; a free action from 5th.",
+   "page": 2,
+   "db": "Arcane Armor Expertise (Ex)",
+   "ref": "classes/prestige.md:3798-3873",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight%20Signifer"
+  },
+  "feature:Signifer Mask": {
+   "rating": 2,
+   "note": "+2 on Sense Motive and on saves against visual effects; can become an arcane bonded object.",
+   "page": 2,
+   "db": "Signifer Mask (Su)",
+   "ref": "classes/prestige.md:3798-3873",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight%20Signifer"
+  },
+  "feature:Signifer Armor Training": {
+   "rating": 2,
+   "note": "In Hidden Order Knight armor, -1 armor check penalty and -5% arcane spell failure at 3rd; -2 and -10% at 8th, and 5 ft. less speed loss.",
+   "page": 2,
+   "db": "Signifer Armor Training (Ex)",
+   "ref": "classes/prestige.md:3798-3873",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight%20Signifer"
+  },
+  "feature:Diabolic Harbinger": {
+   "rating": 2,
+   "note": "At 10th, with the mask: telepathy 100 ft., sight through magical darkness, immunity to blindness and dazzle, and +2 (+4 vs. lawful outsiders) on Cha checks with lawful creatures.",
+   "page": 2,
+   "db": "Diabolic Harbinger (Su)",
+   "ref": "classes/prestige.md:3798-3873",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight%20Signifer"
+  },
+  "feature:Discern Lies": {
+   "rating": 2,
+   "note": "At 6th, discern lies 3 + Cha times a day at your character level.",
+   "page": 2,
+   "db": "Discern Lies (Sp)",
+   "ref": "classes/prestige.md:3798-3873",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight%20Signifer"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "Enters at 6th; catechesis keeps domains and channel growing; heavy armor for free.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Oracle": {
+   "rating": 4,
+   "note": "Enters at 7th; catechesis keeps mysteries growing.",
+   "page": 2,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  },
+  "feeder:Inquisitor": {
+   "rating": 3,
+   "note": "Enters at 8th; catechesis covers the domain and inquisitions; judgments and bane stall.",
+   "page": 2,
+   "db": "Inquisitor",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Inquisitor"
+  },
+  "feeder:Magus": {
+   "rating": 2,
+   "note": "Enters at 8th with Arcane Armor Training; arcana and spell combat stall.",
+   "page": 2,
+   "db": "Magus",
+   "source": "UM",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Magus"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Signifer priest",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Hidden Order Knight Signifer",
+     10
+    ]
+   ],
+   "summary": "A human lawful cleric 5 with Warrior Priest who enters at 6th and loses nothing: casting, domains and channel energy all keep growing."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Signifer priest",
+   "rating": 4,
+   "pitch": "A human lawful cleric 5 with Warrior Priest who enters at 6th and loses nothing: casting, domains and channel energy all keep growing.",
+   "online": "Online at 6th (catechesis); signifer armor training at 8th; first gaze at 9th; discern lies at 11th; veracity at 12th; DR and poison immunity at 14th.",
+   "round": "Cast your best spell in Hidden Order Knight plate; use veracity (true seeing) as a swift action when illusions appear.",
+   "tags": [
+    "casting",
+    "armor"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 14, Dex 12, Con 14, Int 10, Wis 18 (16 + 2), Cha 13."
+    },
+    {
+     "what": "Classes",
+     "text": "Cleric 5, Hidden Order Knight Signifer 10, cleric 5."
+    },
+    {
+     "what": "Order",
+     "text": "Any; agree it with your GM."
+    }
+   ],
+   "multiclass": "Cleric to 5, all ten signifer levels, then cleric.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Cleric 1: Warrior Priest, Selective Channeling (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Cleric 3: Extra Channel."
+    },
+    {
+     "lvl": 5,
+     "text": "Cleric 5: Extend Spell. Ranks: Knowledge (planes) and Spellcraft 5, Intimidate 2."
+    },
+    {
+     "lvl": 6,
+     "text": "Hidden Order Knight Signifer 1: catechesis, Alignment Channel (chaos) (bonus); signifer mask, order."
+    },
+    {
+     "lvl": 7,
+     "text": "Hidden Order Knight Signifer 2: Quicken Spell."
+    },
+    {
+     "lvl": 8,
+     "text": "Hidden Order Knight Signifer 3: signifer armor training."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Order Knight Signifer 4: Spell Penetration. Assiduous gaze (elucidation)."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Order Knight Signifer 6: Improved Channel. Discern lies."
+    },
+    {
+     "lvl": 12,
+     "text": "Hidden Order Knight Signifer 7: assiduous gaze (veracity)."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Order Knight Signifer 8: Persistent Spell. Signifer armor training 2."
+    },
+    {
+     "lvl": 14,
+     "text": "Hidden Order Knight Signifer 9: infernal resilience."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Order Knight Signifer 10: Heighten Spell. Diabolic harbinger."
+    },
+    {
+     "lvl": 17,
+     "text": "Cleric 7: Maximize Spell."
+    },
+    {
+     "lvl": 19,
+     "text": "Cleric 9: Toughness."
+    },
+    {
+     "lvl": 20,
+     "text": "Cleric 10: caster level 20; 9th-level divine spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Hidden Order Knight plate",
+     "why": "Signifer armor training needs it."
+    },
+    {
+     "item": "Headband of inspired wisdom",
+     "why": "Spells and DCs."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Entry depends on slaying a devil stronger than you.",
+    "Gaze abilities last only half class level rounds a day.",
+    "Low Dexterity and heavy armor: poor Reflex and initiative."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Hidden Order Knight Signifer",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Slaying the devil",
+   "text": "Entry needs you to slay a devil with more Hit Dice than your character level, witnessed by a Hidden Order Knight. Agree with your GM when and how this happens, since it sets your real entry level.",
+   "entries": [
+    "Signifer priest"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Cleric 5": 6,
+    "Oracle 6": 7,
+    "Inquisitor 7": 8,
+    "Magus 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_hellknight_signifer/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (third rules pass: veracity (true seeing) can be chosen from signifer 7th, not 10th)"
+ }
+}

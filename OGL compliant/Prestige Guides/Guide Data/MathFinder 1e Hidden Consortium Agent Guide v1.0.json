@@ -1,0 +1,337 @@
+{
+ "guide": "MathFinder 1e Hidden Consortium Agent Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Hidden Consortium Agent Guide (MF1)",
+ "classes": [
+  "Hidden Consortium Agent"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Agency Secrets": {
+   "rating": 4,
+   "note": "Five, at 2nd, 4th, 6th, 8th and 10th: master caster (+1 bard, inquisitor or mesmerist level, twice), a rogue talent (levels stack), exotic performance (+1 effective bard level for performances), a vigilante talent, hidden stash, shrunken smuggle, conceal thoughts, bluster, or a bonus feat from a short list.",
+   "page": 2,
+   "db": "Agency Secrets",
+   "ref": "classes/prestige.md:568-647",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Consortium%20Agent"
+  },
+  "feature:Crucial Taunt": {
+   "rating": 3,
+   "note": "At 5th, + half your level on feints, demoralize and dirty tricks, and you can delay a success's effect for up to a day per level, triggering it as an immediate action within 60 feet.",
+   "page": 2,
+   "db": "Crucial Taunt (Ex)",
+   "ref": "classes/prestige.md:568-647",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Consortium%20Agent"
+  },
+  "feature:Sneak Attack": {
+   "rating": 3,
+   "note": "+1d6 at 3rd, 6th and 9th, stacking with other sneak attack.",
+   "page": 2,
+   "db": "Sneak Attack (Ex)",
+   "ref": "classes/prestige.md:568-647",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Consortium%20Agent"
+  },
+  "feature:Trapfinding": {
+   "rating": 3,
+   "note": "As the rogue's; levels stack with other trapfinding.",
+   "page": 2,
+   "db": "Trapfinding (Ex)",
+   "ref": "classes/prestige.md:568-647",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Consortium%20Agent"
+  },
+  "feature:Mask Alignment": {
+   "rating": 3,
+   "note": "At 2nd, detect as any alignment or none; at 6th, identify alignment effects on you and mask as an immediate action; at 10th, be treated as the false alignment by magic.",
+   "page": 2,
+   "db": "Mask Alignment (Su)",
+   "ref": "classes/prestige.md:568-647",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Consortium%20Agent"
+  },
+  "feature:Ambush Trap": {
+   "rating": 2,
+   "note": "At 3rd, rig a mechanical trap you built or beat by 10 to fire as a move action when you are adjacent, with your trap sense and sneak attack added.",
+   "page": 2,
+   "db": "Ambush Trap (Ex)",
+   "ref": "classes/prestige.md:568-647",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Consortium%20Agent"
+  },
+  "feature:Trap Sense": {
+   "rating": 2,
+   "note": "+1 AC and Reflex against traps, +1 at 4th and every 3 levels; stacks with other trap sense.",
+   "page": 2,
+   "db": "Trap Sense (Ex)",
+   "ref": "classes/prestige.md:568-647",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Consortium%20Agent"
+  },
+  "feeder:Bard": {
+   "rating": 3,
+   "note": "Whip, detect secret doors and skills; master caster and exotic performance keep some bard progress.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Rogue": {
+   "rating": 3,
+   "note": "Trap sense, trapfinding and sneak attack stack; the rogue talent secret keeps talents coming.",
+   "page": 2,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "feeder:Vigilante": {
+   "rating": 2,
+   "note": "The vigilante agent secret keeps talents; needs the whip and detect secret doors or trap sense from elsewhere.",
+   "page": 2,
+   "db": "Vigilante",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Vigilante"
+  },
+  "feeder:Wizard": {
+   "rating": 1,
+   "note": "Detect secret doors only; the skills and whip cost too much.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Consortium operative",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Bard",
+     10
+    ],
+    [
+     "Hidden Consortium Agent",
+     10
+    ]
+   ],
+   "summary": "A human bard 5 who enters at 6th, keeps bard casting alive with master caster, and finishes as a bard."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Consortium operative",
+   "rating": 2,
+   "pitch": "A human bard 5 who enters at 6th, keeps bard casting alive with master caster, and finishes as a bard.",
+   "online": "Online at 6th (trapfinding); sneak attack at 8th; crucial taunt at 10th.",
+   "round": "Bard performance and spells first; feint or demoralize with crucial taunt; whip from reach; spring a rigged trap when foes walk into it.",
+   "tags": [
+    "skills",
+    "face",
+    "support"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 14, Con 14, Int 14, Wis 10, Cha 18 (16 + 2)."
+    },
+    {
+     "what": "Classes",
+     "text": "Bard 5, Hidden Consortium agent 10, bard 5."
+    },
+    {
+     "what": "Gear",
+     "text": "Whip and rapier, chain shirt, masterwork thieves' tools."
+    }
+   ],
+   "multiclass": "Bard to 5, all ten agent levels, then bard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Bard 1: Improved Initiative, Combat Reflexes (human). Detect secret doors as a spell known."
+    },
+    {
+     "lvl": 3,
+     "text": "Bard 3: Lingering Performance."
+    },
+    {
+     "lvl": 5,
+     "text": "Bard 5: Weapon Focus (whip). Five ranks in all seven skills."
+    },
+    {
+     "lvl": 6,
+     "text": "Hidden Consortium agent 1: trap sense, trapfinding."
+    },
+    {
+     "lvl": 7,
+     "text": "Hidden Consortium agent 2: Whip Mastery. Agency secret: master caster."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Consortium agent 4: Toughness. Agency secret: master caster."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Consortium agent 6: Iron Will. Agency secret: exotic performance."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Consortium agent 8: Extra Performance. Agency secret: hidden stash."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Consortium agent 10: Lightning Reflexes. Agency secret: conceal thoughts."
+    },
+    {
+     "lvl": 17,
+     "text": "Bard 7: Spell Focus (enchantment)."
+    },
+    {
+     "lvl": 19,
+     "text": "Bard 9: Great Fortitude."
+    }
+   ],
+   "items": [
+    {
+     "item": "Masterwork thieves' tools",
+     "why": "Disable Device for ambush traps."
+    },
+    {
+     "item": "Headband of alluring charisma",
+     "why": "Bluff, Intimidate and bard spells."
+    },
+    {
+     "item": "Agile whip",
+     "why": "Dex to damage, if your GM allows the agile property on a whip."
+    }
+   ],
+   "weak_points": [
+    "Bard casting stalls except for the two master caster picks.",
+    "Ambush traps need a trap already in the room.",
+    "Seven skills at 5 ranks crowd out everything else."
+   ],
+   "eitr": "Under EitR, Exotic Weapon Proficiency is gone, so whip proficiency comes from Weapon Proficiency (the flail group) (ASK YOUR GM #1).",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Bard",
+     10
+    ],
+    [
+     "Hidden Consortium Agent",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Whip proficiency under EitR",
+   "text": "EitR removes Exotic Weapon Proficiency and gives Weapon Proficiency for a whole fighter weapon group. Agree which group the whip is in, and that it meets the requirement.",
+   "entries": [
+    "Consortium operative"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Traps in the campaign",
+   "text": "Ambush trap, remote activation and trap sense need traps in play. Ask your GM how often you will find or build them.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Consortium operative"
+  ],
+  "not_dependent": [
+   "Skill requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Consortium operative"
+  ],
+  "not_dependent": [
+   "Skill requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Bard 5": 6,
+    "Rogue 5": 6,
+    "Wizard 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_aspis_agent/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

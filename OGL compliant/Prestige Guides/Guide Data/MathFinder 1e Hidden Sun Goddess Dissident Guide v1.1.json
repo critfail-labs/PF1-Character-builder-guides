@@ -1,0 +1,363 @@
+{
+ "guide": "MathFinder 1e Hidden Sun Goddess Dissident Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Hidden Sun Goddess Dissident Guide (MF1)",
+ "classes": [
+  "Hidden Sun Goddess Dissident"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Divine Deception": {
+   "rating": 4,
+   "note": "Secrecy spells join your list (rope trick, nondetection, mage's private sanctum, mansion, screen and others), doubled in duration on Hidden Sun Goddess's worshipers; half your level on Bluff and Sense Motive for coded messages.",
+   "page": 2,
+   "db": "Divine Deception (Ex)",
+   "ref": "classes/prestige.md:2034-2109",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Sun%20Goddess%20Dissident"
+  },
+  "feature:Flight of the Phoenix": {
+   "rating": 4,
+   "note": "At 10th, when killed you burst as a flame strike, fight as a phoenix for up to a minute, then return as resurrection with two permanent negative levels.",
+   "page": 2,
+   "db": "Flight of the Phoenix (Su)",
+   "ref": "classes/prestige.md:2034-2109",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Sun%20Goddess%20Dissident"
+  },
+  "feature:Eschew Materials": {
+   "rating": 3,
+   "note": "Eschew Materials free, and no divine focus needed.",
+   "page": 2,
+   "db": "Eschew Materials",
+   "ref": "classes/prestige.md:2034-2109",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Sun%20Goddess%20Dissident"
+  },
+  "feature:Burning Blade": {
+   "rating": 3,
+   "note": "At 4th, a channel use (swift) makes a scimitar flaming for 1 round per channel die (flaming burst at 8th); an inquisitor can use a judgment.",
+   "page": 2,
+   "db": "Burning Blade (Su)",
+   "ref": "classes/prestige.md:2034-2109",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Sun%20Goddess%20Dissident"
+  },
+  "feature:Morning Light": {
+   "rating": 3,
+   "note": "At 9th, a full-round action and two channel uses (or a judgment): allies within 15 ft get a new save against one ongoing effect.",
+   "page": 2,
+   "db": "Morning Light (Su)",
+   "ref": "classes/prestige.md:2034-2109",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Sun%20Goddess%20Dissident"
+  },
+  "feature:Secret Caster": {
+   "rating": 2,
+   "note": "At 2nd, hide verbal and somatic components with Bluff and Sleight of Hand, at the cost of a full-round casting time.",
+   "page": 2,
+   "db": "Secret Caster (Ex)",
+   "ref": "classes/prestige.md:2034-2109",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Sun%20Goddess%20Dissident"
+  },
+  "feature:Shift Blame": {
+   "rating": 2,
+   "note": "At 6th, a Bluff check makes an attack of opportunity you provoked target an adjacent creature.",
+   "page": 2,
+   "db": "Shift Blame (Su)",
+   "ref": "classes/prestige.md:2034-2109",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Sun%20Goddess%20Dissident"
+  },
+  "feature:Schismatic Apostle": {
+   "rating": 1,
+   "note": "At 3rd, +1 DC on mind-affecting effects against followers of Hidden Sun Goddess or Hidden World-Eater; +1 judgment bonus against them.",
+   "page": 2,
+   "db": "Schismatic Apostle (Ex)",
+   "ref": "classes/prestige.md:2034-2109",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Sun%20Goddess%20Dissident"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "Enters at 6th with channel for the blade; domains and channel dice stall.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Inquisitor": {
+   "rating": 3,
+   "note": "Enters at 8th; skills come easily and judgments fuel the blade, but judgments stop growing.",
+   "page": 2,
+   "db": "Inquisitor",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Inquisitor"
+  },
+  "feeder:Oracle": {
+   "rating": 2,
+   "note": "Enters at 7th; no channel energy unless the mystery grants it.",
+   "page": 2,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  },
+  "feeder:Warpriest": {
+   "rating": 2,
+   "note": "Enters at 8th; fervor and bonus feats stall.",
+   "page": 2,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Veiled dervish",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Hidden Sun Goddess Dissident",
+     10
+    ]
+   ],
+   "summary": "A human Dex-based cleric 5 who enters at 6th, fights with a burning scimitar, casts in secret, and finishes as a cleric."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Veiled dervish",
+   "rating": 3,
+   "pitch": "A human Dex-based cleric 5 who enters at 6th, fights with a burning scimitar, casts in secret, and finishes as a cleric.",
+   "online": "Online at 6th (Eschew Materials, secrecy spells); secret casting at 7th; burning blade at 9th; morning light at 14th; phoenix at 15th.",
+   "round": "Buff, then channel into a flaming scimitar and fight with Dervish Dance; give allies new saves with morning light.",
+   "tags": [
+    "casting",
+    "melee"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 11, Dex 16, Con 13, Int 14, Wis 15 (13 + 2), Cha 13."
+    },
+    {
+     "what": "Classes",
+     "text": "Cleric 5, Hidden Sun Goddess Dissident 10, cleric 5."
+    },
+    {
+     "what": "Skills",
+     "text": "Bluff, Disguise, Knowledge (religion) and Sleight of Hand to 5, Perform (dance) to 2, by 5th."
+    }
+   ],
+   "multiclass": "Cleric to 5, all ten dissident levels, then cleric.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Cleric 1: Weapon Finesse, Martial Weapon Proficiency (scimitar) (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Cleric 3: Dervish Dance."
+    },
+    {
+     "lvl": 5,
+     "text": "Cleric 5: Selective Channeling. Daylight; 20 ranks across the four skills."
+    },
+    {
+     "lvl": 6,
+     "text": "Hidden Sun Goddess Dissident 1: Eschew Materials (bonus); divine deception."
+    },
+    {
+     "lvl": 7,
+     "text": "Hidden Sun Goddess Dissident 2: Extra Channel. Secret caster."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Sun Goddess Dissident 4: Quick Channel. Burning blade."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Sun Goddess Dissident 6: Toughness. Shift blame."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Sun Goddess Dissident 8: Quicken Spell. Flaming burst blade."
+    },
+    {
+     "lvl": 14,
+     "text": "Hidden Sun Goddess Dissident 9: morning light."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Sun Goddess Dissident 10: Improved Initiative. Flight of the phoenix."
+    },
+    {
+     "lvl": 17,
+     "text": "Cleric 7: Extend Spell."
+    },
+    {
+     "lvl": 19,
+     "text": "Cleric 9: Persistent Spell."
+    },
+    {
+     "lvl": 20,
+     "text": "Cleric 10: caster level 20; 9th-level divine spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 scimitar",
+     "why": "Dervish Dance already adds Dex to damage."
+    },
+    {
+     "item": "Hat of disguise",
+     "why": "Disguise for the undercover life."
+    },
+    {
+     "item": "Phylactery of positive channeling",
+     "why": "More channel dice, so longer burning blades."
+    }
+   ],
+   "weak_points": [
+    "Only 2 + Int skills for four required skills.",
+    "Burning blade and morning light spend channel uses.",
+    "Domains and channel dice stall for ten levels."
+   ],
+   "eitr": "Under EitR, Weapon Finesse is removed, so that 1st-level slot becomes a free pick; Martial Weapon Proficiency becomes Weapon Proficiency (heavy blades) for the scimitar; Dervish Dance needs a ruling (ASK YOUR GM #3).",
+   "ask_your_gm": [
+    1,
+    3
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Hidden Sun Goddess Dissident",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Scimitar proficiency",
+   "text": "Dervish Dance needs scimitar proficiency. Agree where a cleric gets it: a feat, as in the sample, or another source your GM allows.",
+   "entries": [
+    "Veiled dervish"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Secret casting in play",
+   "text": "Secret caster uses Bluff and Sleight of Hand against onlookers, with modifiers from a table outside this guide. Agree how it works in public scenes.",
+   "entries": [],
+   "page": 4
+  },
+  {
+   "n": 3,
+   "title": "Entry under EitR",
+   "text": "With EitR on, no one has Weapon Finesse. Agree that it is waived for entry and for Dervish Dance.",
+   "entries": [
+    "Veiled dervish"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Veiled dervish"
+  ],
+  "not_dependent": [
+   "Class features",
+   "The skill and spell requirements"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Veiled dervish"
+  ],
+  "not_dependent": [
+   "Class features",
+   "The skill and spell requirements"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Cleric 5": 6,
+    "Inquisitor 7": 8,
+    "Oracle 6": 7
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_dawnflower_dissident/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

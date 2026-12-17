@@ -1,0 +1,360 @@
+{
+ "guide": "MathFinder 1e MathFinder Chronicler Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "MathFinder Chronicler Guide (MF1)",
+ "classes": [
+  "MathFinder Chronicler"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 3
+ },
+ "ratings": {
+  "feature:Inspire Action": {
+   "rating": 4,
+   "note": "At 6th, a bardic performance that gives one ally an immediate extra move action; at 9th, a standard action.",
+   "page": 2,
+   "db": "Inspire Action (Su)",
+   "ref": "classes/prestige.md:5892-5970",
+   "source": "CRB, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Chronicler"
+  },
+  "feature:Bardic Performance": {
+   "rating": 3,
+   "note": "At 3rd, as the bard's, with an effective bard level 2 lower than your chronicler level; it stacks with levels in other classes with the ability.",
+   "page": 2,
+   "db": "Bardic Performance (Su)",
+   "ref": "classes/prestige.md:5892-5970",
+   "source": "CRB, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Chronicler"
+  },
+  "feature:Live to Tell the Tale": {
+   "rating": 3,
+   "note": "At 2nd, once a day per two levels, a new save against an ongoing condition you failed to save against in an earlier round, even a permanent one.",
+   "page": 2,
+   "db": "Live to Tell the Tale (Ex)",
+   "ref": "classes/prestige.md:5892-5970",
+   "source": "CRB, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Chronicler"
+  },
+  "feature:Improved Aid": {
+   "rating": 3,
+   "note": "At 3rd, aid another grants +4 instead of +2.",
+   "page": 2,
+   "db": "Improved Aid (Ex)",
+   "ref": "classes/prestige.md:5892-5970",
+   "source": "CRB, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Chronicler"
+  },
+  "feature:Bardic Knowledge": {
+   "rating": 3,
+   "note": "As the bard's, stacking with other classes that have it.",
+   "page": 2,
+   "db": "Bardic Knowledge (Ex)",
+   "ref": "classes/prestige.md:5892-5970",
+   "source": "CRB, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Chronicler"
+  },
+  "feature:Lay of the Exalted Dead": {
+   "rating": 3,
+   "note": "At 10th, once a week, 1d4+1 incorporeal 5th-level barbarian heroes (as an iron horn of Valhalla) whose sight can shake foes.",
+   "page": 2,
+   "db": "Lay of the Exalted Dead (Su)",
+   "ref": "classes/prestige.md:5892-5970",
+   "source": "CRB, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Chronicler"
+  },
+  "feature:Call Down the Legends": {
+   "rating": 2,
+   "note": "At 7th, once a week, 2d4 4th-level barbarians as a bronze horn of Valhalla.",
+   "page": 2,
+   "db": "Call Down the Legends (Su)",
+   "ref": "classes/prestige.md:5892-5970",
+   "source": "CRB, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Chronicler"
+  },
+  "feature:Whispering Campaign": {
+   "rating": 2,
+   "note": "At 5th, a bardic performance: doom on one creature, or enthrall that shifts listeners' attitude toward a target.",
+   "page": 2,
+   "db": "Whispering Campaign (Ex)",
+   "ref": "classes/prestige.md:5892-5970",
+   "source": "CRB, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Chronicler"
+  },
+  "feature:Epic Tales": {
+   "rating": 2,
+   "note": "At 4th, write a bardic performance that one reader gains later (costs twice the rounds); greater epic tales at 8th lets the reader perform it aloud.",
+   "page": 2,
+   "db": "Epic Tales (Su)",
+   "ref": "classes/prestige.md:5892-5970",
+   "source": "CRB, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=MathFinder%20Chronicler"
+  },
+  "feeder:Rogue (Unchained)": {
+   "rating": 3,
+   "note": "Skill ranks for the three skills and little lost while you are a chronicler.",
+   "page": 2,
+   "db": "Rogue (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue%20%28Unchained%29"
+  },
+  "feeder:Investigator": {
+   "rating": 3,
+   "note": "Skills and inspiration; extracts and alchemy stall.",
+   "page": 2,
+   "db": "Investigator",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Investigator"
+  },
+  "feeder:Bard": {
+   "rating": 2,
+   "note": "Bardic performance and knowledge stack, but you lose ten levels of spellcasting.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Vigilante": {
+   "rating": 2,
+   "note": "Skills and social talents; the vigilante's own progression stalls.",
+   "page": 2,
+   "db": "Vigilante",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Vigilante"
+  },
+  "feeder:Skald": {
+   "rating": 1,
+   "note": "Raging song may or may not stack with bardic performance (GM call), and spells stall.",
+   "page": 2,
+   "db": "Skald",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Skald"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Explorer chronicler",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Rogue (Unchained)",
+     10
+    ],
+    [
+     "MathFinder Chronicler",
+     10
+    ]
+   ],
+   "summary": "A human Unchained rogue 5 who enters at 6th and becomes the party's scout, scholar and action-granting support."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Explorer chronicler",
+   "rating": 2,
+   "pitch": "A human Unchained rogue 5 who enters at 6th and becomes the party's scout, scholar and action-granting support.",
+   "online": "Enters at 6th; bardic performance at 8th; inspire action at 11th (move) and 14th (standard); exalted dead at 15th.",
+   "round": "Flank and aid another (+4) early; from 11th, spend performance rounds on inspire action to give your best ally an extra action.",
+   "tags": [
+    "skills",
+    "support"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and +2 Cha."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 16, Con 14, Int 14, Wis 12, Cha 15 (13 + 2)."
+    },
+    {
+     "what": "Classes",
+     "text": "Rogue (Unchained) 5, MathFinder chronicler 10, rogue (Unchained) 5. Sneak attack +5d6 at 20th."
+    },
+    {
+     "what": "Skills",
+     "text": "Linguistics 3, Perform (oratory) 5 and Profession (scribe) 5 by 5th."
+    }
+   ],
+   "multiclass": "Unchained rogue to 5, all ten chronicler levels, then rogue.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rogue 1: Improved Initiative, Skill Focus (Perform (oratory)) (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Rogue 3: Weapon Focus (rapier)."
+    },
+    {
+     "lvl": 5,
+     "text": "Rogue 5: Dodge."
+    },
+    {
+     "lvl": 7,
+     "text": "Chronicler 2: Iron Will. Live to tell the tale."
+    },
+    {
+     "lvl": 8,
+     "text": "Chronicler 3: bardic performance, improved aid."
+    },
+    {
+     "lvl": 9,
+     "text": "Chronicler 4: Extra Performance."
+    },
+    {
+     "lvl": 11,
+     "text": "Chronicler 6: Lingering Performance. Inspire action (move)."
+    },
+    {
+     "lvl": 13,
+     "text": "Chronicler 8: Toughness."
+    },
+    {
+     "lvl": 14,
+     "text": "Chronicler 9: inspire action (standard)."
+    },
+    {
+     "lvl": 15,
+     "text": "Chronicler 10: Great Fortitude. Lay of the exalted dead."
+    },
+    {
+     "lvl": 17,
+     "text": "Rogue 7: Improved Critical (rapier)."
+    },
+    {
+     "lvl": 19,
+     "text": "Rogue 9: Lightning Reflexes."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of alluring charisma",
+     "why": "Bardic performance and the exalted dead's shaken DC."
+    },
+    {
+     "item": "Circlet of persuasion",
+     "why": "Social skills."
+    },
+    {
+     "item": "Efficient quiver or handy haversack",
+     "why": "Deep pockets covers small gear; carry the rest."
+    }
+   ],
+   "weak_points": [
+    "No spells and no sneak attack progress for ten levels.",
+    "Bardic performance starts at 3rd at an effective bard level of 1: few rounds a day.",
+    "The two required skills (oratory, scribe) do little else."
+   ],
+   "eitr": null,
+   "ask_your_gm": [],
+   "page": 3,
+   "classes": [
+    [
+     "Rogue (Unchained)",
+     10
+    ],
+    [
+     "MathFinder Chronicler",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "The paid piece of writing",
+   "text": "Agree with your GM what you wrote and who paid 50 gp or more for it (not a PC). It can be part of your backstory.",
+   "entries": [],
+   "page": 3
+  },
+  {
+   "n": 2,
+   "title": "Bardic performance level when you also have bard levels",
+   "text": "The chronicler's effective bard level is 2 lower than its class level, and \"levels in this class stack\" with other classes with the ability. Agree how the 2 are subtracted for a bard: from the chronicler levels only (bard 5 / chronicler 10 = bard 13) is the usual reading.",
+   "entries": [],
+   "page": 3
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Every class feature",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Every class feature",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Bard 5": 6,
+    "Rogue (Unchained) 5": 6,
+    "Investigator 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_pathfinder_chronicler/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: inspire action misreading row, skald raging song as a GM call, Ask Your GM layout)"
+ }
+}

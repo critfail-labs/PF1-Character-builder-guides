@@ -1,0 +1,392 @@
+{
+ "guide": "MathFinder 1e Duelist Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Duelist Guide (MF1)",
+ "classes": [
+  "Duelist"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Canny Defense": {
+   "rating": 5,
+   "note": "In light or no armor without a shield, add your Int bonus (up to your duelist level) as a dodge bonus to AC while wielding a melee weapon. Lost when you are denied your Dex bonus. Official FAQ: it adds to CMD and touch AC, and ignores armor's max Dex.",
+   "page": 2,
+   "db": "Canny Defense (Ex)",
+   "ref": "classes/prestige.md:2589-2679",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Duelist"
+  },
+  "feature:Precise Strike": {
+   "rating": 4,
+   "note": "Add your duelist level to damage with a light or one-handed piercing weapon; no weapon in the other hand, no shield. Only against creatures with discernible anatomy; anything immune to critical hits is immune.",
+   "page": 2,
+   "db": "Precise Strike (Ex)",
+   "ref": "classes/prestige.md:2589-2679",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Duelist"
+  },
+  "feature:Crippling Critical": {
+   "rating": 3,
+   "note": "At 10th, on a confirmed critical with your weapon, add one: -10 ft. speed, 1d4 Str or Dex damage, -4 on saves, -4 AC or 2d6 bleed, for 1 minute.",
+   "page": 2,
+   "db": "Crippling Critical (Ex)",
+   "ref": "classes/prestige.md:2589-2679",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Duelist"
+  },
+  "feature:Improved Reaction": {
+   "rating": 3,
+   "note": "+2 initiative at 2nd, +4 at 8th; stacks with Improved Initiative.",
+   "page": 2,
+   "db": "Improved Reaction (Ex)",
+   "ref": "classes/prestige.md:2589-2679",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Duelist"
+  },
+  "feature:Grace": {
+   "rating": 3,
+   "note": "At 4th, +2 competence bonus on Reflex saves in light or no armor and no shield.",
+   "page": 2,
+   "db": "Grace (Ex)",
+   "ref": "classes/prestige.md:2589-2679",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Duelist"
+  },
+  "feature:Parry": {
+   "rating": 2,
+   "note": "At 2nd, give up one attack of a full attack; until your next turn, an immediate action attack roll can make one attack against you or an adjacent ally miss (-4 per size larger, -4 for an ally). Costs damage and your immediate action.",
+   "page": 2,
+   "db": "Parry (Ex)",
+   "ref": "classes/prestige.md:2589-2679",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Duelist"
+  },
+  "feature:Riposte": {
+   "rating": 2,
+   "note": "At 5th, an attack of opportunity against a creature whose attack you parry, if it is in reach.",
+   "page": 2,
+   "db": "Riposte (Ex)",
+   "ref": "classes/prestige.md:2589-2679",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Duelist"
+  },
+  "feature:Combat Reflexes": {
+   "rating": 3,
+   "note": "At 4th, the feat's benefit with a light or one-handed piercing weapon. Saves a feat if you had not taken it.",
+   "page": 2,
+   "db": "Combat Reflexes",
+   "ref": "classes/prestige.md:2589-2679",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Duelist"
+  },
+  "feature:Deflect Arrows": {
+   "rating": 2,
+   "note": "At 9th, the feat's benefit with your weapon, with no free hand needed.",
+   "page": 2,
+   "db": "Deflect Arrows",
+   "ref": "classes/prestige.md:2589-2679",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Duelist"
+  },
+  "feeder:Fighter": {
+   "rating": 4,
+   "note": "Bonus feats pay for the requirements, and enters at 7th; return to fighter after for Weapon Training feats.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Swashbuckler": {
+   "rating": 3,
+   "note": "Same timing and the same weapons; deeds and panache stall. Whether swashbuckler finesse meets the requirement is a GM call.",
+   "page": 2,
+   "db": "Swashbuckler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler"
+  },
+  "feeder:Rogue (Unchained)": {
+   "rating": 3,
+   "note": "Free Weapon Finesse and Dex to damage, but BAB +6 only at 8th; sneak attack stalls.",
+   "page": 2,
+   "db": "Rogue (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue%20%28Unchained%29"
+  },
+  "feeder:Ranger": {
+   "rating": 2,
+   "note": "Full BAB and enters at 7th, but the three feats use general slots, and favored enemy and spells stall.",
+   "page": 3,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  },
+  "feeder:Bard": {
+   "rating": 2,
+   "note": "Has Perform; enters at 9th and loses inspire courage progress.",
+   "page": 3,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Magus": {
+   "rating": 2,
+   "note": "Enters at 9th; spell combat needs a free hand, which precise strike allows, but magus casting stops.",
+   "page": 3,
+   "db": "Magus",
+   "source": "UM",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Magus"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Rapier duelist",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Duelist",
+     10
+    ]
+   ],
+   "summary": "A human fighter 6 who enters at 7th, fights with a rapier at high AC, and returns to fighter for the last four levels."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Rapier duelist",
+   "rating": 3,
+   "pitch": "A human fighter 6 who enters at 7th, fights with a rapier at high AC, and returns to fighter for the last four levels.",
+   "online": "Online at 4th (Weapon Specialization); enters at 7th; canny defense reaches your full Int bonus (+2) at duelist 2; crippling critical at 16th.",
+   "round": "Full attack with the rapier, adding precise strike; parry when a big hit is coming. Keep foes in front of you; you have no shield.",
+   "tags": [
+    "melee",
+    "defense"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and +2 Dex."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 12, Dex 18 (16 + 2), Con 14, Int 14, Wis 13, Cha 10."
+    },
+    {
+     "what": "Classes",
+     "text": "Fighter 6, duelist 10, fighter 4."
+    },
+    {
+     "what": "Weapon",
+     "text": "Rapier (agile or keen later); a mithral chain shirt or another light armor."
+    }
+   ],
+   "multiclass": "Fighter to 6, all ten duelist levels, then fighter.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Fighter 1: Weapon Finesse, Dodge (B), Weapon Focus (rapier) (human)."
+    },
+    {
+     "lvl": 2,
+     "text": "Fighter 2: Mobility (B)."
+    },
+    {
+     "lvl": 3,
+     "text": "Fighter 3: Fencing Grace."
+    },
+    {
+     "lvl": 4,
+     "text": "Fighter 4: Weapon Specialization (rapier) (B)."
+    },
+    {
+     "lvl": 5,
+     "text": "Fighter 5: Combat Expertise."
+    },
+    {
+     "lvl": 6,
+     "text": "Fighter 6: Improved Initiative (B). Two ranks in Acrobatics and Perform by now."
+    },
+    {
+     "lvl": 7,
+     "text": "Duelist 1: Iron Will. Canny defense, precise strike."
+    },
+    {
+     "lvl": 9,
+     "text": "Duelist 3: Improved Critical (rapier)."
+    },
+    {
+     "lvl": 11,
+     "text": "Duelist 5: Critical Focus."
+    },
+    {
+     "lvl": 13,
+     "text": "Duelist 7: Bleeding Critical."
+    },
+    {
+     "lvl": 15,
+     "text": "Duelist 9: Lunge."
+    },
+    {
+     "lvl": 16,
+     "text": "Duelist 10: crippling critical."
+    },
+    {
+     "lvl": 17,
+     "text": "Fighter 7: Toughness."
+    },
+    {
+     "lvl": 18,
+     "text": "Fighter 8: Greater Weapon Focus (rapier) (B)."
+    },
+    {
+     "lvl": 19,
+     "text": "Fighter 9: Great Fortitude."
+    },
+    {
+     "lvl": 20,
+     "text": "Fighter 10: Staggering Critical (B)."
+    }
+   ],
+   "items": [
+    {
+     "item": "Mithral chain shirt",
+     "why": "Light armor with a high max Dex; canny defense ignores max Dex anyway."
+    },
+    {
+     "item": "Agile or keen rapier",
+     "why": "Dex to damage (if not using Fencing Grace) or a wider critical range for the critical feats."
+    },
+    {
+     "item": "Headband (Int)",
+     "why": "Every +2 Int is +1 AC through canny defense, up to your duelist level."
+    }
+   ],
+   "weak_points": [
+    "One weapon, no shield: you depend on AC from Dex and Int.",
+    "Precise strike and crippling critical fail against creatures immune to critical hits.",
+    "Parry spends an attack and your immediate action."
+   ],
+   "eitr": "Weapon Finesse and Mobility are removed, so this path needs the entry ruling (ASK YOUR GM #1); Combat Expertise is removed (Defensive Stance is free), which frees a feat. Fencing Grace names Weapon Finesse and needs the same ruling.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Duelist",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Duelist entry under EitR",
+   "text": "EitR removes Mobility (merged into Dodge) and Weapon Finesse (Dex to hit is free with light and agile weapons) but never mentions prestige classes. Agree what replaces them: EitR's own swap table gives Spring Attack for Mobility and Agile Combatant for Weapon Finesse; the lightest ruling drops them and keeps Dodge.",
+   "entries": [
+    "Rapier duelist"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Swashbuckler finesse as Weapon Finesse",
+   "text": "Swashbuckler finesse \"counts as having the Weapon Finesse feat for purposes of meeting feat prerequisites\". A prestige class requirement is not a feat prerequisite, so read strictly, a swashbuckler must still take Weapon Finesse. Many tables allow it; agree first.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Rapier duelist"
+  ],
+  "not_dependent": [
+   "Class features",
+   "Base attack bonus and skill requirements"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Rapier duelist"
+  ],
+  "not_dependent": [
+   "Class features",
+   "Base attack bonus and skill requirements"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 7,
+   "qualifies_at": 6,
+   "levels": 10,
+   "routes": {
+    "Fighter 6": 7,
+    "Swashbuckler 6": 7,
+    "Ranger 6": 7,
+    "Rogue (Unchained) 8": 9,
+    "Bard 8": 9
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_duelist/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

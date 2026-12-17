@@ -1,0 +1,4477 @@
+{
+ "guide": "MathFinder 1e Shifter Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Shifter Guide (MF1)",
+ "classes": [
+  "Shifter"
+ ],
+ "covers": [
+  "Every class feature and capstone",
+  "Shifter claws and alternate natural attacks",
+  "All 30 aspects, minor and major forms",
+  "Wild shape and chimeric aspects",
+  "All 14 archetypes",
+  "Natural attack and wild shape feats; feat plans to 20th",
+  "Multiclassing and prestige classes",
+  "Fifteen Build Paths",
+  "The Elephant in the Room (THIRD-PARTY)",
+  "Gambit house rules"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "How to Use This Tome": 3,
+  "The Shifter at a Glance": 4,
+  "Ability Scores, Races and Traits": 6,
+  "Class Features and Capstones": 8,
+  "Shifter Claws": 10,
+  "Aspects": 11,
+  "Wild Shape": 13,
+  "Archetypes": 14,
+  "Feats": 16,
+  "Multiclassing and Prestige Classes": 19,
+  "Gear and Magic Items": 20,
+  "Build Paths": 21,
+  "Official FAQs Every Shifter Needs": 37,
+  "Traps and Common Misreadings": 38,
+  "Gambit House Rules for a Shifter": 39,
+  "The Elephant in the Room": 40,
+  "Ask Your GM": 42,
+  "Sources and Method": 43,
+  "Index": 44
+ },
+ "ratings": {
+  "role:Pouncing beast": {
+   "rating": 5,
+   "note": "Wild shape into a dire tiger or deinonychus and every charge is a full attack; Shifter's Rush shifts you as part of the charge.",
+   "page": 4
+  },
+  "role:Claw striker": {
+   "rating": 5,
+   "note": "Stay in your own body with two claws, a minor form or two and Wisdom AC; finesse claws add half your level with Shifter's Edge.",
+   "page": 4
+  },
+  "role:Grappler": {
+   "rating": 4,
+   "note": "Bear, crocodile and tiger forms have grab; Powerful Shape counts you a size larger for the grapple.",
+   "page": 4
+  },
+  "role:Controller": {
+   "rating": 4,
+   "note": "Wolf trips with every bite; the snake aspect turns attacks of opportunity into your main damage.",
+   "page": 4
+  },
+  "role:Raging giant": {
+   "rating": 4,
+   "note": "The rageshaper archetype grows a size and rages; slams that break doors.",
+   "page": 4
+  },
+  "role:Flyer and scout": {
+   "rating": 3,
+   "note": "Owl, bat, falcon and dragonfly forms fly; falcon and owl minor forms add +4 to +8 on Perception or Stealth.",
+   "page": 4
+  },
+  "role:Odd shapes": {
+   "rating": 3,
+   "note": "Oozemorph, feyform, dragonblood, swarm and elementalist archetypes trade the animal list for a strange theme.",
+   "page": 4
+  },
+  "race:Human": {
+   "rating": 5,
+   "note": "A bonus feat and a flexible +2. Favored class: +1/3 minute of minor form a day; or take the hit point.",
+   "page": 6,
+   "db": "Human",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Human",
+   "abilities": "+2 any"
+  },
+  "race:Half-Orc": {
+   "rating": 5,
+   "note": "A flexible +2. Favored class: +1/3 on critical confirmation with shifter claws (max +5, doesn't stack with Critical Focus).",
+   "page": 6,
+   "db": "Half-Orc",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Half-Orc",
+   "abilities": "+2 any"
+  },
+  "race:Orc": {
+   "rating": 4,
+   "note": "+4 Str. Favored class: +1/5 damage with shifter claws, on every claw.",
+   "page": 6,
+   "db": "Orc",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Orc",
+   "abilities": "+4 Str, –2 Int, –2 Wis, –2 Cha"
+  },
+  "race:Catfolk": {
+   "rating": 4,
+   "note": "Dex. Favored class: +1/5 damage with shifter claws: a finesse claw's pick.",
+   "page": 6,
+   "db": "Catfolk",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Catfolk",
+   "abilities": "+2 Dex, +2 Cha, –2 Wis"
+  },
+  "race:Half-Elf": {
+   "rating": 4,
+   "note": "A flexible +2. Favored class: +1/2 on Survival in the wild only: take hit points.",
+   "page": 6,
+   "db": "Half-Elf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Half-Elf",
+   "abilities": "+2 any"
+  },
+  "race:Vanara": {
+   "rating": 4,
+   "note": "Dex and Wis. Favored class: +1/2 on Acrobatics to jump and on wild empathy.",
+   "page": 6,
+   "db": "Vanara",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Vanara",
+   "abilities": "+2 Dex, +2 Wis, –2 Cha"
+  },
+  "race:Ghoran": {
+   "rating": 4,
+   "note": "Con. Favored class: +1/5 natural armor in a major form.",
+   "page": 6,
+   "db": "Ghoran",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Ghoran",
+   "abilities": "+2 Con, +2 Cha, –2 Int"
+  },
+  "race:Dwarf": {
+   "rating": 3,
+   "note": "Con and Wis: a Wisdom tank. Favored class: wild empathy underground only: take hit points.",
+   "page": 6,
+   "db": "Dwarf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Dwarf",
+   "abilities": "+2 Con, +2 Wis, –2 Cha"
+  },
+  "race:Vine Leshy": {
+   "rating": 3,
+   "note": "Con and Wis. Favored class: Knowledge (nature) about plants only.",
+   "page": 6,
+   "db": "Vine Leshy",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Vine%20Leshy",
+   "abilities": "+2 Con, +2 Wis, –2 Int"
+  },
+  "race:Halfling": {
+   "rating": 3,
+   "note": "Small, Dex. Favored class: +1/4 defensive instinct AC against Large or larger foes.",
+   "page": 6,
+   "db": "Halfling",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Halfling",
+   "abilities": "+2 Dex, +2 Cha, –2 Str"
+  },
+  "race:Gnome": {
+   "rating": 3,
+   "note": "Small, Con. Favored class: energy resistance 1, +1 each pick (max 10), then another energy.",
+   "page": 7,
+   "db": "Gnome",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Gnome",
+   "abilities": "+2 Con, +2 Cha, –2 Str"
+  },
+  "race:Elf": {
+   "rating": 3,
+   "note": "Dex. Favored class: +1 ft. base speed while unarmored (it counts in steps of 5).",
+   "page": 7,
+   "db": "Elf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Elf",
+   "abilities": "+2 Dex, +2 Int, –2 Con"
+  },
+  "race:Kitsune": {
+   "rating": 3,
+   "note": "Dex. Favored class: +1/4 minute of minor form a day, or 1/6 of a Magical Tail feat.",
+   "page": 7,
+   "db": "Kitsune",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Kitsune",
+   "abilities": "+2 Dex, +2 Cha, –2 Str"
+  },
+  "race:Tengu": {
+   "rating": 3,
+   "note": "Dex and Wis. No shifter bonus: take hit points or skill ranks.",
+   "page": 7,
+   "db": "Tengu",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Tengu",
+   "abilities": "+2 Dex, +2 Wis, –2 Con"
+  },
+  "race:Kobold": {
+   "rating": 2,
+   "note": "Small, Dex. Favored class: +1/4 on Stealth in a minor or major form.",
+   "page": 7,
+   "db": "Kobold",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Kobold",
+   "abilities": "+2 Dex, –4 Str, –2 Con"
+  },
+  "race:Grippli": {
+   "rating": 2,
+   "note": "Small, Dex and Wis. Favored class: Survival to track in swamps only.",
+   "page": 7,
+   "db": "Grippli",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Grippli",
+   "abilities": "+2 Dex, +2 Wis, –2 Str"
+  },
+  "trait:Reactionary": {
+   "rating": 4,
+   "note": "+2 initiative.",
+   "page": 7,
+   "db": "Reactionary",
+   "ref": "traits/basic-combat.md:1466-1481",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Reactionary"
+  },
+  "trait:Indomitable Faith": {
+   "rating": 4,
+   "note": "+1 Will, your bad save.",
+   "page": 7,
+   "db": "Indomitable Faith",
+   "ref": "traits/basic-faith.md:762-780",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Indomitable%20Faith"
+  },
+  "trait:Anatomist": {
+   "rating": 3,
+   "note": "+1 to confirm critical hits: with claws that reach x3 at 17th.",
+   "page": 7,
+   "db": "Anatomist",
+   "ref": "traits/basic-combat.md:71-86",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Anatomist"
+  },
+  "trait:Deft Dodger": {
+   "rating": 3,
+   "note": "+1 Reflex.",
+   "page": 7,
+   "db": "Deft Dodger",
+   "ref": "traits/basic-combat.md:542-555",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Deft%20Dodger"
+  },
+  "trait:Dirty Fighter": {
+   "rating": 3,
+   "note": "+1 damage when you flank. Every claw that flanks gets it.",
+   "page": 7,
+   "db": "Dirty Fighter",
+   "ref": "traits/basic-combat.md:601-624",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Dirty%20Fighter"
+  },
+  "trait:Fate's Favored": {
+   "rating": 3,
+   "note": "+1 to every luck bonus. Few shifter tools give luck bonuses.",
+   "page": 7,
+   "db": "Fate's Favored",
+   "ref": "traits/basic-faith.md:588-598",
+   "source": "UCam",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Fate%27s%20Favored"
+  },
+  "trait:Armor Expert": {
+   "rating": 3,
+   "note": "–1 armor check penalty, for a shifter in wooden armor.",
+   "page": 7,
+   "db": "Armor Expert",
+   "ref": "traits/basic-combat.md:102-121",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Armor%20Expert"
+  },
+  "feature:Shifter claws": {
+   "rating": 5,
+   "note": "A swift action extends two claws in your natural form: primary natural attacks, 1d4 (1d3 Small), 1d6 at 7th, 1d8 at 11th, 1d10 at 13th, x3 critical at 17th. They ignore DR/cold iron, magic and silver from 3rd and DR/adamantine and DR/— from 19th. In a major form, your natural attacks get the same benefits. Rated in chapter 4.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Shifter",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter"
+  },
+  "feature:Shifter aspect": {
+   "rating": 5,
+   "note": "An aspect at 1st, 5th, 10th and 15th. A swift action takes one aspect's minor form for minutes a day equal to 3 + your level, in 1-minute blocks. Minor forms are not polymorph effects. Rated in chapter 5.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Shifter",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter"
+  },
+  "feature:Wild shape": {
+   "rating": 5,
+   "note": "Turn into one aspect's major form, as beast shape II but with the form's listed abilities, for hours a day equal to your level + Wis modifier. A standard action that doesn't provoke. Your effective druid level for feats is your shifter level. See chapter 6.",
+   "page": 8,
+   "min_level": 4,
+   "db": "Shifter",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter"
+  },
+  "feature:Defensive instinct": {
+   "rating": 5,
+   "note": "Unarmored, no shield and unencumbered: Wisdom bonus to AC and CMD, even against touch attacks and when flat-footed. Half your Wis bonus in nonmetal armor. +1 more at 4th, +1 every 4 levels (+5 at 20th). Doesn't stack with the monk's AC bonus.",
+   "page": 8,
+   "min_level": 2,
+   "db": "Shifter",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter"
+  },
+  "feature:Chimeric aspect": {
+   "rating": 4,
+   "note": "Take the minor forms of two aspects with one swift action.",
+   "page": 8,
+   "min_level": 9,
+   "db": "Shifter",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter"
+  },
+  "feature:Shifter's fury": {
+   "rating": 4,
+   "note": "In a full attack, attack with one natural weapon as if it were a manufactured weapon: a second attack at –5, a third at –10 (11th), a fourth at –15 (16th). Your other natural attacks become secondary and lose the claws' benefits.",
+   "page": 8,
+   "min_level": 6,
+   "db": "Shifter",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter"
+  },
+  "feature:Greater chimeric aspect": {
+   "rating": 4,
+   "note": "Three minor forms at once.",
+   "page": 8,
+   "min_level": 14,
+   "db": "Shifter",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter"
+  },
+  "feature:Track": {
+   "rating": 3,
+   "note": "+1/2 level on Survival to follow tracks.",
+   "page": 8,
+   "min_level": 2,
+   "db": "Shifter",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter"
+  },
+  "feature:Woodland stride": {
+   "rating": 3,
+   "note": "Move through natural undergrowth at full speed without harm.",
+   "page": 8,
+   "min_level": 3,
+   "db": "Shifter",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter"
+  },
+  "feature:Trackless step": {
+   "rating": 3,
+   "note": "You leave no trail in natural surroundings.",
+   "page": 8,
+   "min_level": 5,
+   "db": "Shifter",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter"
+  },
+  "feature:Wild empathy": {
+   "rating": 3,
+   "note": "Improve an animal's attitude with level + Cha.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Shifter",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter"
+  },
+  "feature:A thousand faces": {
+   "rating": 3,
+   "note": "Alter self at will in your natural form.",
+   "page": 8,
+   "min_level": 18,
+   "db": "Shifter",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter"
+  },
+  "feature:Timeless body": {
+   "rating": 2,
+   "note": "No ability penalties for aging.",
+   "page": 8,
+   "min_level": 18,
+   "db": "Shifter",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter"
+  },
+  "feature:Weapon and armor proficiency": {
+   "rating": 2,
+   "note": "Club, dagger, dart, quarterstaff, scimitar, scythe, sickle, shortspear, sling and spear; your claws and every form's natural attacks. Light and medium armor and shields, but no metal: metal armor or a metal shield shuts off your supernatural abilities for 24 hours.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Shifter",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter"
+  },
+  "capstone:Final aspect": {
+   "rating": 5,
+   "note": "The shifter's own capstone: every minor form at once, and wild shape and minor forms at will. Hard to beat.",
+   "page": 9,
+   "min_level": 20
+  },
+  "capstone:Flexible Form": {
+   "rating": 4,
+   "note": "+6 to physical scores, split as you like each time you wild shape.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Shifter",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Perfect Body, Flawless Mind": {
+   "rating": 4,
+   "note": "+8 to ability scores, split as you like. Better than final aspect only if your archetype lost it.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Shifter",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Won't Stay Dead": {
+   "rating": 4,
+   "note": "Once a week you survive being killed or removed from play. GM-driven.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Shifter",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:With This Sword": {
+   "rating": 3,
+   "note": "One item becomes a minor artifact with 100,000 gp of new powers, chosen with the GM.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Shifter",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:The Boss": {
+   "rating": 2,
+   "note": "Leadership with ten times the followers.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Shifter",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter",
+   "ask_your_gm": [
+    9
+   ],
+   "src": "Chronicle of Legends"
+  },
+  "aspect:Tiger": {
+   "rating": 5,
+   "note": "Minor: +2 / +4 / +6 Dex. Major: dire tiger, 40 ft., bite 2d6 and two claws 2d4, grab on all three, pounce; +4 Stealth at 8th; rake at 15th. The best major form: every charge is a full attack with grab.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Tiger",
+   "ref": "classes/shifter-aspects.md:503-516",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Tiger"
+  },
+  "aspect:Bull": {
+   "rating": 5,
+   "note": "Minor: +2 / +4 / +6 Str. Major: Large bull, 40 ft., gore 1d8 with powerful charge (+1d8); trample at 8th; gore 2d8 and Awesome Blow at 15th. The minor form is the best Strength boost in the class.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Bull",
+   "ref": "classes/shifter-aspects.md:81-94",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Bull"
+  },
+  "aspect:Deinonychus": {
+   "rating": 5,
+   "note": "Minor: +2 / +4 / +6 initiative. Major: 60 ft., bite 1d8, two talons 1d8 (they take your claw damage), pounce; two foreclaws (1d4) and +4 Acrobatics at 8th; +1 dodge AC and Spring Attack at 15th.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Deinonychus",
+   "ref": "classes/shifter-aspects.md:115-128",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Deinonychus"
+  },
+  "aspect:Bear": {
+   "rating": 4,
+   "note": "Minor: +2 / +4 / +6 Con. Major: dire bear, 40 ft., bite 1d8, two claws 1d6 with grab; Improved Natural Attack (claws) at 8th; x3 claws and Awesome Blow at 15th. The grappler's form.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Bear",
+   "ref": "classes/shifter-aspects.md:46-60",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Bear"
+  },
+  "aspect:Snake": {
+   "rating": 4,
+   "note": "Minor: +2 / +4 / +6 on attacks of opportunity and dodge AC against them. Major: emperor cobra, bite 2d6, Combat Reflexes, climb and swim 30 ft.; +4 Acrobatics and Stealth at 8th; poison on bite attacks of opportunity at 15th.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Snake",
+   "ref": "classes/shifter-aspects.md:433-448",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Snake"
+  },
+  "aspect:Mantis": {
+   "rating": 4,
+   "note": "Minor: Lunge as a bonus feat; +5 ft. reach at 12th. Major (vermin): giant mantis, two claws 1d6 with grab, +2 initiative; always act in the surprise round at 8th; roll initiative three times at 15th.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Mantis",
+   "ref": "classes/shifter-aspects.md:308-321",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Mantis"
+  },
+  "aspect:Mouse": {
+   "rating": 4,
+   "note": "Minor: evasion; improved evasion at 12th. Major: Tiny mouse, climb and swim 20 ft. (40 at 8th), Dex for Climb and Swim; no attacks of opportunity for moving at 15th. A scout and an escape.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Mouse",
+   "ref": "classes/shifter-aspects.md:343-356",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Mouse"
+  },
+  "aspect:Snapping Turtle": {
+   "rating": 4,
+   "note": "Minor: +2 / +4 / +6 Wis, so more defensive instinct AC and more wild shape hours. Major: Large turtle, swim 20 ft., bite 1d8 + 1-1/2 Str; Wis to CMD against maneuvers at 8th; DR 5/silver at 15th.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Snapping Turtle",
+   "ref": "classes/shifter-aspects.md:452-465",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Snapping%20Turtle"
+  },
+  "aspect:Giant Wasp": {
+   "rating": 4,
+   "note": "Minor: +4 / +6 / +8 on Will saves against mind-affecting effects: a fix for your bad Will. Major (vermin): fly 40 ft. (clumsy); poison sting at 8th; command swarms at 15th.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Giant Wasp",
+   "ref": "classes/shifter-aspects.md:236-253",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Giant%20Wasp"
+  },
+  "aspect:Wolverine": {
+   "rating": 4,
+   "note": "Minor: +1 hit point per Hit Die and Con counts 4 higher against death; Diehard at 8th; 8 higher at 15th. Major: dire wolverine, bite 1d6 and two claws 1d8, rage after you take damage; two rage powers at 8th; no fatigue at 15th.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Wolverine",
+   "ref": "classes/shifter-aspects.md:538-551",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Wolverine"
+  },
+  "aspect:Owl": {
+   "rating": 4,
+   "note": "Minor: +4 / +6 / +8 Stealth. Major: Medium owl, fly 60 ft. (average), two talons 1d6, darkvision 60 ft.; Flyby Attack and darkvision 120 ft. at 8th; Large with Snatch at 15th. The best flyer for a fight.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Owl",
+   "ref": "classes/shifter-aspects.md:379-393",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Owl"
+  },
+  "aspect:Wolf": {
+   "rating": 3,
+   "note": "Minor: scent 10 / 20 / 30 ft. Major: dire wolf, 50 ft., bite 1d8 with a free trip attempt; scent 40 ft. and +4 Survival at 8th; Improved Natural Attack (bite) at 15th.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Wolf",
+   "ref": "classes/shifter-aspects.md:520-534",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Wolf"
+  },
+  "aspect:Electric Eel": {
+   "rating": 3,
+   "note": "Minor: every attack adds 1 / 1d3 / 1d6 electricity. With four or more attacks a round it adds up. Major: swim 30 ft., bite 1d6, electric tail touch 1d6; stunning crits at 15th.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Electric Eel",
+   "ref": "classes/shifter-aspects.md:166-179",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Electric%20Eel"
+  },
+  "aspect:Falcon": {
+   "rating": 3,
+   "note": "Minor: +4 / +6 / +8 Perception. Major: Small falcon, fly 60 ft. (good), bite and two claws; darkvision 120 ft. at 8th; blindsense 60 ft. and fly 90 ft. (perfect) at 15th. A scout.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Falcon",
+   "ref": "classes/shifter-aspects.md:200-213",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Falcon"
+  },
+  "aspect:Bat": {
+   "rating": 3,
+   "note": "Minor: darkvision 60 ft. (90 at 8th), blindsense 15 ft. at 15th. Major: dire bat, fly 40 ft. (clumsy), blindsense, bite 1d8; fly 60 (good) and Flyby Attack at 8th; fly 80 and Hover at 15th.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Bat",
+   "ref": "classes/shifter-aspects.md:28-42",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Bat"
+  },
+  "aspect:Dragonfly": {
+   "rating": 3,
+   "note": "Minor: +10 / +20 / +30 ft. speed on a charge. Major (vermin): fly 60 ft. (average), bite 2d6 with grab; Flyby Attack and good flight at 8th; perfect flight at 15th.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Dragonfly",
+   "ref": "classes/shifter-aspects.md:149-162",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Dragonfly"
+  },
+  "aspect:Lizard": {
+   "rating": 3,
+   "note": "Minor: +4 / +6 / +8 Acrobatics. Major: 40 ft., bite 1d8 with grab, tail 1d6 with trip; 60 ft. and climb 30 ft. at 8th; Improved Natural Attack and a 10-ft. tail at 15th.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Lizard",
+   "ref": "classes/shifter-aspects.md:291-304",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Lizard"
+  },
+  "aspect:Monkey": {
+   "rating": 3,
+   "note": "Minor: +4 / +6 / +8 Climb. Major: Large ape, climb 30 ft., bite and two claws 1d6, and you keep your hands for weapons and items; a third hand (tail) at 8th; rend at 15th.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Monkey",
+   "ref": "classes/shifter-aspects.md:325-339",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Monkey"
+  },
+  "aspect:Crocodile": {
+   "rating": 3,
+   "note": "Minor: +2 / +4 / +6 on Swim and grapple checks. Major: swim 30 ft., bite 1d8 with grab, tail 1d12; a sprint at 8th; Improved Natural Attack (bite) and knock grappled foes prone at 15th.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Crocodile",
+   "ref": "classes/shifter-aspects.md:98-111",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Crocodile"
+  },
+  "aspect:Boar": {
+   "rating": 3,
+   "note": "Minor: Diehard as a bonus feat; at 8th, add your Hit Dice to Con for when you die. Major: dire boar, gore 1d8, 40 ft.; Improved Natural Attack and powerful charge at 8th; +1 hp per HD and Awesome Blow at 15th.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Boar",
+   "ref": "classes/shifter-aspects.md:64-77",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Boar"
+  },
+  "aspect:Scorpion": {
+   "rating": 3,
+   "note": "Minor: +2 / +4 / +6 Stealth and grapple. Major (vermin): two claws 1d6 with grab, sting 1d6, tremorsense; poison on sting attacks of opportunity and grapples at 15th.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Scorpion",
+   "ref": "classes/shifter-aspects.md:414-429",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Scorpion"
+  },
+  "aspect:Elephant": {
+   "rating": 3,
+   "note": "Minor: +4 / +6 / +8 on bull rush and overrun. Major: Large, gore 1d6 and slam 1d8, +2 Str and natural armor, carries a Medium ally; trample at 8th; Improved Bull Rush and +4 at 15th.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Elephant",
+   "ref": "classes/shifter-aspects.md:183-196",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Elephant"
+  },
+  "aspect:Lion": {
+   "rating": 3,
+   "note": "Minor: +4 / +6 / +8 Intimidate. Major: dire lion, a roar to demoralize (morale bonus to allies); a teamwork feat you can grant to allies at 8th; flank for any ally and Swap Places at 15th.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Lion",
+   "ref": "classes/shifter-aspects.md:274-287",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Lion"
+  },
+  "aspect:Spider": {
+   "rating": 3,
+   "note": "Minor: +2 / +4 / +6 Climb, Stealth and against webs. Major (vermin): giant spider, climb 30 ft., web, bite 1d6, tremorsense.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Spider",
+   "ref": "classes/shifter-aspects.md:469-482",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Spider"
+  },
+  "aspect:Stag": {
+   "rating": 3,
+   "note": "Minor: +5 / +10 / +20 ft. speed. Major: Large stag, 50 ft., gore 1d6, two hooves 1d4; Awesome Blow and Improved Natural Attack (gore) at 15th.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Stag",
+   "ref": "classes/shifter-aspects.md:486-499",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Stag"
+  },
+  "aspect:Horse": {
+   "rating": 2,
+   "note": "Minor: Endurance and +5 ft. speed; Run at 8th; +15 ft. at 15th. Major: horse, 50 ft., move before and after an attack; trample at 8th; Improved Overrun at 15th.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Horse",
+   "ref": "classes/shifter-aspects.md:257-270",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Horse"
+  },
+  "aspect:Frog": {
+   "rating": 2,
+   "note": "Minor: +4 / +6 / +8 on jumping and Swim. Major: Large frog, bite 1d6 with grab; a 15-ft. tongue that grabs at 8th.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Frog",
+   "ref": "classes/shifter-aspects.md:217-232",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Frog"
+  },
+  "aspect:Octopus": {
+   "rating": 2,
+   "note": "Minor: +4 / +6 / +8 Escape Artist. Major: aquatic, swim 30 ft., tentacles with grab, Multiattack; jet at 8th; ink cloud at 15th. Sea campaigns.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Octopus",
+   "ref": "classes/shifter-aspects.md:360-375",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Octopus"
+  },
+  "aspect:Dolphin": {
+   "rating": 2,
+   "note": "Minor: +4 / +6 / +8 on Knowledge checks to identify creatures. Major: Large dolphin, swim 60 ft., blindsense. Sea campaigns.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Dolphin",
+   "ref": "classes/shifter-aspects.md:132-145",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Dolphin"
+  },
+  "aspect:Peafowl": {
+   "rating": 2,
+   "note": "Minor: +2 / +4 / +6 Cha. Major: Small peafowl, a dance that stuns a 15-ft. cone once a day per creature. For a Charisma shifter.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Peafowl",
+   "ref": "classes/shifter-aspects.md:397-410",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/ShifterAspects.aspx?ItemName=Peafowl"
+  },
+  "archetype:Weretouched": {
+   "rating": 5,
+   "note": "One aspect only, for good. Hybrid form at 4th: wild shape into a mix of you and your major form with +2 Str, +2 natural armor and all the form's attacks and abilities, at your own size, without melding gear, and you can still extend shifter claws. DR/silver equal to half your level from 5th. Lycanthropic empathy (+4) with your animal. A dire tiger hybrid that keeps every item it wears.",
+   "page": 14,
+   "db": "Weretouched",
+   "ref": "classes/shifter-archetypes.md:612-631",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Shifter%20Weretouched",
+   "replaces": "changes shifter aspect, wild empathy, wild shape"
+  },
+  "archetype:Rageshaper": {
+   "rating": 4,
+   "note": "Nonlawful. Devastating form: a barbarian's rage that also grows you one size (two at 10th with greater rage, three at 20th with mighty rage), for rounds a day equal to your level; entering it is a full-round action and you need a Will save to stop. Slams in place of claws that ignore hardness. +2 natural armor and DR 2/— in devastating form, a free leap at 5th.",
+   "page": 14,
+   "db": "Rageshaper",
+   "ref": "classes/shifter-archetypes.md:441-480",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Shifter%20Rageshaper",
+   "replaces": "shifter aspect, wild shape, chimeric aspects, defensive instinct, woodland stride, trackless step"
+  },
+  "archetype:Adaptive Shifter": {
+   "rating": 4,
+   "note": "Reactive aspect: an immediate or swift action takes one of your reactive forms (a save bonus, climb, swim, flight from 6th, DR 5/adamantine from 8th, spikes, enlarge, healing) until your next turn, 3 + Wis + level times a day; two at 9th, three at 14th. Lasting adaptations at 5th. A druid's wild shape (no elementals) for half your level in hours from 6th. One adaptive claw (bite, gore or tail slap).",
+   "page": 14,
+   "db": "Adaptive Shifter",
+   "ref": "classes/shifter-archetypes.md:7-64",
+   "source": "Distant Realms",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Shifter%20Adaptive%20Shifter",
+   "replaces": "shifter aspect and its improvements, wild empathy, track, woodland stride, trackless step, wild shape (changes shifter claws)"
+  },
+  "archetype:Oozemorph": {
+   "rating": 3,
+   "note": "An ooze body immune to critical hits and precision damage that can't be flanked, but with no item slots; alter self into your humanoid form a few times a day, beast shape I at 8th, beast shape II or giant shape I at 15th. Morphic weapons (two primary 1d6, three at 6th, four at 15th), compression, DR/slashing, a climb speed. Simple weapons and light armor only.",
+   "page": 14,
+   "db": "Oozemorph",
+   "ref": "classes/shifter-archetypes.md:363-437",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Shifter%20Oozemorph",
+   "ask_your_gm": [
+    8
+   ],
+   "replaces": "weapon and armor proficiencies, shifter aspect, wild shape, chimeric aspects, shifter claws, defensive instinct, woodland stride"
+  },
+  "archetype:Feyform Shifter": {
+   "rating": 3,
+   "note": "A fey aspect (swift action, minutes a day): low-light vision, DR/cold iron (1 rising to 10), and concealment; butterfly wings with fly 30 ft. at 5th; +4 against enchantments at 10th. Fey form I to IV in place of beast shapes, for 1 minute per use. Animal aspects come back at 9th beside the fey one.",
+   "page": 14,
+   "db": "Feyform Shifter",
+   "ref": "classes/shifter-archetypes.md:208-248",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Shifter%20Feyform%20Shifter",
+   "replaces": "changes shifter aspect, wild shape, chimeric aspects, final aspect"
+  },
+  "archetype:Dragonblood Shifter": {
+   "rating": 3,
+   "note": "A draconic aspect: energy resistance 5 (up to 20) of one dragon type; a breath weapon (1d6 per level, 30-ft. cone) once a day at 10th, more later. Wild shape only from 9th, as form of the dragon I (II at 14th), for minutes a day. Immunity and SR at 20th.",
+   "page": 14,
+   "db": "Dragonblood Shifter",
+   "ref": "classes/shifter-archetypes.md:68-119",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Shifter%20Dragonblood%20Shifter",
+   "replaces": "shifter aspect, chimeric aspects, final aspect (changes wild shape)"
+  },
+  "archetype:Fiendflesh Shifter": {
+   "rating": 3,
+   "note": "Evil only. A fiendish aspect: darkvision, a gore, DR/good (1 rising to 10), bat wings with fly 30 ft. at 5th (60 at 15th). Fiendish resilience in place of defensive instinct: natural armor and electricity and fire resistance. Chimeric fiend picks at 9th and 14th (+4 Str, Dex or Con at 14th). Claws count as evil.",
+   "page": 14,
+   "db": "Fiendflesh Shifter",
+   "ref": "classes/shifter-archetypes.md:252-301",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Shifter%20Fiendflesh%20Shifter",
+   "replaces": "shifter aspect, wild shape, defensive instinct, chimeric aspects"
+  },
+  "archetype:Style Shifter": {
+   "rating": 3,
+   "note": "Bonus style feats at 1st, 5th and every 5 levels without prerequisites (or wildcard style slots); your claws count for Improved Unarmed Strike feats. Style aspects add to eight style stances. A druid's wild shape for a third of your level in hours from 6th. No medium armor or shields.",
+   "page": 14,
+   "db": "Style Shifter",
+   "ref": "classes/shifter-archetypes.md:484-525",
+   "source": "Martial Arts Handbook",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Shifter%20Style%20Shifter",
+   "ask_your_gm": [
+    6
+   ],
+   "replaces": "shifter aspect, chimeric aspects, final aspect (changes wild shape, armor proficiency)"
+  },
+  "archetype:Wild Effigy": {
+   "rating": 3,
+   "note": "Your minor and major forms are living stone: an enhancement bonus to natural armor and DR/adamantine equal to half your level while shifted; a 25% chance to ignore crits and precision damage at 4th (50% at 9th, 75% at 15th); adamantine claws 3 times a day at 6th.",
+   "page": 14,
+   "db": "Wild Effigy",
+   "ref": "classes/shifter-archetypes.md:635-654",
+   "source": "Construct Handbook",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Shifter%20Wild%20Effigy",
+   "replaces": "wild empathy, track, woodland stride, trackless step, defensive instinct"
+  },
+  "archetype:Elementalist Shifter": {
+   "rating": 3,
+   "note": "Elemental aspects (air and fire for Dex, earth for Con, water for Str) and elemental body I in place of beast shape II. Elemental strike adds 1d6 energy to every melee attack (up to 6d6) as a swift action, in place of claws. Paired minor forms make ash storms, mudslides or steam at 9th.",
+   "page": 14,
+   "db": "Elementalist Shifter",
+   "ref": "classes/shifter-archetypes.md:123-204",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Shifter%20Elementalist%20Shifter",
+   "replaces": "wild empathy, shifter claws, chimeric aspects (changes shifter aspect, wild shape)"
+  },
+  "archetype:Holy Beast": {
+   "rating": 3,
+   "note": "Must worship a deity. Favored enemy against one outsider type, rising every 5 levels; trade an aspect for another outsider type. Claws count as one aligned type from 3rd.",
+   "page": 14,
+   "db": "Holy Beast",
+   "ref": "classes/shifter-archetypes.md:305-320",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Shifter%20Holy%20Beast",
+   "ask_your_gm": [
+    7
+   ],
+   "replaces": "wild empathy, track, woodland stride, trackless step (changes shifter claws)"
+  },
+  "archetype:Swarm Shifter": {
+   "rating": 2,
+   "note": "A vermin aspect: you become a swarm one size larger that shares any space, +2 natural armor; immune to bull rush, grapple and trip at 5th. Swarming hands: a 1d6 touch attack that rises to 6d6 but adds no Strength. Fly, climb or burrow at 9th.",
+   "page": 15,
+   "db": "Swarm Shifter",
+   "ref": "classes/shifter-archetypes.md:529-581",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Shifter%20Swarm%20Shifter",
+   "replaces": "shifter aspect, wild shape, chimeric aspects (changes final aspect)"
+  },
+  "archetype:Verdant Shifter": {
+   "rating": 2,
+   "note": "A plant body: 25% (50% at 8th) immunity to crits and precision damage, +2 to +6 Con. Natural armor +2 to +7 in place of defensive instinct. Plant shape only from 6th, for rounds. Speak with plants.",
+   "page": 15,
+   "db": "Verdant Shifter",
+   "ref": "classes/shifter-archetypes.md:585-608",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Shifter%20Verdant%20Shifter",
+   "replaces": "wild empathy, shifter aspect, defensive instinct, chimeric aspects (changes wild shape)"
+  },
+  "archetype:Leafshifter": {
+   "rating": 2,
+   "note": "Slams in place of claws (B and P). No minor forms: each aspect gives one plant focus ability instead (+2 to +4 grapple, brambles that hurt attackers, +2 to +6 CMD, darkvision and others).",
+   "page": 15,
+   "db": "Leafshifter",
+   "ref": "classes/shifter-archetypes.md:324-359",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Shifter%20Leafshifter",
+   "replaces": "changes shifter claws, shifter aspect"
+  },
+  "feat:Shifter's Edge": {
+   "rating": 5,
+   "note": "With Weapon Finesse (Dex to hit) and Strength to damage, add half your shifter level to damage with claws or any natural attack your claws augment (official FAQ wording). +10 damage a hit at 20th. Dex 13.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Shifter's Edge",
+   "ref": "feats/feats-s.md:2561-2577",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shifter%27s%20Edge",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Names Weapon Finesse, which EitR removes (natural attacks use Dex to hit by default): agree that the feat works with that. ASK YOUR GM.",
+    "page": 40
+   },
+   "ask_your_gm": [
+    10
+   ]
+  },
+  "feat:Shifter's Rush": {
+   "rating": 5,
+   "note": "When you move 10 ft. or more as a move action, or charge, you can wild shape as a free action during the move. Charge as yourself, arrive as a pouncing tiger. Shifter 4th.",
+   "page": 16,
+   "min_level": 4,
+   "db": "Shifter's Rush",
+   "ref": "feats/feats-s.md:2581-2590",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shifter%27s%20Rush"
+  },
+  "feat:Chimeric Adept": {
+   "rating": 4,
+   "note": "In a major form, also keep the minor form of another aspect: a dire tiger with the bull's Strength. Chimeric aspect.",
+   "page": 16,
+   "min_level": 9,
+   "db": "Chimeric Adept",
+   "ref": "feats/feats-c.md:1385-1394",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Chimeric%20Adept"
+  },
+  "feat:Extended Aspects": {
+   "rating": 4,
+   "note": "Wis bonus (minimum 1) more minutes of minor form a day. For a natural-form fighter at low level.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Extended Aspects",
+   "ref": "feats/feats-e.md:2873-2882",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extended%20Aspects"
+  },
+  "feat:Raking Claws": {
+   "rating": 4,
+   "note": "Your primary natural attacks that deal piercing or slashing damage add 1d6 bleed. BAB +8, wild shape.",
+   "page": 16,
+   "min_level": 8,
+   "db": "Raking Claws",
+   "ref": "feats/feats-r.md:231-240",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Raking%20Claws"
+  },
+  "feat:Chimeric Master": {
+   "rating": 3,
+   "note": "In a major form, add a second major form's abilities (not its attacks or movement). Chimeric Adept, greater chimeric aspect.",
+   "page": 16,
+   "min_level": 14,
+   "db": "Chimeric Master",
+   "ref": "feats/feats-c.md:1398-1407",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Chimeric%20Master"
+  },
+  "feat:Powerful Shape": {
+   "rating": 3,
+   "note": "In wild shape, count as one size larger for CMB, CMD and size-based attacks such as grab and trample. A grappler's feat. Druid level 8th (your shifter level).",
+   "page": 16,
+   "min_level": 8,
+   "db": "Powerful Shape",
+   "ref": "feats/feats-p.md:2190-2210",
+   "source": "UM",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Powerful%20Shape"
+  },
+  "feat:Mutated Shape": {
+   "rating": 3,
+   "note": "In wild shape, grow one more natural attack (bite, claw, gore, slam, sting or talons) usable at your highest BAB. Wis 19, BAB +6. A Wisdom shifter can reach it.",
+   "page": 16,
+   "min_level": 6,
+   "db": "Mutated Shape",
+   "ref": "feats/feats-m.md:2702-2720",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mutated%20Shape"
+  },
+  "feat:Wild Vigor": {
+   "rating": 3,
+   "note": "Wis bonus times a day, gain temporary hit points equal to your BAB when you wild shape.",
+   "page": 16,
+   "min_level": 4,
+   "db": "Wild Vigor",
+   "ref": "feats/feats-w.md:978-987",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Wild%20Vigor"
+  },
+  "feat:Elemental Claws": {
+   "rating": 2,
+   "note": "One natural attack a round deals +1d6 energy, once a day per 4 levels. Con 13, Wis 13, BAB +8.",
+   "page": 16,
+   "min_level": 8,
+   "db": "Elemental Claws",
+   "ref": "feats/feats-e.md:575-584",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Elemental%20Claws"
+  },
+  "feat:Energized Wild Shape": {
+   "rating": 2,
+   "note": "Resistance 10 to one energy and +1d6 of it on one natural attack. Wis 19, BAB +6.",
+   "page": 16,
+   "min_level": 6,
+   "db": "Energized Wild Shape",
+   "ref": "feats/feats-e.md:1265-1276",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Energized%20Wild%20Shape"
+  },
+  "feat:Frightful Shape": {
+   "rating": 2,
+   "note": "Attacking in wild shape can shake or panic weaker foes. Wis 19, BAB +9; the DC uses Charisma.",
+   "page": 16,
+   "min_level": 9,
+   "db": "Frightful Shape",
+   "ref": "feats/feats-f.md:2935-2944",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Frightful%20Shape"
+  },
+  "feat:Weapon Shift": {
+   "rating": 2,
+   "note": "Your natural attacks in wild shape take a melded weapon's damage type and properties (trip, disarm).",
+   "page": 16,
+   "min_level": 4,
+   "db": "Weapon Shift",
+   "ref": "feats/feats-w.md:513-522",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Shift"
+  },
+  "feat:Improved Weapon Shift": {
+   "rating": 2,
+   "note": "They also take the weapon's special abilities (flaming, holy). Expensive. Weapon Shift, BAB +6.",
+   "page": 16,
+   "min_level": 6,
+   "db": "Improved Weapon Shift",
+   "ref": "feats/feats-i.md:2203-2212",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Weapon%20Shift"
+  },
+  "feat:Aspect of the Beast": {
+   "rating": 2,
+   "note": "Night senses, claws, a leap or wild instinct. Your class gives better versions of most of them.",
+   "page": 16,
+   "min_level": 4,
+   "db": "Aspect of the Beast",
+   "ref": "feats/feats-a.md:2552-2586",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Aspect%20of%20the%20Beast"
+  },
+  "feat:Voice of Beasts": {
+   "rating": 1,
+   "note": "Speak with animals while in wild shape.",
+   "page": 16,
+   "min_level": 4,
+   "db": "Voice of Beasts",
+   "ref": "feats/feats-v.md:936-945",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Voice%20of%20Beasts"
+  },
+  "feat:Wild Speech": {
+   "rating": 1,
+   "note": "Speak while in wild shape. You cast no spells. Druid level 6th.",
+   "page": 17,
+   "min_level": 6,
+   "db": "Wild Speech",
+   "ref": "feats/feats-w.md:963-974",
+   "source": "UM",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Wild%20Speech"
+  },
+  "feat:Natural Spell": {
+   "rating": 1,
+   "note": "You cast no spells.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Natural Spell",
+   "ref": "feats/feats-n.md:218-238",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Natural%20Spell"
+  },
+  "feat:Quick Wild Shape": {
+   "rating": 1,
+   "note": "Needs caster level 8th, which a shifter never has.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Quick Wild Shape",
+   "ref": "feats/feats-q.md:272-281",
+   "source": "UM",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Quick%20Wild%20Shape"
+  },
+  "feat:Power Attack": {
+   "rating": 5,
+   "note": "–1 attack for +2 damage on every claw, growing every 4 BAB. Str 13, BAB +1.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Power Attack",
+   "ref": "feats/feats-p.md:2136-2173",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Power%20Attack",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Risky Strike gives the same trade free from BAB +1, at +50% with a primary natural attack that adds 1-1/2 Str.",
+    "page": 40
+   }
+  },
+  "feat:Weapon Finesse": {
+   "rating": 5,
+   "note": "Dex to hit with your claws and natural attacks; the gate to Shifter's Edge.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Weapon Finesse",
+   "ref": "feats/feats-w.md:398-429",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Finesse",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Natural attacks are finesse weapons, so Dex to hit is free.",
+    "page": 40
+   }
+  },
+  "feat:Improved Natural Attack": {
+   "rating": 4,
+   "note": "One natural attack (claw) deals damage one size step higher: 1d4 claws become 1d6, and 1d10 claws (13th) become 2d8. Take it once for claws, again for a form's bite. Natural weapon, BAB +4.",
+   "page": 17,
+   "min_level": 4,
+   "db": "Improved Natural Attack",
+   "ref": "feats/feats-i.md:1366-1379",
+   "source": "MathFinder RPG Bestiary",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Natural%20Attack"
+  },
+  "feat:Weapon Focus": {
+   "rating": 4,
+   "note": "+1 to hit with claws (choose claw). BAB +1.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Weapon Focus",
+   "ref": "feats/feats-w.md:433-460",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Focus",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Covers a whole weapon group: agree which group your claws are in. ASK YOUR GM.",
+    "page": 40
+   },
+   "ask_your_gm": [
+    10
+   ]
+  },
+  "feat:Rending Claws": {
+   "rating": 4,
+   "note": "Hit with both claws in a turn and the second adds 1d6 precision damage, once a round. Str 13, two claws, BAB +6.",
+   "page": 17,
+   "min_level": 6,
+   "db": "Rending Claws",
+   "ref": "feats/feats-r.md:1160-1174",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Rending%20Claws"
+  },
+  "feat:Multiattack": {
+   "rating": 3,
+   "note": "Secondary natural attacks take –2 instead of –5. Only for secondary attacks: the other claw under shifter's fury, or a form with a secondary tail. Three or more natural attacks.",
+   "page": 17,
+   "min_level": 4,
+   "db": "Multiattack",
+   "ref": "feats/feats-m.md:2520-2531",
+   "source": "MathFinder RPG Bestiary",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Multiattack"
+  },
+  "feat:Improved Initiative": {
+   "rating": 5,
+   "note": "+4 initiative: shift and charge first.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Improved Initiative",
+   "ref": "feats/feats-i.md:1179-1200",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Initiative"
+  },
+  "feat:Iron Will": {
+   "rating": 4,
+   "note": "+2 Will, your bad save.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Iron Will",
+   "ref": "feats/feats-i.md:3311-3327",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Iron%20Will"
+  },
+  "feat:Improved Critical": {
+   "rating": 4,
+   "note": "Doubles the claws' threat range (19–20). BAB +8.",
+   "page": 17,
+   "min_level": 8,
+   "db": "Improved Critical",
+   "ref": "feats/feats-i.md:592-619",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Critical"
+  },
+  "feat:Critical Focus": {
+   "rating": 3,
+   "note": "+4 to confirm critical hits. BAB +9.",
+   "page": 17,
+   "min_level": 9,
+   "db": "Critical Focus",
+   "ref": "feats/feats-c.md:3911-3934",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Critical%20Focus"
+  },
+  "feat:Staggering Critical": {
+   "rating": 3,
+   "note": "A confirmed crit staggers. Critical Focus, BAB +13.",
+   "page": 17,
+   "min_level": 13,
+   "db": "Staggering Critical",
+   "ref": "feats/feats-s.md:5748-5764",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Staggering%20Critical"
+  },
+  "feat:Toughness": {
+   "rating": 3,
+   "note": "+3 hit points, +1 per Hit Die beyond 3. Good when you fight unarmored.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Toughness",
+   "ref": "feats/feats-t.md:1668-1684",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Toughness"
+  },
+  "feat:Combat Reflexes": {
+   "rating": 3,
+   "note": "More attacks of opportunity: with the snake and mantis aspects.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Combat Reflexes",
+   "ref": "feats/feats-c.md:2176-2201",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Reflexes"
+  },
+  "feat:Lunge": {
+   "rating": 3,
+   "note": "+5 ft. reach until your turn ends for –2 AC. The mantis aspect gives it free. BAB +6.",
+   "page": 17,
+   "min_level": 6,
+   "db": "Lunge",
+   "ref": "feats/feats-l.md:1389-1412",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lunge"
+  },
+  "feat:Dodge": {
+   "rating": 3,
+   "note": "+1 dodge AC. Dex 13.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Dodge",
+   "ref": "feats/feats-d.md:3175-3198",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dodge",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "EitR Dodge also gives +5 against attacks of opportunity for moving (Mobility is folded in).",
+    "page": 40
+   }
+  },
+  "feat:Spring Attack": {
+   "rating": 3,
+   "note": "Move, attack once and keep moving without provoking from that foe. For a skirmisher; the deinonychus form gives it free at 15th. Dex 13, Dodge, Mobility, BAB +4.",
+   "page": 17,
+   "min_level": 4,
+   "db": "Spring Attack",
+   "ref": "feats/feats-s.md:5483-5520",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spring%20Attack"
+  },
+  "feat:Combat Expertise": {
+   "rating": 3,
+   "note": "Only as the step to the trip feats. Int 13.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Combat Expertise",
+   "ref": "feats/feats-c.md:2105-2128",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Expertise",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Defensive Stance is free.",
+    "page": 40
+   }
+  },
+  "feat:Improved Trip": {
+   "rating": 3,
+   "note": "Trip without provoking, +2 on trips. With the wolf's bite. Int 13, Combat Expertise.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Improved Trip",
+   "ref": "feats/feats-i.md:2021-2048",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Trip",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Merged into Deft Maneuvers (Dex 13).",
+    "page": 40
+   }
+  },
+  "feat:Greater Trip": {
+   "rating": 3,
+   "note": "A tripped foe provokes attacks of opportunity. Improved Trip, BAB +6.",
+   "page": 18,
+   "min_level": 6,
+   "db": "Greater Trip",
+   "ref": "feats/feats-g.md:1938-1963",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Trip",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Still names Improved Trip and Combat Expertise. ASK YOUR GM.",
+    "page": 40
+   },
+   "ask_your_gm": [
+    10
+   ]
+  },
+  "feat:Dazing Assault": {
+   "rating": 3,
+   "note": "Trade –5 attack for a daze on each hit (Fort). Power Attack, BAB +11.",
+   "page": 18,
+   "min_level": 11,
+   "db": "Dazing Assault",
+   "ref": "feats/feats-d.md:304-318",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dazing%20Assault",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Names Power Attack. Agree it works with Risky Strike. ASK YOUR GM.",
+    "page": 40
+   },
+   "ask_your_gm": [
+    10
+   ]
+  },
+  "feat:Blind-Fight": {
+   "rating": 3,
+   "note": "Reroll concealment misses: you cast nothing to see invisible foes.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Blind-Fight",
+   "ref": "feats/feats-b.md:1306-1335",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Blind-Fight"
+  },
+  "feat:Step Up": {
+   "rating": 3,
+   "note": "Follow a foe who 5-foot steps away. Keeps a full-attack shifter in reach. BAB +1.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Step Up",
+   "ref": "feats/feats-s.md:6149-6163",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Step%20Up"
+  },
+  "feat:Mobility": {
+   "rating": 2,
+   "note": "+4 AC against attacks of opportunity for moving. Dex 13, Dodge.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Mobility",
+   "ref": "feats/feats-m.md:1804-1829",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mobility",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Merged into Dodge.",
+    "page": 40
+   }
+  },
+  "feat:Improved Iron Will": {
+   "rating": 2,
+   "note": "Reroll a Will save once a day. Iron Will.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Improved Iron Will",
+   "ref": "feats/feats-i.md:1217-1226",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Iron%20Will"
+  },
+  "feat:Great Fortitude": {
+   "rating": 2,
+   "note": "+2 Fortitude, already a good save.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Great Fortitude",
+   "ref": "feats/feats-g.md:1079-1095",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Great%20Fortitude"
+  },
+  "feat:Diehard": {
+   "rating": 2,
+   "note": "Stay up below 0 hit points. The boar and wolverine aspects give it free. Endurance.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Diehard",
+   "ref": "feats/feats-d.md:1791-1804",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Diehard"
+  },
+  "feat:Vital Strike": {
+   "rating": 2,
+   "note": "One big hit when you can't full attack. Not on a charge (official FAQ). BAB +6.",
+   "page": 18,
+   "min_level": 6,
+   "db": "Vital Strike",
+   "ref": "feats/feats-v.md:900-932",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Vital%20Strike"
+  },
+  "feat:Improved Unarmed Strike": {
+   "rating": 2,
+   "note": "Only for Feral Combat Training or style feats.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Improved Unarmed Strike",
+   "ref": "feats/feats-i.md:2103-2126",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Unarmed%20Strike",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Merged into Unarmed Combatant (Dex 13).",
+    "page": 40
+   }
+  },
+  "feat:Feral Combat Training": {
+   "rating": 2,
+   "note": "Apply Improved Unarmed Strike feats (style feats) to one natural weapon. Improved Unarmed Strike, Weapon Focus. The style shifter doesn't need it.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Feral Combat Training",
+   "ref": "feats/feats-f.md:881-905",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Feral%20Combat%20Training",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Names Improved Unarmed Strike, which EitR replaces with Unarmed Combatant. ASK YOUR GM.",
+    "page": 40
+   },
+   "ask_your_gm": [
+    10
+   ]
+  },
+  "feat:Leadership": {
+   "rating": 2,
+   "note": "A cohort and followers. Character level 7th.",
+   "page": 18,
+   "min_level": 7,
+   "db": "Leadership",
+   "ref": "feats/feats-l.md:223-309",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Leadership",
+   "ask_your_gm": [
+    9
+   ]
+  },
+  "multiclass:Fighter 1 to 2": {
+   "rating": 3,
+   "note": "A combat feat or two. Claws, aspects and wild shape stall for those levels.",
+   "page": 19
+  },
+  "multiclass:Barbarian (Unchained) 1": {
+   "rating": 3,
+   "note": "Rage and fast movement. Check how rage's bonuses stack with your minor forms (a minor form's bonus is an enhancement bonus).",
+   "page": 19
+  },
+  "multiclass:Druid 1 or more": {
+   "rating": 2,
+   "note": "A druid's wild shape doesn't stack with yours; Shaping Focus helps only a multiclassed druid's own wild shape. Spells, but your claws stall.",
+   "page": 19
+  },
+  "multiclass:Monk (Unchained) 1": {
+   "rating": 2,
+   "note": "Improved Unarmed Strike and a good Will, but the monk's AC bonus doesn't stack with defensive instinct. For a style shifter at most.",
+   "page": 19
+  },
+  "multiclass:Any other dip": {
+   "rating": 1,
+   "note": "Everything the class does follows shifter level.",
+   "page": 19
+  },
+  "prestige:Horizon Walker": {
+   "rating": 2,
+   "note": "Full BAB, d10, seven favored terrains, terrain masteries and dominances. Knowledge (geography) 6 ranks (cross-class for you) and Endurance. Claws and aspects stall for every level.",
+   "page": 19,
+   "db": "Horizon Walker",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Horizon%20Walker"
+  },
+  "prestige:Stalwart Defender": {
+   "rating": 2,
+   "note": "Full BAB, d12, a defensive stance, a dodge AC bonus and DR. BAB +7, Dodge, Endurance, Toughness, light and medium armor proficiency. Its stance holds you in place, the opposite of a pouncer.",
+   "page": 19,
+   "db": "Stalwart Defender",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Stalwart%20Defender"
+  },
+  "prestige:Nature Warden": {
+   "rating": 1,
+   "note": "Needs an animal companion, favored terrain and 2nd-level divine spells. A shifter has none of them.",
+   "page": 19,
+   "db": "Nature Warden",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Nature%20Warden"
+  },
+  "prestige:Green Faith Acolyte": {
+   "rating": 1,
+   "note": "Needs 3rd-level divine spells.",
+   "page": 19,
+   "db": "Green Faith Acolyte",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Green%20Faith%20Acolyte"
+  },
+  "item:Amulet of Mighty Fists": {
+   "rating": 5,
+   "note": "An enhancement bonus to attack and damage with all your natural weapons and unarmed strikes, or weapon special abilities in its place. Your weapon.",
+   "page": 20,
+   "db": "Amulet of Mighty Fists",
+   "ref": "magic-items/wondrous-neck.md:375-425",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Amulet%20of%20Mighty%20Fists1"
+  },
+  "item:Belt of Physical Might": {
+   "rating": 4,
+   "note": "Two physical scores. It doesn't stack with the bull or tiger minor form (both enhancement): put the belt on the score your minor form doesn't cover.",
+   "page": 20,
+   "db": "Belt of Physical Might",
+   "ref": "magic-items/wondrous-belts.md:324-347",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Belt%20of%20Physical%20Might2"
+  },
+  "item:Headband of Inspired Wisdom": {
+   "rating": 4,
+   "note": "Wisdom is your AC unarmored, your wild shape hours and your Will.",
+   "page": 20,
+   "db": "Headband of Inspired Wisdom",
+   "ref": "magic-items/wondrous-headband.md:403-426",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Headband%20of%20Inspired%20Wisdom2"
+  },
+  "item:Cloak of Resistance": {
+   "rating": 4,
+   "note": "Saves: your Will is bad.",
+   "page": 20,
+   "db": "Cloak of Resistance",
+   "ref": "magic-items/wondrous-shoulders.md:683-705",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Cloak%20of%20Resistance1"
+  },
+  "item:Ring of Protection": {
+   "rating": 4,
+   "note": "Deflection AC, which adds to defensive instinct.",
+   "page": 20,
+   "db": "Ring of Protection",
+   "ref": "magic-items/rings.md:1806-1825",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Protection1"
+  },
+  "item:Amulet of Natural Armor": {
+   "rating": 3,
+   "note": "An enhancement bonus to natural armor. It shares the neck slot with the amulet of mighty fists, so take one.",
+   "page": 20,
+   "db": "Amulet of Natural Armor",
+   "ref": "magic-items/wondrous-neck.md:429-455",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Amulet%20of%20Natural%20Armor1"
+  },
+  "item:Druid's Vestment": {
+   "rating": 3,
+   "note": "One more use of wild shape a day: an hour for you.",
+   "page": 20,
+   "db": "Druid's Vestment",
+   "ref": "magic-items/wondrous-body.md:324-344",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Druid%27s%20Vestment"
+  },
+  "item:Wild": {
+   "rating": 3,
+   "note": "An armor property that keeps the armor bonus in wild shape. Only if you wear (nonmetal) armor.",
+   "page": 20,
+   "db": "Wild",
+   "ref": "magic-items/armor-and-shields-m-z.md:2647-2668",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicArmorDisplay.aspx?ItemName=Wild"
+  },
+  "item:Bracers of Armor": {
+   "rating": 3,
+   "note": "An armor bonus without armor, if your GM agrees it keeps defensive instinct.",
+   "page": 20,
+   "db": "Bracers of Armor",
+   "ref": "magic-items/wondrous-wrist.md:393-441",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Bracers%20of%20Armor1"
+  },
+  "item:Ring of Freedom of Movement": {
+   "rating": 3,
+   "note": "Grapplers and grab forms hate being grappled back.",
+   "page": 20,
+   "db": "Ring of Freedom of Movement",
+   "ref": "magic-items/rings.md:1340-1354",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Freedom%20of%20Movement"
+  },
+  "item:Boots of Speed": {
+   "rating": 3,
+   "note": "Haste for rounds a day: one more attack with your best claw.",
+   "page": 20,
+   "db": "Boots of Speed",
+   "ref": "magic-items/wondrous-feet.md:389-408",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Boots%20of%20Speed"
+  },
+  "item:Monk's Robe": {
+   "rating": 2,
+   "note": "A non-monk gets a 5th-level monk's AC and unarmed damage: the AC doesn't stack with defensive instinct. Skip it.",
+   "page": 20,
+   "db": "Monk's Robe",
+   "ref": "magic-items/wondrous-body.md:706-728",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Monk%27s%20Robe"
+  },
+  "item:Darkwood": {
+   "rating": 4,
+   "note": "Light wooden shields and wooden armor that weigh half: a nonmetal shield for a shifter who carries one.",
+   "page": 20,
+   "db": "Darkwood",
+   "ref": "equipment/special-materials.md:361-371",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/SpecialMaterials.aspx"
+  },
+  "item:Wooden": {
+   "rating": 3,
+   "note": "Wooden armor: +3 armor bonus, nonmetal. Halves defensive instinct's Wisdom bonus.",
+   "page": 20,
+   "db": "Wooden",
+   "ref": "equipment/armor-light.md:361-375",
+   "source": "UE, APG",
+   "aon": "https://www.aonprd.com/EquipmentArmorDisplay.aspx?ItemName=Wooden"
+  },
+  "item:Leaf armor": {
+   "rating": 3,
+   "note": "Nonmetal armor, +3 armor bonus, max Dex +5, no armor check penalty.",
+   "page": 20,
+   "db": "Leaf armor",
+   "ref": "equipment/armor-light.md:139-156",
+   "source": "Hidden Middle Sea World Guide, Adventurer's Armory, Gallery of Evil",
+   "aon": "https://www.aonprd.com/EquipmentArmorDisplay.aspx?ItemName=Leaf%20armor"
+  },
+  "item:Hide shirt": {
+   "rating": 2,
+   "note": "Nonmetal armor, +3 armor bonus.",
+   "page": 20,
+   "db": "Hide shirt",
+   "ref": "equipment/armor-light.md:82-99",
+   "source": "Hidden Frontier, Birthplace of Legends, Rise of the Hidden Sin-Wizards Player's Guide, Curse of the Hidden Crimson Throne Player's Guide",
+   "aon": "https://www.aonprd.com/EquipmentArmorDisplay.aspx?ItemName=Hide%20shirt"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: The Tiger Pouncer",
+   "level": 20,
+   "summary_only": true,
+   "page": 22,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ],
+   "summary": "The class at its best. You fight in your own body with two claws and the tiger's Dexterity at 1st, and from 4th you become a dire tiger: bite and two claws with grab on all three, and pounce, so every charge is a full attack. Shifter's Rush lets you change during the charge itself, and Chimeric Adept keeps the bull's Strength in tiger form from 9th."
+  },
+  {
+   "name": "Build path 2: The Finesse Claw",
+   "level": 20,
+   "summary_only": true,
+   "page": 23,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ],
+   "summary": "A quick fighter who never changes shape in a fight. Weapon Finesse puts Dexterity on your claws and Shifter's Edge adds half your shifter level to every claw's damage (+10 at 20th) while Strength still adds too. The tiger's minor form raises Dexterity by up to +6, and Wisdom covers your AC unarmored."
+  },
+  {
+   "name": "Build path 3: The Weretouched Hybrid (Weretouched)",
+   "level": 20,
+   "summary_only": true,
+   "page": 24,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ],
+   "summary": "Half beast, half you. From 4th your wild shape takes a hybrid form at your own size: +2 Strength, +2 natural armor, the dire tiger's bite, claws, grab and pounce, and you keep every item you wear and can still extend shifter claws. You are locked to one aspect for life, but DR/silver from 5th and the gear you keep make up for it."
+  },
+  {
+   "name": "Build path 4: The Bear Grappler",
+   "level": 20,
+   "summary_only": true,
+   "page": 25,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ],
+   "summary": "Grab and hold. The dire bear's claws grab on a hit, so every full attack can start a grapple as a free action; Powerful Shape counts you a size larger for it, and the crocodile's minor form adds up to +6 on grapple checks. The bear's Constitution and your hit points keep you standing while the foe can't act."
+  },
+  {
+   "name": "Build path 5: The Coiled Sentinel",
+   "level": 20,
+   "summary_only": true,
+   "page": 26,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ],
+   "summary": "Nobody walks past you. The snake's minor form adds up to +6 on attacks of opportunity and to AC against them; the mantis gives Lunge free and, from 12th, 5 more feet of reach. Combat Reflexes, Step Up and Following Step keep foes inside your claws, and from 9th both minor forms run together."
+  },
+  {
+   "name": "Build path 6: The Raptor Charger",
+   "level": 20,
+   "summary_only": true,
+   "page": 27,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ],
+   "summary": "First to act and farthest to charge. The deinonychus minor form adds up to +6 initiative; its major form runs 60 feet and pounces with a bite and two talons that take your claw damage. From 9th the dragonfly's minor form rides along in raptor shape and adds up to 30 feet to every charge; at 15th the raptor gains Spring Attack."
+  },
+  {
+   "name": "Build path 7: The Wolf Tripper",
+   "level": 20,
+   "summary_only": true,
+   "page": 28,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ],
+   "summary": "Every bite knocks a foe down. The dire wolf's bite carries a free trip attempt; Improved Trip adds +2 and Greater Trip gives you an attack of opportunity each time a foe falls. From 9th the bull's Strength rides along in wolf form, and from 10th the snake adds to every attack of opportunity a fallen foe gives you by standing up."
+  },
+  {
+   "name": "Build path 8: The Raging Giant (Rageshaper)",
+   "level": 20,
+   "summary_only": true,
+   "page": 29,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ],
+   "summary": "No aspects, no wild shape: just fury. Devastating form is a barbarian's rage that also makes you a size larger (two at 10th with greater rage, three at 20th with mighty rage), with natural armor and DR/— from 2nd. Your claws become slams that break doors and walls, and shifter's fury still gives the slams iterative attacks."
+  },
+  {
+   "name": "Build path 9: The Adaptive Survivor (Adaptive Shifter)",
+   "level": 20,
+   "summary_only": true,
+   "page": 30,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ],
+   "summary": "A body that answers every problem. Reactive aspect takes a form as an immediate or swift action until your next turn: giant form (enlarge), restoring form (healing), a climb, swim or fly speed, DR/adamantine, spines. From 5th a lasting adaptation keeps one form all day, and from 6th you get the druid's own wild shape for half your level in hours."
+  },
+  {
+   "name": "Build path 10: The Sky Hunter",
+   "level": 20,
+   "summary_only": true,
+   "page": 31,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ],
+   "summary": "Hunt from the air. The owl's major form flies 60 feet with two talons that take your claw damage; at 8th it gains Flyby Attack, and at 15th a Large owl that snatches smaller foes. Its minor form adds up to +8 Stealth, and from 9th the bull's Strength flies with you."
+  },
+  {
+   "name": "Build path 11: The Fey Skirmisher (Feyform Shifter)",
+   "level": 20,
+   "summary_only": true,
+   "page": 32,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ],
+   "summary": "A blur with wings. The fey aspect gives concealment (a miss chance against every attack) and DR/cold iron, and from 5th butterfly wings fly 30 feet. Finesse claws with Shifter's Edge carry the damage. From 9th an animal aspect rides beside the fey one: the tiger's Dexterity."
+  },
+  {
+   "name": "Build path 12: The Wyrm Blood (Dragonblood Shifter)",
+   "level": 20,
+   "summary_only": true,
+   "page": 33,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ],
+   "summary": "A dragon in the making. The draconic aspect gives resistance to one energy (5, rising to 20) and, from 10th, a breath weapon of 1d6 per level in a 30-ft. cone. Wild shape comes late, at 9th, but it is form of the dragon I (II from 14th): flight, a breath and big natural attacks for minutes a day."
+  },
+  {
+   "name": "Build path 13: The Panther Style Shifter (Style Shifter)",
+   "level": 20,
+   "summary_only": true,
+   "page": 34,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ],
+   "summary": "A martial artist with claws. Your claws count for Improved Unarmed Strike feats, and you get free style feats at 1st, 5th and every 5 levels. Panther Style answers every attack of opportunity a foe takes on you with a claw strike, Panther Claw makes those strikes free actions, and the form of the panther adds your Wisdom (twice it at 8th) to their damage."
+  },
+  {
+   "name": "Build path 14: The Living Ooze (Oozemorph)",
+   "level": 20,
+   "summary_only": true,
+   "page": 35,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ],
+   "summary": "A blob that can't be flanked or crit. In your ooze body you are immune to critical hits and precision damage, and you make two primary morphic weapons of 1d6 from anywhere on your body (three at 6th, four at 15th), with DR/slashing and compression. You take a humanoid form when you need hands, speech or items."
+  },
+  {
+   "name": "Build path 15: The Terrain Stalker (Shifter / Horizon Walker)",
+   "level": 20,
+   "summary_only": true,
+   "page": 36,
+   "classes": [
+    [
+     "Shifter",
+     16
+    ],
+    [
+     "Horizon Walker",
+     4
+    ]
+   ],
+   "summary": "A guide for a travelling campaign. Six shifter levels give claws, a tiger form and Shifter's Rush; four horizon walker levels add favored terrains (+2 initiative, Perception, Stealth and Survival there), a terrain mastery and a terrain dominance; then back to shifter. It costs four levels of claw growth, aspects and the capstone."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "The Tiger Pouncer",
+   "rating": 5,
+   "pitch": "The class at its best. You fight in your own body with two claws and the tiger's Dexterity at 1st, and from 4th you become a dire tiger: bite and two claws with grab on all three, and pounce, so every charge is a full attack. Shifter's Rush lets you change during the charge itself, and Chimeric Adept keeps the bull's Strength in tiger form from 9th.",
+   "online": "4th (dire tiger with pounce); strong at 5th (Shifter's Rush) and 9th (Chimeric Adept with the bull's Strength).",
+   "round": "Round 1: charge, and shift into the dire tiger as a free action during the move (Shifter's Rush): a full attack with bite and claws at the end, and grab on a hit. Round 2+: full attack, or keep the grapple.",
+   "tags": [
+    "melee",
+    "default",
+    "wild shape"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: the bonus feat buys Improved Initiative at 1st. Half-Orc for critical confirmation."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 10, Wis 14, Cha 10. Increases to Str, one to Wis."
+    },
+    {
+     "what": "Aspects",
+     "text": "Tiger (1st), Bull (5th), Mouse (10th), Giant Wasp (15th), Snapping Turtle (20th)."
+    },
+    {
+     "what": "Archetype",
+     "text": "None: aspects, wild shape and chimeric aspects are the build."
+    },
+    {
+     "what": "Armor",
+     "text": "None: defensive instinct adds Wisdom and its level bonus to AC."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Improved Initiative, Weapon Focus (claw), Shifter's Rush, Toughness, Chimeric Adept, Raking Claws, Improved Natural Attack (claw), Chimeric Master, Improved Critical (claw), Critical Focus."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Improved Initiative (human); aspect: tiger; shifter claws; wild empathy"
+    },
+    {
+     "lvl": 2,
+     "text": "defensive instinct; track"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (claw); claws pass cold iron, magic and silver DR; woodland stride"
+    },
+    {
+     "lvl": 4,
+     "text": "wild shape: dire tiger (pounce, grab); defensive instinct +1"
+    },
+    {
+     "lvl": 5,
+     "text": "Shifter's Rush; aspect: bull; trackless step"
+    },
+    {
+     "lvl": 6,
+     "text": "shifter's fury"
+    },
+    {
+     "lvl": 7,
+     "text": "Toughness; claws 1d6"
+    },
+    {
+     "lvl": 8,
+     "text": "minor forms +4; the tiger form gains +4 Stealth; defensive instinct +2"
+    },
+    {
+     "lvl": 9,
+     "text": "Chimeric Adept; chimeric aspect (bull and tiger)"
+    },
+    {
+     "lvl": 10,
+     "text": "aspect: mouse (evasion)"
+    },
+    {
+     "lvl": 11,
+     "text": "Raking Claws; claws 1d8; a third fury attack"
+    },
+    {
+     "lvl": 12,
+     "text": "improved evasion (mouse); defensive instinct +3"
+    },
+    {
+     "lvl": 13,
+     "text": "Improved Natural Attack (claw); claws 1d10"
+    },
+    {
+     "lvl": 14,
+     "text": "greater chimeric aspect (bull, tiger and mouse)"
+    },
+    {
+     "lvl": 15,
+     "text": "Chimeric Master; aspect: giant wasp; minor forms +6; rake in tiger form"
+    },
+    {
+     "lvl": 16,
+     "text": "a fourth fury attack; defensive instinct +4"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Critical (claw); claws x3"
+    },
+    {
+     "lvl": 18,
+     "text": "a thousand faces; timeless body"
+    },
+    {
+     "lvl": 19,
+     "text": "Critical Focus; claws pass DR/adamantine and DR/—"
+    },
+    {
+     "lvl": 20,
+     "text": "final aspect: snapping turtle as fifth aspect, every minor form at once, forms at will"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "attack and damage on every natural attack"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Con and Dex (bull covers Str)"
+    },
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "AC and wild shape hours"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "your bad Will"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "Pounce needs room to charge: in a crowded room, fight as yourself with two claws.",
+    "Your gear melds into the tiger: only items that keep working in a polymorph form help there."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free, +50% with primary natural attacks that add 1-1/2 Str): take Iron Will at 1st instead.",
+   "ask_your_gm": [],
+   "page": 22,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "name": "The Finesse Claw",
+   "rating": 5,
+   "pitch": "A quick fighter who never changes shape in a fight. Weapon Finesse puts Dexterity on your claws and Shifter's Edge adds half your shifter level to every claw's damage (+10 at 20th) while Strength still adds too. The tiger's minor form raises Dexterity by up to +6, and Wisdom covers your AC unarmored.",
+   "online": "1st (Weapon Finesse and Shifter's Edge for a human); strong at 7th (Rending Claws) and 9th (tiger and deinonychus together).",
+   "round": "Round 1: swift action for claws and the tiger minor form (deinonychus too from 9th), then move in. Round 2+: full attack with both claws; Rending Claws adds 1d6 when both hit.",
+   "tags": [
+    "melee",
+    "dexterity"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human for both feats at 1st, or Catfolk for +1/5 claw damage a level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 14, Dex 18 (16 + 2), Con 14, Int 10, Wis 14, Cha 10. Increases to Dex, one to Wis."
+    },
+    {
+     "what": "Aspects",
+     "text": "Tiger (1st), Deinonychus (5th), Mouse (10th), Snapping Turtle (15th), Giant Wasp (20th)."
+    },
+    {
+     "what": "Archetype",
+     "text": "None."
+    },
+    {
+     "what": "Armor",
+     "text": "None: defensive instinct."
+    },
+    {
+     "what": "Feats",
+     "text": "Weapon Finesse, Shifter's Edge, Weapon Focus (claw), Improved Natural Attack (claw), Rending Claws, Improved Critical (claw), Critical Focus, Improved Initiative, Staggering Critical, Iron Will, Improved Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Finesse, Shifter's Edge (human); aspect: tiger; shifter claws"
+    },
+    {
+     "lvl": 2,
+     "text": "defensive instinct; track"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (claw); claws pass cold iron, magic and silver DR"
+    },
+    {
+     "lvl": 4,
+     "text": "wild shape (for scouting); defensive instinct +1"
+    },
+    {
+     "lvl": 5,
+     "text": "Improved Natural Attack (claw); aspect: deinonychus"
+    },
+    {
+     "lvl": 6,
+     "text": "shifter's fury"
+    },
+    {
+     "lvl": 7,
+     "text": "Rending Claws; claws 1d6"
+    },
+    {
+     "lvl": 8,
+     "text": "minor forms +4; defensive instinct +2"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (claw); chimeric aspect (tiger and deinonychus)"
+    },
+    {
+     "lvl": 10,
+     "text": "aspect: mouse (evasion)"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; claws 1d8"
+    },
+    {
+     "lvl": 12,
+     "text": "improved evasion; defensive instinct +3"
+    },
+    {
+     "lvl": 13,
+     "text": "Improved Initiative; claws 1d10"
+    },
+    {
+     "lvl": 14,
+     "text": "greater chimeric aspect (tiger, deinonychus and mouse)"
+    },
+    {
+     "lvl": 15,
+     "text": "Staggering Critical; aspect: snapping turtle; minor forms +6"
+    },
+    {
+     "lvl": 16,
+     "text": "a fourth fury attack; defensive instinct +4"
+    },
+    {
+     "lvl": 17,
+     "text": "Iron Will; claws x3"
+    },
+    {
+     "lvl": 18,
+     "text": "a thousand faces; timeless body"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will; claws pass DR/adamantine and DR/—"
+    },
+    {
+     "lvl": 20,
+     "text": "final aspect: giant wasp, every minor form at once"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con (tiger covers Dex)"
+    },
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "Two attacks until fury and Rending Claws: low damage at 1st to 5th beside a two-handed fighter.",
+    "Shifter's Edge needs Strength on damage, so don't dump Strength below 12."
+   ],
+   "eitr": "Weapon Finesse is removed (natural attacks use Dex to hit by default) and Shifter's Edge names it: agree that Shifter's Edge still works (Ask Your GM), then take Improved Initiative at 1st.",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 23,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "name": "The Weretouched Hybrid (Weretouched)",
+   "rating": 5,
+   "pitch": "Half beast, half you. From 4th your wild shape takes a hybrid form at your own size: +2 Strength, +2 natural armor, the dire tiger's bite, claws, grab and pounce, and you keep every item you wear and can still extend shifter claws. You are locked to one aspect for life, but DR/silver from 5th and the gear you keep make up for it.",
+   "online": "4th (hybrid form); strong at 5th (Shifter's Rush, DR/silver) and 9th (Raking Claws).",
+   "round": "Round 1: charge and take the hybrid form during the move (Shifter's Rush): a pouncing full attack in your own gear. Round 2+: full attack with bite and claws; grab on a hit.",
+   "tags": [
+    "melee",
+    "wild shape",
+    "gear"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 10, Wis 14, Cha 10. Increases to Str, one to Wis."
+    },
+    {
+     "what": "Aspects",
+     "text": "Tiger only: the weretouched gains no other aspect."
+    },
+    {
+     "what": "Archetype",
+     "text": "Weretouched: hybrid form in place of the major form (Ask Your GM #4 for the attack line)."
+    },
+    {
+     "what": "Armor",
+     "text": "None: defensive instinct, and the hybrid keeps your belt, cloak and amulet."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Improved Initiative, Weapon Focus (claw), Shifter's Rush, Improved Natural Attack (bite), Raking Claws, Improved Critical (claw), Critical Focus, Iron Will, Staggering Critical, Improved Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Improved Initiative (human); lycanthrope aspect: tiger; shifter claws; lycanthropic empathy"
+    },
+    {
+     "lvl": 2,
+     "text": "defensive instinct; track"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (claw); claws pass cold iron, magic and silver DR"
+    },
+    {
+     "lvl": 4,
+     "text": "hybrid form (+2 Str, +2 natural armor, tiger bite and claws, grab, pounce); defensive instinct +1"
+    },
+    {
+     "lvl": 5,
+     "text": "Shifter's Rush; DR 2/silver; immune to lycanthropy"
+    },
+    {
+     "lvl": 6,
+     "text": "shifter's fury; DR 3/silver"
+    },
+    {
+     "lvl": 7,
+     "text": "Improved Natural Attack (bite); claws 1d6"
+    },
+    {
+     "lvl": 8,
+     "text": "tiger minor form +4 Dex; +4 Stealth in hybrid form; defensive instinct +2"
+    },
+    {
+     "lvl": 9,
+     "text": "Raking Claws"
+    },
+    {
+     "lvl": 10,
+     "text": "DR 5/silver"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (claw); claws 1d8"
+    },
+    {
+     "lvl": 12,
+     "text": "defensive instinct +3"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; claws 1d10"
+    },
+    {
+     "lvl": 14,
+     "text": "DR 7/silver"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; rake in hybrid form; tiger minor form +6 Dex"
+    },
+    {
+     "lvl": 16,
+     "text": "a fourth fury attack; defensive instinct +4"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical; claws x3"
+    },
+    {
+     "lvl": 18,
+     "text": "a thousand faces; DR 9/silver"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will; claws pass DR/adamantine and DR/—"
+    },
+    {
+     "lvl": 20,
+     "text": "final aspect: minor and major forms at will; DR 10/silver"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "every natural attack"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    },
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "One aspect: no flying or swimming form, no chimeric aspects worth the name, and no evasion from the mouse.",
+    "DR/silver doesn't stop silvered weapons; werewolf hunters carry them."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free): take Toughness at 1st.",
+   "ask_your_gm": [
+    4
+   ],
+   "page": 24,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "name": "The Bear Grappler",
+   "rating": 4,
+   "pitch": "Grab and hold. The dire bear's claws grab on a hit, so every full attack can start a grapple as a free action; Powerful Shape counts you a size larger for it, and the crocodile's minor form adds up to +6 on grapple checks. The bear's Constitution and your hit points keep you standing while the foe can't act.",
+   "online": "4th (dire bear with grab); strong at 11th (Powerful Shape) and 15th (x3 claws and Awesome Blow in bear form).",
+   "round": "Round 1: shift into the bear (or charge in with Shifter's Rush) and full attack: a claw hit grabs. Round 2+: maintain the grapple and damage the foe, or pin it.",
+   "tags": [
+    "grapple",
+    "melee",
+    "wild shape"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 12, Con 16, Int 10, Wis 13, Cha 10. Increases to Str, one to Con."
+    },
+    {
+     "what": "Aspects",
+     "text": "Bear (1st), Bull (5th), Crocodile (10th), Giant Wasp (15th), Mouse (20th)."
+    },
+    {
+     "what": "Archetype",
+     "text": "None."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Improved Initiative, Weapon Focus (claw), Shifter's Rush, Toughness, Chimeric Adept, Powerful Shape, Improved Natural Attack (bite), Improved Critical (claw), Critical Focus, Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Improved Initiative (human); aspect: bear; shifter claws"
+    },
+    {
+     "lvl": 2,
+     "text": "defensive instinct; track"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (claw); claws pass cold iron, magic and silver DR"
+    },
+    {
+     "lvl": 4,
+     "text": "wild shape: dire bear (claws with grab, 40 ft.)"
+    },
+    {
+     "lvl": 5,
+     "text": "Shifter's Rush; aspect: bull"
+    },
+    {
+     "lvl": 6,
+     "text": "shifter's fury"
+    },
+    {
+     "lvl": 7,
+     "text": "Toughness; claws 1d6"
+    },
+    {
+     "lvl": 8,
+     "text": "Improved Natural Attack (free) for bear form claws; minor forms +4"
+    },
+    {
+     "lvl": 9,
+     "text": "Chimeric Adept (bull Str in bear form); chimeric aspect"
+    },
+    {
+     "lvl": 10,
+     "text": "aspect: crocodile (+grapple)"
+    },
+    {
+     "lvl": 11,
+     "text": "Powerful Shape; claws 1d8"
+    },
+    {
+     "lvl": 12,
+     "text": "defensive instinct +3"
+    },
+    {
+     "lvl": 13,
+     "text": "Improved Natural Attack (bite); claws 1d10"
+    },
+    {
+     "lvl": 14,
+     "text": "greater chimeric aspect (bull, bear and crocodile)"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Critical (claw); aspect: giant wasp; Awesome Blow (free) in bear form; x3 claws in bear form"
+    },
+    {
+     "lvl": 16,
+     "text": "a fourth fury attack; defensive instinct +4"
+    },
+    {
+     "lvl": 17,
+     "text": "Critical Focus; claws x3"
+    },
+    {
+     "lvl": 18,
+     "text": "a thousand faces; timeless body"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will; claws pass DR/adamantine and DR/—"
+    },
+    {
+     "lvl": 20,
+     "text": "final aspect: mouse, every minor form at once"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "claws and bite"
+    },
+    {
+     "item": "Ring of Freedom of Movement",
+     "why": "never get pinned back"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    },
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Grappling ties you to one foe; that foe's friends hit you freely.",
+    "Big, slippery or incorporeal foes resist grapples: keep a plain full attack ready."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free): take Iron Will at 1st.",
+   "ask_your_gm": [],
+   "page": 25,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "name": "The Coiled Sentinel",
+   "rating": 4,
+   "pitch": "Nobody walks past you. The snake's minor form adds up to +6 on attacks of opportunity and to AC against them; the mantis gives Lunge free and, from 12th, 5 more feet of reach. Combat Reflexes, Step Up and Following Step keep foes inside your claws, and from 9th both minor forms run together.",
+   "online": "5th (Lunge from the mantis); strong at 9th (snake and mantis together) and 12th (mantis reach).",
+   "round": "Round 1: swift action for claws and the snake minor form (both from 9th); stand where foes must pass. Round 2+: full attack the nearest foe; strike everyone who provokes; Step Up after anyone who steps away.",
+   "tags": [
+    "control",
+    "melee",
+    "reach"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 10, Wis 14, Cha 10. Increases to Str, one to Dex for more attacks of opportunity."
+    },
+    {
+     "what": "Aspects",
+     "text": "Snake (1st), Mantis (5th), Mouse (10th), Giant Wasp (15th), Bull (20th)."
+    },
+    {
+     "what": "Archetype",
+     "text": "None."
+    },
+    {
+     "what": "Feats",
+     "text": "Combat Reflexes, Power Attack, Weapon Focus (claw), Step Up, Following Step, Improved Natural Attack (claw), Improved Critical (claw), Critical Focus, Iron Will, Staggering Critical, Improved Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Combat Reflexes, Power Attack (human); aspect: snake; shifter claws"
+    },
+    {
+     "lvl": 2,
+     "text": "defensive instinct; track"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (claw); claws pass cold iron, magic and silver DR"
+    },
+    {
+     "lvl": 4,
+     "text": "wild shape: emperor cobra (Combat Reflexes in form)"
+    },
+    {
+     "lvl": 5,
+     "text": "Step Up; aspect: mantis; Lunge (free) in mantis minor form"
+    },
+    {
+     "lvl": 6,
+     "text": "shifter's fury"
+    },
+    {
+     "lvl": 7,
+     "text": "Following Step; claws 1d6"
+    },
+    {
+     "lvl": 8,
+     "text": "minor forms +4; defensive instinct +2"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Natural Attack (claw); chimeric aspect (snake and mantis)"
+    },
+    {
+     "lvl": 10,
+     "text": "aspect: mouse"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (claw); claws 1d8"
+    },
+    {
+     "lvl": 12,
+     "text": "mantis minor form: +5 ft. reach; defensive instinct +3"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; claws 1d10"
+    },
+    {
+     "lvl": 14,
+     "text": "greater chimeric aspect (snake, mantis and mouse)"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; aspect: giant wasp; minor forms +6"
+    },
+    {
+     "lvl": 16,
+     "text": "a fourth fury attack; defensive instinct +4"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical; claws x3"
+    },
+    {
+     "lvl": 18,
+     "text": "a thousand faces; timeless body"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will; claws pass DR/adamantine and DR/—"
+    },
+    {
+     "lvl": 20,
+     "text": "final aspect: bull, every minor form at once"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Dex"
+    },
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "Foes that stand and fight never provoke: your edge is in the opportunity attacks, not in the full attack.",
+    "Lunge costs 2 AC until your next turn."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free): take Toughness at 1st.",
+   "ask_your_gm": [],
+   "page": 26,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "name": "The Raptor Charger",
+   "rating": 4,
+   "pitch": "First to act and farthest to charge. The deinonychus minor form adds up to +6 initiative; its major form runs 60 feet and pounces with a bite and two talons that take your claw damage. From 9th the dragonfly's minor form rides along in raptor shape and adds up to 30 feet to every charge; at 15th the raptor gains Spring Attack.",
+   "online": "4th (deinonychus with pounce); strong at 9th (Chimeric Adept with the dragonfly's charge speed).",
+   "round": "Round 1: you act first; charge up to 120 ft. as a raptor (Shifter's Rush) and full attack. Round 2+: full attack, or charge the next foe.",
+   "tags": [
+    "melee",
+    "wild shape",
+    "mobile"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 10, Wis 14, Cha 10. Increases to Str, one to Wis."
+    },
+    {
+     "what": "Aspects",
+     "text": "Deinonychus (1st), Dragonfly (5th), Bull (10th), Mouse (15th), Tiger (20th)."
+    },
+    {
+     "what": "Archetype",
+     "text": "None."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Improved Initiative, Weapon Focus (claw), Shifter's Rush, Dodge, Chimeric Adept, Raking Claws, Improved Natural Attack (claw), Improved Critical (claw), Critical Focus, Staggering Critical."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Improved Initiative (human); aspect: deinonychus; shifter claws"
+    },
+    {
+     "lvl": 2,
+     "text": "defensive instinct; track"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (claw); claws pass cold iron, magic and silver DR"
+    },
+    {
+     "lvl": 4,
+     "text": "wild shape: deinonychus (60 ft., pounce)"
+    },
+    {
+     "lvl": 5,
+     "text": "Shifter's Rush; aspect: dragonfly"
+    },
+    {
+     "lvl": 6,
+     "text": "shifter's fury"
+    },
+    {
+     "lvl": 7,
+     "text": "Dodge; claws 1d6"
+    },
+    {
+     "lvl": 8,
+     "text": "foreclaws and +4 Acrobatics in raptor form; minor forms +4"
+    },
+    {
+     "lvl": 9,
+     "text": "Chimeric Adept (dragonfly charge speed in raptor form)"
+    },
+    {
+     "lvl": 10,
+     "text": "aspect: bull"
+    },
+    {
+     "lvl": 11,
+     "text": "Raking Claws; claws 1d8"
+    },
+    {
+     "lvl": 12,
+     "text": "defensive instinct +3"
+    },
+    {
+     "lvl": 13,
+     "text": "Improved Natural Attack (claw); claws 1d10"
+    },
+    {
+     "lvl": 14,
+     "text": "greater chimeric aspect"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Critical (claw); aspect: mouse; Spring Attack (free) in deinonychus form; +30 ft. on charges"
+    },
+    {
+     "lvl": 16,
+     "text": "a fourth fury attack; defensive instinct +4"
+    },
+    {
+     "lvl": 17,
+     "text": "Critical Focus; claws x3"
+    },
+    {
+     "lvl": 18,
+     "text": "a thousand faces; timeless body"
+    },
+    {
+     "lvl": 19,
+     "text": "Staggering Critical; claws pass DR/adamantine and DR/—"
+    },
+    {
+     "lvl": 20,
+     "text": "final aspect: tiger, every minor form at once"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "bite and talons"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    },
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "No grab: foes you charge can walk away, and you must charge again.",
+    "Charging needs a clear line; difficult terrain and allies in the way stop it."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free) and Mobility is folded into Dodge: take Toughness at 1st.",
+   "ask_your_gm": [],
+   "page": 27,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "name": "The Wolf Tripper",
+   "rating": 4,
+   "pitch": "Every bite knocks a foe down. The dire wolf's bite carries a free trip attempt; Improved Trip adds +2 and Greater Trip gives you an attack of opportunity each time a foe falls. From 9th the bull's Strength rides along in wolf form, and from 10th the snake adds to every attack of opportunity a fallen foe gives you by standing up.",
+   "online": "4th (dire wolf); strong at 7th (Greater Trip) and 10th (snake for the attacks of opportunity).",
+   "round": "Round 1: charge in wolf form (Shifter's Rush) and bite: a hit trips. Round 2+: full attack; each foe you trip provokes, and each that stands provokes again.",
+   "tags": [
+    "control",
+    "trip",
+    "wild shape"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human for both trip feats at 1st."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 14, Int 13, Wis 14, Cha 9. Int 13 for Combat Expertise; increases to Str."
+    },
+    {
+     "what": "Aspects",
+     "text": "Wolf (1st), Bull (5th), Snake (10th), Mouse (15th), Giant Wasp (20th)."
+    },
+    {
+     "what": "Archetype",
+     "text": "None."
+    },
+    {
+     "what": "Feats",
+     "text": "Combat Expertise, Improved Trip, Power Attack, Shifter's Rush, Greater Trip, Chimeric Adept, Combat Reflexes, Improved Natural Attack (bite), Improved Critical (bite), Critical Focus, Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Combat Expertise, Improved Trip (human); aspect: wolf; shifter claws"
+    },
+    {
+     "lvl": 2,
+     "text": "defensive instinct; track"
+    },
+    {
+     "lvl": 3,
+     "text": "Power Attack; claws pass cold iron, magic and silver DR"
+    },
+    {
+     "lvl": 4,
+     "text": "wild shape: dire wolf (bite trips, 50 ft.)"
+    },
+    {
+     "lvl": 5,
+     "text": "Shifter's Rush; aspect: bull"
+    },
+    {
+     "lvl": 6,
+     "text": "shifter's fury (the bite alone, with iteratives)"
+    },
+    {
+     "lvl": 7,
+     "text": "Greater Trip; claws 1d6"
+    },
+    {
+     "lvl": 8,
+     "text": "+4 Survival and scent 40 ft. in wolf form; minor forms +4"
+    },
+    {
+     "lvl": 9,
+     "text": "Chimeric Adept (bull Str in wolf form)"
+    },
+    {
+     "lvl": 10,
+     "text": "aspect: snake (+attacks of opportunity)"
+    },
+    {
+     "lvl": 11,
+     "text": "Combat Reflexes; claws 1d8"
+    },
+    {
+     "lvl": 12,
+     "text": "defensive instinct +3"
+    },
+    {
+     "lvl": 13,
+     "text": "Improved Natural Attack (bite); claws 1d10"
+    },
+    {
+     "lvl": 14,
+     "text": "greater chimeric aspect"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Critical (bite); aspect: mouse; Improved Natural Attack (free) for the wolf form bite"
+    },
+    {
+     "lvl": 16,
+     "text": "a fourth fury attack; defensive instinct +4"
+    },
+    {
+     "lvl": 17,
+     "text": "Critical Focus; claws x3"
+    },
+    {
+     "lvl": 18,
+     "text": "a thousand faces; timeless body"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will; claws pass DR/adamantine and DR/—"
+    },
+    {
+     "lvl": 20,
+     "text": "final aspect: giant wasp, every minor form at once"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "the bite"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    },
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "Flyers, oozes and many-legged foes can't be tripped or resist it.",
+    "One bite a round until shifter's fury: low damage early."
+   ],
+   "eitr": "Combat Expertise is removed and Improved Trip and Greater Trip fold into Deft Maneuvers (Dex 13): agree the Greater Trip effect (Ask Your GM), and spend the saved feats on Improved Initiative and Toughness. Power Attack is removed (Risky Strike is free).",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 28,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "name": "The Raging Giant (Rageshaper)",
+   "rating": 4,
+   "pitch": "No aspects, no wild shape: just fury. Devastating form is a barbarian's rage that also makes you a size larger (two at 10th with greater rage, three at 20th with mighty rage), with natural armor and DR/— from 2nd. Your claws become slams that break doors and walls, and shifter's fury still gives the slams iterative attacks.",
+   "online": "1st (devastating form); strong at 10th (two sizes larger, greater rage).",
+   "round": "Before the fight or round 1: devastating form (a full-round action that provokes; it takes effect at the start of your next turn). Round 2+: full attack with both slams at your bigger size and reach.",
+   "tags": [
+    "melee",
+    "rage",
+    "big"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 16, Int 10, Wis 12, Cha 8. Increases to Str and Con."
+    },
+    {
+     "what": "Aspects",
+     "text": "None: devastating form replaces them."
+    },
+    {
+     "what": "Archetype",
+     "text": "Rageshaper: nonlawful. Devastating form, terrible slam, invulnerable defenses, unrestrained stride, terrible leap."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Improved Initiative, Weapon Focus (slam), Improved Natural Attack (slam), Step Up, Toughness, Improved Critical (slam), Critical Focus, Dazing Assault, Staggering Critical, Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Improved Initiative (human); devastating form (rage, one size larger); terrible slam (ignore 5 hardness)"
+    },
+    {
+     "lvl": 2,
+     "text": "invulnerable defenses (+2 natural armor, DR 2/— in devastating form); track"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (slam); unrestrained stride"
+    },
+    {
+     "lvl": 4,
+     "text": "four rounds of devastating form per day"
+    },
+    {
+     "lvl": 5,
+     "text": "Improved Natural Attack (slam); terrible leap; slams ignore 10 hardness"
+    },
+    {
+     "lvl": 6,
+     "text": "shifter's fury"
+    },
+    {
+     "lvl": 7,
+     "text": "Step Up; slams 1d6"
+    },
+    {
+     "lvl": 8,
+     "text": "more rounds of devastating form"
+    },
+    {
+     "lvl": 9,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 10,
+     "text": "devastating form: up to two sizes larger, greater rage; ignore 15 hardness"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (slam); slams 1d8"
+    },
+    {
+     "lvl": 12,
+     "text": "more rounds"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; slams 1d10"
+    },
+    {
+     "lvl": 14,
+     "text": "more rounds"
+    },
+    {
+     "lvl": 15,
+     "text": "Dazing Assault; ignore 20 hardness"
+    },
+    {
+     "lvl": 16,
+     "text": "a fourth fury attack"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical; slams x3"
+    },
+    {
+     "lvl": 18,
+     "text": "a thousand faces; timeless body"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will; slams pass DR/adamantine and DR/—"
+    },
+    {
+     "lvl": 20,
+     "text": "devastating form: up to three sizes larger, mighty rage; final aspect does nothing for you: take Perfect Body, Flawless Mind"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "slams"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    },
+    {
+     "item": "Bracers of Armor",
+     "why": "AC with no defensive instinct to lose"
+    }
+   ],
+   "weak_points": [
+    "Entering devastating form takes a full round and provokes: start it before the door opens.",
+    "Ending it takes a Will save, and running out of rounds sends you into a confused frenzy. Count your rounds."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free) and Dazing Assault names it: agree it works with Risky Strike (Ask Your GM).",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 29,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "name": "The Adaptive Survivor (Adaptive Shifter)",
+   "rating": 4,
+   "pitch": "A body that answers every problem. Reactive aspect takes a form as an immediate or swift action until your next turn: giant form (enlarge), restoring form (healing), a climb, swim or fly speed, DR/adamantine, spines. From 5th a lasting adaptation keeps one form all day, and from 6th you get the druid's own wild shape for half your level in hours.",
+   "online": "5th (a lasting giant form all day); strong at 6th (unfettered wild shape) and 9th (two reactive forms at once).",
+   "round": "Round 1: claws out; your lasting giant form is already on, so you are Large with reach. Round 2+: full attack; spend an immediate action on a reactive form (adaptive defense, restoring form) when a hit or spell comes.",
+   "tags": [
+    "melee",
+    "utility",
+    "wild shape"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 10, Wis 14, Cha 10. Increases to Str, one to Wis (more reactive uses)."
+    },
+    {
+     "what": "Reactive forms",
+     "text": "Giant form and restoring form (1st), sprinting (2nd), climbing (4th), sky hunter (6th), durable (8th), spiked (10th), sensory (12th), resistant (14th), sky hunter again (16th), evasive (18th); all forms at 20th."
+    },
+    {
+     "what": "Archetype",
+     "text": "Adaptive Shifter: reactive aspect and lasting adaptation in place of aspects; unfettered wild shape."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Improved Initiative, Weapon Focus (claw), Improved Natural Attack (claw), Rending Claws, Improved Critical (claw), Critical Focus, Powerful Shape, Staggering Critical, Iron Will, Improved Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Improved Initiative (human); reactive aspect; giant form and restoring form; shifter claws"
+    },
+    {
+     "lvl": 2,
+     "text": "defensive instinct; sprinting form"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (claw); claws pass cold iron, magic and silver DR"
+    },
+    {
+     "lvl": 4,
+     "text": "climbing form; defensive instinct +1"
+    },
+    {
+     "lvl": 5,
+     "text": "Improved Natural Attack (claw); lasting adaptation (giant form all day)"
+    },
+    {
+     "lvl": 6,
+     "text": "unfettered wild shape (as a druid, half your level in hours); sky hunter form; shifter's fury"
+    },
+    {
+     "lvl": 7,
+     "text": "Rending Claws; claws 1d6"
+    },
+    {
+     "lvl": 8,
+     "text": "durable form (DR 5/adamantine); defensive instinct +2"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (claw); two reactive forms at once"
+    },
+    {
+     "lvl": 10,
+     "text": "spiked form"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; claws 1d8"
+    },
+    {
+     "lvl": 12,
+     "text": "sensory form; defensive instinct +3"
+    },
+    {
+     "lvl": 13,
+     "text": "Powerful Shape; claws 1d10"
+    },
+    {
+     "lvl": 14,
+     "text": "resistant form; three reactive forms at once"
+    },
+    {
+     "lvl": 15,
+     "text": "Staggering Critical; two lasting adaptations (giant and sky hunter)"
+    },
+    {
+     "lvl": 16,
+     "text": "sky hunter form again (fly +20 ft., good)"
+    },
+    {
+     "lvl": 17,
+     "text": "Iron Will; claws x3"
+    },
+    {
+     "lvl": 18,
+     "text": "evasive form; a thousand faces"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will; claws pass DR/adamantine and DR/—"
+    },
+    {
+     "lvl": 20,
+     "text": "every reactive form; double Wis for reactive uses"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    },
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "AC and reactive uses"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "No minor-form ability boosts: your numbers come from items and giant form.",
+    "Unfettered wild shape lasts only half your level in hours, and you lose woodland stride and track."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free): take Toughness at 1st.",
+   "ask_your_gm": [],
+   "page": 30,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "name": "The Sky Hunter",
+   "rating": 3,
+   "pitch": "Hunt from the air. The owl's major form flies 60 feet with two talons that take your claw damage; at 8th it gains Flyby Attack, and at 15th a Large owl that snatches smaller foes. Its minor form adds up to +8 Stealth, and from 9th the bull's Strength flies with you.",
+   "online": "4th (owl form, fly 60 ft.); strong at 8th (Flyby Attack) and 9th (bull Strength in owl form).",
+   "round": "Round 1: shift into the owl (Shifter's Rush on a flying move) and strike with Flyby Attack out of reach. Round 2+: full attack a foe that can't reach you, or keep flying by.",
+   "tags": [
+    "flying",
+    "wild shape",
+    "scout"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 10, Wis 14, Cha 10. Increases to Str, one to Wis."
+    },
+    {
+     "what": "Aspects",
+     "text": "Owl (1st), Bull (5th), Bat (10th), Falcon (15th), Mouse (20th)."
+    },
+    {
+     "what": "Archetype",
+     "text": "None."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Improved Initiative, Weapon Focus (talon), Shifter's Rush, Improved Natural Attack (talon), Chimeric Adept, Raking Claws, Improved Critical (talon), Critical Focus, Staggering Critical, Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Improved Initiative (human); aspect: owl (+4 Stealth); shifter claws"
+    },
+    {
+     "lvl": 2,
+     "text": "defensive instinct; track"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (talon); claws pass cold iron, magic and silver DR"
+    },
+    {
+     "lvl": 4,
+     "text": "wild shape: Medium owl (fly 60 ft., two talons)"
+    },
+    {
+     "lvl": 5,
+     "text": "Shifter's Rush; aspect: bull"
+    },
+    {
+     "lvl": 6,
+     "text": "shifter's fury"
+    },
+    {
+     "lvl": 7,
+     "text": "Improved Natural Attack (talon); claws 1d6"
+    },
+    {
+     "lvl": 8,
+     "text": "Flyby Attack (free) in owl form; darkvision 120 ft.; minor forms +4"
+    },
+    {
+     "lvl": 9,
+     "text": "Chimeric Adept (bull Str in owl form)"
+    },
+    {
+     "lvl": 10,
+     "text": "aspect: bat (blind fighting in the dark)"
+    },
+    {
+     "lvl": 11,
+     "text": "Raking Claws; claws 1d8"
+    },
+    {
+     "lvl": 12,
+     "text": "defensive instinct +3"
+    },
+    {
+     "lvl": 13,
+     "text": "Improved Critical (talon); claws 1d10"
+    },
+    {
+     "lvl": 14,
+     "text": "greater chimeric aspect"
+    },
+    {
+     "lvl": 15,
+     "text": "Critical Focus; aspect: falcon; Large owl with Snatch (free) in owl form"
+    },
+    {
+     "lvl": 16,
+     "text": "a fourth fury attack; defensive instinct +4"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical; claws x3"
+    },
+    {
+     "lvl": 18,
+     "text": "a thousand faces; timeless body"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will; claws pass DR/adamantine and DR/—"
+    },
+    {
+     "lvl": 20,
+     "text": "final aspect: mouse, every minor form at once"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "talons"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    },
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "Two talons are fewer attacks than a tiger's three, and a Medium owl gets no Strength from size until 15th.",
+    "Indoors and underground, flight matters less."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free): take Toughness at 1st.",
+   "ask_your_gm": [],
+   "page": 31,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "name": "The Fey Skirmisher (Feyform Shifter)",
+   "rating": 3,
+   "pitch": "A blur with wings. The fey aspect gives concealment (a miss chance against every attack) and DR/cold iron, and from 5th butterfly wings fly 30 feet. Finesse claws with Shifter's Edge carry the damage. From 9th an animal aspect rides beside the fey one: the tiger's Dexterity.",
+   "online": "5th (wings); strong at 9th (tiger beside the fey aspect) and 10th (DR 5/cold iron).",
+   "round": "Round 1: swift action for the fey aspect (and the tiger from 9th); fly to the foe. Round 2+: full attack with both claws while concealment makes them miss.",
+   "tags": [
+    "flying",
+    "dexterity",
+    "defense"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Catfolk."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 14, Dex 18 (16 + 2), Con 14, Int 10, Wis 14, Cha 10. Increases to Dex, one to Wis."
+    },
+    {
+     "what": "Aspects",
+     "text": "The fey aspect; Tiger at 9th, Mouse at 14th, Snapping Turtle at 20th."
+    },
+    {
+     "what": "Archetype",
+     "text": "Feyform Shifter: fey aspect, fey shape (fey form I to IV, 1 minute per use)."
+    },
+    {
+     "what": "Feats",
+     "text": "Weapon Finesse, Shifter's Edge, Weapon Focus (claw), Flyby Attack, Rending Claws, Dodge, Improved Natural Attack (claw), Improved Critical (claw), Critical Focus, Iron Will, Staggering Critical."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Finesse, Shifter's Edge (human); fey aspect (concealment, DR 1/cold iron); shifter claws"
+    },
+    {
+     "lvl": 2,
+     "text": "defensive instinct; track"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (claw); claws pass cold iron, magic and silver DR"
+    },
+    {
+     "lvl": 4,
+     "text": "fey shape (fey form I, 1 minute per use); defensive instinct +1"
+    },
+    {
+     "lvl": 5,
+     "text": "Flyby Attack; wings (fly 30 ft.); DR 2/cold iron"
+    },
+    {
+     "lvl": 6,
+     "text": "shifter's fury"
+    },
+    {
+     "lvl": 7,
+     "text": "Rending Claws; claws 1d6"
+    },
+    {
+     "lvl": 8,
+     "text": "fey form II; defensive instinct +2"
+    },
+    {
+     "lvl": 9,
+     "text": "Dodge; fey shifter: tiger beside the fey aspect"
+    },
+    {
+     "lvl": 10,
+     "text": "DR 5/cold iron; +4 against enchantments; fey form III"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Natural Attack (claw); claws 1d8"
+    },
+    {
+     "lvl": 12,
+     "text": "defensive instinct +3"
+    },
+    {
+     "lvl": 13,
+     "text": "Improved Critical (claw); claws 1d10"
+    },
+    {
+     "lvl": 14,
+     "text": "greater fey shifter: mouse as a third aspect; fey form IV"
+    },
+    {
+     "lvl": 15,
+     "text": "Critical Focus; DR 7/cold iron; good flight"
+    },
+    {
+     "lvl": 16,
+     "text": "a fourth fury attack; defensive instinct +4"
+    },
+    {
+     "lvl": 17,
+     "text": "Iron Will; claws x3"
+    },
+    {
+     "lvl": 18,
+     "text": "a thousand faces; timeless body"
+    },
+    {
+     "lvl": 19,
+     "text": "Staggering Critical; claws pass DR/adamantine and DR/—"
+    },
+    {
+     "lvl": 20,
+     "text": "final aspect: snapping turtle; DR 10/cold iron, freedom of movement, spell resistance"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "claws"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    },
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "No animal minor forms until 9th: no Strength or Dexterity boost early.",
+    "Fey shape lasts only 1 minute per use: your animal major forms are gone."
+   ],
+   "eitr": "Weapon Finesse is removed and Shifter's Edge names it: agree that Shifter's Edge still works (Ask Your GM), then take Improved Initiative at 1st.",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 32,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "name": "The Wyrm Blood (Dragonblood Shifter)",
+   "rating": 3,
+   "pitch": "A dragon in the making. The draconic aspect gives resistance to one energy (5, rising to 20) and, from 10th, a breath weapon of 1d6 per level in a 30-ft. cone. Wild shape comes late, at 9th, but it is form of the dragon I (II from 14th): flight, a breath and big natural attacks for minutes a day.",
+   "online": "9th (dragon form); strong at 10th (breath weapon) and 14th (form of the dragon II).",
+   "round": "Round 1: swift action for the draconic aspect and claws; from 10th, breathe on the crowd. Round 2+: full attack with claws, or shift into a dragon (from 9th) for the hard fights.",
+   "tags": [
+    "melee",
+    "breath",
+    "dragon"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 8, Wis 12, Cha 14. Cha 14 for the breath DC; increases to Str."
+    },
+    {
+     "what": "Aspects",
+     "text": "The draconic aspect (choose a dragon type each time you use it)."
+    },
+    {
+     "what": "Archetype",
+     "text": "Dragonblood Shifter: draconic aspect; wyrmshifter at 9th, improved at 14th, greater at 20th."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Improved Initiative, Weapon Focus (claw), Improved Natural Attack (claw), Toughness, Rending Claws, Improved Critical (claw), Critical Focus, Iron Will, Staggering Critical, Improved Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Improved Initiative (human); draconic aspect (scent, resistance 5); shifter claws"
+    },
+    {
+     "lvl": 2,
+     "text": "defensive instinct; track"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (claw); claws pass cold iron, magic and silver DR"
+    },
+    {
+     "lvl": 4,
+     "text": "no wild shape yet; defensive instinct +1"
+    },
+    {
+     "lvl": 5,
+     "text": "Improved Natural Attack (claw); resistance 10"
+    },
+    {
+     "lvl": 6,
+     "text": "shifter's fury"
+    },
+    {
+     "lvl": 7,
+     "text": "Toughness; claws 1d6"
+    },
+    {
+     "lvl": 8,
+     "text": "defensive instinct +2"
+    },
+    {
+     "lvl": 9,
+     "text": "Rending Claws; wyrmshifter: wild shape as form of the dragon I, minutes a day"
+    },
+    {
+     "lvl": 10,
+     "text": "breath weapon 1/day (1d6 per level, Reflex half); resistance 15"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (claw); claws 1d8"
+    },
+    {
+     "lvl": 12,
+     "text": "defensive instinct +3"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; claws 1d10"
+    },
+    {
+     "lvl": 14,
+     "text": "improved wyrmshifter: form of the dragon II"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; breath 2/day; resistance 20"
+    },
+    {
+     "lvl": 16,
+     "text": "a fourth fury attack; defensive instinct +4"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical; claws x3"
+    },
+    {
+     "lvl": 18,
+     "text": "a thousand faces; timeless body"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will; claws pass DR/adamantine and DR/—"
+    },
+    {
+     "lvl": 20,
+     "text": "greater wyrmshifter: dragon form for hours; energy immunity, spell resistance, breath 3/day"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "claws and dragon attacks"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    },
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "No minor-form ability boosts and no wild shape until 9th: a plain claw fighter for eight levels.",
+    "Dragon form lasts minutes a day until 20th."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free): take Toughness at 1st and Iron Will at 7th.",
+   "ask_your_gm": [],
+   "page": 33,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "name": "The Panther Style Shifter (Style Shifter)",
+   "rating": 3,
+   "pitch": "A martial artist with claws. Your claws count for Improved Unarmed Strike feats, and you get free style feats at 1st, 5th and every 5 levels. Panther Style answers every attack of opportunity a foe takes on you with a claw strike, Panther Claw makes those strikes free actions, and the form of the panther adds your Wisdom (twice it at 8th) to their damage.",
+   "online": "3rd (Panther Claw); strong at 5th (Panther Parry and Snake Style) and 10th (Tiger Style).",
+   "round": "Round 1: enter Panther Style (and its style aspect) and walk through the foes' reach: each attack of opportunity on you earns a claw strike back. Round 2+: full attack; keep moving through threatened squares.",
+   "tags": [
+    "control",
+    "styles",
+    "melee"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 10, Wis 15, Cha 8. Wis 15 for Panther Claw; increases to Str and Wis."
+    },
+    {
+     "what": "Style aspects",
+     "text": "Form of the panther in Panther Style; form of the snake and form of the tiger as you add styles."
+    },
+    {
+     "what": "Archetype",
+     "text": "Style Shifter: style feats in place of aspects; no medium armor or shields (Ask Your GM #6)."
+    },
+    {
+     "what": "Feats",
+     "text": "Combat Reflexes, Power Attack, Panther Claw, Panther Parry, Weapon Focus (claw), Improved Natural Attack (claw), Tiger Claws, Improved Critical (claw), Critical Focus, Staggering Critical, Iron Will; style: Panther Style, Snake Style, Tiger Style."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Combat Reflexes, Power Attack (human); style: Panther Style (bonus); natural strikes; form of the panther; shifter claws"
+    },
+    {
+     "lvl": 2,
+     "text": "defensive instinct; track"
+    },
+    {
+     "lvl": 3,
+     "text": "Panther Claw; claws pass cold iron, magic and silver DR"
+    },
+    {
+     "lvl": 4,
+     "text": "defensive instinct +1"
+    },
+    {
+     "lvl": 5,
+     "text": "Panther Parry; style: Snake Style (bonus)"
+    },
+    {
+     "lvl": 6,
+     "text": "form of the wild (wild shape, a third of your level in hours); shifter's fury"
+    },
+    {
+     "lvl": 7,
+     "text": "Weapon Focus (claw); claws 1d6"
+    },
+    {
+     "lvl": 8,
+     "text": "form of the panther: twice Wis to retaliatory damage; defensive instinct +2"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Natural Attack (claw)"
+    },
+    {
+     "lvl": 10,
+     "text": "style: Tiger Style (bonus)"
+    },
+    {
+     "lvl": 11,
+     "text": "Tiger Claws; claws 1d8"
+    },
+    {
+     "lvl": 12,
+     "text": "defensive instinct +3"
+    },
+    {
+     "lvl": 13,
+     "text": "Improved Critical (claw); claws 1d10"
+    },
+    {
+     "lvl": 14,
+     "text": "no new feature: style shifting replaces greater chimeric aspect"
+    },
+    {
+     "lvl": 15,
+     "text": "Critical Focus; a wildcard style slot (bonus)"
+    },
+    {
+     "lvl": 16,
+     "text": "a fourth fury attack; defensive instinct +4"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical; claws x3"
+    },
+    {
+     "lvl": 18,
+     "text": "a thousand faces; timeless body"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will; claws pass DR/adamantine and DR/—"
+    },
+    {
+     "lvl": 20,
+     "text": "style: Snake Sidewind (bonus); defensive instinct +5"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "claws and retaliatory strikes"
+    },
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "AC and panther damage"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "Foes who don't take attacks of opportunity give Panther Style nothing.",
+    "You lose aspects and chimeric forms, and form of the wild is short."
+   ],
+   "eitr": "Improved Unarmed Strike is merged into Unarmed Combatant, and natural strikes name it: agree how the style shifter's natural strikes read (Ask Your GM). Power Attack is removed (Risky Strike is free).",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 34,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "name": "The Living Ooze (Oozemorph)",
+   "rating": 3,
+   "pitch": "A blob that can't be flanked or crit. In your ooze body you are immune to critical hits and precision damage, and you make two primary morphic weapons of 1d6 from anywhere on your body (three at 6th, four at 15th), with DR/slashing and compression. You take a humanoid form when you need hands, speech or items.",
+   "online": "1st (morphic weapons, immunity); strong at 6th (a third morphic weapon) and 8th (beast shape I forms).",
+   "round": "Round 1: form your morphic weapons (a move action) and close. Round 2+: full attack with every morphic weapon; rogues and flankers waste their tricks on you.",
+   "tags": [
+    "melee",
+    "defense",
+    "odd"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 16, Int 10, Wis 12, Cha 8. Increases to Str and Con."
+    },
+    {
+     "what": "Aspects",
+     "text": "None: fluidic body replaces them."
+    },
+    {
+     "what": "Archetype",
+     "text": "Oozemorph: fluidic body, morphic weaponry, compression, DR/slashing (Ask Your GM #8)."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Improved Initiative, Weapon Focus (morphic weapon), Improved Natural Attack (morphic weapon), Toughness, Combat Reflexes, Improved Critical (morphic weapon), Critical Focus, Iron Will, Staggering Critical, Improved Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Improved Initiative (human); fluidic body; morphic weaponry (two 1d6); compression; ooze empathy"
+    },
+    {
+     "lvl": 2,
+     "text": "DR 4/slashing; track"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (morphic weapon)"
+    },
+    {
+     "lvl": 4,
+     "text": "clinging ooze (climb 10 ft.); DR 6/slashing"
+    },
+    {
+     "lvl": 5,
+     "text": "Improved Natural Attack (morphic weapon)"
+    },
+    {
+     "lvl": 6,
+     "text": "a third morphic weapon; shifter's fury"
+    },
+    {
+     "lvl": 7,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 8,
+     "text": "fluidic body as beast shape I; DR 8/slashing"
+    },
+    {
+     "lvl": 9,
+     "text": "Combat Reflexes"
+    },
+    {
+     "lvl": 10,
+     "text": "trackless step"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (morphic weapon)"
+    },
+    {
+     "lvl": 12,
+     "text": "DR 10/slashing"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 14,
+     "text": "seven humanoid-form uses per day"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; a fourth morphic weapon; beast shape II or giant shape I"
+    },
+    {
+     "lvl": 16,
+     "text": "DR 12/slashing; a fourth fury attack"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 18,
+     "text": "a thousand faces; timeless body"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "DR 14/slashing; final aspect does little for you: take Perfect Body, Flawless Mind"
+    }
+   ],
+   "items": [
+    {
+     "item": "Items for your humanoid form",
+     "why": "your ooze body has no item slots"
+    },
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "in humanoid form"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "No item slots in your strongest form: magic items help only in humanoid form.",
+    "Simple weapons and light armor only; antimagic or unconsciousness drops you back into ooze form."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free): take Toughness at 1st.",
+   "ask_your_gm": [
+    8
+   ],
+   "page": 35,
+   "classes": [
+    [
+     "Shifter",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 15,
+   "name": "The Terrain Stalker (Shifter / Horizon Walker)",
+   "rating": 2,
+   "pitch": "A guide for a travelling campaign. Six shifter levels give claws, a tiger form and Shifter's Rush; four horizon walker levels add favored terrains (+2 initiative, Perception, Stealth and Survival there), a terrain mastery and a terrain dominance; then back to shifter. It costs four levels of claw growth, aspects and the capstone.",
+   "online": "4th (tiger form); the horizon walker levels at 7th to 10th.",
+   "round": "Round 1: in a favored terrain you act first; charge in tiger form (Shifter's Rush). Round 2+: full attack.",
+   "tags": [
+    "multiclass",
+    "prestige",
+    "scout"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 10, Wis 14, Cha 10. Increases to Str, one to Wis."
+    },
+    {
+     "what": "Aspects",
+     "text": "Tiger (1st), Bull (shifter 5th), Mouse (shifter 10th), Giant Wasp (shifter 15th)."
+    },
+    {
+     "what": "Classes",
+     "text": "Shifter 6, horizon walker 4, shifter 10. Horizon walker needs Knowledge (geography) 6 ranks (cross-class: 6 ranks at 6th) and Endurance."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Improved Initiative, Weapon Focus (claw), Endurance, Shifter's Rush, Toughness, Raking Claws, Chimeric Adept, Improved Critical (claw), Critical Focus, Iron Will."
+    }
+   ],
+   "multiclass": "Shifter 6 / Horizon Walker 4 / Shifter 10.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Improved Initiative (human); aspect: tiger; shifter claws"
+    },
+    {
+     "lvl": 2,
+     "text": "defensive instinct; track"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (claw); claws pass cold iron, magic and silver DR"
+    },
+    {
+     "lvl": 4,
+     "text": "wild shape: dire tiger"
+    },
+    {
+     "lvl": 5,
+     "text": "Endurance; aspect: bull"
+    },
+    {
+     "lvl": 6,
+     "text": "shifter's fury; 6 ranks in Knowledge (geography)"
+    },
+    {
+     "lvl": 7,
+     "text": "Shifter's Rush; horizon walker 1: favored terrain"
+    },
+    {
+     "lvl": 8,
+     "text": "horizon walker 2: favored terrain, terrain mastery"
+    },
+    {
+     "lvl": 9,
+     "text": "Toughness; horizon walker 3: terrain dominance"
+    },
+    {
+     "lvl": 10,
+     "text": "horizon walker 4: favored terrain, terrain mastery"
+    },
+    {
+     "lvl": 11,
+     "text": "Raking Claws; shifter 7: claws 1d6"
+    },
+    {
+     "lvl": 12,
+     "text": "shifter 8: minor forms +4"
+    },
+    {
+     "lvl": 13,
+     "text": "Chimeric Adept; shifter 9: chimeric aspect"
+    },
+    {
+     "lvl": 14,
+     "text": "shifter 10: aspect: mouse"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Critical (claw); shifter 11: claws 1d8"
+    },
+    {
+     "lvl": 16,
+     "text": "shifter 12: defensive instinct +3"
+    },
+    {
+     "lvl": 17,
+     "text": "Critical Focus; shifter 13: claws 1d10"
+    },
+    {
+     "lvl": 18,
+     "text": "shifter 14: greater chimeric aspect"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will; shifter 15: aspect: giant wasp"
+    },
+    {
+     "lvl": 20,
+     "text": "shifter 16: a fourth fury attack, defensive instinct +4"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "every natural attack"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Con and Dex"
+    },
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "Four levels behind a single-classed shifter in claws, aspects and chimeric forms, and no capstone.",
+    "Terrain bonuses help only where the campaign goes."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free): take Toughness at 1st.",
+   "ask_your_gm": [],
+   "page": 36,
+   "classes": [
+    [
+     "Shifter",
+     16
+    ],
+    [
+     "Horizon Walker",
+     4
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Hit points",
+   "text": "RAW hit points are rolled. The samples show the average rounded down (RAW) and the Gambit HOUSE RULE value (average rounded up after 1st). Confirm which your table uses.",
+   "entries": [],
+   "page": 42
+  },
+  {
+   "n": 2,
+   "title": "Crafting time and discounts",
+   "text": "The level-12 standard ignores crafting time. In a normal campaign crafting takes 1 day per 1,000 gp of price; agree how much downtime you get and whether crafted items cost half price.",
+   "entries": [],
+   "page": 42
+  },
+  {
+   "n": 3,
+   "title": "Armor, bracers and defensive instinct",
+   "text": "Defensive instinct adds your Wisdom bonus to AC only while you wear no armor and carry no shield (half of it in nonmetal armor). Bracers of armor and mage armor give an armor bonus without being armor, and the class text does not say whether they count as \"armored\". Agree it before you buy bracers.",
+   "entries": [],
+   "page": 42
+  },
+  {
+   "n": 4,
+   "title": "Claws, weapons and natural attacks",
+   "text": "Shifter claws are primary natural attacks, secondary when used beside a weapon in the other hand. How many claws you get in a form with no claws, which natural attacks of a major form can take your shifter claws damage, and how alternate natural attacks change damage types are read differently at some tables. The tome follows the class text: confirm the full-attack line of your form.",
+   "entries": [
+    "The Weretouched Hybrid (Weretouched)"
+   ],
+   "page": 42
+  },
+  {
+   "n": 5,
+   "title": "Major forms and missing statistics",
+   "text": "A major form gives only the abilities it lists plus the size changes of beast shape II (or vermin shape II); a form with no listed land speed uses 30 feet (official FAQ). Aspects from Heroes of MathFinder World and Wilderness Origins (boar, crocodile, elephant, giant wasp, horse, lion, peafowl, snapping turtle and others) are not in Ultimate Wilderness; check that they are allowed.",
+   "entries": [],
+   "page": 42
+  },
+  {
+   "n": 6,
+   "title": "Setting-bound archetypes and races",
+   "text": "The holy beast needs a deity and Hidden Eastern Empire flavor; the style shifter comes from Hidden Far East's martial schools; races from bestiaries, regional books or campaign guides need approval at many tables.",
+   "entries": [
+    "Style Shifter"
+   ],
+   "page": 42
+  },
+  {
+   "n": 7,
+   "title": "Deities and the holy beast",
+   "text": "A holy beast must worship a deity and picks an aligned claw type within one step of the deity's alignment. The reference files do not list deity alignments or sacred animals: agree them with your GM.",
+   "entries": [
+    "Holy Beast"
+   ],
+   "page": 42
+  },
+  {
+   "n": 8,
+   "title": "Oozemorph items and forms",
+   "text": "The oozemorph has no item slots in its ooze form; official's FAQ lets it carry attuned items in its mass and equip them when it takes a humanoid form. Agree how your table handles donning armor, held items and polymorph limits before you build one.",
+   "entries": [
+    "Oozemorph",
+    "The Living Ooze (Oozemorph)"
+   ],
+   "page": 42
+  },
+  {
+   "n": 9,
+   "title": "Leadership",
+   "text": "Leadership (from The Boss capstone or a feat) is banned or limited at many tables.",
+   "entries": [
+    "The Boss",
+    "Leadership"
+   ],
+   "page": 42
+  },
+  {
+   "n": 10,
+   "title": "Feats under The Elephant in the Room",
+   "text": "EitR removes Power Attack, Weapon Finesse, Combat Expertise, Mobility and Improved Unarmed Strike, and folds the trip feats into Deft Maneuvers. Shifter's Edge names Weapon Finesse and Feral Combat Training names Improved Unarmed Strike: agree what they need before you build.",
+   "entries": [
+    "Shifter's Edge",
+    "Weapon Focus",
+    "Greater Trip",
+    "Dazing Assault",
+    "Feral Combat Training",
+    "The Finesse Claw",
+    "The Wolf Tripper",
+    "The Raging Giant (Rageshaper)",
+    "The Fey Skirmisher (Feyform Shifter)",
+    "The Panther Style Shifter (Style Shifter)"
+   ],
+   "page": 42
+  },
+  {
+   "n": 11,
+   "title": "3.5e-era material",
+   "text": "Some traits and items were first printed for D&D 3.5 (marked [3.5e-era, reprinted]). Confirm your GM allows them.",
+   "entries": [],
+   "page": 42
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 40,
+  "depends_page": 40,
+  "depends_on_eitr": {
+   "Shifter's Edge": "Rating 4 under The Elephant in the Room: Names Weapon Finesse, which EitR removes (natural attacks use Dex to hit by default): agree that the feat works with that. ASK YOUR GM.",
+   "Power Attack": "Removed under The Elephant in the Room: Risky Strike gives the same trade free from BAB +1, at +50% with a primary natural attack that adds 1-1/2 Str.",
+   "Weapon Finesse": "Removed under The Elephant in the Room: Natural attacks are finesse weapons, so Dex to hit is free.",
+   "Weapon Focus": "Rating 4 under The Elephant in the Room: Covers a whole weapon group: agree which group your claws are in. ASK YOUR GM.",
+   "Dodge": "Rating 4 under The Elephant in the Room: EitR Dodge also gives +5 against attacks of opportunity for moving (Mobility is folded in).",
+   "Combat Expertise": "Removed under The Elephant in the Room: Defensive Stance is free.",
+   "Improved Trip": "Removed under The Elephant in the Room: Merged into Deft Maneuvers (Dex 13).",
+   "Greater Trip": "Rating 3 under The Elephant in the Room: Still names Improved Trip and Combat Expertise. ASK YOUR GM.",
+   "Dazing Assault": "Rating 3 under The Elephant in the Room: Names Power Attack. Agree it works with Risky Strike. ASK YOUR GM.",
+   "Mobility": "Removed under The Elephant in the Room: Merged into Dodge.",
+   "Improved Unarmed Strike": "Removed under The Elephant in the Room: Merged into Unarmed Combatant (Dex 13).",
+   "Feral Combat Training": "Rating 3 under The Elephant in the Room: Names Improved Unarmed Strike, which EitR replaces with Unarmed Combatant. ASK YOUR GM."
+  },
+  "dependent_keys": [
+   "feat:Shifter's Edge",
+   "feat:Power Attack",
+   "feat:Weapon Finesse",
+   "feat:Weapon Focus",
+   "feat:Dodge",
+   "feat:Combat Expertise",
+   "feat:Improved Trip",
+   "feat:Greater Trip",
+   "feat:Dazing Assault",
+   "feat:Mobility",
+   "feat:Improved Unarmed Strike",
+   "feat:Feral Combat Training"
+  ],
+  "dependent": [
+   "feat:Shifter's Edge",
+   "feat:Power Attack",
+   "feat:Weapon Finesse",
+   "feat:Weapon Focus",
+   "feat:Dodge",
+   "feat:Combat Expertise",
+   "feat:Improved Trip",
+   "feat:Greater Trip",
+   "feat:Dazing Assault",
+   "feat:Mobility",
+   "feat:Improved Unarmed Strike",
+   "feat:Feral Combat Training",
+   "Build path: The Tiger Pouncer",
+   "Build path: The Finesse Claw",
+   "Build path: The Weretouched Hybrid (Weretouched)",
+   "Build path: The Bear Grappler",
+   "Build path: The Coiled Sentinel",
+   "Build path: The Raptor Charger",
+   "Build path: The Wolf Tripper",
+   "Build path: The Raging Giant (Rageshaper)",
+   "Build path: The Adaptive Survivor (Adaptive Shifter)",
+   "Build path: The Sky Hunter",
+   "Build path: The Fey Skirmisher (Feyform Shifter)",
+   "Build path: The Wyrm Blood (Dragonblood Shifter)",
+   "Build path: The Panther Style Shifter (Style Shifter)",
+   "Build path: The Living Ooze (Oozemorph)",
+   "Build path: The Terrain Stalker (Shifter / Horizon Walker)"
+  ],
+  "not_dependent": [
+   "Class features and capstones",
+   "Aspects and major forms",
+   "Archetypes",
+   "Races and traits",
+   "Gear"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 40,
+  "depends_page": 40,
+  "depends_on_eitr": {
+   "Shifter's Edge": "Rating 4 under The Elephant in the Room: Names Weapon Finesse, which EitR removes (natural attacks use Dex to hit by default): agree that the feat works with that. ASK YOUR GM.",
+   "Power Attack": "Removed under The Elephant in the Room: Risky Strike gives the same trade free from BAB +1, at +50% with a primary natural attack that adds 1-1/2 Str.",
+   "Weapon Finesse": "Removed under The Elephant in the Room: Natural attacks are finesse weapons, so Dex to hit is free.",
+   "Weapon Focus": "Rating 4 under The Elephant in the Room: Covers a whole weapon group: agree which group your claws are in. ASK YOUR GM.",
+   "Dodge": "Rating 4 under The Elephant in the Room: EitR Dodge also gives +5 against attacks of opportunity for moving (Mobility is folded in).",
+   "Combat Expertise": "Removed under The Elephant in the Room: Defensive Stance is free.",
+   "Improved Trip": "Removed under The Elephant in the Room: Merged into Deft Maneuvers (Dex 13).",
+   "Greater Trip": "Rating 3 under The Elephant in the Room: Still names Improved Trip and Combat Expertise. ASK YOUR GM.",
+   "Dazing Assault": "Rating 3 under The Elephant in the Room: Names Power Attack. Agree it works with Risky Strike. ASK YOUR GM.",
+   "Mobility": "Removed under The Elephant in the Room: Merged into Dodge.",
+   "Improved Unarmed Strike": "Removed under The Elephant in the Room: Merged into Unarmed Combatant (Dex 13).",
+   "Feral Combat Training": "Rating 3 under The Elephant in the Room: Names Improved Unarmed Strike, which EitR replaces with Unarmed Combatant. ASK YOUR GM."
+  },
+  "dependent_keys": [
+   "feat:Shifter's Edge",
+   "feat:Power Attack",
+   "feat:Weapon Finesse",
+   "feat:Weapon Focus",
+   "feat:Dodge",
+   "feat:Combat Expertise",
+   "feat:Improved Trip",
+   "feat:Greater Trip",
+   "feat:Dazing Assault",
+   "feat:Mobility",
+   "feat:Improved Unarmed Strike",
+   "feat:Feral Combat Training"
+  ],
+  "dependent": [
+   "feat:Shifter's Edge",
+   "feat:Power Attack",
+   "feat:Weapon Finesse",
+   "feat:Weapon Focus",
+   "feat:Dodge",
+   "feat:Combat Expertise",
+   "feat:Improved Trip",
+   "feat:Greater Trip",
+   "feat:Dazing Assault",
+   "feat:Mobility",
+   "feat:Improved Unarmed Strike",
+   "feat:Feral Combat Training",
+   "Build path: The Tiger Pouncer",
+   "Build path: The Finesse Claw",
+   "Build path: The Weretouched Hybrid (Weretouched)",
+   "Build path: The Bear Grappler",
+   "Build path: The Coiled Sentinel",
+   "Build path: The Raptor Charger",
+   "Build path: The Wolf Tripper",
+   "Build path: The Raging Giant (Rageshaper)",
+   "Build path: The Adaptive Survivor (Adaptive Shifter)",
+   "Build path: The Sky Hunter",
+   "Build path: The Fey Skirmisher (Feyform Shifter)",
+   "Build path: The Wyrm Blood (Dragonblood Shifter)",
+   "Build path: The Panther Style Shifter (Style Shifter)",
+   "Build path: The Living Ooze (Oozemorph)",
+   "Build path: The Terrain Stalker (Shifter / Horizon Walker)"
+  ],
+  "not_dependent": [
+   "Class features and capstones",
+   "Aspects and major forms",
+   "Archetypes",
+   "Races and traits",
+   "Gear"
+  ]
+ },
+ "meta": {
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/shifter/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "MathFinder 1e Shifter Guide v1.0.pdf (v1.1 corrects the defensive instinct trap (a nonmetal shield halves the Wisdom bonus, it does not remove it) and the wolverine major form's bite (1d6))"
+ }
+}

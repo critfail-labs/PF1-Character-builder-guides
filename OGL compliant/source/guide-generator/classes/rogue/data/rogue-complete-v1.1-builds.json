@@ -1,0 +1,1037 @@
+[
+ {
+  "name": "Sable Merrow: the Knife in the Crowd",
+  "level": 12,
+  "standard": "General table: 20-point buy, 108,000 gp (wealth by level, unverified), official only",
+  "classes": [
+   [
+    "Rogue (Unchained)",
+    12
+   ]
+  ],
+  "alignment": "CN",
+  "size": "Medium",
+  "point_buy": {
+   "Str": 10,
+   "Dex": 17,
+   "Con": 14,
+   "Int": 12,
+   "Wis": 12,
+   "Cha": 8
+  },
+  "point_buy_total": 20,
+  "ability_increases": {
+   "4": "Dex",
+   "8": "Dex",
+   "12": "Dex"
+  },
+  "race": {
+   "name": "Human",
+   "custom": false,
+   "ability_modifier": {
+    "Dex": 2
+   },
+   "bonus_feat": "Improved Initiative",
+   "skilled": true
+  },
+  "traits": [
+   "Reactionary",
+   "Indomitable Faith"
+  ],
+  "favored_class_bonus": "Rogue: +1 hit point at each rogue level",
+  "rogue_talents": {
+   "2": "Weapon Training (Weapon Focus: short sword)",
+   "4": "Minor Magic (detect magic)",
+   "6": "Major Magic (vanish)",
+   "8": "Offensive Defense",
+   "10": "Dispelling Attack",
+   "12": "Improved Evasion"
+  },
+  "finesse_training": {
+   "1": "Weapon Finesse",
+   "3": "short sword",
+   "11": "dagger"
+  },
+  "rogues_edge": {
+   "5": "Stealth",
+   "10": "Acrobatics"
+  },
+  "major_magic": "vanish",
+  "minor_magic": "detect magic",
+  "levels": [
+   {
+    "lvl": 1,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Two-Weapon Fighting",
+     "Improved Initiative",
+     "Weapon Finesse"
+    ],
+    "feat_slots": {
+     "Two-Weapon Fighting": "character 1st",
+     "Improved Initiative": "race (human bonus feat)",
+     "Weapon Finesse": "rogue (finesse training)"
+    },
+    "features": [
+     "Sneak attack 1d6",
+     "Trapfinding",
+     "Finesse training (Weapon Finesse)"
+    ]
+   },
+   {
+    "lvl": 2,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Weapon Focus (short sword)"
+    ],
+    "feat_slots": {
+     "Weapon Focus (short sword)": "rogue talent (weapon training)"
+    },
+    "features": [
+     "Evasion",
+     "Rogue talent: Weapon Training (Weapon Focus: short sword)"
+    ]
+   },
+   {
+    "lvl": 3,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Dodge"
+    ],
+    "feat_slots": {
+     "Dodge": "character 3rd"
+    },
+    "features": [
+     "Sneak attack 2d6",
+     "Danger sense +1",
+     "Finesse training: short sword"
+    ]
+   },
+   {
+    "lvl": 4,
+    "class": "Rogue (Unchained)",
+    "feats": [],
+    "feat_slots": {},
+    "features": [
+     "Debilitating injury",
+     "Uncanny dodge",
+     "Rogue talent: Minor Magic (detect magic)"
+    ],
+    "ability_increase": "Dex"
+   },
+   {
+    "lvl": 5,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Combat Reflexes"
+    ],
+    "feat_slots": {
+     "Combat Reflexes": "character 5th"
+    },
+    "features": [
+     "Sneak attack 3d6",
+     "Rogue's edge: Stealth"
+    ]
+   },
+   {
+    "lvl": 6,
+    "class": "Rogue (Unchained)",
+    "feats": [],
+    "feat_slots": {},
+    "features": [
+     "Danger sense +2",
+     "Rogue talent: Major Magic (vanish)"
+    ]
+   },
+   {
+    "lvl": 7,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Iron Will"
+    ],
+    "feat_slots": {
+     "Iron Will": "character 7th"
+    },
+    "features": [
+     "Sneak attack 4d6"
+    ]
+   },
+   {
+    "lvl": 8,
+    "class": "Rogue (Unchained)",
+    "feats": [],
+    "feat_slots": {},
+    "features": [
+     "Improved uncanny dodge",
+     "Rogue talent: Offensive Defense"
+    ],
+    "ability_increase": "Dex"
+   },
+   {
+    "lvl": 9,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Improved Two-Weapon Fighting"
+    ],
+    "feat_slots": {
+     "Improved Two-Weapon Fighting": "character 9th"
+    },
+    "features": [
+     "Sneak attack 5d6",
+     "Danger sense +3"
+    ]
+   },
+   {
+    "lvl": 10,
+    "class": "Rogue (Unchained)",
+    "feats": [],
+    "feat_slots": {},
+    "features": [
+     "Advanced talent: Dispelling Attack",
+     "Rogue's edge: Acrobatics"
+    ]
+   },
+   {
+    "lvl": 11,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Improved Critical (short sword)"
+    ],
+    "feat_slots": {
+     "Improved Critical (short sword)": "character 11th"
+    },
+    "features": [
+     "Sneak attack 6d6",
+     "Finesse training: dagger"
+    ]
+   },
+   {
+    "lvl": 12,
+    "class": "Rogue (Unchained)",
+    "feats": [],
+    "feat_slots": {},
+    "features": [
+     "Danger sense +4",
+     "Advanced talent: Improved Evasion"
+    ],
+    "ability_increase": "Dex"
+   }
+  ],
+  "skills": {
+   "Acrobatics": 12,
+   "Bluff": 12,
+   "Climb": 12,
+   "Disable Device": 12,
+   "Escape Artist": 12,
+   "Knowledge (dungeoneering)": 12,
+   "Perception": 12,
+   "Sense Motive": 12,
+   "Stealth": 12,
+   "Use Magic Device": 12
+  },
+  "headband_skills": [
+   "Knowledge (local)"
+  ],
+  "skill_totals": {
+   "Acrobatics": 23,
+   "Bluff": 14,
+   "Climb": 15,
+   "Disable Device": 31,
+   "Escape Artist": 23,
+   "Knowledge (dungeoneering)": 17,
+   "Perception": 21,
+   "Sense Motive": 16,
+   "Stealth": 23,
+   "Use Magic Device": 14,
+   "Knowledge (local)": 17
+  },
+  "gear": [
+   {
+    "item": "+3 short sword",
+    "market": 18310,
+    "paid": 18310,
+    "how": "bought",
+    "qty": 1,
+    "note": "Short sword 10 gp + masterwork 300 + +3 (18,000)"
+   },
+   {
+    "item": "+1 short sword (off hand)",
+    "market": 2310,
+    "paid": 2310,
+    "how": "bought",
+    "qty": 1,
+    "note": "Short sword 10 + masterwork 300 + +1 (2,000)"
+   },
+   {
+    "item": "+2 mithral chain shirt",
+    "market": 5100,
+    "paid": 5100,
+    "how": "bought",
+    "qty": 1,
+    "note": "Mithral shirt 1,100 + +2 (4,000)"
+   },
+   {
+    "item": "Belt of incredible dexterity +4",
+    "market": 16000,
+    "paid": 16000,
+    "how": "bought",
+    "qty": 1
+   },
+   {
+    "item": "Headband of vast intelligence +2",
+    "market": 4000,
+    "paid": 4000,
+    "how": "bought",
+    "qty": 1,
+    "note": "Skill: Knowledge (local)"
+   },
+   {
+    "item": "Cloak of resistance +4",
+    "market": 16000,
+    "paid": 16000,
+    "how": "bought",
+    "qty": 1
+   },
+   {
+    "item": "Ring of protection +2",
+    "market": 8000,
+    "paid": 8000,
+    "how": "bought",
+    "qty": 1
+   },
+   {
+    "item": "Amulet of natural armor +2",
+    "market": 8000,
+    "paid": 8000,
+    "how": "bought",
+    "qty": 1
+   },
+   {
+    "item": "Boots of speed",
+    "market": 12000,
+    "paid": 12000,
+    "how": "bought",
+    "qty": 1,
+    "note": "10 rounds a day"
+   },
+   {
+    "item": "Eyes of the eagle",
+    "market": 2500,
+    "paid": 2500,
+    "how": "bought",
+    "qty": 1,
+    "note": "+5 Perception"
+   },
+   {
+    "item": "Handy haversack",
+    "market": 2000,
+    "paid": 2000,
+    "how": "bought",
+    "qty": 1
+   },
+   {
+    "item": "Wand of invisibility",
+    "market": 4500,
+    "paid": 4500,
+    "how": "bought",
+    "qty": 1,
+    "note": "2nd level × CL 3 × 750"
+   },
+   {
+    "item": "Wand of cure light wounds",
+    "market": 750,
+    "paid": 750,
+    "how": "bought",
+    "qty": 1,
+    "note": "1st level × CL 1 × 750"
+   },
+   {
+    "item": "Ring of feather falling",
+    "market": 2200,
+    "paid": 2200,
+    "how": "bought",
+    "qty": 1
+   },
+   {
+    "item": "Quick runner's shirt",
+    "market": 1000,
+    "paid": 1000,
+    "how": "bought",
+    "qty": 1
+   },
+   {
+    "item": "Masterwork thieves' tools",
+    "market": 100,
+    "paid": 100,
+    "how": "bought",
+    "qty": 1,
+    "note": "+2 Disable Device"
+   },
+   {
+    "item": "Tanglefoot bag",
+    "market": 100,
+    "paid": 100,
+    "how": "bought",
+    "qty": 2,
+    "note": "50 gp each"
+   },
+   {
+    "item": "Smoke pellet",
+    "market": 50,
+    "paid": 50,
+    "how": "bought",
+    "qty": 2,
+    "note": "25 gp each"
+   }
+  ],
+  "gear_totals": {
+   "market": 102920,
+   "paid": 102920,
+   "unspent": 5080
+  },
+  "summary": {
+   "hp_raw": 93,
+   "hp_house_rule": 99,
+   "ac": 27,
+   "touch": 19,
+   "flat_footed": 20,
+   "init": 14,
+   "fort": 10,
+   "ref": 20,
+   "will": 12,
+   "bab": "+9",
+   "cmb": 9,
+   "cmd": 30,
+   "speed": 30,
+   "sneak_attack": "6d6",
+   "attacks": {
+    "full_attack": "+3 short sword +19/+14 (1d6+11, 17-20) and +1 short sword +17/+12 (1d6+5, 17-20)",
+    "hasted_full_attack": "main +20/+20/+15, off hand +18/+13",
+    "single_attack": "+21 (1d6+11, 17-20)"
+   },
+   "final_abilities": {
+    "Str": 10,
+    "Dex": 26,
+    "Con": 14,
+    "Int": 14,
+    "Wis": 12,
+    "Cha": 8
+   }
+  },
+  "rulings": [
+   "OFFICIAL FAQ: off-hand finesse-training damage adds half Dex",
+   "OFFICIAL FAQ / ASK YOUR GM: offensive defense applies only against the creature you sneak attacked and does not stack",
+   "HOUSE RULE: Hit points 99 (average rounded up after 1st); RAW 93",
+   "ASK YOUR GM: vanish (APG) as the major magic spell",
+   "ASK YOUR GM: headband of vast intelligence skill: Knowledge (local)"
+  ],
+  "eitr_variant": {
+   "third_party": "The Elephant in the Room v2.2 (only if your GM uses it)",
+   "changes": [
+    "Finesse training 1st: Deft Maneuvers (Weapon Finesse removed)",
+    "9th: Greater Two-Weapon Fighting in place of Improved Two-Weapon Fighting",
+    "Dodge includes Mobility",
+    "Weapon Focus and Improved Critical apply to the light blades group",
+    "Finesse training: light blades group (3rd), thrown group (11th)",
+    "Risky Strike at BAB +9: -3 attack, +6 damage (+3 off hand)"
+   ],
+   "attacks": {
+    "full_attack_risky_strike": "main +16/+11 (1d6+17), off hand +14/+9 (1d6+8)"
+   }
+  }
+ },
+ {
+  "name": "Sable Merrow at 20th level: the Knife in the Crowd",
+  "level": 20,
+  "standard": "General table: 20-point buy, 880,000 gp (wealth by level, unverified), official only",
+  "based_on": "Sable Merrow: the Knife in the Crowd",
+  "classes": [
+   [
+    "Rogue (Unchained)",
+    20
+   ]
+  ],
+  "alignment": "CN",
+  "size": "Medium",
+  "point_buy": {
+   "Str": 10,
+   "Dex": 17,
+   "Con": 14,
+   "Int": 12,
+   "Wis": 12,
+   "Cha": 8
+  },
+  "point_buy_total": 20,
+  "ability_increases": {
+   "4": "Dex",
+   "8": "Dex",
+   "12": "Dex",
+   "16": "Dex",
+   "20": "Dex"
+  },
+  "inherent_bonuses": {
+   "Dex": 5,
+   "Con": 4,
+   "Wis": 3
+  },
+  "race": {
+   "name": "Human",
+   "custom": false,
+   "ability_modifier": {
+    "Dex": 2
+   },
+   "bonus_feat": "Improved Initiative",
+   "skilled": true
+  },
+  "traits": [
+   "Reactionary",
+   "Indomitable Faith"
+  ],
+  "favored_class_bonus": "Rogue: +1 hit point at each rogue level",
+  "rogue_talents": {
+   "2": "Weapon Training (Weapon Focus: short sword)",
+   "4": "Minor Magic (detect magic)",
+   "6": "Major Magic (vanish)",
+   "8": "Offensive Defense",
+   "10": "Dispelling Attack",
+   "12": "Improved Evasion",
+   "14": "Opportunist",
+   "16": "Slippery Mind",
+   "18": "Defensive Roll",
+   "20": "Crippling Strike"
+  },
+  "finesse_training": {
+   "1": "Weapon Finesse",
+   "3": "short sword",
+   "11": "dagger",
+   "19": "rapier"
+  },
+  "rogues_edge": {
+   "5": "Stealth",
+   "10": "Acrobatics",
+   "15": "Perception",
+   "20": "Disable Device"
+  },
+  "major_magic": "vanish",
+  "minor_magic": "detect magic",
+  "levels": [
+   {
+    "lvl": 1,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Two-Weapon Fighting",
+     "Improved Initiative",
+     "Weapon Finesse"
+    ],
+    "feat_slots": {
+     "Two-Weapon Fighting": "character 1st",
+     "Improved Initiative": "race (human bonus feat)",
+     "Weapon Finesse": "rogue (finesse training)"
+    },
+    "features": [
+     "Sneak attack 1d6",
+     "Trapfinding",
+     "Finesse training (Weapon Finesse)"
+    ]
+   },
+   {
+    "lvl": 2,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Weapon Focus (short sword)"
+    ],
+    "feat_slots": {
+     "Weapon Focus (short sword)": "rogue talent (weapon training)"
+    },
+    "features": [
+     "Evasion",
+     "Rogue talent: Weapon Training (Weapon Focus: short sword)"
+    ]
+   },
+   {
+    "lvl": 3,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Dodge"
+    ],
+    "feat_slots": {
+     "Dodge": "character 3rd"
+    },
+    "features": [
+     "Sneak attack 2d6",
+     "Danger sense +1",
+     "Finesse training: short sword"
+    ]
+   },
+   {
+    "lvl": 4,
+    "class": "Rogue (Unchained)",
+    "feats": [],
+    "feat_slots": {},
+    "features": [
+     "Debilitating injury",
+     "Uncanny dodge",
+     "Rogue talent: Minor Magic (detect magic)"
+    ],
+    "ability_increase": "Dex"
+   },
+   {
+    "lvl": 5,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Combat Reflexes"
+    ],
+    "feat_slots": {
+     "Combat Reflexes": "character 5th"
+    },
+    "features": [
+     "Sneak attack 3d6",
+     "Rogue's edge: Stealth"
+    ]
+   },
+   {
+    "lvl": 6,
+    "class": "Rogue (Unchained)",
+    "feats": [],
+    "feat_slots": {},
+    "features": [
+     "Danger sense +2",
+     "Rogue talent: Major Magic (vanish)"
+    ]
+   },
+   {
+    "lvl": 7,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Iron Will"
+    ],
+    "feat_slots": {
+     "Iron Will": "character 7th"
+    },
+    "features": [
+     "Sneak attack 4d6"
+    ]
+   },
+   {
+    "lvl": 8,
+    "class": "Rogue (Unchained)",
+    "feats": [],
+    "feat_slots": {},
+    "features": [
+     "Improved uncanny dodge",
+     "Rogue talent: Offensive Defense"
+    ],
+    "ability_increase": "Dex"
+   },
+   {
+    "lvl": 9,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Improved Two-Weapon Fighting"
+    ],
+    "feat_slots": {
+     "Improved Two-Weapon Fighting": "character 9th"
+    },
+    "features": [
+     "Sneak attack 5d6",
+     "Danger sense +3"
+    ]
+   },
+   {
+    "lvl": 10,
+    "class": "Rogue (Unchained)",
+    "feats": [],
+    "feat_slots": {},
+    "features": [
+     "Advanced talent: Dispelling Attack",
+     "Rogue's edge: Acrobatics"
+    ]
+   },
+   {
+    "lvl": 11,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Improved Critical (short sword)"
+    ],
+    "feat_slots": {
+     "Improved Critical (short sword)": "character 11th"
+    },
+    "features": [
+     "Sneak attack 6d6",
+     "Finesse training: dagger"
+    ]
+   },
+   {
+    "lvl": 12,
+    "class": "Rogue (Unchained)",
+    "feats": [],
+    "feat_slots": {},
+    "features": [
+     "Danger sense +4",
+     "Advanced talent: Improved Evasion"
+    ],
+    "ability_increase": "Dex"
+   },
+   {
+    "lvl": 13,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Critical Focus"
+    ],
+    "feat_slots": {
+     "Critical Focus": "character 13th"
+    },
+    "features": [
+     "Sneak attack 7d6"
+    ]
+   },
+   {
+    "lvl": 14,
+    "class": "Rogue (Unchained)",
+    "feats": [],
+    "feat_slots": {},
+    "features": [
+     "Rogue talent: Opportunist"
+    ]
+   },
+   {
+    "lvl": 15,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Greater Two-Weapon Fighting"
+    ],
+    "feat_slots": {
+     "Greater Two-Weapon Fighting": "character 15th"
+    },
+    "features": [
+     "Danger sense +5",
+     "Rogue's edge: Perception",
+     "Sneak attack 8d6"
+    ]
+   },
+   {
+    "lvl": 16,
+    "class": "Rogue (Unchained)",
+    "feats": [],
+    "feat_slots": {},
+    "features": [
+     "Rogue talent: Slippery Mind"
+    ],
+    "ability_increase": "Dex"
+   },
+   {
+    "lvl": 17,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Bleeding Critical"
+    ],
+    "feat_slots": {
+     "Bleeding Critical": "character 17th"
+    },
+    "features": [
+     "Sneak attack 9d6"
+    ]
+   },
+   {
+    "lvl": 18,
+    "class": "Rogue (Unchained)",
+    "feats": [],
+    "feat_slots": {},
+    "features": [
+     "Danger sense +6",
+     "Rogue talent: Defensive Roll"
+    ]
+   },
+   {
+    "lvl": 19,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Great Fortitude"
+    ],
+    "feat_slots": {
+     "Great Fortitude": "character 19th"
+    },
+    "features": [
+     "Finesse training: rapier",
+     "Sneak attack 10d6"
+    ]
+   },
+   {
+    "lvl": 20,
+    "class": "Rogue (Unchained)",
+    "feats": [],
+    "feat_slots": {},
+    "features": [
+     "Master strike",
+     "Rogue talent: Crippling Strike",
+     "Rogue's edge: Disable Device"
+    ],
+    "ability_increase": "Dex"
+   }
+  ],
+  "skills": {
+   "Acrobatics": 20,
+   "Bluff": 20,
+   "Climb": 20,
+   "Disable Device": 20,
+   "Escape Artist": 20,
+   "Knowledge (dungeoneering)": 20,
+   "Perception": 20,
+   "Sense Motive": 20,
+   "Stealth": 20,
+   "Use Magic Device": 20
+  },
+  "headband_skills": [
+   "Knowledge (local)"
+  ],
+  "skill_totals": {
+   "Acrobatics": 35,
+   "Bluff": 22,
+   "Climb": 23,
+   "Disable Device": 47,
+   "Escape Artist": 35,
+   "Knowledge (dungeoneering)": 25,
+   "Perception": 30,
+   "Sense Motive": 25,
+   "Stealth": 35,
+   "Use Magic Device": 22,
+   "Knowledge (local)": 25
+  },
+  "gear": [
+   {
+    "item": "Manual of quickness of action +5 (read)",
+    "market": 137500,
+    "paid": 137500,
+    "how": "bought",
+    "qty": 1,
+    "note": "+5 inherent Dex."
+   },
+   {
+    "item": "Manual of bodily health +4 (read)",
+    "market": 110000,
+    "paid": 110000,
+    "how": "bought",
+    "qty": 1,
+    "note": "+4 inherent Con."
+   },
+   {
+    "item": "Tome of understanding +3 (read)",
+    "market": 82500,
+    "paid": 82500,
+    "how": "bought",
+    "qty": 1,
+    "note": "+3 inherent Wis."
+   },
+   {
+    "item": "Mantle of faith",
+    "market": 76000,
+    "paid": 76000,
+    "how": "bought",
+    "qty": 1,
+    "note": "DR 5/evil (chest; replaces the quick runner's shirt)."
+   },
+   {
+    "item": "Bracers of armor +8",
+    "market": 64000,
+    "paid": 64000,
+    "how": "bought",
+    "qty": 1,
+    "note": "Armor +8 with no maximum Dex: replaces the mithral shirt (max Dex +6)."
+   },
+   {
+    "item": "+5 short sword",
+    "market": 50310,
+    "paid": 50310,
+    "how": "bought",
+    "qty": 1,
+    "note": "Short sword 10 + masterwork 300 + +5 (50,000)"
+   },
+   {
+    "item": "+5 short sword (off hand)",
+    "market": 50310,
+    "paid": 50310,
+    "how": "bought",
+    "qty": 1,
+    "note": "Short sword 10 + masterwork 300 + +5 (50,000)"
+   },
+   {
+    "item": "Ring of protection +5",
+    "market": 50000,
+    "paid": 50000,
+    "how": "bought",
+    "qty": 1
+   },
+   {
+    "item": "Amulet of natural armor +5",
+    "market": 50000,
+    "paid": 50000,
+    "how": "bought",
+    "qty": 1
+   },
+   {
+    "item": "Ring of freedom of movement",
+    "market": 40000,
+    "paid": 40000,
+    "how": "bought",
+    "qty": 1,
+    "note": "Replaces the ring of feather falling."
+   },
+   {
+    "item": "Belt of incredible dexterity +6",
+    "market": 36000,
+    "paid": 36000,
+    "how": "bought",
+    "qty": 1
+   },
+   {
+    "item": "Cloak of resistance +5",
+    "market": 25000,
+    "paid": 25000,
+    "how": "bought",
+    "qty": 1
+   },
+   {
+    "item": "Boots of speed",
+    "market": 12000,
+    "paid": 12000,
+    "how": "bought",
+    "qty": 1,
+    "note": "10 rounds a day"
+   },
+   {
+    "item": "Dusty rose prism ioun stone",
+    "market": 5000,
+    "paid": 5000,
+    "how": "bought",
+    "qty": 1,
+    "note": "+1 insight AC."
+   },
+   {
+    "item": "Wand of invisibility",
+    "market": 4500,
+    "paid": 4500,
+    "how": "bought",
+    "qty": 1,
+    "note": "2nd level × CL 3 × 750"
+   },
+   {
+    "item": "Headband of vast intelligence +2",
+    "market": 4000,
+    "paid": 4000,
+    "how": "bought",
+    "qty": 1,
+    "note": "Skill: Knowledge (local). Kept from 12th level."
+   },
+   {
+    "item": "Eyes of the eagle",
+    "market": 2500,
+    "paid": 2500,
+    "how": "bought",
+    "qty": 1,
+    "note": "+5 Perception"
+   },
+   {
+    "item": "Handy haversack",
+    "market": 2000,
+    "paid": 2000,
+    "how": "bought",
+    "qty": 1
+   },
+   {
+    "item": "Wand of cure light wounds",
+    "market": 750,
+    "paid": 750,
+    "how": "bought",
+    "qty": 1,
+    "note": "1st level × CL 1 × 750"
+   },
+   {
+    "item": "Masterwork thieves' tools",
+    "market": 100,
+    "paid": 100,
+    "how": "bought",
+    "qty": 1,
+    "note": "+2 Disable Device"
+   },
+   {
+    "item": "Tanglefoot bag",
+    "market": 100,
+    "paid": 100,
+    "how": "bought",
+    "qty": 2,
+    "note": "50 gp each"
+   },
+   {
+    "item": "Smoke pellet",
+    "market": 50,
+    "paid": 50,
+    "how": "bought",
+    "qty": 2,
+    "note": "25 gp each"
+   }
+  ],
+  "gear_totals": {
+   "market": 802620,
+   "paid": 802620,
+   "unspent": 77380,
+   "budget": 880000
+  },
+  "summary": {
+   "hp_raw": 193,
+   "hp_house_rule": 203,
+   "ac": 42,
+   "touch": 29,
+   "flat_footed": 29,
+   "init": 18,
+   "fort": 17,
+   "ref": 29,
+   "will": 16,
+   "bab": "+15/+10/+5",
+   "cmb": 15,
+   "cmd": 44,
+   "speed": 30,
+   "sneak_attack": "10d6",
+   "master_strike_dc": 22,
+   "dr": "5/evil",
+   "attacks": {
+    "full_attack": "+5 short sword +31/+26/+21 (1d6+17, 17-20) and +5 short sword +31/+26/+21 (1d6+11, 17-20)",
+    "hasted_full_attack": "main +32/+32/+27/+22, off hand +32/+27/+22",
+    "single_attack": "+33 (1d6+17, 17-20)"
+   },
+   "final_abilities": {
+    "Str": 10,
+    "Dex": 35,
+    "Con": 18,
+    "Int": 14,
+    "Wis": 15,
+    "Cha": 8
+   }
+  },
+  "rulings": [
+   "OFFICIAL FAQ: off-hand finesse-training damage adds half Dex",
+   "OFFICIAL FAQ / ASK YOUR GM: offensive defense applies only against the creature you sneak attacked and does not stack",
+   "HOUSE RULE: Hit points 203 (average rounded up after 1st); RAW 193",
+   "ASK YOUR GM: vanish (APG) as the major magic spell",
+   "ASK YOUR GM: headband of vast intelligence skill: Knowledge (local)",
+   "RAW: bracers of armor give an armor bonus with no maximum Dex bonus, so all of Dex +12 counts toward AC.",
+   "RAW: Greater Two-Weapon Fighting needs BAB +11, which an Unchained rogue reaches at 15th."
+  ],
+  "eitr_variant": {
+   "third_party": "The Elephant in the Room v2.2 (only if your GM uses it)",
+   "changes": [
+    "Finesse training 1st: Deft Maneuvers (Weapon Finesse removed)",
+    "9th: Greater Two-Weapon Fighting in place of Improved Two-Weapon Fighting",
+    "Dodge includes Mobility",
+    "Weapon Focus and Improved Critical apply to the light blades group",
+    "Finesse training: light blades group (3rd), thrown group (11th)",
+    "Risky Strike at BAB +9: -3 attack, +6 damage (+3 off hand)",
+    "15th: Greater Two-Weapon Fighting is already taken at 9th under EitR; take Two-Weapon Defense (+1 shield AC) instead",
+    "Critical Focus and Bleeding Critical apply as written",
+    "Risky Strike at BAB +15: −4 attack, +8 damage (+4 off hand)"
+   ],
+   "attacks": {
+    "full_attack_risky_strike": "main +27/+22/+17 (1d6+25), off hand +27/+22/+17 (1d6+15)"
+   }
+  }
+ }
+]

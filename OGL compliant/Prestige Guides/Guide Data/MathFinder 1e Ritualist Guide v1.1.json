@@ -1,0 +1,370 @@
+{
+ "guide": "MathFinder 1e Ritualist Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Ritualist Guide (MF1)",
+ "classes": [
+  "Ritualist"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Independent Rituals": {
+   "rating": 4,
+   "note": "At 7th, once a day, cast a ritual with no help on the checks, at + half class level and taking 10 on your discovery skills.",
+   "page": 2,
+   "db": "Independent Rituals (Su)",
+   "ref": "classes/prestige.md:6937-7007",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Ritualist"
+  },
+  "feature:Master of Mysteries": {
+   "rating": 3,
+   "note": "At 10th, once a day, a ritual takes rounds instead of 10-minute steps, or minutes instead of hours.",
+   "page": 2,
+   "db": "Master of Mysteries (Su)",
+   "ref": "classes/prestige.md:6937-7007",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Ritualist"
+  },
+  "feature:Cautious Rituals": {
+   "rating": 3,
+   "note": "At 4th, once a day, raise a ritual's DCs for a 10% per level chance that failure has no effect; no backlash to helpers at 6th, no DC increase at 8th.",
+   "page": 2,
+   "db": "Cautious Rituals (Su)",
+   "ref": "classes/prestige.md:6937-7007",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Ritualist"
+  },
+  "feature:Esoteric Discovery": {
+   "rating": 3,
+   "note": "At 1st, 3rd, 6th and 9th, choose a skill: take 10 with it once in each ritual.",
+   "page": 2,
+   "db": "Esoteric Discovery (Ex)",
+   "ref": "classes/prestige.md:6937-7007",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Ritualist"
+  },
+  "feature:Expedited Rituals": {
+   "rating": 2,
+   "note": "At 5th, once a day, finish a ritual as soon as enough checks succeed (higher DCs until 9th).",
+   "page": 2,
+   "db": "Expedited Rituals (Su)",
+   "ref": "classes/prestige.md:6937-7007",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Ritualist"
+  },
+  "feature:Focused Rituals": {
+   "rating": 2,
+   "note": "At 8th, continue a ritual even if helpers fall or leave.",
+   "page": 2,
+   "db": "Focused Rituals (Su)",
+   "ref": "classes/prestige.md:6937-7007",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Ritualist"
+  },
+  "feature:Occult Expertise": {
+   "rating": 2,
+   "note": "At 3rd, + half class level on occult skill unlocks, and take 10 with discovery skills.",
+   "page": 2,
+   "db": "Occult Expertise (Ex)",
+   "ref": "classes/prestige.md:6937-7007",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Ritualist"
+  },
+  "feature:Stabilize Ritual": {
+   "rating": 1,
+   "note": "At 2nd, once a day, remove the DC increases from pausing a ritual.",
+   "page": 2,
+   "db": "Stabilize Ritual (Su)",
+   "ref": "classes/prestige.md:6937-7007",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Ritualist"
+  },
+  "feature:Student of Mysteries": {
+   "rating": 1,
+   "note": "+ half class level on Intelligence checks to learn rituals.",
+   "page": 2,
+   "db": "Student of Mysteries (Ex)",
+   "ref": "classes/prestige.md:6937-7007",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Ritualist"
+  },
+  "feeder:Wizard": {
+   "rating": 4,
+   "note": "Knowledge (arcana) fits and Int suits ritual checks; only school powers and bonus feats stall.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Cleric": {
+   "rating": 3,
+   "note": "Knowledge (arcana) fits; channel and domain powers stop rising.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Witch": {
+   "rating": 3,
+   "note": "Knowledge fits and Int suits; hexes stall.",
+   "page": 2,
+   "db": "Witch",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Witch"
+  },
+  "feeder:Bard": {
+   "rating": 2,
+   "note": "Every Knowledge fits, but performance stalls and the bard spell list is short.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Ritual master",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Ritualist",
+     10
+    ]
+   ],
+   "summary": "A human wizard 8 who enters at 9th, takes all ten ritualist levels without losing a caster level, and finishes as a wizard."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Ritual master",
+   "rating": 3,
+   "pitch": "A human wizard 8 who enters at 9th, takes all ten ritualist levels without losing a caster level, and finishes as a wizard.",
+   "online": "Online at 9th (esoteric discovery); occult expertise at 11th; cautious rituals at 12th; independent rituals at 15th; master of mysteries at 18th.",
+   "round": "Cast as a wizard; between adventures, cast occult rituals alone and safely.",
+   "tags": [
+    "casting",
+    "utility"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 18 (16 + 2), Wis 14, Cha 12."
+    },
+    {
+     "what": "Classes",
+     "text": "Wizard 8, Ritualist 10, wizard 2."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any."
+    }
+   ],
+   "multiclass": "Wizard to 8, all ten ritualist levels, then wizard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Wizard 1: Spell Focus (conjuration), Improved Initiative (human); Scribe Scroll (bonus) from wizard."
+    },
+    {
+     "lvl": 3,
+     "text": "Wizard 3: Augment Summoning."
+    },
+    {
+     "lvl": 5,
+     "text": "Wizard 5: Toughness; Extend Spell (bonus) from wizard."
+    },
+    {
+     "lvl": 7,
+     "text": "Wizard 7: Spell Penetration."
+    },
+    {
+     "lvl": 8,
+     "text": "Wizard 8: 8 ranks in Knowledge (arcana)."
+    },
+    {
+     "lvl": 9,
+     "text": "Ritualist 1: Greater Spell Penetration. Esoteric discovery, student of mysteries."
+    },
+    {
+     "lvl": 10,
+     "text": "Ritualist 2: stabilize ritual."
+    },
+    {
+     "lvl": 11,
+     "text": "Ritualist 3: Quicken Spell. Esoteric discovery, occult expertise."
+    },
+    {
+     "lvl": 12,
+     "text": "Ritualist 4: cautious rituals."
+    },
+    {
+     "lvl": 13,
+     "text": "Ritualist 5: Iron Will. Expedited rituals."
+    },
+    {
+     "lvl": 14,
+     "text": "Ritualist 6: esoteric discovery; cautious rituals spare helpers."
+    },
+    {
+     "lvl": 15,
+     "text": "Ritualist 7: Heighten Spell. Independent rituals."
+    },
+    {
+     "lvl": 16,
+     "text": "Ritualist 8: focused rituals; cautious rituals without higher DCs."
+    },
+    {
+     "lvl": 17,
+     "text": "Ritualist 9: Lightning Reflexes. Esoteric discovery."
+    },
+    {
+     "lvl": 18,
+     "text": "Ritualist 10: master of mysteries."
+    },
+    {
+     "lvl": 19,
+     "text": "Wizard 9: Empower Spell."
+    },
+    {
+     "lvl": 20,
+     "text": "Wizard 10: Maximize Spell (bonus) from wizard."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Spell DCs and Knowledge checks for rituals."
+    },
+    {
+     "item": "Metamagic rod of extend",
+     "why": "Longer buffs."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Worthless without occult rituals.",
+    "Wizard bonus feats and school powers stall.",
+    "d6 and 1/2 BAB."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Ritualist",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Occult rituals and the occult group",
+   "text": "Every ritualist feature uses the occult ritual rules from Occult Adventures, which are not in the reference files, and entry needs an occult group and one ritual already cast. Agree with your GM whether rituals are used, how you learn them, and which group you join.",
+   "entries": [
+    "Ritual master"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 9,
+   "qualifies_at": 8,
+   "levels": 10,
+   "routes": {
+    "Wizard 8": 9,
+    "Cleric 8": 9,
+    "Witch 8": 9,
+    "Bard 8": 9
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_ritualist/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: the level table now lists ritualist 2, 4, 6 and 8 too)"
+ }
+}

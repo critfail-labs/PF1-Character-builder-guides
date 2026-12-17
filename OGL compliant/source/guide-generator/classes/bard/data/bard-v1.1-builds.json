@@ -1,0 +1,1140 @@
+[
+ {
+  "name": "Orrin Vale: the maestro",
+  "level": 12,
+  "standard": "Vessa level-12",
+  "classes": [
+   [
+    "Bard",
+    12
+   ]
+  ],
+  "alignment": "CG",
+  "size": "Medium",
+  "point_buy": {
+   "Str": 8,
+   "Dex": 14,
+   "Con": 14,
+   "Int": 12,
+   "Wis": 12,
+   "Cha": 17
+  },
+  "ability_increases": {
+   "4": "Cha",
+   "8": "Cha",
+   "12": "Cha"
+  },
+  "race": {
+   "name": "Lyreborn",
+   "custom": true,
+   "rp": 25,
+   "power": "monstrous",
+   "traits": [
+    {
+     "category": "Type",
+     "choice": "Humanoid (lyreborn subtype)",
+     "rp": 0
+    },
+    {
+     "category": "Size",
+     "choice": "Medium",
+     "rp": 0
+    },
+    {
+     "category": "Base speed",
+     "choice": "Normal (30 ft.)",
+     "rp": 0
+    },
+    {
+     "category": "Ability score modifiers",
+     "choice": "Advanced (physical)",
+     "rp": 4,
+     "effect": "+2 Str, Dex and Con; +4 Cha; \u22122 Wis"
+    },
+    {
+     "category": "Languages",
+     "choice": "Standard",
+     "rp": 0
+    },
+    {
+     "category": "Ability",
+     "choice": "Advanced Charisma",
+     "rp": 4,
+     "effect": "+2 Cha"
+    },
+    {
+     "category": "Ability",
+     "choice": "Advanced Charisma (second time)",
+     "rp": 5,
+     "effect": "+2 Cha"
+    },
+    {
+     "category": "Feat and skill",
+     "choice": "Flexible Bonus Feat",
+     "rp": 4,
+     "effect": "Extra feat at 1st level"
+    },
+    {
+     "category": "Feat and skill",
+     "choice": "Skill Bonus (Perform (oratory))",
+     "rp": 2,
+     "effect": "+2 racial bonus"
+    },
+    {
+     "category": "Defense",
+     "choice": "Lucky, Greater",
+     "rp": 4,
+     "effect": "+2 racial bonus on all saves"
+    },
+    {
+     "category": "Senses",
+     "choice": "Darkvision 60 feet",
+     "rp": 2,
+     "effect": ""
+    }
+   ]
+  },
+  "traits": [
+   "Reactionary",
+   "Focused Mind"
+  ],
+  "favored_class_bonus": "Bard: +1 hit point at each bard level",
+  "bard": {
+   "archetype": null,
+   "versatile_performances": {
+    "2": "Perform (oratory)",
+    "6": "Perform (act)",
+    "10": "Perform (dance)"
+   }
+  },
+  "levels": [
+   {
+    "lvl": 1,
+    "class": "Bard",
+    "feats": [
+     "Lingering Performance",
+     "Spell Focus (enchantment)"
+    ],
+    "feat_slots": {
+     "Lingering Performance": "character 1st",
+     "Spell Focus (enchantment)": "race (Flexible Bonus Feat)"
+    },
+    "features": [
+     "Bardic knowledge",
+     "bardic performance",
+     "cantrips",
+     "countersong",
+     "distraction",
+     "fascinate",
+     "inspire courage +1"
+    ],
+    "spells_known_added": "Detect Magic (0), Light (0), Mage Hand (0), Prestidigitation (0), Grease (1), Hideous Laughter (1)"
+   },
+   {
+    "lvl": 2,
+    "class": "Bard",
+    "features": [
+     "Versatile performance (oratory)",
+     "well-versed"
+    ],
+    "spells_known_added": "Ghost Sound (0), Saving Finale (1)"
+   },
+   {
+    "lvl": 3,
+    "class": "Bard",
+    "feats": [
+     "Improved Initiative"
+    ],
+    "feat_slots": {
+     "Improved Initiative": "character 3rd"
+    },
+    "features": [
+     "Inspire competence +2"
+    ],
+    "spells_known_added": "Message (0), Vanish (1)"
+   },
+   {
+    "lvl": 4,
+    "class": "Bard",
+    "features": [],
+    "ability_increase": "Cha",
+    "spells_known_added": "Glitterdust (2), Heroism (2)"
+   },
+   {
+    "lvl": 5,
+    "class": "Bard",
+    "feats": [
+     "Craft Wondrous Item"
+    ],
+    "feat_slots": {
+     "Craft Wondrous Item": "character 5th"
+    },
+    "features": [
+     "Inspire courage +2",
+     "lore master 1/day"
+    ],
+    "spells_known_added": "Hold Person (2)"
+   },
+   {
+    "lvl": 6,
+    "class": "Bard",
+    "features": [
+     "Suggestion",
+     "versatile performance (act)"
+    ],
+    "spells_known_added": "Mirror Image (2)"
+   },
+   {
+    "lvl": 7,
+    "class": "Bard",
+    "feats": [
+     "Greater Spell Focus (enchantment)"
+    ],
+    "feat_slots": {
+     "Greater Spell Focus (enchantment)": "character 7th"
+    },
+    "features": [
+     "Inspire competence +3; start performance as a move action"
+    ],
+    "spells_known_added": "Timely Inspiration (1), Haste (3), Good Hope (3)"
+   },
+   {
+    "lvl": 8,
+    "class": "Bard",
+    "features": [],
+    "ability_increase": "Cha",
+    "spells_known_added": "Confusion (3)"
+   },
+   {
+    "lvl": 9,
+    "class": "Bard",
+    "feats": [
+     "Toughness"
+    ],
+    "feat_slots": {
+     "Toughness": "character 9th"
+    },
+    "features": [
+     "Inspire greatness"
+    ],
+    "spells_known_added": "Dispel Magic (3)"
+   },
+   {
+    "lvl": 10,
+    "class": "Bard",
+    "features": [
+     "Jack-of-all-trades",
+     "versatile performance (dance)"
+    ],
+    "spells_known_added": "Invisibility (2), Dimension Door (4), Invisibility, Greater (4)"
+   },
+   {
+    "lvl": 11,
+    "class": "Bard",
+    "feats": [
+     "Discordant Voice"
+    ],
+    "feat_slots": {
+     "Discordant Voice": "character 11th"
+    },
+    "features": [
+     "Inspire competence +4",
+     "inspire courage +3",
+     "lore master 2/day"
+    ],
+    "spells_known_added": "Liberating Command (1), Freedom of Movement (4)"
+   },
+   {
+    "lvl": 12,
+    "class": "Bard",
+    "features": [],
+    "ability_increase": "Cha",
+    "spells_known_added": "Hold Monster (4)"
+   }
+  ],
+  "skills": {
+   "Perform (oratory)": 12,
+   "Perform (act)": 12,
+   "Perform (dance)": 12,
+   "Use Magic Device": 12,
+   "Spellcraft": 12,
+   "Perception": 12,
+   "Knowledge (arcana)": 6,
+   "Knowledge (planes)": 3,
+   "Knowledge (religion)": 3
+  },
+  "gear": [
+   {
+    "item": "Headband of alluring charisma +6",
+    "market": 36000,
+    "paid": 18000,
+    "how": "crafted",
+    "note": "Craft Wondrous Item; eagle's splendor is a bard spell."
+   },
+   {
+    "item": "Belt of physical might +2 (Dex, Con)",
+    "market": 10000,
+    "paid": 5000,
+    "how": "crafted",
+    "note": "Has cat's grace; lacks bear's endurance, so +5 to the crafting DC."
+   },
+   {
+    "item": "Cloak of resistance +4",
+    "market": 16000,
+    "paid": 8000,
+    "how": "crafted",
+    "note": "Needs caster level 12 (3 \u00d7 bonus): met."
+   },
+   {
+    "item": "Amulet of natural armor +3",
+    "market": 18000,
+    "paid": 9000,
+    "how": "crafted",
+    "note": "Lacks barkskin: +5 to the crafting DC. Caster level 9 needed: met."
+   },
+   {
+    "item": "Runestone of power (2nd)",
+    "market": 8000,
+    "paid": 4000,
+    "how": "crafted",
+    "note": "Spontaneous caster of 2nd-level spells: met."
+   },
+   {
+    "item": "Runestone of power (1st)",
+    "market": 2000,
+    "paid": 1000,
+    "how": "crafted"
+   },
+   {
+    "item": "Handy haversack",
+    "market": 2000,
+    "paid": 1000,
+    "how": "crafted",
+    "note": "Lacks secret chest: +5 to the crafting DC."
+   },
+   {
+    "item": "Rod of metamagic, quicken (lesser)",
+    "market": 35000,
+    "paid": 35000,
+    "how": "bought",
+    "note": "Largest item: under the 54,000 gp cap."
+   },
+   {
+    "item": "Rod of metamagic, extend (lesser)",
+    "market": 3000,
+    "paid": 3000,
+    "how": "bought",
+    "note": "Heroism and good hope twice as long."
+   },
+   {
+    "item": "Ring of protection +2",
+    "market": 8000,
+    "paid": 8000,
+    "how": "bought",
+    "note": "No Forge Ring."
+   },
+   {
+    "item": "Boots of striding and springing",
+    "market": 5500,
+    "paid": 5500,
+    "how": "bought",
+    "note": "Needs 5 Acrobatics ranks to craft; bought instead."
+   },
+   {
+    "item": "Ring of sustenance",
+    "market": 2500,
+    "paid": 2500,
+    "how": "bought",
+    "note": "Sleep 2 hours; eat nothing."
+   },
+   {
+    "item": "Dusty rose prism ioun stone",
+    "market": 5000,
+    "paid": 5000,
+    "how": "bought",
+    "note": "+1 insight AC."
+   },
+   {
+    "item": "Mithral chain shirt",
+    "market": 1100,
+    "paid": 1100,
+    "how": "bought",
+    "note": "Chain shirt 100 gp + mithral (light) 1,000 gp. Max Dex +6, no check penalty, 10% spell failure (none for a bard)."
+   },
+   {
+    "item": "Rapier",
+    "market": 20,
+    "paid": 20,
+    "how": "bought"
+   },
+   {
+    "item": "Spell component pouch",
+    "market": 5,
+    "paid": 5,
+    "how": "bought"
+   }
+  ],
+  "gear_totals": {
+   "market": 152125,
+   "paid": 106125,
+   "budget": 108000,
+   "left": 1875,
+   "largest_item": "Rod of metamagic, quicken (lesser) 35,000 gp"
+  },
+  "spells_known": {
+   "0": [
+    "Detect Magic",
+    "Light",
+    "Mage Hand",
+    "Prestidigitation",
+    "Ghost Sound",
+    "Message"
+   ],
+   "1": [
+    "Grease",
+    "Hideous Laughter",
+    "Saving Finale",
+    "Vanish",
+    "Timely Inspiration",
+    "Liberating Command"
+   ],
+   "2": [
+    "Glitterdust",
+    "Heroism",
+    "Hold Person",
+    "Mirror Image",
+    "Invisibility"
+   ],
+   "3": [
+    "Haste",
+    "Good Hope",
+    "Confusion",
+    "Dispel Magic"
+   ],
+   "4": [
+    "Dimension Door",
+    "Invisibility, Greater",
+    "Freedom of Movement",
+    "Hold Monster"
+   ]
+  },
+  "spells_per_day": {
+   "1": 8,
+   "2": 8,
+   "3": 7,
+   "4": 6
+  },
+  "summary": {
+   "hp_raw": 124,
+   "hp_house_rule": 135,
+   "ac": 24,
+   "touch": 17,
+   "flat_footed": 20,
+   "init": 10,
+   "fort": 14,
+   "ref": 18,
+   "will": 14,
+   "bab": "+9/+4",
+   "cmb": 9,
+   "cmd": 26,
+   "caster_level": 12,
+   "concentration": 26,
+   "performance_rounds": 38,
+   "inspire_courage": 3,
+   "speed": 40,
+   "spell_dc_base": 22,
+   "enchantment_dc_bonus": 2,
+   "final_scores": {
+    "Str": 10,
+    "Dex": 18,
+    "Con": 18,
+    "Int": 12,
+    "Wis": 10,
+    "Cha": 34
+   }
+  },
+  "rulings": [
+   "ASK YOUR GM: crafting the belt, amulet and haversack without one required spell (+5 DC).",
+   "ASK YOUR GM: the custom race (Advanced ability modifiers, two Advanced Charisma).",
+   "HOUSE RULE: hit points shown as average rounded up after 1st level (135); RAW average rounded down gives 124.",
+   "ASK YOUR GM: favored class bonus is +1 hit point per level (a standard choice for any race)."
+  ],
+  "page": 14
+ },
+ {
+  "name": "Orrin Vale at 20th level: the maestro",
+  "level": 20,
+  "standard": "Vessa level-20 (25-point buy, 25 RP race, 880,000 gp)",
+  "based_on": "Orrin Vale: the maestro",
+  "classes": [
+   [
+    "Bard",
+    20
+   ]
+  ],
+  "alignment": "CG",
+  "size": "Medium",
+  "point_buy": {
+   "Str": 8,
+   "Dex": 14,
+   "Con": 14,
+   "Int": 12,
+   "Wis": 12,
+   "Cha": 17
+  },
+  "ability_increases": {
+   "4": "Cha",
+   "8": "Cha",
+   "12": "Cha",
+   "16": "Cha",
+   "20": "Cha"
+  },
+  "inherent_bonuses": {
+   "Cha": 5,
+   "Con": 5,
+   "Wis": 2
+  },
+  "race": {
+   "name": "Lyreborn",
+   "custom": true,
+   "rp": 25,
+   "power": "monstrous",
+   "traits": [
+    {
+     "category": "Type",
+     "choice": "Humanoid (lyreborn subtype)",
+     "rp": 0
+    },
+    {
+     "category": "Size",
+     "choice": "Medium",
+     "rp": 0
+    },
+    {
+     "category": "Base speed",
+     "choice": "Normal (30 ft.)",
+     "rp": 0
+    },
+    {
+     "category": "Ability score modifiers",
+     "choice": "Advanced (physical)",
+     "rp": 4,
+     "effect": "+2 Str, Dex and Con; +4 Cha; \u22122 Wis"
+    },
+    {
+     "category": "Languages",
+     "choice": "Standard",
+     "rp": 0
+    },
+    {
+     "category": "Ability",
+     "choice": "Advanced Charisma",
+     "rp": 4,
+     "effect": "+2 Cha"
+    },
+    {
+     "category": "Ability",
+     "choice": "Advanced Charisma (second time)",
+     "rp": 5,
+     "effect": "+2 Cha"
+    },
+    {
+     "category": "Feat and skill",
+     "choice": "Flexible Bonus Feat",
+     "rp": 4,
+     "effect": "Extra feat at 1st level"
+    },
+    {
+     "category": "Feat and skill",
+     "choice": "Skill Bonus (Perform (oratory))",
+     "rp": 2,
+     "effect": "+2 racial bonus"
+    },
+    {
+     "category": "Defense",
+     "choice": "Lucky, Greater",
+     "rp": 4,
+     "effect": "+2 racial bonus on all saves"
+    },
+    {
+     "category": "Senses",
+     "choice": "Darkvision 60 feet",
+     "rp": 2,
+     "effect": ""
+    }
+   ]
+  },
+  "traits": [
+   "Reactionary",
+   "Focused Mind"
+  ],
+  "favored_class_bonus": "Bard: +1 hit point at each bard level",
+  "bard": {
+   "archetype": null,
+   "versatile_performances": {
+    "2": "Perform (oratory)",
+    "6": "Perform (act)",
+    "10": "Perform (dance)",
+    "14": "Perform (comedy)",
+    "18": "Perform (wind)"
+   }
+  },
+  "levels": [
+   {
+    "lvl": 1,
+    "class": "Bard",
+    "feats": [
+     "Lingering Performance",
+     "Spell Focus (enchantment)"
+    ],
+    "feat_slots": {
+     "Lingering Performance": "character 1st",
+     "Spell Focus (enchantment)": "race (Flexible Bonus Feat)"
+    },
+    "features": [
+     "Bardic knowledge",
+     "bardic performance",
+     "cantrips",
+     "countersong",
+     "distraction",
+     "fascinate",
+     "inspire courage +1"
+    ],
+    "spells_known_added": "Detect Magic (0), Light (0), Mage Hand (0), Prestidigitation (0), Grease (1), Hideous Laughter (1)"
+   },
+   {
+    "lvl": 2,
+    "class": "Bard",
+    "features": [
+     "Versatile performance (oratory)",
+     "well-versed"
+    ],
+    "spells_known_added": "Ghost Sound (0), Saving Finale (1)"
+   },
+   {
+    "lvl": 3,
+    "class": "Bard",
+    "feats": [
+     "Improved Initiative"
+    ],
+    "feat_slots": {
+     "Improved Initiative": "character 3rd"
+    },
+    "features": [
+     "Inspire competence +2"
+    ],
+    "spells_known_added": "Message (0), Vanish (1)"
+   },
+   {
+    "lvl": 4,
+    "class": "Bard",
+    "features": [],
+    "ability_increase": "Cha",
+    "spells_known_added": "Glitterdust (2), Heroism (2)"
+   },
+   {
+    "lvl": 5,
+    "class": "Bard",
+    "feats": [
+     "Craft Wondrous Item"
+    ],
+    "feat_slots": {
+     "Craft Wondrous Item": "character 5th"
+    },
+    "features": [
+     "Inspire courage +2",
+     "lore master 1/day"
+    ],
+    "spells_known_added": "Hold Person (2)"
+   },
+   {
+    "lvl": 6,
+    "class": "Bard",
+    "features": [
+     "Suggestion",
+     "versatile performance (act)"
+    ],
+    "spells_known_added": "Mirror Image (2)"
+   },
+   {
+    "lvl": 7,
+    "class": "Bard",
+    "feats": [
+     "Greater Spell Focus (enchantment)"
+    ],
+    "feat_slots": {
+     "Greater Spell Focus (enchantment)": "character 7th"
+    },
+    "features": [
+     "Inspire competence +3; start performance as a move action"
+    ],
+    "spells_known_added": "Timely Inspiration (1), Haste (3), Good Hope (3)"
+   },
+   {
+    "lvl": 8,
+    "class": "Bard",
+    "features": [],
+    "ability_increase": "Cha",
+    "spells_known_added": "Confusion (3)"
+   },
+   {
+    "lvl": 9,
+    "class": "Bard",
+    "feats": [
+     "Toughness"
+    ],
+    "feat_slots": {
+     "Toughness": "character 9th"
+    },
+    "features": [
+     "Inspire greatness"
+    ],
+    "spells_known_added": "Dispel Magic (3)"
+   },
+   {
+    "lvl": 10,
+    "class": "Bard",
+    "features": [
+     "Jack-of-all-trades",
+     "versatile performance (dance)"
+    ],
+    "spells_known_added": "Invisibility (2), Dimension Door (4), Invisibility, Greater (4)"
+   },
+   {
+    "lvl": 11,
+    "class": "Bard",
+    "feats": [
+     "Discordant Voice"
+    ],
+    "feat_slots": {
+     "Discordant Voice": "character 11th"
+    },
+    "features": [
+     "Inspire competence +4",
+     "inspire courage +3",
+     "lore master 2/day"
+    ],
+    "spells_known_added": "Liberating Command (1), Freedom of Movement (4)"
+   },
+   {
+    "lvl": 12,
+    "class": "Bard",
+    "features": [],
+    "ability_increase": "Cha",
+    "spells_known_added": "Hold Monster (4)"
+   },
+   {
+    "lvl": 13,
+    "class": "Bard",
+    "feats": [
+     "Spell Penetration"
+    ],
+    "feat_slots": {
+     "Spell Penetration": "character 13th"
+    },
+    "features": [],
+    "spells_known_added": "Displacement (3), Heroism, Greater (5), Song of Discord (5)"
+   },
+   {
+    "lvl": 14,
+    "class": "Bard",
+    "features": [
+     "Frightening tune",
+     "versatile performance (comedy)"
+    ],
+    "spells_known_added": "Cacophonous Call (2), Dispel Magic, Greater (5)"
+   },
+   {
+    "lvl": 15,
+    "class": "Bard",
+    "feats": [
+     "Greater Spell Penetration"
+    ],
+    "feat_slots": {
+     "Greater Spell Penetration": "character 15th"
+    },
+    "features": [
+     "Inspire competence +5, inspire heroics (1 target)"
+    ],
+    "spells_known_added": "Mislead (5)"
+   },
+   {
+    "lvl": 16,
+    "class": "Bard",
+    "features": [
+     "Ability increase (Cha)",
+     "jack-of-all-trades: all skills are class skills"
+    ],
+    "ability_increase": "Cha",
+    "spells_known_added": "Shout (4), Irresistible Dance (6), Overwhelming Presence (6)"
+   },
+   {
+    "lvl": 17,
+    "class": "Bard",
+    "feats": [
+     "Quicken Spell"
+    ],
+    "feat_slots": {
+     "Quicken Spell": "character 17th"
+    },
+    "features": [
+     "Inspire courage +4, lore master 3/day"
+    ],
+    "spells_known_added": "Glibness (3), Heroes' Feast (6)"
+   },
+   {
+    "lvl": 18,
+    "class": "Bard",
+    "features": [
+     "Mass suggestion, versatile performance (wind)",
+     "inspire heroics 2 targets"
+    ],
+    "spells_known_added": "Project Image (6)"
+   },
+   {
+    "lvl": 19,
+    "class": "Bard",
+    "feats": [
+     "Persistent Spell"
+    ],
+    "feat_slots": {
+     "Persistent Spell": "character 19th"
+    },
+    "features": [
+     "Inspire competence +6",
+     "jack-of-all-trades: take 10 on any skill"
+    ],
+    "spells_known_added": "Shadow Walk (5)"
+   },
+   {
+    "lvl": 20,
+    "class": "Bard",
+    "features": [
+     "Deadly performance",
+     "ability increase (Cha)"
+    ],
+    "ability_increase": "Cha",
+    "spells_known_added": "Break Enchantment (4), Cure Moderate Wounds, Mass (6)"
+   }
+  ],
+  "skills": {
+   "Perform (oratory)": 20,
+   "Perform (act)": 20,
+   "Perform (dance)": 20,
+   "Perform (comedy)": 16,
+   "Spellcraft": 20,
+   "Perception": 20,
+   "Use Magic Device": 12,
+   "Knowledge (arcana)": 6,
+   "Knowledge (planes)": 3,
+   "Knowledge (religion)": 3
+  },
+  "gear": [
+   {
+    "item": "Tome of leadership and influence +5 (read)",
+    "market": 137500,
+    "paid": 137500,
+    "how": "bought",
+    "note": "+5 inherent Cha. Crafting needs wish or miracle, which a bard cannot cast."
+   },
+   {
+    "item": "Manual of bodily health +5 (read)",
+    "market": 137500,
+    "paid": 137500,
+    "how": "bought",
+    "note": "+5 inherent Con: +20 hit points, +5 Fort."
+   },
+   {
+    "item": "Rod of metamagic, quicken",
+    "market": 75500,
+    "paid": 75500,
+    "how": "bought",
+    "note": "Quicken a spell of 6th level or lower, 3/day. No Craft Rod."
+   },
+   {
+    "item": "Belt of physical might +6 (Dex, Con)",
+    "market": 90000,
+    "paid": 45000.0,
+    "how": "crafted",
+    "note": "Has cat's grace; lacks bear's endurance: +5 to the crafting DC."
+   },
+   {
+    "item": "Mantle of faith",
+    "market": 76000,
+    "paid": 38000.0,
+    "how": "crafted",
+    "note": "DR 5/evil. Lacks stoneskin: +5 to the crafting DC. Chest slot."
+   },
+   {
+    "item": "Runestone of power (6th)",
+    "market": 72000,
+    "paid": 36000.0,
+    "how": "crafted",
+    "note": "Spontaneous caster of 6th-level spells: met."
+   },
+   {
+    "item": "Runestone of power (5th)",
+    "market": 50000,
+    "paid": 25000.0,
+    "how": "crafted"
+   },
+   {
+    "item": "Ring of protection +5",
+    "market": 50000,
+    "paid": 50000,
+    "how": "bought",
+    "note": "No Forge Ring."
+   },
+   {
+    "item": "Amulet of natural armor +5",
+    "market": 50000,
+    "paid": 25000.0,
+    "how": "crafted",
+    "note": "Lacks barkskin: +5 to the crafting DC. Caster level 15 needed: met."
+   },
+   {
+    "item": "Ring of freedom of movement",
+    "market": 40000,
+    "paid": 40000,
+    "how": "bought",
+    "note": "Always on: no more grapples or paralysis."
+   },
+   {
+    "item": "Headband of alluring charisma +6",
+    "market": 36000,
+    "paid": 18000.0,
+    "how": "crafted",
+    "note": "Kept from 12th level (paid then)."
+   },
+   {
+    "item": "Runestone of power (4th)",
+    "market": 32000,
+    "paid": 16000.0,
+    "how": "crafted"
+   },
+   {
+    "item": "+5 mithral chain shirt",
+    "market": 26100,
+    "paid": 26100,
+    "how": "bought",
+    "note": "Chain shirt 100 + mithral 1,000 + +5 armor 25,000. Max Dex +6, no check penalty, no spell failure for a bard."
+   },
+   {
+    "item": "Cloak of resistance +5",
+    "market": 25000,
+    "paid": 12500.0,
+    "how": "crafted",
+    "note": "Caster level 15 needed: met."
+   },
+   {
+    "item": "Runestone of power (3rd)",
+    "market": 18000,
+    "paid": 9000.0,
+    "how": "crafted"
+   },
+   {
+    "item": "Boots of speed",
+    "market": 12000,
+    "paid": 6000.0,
+    "how": "crafted",
+    "note": "Haste for 10 rounds a day, in 1-round pieces."
+   },
+   {
+    "item": "Rod of metamagic, extend",
+    "market": 11000,
+    "paid": 11000,
+    "how": "bought",
+    "note": "Extend a spell of 6th level or lower, 3/day."
+   },
+   {
+    "item": "Runestone of power (2nd)",
+    "market": 8000,
+    "paid": 4000.0,
+    "how": "crafted",
+    "note": "Kept from 12th level."
+   },
+   {
+    "item": "Dusty rose prism ioun stone",
+    "market": 5000,
+    "paid": 2500.0,
+    "how": "crafted",
+    "note": "+1 insight AC. Creator must be 12th level: met."
+   },
+   {
+    "item": "Orange prism ioun stone",
+    "market": 30000,
+    "paid": 15000.0,
+    "how": "crafted",
+    "note": "+1 caster level (not spell DCs)."
+   },
+   {
+    "item": "Rod of metamagic, quicken (lesser)",
+    "market": 35000,
+    "paid": 35000,
+    "how": "bought",
+    "note": "Three more quickened spells of 3rd level or lower: haste, displacement, good hope."
+   },
+   {
+    "item": "Tome of understanding +2 (read)",
+    "market": 55000,
+    "paid": 55000,
+    "how": "bought",
+    "note": "+2 inherent Wis: +1 Will and Perception."
+   },
+   {
+    "item": "Eyes of the eagle",
+    "market": 2500,
+    "paid": 1250.0,
+    "how": "crafted",
+    "note": "+5 competence on Perception. Clairaudience/clairvoyance is a bard spell."
+   },
+   {
+    "item": "Runestone of power (1st)",
+    "market": 2000,
+    "paid": 1000.0,
+    "how": "crafted",
+    "note": "Kept from 12th level."
+   },
+   {
+    "item": "Handy haversack",
+    "market": 2000,
+    "paid": 1000.0,
+    "how": "crafted",
+    "note": "Lacks secret chest: +5 DC."
+   },
+   {
+    "item": "Hat of disguise",
+    "market": 1800,
+    "paid": 900.0,
+    "how": "crafted",
+    "note": "Disguise self at will."
+   },
+   {
+    "item": "Rapier",
+    "market": 20,
+    "paid": 20,
+    "how": "bought",
+    "note": "Melee is a last resort."
+   },
+   {
+    "item": "Spell component pouch",
+    "market": 5,
+    "paid": 5,
+    "how": "bought"
+   }
+  ],
+  "gear_totals": {
+   "market": 1079925,
+   "paid": 823775.0,
+   "budget": 880000,
+   "left": 56225.0,
+   "largest_item": "Tome of leadership and influence +5 (read) 137,500 gp"
+  },
+  "spells_known": {
+   "0": [
+    "Detect Magic",
+    "Light",
+    "Mage Hand",
+    "Prestidigitation",
+    "Ghost Sound",
+    "Message"
+   ],
+   "1": [
+    "Grease",
+    "Hideous Laughter",
+    "Saving Finale",
+    "Vanish",
+    "Timely Inspiration",
+    "Liberating Command"
+   ],
+   "2": [
+    "Glitterdust",
+    "Heroism",
+    "Hold Person",
+    "Mirror Image",
+    "Invisibility",
+    "Cacophonous Call"
+   ],
+   "3": [
+    "Haste",
+    "Good Hope",
+    "Confusion",
+    "Dispel Magic",
+    "Displacement",
+    "Glibness"
+   ],
+   "4": [
+    "Dimension Door",
+    "Invisibility, Greater",
+    "Freedom of Movement",
+    "Hold Monster",
+    "Shout",
+    "Break Enchantment"
+   ],
+   "5": [
+    "Heroism, Greater",
+    "Song of Discord",
+    "Dispel Magic, Greater",
+    "Mislead",
+    "Shadow Walk"
+   ],
+   "6": [
+    "Irresistible Dance",
+    "Overwhelming Presence",
+    "Heroes' Feast",
+    "Project Image",
+    "Cure Moderate Wounds, Mass"
+   ]
+  },
+  "spells_per_day": {
+   "1": 9,
+   "2": 9,
+   "3": 9,
+   "4": 8,
+   "5": 8,
+   "6": 8
+  },
+  "summary": {
+   "hp_raw": 284,
+   "hp_house_rule": 303,
+   "ac": 36,
+   "touch": 22,
+   "flat_footed": 30,
+   "init": 12,
+   "fort": 21,
+   "ref": 25,
+   "will": 20,
+   "bab": "+15/+10/+5",
+   "cmb": 15,
+   "cmd": 37,
+   "caster_level": 21,
+   "concentration": 38,
+   "performance_rounds": 57,
+   "inspire_courage": 4,
+   "speed": 30,
+   "spell_dc_base": 25,
+   "enchantment_dc_bonus": 2,
+   "deadly_performance_dc": 35,
+   "spell_penetration": 25,
+   "dr": "5/evil",
+   "final_scores": {
+    "Str": 10,
+    "Dex": 22,
+    "Con": 27,
+    "Int": 12,
+    "Wis": 12,
+    "Cha": 41
+   }
+  },
+  "rulings": [
+   "ASK YOUR GM: crafting the belt, mantle, amulet and haversack without one required spell (+5 DC each).",
+   "ASK YOUR GM: the custom race (Advanced ability modifiers, two Advanced Charisma), carried over from 12th level.",
+   "HOUSE RULE: hit points shown as average rounded up after 1st level (303); RAW average rounded down gives 284.",
+   "ASK YOUR GM: favored class bonus is +1 hit point per level (a standard choice for any race).",
+   "FAQ: a spontaneous caster's quickened spell is a swift action; other metamagic (Persistent Spell, the extend rod) makes the spell a full-round action.",
+   "RAW: versatile performance (wind) with no Perform (wind) ranks uses the untrained Perform bonus (Cha only).",
+   "RAW: inherent bonuses from the books are +5 at most per score; they stack with the enhancement bonuses of the headband and belt."
+  ],
+  "page": 45
+ }
+]

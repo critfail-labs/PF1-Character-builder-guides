@@ -1,0 +1,2734 @@
+{
+ "guide": "MathFinder 1e Mythic Marshal Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Mythic Marshal Guide (MF1)",
+ "classes": [
+  "Marshal"
+ ],
+ "covers": [
+  "The mythic rules for players",
+  "Building a mythic character, step by step",
+  "All 3 Marshal's order choices",
+  "All 65 marshal path abilities",
+  "All 50 universal path abilities",
+  "Mythic feats for marshals",
+  "Base classes for a marshal",
+  "7 Build Paths by tier",
+  "The Elephant in the Room (THIRD-PARTY)",
+  "Gambit house rules"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "How to Use This Tome": 3,
+  "Mythic at a Glance": 4,
+  "The Mythic Rules for Players": 5,
+  "Building a Mythic Character": 8,
+  "The Marshal Path": 9,
+  "Marshal Path Abilities": 10,
+  "Universal Path Abilities": 14,
+  "Mythic Feats for a Marshal": 17,
+  "Base Classes for a Marshal": 19,
+  "Build Paths": 20,
+  "Official FAQs Every Mythic Marshal Needs": 24,
+  "Traps and Common Misreadings": 25,
+  "Gambit House Rules for a Mythic Marshal": 26,
+  "The Elephant in the Room": 27,
+  "Ask Your GM": 28,
+  "Sources and Method": 29,
+  "Index": 30
+ },
+ "ratings": {
+  "role:Action engine": {
+   "rating": 5,
+   "note": "Decisive Strike, Inspiring Assault and Concentrated Barrage give allies extra attacks every round.",
+   "page": 4
+  },
+  "role:Party buffer": {
+   "rating": 5,
+   "note": "Rally, Words of Hope, Words of Valor and Inspired Defense for rerolls, heroism and better saves.",
+   "page": 4
+  },
+  "role:Lifesaver": {
+   "rating": 4,
+   "note": "Aura of Perseverance, Fight On, Beacon of Hope and Shout of Defiance: allies keep fighting at 0 hit points.",
+   "page": 4
+  },
+  "role:Tactician": {
+   "rating": 4,
+   "note": "Deadly Guidance, Distracting Assailant, Tactical Genius and Directed Assault make every flank deadly.",
+   "page": 4
+  },
+  "role:Surge battery": {
+   "rating": 4,
+   "note": "Lend Power, Focus, Confidence and Surge of Inspiration spend your surge on your allies' rolls.",
+   "page": 4
+  },
+  "role:Face": {
+   "rating": 3,
+   "note": "Persuasive Countenance, Commanding Entrance, Demagogue and Fast Friends win the talking scenes.",
+   "page": 4
+  },
+  "call:Decisive Strike": {
+   "rating": 5,
+   "note": "One ally within 30 ft. makes an immediate attack on your turn, + tier to hit, bypassing all DR, on top of its own actions. A free full-BAB hit from your best fighter every round.",
+   "page": 9
+  },
+  "call:Rally": {
+   "rating": 4,
+   "note": "You and each ally within 30 ft. may reroll one d20 before your next turn (taking the reroll). A save or a crucial attack for everyone.",
+   "page": 9
+  },
+  "call:Advance": {
+   "rating": 3,
+   "note": "You and each ally within 30 ft. take a free move action or 5-foot step. Repositions the party, lets casters escape melee and fighters close in.",
+   "page": 9
+  },
+  "ability:Inspiring Assault": {
+   "rating": 5,
+   "note": "Swift action, 1 use: for tier rounds, each ally within 30 ft. may move its speed or make one attack at full BAB each turn, free. Ends if you don't damage a foe on your turn; doesn't stack with haste.",
+   "page": 10,
+   "min_level": 6,
+   "db": "Inspiring Assault (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:871-877",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Concentrated Barrage": {
+   "rating": 4,
+   "note": "Standard action, 1 use: two allies within 30 ft. each attack your target at their highest BAB (three at tier 6, four at tier 9).",
+   "page": 10,
+   "min_level": 3,
+   "db": "Concentrated Barrage (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:649-655",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Additional Order": {
+   "rating": 4,
+   "note": "Learn a second marshal's order; take again for the third.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Additional Order (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:559-565",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal",
+   "can_take": "twice"
+  },
+  "ability:Glorious Charge": {
+   "rating": 3,
+   "note": "Immediate action, 1 use when you charge: an ally charges too; more uses add more allies.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Glorious Charge (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:791-797",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Heroic Block": {
+   "rating": 3,
+   "note": "Immediate action, 1 use: move up to double speed to an attacker and aid another to the ally's AC before the attack.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Heroic Block (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:831-837",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Painful Gambit": {
+   "rating": 3,
+   "note": "Immediate action, 1 use when an attack of opportunity hits you: every ally in reach of the attacker gets one too.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Painful Gambit (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:991-997",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Words of Hope": {
+   "rating": 5,
+   "note": "Standard action, 1 use: allies within 30 ft. may roll twice on one attack, save, skill or ability check a round for half tier rounds.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Words of Hope (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1191-1197",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Words of Valor": {
+   "rating": 5,
+   "note": "Standard action, 2 uses: heroism and fear immunity on all allies within 30 ft. for tier rounds; mythic allies get one free surge.",
+   "page": 10,
+   "min_level": 6,
+   "db": "Words of Valor (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1201-1207",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Inspired Defense": {
+   "rating": 4,
+   "note": "Inspire courage's bonus against charm and fear applies to all saves; 1 use adds your tier. Rated for bards.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Inspired Defense (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:861-867",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal",
+   "req": "inspire courage"
+  },
+  "ability:Stand Tall": {
+   "rating": 4,
+   "note": "Immediate action, 1 use: allies hit by the same effect as you may use your saving throw.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Stand Tall (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1121-1127",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Lightning Performance": {
+   "rating": 4,
+   "note": "Start a bardic performance as a swift action, or a free action for 1 use. Rated for bards and skalds.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Lightning Performance (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:901-907",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal",
+   "req": "bardic performance"
+  },
+  "ability:Inspire Minions": {
+   "rating": 4,
+   "note": "Your morale and competence bonuses are 2 higher for creatures with 4 or more fewer Hit Dice than you.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Inspire Minions (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:851-857",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Inspiring Surge": {
+   "rating": 3,
+   "note": "When you surge, non-mythic allies within 30 ft. gain +1 on their next attack and damage; retakes raise it to half tier, then tier.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Inspiring Surge (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:881-887",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal",
+   "req": "up to three times"
+  },
+  "ability:Unswerving Loyalty": {
+   "rating": 3,
+   "note": "Immune to non-mythic mind-affecting effects; 1 use for immunity to a mythic one.",
+   "page": 10,
+   "min_level": 6,
+   "db": "Unswerving Loyalty (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1171-1177",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal",
+   "req": "6th tier"
+  },
+  "ability:Dispel Fear": {
+   "rating": 3,
+   "note": "Swift action, 1 use: end fear on every ally within 30 ft.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Dispel Fear (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:711-717",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Free Your Mind": {
+   "rating": 3,
+   "note": "Full round, 1 use: take a mind-affecting effect off an ally and save against it yourself.",
+   "page": 10,
+   "min_level": 6,
+   "db": "Free Your Mind (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:781-787",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Caster's Friend": {
+   "rating": 3,
+   "note": "Adjacent casters add your tier to concentration; 1 use turns a failed check into a success.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Caster's Friend (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:599-605",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Mythic Fascination": {
+   "rating": 2,
+   "note": "Fascinate and suggestion performances take - half tier on saves (mythic foes too for 1 use). Rated for bards.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Mythic Fascination (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:981-987",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal",
+   "req": "bardic performance"
+  },
+  "ability:Resurging Words": {
+   "rating": 2,
+   "note": "10-minute speech, 1 use: allies gain tier + Cha temporary hit points (double if badly hurt) and a fear save bonus for 24 hours.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Resurging Words (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1051-1057",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Shared Alertness": {
+   "rating": 2,
+   "note": "Allies within 30 ft. gain your trap sense; 1 use lends one ally your evasion.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Shared Alertness (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1071-1077",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Aura of Perseverance": {
+   "rating": 5,
+   "note": "Allies within 30 ft. stay conscious at 0 hit points or fewer; 1 use stabilizes them all and ignores staggered for tier rounds.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Aura of Perseverance (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:579-585",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Fight On": {
+   "rating": 4,
+   "note": "Immediate action, 1 use: an ally below 0 hit points can't die from hit point damage until your next turn (1 more use to extend).",
+   "page": 11,
+   "min_level": 6,
+   "db": "Fight On (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:751-757",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Beacon of Hope": {
+   "rating": 4,
+   "note": "Allies within 30 ft. gain +2 against fear and emotion, +4 to stabilize, and + tier on every healing; once a day 1 use heals 1d6 per tier to all.",
+   "page": 11,
+   "min_level": 6,
+   "db": "Beacon of Hope (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:589-595",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Shout of Defiance": {
+   "rating": 3,
+   "note": "Standard action, 1 use and a channel or lay on hands: allies within 100 ft. heal 1d6 + double tier and may stand.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Shout of Defiance (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1091-1097",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal",
+   "req": "channel energy or lay on hands"
+  },
+  "ability:Master of Mercy": {
+   "rating": 3,
+   "note": "1 use: a lay on hands applies every mercy of your level; without mercies, 1 use removes a condition as a paladin of your tier.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Master of Mercy (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:921-927",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Deadly Guidance": {
+   "rating": 5,
+   "note": "Swift action, 1 use: allies near a foe gain +1d6 sneak attack against it for half tier rounds; up to +4d6 with retakes.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Deadly Guidance (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:681-687",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal",
+   "req": "up to four times"
+  },
+  "ability:Tactical Genius": {
+   "rating": 4,
+   "note": "A bonus teamwork feat; allies within 30 ft. count as having it for your benefit. Swap it daily for 1 use. Up to three times.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Tactical Genius (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1151-1157",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal",
+   "req": "up to three times"
+  },
+  "ability:Distracting Assailant": {
+   "rating": 4,
+   "note": "Swift action, 1 use after a melee hit: the foe loses its Dex bonus against your allies, and flankers get +4.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Distracting Assailant (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:721-727",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Clarion Call": {
+   "rating": 4,
+   "note": "Swift action, 1 use: every ally within 30 ft. gains the constant benefits of your smite or challenge for tier rounds. Rated for paladins and cavaliers.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Clarion Call (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:619-625",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal",
+   "req": "smite or challenge"
+  },
+  "ability:Shatter Resilience": {
+   "rating": 3,
+   "note": "1 use with a hit: lower the target's DR by your tier for 1 minute.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Shatter Resilience (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1081-1087",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Directed Assault": {
+   "rating": 3,
+   "note": "After you confirm a crit, allies add your tier to confirm against that foe; 1 use turns an ally's hit into a threat.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Directed Assault (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:701-707",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Press the Advantage": {
+   "rating": 3,
+   "note": "When an ally confirms a crit on a foe you threaten, it provokes from you; a hit gives allies +2 to hit it.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Press the Advantage (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1031-1037",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Smiting Aura": {
+   "rating": 3,
+   "note": "1 use with smite evil: evil creatures in a 20-ft. aura take tier damage each round. Rated for paladins.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Smiting Aura (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1101-1107",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal",
+   "req": "smite evil"
+  },
+  "ability:Mounted Marshal": {
+   "rating": 3,
+   "note": "You and your mount flank together; your surge heals the mount; 1 use on a mounted charge doubles damage (triples with a lance).",
+   "page": 11,
+   "min_level": 1,
+   "db": "Mounted Marshal (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:961-967",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Mythic Bond": {
+   "rating": 3,
+   "note": "Your hunter's bond gives an animal half your favored enemy bonus, or gives allies your full bonus as a swift action. Rated for rangers.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Mythic Bond (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:971-977",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal",
+   "req": "hunter's bond"
+  },
+  "ability:Granted Stride": {
+   "rating": 2,
+   "note": "Allies within 30 ft. gain woodland stride; 1 use ignores difficult terrain in your favored terrains.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Granted Stride (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:801-807",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal",
+   "req": "woodland stride and favored terrain"
+  },
+  "ability:Spirit Influence": {
+   "rating": 2,
+   "note": "Your seance's spirit bonus also goes to half tier allies. Rated for mediums.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Spirit Influence (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1111-1117",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal",
+   "req": "seance"
+  },
+  "ability:Unfettered Spirit": {
+   "rating": 2,
+   "note": "Immediate action, 1 use: add your spirit surge die to an ally's failed d20 roll. Rated for mediums.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Unfettered Spirit (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1161-1167",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal",
+   "req": "spirit bonus"
+  },
+  "ability:Confidence": {
+   "rating": 5,
+   "note": "Three free surges a day; each retake adds three more.",
+   "page": 12,
+   "min_level": 3,
+   "db": "Confidence (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:659-665",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal",
+   "req": "up to three times"
+  },
+  "ability:Flexible Confidence": {
+   "rating": 4,
+   "note": "Confidence uses can pay for marshal path abilities.",
+   "page": 12,
+   "min_level": 3,
+   "db": "Flexible Confidence (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:761-767",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal",
+   "req": "Confidence"
+  },
+  "ability:Surge of Inspiration": {
+   "rating": 4,
+   "note": "Immediate action, 1 use or confidence: give an ally who misses or fails a save your surge on that roll.",
+   "page": 12,
+   "min_level": 6,
+   "db": "Surge of Inspiration (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1141-1147",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Lend Power": {
+   "rating": 3,
+   "note": "Immediate action, 1 use or confidence: a mythic ally within 30 ft. gains your surge.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Lend Power (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:891-897",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Greater Surge": {
+   "rating": 3,
+   "note": "Your surge die is three tiers larger (2d8 at tier 10).",
+   "page": 12,
+   "min_level": 1,
+   "db": "Greater Surge (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:811-817",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Focus": {
+   "rating": 3,
+   "note": "Mythic allies within 30 ft. roll their surge die twice and take the higher.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Focus (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:771-777",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Rise Up": {
+   "rating": 3,
+   "note": "Standard action, 1 use: every non-mythic ally within 30 ft. gains one surge with your die.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Rise Up (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1061-1067",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Perfect Aid": {
+   "rating": 2,
+   "note": "Aid another adds your tier too, and your surge if you use it on the aid roll.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Perfect Aid (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1001-1007",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Loyalty": {
+   "rating": 4,
+   "note": "Leadership as a bonus feat (or + tier to your score); your order also affects your cohort.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Loyalty (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:911-917",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Persuasive Countenance": {
+   "rating": 3,
+   "note": "Creatures at least indifferent start one step friendlier; +5 on requests of helpful ones.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Persuasive Countenance (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1011-1017",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Assured Skill": {
+   "rating": 3,
+   "note": "Free action, 1 use: roll a skill check twice, take the higher and add your tier.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Assured Skill (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:569-575",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Menacing Presence": {
+   "rating": 3,
+   "note": "Change attitudes with Intimidate as a full round; demoralize as a move action, or everyone within 30 ft. for 1 use.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Menacing Presence (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:941-947",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Castigate": {
+   "rating": 3,
+   "note": "Swift action, 1 use: demoralize every foe within 30 ft. for 1 minute.",
+   "page": 12,
+   "min_level": 6,
+   "db": "Castigate (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:609-615",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Helpful Rebuke": {
+   "rating": 3,
+   "note": "Immediate action, 1 use: an ally who fails a skill you are trained in rerolls at + tier.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Helpful Rebuke (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:821-827",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Unwavering Skill": {
+   "rating": 3,
+   "note": "Always take 10 or 20 on class skills, even when threatened.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Unwavering Skill (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1181-1187",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Commanding Entrance": {
+   "rating": 2,
+   "note": "Free action, 1 use: one Diplomacy or Intimidate check changes the attitudes of everyone near you.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Commanding Entrance (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:629-635",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Fast Friends": {
+   "rating": 2,
+   "note": "Standard action, 1 use: non-mythic creatures within 30 ft. improve one step.",
+   "page": 12,
+   "min_level": 6,
+   "db": "Fast Friends (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:741-747",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Demagogue": {
+   "rating": 2,
+   "note": "1 use in a settlement: gather and sway a crowd.",
+   "page": 12,
+   "min_level": 3,
+   "db": "Demagogue (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:691-697",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Mob Ruler": {
+   "rating": 2,
+   "note": "1 use: rage or calm emotions on a crowd of non-mythic creatures.",
+   "page": 12,
+   "min_level": 3,
+   "db": "Mob Ruler (Sp) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:951-957",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Commanding Presence": {
+   "rating": 2,
+   "note": "Others understand you without a shared language.",
+   "page": 12,
+   "min_level": 3,
+   "db": "Commanding Presence (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:639-645",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Inspire Martyrdom": {
+   "rating": 2,
+   "note": "Requests of helpful creatures don't get harder when they are dangerous.",
+   "page": 12,
+   "min_level": 3,
+   "db": "Inspire Martyrdom (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:841-847",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Don't Cross Me": {
+   "rating": 2,
+   "note": "1 use: a creature you intimidated stays helpful for tier days.",
+   "page": 12,
+   "min_level": 3,
+   "db": "Don't Cross Me (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:731-737",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Redirect Attention": {
+   "rating": 2,
+   "note": "1 use: tier creatures look where you point.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Redirect Attention (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1041-1047",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Master of Shadows": {
+   "rating": 2,
+   "note": "You and allies within 30 ft. roll Stealth twice.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Master of Shadows (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:931-937",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Corner of the Eyes": {
+   "rating": 2,
+   "note": "Standard action, 1 use: arcane sight for a minute per tier while staggered.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Corner of the Eyes (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:669-677",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs the Mordant Spire"
+  },
+  "ability:Potent Message": {
+   "rating": 1,
+   "note": "1 use: a song or joke that spreads your message through a community.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Potent Message (Ex) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1021-1027",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "ability:Stones Will Weep": {
+   "rating": 1,
+   "note": "Perform for Handle Animal; 1 use speaks with animals, plants and elements.",
+   "page": 13,
+   "min_level": 6,
+   "db": "Stones Will Weep (Su) [Marshal]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1131-1137",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Marshal"
+  },
+  "universal:Extra Mythic Power": {
+   "rating": 5,
+   "note": "+2 uses of mythic power a day. Up to three times. Orders and auras each cost 1 use: take it early.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Extra Mythic Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:187-193",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to three times"
+  },
+  "universal:Telepathic Mindlink": {
+   "rating": 4,
+   "note": "1 use: sending or telepathic bond; twice, a permanent bond. Your words reach allies who can't hear you.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Telepathic Mindlink (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:457-465",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Doorway to the Red Star"
+  },
+  "universal:Extra Mythic Feat": {
+   "rating": 3,
+   "note": "One more mythic feat. Up to half your tier times.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Extra Mythic Feat (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:177-183",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to half your tier"
+  },
+  "universal:Legendary Item": {
+   "rating": 3,
+   "note": "One non-consumable item becomes legendary and bonded to you: legendary surge, legendary power and up to 3 legendary abilities (no more than your tier). Again at tier 3 (6 abilities, minor artifact) and tier 6 (10, major artifact).",
+   "page": 14,
+   "min_level": 1,
+   "db": "Legendary Item (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:229-235",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to three times"
+  },
+  "universal:Mythic Spellcasting": {
+   "rating": 3,
+   "note": "Learn mythic versions of spells you can cast: tier spells, plus one each new tier. Up to three times (tier more each time). For bards, clerics and skalds.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Mythic Spellcasting (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:311-317",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to three times"
+  },
+  "universal:Enhanced Ability": {
+   "rating": 3,
+   "note": "+2 to one ability score, permanently. Up to six times, a different score each time. Cha for performance, smite and challenge.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Enhanced Ability (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:167-173",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to six times"
+  },
+  "universal:Pure Destiny": {
+   "rating": 3,
+   "note": "Immune to non-mythic curses and compulsions.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Pure Destiny (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:371-377",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Unchanging": {
+   "rating": 3,
+   "note": "Immune to non-mythic polymorph and petrification.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Unchanging (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:501-507",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Fearless": {
+   "rating": 3,
+   "note": "Immune to fear from non-mythic sources.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Fearless (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:207-213",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Sleepless": {
+   "rating": 3,
+   "note": "No need to sleep, immune to sleep effects, and you can regain rest-based abilities (spells included) with 1 hour of meditation a day.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Sleepless (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:425-431",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Presence": {
+   "rating": 3,
+   "note": "1 use: a 30-ft. frightful presence for a minute. Non-mythic foes that fail a Will save (DC 10 + tier + Cha) are panicked for a minute, and shaken if they succeed. Fits a commander's aura of awe.",
+   "page": 14,
+   "min_level": 6,
+   "db": "Mythic Presence (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:291-297",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Sight": {
+   "rating": 3,
+   "note": "Blindsense 30 ft. Take it again to see through non-mythic illusions as with true seeing.",
+   "page": 14,
+   "min_level": 6,
+   "db": "Mythic Sight (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:301-307",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "twice"
+  },
+  "universal:Tongues": {
+   "rating": 3,
+   "note": "Speak and understand any language, as the spell.",
+   "page": 14,
+   "min_level": 6,
+   "db": "Tongues (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:469-475",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Charisma": {
+   "rating": 3,
+   "note": "Free action, 1 use: +20 on one Cha check or Cha-based skill check. For the face and the performer.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Display of Charisma (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:97-103",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Borrow Mythic Power": {
+   "rating": 3,
+   "note": "Move action: your channeled spirit gains 1 influence and gives 2 uses for that spirit's path abilities.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Borrow Mythic Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:53-59",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "medium"
+  },
+  "universal:Voice of the Spire": {
+   "rating": 3,
+   "note": "1 use: act in a surprise round you would miss; 2 uses for a full set of actions in it.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Voice of the Spire (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:511-519",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mordant Spire"
+  },
+  "universal:Defy Death": {
+   "rating": 3,
+   "note": "Immediate action, 1 use: +5 on one save against energy drain, death effects or permanent negative levels; more if taken again.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Defy Death (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:85-93",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Cenotaph"
+  },
+  "universal:As Foretold": {
+   "rating": 3,
+   "note": "Full round, 2 uses: roll your surge die + 10 and use it for a later d20 roll within 10 minutes.",
+   "page": 14,
+   "min_level": 1,
+   "db": "As Foretold (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:19-27",
+   "source": "Distant Shores",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs a cyclops myth-speaker"
+  },
+  "universal:Pure Body": {
+   "rating": 2,
+   "note": "Immune to non-mythic diseases and poisons.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Pure Body (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:361-367",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Pure Senses": {
+   "rating": 2,
+   "note": "Immune to non-mythic blindness and deafness.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Pure Senses (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:381-387",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Farwalker": {
+   "rating": 2,
+   "note": "Plane shift once a day (caster level double your tier); taken twice, three times a day.",
+   "page": 14,
+   "min_level": 6,
+   "db": "Farwalker (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:197-203",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "twice"
+  },
+  "universal:Pierce the Darkness": {
+   "rating": 2,
+   "note": "Darkvision 60 ft., or +60 ft. if you have it.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Pierce the Darkness (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:351-357",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Sustenance": {
+   "rating": 2,
+   "note": "No need to eat, drink or breathe; immune to inhaled poisons.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Mythic Sustenance (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:321-327",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Commune with Power": {
+   "rating": 2,
+   "note": "Once a day, a 1-hour ritual that acts as commune with the source of your power.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Commune with Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:63-69",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Ultimate Versatility": {
+   "rating": 2,
+   "note": "Once a day, change one class feature choice for tier minutes (the book swaps an arcane bond item for a familiar); half uses if limited.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Ultimate Versatility (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:491-497",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Strength": {
+   "rating": 2,
+   "note": "Free action, 1 use: +20 on one Str check or Str-based skill check, or on Str for carrying capacity for tier hours.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Display of Strength (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:137-143",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Constitution": {
+   "rating": 2,
+   "note": "Free action, 1 use: +20 on one Con check, or on Con against heat, cold, fatigue and exhaustion for tier hours.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Display of Constitution (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:107-113",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Interplanar Prestige": {
+   "rating": 2,
+   "note": "Half tier on Diplomacy and Intimidate with aligned outsiders and on Leadership for an outsider cohort; from 7th level, 2 uses to cast lesser planar ally (more at higher level and tier).",
+   "page": 15,
+   "min_level": 3,
+   "db": "Interplanar Prestige (Ex, Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:217-225",
+   "source": "Cohorts and Companions",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Cohorts and Companions"
+  },
+  "universal:Occult Mastery": {
+   "rating": 2,
+   "note": "+ tier on occult skill unlocks and tier more uses a day; 1 use to use one you lack.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Occult Mastery (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:331-337",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Occult Adventures rules"
+  },
+  "universal:Seal of the Star Tower": {
+   "rating": 2,
+   "note": "Standard action, 1 use: a melee touch that stops spells, spell-like and supernatural abilities for a round.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Seal of the Star Tower (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:401-409",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Star Tower"
+  },
+  "universal:Spellscarred": {
+   "rating": 2,
+   "note": "Spell resistance 11 + level + tier against one spell, costing 1 use only if it stops the spell.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Spellscarred (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:435-443",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mana Well"
+  },
+  "universal:Dampen Magic": {
+   "rating": 2,
+   "note": "Swift action, 1 use: halve the remaining duration of a spell on you.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Dampen Magic (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:73-81",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mana Well"
+  },
+  "universal:Mortal Herald": {
+   "rating": 2,
+   "note": "Cast domain spells of your deity as spell-like abilities for 1 use; commune at 6th tier.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Mortal Herald (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:249-257",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs a Herald trial (Mythic Origins)"
+  },
+  "universal:Longevity": {
+   "rating": 1,
+   "note": "You no longer die of old age, and aging penalties to physical scores go away.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Longevity (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:239-245",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Craft": {
+   "rating": 1,
+   "note": "Double progress on Craft checks, masterwork for its cost alone, and + tier on checks to make magic items.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Mythic Craft (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:281-287",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Beyond Morality": {
+   "rating": 1,
+   "note": "No alignment: join any class whatever its alignment rule, and alignment-based effects treat you as the most favorable alignment. Breaking a class code can still cost class features (GM).",
+   "page": 15,
+   "min_level": 3,
+   "db": "Beyond Morality (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:31-37",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Divine Source": {
+   "rating": 1,
+   "note": "Grant divine spells and two domains to followers, and cast one domain spell of each level up to your tier a day as a spell-like ability.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Divine Source (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:157-163",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Dexterity": {
+   "rating": 1,
+   "note": "Free action, 1 use: +20 on one Dex check or Dex-based skill check.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Display of Dexterity (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:117-123",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Intelligence": {
+   "rating": 1,
+   "note": "Free action, 1 use: +20 on one Int check or Int-based skill check.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Display of Intelligence (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:127-133",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Wisdom": {
+   "rating": 1,
+   "note": "Free action, 1 use: +20 on one Wis check or Wis-based skill check.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Display of Wisdom (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:147-153",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Binding Ritual": {
+   "rating": 1,
+   "note": "Spellcasters add binding, dimensional anchor, the magic circles and the planar bindings to their spells known; anyone can spend 1 use for a magic circle in a calling diagram.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Binding Ritual (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:41-49",
+   "source": "Cohorts and Companions",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Cohorts and Companions"
+  },
+  "universal:Returning Flasks": {
+   "rating": 1,
+   "note": "A thrown splash weapon that misses returns to you; 1 use picks the square a miss lands in.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Returning Flasks (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:391-397",
+   "source": "Alchemy Manual",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Alchemy Manual"
+  },
+  "universal:Splash Back": {
+   "rating": 1,
+   "note": "Splash damage hits creatures giving the target soft cover; 1 use on a splash weapon critical for a direct hit on a second creature.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Splash Back (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:447-453",
+   "source": "Alchemy Manual",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Alchemy Manual"
+  },
+  "universal:Mythic Burn": {
+   "rating": 1,
+   "note": "Spend mythic power to reduce burn one for one, or take 1 burn in place of a use. Needs the burn class feature.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Mythic Burn (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:261-267",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "kineticist"
+  },
+  "universal:Mythic Contact": {
+   "rating": 1,
+   "note": "Outside contact can call a far more powerful contact (legend lore answers) for 1 use, at a high price.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Mythic Contact (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:271-277",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "outside contact"
+  },
+  "universal:Phantom Possession": {
+   "rating": 1,
+   "note": "Full round, 1 use: your phantom controls your body while you project your spirit, incorporeal with fly 60 ft.",
+   "page": 16,
+   "min_level": 6,
+   "db": "Phantom Possession (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:341-347",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "spiritualist"
+  },
+  "universal:Hidden Name 434 Physiology": {
+   "rating": 1,
+   "note": "A permanent alchemist mutation discovery (chameleon, preserve organs, tumor familiar or vestigial arm). Retakes cost mythic power.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Hidden Name 434 Physiology (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:7-15",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Doorway to the Red Star"
+  },
+  "universal:Touched by the Depths": {
+   "rating": 1,
+   "note": "Hold breath; 1 use for a swim speed, water breathing and underwater tremorsense.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Touched by the Depths (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:479-487",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mordant Spire"
+  },
+  "universal:Waters of Contemplation": {
+   "rating": 1,
+   "note": "Turn a potion into a cognatogen for yourself.",
+   "page": 16,
+   "min_level": 3,
+   "db": "Waters of Contemplation (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:523-531",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Doorway to the Red Star"
+  },
+  "universal:Seat of Power": {
+   "rating": 1,
+   "note": "Divine Source tied to one holy site.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Seat of Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:413-421",
+   "source": "Distant Shores",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs a cyclops myth-speaker"
+  },
+  "mythic:Mythic Spell Lore": {
+   "rating": 5,
+   "note": "Learn tier mythic spells (one more each tier) and cast them for 1 use of mythic power. The spellcaster's most important mythic feat.",
+   "page": 17,
+   "db": "Mythic Spell Lore",
+   "ref": "feats/feats-m.md:2828-2840",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mythic%20Spell%20Lore"
+  },
+  "mythic:Mythic Spell Focus": {
+   "rating": 5,
+   "note": "+1 more DC for one school, and 1 use makes the targets roll their saves twice and take the lower. Rated for save-DC casters.",
+   "page": 17,
+   "db": "Mythic Spell Focus",
+   "ref": "feats/feats-s.md:4668-4682",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spell%20Focus"
+  },
+  "mythic:Mythic Power Attack": {
+   "rating": 5,
+   "note": "Power Attack gives +3 damage per step instead of +2, that bonus is doubled on a critical hit before the multiplier, and 1 use removes the attack penalty for a minute. The best damage feat in the game.",
+   "page": 17,
+   "db": "Mythic Power Attack",
+   "ref": "feats/feats-p.md:2150-2162",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Power%20Attack",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Power Attack is removed. Risky Strike is free at BAB +1. If Risky Strike counts as Power Attack for this feat, it is just as strong (Ask Your GM #2).",
+    "page": 27
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Spirited Charge": {
+   "rating": 4,
+   "note": "A mounted charge hit staggers for tier rounds unless the foe makes a Fortitude save. Rated for mounted builds.",
+   "page": 17,
+   "db": "Mythic Spirited Charge",
+   "ref": "feats/feats-s.md:5267-5279",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spirited%20Charge"
+  },
+  "mythic:Mythic Weapon Focus": {
+   "rating": 4,
+   "note": "Doubles your Weapon Focus and Greater Weapon Focus bonuses; swift action, 1 use: + half your tier on attacks that turn.",
+   "page": 17,
+   "db": "Mythic Weapon Focus",
+   "ref": "feats/feats-w.md:449-463",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Focus"
+  },
+  "mythic:Mythic Combat Reflexes": {
+   "rating": 4,
+   "note": "Any number of attacks of opportunity a round; 1 use (swift) lets you hit foes again when they move. Rated for reach lockdown.",
+   "page": 17,
+   "db": "Mythic Combat Reflexes",
+   "ref": "feats/feats-c.md:2192-2204",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Reflexes"
+  },
+  "mythic:Extra Mythic Power": {
+   "rating": 4,
+   "note": "+2 uses of mythic power a day.",
+   "page": 17,
+   "db": "Extra Mythic Power",
+   "ref": "feats/feats-e.md:3447-3457",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Mythic%20Power"
+  },
+  "mythic:Dual Path": {
+   "rating": 4,
+   "note": "Add a second path: its 1st-tier ability (such as the guardian's or trickster's) and its path ability list for every later pick. A champion/guardian is a strong tank.",
+   "page": 17,
+   "db": "Dual Path",
+   "ref": "feats/feats-d.md:4125-4137",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dual%20Path"
+  },
+  "mythic:Mythic Improved Initiative": {
+   "rating": 4,
+   "note": "+ your tier to initiative on top of Improved Initiative, and 1 use to treat your roll as a natural 20. With amazing initiative you act first almost always.",
+   "page": 17,
+   "db": "Mythic Improved Initiative",
+   "ref": "feats/feats-i.md:1191-1203",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Initiative"
+  },
+  "mythic:Mythic Dazzling Display": {
+   "rating": 3,
+   "note": "Use Dazzling Display as a move or swift action at a penalty; 1 use makes foes frightened.",
+   "page": 17,
+   "db": "Mythic Dazzling Display",
+   "ref": "feats/feats-d.md:365-377",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dazzling%20Display"
+  },
+  "mythic:Mythic Intimidating Prowess": {
+   "rating": 3,
+   "note": "+ tier to Intimidate against non-mythic foes.",
+   "page": 17,
+   "db": "Mythic Intimidating Prowess",
+   "ref": "feats/feats-i.md:3164-3176",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Intimidating%20Prowess"
+  },
+  "mythic:Mythic Shatter Defenses": {
+   "rating": 3,
+   "note": "A foe you shatter is flat-footed to everyone, not just you.",
+   "page": 17,
+   "db": "Mythic Shatter Defenses",
+   "ref": "feats/feats-s.md:2152-2164",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shatter%20Defenses"
+  },
+  "mythic:Mythic Persuasive": {
+   "rating": 3,
+   "note": "+2 more on Diplomacy and Intimidate, and 1 use to treat a check as a natural 20. Rated for faces.",
+   "page": 17,
+   "db": "Mythic Persuasive",
+   "ref": "feats/feats-p.md:807-819",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Persuasive"
+  },
+  "mythic:Mythic Skill Focus": {
+   "rating": 3,
+   "note": "Always take 10 or 20 with the chosen skill, even when rushed or threatened. One skill per feat.",
+   "page": 17,
+   "db": "Mythic Skill Focus",
+   "ref": "feats/feats-s.md:3337-3351",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Skill%20Focus"
+  },
+  "mythic:Mythic Ride-By Attack": {
+   "rating": 3,
+   "note": "Keep attacking new targets during a Ride-By Attack, one more per 3 tiers.",
+   "page": 17,
+   "db": "Mythic Ride-By Attack",
+   "ref": "feats/feats-r.md:1653-1665",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Ride-By%20Attack"
+  },
+  "mythic:Mythic Mounted Combat": {
+   "rating": 3,
+   "note": "Negate more hits on your mount, and 1 use to roll Ride for its Reflex save.",
+   "page": 17,
+   "db": "Mythic Mounted Combat",
+   "ref": "feats/feats-m.md:2428-2440",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mounted%20Combat"
+  },
+  "mythic:Mythic Channel Smite": {
+   "rating": 3,
+   "note": "Add your channel dice as a bonus on the Channel Smite attack, and 1 use to release the channel around the target if you miss.",
+   "page": 17,
+   "db": "Mythic Channel Smite",
+   "ref": "feats/feats-c.md:1026-1038",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Channel%20Smite"
+  },
+  "mythic:Mythic Selective Channeling": {
+   "rating": 3,
+   "note": "Channel heals or harms 2 more points for each target excluded, and 1 use excludes more.",
+   "page": 17,
+   "db": "Mythic Selective Channeling",
+   "ref": "feats/feats-s.md:1180-1190",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Selective%20Channeling"
+  },
+  "mythic:Mythic Shield Focus": {
+   "rating": 3,
+   "note": "Shield and its enhancement bonus apply to touch AC; 1 use adds them to a Fort or Reflex save. Rated for shield users.",
+   "page": 17,
+   "db": "Mythic Shield Focus",
+   "ref": "feats/feats-s.md:2256-2268",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shield%20Focus",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "EitR changes Shield Focus itself. The mythic feat still adds the shield to touch AC.",
+    "page": 27
+   }
+  },
+  "mythic:Extra Path Ability": {
+   "rating": 3,
+   "note": "One more path ability (needs 3rd tier).",
+   "page": 17,
+   "min_level": 3,
+   "db": "Extra Path Ability",
+   "ref": "feats/feats-e.md:3488-3500",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Path%20Ability"
+  },
+  "mythic:Mythic Paragon": {
+   "rating": 3,
+   "note": "Your tier counts as 2 higher for the strength of mythic abilities, feats and spells (not for access, power or surge dice).",
+   "page": 18,
+   "db": "Mythic Paragon",
+   "ref": "feats/feats-m.md:2817-2827",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mythic%20Paragon"
+  },
+  "mythic:Lucky Surge": {
+   "rating": 3,
+   "note": "Roll surge dice twice, take the higher. Needs Potent Surge and 3rd tier.",
+   "page": 18,
+   "min_level": 3,
+   "db": "Lucky Surge",
+   "ref": "feats/feats-l.md:1376-1388",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lucky%20Surge"
+  },
+  "mythic:Mythic Toughness": {
+   "rating": 3,
+   "note": "Toughness gives twice its hit points, and below 0 hit points you have DR 10/epic.",
+   "page": 18,
+   "db": "Mythic Toughness",
+   "ref": "feats/feats-t.md:1675-1687",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Toughness"
+  },
+  "mythic:Mythic Iron Will": {
+   "rating": 3,
+   "note": "Roll Will saves twice against non-mythic spells and abilities. Covers a martial character's weakest save.",
+   "page": 18,
+   "db": "Mythic Iron Will",
+   "ref": "feats/feats-i.md:3318-3330",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Iron%20Will"
+  },
+  "mythic:Mythic Dodge": {
+   "rating": 3,
+   "note": "+1 more dodge AC, and immediate action, 1 use: +10 dodge AC against one attack.",
+   "page": 18,
+   "db": "Mythic Dodge",
+   "ref": "feats/feats-d.md:3189-3201",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dodge",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "EitR's Dodge also covers Mobility. The mythic feat works the same.",
+    "page": 27
+   }
+  },
+  "mythic:Legendary Teamwork": {
+   "rating": 2,
+   "note": "Fixed numeric bonuses from your teamwork feats rise by 1. Needs any two teamwork feats.",
+   "page": 18,
+   "db": "Legendary Teamwork",
+   "ref": "feats/feats-l.md:467-479",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Legendary%20Teamwork"
+  },
+  "mythic:Potent Surge": {
+   "rating": 2,
+   "note": "+1 to every surge. Mostly a step to Lucky Surge.",
+   "page": 18,
+   "db": "Potent Surge",
+   "ref": "feats/feats-p.md:2102-2112",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Potent%20Surge"
+  },
+  "mythic:Maximize Surge": {
+   "rating": 2,
+   "note": "Once a day, 2 uses to treat a surge die as its maximum (needs 6th tier).",
+   "page": 18,
+   "min_level": 6,
+   "db": "Maximize Surge",
+   "ref": "feats/feats-m.md:1123-1137",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Maximize%20Surge"
+  },
+  "mythic:Mythic Great Fortitude": {
+   "rating": 2,
+   "note": "Roll Fortitude saves twice against non-mythic spells and abilities.",
+   "page": 18,
+   "db": "Mythic Great Fortitude",
+   "ref": "feats/feats-g.md:1086-1098",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Great%20Fortitude"
+  },
+  "mythic:Mythic Lightning Reflexes": {
+   "rating": 2,
+   "note": "Roll Reflex saves twice against non-mythic spells and abilities.",
+   "page": 18,
+   "db": "Mythic Lightning Reflexes",
+   "ref": "feats/feats-l.md:819-831",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lightning%20Reflexes"
+  },
+  "class:Bard": {
+   "rating": 5,
+   "note": "Named by the path. Lightning Performance, Inspired Defense, Inspire Minions and Mythic Fascination were written for bards.",
+   "page": 19,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "class:Cavalier": {
+   "rating": 5,
+   "note": "Named by the path. Clarion Call spreads challenge to the party; Mounted Marshal and Glorious Charge; teamwork feats.",
+   "page": 19,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "class:Skald": {
+   "rating": 5,
+   "note": "Raging song plus Lightning Performance, Inspired Defense and Inspire Minions.",
+   "page": 19,
+   "db": "Skald",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Skald"
+  },
+  "class:Paladin": {
+   "rating": 4,
+   "note": "Named by the path. Clarion Call with smite, Smiting Aura, Master of Mercy and Shout of Defiance.",
+   "page": 19,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  },
+  "class:Inquisitor": {
+   "rating": 4,
+   "note": "Named by the path. Bonus teamwork feats pair with Tactical Genius.",
+   "page": 19,
+   "db": "Inquisitor",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Inquisitor"
+  },
+  "class:Cleric": {
+   "rating": 4,
+   "note": "Named by the path. Shout of Defiance with channel energy, and good Cha for social abilities.",
+   "page": 19,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "class:Medium": {
+   "rating": 4,
+   "note": "Spirit Influence and Unfettered Spirit were written for mediums.",
+   "page": 19,
+   "db": "Medium",
+   "source": "OA",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Medium"
+  },
+  "class:Ranger": {
+   "rating": 3,
+   "note": "Mythic Bond and Granted Stride fit a ranger who shares bonuses with the party.",
+   "page": 19,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  },
+  "class:Hunter": {
+   "rating": 3,
+   "note": "Teamwork feats with the companion; Tactical Genius fits.",
+   "page": 19,
+   "db": "Hunter",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Hunter"
+  },
+  "class:Mesmerist": {
+   "rating": 3,
+   "note": "A Cha-based face whose tricks help allies; Persuasive Countenance and the social abilities.",
+   "page": 19,
+   "db": "Mesmerist",
+   "source": "OA",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Mesmerist"
+  },
+  "class:Fighter": {
+   "rating": 3,
+   "note": "Pairs with Decisive Strike-style allies; a fighter usually prefers champion.",
+   "page": 19,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "class:Wizard": {
+   "rating": 2,
+   "note": "A caster gains more from archmage, but a marshal wizard can still hand out orders.",
+   "page": 19,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: The War Bard",
+   "level": 20,
+   "summary_only": true,
+   "page": 20,
+   "classes": [
+    [
+     "Bard",
+     20
+    ],
+    [
+     "Marshal",
+     10
+    ]
+   ],
+   "summary": "A bard who starts inspire courage as a free action, turns it into a bonus on every save, and gives the whole party a free attack each turn."
+  },
+  {
+   "name": "Build path 2: The Warlord",
+   "level": 20,
+   "summary_only": true,
+   "page": 21,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ],
+    [
+     "Marshal",
+     10
+    ]
+   ],
+   "summary": "A cavalier whose challenge spreads to the whole party, whose best ally strikes again every round, and who leads a charge of everyone at once."
+  },
+  {
+   "name": "Build path 3: The Holy Banner",
+   "level": 20,
+   "summary_only": true,
+   "page": 21,
+   "classes": [
+    [
+     "Paladin",
+     20
+    ],
+    [
+     "Marshal",
+     10
+    ]
+   ],
+   "summary": "A paladin whose smite passes to the whole party, whose aura keeps allies standing at 0 hit points, and whose shout heals the battlefield."
+  },
+  {
+   "name": "Build path 4: The Mastermind",
+   "level": 20,
+   "summary_only": true,
+   "page": 22,
+   "classes": [
+    [
+     "Inquisitor",
+     20
+    ],
+    [
+     "Marshal",
+     10
+    ]
+   ],
+   "summary": "An inquisitor whose allies share teamwork feats and gain sneak attack against the chosen foe, then strike it again with every critical hit."
+  },
+  {
+   "name": "Build path 5: The Surge Captain",
+   "level": 20,
+   "summary_only": true,
+   "page": 22,
+   "classes": [
+    [
+     "Skald",
+     20
+    ],
+    [
+     "Marshal",
+     10
+    ]
+   ],
+   "summary": "A skald with a deep pool of free surges, which it hands to allies who miss or fail a save, while the raging song carries the front line."
+  },
+  {
+   "name": "Build path 6: The Silver Tongue",
+   "level": 20,
+   "summary_only": true,
+   "page": 23,
+   "classes": [
+    [
+     "Mesmerist",
+     20
+    ],
+    [
+     "Marshal",
+     10
+    ]
+   ],
+   "summary": "A mesmerist who walks into a room and changes everyone's mind, sways crowds, and demoralizes every foe with a word."
+  },
+  {
+   "name": "Build path 7: The Lord of Hosts",
+   "level": 20,
+   "summary_only": true,
+   "page": 23,
+   "classes": [
+    [
+     "Cleric",
+     20
+    ],
+    [
+     "Marshal",
+     10
+    ]
+   ],
+   "summary": "A cleric with a loyal cohort and followers, whose minions fight far above their level and whose speeches send armies into battle."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "The War Bard",
+   "rating": 5,
+   "pitch": "A bard who starts inspire courage as a free action, turns it into a bonus on every save, and gives the whole party a free attack each turn.",
+   "online": "Tier 1 (Rally and Lightning Performance); peaks at tier 6 with Inspiring Assault.",
+   "round": "Start inspire courage as a swift action (Lightning Performance), then cast. In the hard fight, Inspiring Assault gives every ally a free attack or move each turn while you keep damaging something.",
+   "tags": [
+    "buffer",
+    "default"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Bard."
+    },
+    {
+     "what": "Race",
+     "text": "Human or half-elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 10, Wis 10, Cha 18."
+    },
+    {
+     "what": "Order",
+     "text": "Rally."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Cha at tiers 2, 4, 6 and 10; Con at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Lingering Performance, Spell Focus, Extra Performance."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Lightning Performance; Extra Mythic Power"
+    },
+    {
+     "lvl": 2,
+     "text": "Inspired Defense; +2 Cha"
+    },
+    {
+     "lvl": 3,
+     "text": "Words of Hope; Mythic Spell Lore"
+    },
+    {
+     "lvl": 4,
+     "text": "Confidence; +2 Cha"
+    },
+    {
+     "lvl": 5,
+     "text": "Flexible Confidence; Mythic Spell Focus"
+    },
+    {
+     "lvl": 6,
+     "text": "Inspiring Assault; +2 Cha"
+    },
+    {
+     "lvl": 7,
+     "text": "Words of Valor; Potent Surge"
+    },
+    {
+     "lvl": 8,
+     "text": "Inspire Minions; +2 Con"
+    },
+    {
+     "lvl": 9,
+     "text": "Aura of Perseverance; Mythic Paragon"
+    },
+    {
+     "lvl": 10,
+     "text": "Visionary commander; Telepathic Mindlink; +2 Cha"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": ""
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Inspiring Assault ends if you don't damage a foe: keep a damaging cantrip or attack ready.",
+    "Your swift action is busy: plan which ability uses it each round."
+   ],
+   "eitr": null,
+   "ask_your_gm": [],
+   "page": 20,
+   "classes": [
+    [
+     "Bard",
+     20
+    ],
+    [
+     "Marshal",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "name": "The Warlord",
+   "rating": 5,
+   "pitch": "A cavalier whose challenge spreads to the whole party, whose best ally strikes again every round, and who leads a charge of everyone at once.",
+   "online": "Tier 1 (Decisive Strike and Clarion Call); peaks at tier 6 with Inspiring Assault.",
+   "round": "Challenge the boss and Clarion Call so that every ally shares the bonus. Each round, Decisive Strike gives your hardest hitter an extra attack through its DR. Open fights with Glorious Charge.",
+   "tags": [
+    "action",
+    "melee"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Cavalier (order of the dragon or lion)."
+    },
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 17, Dex 12, Con 14, Int 10, Wis 10, Cha 14."
+    },
+    {
+     "what": "Order",
+     "text": "Decisive Strike."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Str at tiers 2, 6 and 10; Cha at 4 and 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Power Attack, Mounted Combat, Spirited Charge, Outflank."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Clarion Call; Mythic Power Attack"
+    },
+    {
+     "lvl": 2,
+     "text": "Tactical Genius; +2 Str"
+    },
+    {
+     "lvl": 3,
+     "text": "Glorious Charge; Mythic Spirited Charge"
+    },
+    {
+     "lvl": 4,
+     "text": "Mounted Marshal; +2 Cha"
+    },
+    {
+     "lvl": 5,
+     "text": "Confidence; Legendary Teamwork"
+    },
+    {
+     "lvl": 6,
+     "text": "Inspiring Assault; +2 Str"
+    },
+    {
+     "lvl": 7,
+     "text": "Flexible Confidence; Extra Mythic Power"
+    },
+    {
+     "lvl": 8,
+     "text": "Aura of Perseverance; +2 Cha"
+    },
+    {
+     "lvl": 9,
+     "text": "Fight On; Mythic Mounted Combat"
+    },
+    {
+     "lvl": 10,
+     "text": "Visionary commander; Additional Order; +2 Str"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Giant Strength",
+     "why": ""
+    },
+    {
+     "item": "a mount with barding",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Mounted play needs open terrain; Glorious Charge and Clarion Call still work on foot.",
+    "Power Attack changes under EitR (Ask Your GM #2)."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    2
+   ],
+   "page": 21,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ],
+    [
+     "Marshal",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "name": "The Holy Banner",
+   "rating": 4,
+   "pitch": "A paladin whose smite passes to the whole party, whose aura keeps allies standing at 0 hit points, and whose shout heals the battlefield.",
+   "online": "Tier 1 (Rally and Clarion Call); peaks at tier 6 with Beacon of Hope.",
+   "round": "Smite and Clarion Call: every ally gains the smite's bonuses against the evil foe. Aura of Perseverance keeps the party fighting, and Shout of Defiance heals everyone within 100 ft.",
+   "tags": [
+    "lifesaver",
+    "paladin"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Paladin."
+    },
+    {
+     "what": "Race",
+     "text": "Human or aasimar."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16, Dex 12, Con 14, Int 8, Wis 10, Cha 16."
+    },
+    {
+     "what": "Order",
+     "text": "Rally."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Cha at tiers 2, 6 and 10; Str at 4 and 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Power Attack, Extra Lay On Hands, Weapon Focus, Channel Smite, Toughness."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Clarion Call; Mythic Weapon Focus"
+    },
+    {
+     "lvl": 2,
+     "text": "Smiting Aura; +2 Cha"
+    },
+    {
+     "lvl": 3,
+     "text": "Aura of Perseverance; Mythic Channel Smite"
+    },
+    {
+     "lvl": 4,
+     "text": "Shout of Defiance; +2 Str"
+    },
+    {
+     "lvl": 5,
+     "text": "Master of Mercy; Extra Mythic Power"
+    },
+    {
+     "lvl": 6,
+     "text": "Beacon of Hope; +2 Cha"
+    },
+    {
+     "lvl": 7,
+     "text": "Fight On; Mythic Power Attack"
+    },
+    {
+     "lvl": 8,
+     "text": "Words of Hope; +2 Str"
+    },
+    {
+     "lvl": 9,
+     "text": "Words of Valor; Mythic Toughness"
+    },
+    {
+     "lvl": 10,
+     "text": "Visionary commander; Fearless; +2 Cha"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Giant Strength",
+     "why": ""
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Smite needs an evil foe: against others, rely on Rally and the auras."
+   ],
+   "eitr": null,
+   "ask_your_gm": [],
+   "page": 21,
+   "classes": [
+    [
+     "Paladin",
+     20
+    ],
+    [
+     "Marshal",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "name": "The Mastermind",
+   "rating": 5,
+   "pitch": "An inquisitor whose allies share teamwork feats and gain sneak attack against the chosen foe, then strike it again with every critical hit.",
+   "online": "Tier 1 (Decisive Strike and Deadly Guidance); peaks at tier 3 with Concentrated Barrage.",
+   "round": "Mark the target with Deadly Guidance: allies who flank it deal +1d6 or more sneak attack. Decisive Strike gives the rogue an extra attack; Concentrated Barrage sends two more.",
+   "tags": [
+    "tactician",
+    "flanking"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Inquisitor."
+    },
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16, Dex 14, Con 14, Int 10, Wis 15, Cha 8."
+    },
+    {
+     "what": "Order",
+     "text": "Decisive Strike."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Str at tiers 2, 6 and 10; Wis at 4 and 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Outflank, Precise Strike, Power Attack, Weapon Focus, Toughness."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Deadly Guidance; Legendary Teamwork"
+    },
+    {
+     "lvl": 2,
+     "text": "Tactical Genius; +2 Str"
+    },
+    {
+     "lvl": 3,
+     "text": "Concentrated Barrage; Mythic Weapon Focus"
+    },
+    {
+     "lvl": 4,
+     "text": "Deadly Guidance again; +2 Wis"
+    },
+    {
+     "lvl": 5,
+     "text": "Distracting Assailant; Extra Mythic Power"
+    },
+    {
+     "lvl": 6,
+     "text": "Inspiring Assault; +2 Str"
+    },
+    {
+     "lvl": 7,
+     "text": "Directed Assault; Mythic Power Attack"
+    },
+    {
+     "lvl": 8,
+     "text": "Shatter Resilience; +2 Wis"
+    },
+    {
+     "lvl": 9,
+     "text": "Deadly Guidance again; Mythic Toughness"
+    },
+    {
+     "lvl": 10,
+     "text": "Visionary commander; Tactical Genius again; +2 Str"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Giant Strength",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Sneak attack needs flanks or denied Dex: plan positions.",
+    "Teamwork feats and Power Attack change under EitR (Ask Your GM #2)."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    2
+   ],
+   "page": 22,
+   "classes": [
+    [
+     "Inquisitor",
+     20
+    ],
+    [
+     "Marshal",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "name": "The Surge Captain",
+   "rating": 4,
+   "pitch": "A skald with a deep pool of free surges, which it hands to allies who miss or fail a save, while the raging song carries the front line.",
+   "online": "Tier 1 (Rally and Lightning Performance); peaks at tier 6 with Surge of Inspiration.",
+   "round": "Start raging song as a swift action. When an ally misses the big attack or fails the big save, Surge of Inspiration adds your surge die to it.",
+   "tags": [
+    "surge",
+    "support"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Skald."
+    },
+    {
+     "what": "Race",
+     "text": "Human or half-orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16, Dex 10, Con 14, Int 10, Wis 10, Cha 16."
+    },
+    {
+     "what": "Order",
+     "text": "Rally."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Cha at tiers 2, 6 and 10; Str at 4 and 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Power Attack, Lingering Performance, Extra Performance."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Lightning Performance; Potent Surge"
+    },
+    {
+     "lvl": 2,
+     "text": "Greater Surge; +2 Cha"
+    },
+    {
+     "lvl": 3,
+     "text": "Confidence; Lucky Surge"
+    },
+    {
+     "lvl": 4,
+     "text": "Flexible Confidence; +2 Str"
+    },
+    {
+     "lvl": 5,
+     "text": "Confidence again; Extra Mythic Power"
+    },
+    {
+     "lvl": 6,
+     "text": "Surge of Inspiration; +2 Cha"
+    },
+    {
+     "lvl": 7,
+     "text": "Lend Power; Mythic Power Attack"
+    },
+    {
+     "lvl": 8,
+     "text": "Focus; +2 Str"
+    },
+    {
+     "lvl": 9,
+     "text": "Confidence again; Maximize Surge"
+    },
+    {
+     "lvl": 10,
+     "text": "Visionary commander; Inspiring Assault; +2 Cha"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": ""
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Focus and Lend Power need mythic allies: in a party of one mythic hero, take Rise Up.",
+    "Power Attack changes under EitR (Ask Your GM #2)."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    2
+   ],
+   "page": 22,
+   "classes": [
+    [
+     "Skald",
+     20
+    ],
+    [
+     "Marshal",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "name": "The Silver Tongue",
+   "rating": 3,
+   "pitch": "A mesmerist who walks into a room and changes everyone's mind, sways crowds, and demoralizes every foe with a word.",
+   "online": "Tier 1 (Advance and Persuasive Countenance); peaks at tier 6 with Fast Friends and Castigate.",
+   "round": "Out of combat, start friendlier and finish helpful. In combat, demoralize everything within 30 ft. with Menacing Presence or Castigate, and Advance the party into position.",
+   "tags": [
+    "face",
+    "social"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Mesmerist."
+    },
+    {
+     "what": "Race",
+     "text": "Human or half-elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 12, Wis 12, Cha 17."
+    },
+    {
+     "what": "Order",
+     "text": "Advance."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Cha at tiers 2, 4, 6 and 10; Con at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Persuasive, Dazzling Display, Skill Focus (Diplomacy), Intimidating Prowess."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Persuasive Countenance; Mythic Persuasive"
+    },
+    {
+     "lvl": 2,
+     "text": "Menacing Presence; +2 Cha"
+    },
+    {
+     "lvl": 3,
+     "text": "Demagogue; Mythic Dazzling Display"
+    },
+    {
+     "lvl": 4,
+     "text": "Assured Skill; +2 Cha"
+    },
+    {
+     "lvl": 5,
+     "text": "Mob Ruler; Extra Mythic Power"
+    },
+    {
+     "lvl": 6,
+     "text": "Fast Friends; +2 Cha"
+    },
+    {
+     "lvl": 7,
+     "text": "Castigate; Mythic Skill Focus"
+    },
+    {
+     "lvl": 8,
+     "text": "Commanding Entrance; +2 Con"
+    },
+    {
+     "lvl": 9,
+     "text": "Unswerving Loyalty; Mythic Intimidating Prowess"
+    },
+    {
+     "lvl": 10,
+     "text": "Visionary commander; Mythic Presence; +2 Cha"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Social abilities shine only in intrigue campaigns: check the campaign style.",
+    "Combat support is thin: keep mesmerist tricks for allies."
+   ],
+   "eitr": null,
+   "ask_your_gm": [],
+   "page": 23,
+   "classes": [
+    [
+     "Mesmerist",
+     20
+    ],
+    [
+     "Marshal",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "name": "The Lord of Hosts",
+   "rating": 4,
+   "pitch": "A cleric with a loyal cohort and followers, whose minions fight far above their level and whose speeches send armies into battle.",
+   "online": "Tier 1 (Advance and Loyalty); peaks at tier 6.",
+   "round": "Buff the party and your cohort; Inspire Minions adds +2 to every bonus for low-level followers. Rise Up gives non-mythic allies a surge each.",
+   "tags": [
+    "leadership",
+    "army"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Cleric."
+    },
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 10, Con 14, Int 10, Wis 16, Cha 16."
+    },
+    {
+     "what": "Order",
+     "text": "Advance."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Wis at tiers 2, 6 and 10; Cha at 4 and 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Selective Channeling, Leadership (from Loyalty), Spell Focus."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Loyalty; Mythic Selective Channeling"
+    },
+    {
+     "lvl": 2,
+     "text": "Inspire Minions; +2 Wis"
+    },
+    {
+     "lvl": 3,
+     "text": "Shout of Defiance; Mythic Spell Lore"
+    },
+    {
+     "lvl": 4,
+     "text": "Rise Up; +2 Cha"
+    },
+    {
+     "lvl": 5,
+     "text": "Inspiring Surge; Extra Mythic Power"
+    },
+    {
+     "lvl": 6,
+     "text": "Beacon of Hope; +2 Wis"
+    },
+    {
+     "lvl": 7,
+     "text": "Inspiring Surge again; Mythic Spell Focus"
+    },
+    {
+     "lvl": 8,
+     "text": "Resurging Words; +2 Cha"
+    },
+    {
+     "lvl": 9,
+     "text": "Inspiring Surge again; Mythic Paragon"
+    },
+    {
+     "lvl": 10,
+     "text": "Visionary commander; Mythic Spellcasting; +2 Wis"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Mental Prowess",
+     "why": "Wis and Cha"
+    }
+   ],
+   "weak_points": [
+    "Leadership is often banned or limited: check first.",
+    "Inspire Minions helps only creatures 4 or more Hit Dice below you."
+   ],
+   "eitr": null,
+   "ask_your_gm": [],
+   "page": 23,
+   "classes": [
+    [
+     "Cleric",
+     20
+    ],
+    [
+     "Marshal",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Mythic in your campaign",
+   "text": "Mythic is an optional rules layer. The GM decides when you ascend, your source of power, how many trials each tier takes and whether every PC is mythic. The rules suggest a pace that keeps your tier at about half your level. Settle all four before you plan past 1st tier.",
+   "entries": [],
+   "page": 28
+  },
+  {
+   "n": 2,
+   "title": "Mythic feats when EitR removes the base feat",
+   "text": "The Elephant in the Room removes or merges several feats that mythic feats build on (Power Attack, Deadly Aim, Weapon Finesse, the Improved maneuver feats, Improved Unarmed Strike and others). EitR never mentions mythic. Agree how each mythic feat is reached: the usual ruling is that the replacement (for example Risky Strike for Power Attack) counts as the base feat.",
+   "entries": [
+    "Mythic Power Attack",
+    "The Warlord",
+    "The Mastermind",
+    "The Surge Captain"
+   ],
+   "page": 28
+  },
+  {
+   "n": 3,
+   "title": "Force of will: 6th or 7th tier",
+   "text": "Table 1-1 lists force of will at 6th tier, but the ability's own text says 7th tier. Agree which one your table uses.",
+   "entries": [],
+   "page": 28
+  },
+  {
+   "n": 4,
+   "title": "Place-bound and source-bound path abilities",
+   "text": "Some path abilities need a Mythic Realms location (Cenotaph, Doorway to the Red Star, Mana Well, Mordant Spire, Star Tower), a Herald trial (Mythic Origins), power from a cyclops myth-speaker (Distant Shores), a godling parent or the Hidden Ascension Stone. Only take them if your campaign gives you that source.",
+   "entries": [
+    "Corner of the Eyes",
+    "Telepathic Mindlink",
+    "Voice of the Spire",
+    "Defy Death",
+    "As Foretold",
+    "Seal of the Star Tower",
+    "Spellscarred",
+    "Dampen Magic",
+    "Mortal Herald",
+    "Hidden Name 434 Physiology",
+    "Touched by the Depths",
+    "Waters of Contemplation",
+    "Seat of Power"
+   ],
+   "page": 28
+  },
+  {
+   "n": 5,
+   "title": "Legendary items",
+   "text": "The GM decides the trial that bonds you to a legendary item, and can change the rolls an item's legendary surge applies to. Agree the item and its first abilities when you take the path ability.",
+   "entries": [],
+   "page": 28
+  },
+  {
+   "n": 6,
+   "title": "Experience and wealth for mythic characters",
+   "text": "Mythic characters face higher adjusted CRs, so the rules suggest the medium or slow XP and treasure track. Your level-to-tier ratio, and so the Build Path tables, depend on that choice.",
+   "entries": [],
+   "page": 28
+  },
+  {
+   "n": 7,
+   "title": "When mythic power comes back",
+   "text": "The rules say you can spend your mythic power \"each day\" and that it refreshes completely each day, but not at what moment. Agree one: at dawn, or after your 8 hours of rest (when spellcasters prepare). Recuperation and other mid-day rests never restore it.",
+   "entries": [],
+   "page": 28
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 27,
+  "depends_page": 27,
+  "depends_on_eitr": {
+   "Mythic Power Attack": "Rating 5 under The Elephant in the Room: Power Attack is removed. Risky Strike is free at BAB +1. If Risky Strike counts as Power Attack for this feat, it is just as strong (Ask Your GM #2).",
+   "Mythic Shield Focus": "Rating 3 under The Elephant in the Room: EitR changes Shield Focus itself. The mythic feat still adds the shield to touch AC.",
+   "Mythic Dodge": "Rating 3 under The Elephant in the Room: EitR's Dodge also covers Mobility. The mythic feat works the same."
+  },
+  "dependent_keys": [
+   "mythic:Mythic Power Attack",
+   "mythic:Mythic Shield Focus",
+   "mythic:Mythic Dodge"
+  ],
+  "dependent": [
+   "mythic:Mythic Power Attack",
+   "mythic:Mythic Shield Focus",
+   "mythic:Mythic Dodge"
+  ],
+  "not_dependent": [
+   "The mythic rules, tiers and base mythic abilities",
+   "The Marshal's order and every path ability",
+   "Universal path abilities",
+   "Mythic feats whose base feat EitR keeps unchanged",
+   "Base class ratings"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 27,
+  "depends_page": 27,
+  "depends_on_eitr": {
+   "Mythic Power Attack": "Rating 5 under The Elephant in the Room: Power Attack is removed. Risky Strike is free at BAB +1. If Risky Strike counts as Power Attack for this feat, it is just as strong (Ask Your GM #2).",
+   "Mythic Shield Focus": "Rating 3 under The Elephant in the Room: EitR changes Shield Focus itself. The mythic feat still adds the shield to touch AC.",
+   "Mythic Dodge": "Rating 3 under The Elephant in the Room: EitR's Dodge also covers Mobility. The mythic feat works the same."
+  },
+  "dependent_keys": [
+   "mythic:Mythic Power Attack",
+   "mythic:Mythic Shield Focus",
+   "mythic:Mythic Dodge"
+  ],
+  "dependent": [
+   "mythic:Mythic Power Attack",
+   "mythic:Mythic Shield Focus",
+   "mythic:Mythic Dodge"
+  ],
+  "not_dependent": [
+   "The mythic rules, tiers and base mythic abilities",
+   "The Marshal's order and every path ability",
+   "Universal path abilities",
+   "Mythic feats whose base feat EitR keeps unchanged",
+   "Base class ratings"
+  ]
+ },
+ "meta": {
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/mythic_marshal/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "MathFinder 1e Mythic Marshal Guide v1.1.pdf (v1.2: the War Bard and Lord of Hosts no longer take the Extra Mythic Power feat twice; the Flexible Confidence FAQ says the order is a GM call; five shared mythic feat notes corrected)",
+  "lvl_label": "min_level and build path levels count tiers, not class levels"
+ }
+}

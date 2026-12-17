@@ -1,0 +1,366 @@
+{
+ "guide": "MathFinder 1e Exalted Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Exalted Guide (MF1)",
+ "classes": [
+  "Exalted"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Divine Boon": {
+   "rating": 4,
+   "note": "Your god's three Deific Obedience boons at 3rd, 6th and 9th; spell-like abilities use your character level. These are the exalted boons, which Deific Obedience gives by default.",
+   "page": 2,
+   "db": "Divine Boon",
+   "ref": "classes/prestige.md:3038-3115",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Exalted"
+  },
+  "feature:Expanded Portfolio": {
+   "rating": 4,
+   "note": "At 5th, access to another of your god's domains, with your exalted level as your cleric level, and each of its domain spells once a day as a spell-like ability if you can cast divine spells of that level.",
+   "page": 2,
+   "db": "Expanded Portfolio (Su)",
+   "ref": "classes/prestige.md:3038-3115",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Exalted"
+  },
+  "feature:Perform Miracle": {
+   "rating": 4,
+   "note": "At 10th, once a day: duplicate a cleric spell of 6th level or lower or another spell of 5th or lower (DCs as a 7th-level spell), undo effects that need miracle, or for 10,000 gp ask your god for more.",
+   "page": 2,
+   "db": "Perform Miracle (Su)",
+   "ref": "classes/prestige.md:3038-3115",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Exalted"
+  },
+  "feature:Aspect of Divinity": {
+   "rating": 3,
+   "note": "At 7th, a physical sign of your faith and a permanent protection from chaos, evil, good or law (one opposed to you) at your character level.",
+   "page": 2,
+   "db": "Aspect of Divinity (Su)",
+   "ref": "classes/prestige.md:3038-3115",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Exalted"
+  },
+  "feature:Vitality": {
+   "rating": 2,
+   "note": "At 2nd, +2 sacred or profane bonus on Fortitude saves and on Constitution checks to stabilize.",
+   "page": 2,
+   "db": "Vitality (Su)",
+   "ref": "classes/prestige.md:3038-3115",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Exalted"
+  },
+  "feature:Ardent Vision": {
+   "rating": 1,
+   "note": "At 8th, detect chaos, evil, good or law (one opposed to you) at will.",
+   "page": 2,
+   "db": "Ardent Vision (Sp)",
+   "ref": "classes/prestige.md:3038-3115",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Exalted"
+  },
+  "feature:Religious Speaker": {
+   "rating": 1,
+   "note": "At 4th, +2 on Bluff, Diplomacy and Perform (oratory) while your divine brand shows.",
+   "page": 2,
+   "db": "Religious Speaker (Ex)",
+   "ref": "classes/prestige.md:3038-3115",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Exalted"
+  },
+  "feature:Scholar": {
+   "rating": 1,
+   "note": "At 1st, one Knowledge skill becomes a class skill.",
+   "page": 2,
+   "db": "Scholar (Ex)",
+   "ref": "classes/prestige.md:3038-3115",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Exalted"
+  },
+  "feature:Divine Brand": {
+   "rating": 1,
+   "note": "At 1st, a mark of your god that works as a silver holy (or unholy) symbol.",
+   "page": 2,
+   "db": "Divine Brand (Su)",
+   "ref": "classes/prestige.md:3038-3115",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Exalted"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "Enters at 6th; spells keep coming and the third domain from expanded portfolio fits. Channel energy and domain powers stall.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Oracle": {
+   "rating": 4,
+   "note": "Enters at 7th; spells known keep coming; revelations stall.",
+   "page": 2,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  },
+  "feeder:Inquisitor": {
+   "rating": 3,
+   "note": "Enters at 8th; judgments and bane stall, so less for a front-liner.",
+   "page": 2,
+   "db": "Inquisitor",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Inquisitor"
+  },
+  "feeder:Warpriest": {
+   "rating": 2,
+   "note": "Enters at 8th; blessings, sacred weapon and bonus feats stall.",
+   "page": 2,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Chosen of the god",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Exalted",
+     10
+    ]
+   ],
+   "summary": "A human cleric 5 who enters at 6th, keeps every caster level, and gains the god's boons at 8th, 11th and 14th."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Chosen of the god",
+   "rating": 4,
+   "pitch": "A human cleric 5 who enters at 6th, keeps every caster level, and gains the god's boons at 8th, 11th and 14th.",
+   "online": "Online at 6th; first boon at 8th; third domain at 10th; second boon at 11th; protection aura at 12th; third boon at 14th; miracle at 15th.",
+   "round": "Cast your best spell; use the third domain's spell-like abilities as free extra casts.",
+   "tags": [
+    "casting",
+    "boons"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 13, Con 14, Int 12, Wis 18 (16 + 2), Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Cleric 5, Exalted 10, cleric 5."
+    },
+    {
+     "what": "Faith",
+     "text": "A god whose boons and domains suit you; agree it with your GM."
+    }
+   ],
+   "multiclass": "Cleric to 5, all ten exalted levels, then cleric.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Cleric 1: Skill Focus (Knowledge (religion)), Improved Initiative (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Cleric 3: Deific Obedience."
+    },
+    {
+     "lvl": 5,
+     "text": "Cleric 5: Extend Spell. 5 ranks each in Diplomacy and Knowledge (religion)."
+    },
+    {
+     "lvl": 6,
+     "text": "Exalted 1: divine brand, scholar (Knowledge (local))."
+    },
+    {
+     "lvl": 7,
+     "text": "Exalted 2: Quicken Spell. Vitality."
+    },
+    {
+     "lvl": 8,
+     "text": "Exalted 3: divine boon 1."
+    },
+    {
+     "lvl": 9,
+     "text": "Exalted 4: Spell Penetration. Religious speaker."
+    },
+    {
+     "lvl": 10,
+     "text": "Exalted 5: expanded portfolio (a third domain from your god)."
+    },
+    {
+     "lvl": 11,
+     "text": "Exalted 6: Greater Spell Penetration. Divine boon 2."
+    },
+    {
+     "lvl": 12,
+     "text": "Exalted 7: aspect of divinity."
+    },
+    {
+     "lvl": 13,
+     "text": "Exalted 8: Persistent Spell. Ardent vision."
+    },
+    {
+     "lvl": 14,
+     "text": "Exalted 9: divine boon 3."
+    },
+    {
+     "lvl": 15,
+     "text": "Exalted 10: Heighten Spell. Perform miracle."
+    },
+    {
+     "lvl": 17,
+     "text": "Cleric 7: Maximize Spell."
+    },
+    {
+     "lvl": 19,
+     "text": "Cleric 9: Toughness."
+    },
+    {
+     "lvl": 20,
+     "text": "Cleric 10: caster level 20; 9th-level divine spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of inspired wisdom",
+     "why": "Spells and DCs."
+    },
+    {
+     "item": "Metamagic rod of extend",
+     "why": "Longer buffs without higher slots."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Channel energy and your first two domains' powers stay at 5th-level strength until 16th.",
+    "The third domain's powers use only your exalted level.",
+    "Skill Focus (Knowledge (religion)) is a feat spent only for entry."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Exalted",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Your god, alignment, domains and boons",
+   "text": "Entry needs exactly your god's alignment, and the boons, obedience and domains come from your god's entry. Agree them with your GM from your campaign's sources; this guide does not list them.",
+   "entries": [
+    "Chosen of the god"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Cleric 5": 6,
+    "Oracle 6": 7,
+    "Inquisitor 7": 8,
+    "Warpriest 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_exalted/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

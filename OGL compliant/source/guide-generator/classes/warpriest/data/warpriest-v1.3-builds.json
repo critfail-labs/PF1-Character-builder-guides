@@ -1,0 +1,1019 @@
+[
+ {
+  "name": "Brannoc Ironvow: Large two-handed crit warpriest of Hidden Battle God",
+  "level": 12,
+  "standard": "Vessa level-12",
+  "classes": [
+   [
+    "Warpriest",
+    12
+   ]
+  ],
+  "alignment": "CN",
+  "size": "Large",
+  "deity": "Hidden Battle God",
+  "blessings": [
+   "War",
+   "Destruction"
+  ],
+  "focus_weapon": "Falchion",
+  "point_buy": {
+   "Str": 17,
+   "Dex": 12,
+   "Con": 14,
+   "Int": 10,
+   "Wis": 15,
+   "Cha": 8
+  },
+  "ability_increases": {
+   "4": "Str",
+   "8": "Str",
+   "12": "Wis"
+  },
+  "race": {
+   "name": "Giant-kin",
+   "custom": true,
+   "rp": 25,
+   "power": "monstrous",
+   "traits": [
+    {
+     "category": "Type",
+     "choice": "Humanoid (giant subtype)",
+     "rp": 0
+    },
+    {
+     "category": "Size",
+     "choice": "Large",
+     "rp": 7
+    },
+    {
+     "category": "Base speed",
+     "choice": "Normal",
+     "rp": 0
+    },
+    {
+     "category": "Ability score modifiers",
+     "choice": "Advanced (physical)",
+     "rp": 4,
+     "effect": "+2 Str, Dex and Con; +4 Wis; -2 Cha"
+    },
+    {
+     "category": "Languages",
+     "choice": "Standard",
+     "rp": 0
+    },
+    {
+     "category": "Ability",
+     "choice": "Advanced Strength",
+     "rp": 4
+    },
+    {
+     "category": "Feat and skill",
+     "choice": "Quick Reactions (advanced)",
+     "rp": 2
+    },
+    {
+     "category": "Feat and skill",
+     "choice": "Flexible Bonus Feat",
+     "rp": 4
+    },
+    {
+     "category": "Defense",
+     "choice": "Lucky, Greater (advanced)",
+     "rp": 4
+    }
+   ]
+  },
+  "traits": [
+   "Fate's Favored",
+   "Reactionary"
+  ],
+  "favored_class_bonus": "+1 hit point each level",
+  "levels": [
+   {
+    "lvl": 1,
+    "class": "Warpriest",
+    "feats": [
+     "Weapon Focus (falchion)",
+     "Improved Initiative",
+     "Extend Spell",
+     "Fey Foundling"
+    ],
+    "feat_slots": {
+     "Weapon Focus (falchion)": "class (focus weapon)",
+     "Improved Initiative": "race (Quick Reactions)",
+     "Extend Spell": "race (Flexible Bonus Feat)",
+     "Fey Foundling": "1st level"
+    },
+    "features": [
+     "Aura",
+     "Blessings (minor)",
+     "Focus weapon",
+     "Orisons",
+     "Sacred weapon"
+    ]
+   },
+   {
+    "lvl": 2,
+    "class": "Warpriest",
+    "features": [
+     "Fervor 1d6"
+    ]
+   },
+   {
+    "lvl": 3,
+    "class": "Warpriest",
+    "feats": [
+     "Power Attack",
+     "Furious Focus"
+    ],
+    "feat_slots": {
+     "Power Attack": "3rd level",
+     "Furious Focus": "warpriest bonus"
+    }
+   },
+   {
+    "lvl": 4,
+    "class": "Warpriest",
+    "features": [
+     "Channel energy",
+     "Sacred weapon +1"
+    ],
+    "ability_increase": "Str"
+   },
+   {
+    "lvl": 5,
+    "class": "Warpriest",
+    "feats": [
+     "Craft Wondrous Item"
+    ],
+    "features": [
+     "Fervor 2d6"
+    ]
+   },
+   {
+    "lvl": 6,
+    "class": "Warpriest",
+    "feats": [
+     "Weapon Specialization (falchion)"
+    ],
+    "feat_slots": {
+     "Weapon Specialization (falchion)": "warpriest bonus"
+    }
+   },
+   {
+    "lvl": 7,
+    "class": "Warpriest",
+    "feats": [
+     "Martial Focus (heavy blades)"
+    ],
+    "features": [
+     "Sacred armor +1"
+    ]
+   },
+   {
+    "lvl": 8,
+    "class": "Warpriest",
+    "features": [
+     "Fervor 3d6",
+     "Sacred weapon +2"
+    ],
+    "ability_increase": "Str"
+   },
+   {
+    "lvl": 9,
+    "class": "Warpriest",
+    "feats": [
+     "Lunge",
+     "Improved Critical (falchion)"
+    ],
+    "feat_slots": {
+     "Lunge": "9th level",
+     "Improved Critical (falchion)": "warpriest bonus"
+    }
+   },
+   {
+    "lvl": 10,
+    "class": "Warpriest",
+    "features": [
+     "Blessings (major)",
+     "Sacred armor +2"
+    ]
+   },
+   {
+    "lvl": 11,
+    "class": "Warpriest",
+    "feats": [
+     "Quicken Blessing"
+    ],
+    "features": [
+     "Fervor 4d6"
+    ]
+   },
+   {
+    "lvl": 12,
+    "class": "Warpriest",
+    "feats": [
+     "Greater Weapon Focus (falchion)"
+    ],
+    "feat_slots": {
+     "Greater Weapon Focus (falchion)": "warpriest bonus"
+    },
+    "features": [
+     "Sacred weapon +3"
+    ],
+    "ability_increase": "Wis"
+   }
+  ],
+  "skills": {
+   "Perception": 12,
+   "Spellcraft": 12
+  },
+  "gear": [
+   {
+    "item": "+3 Large falchion",
+    "market": 18450,
+    "paid": 18450,
+    "how": "bought"
+   },
+   {
+    "item": "+2 Large full plate",
+    "market": 7150,
+    "paid": 7150,
+    "how": "bought"
+   },
+   {
+    "item": "Belt of Physical Might +4 (Str, Con)",
+    "market": 40000,
+    "paid": 20000,
+    "how": "crafted"
+   },
+   {
+    "item": "Headband of Inspired Wisdom +6",
+    "market": 36000,
+    "paid": 18000,
+    "how": "crafted"
+   },
+   {
+    "item": "Cloak of Resistance +4",
+    "market": 16000,
+    "paid": 8000,
+    "how": "crafted"
+   },
+   {
+    "item": "Amulet of Natural Armor +3",
+    "market": 18000,
+    "paid": 9000,
+    "how": "crafted"
+   },
+   {
+    "item": "Ring of Protection +3",
+    "market": 18000,
+    "paid": 18000,
+    "how": "bought"
+   },
+   {
+    "item": "Handy Haversack",
+    "market": 2000,
+    "paid": 1000,
+    "how": "crafted"
+   },
+   {
+    "item": "Pearl of Power (1st)",
+    "market": 1000,
+    "paid": 500,
+    "how": "crafted"
+   },
+   {
+    "item": "Pearl of Power (2nd)",
+    "market": 4000,
+    "paid": 2000,
+    "how": "crafted"
+   },
+   {
+    "item": "Lesser Rod of Extend Metamagic",
+    "market": 3000,
+    "paid": 3000,
+    "how": "bought"
+   },
+   {
+    "item": "Wand of Cure Light Wounds (50 charges)",
+    "market": 750,
+    "paid": 750,
+    "how": "bought"
+   },
+   {
+    "item": "Holy symbol, gear, rations",
+    "market": 50,
+    "paid": 50,
+    "how": "bought"
+   }
+  ],
+  "gear_totals": {
+   "market": 164400,
+   "paid": 105900,
+   "unspent": 2100
+  },
+  "spells_prepared": {
+   "0": [
+    "guidance",
+    "stabilize",
+    "detect magic",
+    "resistance",
+    "light"
+   ],
+   "1": [
+    "divine favor",
+    "divine favor",
+    "shield of faith",
+    "shield of faith",
+    "protection from evil",
+    "bless",
+    "liberating command"
+   ],
+   "2": [
+    "ironskin",
+    "ironskin",
+    "weapon of awe",
+    "weapon of awe",
+    "effortless armor",
+    "resist energy",
+    "lesser restoration"
+   ],
+   "3": [
+    "deadly juggernaut",
+    "deadly juggernaut",
+    "magic vestment",
+    "dispel magic",
+    "prayer",
+    "protection from energy"
+   ],
+   "4": [
+    "divine power",
+    "divine power",
+    "divine power",
+    "freedom of movement",
+    "death ward"
+   ]
+  },
+  "summary": {
+   "hp_raw": 129,
+   "hp_house_rule": 135,
+   "ac": 27,
+   "touch": 13,
+   "flat_footed": 26,
+   "init": 7,
+   "fort": 19,
+   "ref": 11,
+   "will": 22,
+   "bab": "+9/+4",
+   "cmb": 19,
+   "cmd": 33
+  },
+  "rulings": [
+   "ASK YOUR GM: Custom race: Large humanoid (giant) at 25 RP (ARG race builder, monstrous); allowed by the level-12 standard",
+   "ASK YOUR GM: Destructive Attacks and War Mind say 'touch an ally'; if you cannot target yourself, full-buff damage is 6 lower",
+   "ASK YOUR GM: Crafting with Craft Wondrous Item at half price; missing spells add +5 DC; crafting time ignored per the standard",
+   "RAW: Sacred weapon damage uses the Large column (2d8 at 10th-14th)",
+   "RAW: Ironskin's enhancement to natural armor replaces the amulet's +3 while active",
+   "RAW: Magic vestment's +3 replaces the armor's own +2; sacred armor then adds +2 to the +5 cap",
+   "HOUSE RULE: Hit points 135 (average rounded up after 1st); RAW average 129"
+  ]
+ },
+ {
+  "name": "Brannoc Ironvow at 20th level: Large two-handed crit warpriest of Hidden Battle God",
+  "level": 20,
+  "standard": "Vessa level-20 (25-point buy, 25 RP race, 880,000 gp)",
+  "based_on": "Brannoc Ironvow: Large two-handed crit warpriest of Hidden Battle God",
+  "classes": [
+   [
+    "Warpriest",
+    20
+   ]
+  ],
+  "alignment": "CN",
+  "size": "Large",
+  "deity": "Hidden Battle God",
+  "blessings": [
+   "War",
+   "Destruction"
+  ],
+  "focus_weapon": "Falchion",
+  "point_buy": {
+   "Str": 17,
+   "Dex": 12,
+   "Con": 14,
+   "Int": 10,
+   "Wis": 15,
+   "Cha": 8
+  },
+  "ability_increases": {
+   "4": "Str",
+   "8": "Str",
+   "12": "Wis",
+   "16": "Str",
+   "20": "Str"
+  },
+  "inherent_bonuses": {
+   "Str": 5,
+   "Con": 5,
+   "Wis": 5
+  },
+  "race": {
+   "name": "Giant-kin",
+   "custom": true,
+   "rp": 25,
+   "power": "monstrous",
+   "traits": [
+    {
+     "category": "Type",
+     "choice": "Humanoid (giant subtype)",
+     "rp": 0
+    },
+    {
+     "category": "Size",
+     "choice": "Large",
+     "rp": 7
+    },
+    {
+     "category": "Base speed",
+     "choice": "Normal",
+     "rp": 0
+    },
+    {
+     "category": "Ability score modifiers",
+     "choice": "Advanced (physical)",
+     "rp": 4,
+     "effect": "+2 Str, Dex and Con; +4 Wis; -2 Cha"
+    },
+    {
+     "category": "Languages",
+     "choice": "Standard",
+     "rp": 0
+    },
+    {
+     "category": "Ability",
+     "choice": "Advanced Strength",
+     "rp": 4
+    },
+    {
+     "category": "Feat and skill",
+     "choice": "Quick Reactions (advanced)",
+     "rp": 2
+    },
+    {
+     "category": "Feat and skill",
+     "choice": "Flexible Bonus Feat",
+     "rp": 4
+    },
+    {
+     "category": "Defense",
+     "choice": "Lucky, Greater (advanced)",
+     "rp": 4
+    }
+   ]
+  },
+  "traits": [
+   "Fate's Favored",
+   "Reactionary"
+  ],
+  "favored_class_bonus": "+1 hit point each level",
+  "levels": [
+   {
+    "lvl": 1,
+    "class": "Warpriest",
+    "feats": [
+     "Weapon Focus (falchion)",
+     "Improved Initiative",
+     "Extend Spell",
+     "Fey Foundling"
+    ],
+    "feat_slots": {
+     "Weapon Focus (falchion)": "class (focus weapon)",
+     "Improved Initiative": "race (Quick Reactions)",
+     "Extend Spell": "race (Flexible Bonus Feat)",
+     "Fey Foundling": "1st level"
+    },
+    "features": [
+     "Aura",
+     "Blessings (minor)",
+     "Focus weapon",
+     "Orisons",
+     "Sacred weapon"
+    ]
+   },
+   {
+    "lvl": 2,
+    "class": "Warpriest",
+    "features": [
+     "Fervor 1d6"
+    ]
+   },
+   {
+    "lvl": 3,
+    "class": "Warpriest",
+    "feats": [
+     "Power Attack",
+     "Furious Focus"
+    ],
+    "feat_slots": {
+     "Power Attack": "3rd level",
+     "Furious Focus": "warpriest bonus"
+    }
+   },
+   {
+    "lvl": 4,
+    "class": "Warpriest",
+    "features": [
+     "Channel energy",
+     "Sacred weapon +1"
+    ],
+    "ability_increase": "Str"
+   },
+   {
+    "lvl": 5,
+    "class": "Warpriest",
+    "feats": [
+     "Craft Wondrous Item"
+    ],
+    "features": [
+     "Fervor 2d6"
+    ]
+   },
+   {
+    "lvl": 6,
+    "class": "Warpriest",
+    "feats": [
+     "Weapon Specialization (falchion)"
+    ],
+    "feat_slots": {
+     "Weapon Specialization (falchion)": "warpriest bonus"
+    }
+   },
+   {
+    "lvl": 7,
+    "class": "Warpriest",
+    "feats": [
+     "Martial Focus (heavy blades)"
+    ],
+    "features": [
+     "Sacred armor +1"
+    ]
+   },
+   {
+    "lvl": 8,
+    "class": "Warpriest",
+    "features": [
+     "Fervor 3d6",
+     "Sacred weapon +2"
+    ],
+    "ability_increase": "Str"
+   },
+   {
+    "lvl": 9,
+    "class": "Warpriest",
+    "feats": [
+     "Lunge",
+     "Improved Critical (falchion)"
+    ],
+    "feat_slots": {
+     "Lunge": "9th level",
+     "Improved Critical (falchion)": "warpriest bonus"
+    }
+   },
+   {
+    "lvl": 10,
+    "class": "Warpriest",
+    "features": [
+     "Blessings (major)",
+     "Sacred armor +2"
+    ]
+   },
+   {
+    "lvl": 11,
+    "class": "Warpriest",
+    "feats": [
+     "Quicken Blessing"
+    ],
+    "features": [
+     "Fervor 4d6"
+    ]
+   },
+   {
+    "lvl": 12,
+    "class": "Warpriest",
+    "feats": [
+     "Greater Weapon Focus (falchion)"
+    ],
+    "feat_slots": {
+     "Greater Weapon Focus (falchion)": "warpriest bonus"
+    },
+    "features": [
+     "Sacred weapon +3"
+    ],
+    "ability_increase": "Wis"
+   },
+   {
+    "lvl": 13,
+    "class": "Warpriest",
+    "features": [
+     "Sacred armor +3"
+    ],
+    "feats": [
+     "Critical Focus"
+    ],
+    "feat_slots": {
+     "Critical Focus": "13th level"
+    }
+   },
+   {
+    "lvl": 14,
+    "class": "Warpriest",
+    "features": [
+     "Fervor 5d6"
+    ]
+   },
+   {
+    "lvl": 15,
+    "class": "Warpriest",
+    "features": [
+     "Bonus feat"
+    ],
+    "feats": [
+     "Bleeding Critical",
+     "Greater Weapon Specialization (falchion)"
+    ],
+    "feat_slots": {
+     "Bleeding Critical": "15th level",
+     "Greater Weapon Specialization (falchion)": "warpriest bonus"
+    }
+   },
+   {
+    "lvl": 16,
+    "class": "Warpriest",
+    "features": [
+     "Sacred armor +4",
+     "sacred weapon +4"
+    ],
+    "ability_increase": "Str"
+   },
+   {
+    "lvl": 17,
+    "class": "Warpriest",
+    "features": [
+     "Fervor 6d6"
+    ],
+    "feats": [
+     "Lightning Reflexes"
+    ],
+    "feat_slots": {
+     "Lightning Reflexes": "17th level"
+    }
+   },
+   {
+    "lvl": 18,
+    "class": "Warpriest",
+    "features": [
+     "Bonus feat"
+    ],
+    "feats": [
+     "Staggering Critical"
+    ],
+    "feat_slots": {
+     "Staggering Critical": "warpriest bonus"
+    }
+   },
+   {
+    "lvl": 19,
+    "class": "Warpriest",
+    "features": [
+     "Sacred armor +5"
+    ],
+    "feats": [
+     "Iron Will"
+    ],
+    "feat_slots": {
+     "Iron Will": "19th level"
+    }
+   },
+   {
+    "lvl": 20,
+    "class": "Warpriest",
+    "features": [
+     "Aspect of war",
+     "fervor 7d6",
+     "sacred weapon +5"
+    ],
+    "ability_increase": "Str"
+   }
+  ],
+  "skills": {
+   "Perception": 20,
+   "Spellcraft": 20
+  },
+  "gear": [
+   {
+    "item": "Manual of gainful exercise +5 (read)",
+    "market": 137500,
+    "paid": 137500,
+    "how": "bought",
+    "note": "+5 inherent Str. Bought: it needs wish or miracle."
+   },
+   {
+    "item": "Manual of bodily health +5 (read)",
+    "market": 137500,
+    "paid": 137500,
+    "how": "bought",
+    "note": "+5 inherent Con. Bought."
+   },
+   {
+    "item": "Tome of understanding +5 (read)",
+    "market": 137500,
+    "paid": 137500,
+    "how": "bought",
+    "note": "+5 inherent Wis. Bought."
+   },
+   {
+    "item": "+5 flaming burst Large falchion",
+    "market": 98450,
+    "paid": 98450,
+    "how": "bought",
+    "note": "Large: 75 gp × 2 = 150, + 300 masterwork + 98,000 (+7 total). Replaces the +3 falchion."
+   },
+   {
+    "item": "+5 moderate fortification Large full plate",
+    "market": 67150,
+    "paid": 67150,
+    "how": "bought",
+    "note": "Large: 1,500 × 2 = 3,000, + 150 masterwork + 64,000 (+8 total). 50% to ignore a critical hit or sneak attack."
+   },
+   {
+    "item": "Ring of protection +5",
+    "market": 50000,
+    "paid": 50000,
+    "how": "bought",
+    "note": "No Forge Ring: full price. Replaces the +3 ring."
+   },
+   {
+    "item": "Belt of physical might +6 (Str, Con)",
+    "market": 90000,
+    "paid": 45000,
+    "how": "crafted",
+    "note": "Replaces the +4 belt. Bull's strength and bear's endurance are on your list."
+   },
+   {
+    "item": "Ring of freedom of movement",
+    "market": 40000,
+    "paid": 40000,
+    "how": "bought",
+    "note": "Frees the 4th-level slot the level-12 build spent on freedom of movement."
+   },
+   {
+    "item": "Mantle of faith",
+    "market": 76000,
+    "paid": 38000,
+    "how": "crafted",
+    "note": "DR 5/evil. Stoneskin is not on your list: +5 DC."
+   },
+   {
+    "item": "Amulet of natural armor +5",
+    "market": 50000,
+    "paid": 25000,
+    "how": "crafted",
+    "note": "Replaces the +3 amulet. Barkskin is not on your list: +5 DC."
+   },
+   {
+    "item": "Pearl of power (6th)",
+    "market": 36000,
+    "paid": 18000,
+    "how": "crafted",
+    "note": "Recall heal."
+   },
+   {
+    "item": "Headband of inspired wisdom +6",
+    "market": 36000,
+    "paid": 18000,
+    "how": "crafted",
+    "note": "Kept from 12th."
+   },
+   {
+    "item": "Pale green prism ioun stone",
+    "market": 30000,
+    "paid": 15000,
+    "how": "crafted",
+    "note": "+1 competence on attacks, saves, skill and ability checks."
+   },
+   {
+    "item": "Cloak of resistance +5",
+    "market": 25000,
+    "paid": 12500,
+    "how": "crafted",
+    "note": "Replaces the +4 cloak. CL 20 meets the 3 × bonus rule."
+   },
+   {
+    "item": "Pearl of power (5th)",
+    "market": 25000,
+    "paid": 12500,
+    "how": "crafted",
+    "note": "Recall righteous might."
+   },
+   {
+    "item": "Pearl of power (4th)",
+    "market": 16000,
+    "paid": 8000,
+    "how": "crafted",
+    "note": "Recall divine power."
+   },
+   {
+    "item": "Pearl of power (3rd)",
+    "market": 9000,
+    "paid": 4500,
+    "how": "crafted",
+    "note": "Recall deadly juggernaut."
+   },
+   {
+    "item": "Dusty rose prism ioun stone",
+    "market": 5000,
+    "paid": 2500,
+    "how": "crafted",
+    "note": "+1 insight AC."
+   },
+   {
+    "item": "Pearl of power (2nd)",
+    "market": 4000,
+    "paid": 2000,
+    "how": "crafted",
+    "note": "Kept from 12th."
+   },
+   {
+    "item": "Lesser rod of extend metamagic",
+    "market": 3000,
+    "paid": 3000,
+    "how": "bought",
+    "note": "Kept from 12th."
+   },
+   {
+    "item": "Handy haversack",
+    "market": 2000,
+    "paid": 1000,
+    "how": "crafted",
+    "note": "Kept from 12th."
+   },
+   {
+    "item": "Pearl of power (1st)",
+    "market": 1000,
+    "paid": 500,
+    "how": "crafted",
+    "note": "Kept from 12th."
+   },
+   {
+    "item": "Wand of cure light wounds (50 charges)",
+    "market": 750,
+    "paid": 750,
+    "how": "bought",
+    "note": "Spell level 1 × CL 1 × 750 gp."
+   },
+   {
+    "item": "Holy symbol, gear, rations",
+    "market": 50,
+    "paid": 50,
+    "how": "bought"
+   },
+   {
+    "item": "Potions and scrolls",
+    "market": 5000,
+    "paid": 5000,
+    "how": "bought",
+    "note": "Fly and haste are not on your list: potions of fly, scrolls of heal and restoration."
+   }
+  ],
+  "gear_totals": {
+   "market": 1081900,
+   "paid": 879400,
+   "unspent": 600,
+   "budget": 880000
+  },
+  "spells_prepared": {
+   "0": [
+    "guidance",
+    "stabilize",
+    "detect magic",
+    "resistance",
+    "light"
+   ],
+   "1": [
+    "divine favor",
+    "divine favor",
+    "shield of faith",
+    "shield of faith",
+    "protection from evil",
+    "bless",
+    "liberating command",
+    "remove fear"
+   ],
+   "2": [
+    "ironskin",
+    "ironskin",
+    "weapon of awe",
+    "weapon of awe",
+    "effortless armor",
+    "resist energy",
+    "lesser restoration",
+    "delay poison"
+   ],
+   "3": [
+    "deadly juggernaut",
+    "deadly juggernaut",
+    "dispel magic",
+    "prayer",
+    "protection from energy",
+    "remove curse",
+    "cure serious wounds"
+   ],
+   "4": [
+    "divine power",
+    "divine power",
+    "divine power",
+    "blessing of fervor",
+    "death ward",
+    "restoration",
+    "spell immunity"
+   ],
+   "5": [
+    "righteous might",
+    "righteous might",
+    "break enchantment",
+    "disrupting weapon",
+    "true seeing",
+    "plane shift",
+    "mass cure light wounds"
+   ],
+   "6": [
+    "heal",
+    "heal",
+    "blade barrier",
+    "greater dispel magic",
+    "word of recall",
+    "banishment",
+    "mass cure moderate wounds"
+   ]
+  },
+  "spells_per_day": {
+   "0": 5,
+   "1": 8,
+   "2": 8,
+   "3": 7,
+   "4": 7,
+   "5": 7,
+   "6": 7
+  },
+  "summary": {
+   "hp_raw": 273,
+   "hp_house_rule": 283,
+   "ac": 35,
+   "touch": 16,
+   "flat_footed": 34,
+   "init": 7,
+   "fort": 28,
+   "ref": 17,
+   "will": 32,
+   "bab": "+15/+10/+5",
+   "cmb": 30,
+   "cmd": 47,
+   "dr": "5/evil",
+   "attacks": {
+    "always_on": "+36/+27/+22 (3d8+43 plus 1d6 fire, 15–20)",
+    "full_buff": "+43/+39/+34/+29 (3d8+62 plus 1d6 fire)"
+   },
+   "final_abilities": {
+    "Str": 38,
+    "Dex": 12,
+    "Con": 27,
+    "Int": 10,
+    "Wis": 31,
+    "Cha": 6
+   }
+  },
+  "rulings": [
+   "ASK YOUR GM: Custom race: Large humanoid (giant) at 25 RP (ARG race builder, monstrous); allowed by the level-12 standard, carried over to 20th",
+   "ASK YOUR GM: Destructive Attacks and War Mind say 'touch an ally'; if you cannot target yourself, full-buff damage is 10 lower",
+   "ASK YOUR GM: Crafting with Craft Wondrous Item at half price; missing spells add +5 DC (amulet, mantle, haversack); the manuals and tome need wish or miracle and are bought; crafting time ignored per the standard",
+   "RAW: Sacred weapon damage uses the Large column (3d8 at 20th; 3d6 at 15th–19th)",
+   "RAW: Ironskin's enhancement to natural armor replaces the amulet's +5 while active, so it adds only its other effects at 20th",
+   "RAW: Sacred weapon and sacred armor stack with existing bonuses only to +5. The falchion and plate are already +5, so neither adds anything; sacred weapon's 3d8 damage dice still apply",
+   "HOUSE RULE: Hit points 283 (average rounded up after 1st); RAW average 273",
+   "RAW: Furious Focus removes the Power Attack penalty from the first attack only; divine power's extra attack takes the penalty.",
+   "RAW: Aspect of war (1 minute a day) makes your BAB 20 for that minute: one more iterative attack, DR 10/–, full speed in armor, and blessings cost no uses.",
+   "RAW: The +5 inherent bonuses from the manuals and tome are the maximum and stack with the belt's and headband's enhancement bonuses."
+  ],
+  "eitr_variant": {
+   "label": "THIRD-PARTY",
+   "changes": [
+    "Power Attack is removed: Risky Strike is free at BAB +1 (−4 attack, +12 damage two-handed at BAB +15, the same as Power Attack here). The 3rd-level feat is freed: take Iron Will there and a different 19th-level feat.",
+    "Furious Focus names Power Attack: ask your GM whether it works with Risky Strike.",
+    "Weapon Focus, Greater Weapon Focus and the Specialization feats cover the heavy blades group, not just the falchion (see Ask Your GM about sacred weapon).",
+    "Critical Focus, Bleeding Critical and Staggering Critical are unchanged."
+   ]
+  }
+ }
+]

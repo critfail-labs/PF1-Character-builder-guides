@@ -1,0 +1,2929 @@
+{
+ "guide": "MathFinder 1e Mythic Trickster Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Mythic Trickster Guide (MF1)",
+ "classes": [
+  "Trickster"
+ ],
+ "covers": [
+  "The mythic rules for players",
+  "Building a mythic character, step by step",
+  "All 3 Trickster attack choices",
+  "All 63 trickster path abilities",
+  "All 50 universal path abilities",
+  "Mythic feats for tricksters",
+  "Base classes for a trickster",
+  "7 Build Paths by tier",
+  "The Elephant in the Room (THIRD-PARTY)",
+  "Gambit house rules"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "How to Use This Tome": 3,
+  "Mythic at a Glance": 4,
+  "The Mythic Rules for Players": 5,
+  "Building a Mythic Character": 8,
+  "The Trickster Path": 9,
+  "Trickster Path Abilities": 10,
+  "Universal Path Abilities": 13,
+  "Mythic Feats for a Trickster": 16,
+  "Base Classes for a Trickster": 18,
+  "Build Paths": 19,
+  "Official FAQs Every Mythic Trickster Needs": 23,
+  "Traps and Common Misreadings": 24,
+  "Gambit House Rules for a Mythic Trickster": 25,
+  "The Elephant in the Room": 26,
+  "Ask Your GM": 27,
+  "Sources and Method": 28,
+  "Index": 29
+ },
+ "ratings": {
+  "role:Sneak attacker": {
+   "rating": 5,
+   "note": "Surprise Strike, Bloody Streak, Precision Critical and Slayer's Cyclone turn sneak attack into a storm.",
+   "page": 4
+  },
+  "role:Skirmisher": {
+   "rating": 4,
+   "note": "Fleet Charge, Vanishing Move, Deadly Dodge and Mirror Dodge hit and vanish.",
+   "page": 4
+  },
+  "role:Ranged precision": {
+   "rating": 4,
+   "note": "Deadly Throw, Aim for the Eye, Sniper's Riposte and Fickle Attack for archers, gunslingers and bomb throwers.",
+   "page": 4
+  },
+  "role:Skill monkey": {
+   "rating": 4,
+   "note": "Assured Skill, Master Dilettante, This Might Just Work and Critical Skill: every skill, every time.",
+   "page": 4
+  },
+  "role:Deceiver": {
+   "rating": 3,
+   "note": "Perfect Lie, Perfect Mimic, No One of Consequence and Menacing Whisper for spies and faces.",
+   "page": 4
+  },
+  "role:Thief of powers": {
+   "rating": 3,
+   "note": "Class Mimic, Bottled Talent, Transfer Magic and Steal Power borrow what others have.",
+   "page": 4
+  },
+  "call:Surprise Strike": {
+   "rating": 5,
+   "note": "An extra melee or ranged attack against a target within 30 ft., + tier to hit, bypassing DR, and the target is flat-footed whatever its abilities. An extra sneak attack every round.",
+   "page": 9
+  },
+  "call:Fleet Charge": {
+   "rating": 4,
+   "note": "Move your speed and make one attack at your highest bonus, + tier to hit, bypassing all DR. Rated for mobile fighters.",
+   "page": 9
+  },
+  "call:Deadly Throw": {
+   "rating": 4,
+   "note": "Draw and throw a weapon or alchemical item without provoking, rolling twice + tier to hit. Rated for throwers and bomb alchemists.",
+   "page": 9
+  },
+  "ability:Bloody Streak": {
+   "rating": 5,
+   "note": "Swift action, 1 use after a sneak attack: each later round you sneak attack adds a cumulative +1d6 (up to tier d6).",
+   "page": 10,
+   "min_level": 6,
+   "db": "Bloody Streak (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1261-1267",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster",
+   "req": "sneak attack"
+  },
+  "ability:Precision Critical": {
+   "rating": 5,
+   "note": "Critical hits double precision dice such as sneak attack.",
+   "page": 10,
+   "min_level": 6,
+   "db": "Precision Critical (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1601-1607",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Fickle Attack": {
+   "rating": 5,
+   "note": "Natural 1s on weapon and alchemical damage dice count as the maximum; retakes add 2s and 3s.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Fickle Attack (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1441-1447",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster",
+   "req": "up to three times"
+  },
+  "ability:Slayer's Cyclone": {
+   "rating": 4,
+   "note": "Full round: attack a flat-footed foe, move, attack another, and so on until you miss (up to double speed).",
+   "page": 10,
+   "min_level": 6,
+   "db": "Slayer's Cyclone (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1681-1687",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Compelling Feint": {
+   "rating": 4,
+   "note": "Feint every foe within 10 ft. with one Bluff; 1 use makes them flat-footed against the first attack.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Compelling Feint (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1321-1327",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Aim for the Eye": {
+   "rating": 4,
+   "note": "Ranged sneak attacks to 60 ft., one increment closer; 1 use on a ranged crit against a flat-footed foe blinds it.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Aim for the Eye (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1221-1227",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Additional Trick": {
+   "rating": 4,
+   "note": "Learn a second trickster attack; take again for the third.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Additional Trick (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1211-1217",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster",
+   "can_take": "twice"
+  },
+  "ability:Treacherous Critical": {
+   "rating": 3,
+   "note": "On a threat, a free dirty trick, disarm, reposition or trip using the confirmation roll + tier.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Treacherous Critical (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1781-1787",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Unintentional Feint": {
+   "rating": 3,
+   "note": "1 use: a missed attack can hit a second nearby target instead.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Unintentional Feint (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1801-1807",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Titan's Bane": {
+   "rating": 3,
+   "note": "Move through and share the space of creatures two sizes larger; they are flat-footed against you there.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Titan's Bane (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1751-1757",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Sniper's Riposte": {
+   "rating": 3,
+   "note": "Ranged attacks don't provoke; 1 use negates the sniping penalty for a round.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Sniper's Riposte (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1691-1697",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Ricochet": {
+   "rating": 3,
+   "note": "Bounce shots around cover; attack a creature in total concealment if you know its square.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Ricochet (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1651-1657",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Down Like Dominoes": {
+   "rating": 3,
+   "note": "After a trip, keep tripping adjacent foes at -4 until one fails.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Down Like Dominoes (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1381-1387",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Combat Trickery": {
+   "rating": 2,
+   "note": "One Bluff-based maneuver check bull rushes, drags or repositions every adjacent foe.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Combat Trickery (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1311-1317",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Combat Saboteur": {
+   "rating": 2,
+   "note": "A sunder that doesn't provoke, at + tier, breaks an item without damage.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Combat Saboteur (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1301-1307",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Knot Expert": {
+   "rating": 2,
+   "note": "Tie knots as a swift action, and constrict with whips, lassos and spiked chains.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Knot Expert (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1491-1497",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Crime Spree": {
+   "rating": 2,
+   "note": "1 use in combat: steal from every creature in reach without provoking.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Crime Spree (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1341-1347",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Mirror Dodge": {
+   "rating": 5,
+   "note": "Immediate action, 1 use when hit: an illusory duplicate takes the hit and you teleport 30 ft.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Mirror Dodge (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1531-1537",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Vanishing Move": {
+   "rating": 4,
+   "note": "Swift action: invisible until your turn ends if you only move; 1 use for greater invisibility.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Vanishing Move (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1821-1827",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Deadly Dodge": {
+   "rating": 4,
+   "note": "Swift action, 1 use: +4 dodge AC; foes who miss in melee provoke, or reroll against an adjacent creature.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Deadly Dodge (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1361-1367",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Master of Escape": {
+   "rating": 3,
+   "note": "Escape Artist ends entangled, grappled, paralyzed, pinned, staggered or stunned effects once a round.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Master of Escape (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1511-1517",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Defensive Move": {
+   "rating": 3,
+   "note": "Your movement provokes no attacks from one chosen foe per round (more with retakes).",
+   "page": 11,
+   "min_level": 1,
+   "db": "Defensive Move (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1371-1377",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster",
+   "req": "more than once"
+  },
+  "ability:Shadow Stealth": {
+   "rating": 3,
+   "note": "Full speed in darkness without Stealth penalties; 1 use teleports between areas of darkness within 100 ft.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Shadow Stealth (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1671-1677",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Supreme Stealth": {
+   "rating": 3,
+   "note": "Blindsight, scent or tremorsense can't automatically find you (up to all three).",
+   "page": 11,
+   "min_level": 1,
+   "db": "Supreme Stealth (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1721-1727",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster",
+   "req": "up to three times"
+  },
+  "ability:Feather Step": {
+   "rating": 3,
+   "note": "+ tier on Acrobatics, run over fragile surfaces and liquids, and leave no tracks.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Feather Step (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1431-1437",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Impeccable Balance": {
+   "rating": 2,
+   "note": "Always balance on ledges, no surface penalties, +10 CMD against trip.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Impeccable Balance (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1461-1467",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Nimble Glide": {
+   "rating": 2,
+   "note": "Fall without damage, gliding 5 ft. per 10 ft. fallen.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Nimble Glide (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1541-1547",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Wall Run": {
+   "rating": 2,
+   "note": "Run across vertical surfaces as floors.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Wall Run (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1831-1837",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Assured Skill": {
+   "rating": 5,
+   "note": "Free action, 1 use: roll a skill check twice, take the higher and add your tier.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Assured Skill (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1241-1247",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Master Dilettante": {
+   "rating": 4,
+   "note": "+ tier on untrained skills, and use any skill untrained.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Master Dilettante (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1501-1507",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Unwavering Skill": {
+   "rating": 4,
+   "note": "Always take 10 or 20 on class skills, even when threatened.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Unwavering Skill (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1811-1817",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Perfect Lie": {
+   "rating": 4,
+   "note": "1 use: a lie that neither Sense Motive nor magic can detect.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Perfect Lie (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1571-1577",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Critical Skill": {
+   "rating": 3,
+   "note": "A natural 20 on a skill check makes it faster (often a swift action).",
+   "page": 11,
+   "min_level": 3,
+   "db": "Critical Skill (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1351-1357",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:This Might Just Work": {
+   "rating": 3,
+   "note": "Use a class skill in place of another skill with the same ability, at -5.",
+   "page": 11,
+   "min_level": 1,
+   "db": "This Might Just Work (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1731-1737",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Perfect Mimic": {
+   "rating": 3,
+   "note": "Disguise as a full round; 1 use reads the impersonated creature's thoughts.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Perfect Mimic (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1581-1587",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:No One of Consequence": {
+   "rating": 3,
+   "note": "Creatures struggle to remember you or what you did.",
+   "page": 11,
+   "min_level": 1,
+   "db": "No One of Consequence (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1551-1557",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Menacing Whisper": {
+   "rating": 3,
+   "note": "Demoralize an adjacent creature that can't see you as a swift action; 1 use adds a suggestion.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Menacing Whisper (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1521-1527",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Subtle Magic": {
+   "rating": 3,
+   "note": "Hide spellcasting and item use with Bluff, and mask your magical auras.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Subtle Magic (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1711-1717",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Ethereal Trapsmith": {
+   "rating": 3,
+   "note": "Full round, 1 use: create a mechanical trap (CR up to your tier) within 30 ft.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Ethereal Trapsmith (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1411-1417",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Persuasive Countenance": {
+   "rating": 2,
+   "note": "Creatures at least indifferent start one step friendlier; +5 on requests of helpful ones.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Persuasive Countenance (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1591-1597",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Redirect Attention": {
+   "rating": 2,
+   "note": "1 use: tier creatures look where you point.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Redirect Attention (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1641-1647",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Faster than the Eye": {
+   "rating": 2,
+   "note": "Sleight of Hand as a move action; victims take - tier to notice.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Faster than the Eye (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1421-1427",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Improbable Prestidigitation": {
+   "rating": 2,
+   "note": "Hide objects in a small personal extradimensional space.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Improbable Prestidigitation (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1471-1477",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Thwart Detection": {
+   "rating": 2,
+   "note": "Bypass constructs, spells and traps keyed to passwords or creature types.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Thwart Detection (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1741-1747",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Astounding Disable": {
+   "rating": 2,
+   "note": "Disarm traps and open locks as a move action without provoking.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Astounding Disable (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1251-1257",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Ranged Disable": {
+   "rating": 2,
+   "note": "Disable Device with a thrown or reach weapon, at -5.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Ranged Disable (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1621-1627",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Trap Taker": {
+   "rating": 2,
+   "note": "Disable magical traps with Use Magic Device, or re-key them for your party.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Trap Taker (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1771-1777",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Class Mimic": {
+   "rating": 4,
+   "note": "Standard action, 1 use: copy a willing ally's class feature (not limited-use or companion ones) for 10 minutes per tier.",
+   "page": 12,
+   "min_level": 6,
+   "db": "Class Mimic (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1281-1287",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Enduring Elixir": {
+   "rating": 4,
+   "note": "One elixir, extract or potion of 10 minutes per level or longer lasts a day; at tier 9 retake for 1-minute ones. Rated for alchemists.",
+   "page": 12,
+   "min_level": 6,
+   "db": "Enduring Elixir (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1391-1397",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Unending Performance": {
+   "rating": 4,
+   "note": "One creature keeps your morale or competence bonus for 24 hours. Rated for bards.",
+   "page": 12,
+   "min_level": 6,
+   "db": "Unending Performance (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1791-1797",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Ghostly Performance": {
+   "rating": 4,
+   "note": "Bardic performance needs no action to maintain. Rated for bards.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Ghostly Performance (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1451-1457",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster",
+   "req": "bardic performance"
+  },
+  "ability:Bottled Talent": {
+   "rating": 3,
+   "note": "Standard action, 1 use: copy a creature's limited-use class feature into an item for 10 minutes per tier.",
+   "page": 12,
+   "min_level": 6,
+   "db": "Bottled Talent (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1271-1277",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Path Dabbling": {
+   "rating": 3,
+   "note": "One path ability from another path, meeting its requirements.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Path Dabbling (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1561-1567",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Assured Drinker": {
+   "rating": 3,
+   "note": "Drinking doesn't provoke; swift action, 1 use: draw and drink. Rated for alchemists.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Assured Drinker (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1231-1237",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Rebounding Stare": {
+   "rating": 3,
+   "note": "1 use: hypnotic stare affects one more creature for a round (up to your tier). Rated for mesmerists.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Rebounding Stare (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1631-1637",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster",
+   "req": "hypnotic stare"
+  },
+  "ability:Quick Trick": {
+   "rating": 3,
+   "note": "Immediate action, 1 use: implant and trigger a mesmerist trick at once. Rated for mesmerists.",
+   "page": 12,
+   "min_level": 3,
+   "db": "Quick Trick (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1611-1617",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster",
+   "req": "mesmerist tricks"
+  },
+  "ability:Transfer Magic": {
+   "rating": 3,
+   "note": "Standard action, 1 use: a touch steals the highest-level spell effect on a creature.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Transfer Magic (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1761-1767",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Enhance Magic Items": {
+   "rating": 3,
+   "note": "+ half tier caster level on potions, scrolls, staves and wands; 1 use instead of a charge.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Enhance Magic Items (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1401-1407",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Inspire Minions": {
+   "rating": 3,
+   "note": "Your morale and competence bonuses are 2 higher for creatures 4 or more Hit Dice below you.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Inspire Minions (Ex) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1481-1487",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Steal Power": {
+   "rating": 2,
+   "note": "Standard action: a touch and an opposed roll take one use of mythic power from a foe (once a day per creature).",
+   "page": 12,
+   "min_level": 6,
+   "db": "Steal Power (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1701-1707",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Sardonic Wit": {
+   "rating": 2,
+   "note": "Move action, 1 use: end one mind-affecting effect on a creature within 30 ft.",
+   "page": 12,
+   "min_level": 3,
+   "db": "Sardonic Wit (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1661-1667",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Clown": {
+   "rating": 2,
+   "note": "Standard action, 1 use: hideous laughter (DC 10 + tier + Cha); out of combat, a burst.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Clown (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1291-1297",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "ability:Control the Mindless": {
+   "rating": 2,
+   "note": "Standard action: a Knowledge check against CMD gives an order to a mindless construct or undead.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Control the Mindless (Su) [Trickster]",
+   "ref": "classes/mythic-path-abilities-hierophant-trickster.md:1331-1337",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Trickster"
+  },
+  "universal:Extra Mythic Power": {
+   "rating": 5,
+   "note": "+2 uses of mythic power a day. Up to three times. The trickster attack costs 1 use a round: take it early.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Extra Mythic Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:187-193",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to three times"
+  },
+  "universal:Legendary Item": {
+   "rating": 4,
+   "note": "One non-consumable item becomes legendary and bonded to you: legendary surge, legendary power and up to 3 legendary abilities (no more than your tier). Again at tier 3 (6 abilities, minor artifact) and tier 6 (10, major artifact). A weapon or a cloak with legendary powers.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Legendary Item (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:229-235",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to three times"
+  },
+  "universal:Mythic Sight": {
+   "rating": 4,
+   "note": "Blindsense 30 ft. Take it again to see through non-mythic illusions as with true seeing. Blindsense only pinpoints unseen foes: they keep total concealment, so no sneak attack. The second pick's true seeing sees non-mythic invisibility and darkness, and then you can sneak attack them.",
+   "page": 13,
+   "min_level": 6,
+   "db": "Mythic Sight (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:301-307",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "twice"
+  },
+  "universal:Extra Mythic Feat": {
+   "rating": 3,
+   "note": "One more mythic feat. Up to half your tier times.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Extra Mythic Feat (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:177-183",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to half your tier"
+  },
+  "universal:Enhanced Ability": {
+   "rating": 3,
+   "note": "+2 to one ability score, permanently. Up to six times, a different score each time. Dex for most tricksters.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Enhanced Ability (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:167-173",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to six times"
+  },
+  "universal:Pure Destiny": {
+   "rating": 3,
+   "note": "Immune to non-mythic curses and compulsions.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Pure Destiny (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:371-377",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Unchanging": {
+   "rating": 3,
+   "note": "Immune to non-mythic polymorph and petrification.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Unchanging (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:501-507",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Fearless": {
+   "rating": 3,
+   "note": "Immune to fear from non-mythic sources.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Fearless (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:207-213",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Pure Senses": {
+   "rating": 3,
+   "note": "Immune to non-mythic blindness and deafness.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Pure Senses (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:381-387",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Sleepless": {
+   "rating": 3,
+   "note": "No need to sleep, immune to sleep effects, and you can regain rest-based abilities (spells included) with 1 hour of meditation a day.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Sleepless (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:425-431",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Tongues": {
+   "rating": 3,
+   "note": "Speak and understand any language, as the spell.",
+   "page": 13,
+   "min_level": 6,
+   "db": "Tongues (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:469-475",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Pierce the Darkness": {
+   "rating": 3,
+   "note": "Darkvision 60 ft., or +60 ft. if you have it.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Pierce the Darkness (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:351-357",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Dexterity": {
+   "rating": 3,
+   "note": "Free action, 1 use: +20 on one Dex check or Dex-based skill check.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Display of Dexterity (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:117-123",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Returning Flasks": {
+   "rating": 3,
+   "note": "A thrown splash weapon that misses returns to you; 1 use picks the square a miss lands in. For bomb and alchemical-item throwers.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Returning Flasks (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:391-397",
+   "source": "Alchemy Manual",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Alchemy Manual"
+  },
+  "universal:Defy Death": {
+   "rating": 3,
+   "note": "Immediate action, 1 use: +5 on one save against energy drain, death effects or permanent negative levels; more if taken again.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Defy Death (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:85-93",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Cenotaph"
+  },
+  "universal:As Foretold": {
+   "rating": 3,
+   "note": "Full round, 2 uses: roll your surge die + 10 and use it for a later d20 roll within 10 minutes.",
+   "page": 13,
+   "min_level": 1,
+   "db": "As Foretold (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:19-27",
+   "source": "Distant Shores",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs a cyclops myth-speaker"
+  },
+  "universal:Mythic Spellcasting": {
+   "rating": 2,
+   "note": "Learn mythic versions of spells you can cast: tier spells, plus one each new tier. Up to three times (tier more each time).",
+   "page": 13,
+   "min_level": 1,
+   "db": "Mythic Spellcasting (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:311-317",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to three times"
+  },
+  "universal:Pure Body": {
+   "rating": 2,
+   "note": "Immune to non-mythic diseases and poisons.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Pure Body (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:361-367",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Presence": {
+   "rating": 2,
+   "note": "1 use: a 30-ft. frightful presence for a minute. Non-mythic foes that fail a Will save (DC 10 + tier + Cha) are panicked for a minute, and shaken if they succeed.",
+   "page": 13,
+   "min_level": 6,
+   "db": "Mythic Presence (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:291-297",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Farwalker": {
+   "rating": 2,
+   "note": "Plane shift once a day (caster level double your tier); taken twice, three times a day.",
+   "page": 13,
+   "min_level": 6,
+   "db": "Farwalker (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:197-203",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "twice"
+  },
+  "universal:Mythic Sustenance": {
+   "rating": 2,
+   "note": "No need to eat, drink or breathe; immune to inhaled poisons.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Mythic Sustenance (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:321-327",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Craft": {
+   "rating": 2,
+   "note": "Double progress on Craft checks, masterwork for its cost alone, and + tier on checks to make magic items.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Mythic Craft (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:281-287",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Ultimate Versatility": {
+   "rating": 2,
+   "note": "Once a day, change one class feature choice for tier minutes (the book swaps an arcane bond item for a familiar); half uses if limited.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Ultimate Versatility (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:491-497",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Constitution": {
+   "rating": 2,
+   "note": "Free action, 1 use: +20 on one Con check, or on Con against heat, cold, fatigue and exhaustion for tier hours.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Display of Constitution (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:107-113",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Intelligence": {
+   "rating": 2,
+   "note": "Free action, 1 use: +20 on one Int check or Int-based skill check.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Display of Intelligence (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:127-133",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Charisma": {
+   "rating": 2,
+   "note": "Free action, 1 use: +20 on one Cha check or Cha-based skill check.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Display of Charisma (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:97-103",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Interplanar Prestige": {
+   "rating": 2,
+   "note": "Half tier on Diplomacy and Intimidate with aligned outsiders and on Leadership for an outsider cohort; from 7th level, 2 uses to cast lesser planar ally (more at higher level and tier).",
+   "page": 14,
+   "min_level": 3,
+   "db": "Interplanar Prestige (Ex, Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:217-225",
+   "source": "Cohorts and Companions",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Cohorts and Companions"
+  },
+  "universal:Splash Back": {
+   "rating": 2,
+   "note": "Splash damage hits creatures giving the target soft cover; 1 use on a splash weapon critical for a direct hit on a second creature.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Splash Back (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:447-453",
+   "source": "Alchemy Manual",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Alchemy Manual"
+  },
+  "universal:Occult Mastery": {
+   "rating": 2,
+   "note": "+ tier on occult skill unlocks and tier more uses a day; 1 use to use one you lack.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Occult Mastery (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:331-337",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Occult Adventures rules"
+  },
+  "universal:Seal of the Star Tower": {
+   "rating": 2,
+   "note": "Standard action, 1 use: a melee touch that stops spells, spell-like and supernatural abilities for a round.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Seal of the Star Tower (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:401-409",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Star Tower"
+  },
+  "universal:Voice of the Spire": {
+   "rating": 2,
+   "note": "1 use: act in a surprise round you would miss; 2 uses for a full set of actions in it.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Voice of the Spire (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:511-519",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mordant Spire"
+  },
+  "universal:Spellscarred": {
+   "rating": 2,
+   "note": "Spell resistance 11 + level + tier against one spell, costing 1 use only if it stops the spell.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Spellscarred (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:435-443",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mana Well"
+  },
+  "universal:Dampen Magic": {
+   "rating": 2,
+   "note": "Swift action, 1 use: halve the remaining duration of a spell on you.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Dampen Magic (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:73-81",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mana Well"
+  },
+  "universal:Telepathic Mindlink": {
+   "rating": 2,
+   "note": "1 use: sending or telepathic bond; twice, a permanent bond.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Telepathic Mindlink (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:457-465",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Doorway to the Red Star"
+  },
+  "universal:Longevity": {
+   "rating": 1,
+   "note": "You no longer die of old age, and aging penalties to physical scores go away.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Longevity (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:239-245",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Commune with Power": {
+   "rating": 1,
+   "note": "Once a day, a 1-hour ritual that acts as commune with the source of your power.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Commune with Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:63-69",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Beyond Morality": {
+   "rating": 1,
+   "note": "No alignment: join any class whatever its alignment rule, and alignment-based effects treat you as the most favorable alignment. Breaking a class code can still cost class features (GM).",
+   "page": 14,
+   "min_level": 3,
+   "db": "Beyond Morality (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:31-37",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Divine Source": {
+   "rating": 1,
+   "note": "Grant divine spells and two domains to followers, and cast one domain spell of each level up to your tier a day as a spell-like ability.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Divine Source (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:157-163",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Strength": {
+   "rating": 1,
+   "note": "Free action, 1 use: +20 on one Str check or Str-based skill check, or on Str for carrying capacity for tier hours.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Display of Strength (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:137-143",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Wisdom": {
+   "rating": 1,
+   "note": "Free action, 1 use: +20 on one Wis check or Wis-based skill check.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Display of Wisdom (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:147-153",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Binding Ritual": {
+   "rating": 1,
+   "note": "Spellcasters add binding, dimensional anchor, the magic circles and the planar bindings to their spells known; anyone can spend 1 use for a magic circle in a calling diagram.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Binding Ritual (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:41-49",
+   "source": "Cohorts and Companions",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Cohorts and Companions"
+  },
+  "universal:Mythic Burn": {
+   "rating": 1,
+   "note": "Spend mythic power to reduce burn one for one, or take 1 burn in place of a use. Needs the burn class feature.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Mythic Burn (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:261-267",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "kineticist"
+  },
+  "universal:Borrow Mythic Power": {
+   "rating": 1,
+   "note": "Move action: your channeled spirit gains 1 influence and gives 2 uses for that spirit's path abilities.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Borrow Mythic Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:53-59",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "medium"
+  },
+  "universal:Mythic Contact": {
+   "rating": 1,
+   "note": "Outside contact can call a far more powerful contact (legend lore answers) for 1 use, at a high price.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Mythic Contact (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:271-277",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "outside contact"
+  },
+  "universal:Phantom Possession": {
+   "rating": 1,
+   "note": "Full round, 1 use: your phantom controls your body while you project your spirit, incorporeal with fly 60 ft.",
+   "page": 14,
+   "min_level": 6,
+   "db": "Phantom Possession (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:341-347",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "spiritualist"
+  },
+  "universal:Hidden Name 434 Physiology": {
+   "rating": 1,
+   "note": "A permanent alchemist mutation discovery (chameleon, preserve organs, tumor familiar or vestigial arm). Retakes cost mythic power.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Hidden Name 434 Physiology (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:7-15",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Doorway to the Red Star"
+  },
+  "universal:Touched by the Depths": {
+   "rating": 1,
+   "note": "Hold breath; 1 use for a swim speed, water breathing and underwater tremorsense.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Touched by the Depths (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:479-487",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mordant Spire"
+  },
+  "universal:Waters of Contemplation": {
+   "rating": 1,
+   "note": "Turn a potion into a cognatogen for yourself.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Waters of Contemplation (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:523-531",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Doorway to the Red Star"
+  },
+  "universal:Mortal Herald": {
+   "rating": 1,
+   "note": "Cast domain spells of your deity as spell-like abilities for 1 use; commune at 6th tier.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Mortal Herald (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:249-257",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs a Herald trial (Mythic Origins)"
+  },
+  "universal:Seat of Power": {
+   "rating": 1,
+   "note": "Divine Source tied to one holy site.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Seat of Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:413-421",
+   "source": "Distant Shores",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs a cyclops myth-speaker"
+  },
+  "mythic:Mythic Weapon Finesse": {
+   "rating": 5,
+   "note": "Add Dex instead of Str to damage with finesse attacks, and a shield's armor check penalty doesn't apply. Makes a Dex warrior work. Rated for finesse builds.",
+   "page": 16,
+   "db": "Mythic Weapon Finesse",
+   "ref": "feats/feats-w.md:412-422",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Finesse",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Weapon Finesse is removed (finesse weapons always use Dex to hit). Agree that finesse users qualify (Ask Your GM #2).",
+    "page": 26
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Rapid Shot": {
+   "rating": 5,
+   "note": "Ignore Rapid Shot's -2 penalty, or make two extra attacks instead of one. Rated for archers.",
+   "page": 16,
+   "db": "Mythic Rapid Shot",
+   "ref": "feats/feats-r.md:441-453",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Rapid%20Shot"
+  },
+  "mythic:Mythic Spell Lore": {
+   "rating": 5,
+   "note": "Learn tier mythic spells (one more each tier) and cast them for 1 use of mythic power. The spellcaster's most important mythic feat.",
+   "page": 16,
+   "db": "Mythic Spell Lore",
+   "ref": "feats/feats-m.md:2828-2840",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mythic%20Spell%20Lore"
+  },
+  "mythic:Mythic Two-Weapon Fighting": {
+   "rating": 4,
+   "note": "Immediate action, 1 use: no two-weapon attack penalties for tier rounds. Rated for two-weapon fighters.",
+   "page": 16,
+   "db": "Mythic Two-Weapon Fighting",
+   "ref": "feats/feats-t.md:2839-2851",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Two-Weapon%20Fighting",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "EitR changes Two-Weapon Fighting itself. The mythic feat still removes whatever attack penalties remain.",
+    "page": 26
+   }
+  },
+  "mythic:Mythic Weapon Focus": {
+   "rating": 4,
+   "note": "Doubles your Weapon Focus and Greater Weapon Focus bonuses; swift action, 1 use: + half your tier on attacks that turn.",
+   "page": 16,
+   "db": "Mythic Weapon Focus",
+   "ref": "feats/feats-w.md:449-463",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Focus"
+  },
+  "mythic:Mythic Deadly Aim": {
+   "rating": 4,
+   "note": "Deadly Aim gives +3 damage per step instead of +2. Rated for archers.",
+   "page": 16,
+   "db": "Mythic Deadly Aim",
+   "ref": "feats/feats-d.md:450-462",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deadly%20Aim",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Deadly Aim is removed. Risky Strike is free at BAB +1. Agree whether Risky Strike counts (Ask Your GM #2).",
+    "page": 26
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Extra Mythic Power": {
+   "rating": 4,
+   "note": "+2 uses of mythic power a day.",
+   "page": 16,
+   "db": "Extra Mythic Power",
+   "ref": "feats/feats-e.md:3447-3457",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Mythic%20Power"
+  },
+  "mythic:Dual Path": {
+   "rating": 4,
+   "note": "Add a second path: its 1st-tier ability (such as the guardian's or trickster's) and its path ability list for every later pick. A champion/guardian is a strong tank.",
+   "page": 16,
+   "db": "Dual Path",
+   "ref": "feats/feats-d.md:4125-4137",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dual%20Path"
+  },
+  "mythic:Mythic Improved Initiative": {
+   "rating": 4,
+   "note": "+ your tier to initiative on top of Improved Initiative, and 1 use to treat your roll as a natural 20. With amazing initiative you act first almost always.",
+   "page": 16,
+   "db": "Mythic Improved Initiative",
+   "ref": "feats/feats-i.md:1191-1203",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Initiative"
+  },
+  "mythic:Mythic Two-Weapon Rend": {
+   "rating": 3,
+   "note": "Rend damage becomes 2d8 + double Str, and 1 use adds double your tier.",
+   "page": 16,
+   "db": "Mythic Two-Weapon Rend",
+   "ref": "feats/feats-t.md:2883-2895",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Two-Weapon%20Rend"
+  },
+  "mythic:Mythic Deadly Stroke": {
+   "rating": 3,
+   "note": "1 use: a Deadly Stroke can kill a living non-mythic foe outright unless it saves.",
+   "page": 16,
+   "db": "Mythic Deadly Stroke",
+   "ref": "feats/feats-d.md:555-567",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deadly%20Stroke"
+  },
+  "mythic:Mythic Point-Blank Shot": {
+   "rating": 3,
+   "note": "+2 instead of +1 within 30 ft., and 1 use (swift) adds half your tier.",
+   "page": 16,
+   "db": "Mythic Point-Blank Shot",
+   "ref": "feats/feats-p.md:1825-1835",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Point-Blank%20Shot",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "EitR is inconsistent: its feat table keeps Point-Blank Shot (needing Precise Shot) but Appendix IV says it is gone (Ask Your GM #2).",
+    "page": 26
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Rapid Reload": {
+   "rating": 3,
+   "note": "Rapid Reload for every crossbow and firearm; 1 use for a free-action reload. Rated for gunslingers and crossbows.",
+   "page": 16,
+   "db": "Mythic Rapid Reload",
+   "ref": "feats/feats-r.md:394-404",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Rapid%20Reload"
+  },
+  "mythic:Mythic Shot on the Run": {
+   "rating": 3,
+   "note": "Two ranged attacks at your highest bonus during the move. Needs BAB +6.",
+   "page": 16,
+   "db": "Mythic Shot on the Run",
+   "ref": "feats/feats-s.md:2717-2729",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shot%20on%20the%20Run"
+  },
+  "mythic:Mythic Distance Thrower": {
+   "rating": 3,
+   "note": "Thrown weapons have double range. Rated for throwers.",
+   "page": 16,
+   "db": "Mythic Distance Thrower",
+   "ref": "feats/feats-d.md:2559-2571",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Distance%20Thrower"
+  },
+  "mythic:Mythic Quick Draw": {
+   "rating": 3,
+   "note": "Draw any item, not just weapons; 1 use retrieves hidden items.",
+   "page": 16,
+   "db": "Mythic Quick Draw",
+   "ref": "feats/feats-q.md:143-155",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Quick%20Draw"
+  },
+  "mythic:Mythic Dodge": {
+   "rating": 3,
+   "note": "+1 more dodge AC, and immediate action, 1 use: +10 dodge AC against one attack.",
+   "page": 16,
+   "db": "Mythic Dodge",
+   "ref": "feats/feats-d.md:3189-3201",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dodge",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "EitR's Dodge also covers Mobility. The mythic feat works the same.",
+    "page": 26
+   }
+  },
+  "mythic:Mythic Improved Dirty Trick": {
+   "rating": 3,
+   "note": "+ half your tier to dirty tricks and CMD against them, and attacks of opportunity on creatures that try them on you.",
+   "page": 16,
+   "db": "Mythic Improved Dirty Trick",
+   "ref": "feats/feats-i.md:717-731",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Dirty%20Trick",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Improved Dirty Trick is replaced by Deft Maneuvers (Ask Your GM #2).",
+    "page": 26
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Improved Trip": {
+   "rating": 3,
+   "note": "+ half your tier to trip and to CMD against trips, and attacks of opportunity on creatures that try to trip you.",
+   "page": 16,
+   "db": "Mythic Improved Trip",
+   "ref": "feats/feats-i.md:2037-2051",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Trip",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Improved Trip is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+    "page": 26
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Improved Unarmed Strike": {
+   "rating": 3,
+   "note": "+ half your tier to unarmed damage, and 1 use lets unarmed strikes ignore hardness up to 15 for tier rounds. Opens Titan Strike.",
+   "page": 17,
+   "db": "Mythic Improved Unarmed Strike",
+   "ref": "feats/feats-i.md:2117-2129",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Unarmed%20Strike",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Improved Unarmed Strike is replaced by Unarmed Combatant (Ask Your GM #2).",
+    "page": 26
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Stunning Fist": {
+   "rating": 3,
+   "note": "+ half your tier to the DC, use it more than once a round, and 1 use for a free attempt.",
+   "page": 17,
+   "db": "Mythic Stunning Fist",
+   "ref": "feats/feats-s.md:7103-7115",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Stunning%20Fist"
+  },
+  "mythic:Mythic Skill Focus": {
+   "rating": 3,
+   "note": "Always take 10 or 20 with the chosen skill, even when rushed or threatened. One skill per feat.",
+   "page": 17,
+   "db": "Mythic Skill Focus",
+   "ref": "feats/feats-s.md:3337-3351",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Skill%20Focus"
+  },
+  "mythic:Extra Path Ability": {
+   "rating": 3,
+   "note": "One more path ability (needs 3rd tier).",
+   "page": 17,
+   "min_level": 3,
+   "db": "Extra Path Ability",
+   "ref": "feats/feats-e.md:3488-3500",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Path%20Ability"
+  },
+  "mythic:Mythic Paragon": {
+   "rating": 3,
+   "note": "Your tier counts as 2 higher for the strength of mythic abilities, feats and spells (not for access, power or surge dice).",
+   "page": 17,
+   "db": "Mythic Paragon",
+   "ref": "feats/feats-m.md:2817-2827",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mythic%20Paragon"
+  },
+  "mythic:Lucky Surge": {
+   "rating": 3,
+   "note": "Roll surge dice twice, take the higher. Needs Potent Surge and 3rd tier.",
+   "page": 17,
+   "min_level": 3,
+   "db": "Lucky Surge",
+   "ref": "feats/feats-l.md:1376-1388",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lucky%20Surge"
+  },
+  "mythic:Mythic Toughness": {
+   "rating": 3,
+   "note": "Toughness gives twice its hit points, and below 0 hit points you have DR 10/epic.",
+   "page": 17,
+   "db": "Mythic Toughness",
+   "ref": "feats/feats-t.md:1675-1687",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Toughness"
+  },
+  "mythic:Mythic Iron Will": {
+   "rating": 3,
+   "note": "Roll Will saves twice against non-mythic spells and abilities. Covers a martial character's weakest save.",
+   "page": 17,
+   "db": "Mythic Iron Will",
+   "ref": "feats/feats-i.md:3318-3330",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Iron%20Will"
+  },
+  "mythic:Mythic Far Shot": {
+   "rating": 2,
+   "note": "Swift action, 1 use: ignore range increment penalties for a turn.",
+   "page": 17,
+   "db": "Mythic Far Shot",
+   "ref": "feats/feats-f.md:296-308",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Far%20Shot"
+  },
+  "mythic:Mythic Throw Anything": {
+   "rating": 2,
+   "note": "+2 attack and damage with improvised thrown and splash weapons.",
+   "page": 17,
+   "db": "Mythic Throw Anything",
+   "ref": "feats/feats-t.md:1135-1147",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Throw%20Anything",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Throw Anything is folded into Catch Off-Guard (Ask Your GM #2).",
+    "page": 26
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Catch Off-Guard": {
+   "rating": 2,
+   "note": "+ tier damage with improvised weapons.",
+   "page": 17,
+   "db": "Mythic Catch Off-Guard",
+   "ref": "feats/feats-c.md:335-347",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Catch%20Off-Guard",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "EitR changes Catch Off-Guard (it absorbs Throw Anything). The mythic feat's damage still applies.",
+    "page": 26
+   }
+  },
+  "mythic:Mythic Mobility": {
+   "rating": 2,
+   "note": "Mobility gives +6, and a missed attack of opportunity lets you move 5 ft. free.",
+   "page": 17,
+   "db": "Mythic Mobility",
+   "ref": "feats/feats-m.md:1820-1832",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mobility",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Mobility is merged into Dodge. Agree whether Dodge qualifies (Ask Your GM #2).",
+    "page": 26
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Combat Expertise": {
+   "rating": 2,
+   "note": "Combat Expertise gives +2 more dodge AC; 1 use removes its penalty for a minute.",
+   "page": 17,
+   "db": "Mythic Combat Expertise",
+   "ref": "feats/feats-c.md:2119-2131",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Expertise",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Combat Expertise is removed. Defensive Stance is free at BAB +1 (Ask Your GM #2).",
+    "page": 26
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Improved Steal": {
+   "rating": 2,
+   "note": "+ half your tier to steal and CMD against it, and attacks of opportunity on creatures that try.",
+   "page": 17,
+   "db": "Mythic Improved Steal",
+   "ref": "feats/feats-i.md:1848-1862",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Steal",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Improved Steal is replaced by Deft Maneuvers (Ask Your GM #2).",
+    "page": 26
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Deceitful": {
+   "rating": 2,
+   "note": "+2 more on Bluff and Disguise, and 1 use to treat a check as a natural 20.",
+   "page": 17,
+   "db": "Mythic Deceitful",
+   "ref": "feats/feats-d.md:809-821",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deceitful"
+  },
+  "mythic:Mythic Stealthy": {
+   "rating": 2,
+   "note": "+2 more on Escape Artist and Stealth, and 1 use to treat a check as a natural 20.",
+   "page": 17,
+   "db": "Mythic Stealthy",
+   "ref": "feats/feats-s.md:6058-6070",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Stealthy"
+  },
+  "mythic:Potent Surge": {
+   "rating": 2,
+   "note": "+1 to every surge. Mostly a step to Lucky Surge.",
+   "page": 17,
+   "db": "Potent Surge",
+   "ref": "feats/feats-p.md:2102-2112",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Potent%20Surge"
+  },
+  "mythic:Mythic Great Fortitude": {
+   "rating": 2,
+   "note": "Roll Fortitude saves twice against non-mythic spells and abilities.",
+   "page": 17,
+   "db": "Mythic Great Fortitude",
+   "ref": "feats/feats-g.md:1086-1098",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Great%20Fortitude"
+  },
+  "mythic:Mythic Lightning Reflexes": {
+   "rating": 2,
+   "note": "Roll Reflex saves twice against non-mythic spells and abilities.",
+   "page": 17,
+   "db": "Mythic Lightning Reflexes",
+   "ref": "feats/feats-l.md:819-831",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lightning%20Reflexes"
+  },
+  "class:Rogue (Unchained)": {
+   "rating": 5,
+   "note": "Named by the path. Sneak attack every round with Surprise Strike, plus skill unlocks and debilitating injury.",
+   "page": 18,
+   "db": "Rogue (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue%20%28Unchained%29"
+  },
+  "class:Rogue": {
+   "rating": 5,
+   "note": "Named by the path. As the unchained rogue, with fewer tricks.",
+   "page": 18,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "class:Slayer": {
+   "rating": 5,
+   "note": "Studied target and sneak attack, and a full BAB to land the extra attacks.",
+   "page": 18,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "class:Alchemist": {
+   "rating": 4,
+   "note": "Named by the path. Deadly Throw with bombs, Fickle Attack, Assured Drinker and Enduring Elixir.",
+   "page": 18,
+   "db": "Alchemist",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Alchemist"
+  },
+  "class:Bard": {
+   "rating": 4,
+   "note": "Named by the path. Ghostly Performance, Unending Performance and the skill abilities; marshal is a strong rival.",
+   "page": 18,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "class:Investigator": {
+   "rating": 4,
+   "note": "Studied strike and the best skills: Assured Skill, Master Dilettante, Critical Skill.",
+   "page": 18,
+   "db": "Investigator",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Investigator"
+  },
+  "class:Ninja": {
+   "rating": 4,
+   "note": "A rogue variant with ki tricks: Vanishing Move and Shadow Stealth fit.",
+   "page": 18,
+   "db": "Ninja",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ninja"
+  },
+  "class:Gunslinger": {
+   "rating": 3,
+   "note": "Named by the path. Sniper's Riposte, Aim for the Eye and Ricochet; champion's Distant Barrage is the rival.",
+   "page": 18,
+   "db": "Gunslinger",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger"
+  },
+  "class:Mesmerist": {
+   "rating": 3,
+   "note": "Rebounding Stare and Quick Trick were written for mesmerists.",
+   "page": 18,
+   "db": "Mesmerist",
+   "source": "OA",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Mesmerist"
+  },
+  "class:Monk (Unchained)": {
+   "rating": 3,
+   "note": "Named by the path. Fleet Charge, Titan's Bane and Treacherous Critical; champion suits a damage monk too.",
+   "page": 18,
+   "db": "Monk (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Monk%20%28Unchained%29"
+  },
+  "class:Ranger": {
+   "rating": 3,
+   "note": "Named by the path. Archery with Aim for the Eye, or a skill ranger.",
+   "page": 18,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  },
+  "class:Fighter": {
+   "rating": 2,
+   "note": "Without sneak attack, the champion suits better.",
+   "page": 18,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: The Shadow Knife",
+   "level": 20,
+   "summary_only": true,
+   "page": 19,
+   "classes": [
+    [
+     "Rogue (Unchained)",
+     20
+    ],
+    [
+     "Trickster",
+     10
+    ]
+   ],
+   "summary": "An unchained rogue who sneak attacks twice a round against foes that are always flat-footed, with damage that climbs every round."
+  },
+  {
+   "name": "Build path 2: The Bombardier",
+   "level": 20,
+   "summary_only": true,
+   "page": 20,
+   "classes": [
+    [
+     "Alchemist",
+     20
+    ],
+    [
+     "Trickster",
+     10
+    ]
+   ],
+   "summary": "An alchemist who throws a second bomb every round, rolling twice to hit, whose damage dice never roll low and whose mutagen lasts all day."
+  },
+  {
+   "name": "Build path 3: The Ghost Gun",
+   "level": 20,
+   "summary_only": true,
+   "page": 20,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ],
+    [
+     "Trickster",
+     10
+    ]
+   ],
+   "summary": "A gunslinger who shoots without provoking, bounces shots around cover, and blinds what it crits."
+  },
+  {
+   "name": "Build path 4: The Jester",
+   "level": 20,
+   "summary_only": true,
+   "page": 21,
+   "classes": [
+    [
+     "Bard",
+     20
+    ],
+    [
+     "Trickster",
+     10
+    ]
+   ],
+   "summary": "A bard whose performance runs on its own, whose best bonus lasts all day on one ally, and whose jokes floor enemies with laughter."
+  },
+  {
+   "name": "Build path 5: The Master of All Trades",
+   "level": 20,
+   "summary_only": true,
+   "page": 21,
+   "classes": [
+    [
+     "Investigator",
+     20
+    ],
+    [
+     "Trickster",
+     10
+    ]
+   ],
+   "summary": "An investigator who can attempt any skill, never fails the one that matters, and copies an ally's class feature when the day demands it."
+  },
+  {
+   "name": "Build path 6: The Puppeteer",
+   "level": 20,
+   "summary_only": true,
+   "page": 22,
+   "classes": [
+    [
+     "Mesmerist",
+     20
+    ],
+    [
+     "Trickster",
+     10
+    ]
+   ],
+   "summary": "A mesmerist whose stare bounces between foes, whose tricks fire the instant they are needed, and whose whispers plant suggestions."
+  },
+  {
+   "name": "Build path 7: The Dirty Fighter",
+   "level": 20,
+   "summary_only": true,
+   "page": 22,
+   "classes": [
+    [
+     "Monk (Unchained)",
+     20
+    ],
+    [
+     "Trickster",
+     10
+    ]
+   ],
+   "summary": "An unchained monk who trips whole lines of foes, turns critical threats into free maneuvers, and dances through giants' spaces."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "The Shadow Knife",
+   "rating": 5,
+   "pitch": "An unchained rogue who sneak attacks twice a round against foes that are always flat-footed, with damage that climbs every round.",
+   "online": "Tier 1 (Surprise Strike); peaks at tier 6 with Bloody Streak and Precision Critical.",
+   "round": "Flank and full attack, then a swift Surprise Strike: the target is flat-footed, so it always takes sneak attack. From tier 6, Bloody Streak adds +1d6 each round you keep it up.",
+   "tags": [
+    "sneak attack",
+    "default"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Rogue (Unchained), two-weapon fighting with finesse weapons."
+    },
+    {
+     "what": "Race",
+     "text": "Half-elf or halfling."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 18, Con 14, Int 14, Wis 10, Cha 8."
+    },
+    {
+     "what": "Trickster attack",
+     "text": "Surprise Strike."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Dex at tiers 2, 4, 6 and 10; Con at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Weapon Finesse (from the unchained rogue's finesse training), Two-Weapon Fighting, Weapon Focus, Combat Expertise, Improved Initiative."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Compelling Feint; Mythic Two-Weapon Fighting"
+    },
+    {
+     "lvl": 2,
+     "text": "Defensive Move; +2 Dex"
+    },
+    {
+     "lvl": 3,
+     "text": "Fickle Attack; Mythic Weapon Finesse"
+    },
+    {
+     "lvl": 4,
+     "text": "Vanishing Move; +2 Dex"
+    },
+    {
+     "lvl": 5,
+     "text": "Extra Mythic Power; Mythic Improved Initiative"
+    },
+    {
+     "lvl": 6,
+     "text": "Bloody Streak; +2 Dex"
+    },
+    {
+     "lvl": 7,
+     "text": "Precision Critical; Extra Mythic Power"
+    },
+    {
+     "lvl": 8,
+     "text": "Mirror Dodge; +2 Con"
+    },
+    {
+     "lvl": 9,
+     "text": "Slayer's Cyclone; Mythic Weapon Focus"
+    },
+    {
+     "lvl": 10,
+     "text": "Supreme trickster; Fickle Attack again; +2 Dex"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": ""
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Sneak-attack immune foes: Fickle Attack still helps.",
+    "Weapon Finesse and Combat Expertise change under EitR (Ask Your GM #2)."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    2
+   ],
+   "page": 19,
+   "classes": [
+    [
+     "Rogue (Unchained)",
+     20
+    ],
+    [
+     "Trickster",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "name": "The Bombardier",
+   "rating": 5,
+   "pitch": "An alchemist who throws a second bomb every round, rolling twice to hit, whose damage dice never roll low and whose mutagen lasts all day.",
+   "online": "Tier 1 (Deadly Throw); peaks at tier 6 with Enduring Elixir.",
+   "round": "Throw bombs as a full attack, then a swift Deadly Throw bomb rolled twice + tier. Fickle Attack turns low bomb dice into maximum damage.",
+   "tags": [
+    "ranged",
+    "alchemist"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Alchemist (bomber)."
+    },
+    {
+     "what": "Race",
+     "text": "Human or tiefling."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 16, Con 12, Int 18, Wis 10, Cha 7."
+    },
+    {
+     "what": "Trickster attack",
+     "text": "Deadly Throw."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Int at tiers 2, 4 and 10; Dex at 6 and 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Point-Blank Shot, Precise Shot, Rapid Shot, Throw Anything, Distance Thrower."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Assured Drinker; Mythic Point-Blank Shot"
+    },
+    {
+     "lvl": 2,
+     "text": "Enhance Magic Items; +2 Int"
+    },
+    {
+     "lvl": 3,
+     "text": "Fickle Attack; Mythic Throw Anything"
+    },
+    {
+     "lvl": 4,
+     "text": "Fickle Attack again; +2 Int"
+    },
+    {
+     "lvl": 5,
+     "text": "Fickle Attack again; Mythic Rapid Shot"
+    },
+    {
+     "lvl": 6,
+     "text": "Enduring Elixir; +2 Dex"
+    },
+    {
+     "lvl": 7,
+     "text": "Mirror Dodge; Extra Mythic Power"
+    },
+    {
+     "lvl": 8,
+     "text": "Returning Flasks; +2 Dex"
+    },
+    {
+     "lvl": 9,
+     "text": "Precision Critical; Mythic Distance Thrower"
+    },
+    {
+     "lvl": 10,
+     "text": "Supreme trickster; Extra Mythic Power (path ability); +2 Int"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Vast Intelligence",
+     "why": ""
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Fire-immune foes: carry other bomb types.",
+    "Point-Blank Shot and Throw Anything change under EitR (Ask Your GM #2)."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    2
+   ],
+   "page": 20,
+   "classes": [
+    [
+     "Alchemist",
+     20
+    ],
+    [
+     "Trickster",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "name": "The Ghost Gun",
+   "rating": 4,
+   "pitch": "A gunslinger who shoots without provoking, bounces shots around cover, and blinds what it crits.",
+   "online": "Tier 1 (Surprise Strike and Sniper's Riposte); peaks at tier 6.",
+   "round": "Full attack with a pistol, then a swift Surprise Strike within 30 ft. against a flat-footed target. Ricochet ignores cover.",
+   "tags": [
+    "ranged",
+    "sniper"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Gunslinger."
+    },
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 18, Con 14, Int 10, Wis 14, Cha 8."
+    },
+    {
+     "what": "Trickster attack",
+     "text": "Surprise Strike."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Dex at tiers 2, 4, 6 and 10; Wis at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Point-Blank Shot, Precise Shot, Rapid Shot, Deadly Aim, Rapid Reload, Improved Initiative."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Sniper's Riposte; Mythic Rapid Shot"
+    },
+    {
+     "lvl": 2,
+     "text": "Ricochet; +2 Dex"
+    },
+    {
+     "lvl": 3,
+     "text": "Fickle Attack; Mythic Deadly Aim"
+    },
+    {
+     "lvl": 4,
+     "text": "Mirror Dodge; +2 Dex"
+    },
+    {
+     "lvl": 5,
+     "text": "Unintentional Feint; Mythic Rapid Reload"
+    },
+    {
+     "lvl": 6,
+     "text": "Precision Critical; +2 Dex"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Mythic Power; Mythic Point-Blank Shot"
+    },
+    {
+     "lvl": 8,
+     "text": "Mythic Sight; +2 Wis"
+    },
+    {
+     "lvl": 9,
+     "text": "Fickle Attack again; Mythic Improved Initiative"
+    },
+    {
+     "lvl": 10,
+     "text": "Supreme trickster; Defy Death; +2 Dex"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Without sneak attack, Precision Critical needs another precision source: check yours.",
+    "Deadly Aim changes under EitR (Ask Your GM #2)."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    2
+   ],
+   "page": 20,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ],
+    [
+     "Trickster",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "name": "The Jester",
+   "rating": 4,
+   "pitch": "A bard whose performance runs on its own, whose best bonus lasts all day on one ally, and whose jokes floor enemies with laughter.",
+   "online": "Tier 1 (Surprise Strike and Ghostly Performance); peaks at tier 6 with Unending Performance.",
+   "round": "Start inspire courage; it keeps going with no action. Cast, or Clown a foe into laughter, and use Surprise Strike when a foe is close.",
+   "tags": [
+    "bard",
+    "support"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Bard."
+    },
+    {
+     "what": "Race",
+     "text": "Gnome or half-elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 10, Wis 10, Cha 18."
+    },
+    {
+     "what": "Trickster attack",
+     "text": "Surprise Strike."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Cha at tiers 2, 4, 6 and 10; Dex at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Lingering Performance, Spell Focus (enchantment), Weapon Finesse, Deceitful, Skill Focus (Bluff)."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Ghostly Performance; Mythic Spell Lore"
+    },
+    {
+     "lvl": 2,
+     "text": "Clown; +2 Cha"
+    },
+    {
+     "lvl": 3,
+     "text": "Sardonic Wit; Extra Mythic Power"
+    },
+    {
+     "lvl": 4,
+     "text": "Perfect Lie; +2 Cha"
+    },
+    {
+     "lvl": 5,
+     "text": "Inspire Minions; Mythic Deceitful"
+    },
+    {
+     "lvl": 6,
+     "text": "Unending Performance; +2 Cha"
+    },
+    {
+     "lvl": 7,
+     "text": "Mirror Dodge; Mythic Skill Focus"
+    },
+    {
+     "lvl": 8,
+     "text": "Assured Skill; +2 Dex"
+    },
+    {
+     "lvl": 9,
+     "text": "Persuasive Countenance; Mythic Weapon Finesse"
+    },
+    {
+     "lvl": 10,
+     "text": "Supreme trickster; Mythic Spellcasting; +2 Cha"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Surprise Strike is weak without sneak attack: it is there for flat-footed bonuses.",
+    "The marshal gives a bard more party power."
+   ],
+   "eitr": null,
+   "ask_your_gm": [],
+   "page": 21,
+   "classes": [
+    [
+     "Bard",
+     20
+    ],
+    [
+     "Trickster",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "name": "The Master of All Trades",
+   "rating": 5,
+   "pitch": "An investigator who can attempt any skill, never fails the one that matters, and copies an ally's class feature when the day demands it.",
+   "online": "Tier 1 (Surprise Strike and Assured Skill); peaks at tier 6 with Class Mimic.",
+   "round": "Out of combat, Assured Skill makes the crucial check: roll twice and add your tier. In combat, studied combat and Surprise Strike for studied strike.",
+   "tags": [
+    "skills"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Investigator."
+    },
+    {
+     "what": "Race",
+     "text": "Human or elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 14, Con 14, Int 18, Wis 10, Cha 8."
+    },
+    {
+     "what": "Trickster attack",
+     "text": "Surprise Strike."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Int at tiers 2, 4, 6 and 10; Dex at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Skill Focus, Weapon Finesse, Improved Initiative."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Assured Skill; Mythic Skill Focus"
+    },
+    {
+     "lvl": 2,
+     "text": "Master Dilettante; +2 Int"
+    },
+    {
+     "lvl": 3,
+     "text": "Critical Skill; Mythic Improved Initiative"
+    },
+    {
+     "lvl": 4,
+     "text": "Unwavering Skill; +2 Int"
+    },
+    {
+     "lvl": 5,
+     "text": "This Might Just Work; Extra Mythic Power"
+    },
+    {
+     "lvl": 6,
+     "text": "Class Mimic; +2 Int"
+    },
+    {
+     "lvl": 7,
+     "text": "Perfect Mimic; Mythic Weapon Finesse"
+    },
+    {
+     "lvl": 8,
+     "text": "Mirror Dodge; +2 Dex"
+    },
+    {
+     "lvl": 9,
+     "text": "Path Dabbling; Mythic Paragon"
+    },
+    {
+     "lvl": 10,
+     "text": "Supreme trickster; Mythic Sight; +2 Int"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Vast Intelligence",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Skill abilities don't add damage: combat stays an investigator's.",
+    "Weapon Finesse changes under EitR (Ask Your GM #2)."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    2
+   ],
+   "page": 21,
+   "classes": [
+    [
+     "Investigator",
+     20
+    ],
+    [
+     "Trickster",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "name": "The Puppeteer",
+   "rating": 3,
+   "pitch": "A mesmerist whose stare bounces between foes, whose tricks fire the instant they are needed, and whose whispers plant suggestions.",
+   "online": "Tier 1 (Rebounding Stare); peaks at tier 3 with Quick Trick.",
+   "round": "Stare at the main foe and bounce it to others with Rebounding Stare. When an ally is attacked, Quick Trick implants and fires a trick at once.",
+   "tags": [
+    "mesmerist",
+    "control"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Mesmerist."
+    },
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 12, Wis 12, Cha 17."
+    },
+    {
+     "what": "Trickster attack",
+     "text": "Surprise Strike."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Cha at tiers 2, 4, 6 and 10; Con at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Spell Focus (enchantment), Extra Mesmerist Tricks, Improved Initiative, Deceitful."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rebounding Stare; Mythic Spell Lore"
+    },
+    {
+     "lvl": 2,
+     "text": "Persuasive Countenance; +2 Cha"
+    },
+    {
+     "lvl": 3,
+     "text": "Quick Trick; Extra Mythic Power"
+    },
+    {
+     "lvl": 4,
+     "text": "Menacing Whisper; +2 Cha"
+    },
+    {
+     "lvl": 5,
+     "text": "Perfect Lie; Mythic Deceitful"
+    },
+    {
+     "lvl": 6,
+     "text": "Sardonic Wit; +2 Cha"
+    },
+    {
+     "lvl": 7,
+     "text": "Mirror Dodge; Mythic Improved Initiative"
+    },
+    {
+     "lvl": 8,
+     "text": "No One of Consequence; +2 Con"
+    },
+    {
+     "lvl": 9,
+     "text": "Steal Power; Mythic Paragon"
+    },
+    {
+     "lvl": 10,
+     "text": "Supreme trickster; Mythic Spellcasting; +2 Cha"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Rebounding Stare costs 1 use per extra creature each round.",
+    "Quick Trick and Rebounding Stare are from Heroes of MathFinder World: check your table allows them."
+   ],
+   "eitr": null,
+   "ask_your_gm": [],
+   "page": 22,
+   "classes": [
+    [
+     "Mesmerist",
+     20
+    ],
+    [
+     "Trickster",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "name": "The Dirty Fighter",
+   "rating": 3,
+   "pitch": "An unchained monk who trips whole lines of foes, turns critical threats into free maneuvers, and dances through giants' spaces.",
+   "online": "Tier 1 (Fleet Charge and Treacherous Critical); peaks at tier 3.",
+   "round": "Flurry; on a threat, trip or dirty trick for free with Treacherous Critical, then Down Like Dominoes down the line. Fleet Charge for a move and an extra attack.",
+   "tags": [
+    "maneuvers",
+    "monk"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Monk (Unchained)."
+    },
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16, Dex 14, Con 14, Int 10, Wis 15, Cha 8."
+    },
+    {
+     "what": "Trickster attack",
+     "text": "Fleet Charge."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Str at tiers 2, 6 and 10; Wis at 4 and 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Improved Unarmed Strike, Combat Expertise, Improved Trip, Improved Dirty Trick."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Treacherous Critical; Mythic Improved Trip"
+    },
+    {
+     "lvl": 2,
+     "text": "Down Like Dominoes; +2 Str"
+    },
+    {
+     "lvl": 3,
+     "text": "Titan's Bane; Mythic Improved Dirty Trick"
+    },
+    {
+     "lvl": 4,
+     "text": "Deadly Dodge; +2 Wis"
+    },
+    {
+     "lvl": 5,
+     "text": "Combat Trickery; Mythic Improved Unarmed Strike"
+    },
+    {
+     "lvl": 6,
+     "text": "Combat Saboteur; +2 Str"
+    },
+    {
+     "lvl": 7,
+     "text": "Mirror Dodge; Extra Mythic Power"
+    },
+    {
+     "lvl": 8,
+     "text": "Fickle Attack; +2 Wis"
+    },
+    {
+     "lvl": 9,
+     "text": "Master of Escape; Mythic Combat Expertise"
+    },
+    {
+     "lvl": 10,
+     "text": "Supreme trickster; Pure Destiny; +2 Str"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": ""
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "The maneuver feats are replaced under EitR (Ask Your GM #2).",
+    "Champion gives a monk more damage."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    2
+   ],
+   "page": 22,
+   "classes": [
+    [
+     "Monk (Unchained)",
+     20
+    ],
+    [
+     "Trickster",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Mythic in your campaign",
+   "text": "Mythic is an optional rules layer. The GM decides when you ascend, your source of power, how many trials each tier takes and whether every PC is mythic. The rules suggest a pace that keeps your tier at about half your level. Settle all four before you plan past 1st tier.",
+   "entries": [],
+   "page": 27
+  },
+  {
+   "n": 2,
+   "title": "Mythic feats when EitR removes the base feat",
+   "text": "The Elephant in the Room removes or merges several feats that mythic feats build on (Power Attack, Deadly Aim, Weapon Finesse, the Improved maneuver feats, Improved Unarmed Strike and others). EitR never mentions mythic. Agree how each mythic feat is reached: the usual ruling is that the replacement (for example Risky Strike for Power Attack) counts as the base feat.",
+   "entries": [
+    "Mythic Weapon Finesse",
+    "Mythic Deadly Aim",
+    "Mythic Point-Blank Shot",
+    "Mythic Improved Dirty Trick",
+    "Mythic Improved Trip",
+    "Mythic Improved Unarmed Strike",
+    "Mythic Throw Anything",
+    "Mythic Mobility",
+    "Mythic Combat Expertise",
+    "Mythic Improved Steal",
+    "The Shadow Knife",
+    "The Bombardier",
+    "The Ghost Gun",
+    "The Master of All Trades",
+    "The Dirty Fighter"
+   ],
+   "page": 27
+  },
+  {
+   "n": 3,
+   "title": "Force of will: 6th or 7th tier",
+   "text": "Table 1-1 lists force of will at 6th tier, but the ability's own text says 7th tier. Agree which one your table uses.",
+   "entries": [],
+   "page": 27
+  },
+  {
+   "n": 4,
+   "title": "Place-bound and source-bound path abilities",
+   "text": "Some path abilities need a Mythic Realms location (Cenotaph, Doorway to the Red Star, Mana Well, Mordant Spire, Star Tower), a Herald trial (Mythic Origins), power from a cyclops myth-speaker (Distant Shores), a godling parent or the Hidden Ascension Stone. Only take them if your campaign gives you that source.",
+   "entries": [
+    "Defy Death",
+    "As Foretold",
+    "Seal of the Star Tower",
+    "Voice of the Spire",
+    "Spellscarred",
+    "Dampen Magic",
+    "Telepathic Mindlink",
+    "Hidden Name 434 Physiology",
+    "Touched by the Depths",
+    "Waters of Contemplation",
+    "Mortal Herald",
+    "Seat of Power"
+   ],
+   "page": 27
+  },
+  {
+   "n": 5,
+   "title": "Legendary items",
+   "text": "The GM decides the trial that bonds you to a legendary item, and can change the rolls an item's legendary surge applies to. Agree the item and its first abilities when you take the path ability.",
+   "entries": [],
+   "page": 27
+  },
+  {
+   "n": 6,
+   "title": "Experience and wealth for mythic characters",
+   "text": "Mythic characters face higher adjusted CRs, so the rules suggest the medium or slow XP and treasure track. Your level-to-tier ratio, and so the Build Path tables, depend on that choice.",
+   "entries": [],
+   "page": 27
+  },
+  {
+   "n": 7,
+   "title": "When mythic power comes back",
+   "text": "The rules say you can spend your mythic power \"each day\" and that it refreshes completely each day, but not at what moment. Agree one: at dawn, or after your 8 hours of rest (when spellcasters prepare). Recuperation and other mid-day rests never restore it.",
+   "entries": [],
+   "page": 27
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 26,
+  "depends_page": 26,
+  "depends_on_eitr": {
+   "Mythic Weapon Finesse": "Rating 5 under The Elephant in the Room: Weapon Finesse is removed (finesse weapons always use Dex to hit). Agree that finesse users qualify (Ask Your GM #2).",
+   "Mythic Two-Weapon Fighting": "Rating 4 under The Elephant in the Room: EitR changes Two-Weapon Fighting itself. The mythic feat still removes whatever attack penalties remain.",
+   "Mythic Deadly Aim": "Rating 4 under The Elephant in the Room: Deadly Aim is removed. Risky Strike is free at BAB +1. Agree whether Risky Strike counts (Ask Your GM #2).",
+   "Mythic Point-Blank Shot": "Rating 3 under The Elephant in the Room: EitR is inconsistent: its feat table keeps Point-Blank Shot (needing Precise Shot) but Appendix IV says it is gone (Ask Your GM #2).",
+   "Mythic Dodge": "Rating 3 under The Elephant in the Room: EitR's Dodge also covers Mobility. The mythic feat works the same.",
+   "Mythic Improved Dirty Trick": "Rating 3 under The Elephant in the Room: Improved Dirty Trick is replaced by Deft Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Trip": "Rating 3 under The Elephant in the Room: Improved Trip is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Unarmed Strike": "Rating 3 under The Elephant in the Room: Improved Unarmed Strike is replaced by Unarmed Combatant (Ask Your GM #2).",
+   "Mythic Throw Anything": "Rating 2 under The Elephant in the Room: Throw Anything is folded into Catch Off-Guard (Ask Your GM #2).",
+   "Mythic Catch Off-Guard": "Rating 2 under The Elephant in the Room: EitR changes Catch Off-Guard (it absorbs Throw Anything). The mythic feat's damage still applies.",
+   "Mythic Mobility": "Rating 2 under The Elephant in the Room: Mobility is merged into Dodge. Agree whether Dodge qualifies (Ask Your GM #2).",
+   "Mythic Combat Expertise": "Rating 2 under The Elephant in the Room: Combat Expertise is removed. Defensive Stance is free at BAB +1 (Ask Your GM #2).",
+   "Mythic Improved Steal": "Rating 2 under The Elephant in the Room: Improved Steal is replaced by Deft Maneuvers (Ask Your GM #2)."
+  },
+  "dependent_keys": [
+   "mythic:Mythic Weapon Finesse",
+   "mythic:Mythic Two-Weapon Fighting",
+   "mythic:Mythic Deadly Aim",
+   "mythic:Mythic Point-Blank Shot",
+   "mythic:Mythic Dodge",
+   "mythic:Mythic Improved Dirty Trick",
+   "mythic:Mythic Improved Trip",
+   "mythic:Mythic Improved Unarmed Strike",
+   "mythic:Mythic Throw Anything",
+   "mythic:Mythic Catch Off-Guard",
+   "mythic:Mythic Mobility",
+   "mythic:Mythic Combat Expertise",
+   "mythic:Mythic Improved Steal"
+  ],
+  "dependent": [
+   "mythic:Mythic Weapon Finesse",
+   "mythic:Mythic Two-Weapon Fighting",
+   "mythic:Mythic Deadly Aim",
+   "mythic:Mythic Point-Blank Shot",
+   "mythic:Mythic Dodge",
+   "mythic:Mythic Improved Dirty Trick",
+   "mythic:Mythic Improved Trip",
+   "mythic:Mythic Improved Unarmed Strike",
+   "mythic:Mythic Throw Anything",
+   "mythic:Mythic Catch Off-Guard",
+   "mythic:Mythic Mobility",
+   "mythic:Mythic Combat Expertise",
+   "mythic:Mythic Improved Steal"
+  ],
+  "not_dependent": [
+   "The mythic rules, tiers and base mythic abilities",
+   "The Trickster attack and every path ability",
+   "Universal path abilities",
+   "Mythic feats whose base feat EitR keeps unchanged",
+   "Base class ratings"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 26,
+  "depends_page": 26,
+  "depends_on_eitr": {
+   "Mythic Weapon Finesse": "Rating 5 under The Elephant in the Room: Weapon Finesse is removed (finesse weapons always use Dex to hit). Agree that finesse users qualify (Ask Your GM #2).",
+   "Mythic Two-Weapon Fighting": "Rating 4 under The Elephant in the Room: EitR changes Two-Weapon Fighting itself. The mythic feat still removes whatever attack penalties remain.",
+   "Mythic Deadly Aim": "Rating 4 under The Elephant in the Room: Deadly Aim is removed. Risky Strike is free at BAB +1. Agree whether Risky Strike counts (Ask Your GM #2).",
+   "Mythic Point-Blank Shot": "Rating 3 under The Elephant in the Room: EitR is inconsistent: its feat table keeps Point-Blank Shot (needing Precise Shot) but Appendix IV says it is gone (Ask Your GM #2).",
+   "Mythic Dodge": "Rating 3 under The Elephant in the Room: EitR's Dodge also covers Mobility. The mythic feat works the same.",
+   "Mythic Improved Dirty Trick": "Rating 3 under The Elephant in the Room: Improved Dirty Trick is replaced by Deft Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Trip": "Rating 3 under The Elephant in the Room: Improved Trip is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Unarmed Strike": "Rating 3 under The Elephant in the Room: Improved Unarmed Strike is replaced by Unarmed Combatant (Ask Your GM #2).",
+   "Mythic Throw Anything": "Rating 2 under The Elephant in the Room: Throw Anything is folded into Catch Off-Guard (Ask Your GM #2).",
+   "Mythic Catch Off-Guard": "Rating 2 under The Elephant in the Room: EitR changes Catch Off-Guard (it absorbs Throw Anything). The mythic feat's damage still applies.",
+   "Mythic Mobility": "Rating 2 under The Elephant in the Room: Mobility is merged into Dodge. Agree whether Dodge qualifies (Ask Your GM #2).",
+   "Mythic Combat Expertise": "Rating 2 under The Elephant in the Room: Combat Expertise is removed. Defensive Stance is free at BAB +1 (Ask Your GM #2).",
+   "Mythic Improved Steal": "Rating 2 under The Elephant in the Room: Improved Steal is replaced by Deft Maneuvers (Ask Your GM #2)."
+  },
+  "dependent_keys": [
+   "mythic:Mythic Weapon Finesse",
+   "mythic:Mythic Two-Weapon Fighting",
+   "mythic:Mythic Deadly Aim",
+   "mythic:Mythic Point-Blank Shot",
+   "mythic:Mythic Dodge",
+   "mythic:Mythic Improved Dirty Trick",
+   "mythic:Mythic Improved Trip",
+   "mythic:Mythic Improved Unarmed Strike",
+   "mythic:Mythic Throw Anything",
+   "mythic:Mythic Catch Off-Guard",
+   "mythic:Mythic Mobility",
+   "mythic:Mythic Combat Expertise",
+   "mythic:Mythic Improved Steal"
+  ],
+  "dependent": [
+   "mythic:Mythic Weapon Finesse",
+   "mythic:Mythic Two-Weapon Fighting",
+   "mythic:Mythic Deadly Aim",
+   "mythic:Mythic Point-Blank Shot",
+   "mythic:Mythic Dodge",
+   "mythic:Mythic Improved Dirty Trick",
+   "mythic:Mythic Improved Trip",
+   "mythic:Mythic Improved Unarmed Strike",
+   "mythic:Mythic Throw Anything",
+   "mythic:Mythic Catch Off-Guard",
+   "mythic:Mythic Mobility",
+   "mythic:Mythic Combat Expertise",
+   "mythic:Mythic Improved Steal"
+  ],
+  "not_dependent": [
+   "The mythic rules, tiers and base mythic abilities",
+   "The Trickster attack and every path ability",
+   "Universal path abilities",
+   "Mythic feats whose base feat EitR keeps unchanged",
+   "Base class ratings"
+  ]
+ },
+ "meta": {
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/mythic_trickster/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "MathFinder 1e Mythic Trickster Guide v1.1.pdf (v1.2: the Mythic Sight note says blindsense alone does not allow sneak attacks; the Jester, Master of All Trades and Puppeteer no longer take the Extra Mythic Power feat twice; five shared mythic feat notes corrected)",
+  "lvl_label": "min_level and build path levels count tiers, not class levels"
+ }
+}

@@ -1,0 +1,314 @@
+{
+ "guide": "MathFinder 1e Hidden Middle Sea Pirate Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Hidden Middle Sea Pirate Guide (MF1)",
+ "classes": [
+  "Hidden Middle Sea Pirate"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Sneak Attack": {
+   "rating": 4,
+   "note": "As the rogue's: +1d6 at 1st, 4th, 7th and 10th; stacks with sneak attack from another source.",
+   "page": 2,
+   "db": "Sneak Attack (Ex)",
+   "ref": "classes/prestige.md:4269-4348",
+   "source": "Pirates of the Hidden Middle Sea",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Middle%20Sea%20Pirate"
+  },
+  "feature:Advanced Tricks": {
+   "rating": 3,
+   "note": "At 6th, 8th and 9th, an advanced trick may replace a pirate trick: foot sweep (trip after a sneak attack), fearsome advance (demoralize after a sneak attack), defensive climber, shipboard authority (+1 morale bonus to allies), burst of speed. Only one sneak attack trick applies per attack.",
+   "page": 2,
+   "db": "Advanced Tricks",
+   "ref": "classes/prestige.md:4269-4348",
+   "source": "Pirates of the Hidden Middle Sea",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Middle%20Sea%20Pirate"
+  },
+  "feature:Pirate Talent": {
+   "rating": 3,
+   "note": "A pirate trick at 2nd, 3rd, 5th, 6th, 8th and 9th by the table (the text says 4th, 7th and 10th; ASK YOUR GM #1): classic duelist (+1 to hit with cutlass, rapier or short sword), hand stab, rigging monkey, storm sailor, deep breath, farseer, quick appraise, windrigger, drink for free.",
+   "page": 2,
+   "db": "Pirate Talent",
+   "ref": "classes/prestige.md:4269-4348",
+   "source": "Pirates of the Hidden Middle Sea",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Middle%20Sea%20Pirate"
+  },
+  "feeder:Rogue": {
+   "rating": 4,
+   "note": "All three skills fit and sneak attack stacks; talents and the rogue's capstone wait.",
+   "page": 2,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "feeder:Slayer": {
+   "rating": 3,
+   "note": "Sneak attack stacks; studied target and slayer talents stall.",
+   "page": 2,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feeder:Swashbuckler": {
+   "rating": 2,
+   "note": "Fits the theme, but deeds stop rising and Appraise is cross-class.",
+   "page": 2,
+   "db": "Swashbuckler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler"
+  },
+  "feeder:Fighter": {
+   "rating": 2,
+   "note": "Fits the theme, but 2 + Int skills and bonus feats stall.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Rapier corsair",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Rogue",
+     10
+    ],
+    [
+     "Hidden Middle Sea Pirate",
+     10
+    ]
+   ],
+   "summary": "A human rogue 5 with a rapier who enters at 6th, takes all ten pirate levels for sneak attack and the trip and demoralize tricks, and finishes as a rogue."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Rapier corsair",
+   "rating": 3,
+   "pitch": "A human rogue 5 with a rapier who enters at 6th, takes all ten pirate levels for sneak attack and the trip and demoralize tricks, and finishes as a rogue.",
+   "online": "Online at 6th (sneak attack 4d6); classic duelist at 7th; Spring Attack at 9th; fearsome advance at 11th; foot sweep at 13th.",
+   "round": "Flank or Spring Attack for sneak attack, then trip with foot sweep or demoralize with fearsome advance.",
+   "tags": [
+    "melee",
+    "skirmisher"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 18 (16 + 2), Con 14, Int 14, Wis 12, Cha 13."
+    },
+    {
+     "what": "Classes",
+     "text": "Rogue 5, Hidden Middle Sea Pirate 10, rogue 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any nonlawful."
+    }
+   ],
+   "multiclass": "Rogue to 5, all ten pirate levels, then rogue.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rogue 1: Improved Initiative, Toughness (human). Sneak attack 1d6."
+    },
+    {
+     "lvl": 2,
+     "text": "Rogue 2: Weapon Finesse (bonus) from the finesse rogue talent."
+    },
+    {
+     "lvl": 3,
+     "text": "Rogue 3: Weapon Focus (rapier)."
+    },
+    {
+     "lvl": 5,
+     "text": "Rogue 5: Dodge. 5 ranks each in Appraise, Profession (sailor) and Swim."
+    },
+    {
+     "lvl": 6,
+     "text": "Pirate 1: sneak attack 4d6 in all."
+    },
+    {
+     "lvl": 7,
+     "text": "Pirate 2: Mobility; classic duelist (trick)."
+    },
+    {
+     "lvl": 8,
+     "text": "Pirate 3: hand stab (trick)."
+    },
+    {
+     "lvl": 9,
+     "text": "Pirate 4: Spring Attack. Sneak attack 5d6."
+    },
+    {
+     "lvl": 10,
+     "text": "Pirate 5: storm sailor (trick)."
+    },
+    {
+     "lvl": 11,
+     "text": "Pirate 6: Dazzling Display; fearsome advance (trick)."
+    },
+    {
+     "lvl": 12,
+     "text": "Pirate 7: sneak attack 6d6."
+    },
+    {
+     "lvl": 13,
+     "text": "Pirate 8: Shatter Defenses; foot sweep (trick)."
+    },
+    {
+     "lvl": 14,
+     "text": "Pirate 9: shipboard authority (trick)."
+    },
+    {
+     "lvl": 15,
+     "text": "Pirate 10: Improved Critical (rapier). Sneak attack 7d6."
+    },
+    {
+     "lvl": 17,
+     "text": "Rogue 7: Critical Focus. Sneak attack 8d6."
+    },
+    {
+     "lvl": 19,
+     "text": "Rogue 9: Lightning Reflexes. Sneak attack 9d6."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 agile rapier",
+     "why": "Dex to damage."
+    },
+    {
+     "item": "Belt of incredible dexterity",
+     "why": "Attack, AC and Reflex."
+    },
+    {
+     "item": "Mithral chain shirt",
+     "why": "Light armor keeps you agile."
+    }
+   ],
+   "weak_points": [
+    "Many tricks only matter at sea.",
+    "Rogue talents stall for ten levels.",
+    "Only six class skills; the rogue's keep you skilled."
+   ],
+   "eitr": "Under EitR, Weapon Finesse is removed (the rapier uses Dex to hit anyway) and Mobility merges into Dodge, so the finesse rogue talent and the 7th-level feat go to other choices; Spring Attack then needs only Dodge.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Rogue",
+     10
+    ],
+    [
+     "Hidden Middle Sea Pirate",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "When pirate tricks arrive",
+   "text": "The class table gives a pirate trick at 2nd, 3rd, 5th, 6th, 8th and 9th (six tricks), but the text says 4th and every three levels after. This guide follows the table; agree which applies.",
+   "entries": [
+    "Rapier corsair"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Rapier corsair"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Rapier corsair"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Rogue 5": 6,
+    "Swashbuckler 5": 6,
+    "Slayer 5": 6,
+    "Fighter 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_inner_sea_pirate/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

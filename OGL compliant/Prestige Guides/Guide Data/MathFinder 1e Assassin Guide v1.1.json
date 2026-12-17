@@ -1,0 +1,347 @@
+{
+ "guide": "MathFinder 1e Assassin Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Assassin Guide (MF1)",
+ "classes": [
+  "Assassin"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Sneak Attack": {
+   "rating": 5,
+   "note": "+1d6 at 1st, 3rd, 5th, 7th and 9th, stacking with sneak attack from other classes.",
+   "page": 2,
+   "db": "Sneak Attack",
+   "ref": "classes/prestige.md:651-727",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Assassin"
+  },
+  "feature:Death Attack": {
+   "rating": 4,
+   "note": "Study a target for 3 rounds (standard actions), then within 3 rounds a melee sneak attack that deals damage: Fortitude save (DC 10 + assassin level + Int modifier) or die, or be paralyzed for 1d6 rounds + 1 per level (your choice). Fails if the target notices you or knows you as an enemy.",
+   "page": 2,
+   "db": "Death Attack (Ex)",
+   "ref": "classes/prestige.md:651-727",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Assassin"
+  },
+  "feature:Swift Death": {
+   "rating": 3,
+   "note": "At 9th, once a day, a death attack without study (still a melee sneak attack that deals damage).",
+   "page": 2,
+   "db": "Swift Death (Ex)",
+   "ref": "classes/prestige.md:651-727",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Assassin"
+  },
+  "feature:Hide in Plain Sight": {
+   "rating": 3,
+   "note": "At 8th, Stealth while observed within 10 ft. of dim light.",
+   "page": 2,
+   "db": "Hide in Plain Sight (Su)",
+   "ref": "classes/prestige.md:651-727",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Assassin"
+  },
+  "feature:Uncanny Dodge": {
+   "rating": 3,
+   "note": "At 2nd; improved uncanny dodge at 5th. If you already have it, you get the improved version.",
+   "page": 2,
+   "db": "Uncanny Dodge (Ex)",
+   "ref": "classes/prestige.md:651-727",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Assassin"
+  },
+  "feature:Angel of Death": {
+   "rating": 2,
+   "note": "At 10th, once a day, a successful death attack crumbles the body to dust: no raise dead or resurrection (true resurrection works). Declare before the attack.",
+   "page": 2,
+   "db": "Angel of Death (Su)",
+   "ref": "classes/prestige.md:651-727",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Assassin"
+  },
+  "feature:True Death": {
+   "rating": 2,
+   "note": "At 4th, victims of your death attack are harder to raise (caster level check DC 15 + assassin level, unless remove curse first).",
+   "page": 2,
+   "db": "True Death (Su)",
+   "ref": "classes/prestige.md:651-727",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Assassin"
+  },
+  "feature:Quiet Death": {
+   "rating": 1,
+   "note": "At 6th, after a death attack kills in a surprise round, a Stealth check to avoid being identified.",
+   "page": 2,
+   "db": "Quiet Death (Ex)",
+   "ref": "classes/prestige.md:651-727",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Assassin"
+  },
+  "feeder:Rogue (Unchained)": {
+   "rating": 4,
+   "note": "Sneak attack stacks, skills and talents; the assassin trades talents for the death attack.",
+   "page": 2,
+   "db": "Rogue (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue%20%28Unchained%29"
+  },
+  "feeder:Slayer": {
+   "rating": 3,
+   "note": "Full BAB and studied target; good at killing, but the slayer's own assassinate advanced talent (from slayer 10th) may suit you better.",
+   "page": 2,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feeder:Ninja": {
+   "rating": 3,
+   "note": "Same timing as the rogue; ki stalls.",
+   "page": 2,
+   "db": "Ninja",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ninja"
+  },
+  "feeder:Fighter": {
+   "rating": 2,
+   "note": "Enters easily but has no sneak attack to stack.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Bard": {
+   "rating": 2,
+   "note": "Disguise and Stealth are easy, but spells and performance stall.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Rapier assassin",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Rogue (Unchained)",
+     10
+    ],
+    [
+     "Assassin",
+     10
+    ]
+   ],
+   "summary": "A human Unchained rogue 5 who enters at 6th, stacks sneak attack to +10d6, and ends rogue 10 / assassin 10."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Rapier assassin",
+   "rating": 2,
+   "pitch": "A human Unchained rogue 5 who enters at 6th, stacks sneak attack to +10d6, and ends rogue 10 / assassin 10.",
+   "online": "Enters at 6th (death attack); hide in plain sight at 13th; swift death at 14th.",
+   "round": "Before a fight: study the target unseen for 3 rounds, then strike. In a fight: flank and sneak attack, using swift death once a day.",
+   "tags": [
+    "stealth",
+    "melee"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and +2 Dex."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 18 (16 + 2), Con 14, Int 15, Wis 12, Cha 11."
+    },
+    {
+     "what": "Classes",
+     "text": "Rogue (Unchained) 5, assassin 10, rogue (Unchained) 5. Sneak attack +10d6 at 20th."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any evil."
+    }
+   ],
+   "multiclass": "Unchained rogue to 5, all ten assassin levels, then rogue.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rogue 1: Dodge, Improved Initiative (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Rogue 3: Weapon Focus (rapier)."
+    },
+    {
+     "lvl": 5,
+     "text": "Rogue 5: Mobility. Stealth 5 ranks, Disguise 2 ranks."
+    },
+    {
+     "lvl": 6,
+     "text": "Assassin 1: Death attack, sneak attack +4d6."
+    },
+    {
+     "lvl": 7,
+     "text": "Assassin 2: Combat Reflexes."
+    },
+    {
+     "lvl": 9,
+     "text": "Assassin 4: Spring Attack."
+    },
+    {
+     "lvl": 11,
+     "text": "Assassin 6: Iron Will."
+    },
+    {
+     "lvl": 13,
+     "text": "Assassin 8: Improved Critical (rapier). Hide in plain sight."
+    },
+    {
+     "lvl": 14,
+     "text": "Assassin 9: swift death."
+    },
+    {
+     "lvl": 15,
+     "text": "Assassin 10: Critical Focus. Angel of death."
+    },
+    {
+     "lvl": 17,
+     "text": "Rogue 7: Toughness."
+    },
+    {
+     "lvl": 19,
+     "text": "Rogue 9: Great Fortitude."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Raises the death attack DC."
+    },
+    {
+     "item": "Hat of disguise",
+     "why": "Get close enough to study a target."
+    },
+    {
+     "item": "Agile or keen rapier",
+     "why": "Dex to damage, or more criticals."
+    }
+   ],
+   "weak_points": [
+    "Death attack needs 3 rounds unnoticed: rare once initiative is rolled.",
+    "Fewer skill ranks and no talents while an assassin.",
+    "Evil only: talk to your GM about the campaign."
+   ],
+   "eitr": "Mobility is removed under EitR (Dodge now includes it): spend that feat elsewhere. Spring Attack then needs only Dex 13, Dodge and BAB +4.",
+   "ask_your_gm": [],
+   "page": 3,
+   "classes": [
+    [
+     "Rogue (Unchained)",
+     10
+    ],
+    [
+     "Assassin",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "The assassin's kill",
+   "text": "The requirement is a roleplaying act (killing someone only to become an assassin). Agree with your GM how it happens and what it means for the party.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Rapier assassin"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Every class feature"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Rapier assassin"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Every class feature"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Rogue (Unchained) 5": 6,
+    "Slayer 5": 6,
+    "Ninja 5": 6,
+    "Fighter 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_assassin/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: the slayer row names the assassinate advanced slayer talent; there is no slayer assassin archetype)"
+ }
+}

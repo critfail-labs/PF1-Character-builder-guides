@@ -1,0 +1,328 @@
+{
+ "guide": "MathFinder 1e Student of Perfection Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Student of Perfection Guide (MF1)",
+ "classes": [
+  "Student of Perfection"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Martial Artist": {
+   "rating": 5,
+   "note": "Levels stack with brawler's flurry, fast movement, flurry of blows, stunning fist and unarmed strike from earlier classes; otherwise flurry and unarmed strike as a monk of your level; counts as monk levels for feats.",
+   "page": 2,
+   "db": "Martial Artist (Ex)",
+   "ref": "classes/prestige.md:8579-8662",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Student%20of%20Perfection"
+  },
+  "feature:Ki Powers": {
+   "rating": 4,
+   "note": "At 2nd, 4th, 6th, 8th and 10th, an unchained monk or house ki power: genie's blade, elemental fury, iron chain strike, ki missile, punish mistake, still air and others.",
+   "page": 2,
+   "db": "Ki Powers (Su)",
+   "ref": "classes/prestige.md:8579-8662",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Student%20of%20Perfection"
+  },
+  "feature:Ki Pool": {
+   "rating": 4,
+   "note": "Levels stack with any class ki pool; ki strike as a monk of your level, stacking with monk.",
+   "page": 2,
+   "db": "Ki Pool (Su)",
+   "ref": "classes/prestige.md:8579-8662",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Student%20of%20Perfection"
+  },
+  "feature:Bonus Feat": {
+   "rating": 3,
+   "note": "At 3rd and 7th, a house feat ignoring prerequisites (Untwisting Iron Strength, then Skin, and the other houses' pairs), or a bonus feat from your class at stacked level.",
+   "page": 2,
+   "db": "Bonus Feat",
+   "ref": "classes/prestige.md:8579-8662",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Student%20of%20Perfection"
+  },
+  "feature:AC Bonus": {
+   "rating": 3,
+   "note": "+1 dodge bonus to AC and CMD in light or no armor (+2 at 5th, +3 at 9th).",
+   "page": 2,
+   "db": "AC Bonus (Ex)",
+   "ref": "classes/prestige.md:8579-8662",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Student%20of%20Perfection"
+  },
+  "feeder:Monk (Unchained)": {
+   "rating": 5,
+   "note": "Everything that matters stacks and full BAB continues; style strikes, AC bonus and the evasion line stall.",
+   "page": 2,
+   "db": "Monk (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Monk%20%28Unchained%29"
+  },
+  "feeder:Monk": {
+   "rating": 4,
+   "note": "Flurry and unarmed damage stack and BAB improves; AC bonus and other monk features stall.",
+   "page": 2,
+   "db": "Monk",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Monk"
+  },
+  "feeder:Brawler": {
+   "rating": 4,
+   "note": "Brawler's flurry and unarmed damage stack; martial flexibility and maneuver training stall.",
+   "page": 2,
+   "db": "Brawler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler"
+  },
+  "feeder:Fighter": {
+   "rating": 3,
+   "note": "Bonus feats pay for entry; flurry and unarmed damage start from scratch.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Iron of the Untwisting House",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Monk (Unchained)",
+     10
+    ],
+    [
+     "Student of Perfection",
+     10
+    ]
+   ],
+   "summary": "A human unchained monk 5 of the Untwisting Iron house who enters at 6th, grapples with iron chain strike, takes all ten levels, and finishes as a monk."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Iron of the Untwisting House",
+   "rating": 4,
+   "pitch": "A human unchained monk 5 of the Untwisting Iron house who enters at 6th, grapples with iron chain strike, takes all ten levels, and finishes as a monk.",
+   "online": "Online at 6th (flurry, unarmed damage and ki keep rising); iron chain strike at 7th; Untwisting Iron Strength at 8th; Untwisting Iron Skin at 12th; +2 Strength at 15th.",
+   "round": "Flurry; grab a caster and spend ki on iron chain strike, then iron chain choke to stop verbal spells.",
+   "tags": [
+    "melee",
+    "control"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 15, Int 10, Wis 14, Cha 8."
+    },
+    {
+     "what": "Classes",
+     "text": "Monk (unchained) 5, Student of Perfection 10, monk (unchained) 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any lawful."
+    }
+   ],
+   "multiclass": "Unchained monk to 5, all ten student levels, then unchained monk.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Monk 1: Power Attack, Weapon Focus (unarmed strike) (human); Improved Unarmed Strike (bonus) from monk; Stunning Fist (bonus) from monk; Improved Grapple (bonus) from monk."
+    },
+    {
+     "lvl": 2,
+     "text": "Monk 2: Dodge (bonus) from monk."
+    },
+    {
+     "lvl": 3,
+     "text": "Monk 3: Toughness."
+    },
+    {
+     "lvl": 5,
+     "text": "Monk 5: Perfect Style. 5 ranks in Acrobatics and Perception."
+    },
+    {
+     "lvl": 6,
+     "text": "Student 1: AC bonus +1, ki pool, martial artist."
+    },
+    {
+     "lvl": 7,
+     "text": "Student 2: Improved Initiative. Iron chain strike (ki power)."
+    },
+    {
+     "lvl": 8,
+     "text": "Student 3: Untwisting Iron Strength (bonus) from student of perfection."
+    },
+    {
+     "lvl": 9,
+     "text": "Student 4: Improved Critical (unarmed strike). Elemental fury (ki power)."
+    },
+    {
+     "lvl": 11,
+     "text": "Student 6: Greater Grapple. Iron chain choke (ki power)."
+    },
+    {
+     "lvl": 12,
+     "text": "Student 7: Untwisting Iron Skin (bonus) from student of perfection."
+    },
+    {
+     "lvl": 13,
+     "text": "Student 8: Iron Will. Diamond resilience (ki power)."
+    },
+    {
+     "lvl": 15,
+     "text": "Student 10: Critical Focus. Diamond soul (ki power); perfection (+2 Str)."
+    },
+    {
+     "lvl": 16,
+     "text": "Monk 6: Improved Bull Rush (bonus) from monk."
+    },
+    {
+     "lvl": 17,
+     "text": "Monk 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 19,
+     "text": "Monk 9: Great Fortitude."
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of mighty fists",
+     "why": "Enhancement for unarmed strikes."
+    },
+    {
+     "item": "Belt of physical might",
+     "why": "Strength and Constitution."
+    },
+    {
+     "item": "Bracers of armor",
+     "why": "AC with no armor."
+    }
+   ],
+   "weak_points": [
+    "Poor Will save on student levels.",
+    "Monk AC bonus, style strikes and the evasion line stall.",
+    "Ki powers must come from your house list."
+   ],
+   "eitr": "Under EitR, Improved Unarmed Strike and Improved Grapple merge into Unarmed Combatant and Power Attack is removed, so the 1st-level picks change (ASK YOUR GM #1); Weapon Focus and Improved Critical cover the close weapons group.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Monk (Unchained)",
+     10
+    ],
+    [
+     "Student of Perfection",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Student of perfection entry under EitR",
+   "text": "EitR folds Improved Unarmed Strike into Unarmed Combatant but never mentions prestige classes. Agree that Unarmed Combatant meets the Improved Unarmed Strike requirement, and that a house feat granted \"ignoring prerequisites\" still ignores feats EitR removed (Combat Expertise for Unblinking Flame Feint).",
+   "entries": [
+    "Iron of the Untwisting House"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Iron of the Untwisting House"
+  ],
+  "not_dependent": [
+   "Skill requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Iron of the Untwisting House"
+  ],
+  "not_dependent": [
+   "Skill requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Unchained monk 5": 6,
+    "Monk 5": 6,
+    "Brawler 5": 6,
+    "Fighter 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_student_of_perfection/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: Improved Initiative replaces Furious Focus at 7th, which needs a two-handed weapon)"
+ }
+}

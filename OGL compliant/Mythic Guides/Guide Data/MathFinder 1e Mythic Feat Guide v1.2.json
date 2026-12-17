@@ -1,0 +1,2074 @@
+{
+ "guide": "MathFinder 1e Mythic Feat Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Mythic Feats Guide (MF1)",
+ "classes": [
+  "Champion"
+ ],
+ "covers": [
+  "All 162 mythic feats in the reference files",
+  "How mythic feats work",
+  "The best pick for every role",
+  "Plans by tier for five roles",
+  "The Elephant in the Room (THIRD-PARTY)",
+  "Gambit house rules"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "How to Use This Guide": 3,
+  "How Mythic Feats Work": 4,
+  "Melee damage and weapon feats": 5,
+  "Fear and intimidation": 6,
+  "Ranged and thrown": 7,
+  "Maneuvers and unarmed combat": 8,
+  "Mounted combat": 9,
+  "Defence, saves and movement": 9,
+  "Mythic power, surge and paths": 10,
+  "Spellcasting: DCs, arcane and occult": 11,
+  "Divine casting, channel and nature": 12,
+  "Skills and social": 12,
+  "Plans by Tier": 14,
+  "Official FAQs Every Mythic Hero Needs": 15,
+  "Traps and Common Misreadings": 16,
+  "Gambit House Rules for a Mythic Hero": 17,
+  "The Elephant in the Room": 18,
+  "Ask Your GM": 20,
+  "Sources and Method": 21,
+  "Index": 22
+ },
+ "ratings": {
+  "mythic:Mythic Power Attack": {
+   "rating": 5,
+   "note": "Power Attack gives +3 damage per step instead of +2, that bonus is doubled on a critical hit before the multiplier, and 1 use removes the attack penalty for a minute. The best damage feat in the game.",
+   "page": 5,
+   "db": "Mythic Power Attack",
+   "ref": "feats/feats-p.md:2150-2162",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Power%20Attack",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Power Attack is removed. Risky Strike is free at BAB +1. If Risky Strike counts as Power Attack for this feat, it is just as strong (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Weapon Finesse": {
+   "rating": 5,
+   "note": "Add Dex instead of Str to damage with finesse attacks, and a shield's armor check penalty doesn't apply. Makes a Dex warrior work. Rated for finesse builds.",
+   "page": 5,
+   "db": "Mythic Weapon Finesse",
+   "ref": "feats/feats-w.md:412-422",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Finesse",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Weapon Finesse is removed (finesse weapons always use Dex to hit). Agree that finesse users qualify (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Weapon Focus": {
+   "rating": 4,
+   "note": "Doubles your Weapon Focus and Greater Weapon Focus bonuses; swift action, 1 use: + half your tier on attacks that turn.",
+   "page": 5,
+   "db": "Mythic Weapon Focus",
+   "ref": "feats/feats-w.md:449-463",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Focus"
+  },
+  "mythic:Mythic Improved Critical": {
+   "rating": 4,
+   "note": "+1 to the weapon's critical multiplier (maximum x6). Needs BAB +8.",
+   "page": 5,
+   "db": "Mythic Improved Critical",
+   "ref": "feats/feats-i.md:608-622",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Critical"
+  },
+  "mythic:Mythic Critical Focus": {
+   "rating": 4,
+   "note": "Automatically confirm critical threats against non-mythic foes; fortification rolls twice and takes the worse. The crit build's first mythic feat.",
+   "page": 5,
+   "db": "Mythic Critical Focus",
+   "ref": "feats/feats-c.md:3925-3937",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Critical%20Focus"
+  },
+  "mythic:Mythic Vital Strike": {
+   "rating": 4,
+   "note": "Vital Strike multiplies your Str bonus, magic bonus and other crit-multiplied bonuses by the dice it rolls. Rated for single-attack builds (amazing initiative, Fleet Charge, mounted).",
+   "page": 5,
+   "db": "Mythic Vital Strike",
+   "ref": "feats/feats-v.md:914-926",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Vital%20Strike"
+  },
+  "mythic:Mythic Combat Reflexes": {
+   "rating": 4,
+   "note": "Any number of attacks of opportunity a round; 1 use (swift) lets you hit foes again when they move. Rated for reach lockdown.",
+   "page": 5,
+   "db": "Mythic Combat Reflexes",
+   "ref": "feats/feats-c.md:2192-2204",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Reflexes"
+  },
+  "mythic:Mythic Two-Weapon Fighting": {
+   "rating": 4,
+   "note": "Immediate action, 1 use: no two-weapon attack penalties for tier rounds. Rated for two-weapon fighters.",
+   "page": 5,
+   "db": "Mythic Two-Weapon Fighting",
+   "ref": "feats/feats-t.md:2839-2851",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Two-Weapon%20Fighting",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "EitR changes Two-Weapon Fighting itself. The mythic feat still removes whatever attack penalties remain.",
+    "page": 18
+   }
+  },
+  "mythic:Mythic Weapon Specialization": {
+   "rating": 3,
+   "note": "+ half your tier damage with the weapon, stacking with Weapon and Greater Weapon Specialization.",
+   "page": 5,
+   "db": "Mythic Weapon Specialization",
+   "ref": "feats/feats-w.md:542-554",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Specialization"
+  },
+  "mythic:Mythic Critical Mastery": {
+   "rating": 3,
+   "note": "One more critical feat on each critical for every 3 tiers. Needs Mythic Critical Focus.",
+   "page": 5,
+   "db": "Mythic Critical Mastery",
+   "ref": "feats/feats-c.md:3954-3966",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Critical%20Mastery"
+  },
+  "mythic:Mythic Bleeding Critical": {
+   "rating": 3,
+   "note": "Bleed rises by your tier and is harder to stop. Needs Mythic Critical Focus.",
+   "page": 5,
+   "db": "Mythic Bleeding Critical",
+   "ref": "feats/feats-b.md:1095-1109",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Bleeding%20Critical"
+  },
+  "mythic:Mythic Cleave": {
+   "rating": 3,
+   "note": "Cleave and Great Cleave reach any foe in reach, and 1 use keeps cleaving as long as you hit.",
+   "page": 5,
+   "db": "Mythic Cleave",
+   "ref": "feats/feats-c.md:1669-1679",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Cleave"
+  },
+  "mythic:Mythic Two-Weapon Rend": {
+   "rating": 3,
+   "note": "Rend damage becomes 2d8 + double Str, and 1 use adds double your tier.",
+   "page": 5,
+   "db": "Mythic Two-Weapon Rend",
+   "ref": "feats/feats-t.md:2883-2895",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Two-Weapon%20Rend"
+  },
+  "mythic:Mythic Lunge": {
+   "rating": 3,
+   "note": "No AC penalty against a creature you hit with Lunge; 1 use removes it either way.",
+   "page": 5,
+   "db": "Mythic Lunge",
+   "ref": "feats/feats-l.md:1403-1415",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lunge"
+  },
+  "mythic:Mythic Spring Attack": {
+   "rating": 3,
+   "note": "No 10-ft. minimum move before the attack, and 1 use stops the move provoking. Needs BAB +6.",
+   "page": 5,
+   "db": "Mythic Spring Attack",
+   "ref": "feats/feats-s.md:5499-5509",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spring%20Attack"
+  },
+  "mythic:Mythic Strike Back": {
+   "rating": 3,
+   "note": "A readied attack against a foe out of reach lets you step, or move your speed for 1 use.",
+   "page": 5,
+   "db": "Mythic Strike Back",
+   "ref": "feats/feats-s.md:6829-6841",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Strike%20Back"
+  },
+  "mythic:Mythic Deadly Stroke": {
+   "rating": 3,
+   "note": "1 use: a Deadly Stroke can kill a living non-mythic foe outright unless it saves.",
+   "page": 5,
+   "db": "Mythic Deadly Stroke",
+   "ref": "feats/feats-d.md:555-567",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deadly%20Stroke"
+  },
+  "mythic:Mythic Penetrating Strike": {
+   "rating": 3,
+   "note": "Ignore 1 more point of DR per 3 tiers, and DR/— too.",
+   "page": 5,
+   "db": "Mythic Penetrating Strike",
+   "ref": "feats/feats-p.md:622-634",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Penetrating%20Strike"
+  },
+  "mythic:Mythic Spellbreaker": {
+   "rating": 3,
+   "note": "Non-mythic foes you threaten provoke whenever they cast, even defensively or quickened.",
+   "page": 5,
+   "db": "Mythic Spellbreaker",
+   "ref": "feats/feats-s.md:4852-4866",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spellbreaker"
+  },
+  "mythic:Mythic Arcane Strike": {
+   "rating": 3,
+   "note": "Arcane Strike lasts a minute, and 1 use adds a weapon special ability. Rated for magi and bloodragers.",
+   "page": 5,
+   "db": "Mythic Arcane Strike",
+   "ref": "feats/feats-a.md:1909-1921",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Arcane%20Strike"
+  },
+  "mythic:Mythic Guided Hand": {
+   "rating": 3,
+   "note": "Add Wis instead of Str or Dex to damage with your deity's favored weapon. Rated for warpriests and Wis-based fighters.",
+   "page": 5,
+   "db": "Mythic Guided Hand",
+   "ref": "feats/feats-g.md:2457-2469",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Guided%20Hand"
+  },
+  "mythic:Mythic Death from Above": {
+   "rating": 3,
+   "note": "Charging from above or higher ground raises the critical multiplier by 2 (max x6), and a hit allows a free trip.",
+   "page": 6,
+   "db": "Mythic Death from Above",
+   "ref": "feats/feats-d.md:658-670",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Death%20from%20Above"
+  },
+  "mythic:Mythic Dastardly Finish": {
+   "rating": 3,
+   "note": "Coup de grace dazed and staggered non-mythic foes, and any creature's Fortitude save against your coup de grace takes a penalty equal to your tier.",
+   "page": 6,
+   "db": "Mythic Dastardly Finish",
+   "ref": "feats/feats-d.md:252-264",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dastardly%20Finish"
+  },
+  "mythic:Mythic Shield Focus": {
+   "rating": 3,
+   "note": "Shield and its enhancement bonus apply to touch AC; 1 use adds them to a Fort or Reflex save. Rated for shield users.",
+   "page": 6,
+   "db": "Mythic Shield Focus",
+   "ref": "feats/feats-s.md:2256-2268",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shield%20Focus",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "EitR changes Shield Focus itself. The mythic feat still adds the shield to touch AC.",
+    "page": 18
+   }
+  },
+  "mythic:Mythic Charge Through": {
+   "rating": 3,
+   "note": "Ignore allies in your charge path, and 1 use for another overrun against a second foe in the same charge. Rated for chargers.",
+   "page": 6,
+   "db": "Mythic Charge Through",
+   "ref": "feats/feats-c.md:1233-1245",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Charge%20Through"
+  },
+  "mythic:Mythic Furious Focus": {
+   "rating": 2,
+   "note": "No Power Attack penalty on attacks of opportunity; 1 use removes the penalty for a round. Mythic Power Attack already does this for a minute.",
+   "page": 6,
+   "db": "Mythic Furious Focus",
+   "ref": "feats/feats-f.md:3017-3029",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Furious%20Focus",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Its prerequisite Power Attack is removed (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Two-Weapon Defense": {
+   "rating": 2,
+   "note": "Add the better weapon enhancement bonus to the shield bonus.",
+   "page": 6,
+   "db": "Mythic Two-Weapon Defense",
+   "ref": "feats/feats-t.md:2775-2787",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Two-Weapon%20Defense"
+  },
+  "mythic:Mythic Disruptive": {
+   "rating": 2,
+   "note": "+ half your tier to the DC to cast defensively near you.",
+   "page": 6,
+   "db": "Mythic Disruptive",
+   "ref": "feats/feats-d.md:2457-2469",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Disruptive"
+  },
+  "mythic:Mythic Catch Off-Guard": {
+   "rating": 2,
+   "note": "+ tier damage with improvised weapons.",
+   "page": 6,
+   "db": "Mythic Catch Off-Guard",
+   "ref": "feats/feats-c.md:335-347",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Catch%20Off-Guard",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "EitR changes Catch Off-Guard (it absorbs Throw Anything). The mythic feat's damage still applies.",
+    "page": 18
+   }
+  },
+  "mythic:Mythic Blind-Fight": {
+   "rating": 2,
+   "note": "Swift action, 1 use: ignore concealment miss chances for tier rounds.",
+   "page": 6,
+   "db": "Mythic Blind-Fight",
+   "ref": "feats/feats-b.md:1326-1338",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Blind-Fight"
+  },
+  "mythic:Mythic Combat Expertise": {
+   "rating": 2,
+   "note": "Combat Expertise gives +2 more dodge AC; 1 use removes its penalty for a minute.",
+   "page": 6,
+   "db": "Mythic Combat Expertise",
+   "ref": "feats/feats-c.md:2119-2131",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Expertise",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Combat Expertise is removed. Defensive Stance is free at BAB +1 (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Shield Slam": {
+   "rating": 2,
+   "note": "A foe slammed into a wall takes 1d6 per 2 tiers.",
+   "page": 6,
+   "db": "Mythic Shield Slam",
+   "ref": "feats/feats-s.md:2386-2398",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shield%20Slam"
+  },
+  "mythic:Mythic Saving Shield": {
+   "rating": 2,
+   "note": "Saving Shield grants +3, and a negated attack lets you make an attack of opportunity.",
+   "page": 6,
+   "db": "Mythic Saving Shield",
+   "ref": "feats/feats-s.md:423-435",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Saving%20Shield"
+  },
+  "mythic:Mythic Dazzling Display": {
+   "rating": 3,
+   "note": "Use Dazzling Display as a move or swift action at a penalty; 1 use makes foes frightened.",
+   "page": 6,
+   "db": "Mythic Dazzling Display",
+   "ref": "feats/feats-d.md:365-377",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dazzling%20Display"
+  },
+  "mythic:Mythic Intimidating Prowess": {
+   "rating": 3,
+   "note": "+ tier to Intimidate against non-mythic foes.",
+   "page": 6,
+   "db": "Mythic Intimidating Prowess",
+   "ref": "feats/feats-i.md:3164-3176",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Intimidating%20Prowess"
+  },
+  "mythic:Mythic Shatter Defenses": {
+   "rating": 3,
+   "note": "A foe you shatter is flat-footed to everyone, not just you.",
+   "page": 6,
+   "db": "Mythic Shatter Defenses",
+   "ref": "feats/feats-s.md:2152-2164",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shatter%20Defenses"
+  },
+  "mythic:Mythic Dreadful Carnage": {
+   "rating": 3,
+   "note": "Demoralize non-mythic foes out to 60 ft., and 1 use makes them frightened.",
+   "page": 6,
+   "db": "Mythic Dreadful Carnage",
+   "ref": "feats/feats-d.md:3921-3933",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dreadful%20Carnage"
+  },
+  "mythic:Mythic Rapid Shot": {
+   "rating": 5,
+   "note": "Ignore Rapid Shot's -2 penalty, or make two extra attacks instead of one. Rated for archers.",
+   "page": 7,
+   "db": "Mythic Rapid Shot",
+   "ref": "feats/feats-r.md:441-453",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Rapid%20Shot"
+  },
+  "mythic:Mythic Manyshot": {
+   "rating": 4,
+   "note": "Two arrows with both your first and second attacks on a full attack. Rated for archers.",
+   "page": 7,
+   "db": "Mythic Manyshot",
+   "ref": "feats/feats-m.md:512-522",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Manyshot"
+  },
+  "mythic:Mythic Deadly Aim": {
+   "rating": 4,
+   "note": "Deadly Aim gives +3 damage per step instead of +2. Rated for archers.",
+   "page": 7,
+   "db": "Mythic Deadly Aim",
+   "ref": "feats/feats-d.md:450-462",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deadly%20Aim",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Deadly Aim is removed. Risky Strike is free at BAB +1. Agree whether Risky Strike counts (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Point-Blank Shot": {
+   "rating": 3,
+   "note": "+2 instead of +1 within 30 ft., and 1 use (swift) adds half your tier.",
+   "page": 7,
+   "db": "Mythic Point-Blank Shot",
+   "ref": "feats/feats-p.md:1825-1835",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Point-Blank%20Shot",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "EitR is inconsistent: its feat table keeps Point-Blank Shot (needing Precise Shot) but Appendix IV says it is gone (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Shot on the Run": {
+   "rating": 3,
+   "note": "Two ranged attacks at your highest bonus during the move. Needs BAB +6.",
+   "page": 7,
+   "db": "Mythic Shot on the Run",
+   "ref": "feats/feats-s.md:2717-2729",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shot%20on%20the%20Run"
+  },
+  "mythic:Mythic Rapid Reload": {
+   "rating": 3,
+   "note": "Rapid Reload for every crossbow and firearm; 1 use for a free-action reload. Rated for gunslingers and crossbows.",
+   "page": 7,
+   "db": "Mythic Rapid Reload",
+   "ref": "feats/feats-r.md:394-404",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Rapid%20Reload"
+  },
+  "mythic:Mythic Elven Accuracy": {
+   "rating": 3,
+   "note": "With a bow, ignore concealment and reroll total-concealment misses. Elves only.",
+   "page": 7,
+   "db": "Mythic Elven Accuracy",
+   "ref": "feats/feats-e.md:849-861",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Elven%20Accuracy"
+  },
+  "mythic:Mythic Pinpoint Targeting": {
+   "rating": 3,
+   "note": "Use Pinpoint Targeting after moving up to 5 ft. per tier.",
+   "page": 7,
+   "db": "Mythic Pinpoint Targeting",
+   "ref": "feats/feats-p.md:1184-1196",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Pinpoint%20Targeting"
+  },
+  "mythic:Mythic Distance Thrower": {
+   "rating": 3,
+   "note": "Thrown weapons have double range. Rated for throwers.",
+   "page": 7,
+   "db": "Mythic Distance Thrower",
+   "ref": "feats/feats-d.md:2559-2571",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Distance%20Thrower"
+  },
+  "mythic:Mythic Quick Draw": {
+   "rating": 3,
+   "note": "Draw any item, not just weapons; 1 use retrieves hidden items.",
+   "page": 7,
+   "db": "Mythic Quick Draw",
+   "ref": "feats/feats-q.md:143-155",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Quick%20Draw"
+  },
+  "mythic:Mythic Far Shot": {
+   "rating": 2,
+   "note": "Swift action, 1 use: ignore range increment penalties for a turn.",
+   "page": 7,
+   "db": "Mythic Far Shot",
+   "ref": "feats/feats-f.md:296-308",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Far%20Shot"
+  },
+  "mythic:Mythic Throw Anything": {
+   "rating": 2,
+   "note": "+2 attack and damage with improvised thrown and splash weapons.",
+   "page": 7,
+   "db": "Mythic Throw Anything",
+   "ref": "feats/feats-t.md:1135-1147",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Throw%20Anything",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Throw Anything is folded into Catch Off-Guard (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Deflect Arrows": {
+   "rating": 2,
+   "note": "Deflect half your tier more ranged attacks a round, and 1 use to deflect a ray.",
+   "page": 7,
+   "db": "Mythic Deflect Arrows",
+   "ref": "feats/feats-d.md:1076-1088",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deflect%20Arrows",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "EitR changes Deflect Arrows itself. The mythic feat still adds its extra deflections.",
+    "page": 18
+   }
+  },
+  "mythic:Mythic Snatch Arrows": {
+   "rating": 2,
+   "note": "Catch a thrown melee weapon and attack with it at once; 1 use makes it free.",
+   "page": 7,
+   "db": "Mythic Snatch Arrows",
+   "ref": "feats/feats-s.md:4090-4102",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Snatch%20Arrows"
+  },
+  "mythic:Mythic Missile Shield": {
+   "rating": 2,
+   "note": "Deflect half your tier more ranged attacks a round, and 1 use to deflect a ray.",
+   "page": 7,
+   "db": "Mythic Missile Shield",
+   "ref": "feats/feats-m.md:1706-1718",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Missile%20Shield"
+  },
+  "mythic:Mythic Eagle Eyes": {
+   "rating": 1,
+   "note": "Ignore up to -10 distance penalties on visual Perception, or all of them for a round for 1 use.",
+   "page": 7,
+   "db": "Mythic Eagle Eyes",
+   "ref": "feats/feats-e.md:16-28",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Eagle%20Eyes"
+  },
+  "mythic:Mythic Improved Grapple": {
+   "rating": 4,
+   "note": "+ half your tier to grapple and to CMD against grapples, and attacks of opportunity on creatures that try to grapple you. Rated for grapplers.",
+   "page": 8,
+   "db": "Mythic Improved Grapple",
+   "ref": "feats/feats-i.md:1064-1078",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Grapple",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Improved Grapple is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Titan Strike": {
+   "rating": 4,
+   "note": "Unarmed strikes deal damage as one size larger, plus +1 per size the target is larger on bull rush, drag, grapple, overrun, sunder and trip. Needs Mythic Improved Unarmed Strike. Rated for unarmed builds.",
+   "page": 8,
+   "db": "Titan Strike",
+   "ref": "feats/feats-t.md:1333-1345",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Titan%20Strike",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Its prerequisite rests on Improved Unarmed Strike, which EitR replaces (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Improved Trip": {
+   "rating": 3,
+   "note": "+ half your tier to trip and to CMD against trips, and attacks of opportunity on creatures that try to trip you.",
+   "page": 8,
+   "db": "Mythic Improved Trip",
+   "ref": "feats/feats-i.md:2037-2051",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Trip",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Improved Trip is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Improved Bull Rush": {
+   "rating": 3,
+   "note": "+ half your tier to bull rush and CMD against it, and attacks of opportunity on creatures that try.",
+   "page": 8,
+   "db": "Mythic Improved Bull Rush",
+   "ref": "feats/feats-i.md:439-453",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Bull%20Rush",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Improved Bull Rush is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Improved Dirty Trick": {
+   "rating": 3,
+   "note": "+ half your tier to dirty tricks and CMD against them, and attacks of opportunity on creatures that try them on you.",
+   "page": 8,
+   "db": "Mythic Improved Dirty Trick",
+   "ref": "feats/feats-i.md:717-731",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Dirty%20Trick",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Improved Dirty Trick is replaced by Deft Maneuvers (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Improved Unarmed Strike": {
+   "rating": 3,
+   "note": "+ half your tier to unarmed damage, and 1 use lets unarmed strikes ignore hardness up to 15 for tier rounds. Opens Titan Strike.",
+   "page": 8,
+   "db": "Mythic Improved Unarmed Strike",
+   "ref": "feats/feats-i.md:2117-2129",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Unarmed%20Strike",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Improved Unarmed Strike is replaced by Unarmed Combatant (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Stunning Fist": {
+   "rating": 3,
+   "note": "+ half your tier to the DC, use it more than once a round, and 1 use for a free attempt.",
+   "page": 8,
+   "db": "Mythic Stunning Fist",
+   "ref": "feats/feats-s.md:7103-7115",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Stunning%20Fist"
+  },
+  "mythic:Mythic Gorgon's Fist": {
+   "rating": 3,
+   "note": "The target is dazed instead of staggered; 1 use to raise the DC by half your tier.",
+   "page": 8,
+   "db": "Mythic Gorgon's Fist",
+   "ref": "feats/feats-g.md:723-735",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Gorgon%27s%20Fist"
+  },
+  "mythic:Mythic Medusa's Wrath": {
+   "rating": 3,
+   "note": "Trade the extra unarmed strikes for one hit that staggers on a failed Fort save; 1 use makes it last longer.",
+   "page": 8,
+   "db": "Mythic Medusa's Wrath",
+   "ref": "feats/feats-m.md:1235-1247",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Medusa%27s%20Wrath",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Its chain rests on Improved Unarmed Strike and Scorpion Style, which EitR replaces (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Improved Disarm": {
+   "rating": 2,
+   "note": "+ half your tier to disarm and CMD against it, and attacks of opportunity on creatures that try.",
+   "page": 8,
+   "db": "Mythic Improved Disarm",
+   "ref": "feats/feats-i.md:748-762",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Disarm",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Improved Disarm is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Improved Drag": {
+   "rating": 2,
+   "note": "+ half your tier to drag and CMD against it, and attacks of opportunity on creatures that try.",
+   "page": 8,
+   "db": "Mythic Improved Drag",
+   "ref": "feats/feats-i.md:792-806",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Drag"
+  },
+  "mythic:Mythic Improved Overrun": {
+   "rating": 2,
+   "note": "+ half your tier to overrun and CMD against it, and attacks of opportunity on creatures that try.",
+   "page": 8,
+   "db": "Mythic Improved Overrun",
+   "ref": "feats/feats-i.md:1427-1441",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Overrun",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Improved Overrun is replaced by Powerful Maneuvers (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Improved Reposition": {
+   "rating": 2,
+   "note": "+ half your tier to reposition and CMD against it, and attacks of opportunity on creatures that try.",
+   "page": 8,
+   "db": "Mythic Improved Reposition",
+   "ref": "feats/feats-i.md:1616-1630",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Reposition",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Improved Reposition is replaced by Deft Maneuvers (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Improved Steal": {
+   "rating": 2,
+   "note": "+ half your tier to steal and CMD against it, and attacks of opportunity on creatures that try.",
+   "page": 8,
+   "db": "Mythic Improved Steal",
+   "ref": "feats/feats-i.md:1848-1862",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Steal",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Improved Steal is replaced by Deft Maneuvers (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Improved Sunder": {
+   "rating": 2,
+   "note": "+ half your tier to sunder and CMD against it, and attacks of opportunity on creatures that try.",
+   "page": 9,
+   "db": "Mythic Improved Sunder",
+   "ref": "feats/feats-i.md:1940-1954",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Sunder",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Improved Sunder is replaced by Powerful Maneuvers (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Scorpion Style": {
+   "rating": 2,
+   "note": "Speed reduction lasts tier rounds longer, and 1 use slows the target as the spell.",
+   "page": 9,
+   "db": "Mythic Scorpion Style",
+   "ref": "feats/feats-s.md:731-743",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Scorpion%20Style",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Scorpion Style is removed. Scorpion Stance is the EitR feat (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Elemental Fist": {
+   "rating": 2,
+   "note": "Elemental Fist deals 1d8, you get tier more uses a day, and 1 use adds it after a hit.",
+   "page": 9,
+   "db": "Mythic Elemental Fist",
+   "ref": "feats/feats-e.md:649-661",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Elemental%20Fist",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Its chain rests on Improved Unarmed Strike, which EitR replaces with Unarmed Combatant (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Knockout Artist": {
+   "rating": 2,
+   "note": "d8s instead of d6s for nonlethal unarmed sneak attack.",
+   "page": 9,
+   "db": "Mythic Knockout Artist",
+   "ref": "feats/feats-k.md:361-373",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Knockout%20Artist"
+  },
+  "mythic:Mythic Monastic Legacy": {
+   "rating": 2,
+   "note": "Half your other class levels count for monk AC, and 1 use adds half your tier to monk level for damage and AC.",
+   "page": 9,
+   "db": "Mythic Monastic Legacy",
+   "ref": "feats/feats-m.md:1926-1938",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Monastic%20Legacy"
+  },
+  "mythic:Mythic Tripping Staff": {
+   "rating": 2,
+   "note": "+ half your tier to trip and CMD against trips with a quarterstaff, and failed trips against you provoke.",
+   "page": 9,
+   "db": "Mythic Tripping Staff",
+   "ref": "feats/feats-t.md:2223-2235",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Tripping%20Staff"
+  },
+  "mythic:Mythic Defensive Combat Training": {
+   "rating": 2,
+   "note": "+ half your tier to CMD. Needs 4th tier.",
+   "page": 9,
+   "min_level": 4,
+   "db": "Mythic Defensive Combat Training",
+   "ref": "feats/feats-d.md:1014-1026",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Defensive%20Combat%20Training"
+  },
+  "mythic:Mythic Spirited Charge": {
+   "rating": 4,
+   "note": "A mounted charge hit staggers for tier rounds unless the foe makes a Fortitude save. Rated for mounted builds.",
+   "page": 9,
+   "db": "Mythic Spirited Charge",
+   "ref": "feats/feats-s.md:5267-5279",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spirited%20Charge"
+  },
+  "mythic:Mythic Ride-By Attack": {
+   "rating": 3,
+   "note": "Keep attacking new targets during a Ride-By Attack, one more per 3 tiers.",
+   "page": 9,
+   "db": "Mythic Ride-By Attack",
+   "ref": "feats/feats-r.md:1653-1665",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Ride-By%20Attack"
+  },
+  "mythic:Mythic Mounted Combat": {
+   "rating": 3,
+   "note": "Negate more hits on your mount, and 1 use to roll Ride for its Reflex save.",
+   "page": 9,
+   "db": "Mythic Mounted Combat",
+   "ref": "feats/feats-m.md:2428-2440",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mounted%20Combat"
+  },
+  "mythic:Valiant Vault": {
+   "rating": 3,
+   "note": "Your mount always has a running start to jump and gets big jump bonuses for 1 use. Needs Mounted Combat, Ride-By Attack, 5 ranks of Ride.",
+   "page": 9,
+   "db": "Valiant Vault",
+   "ref": "feats/feats-v.md:22-36",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Valiant%20Vault"
+  },
+  "mythic:Mythic Mounted Archery": {
+   "rating": 3,
+   "note": "Use your mount as cover and still shoot, and 1 use removes mounted ranged penalties for a round.",
+   "page": 9,
+   "db": "Mythic Mounted Archery",
+   "ref": "feats/feats-m.md:2388-2400",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mounted%20Archery"
+  },
+  "mythic:Mythic Trample": {
+   "rating": 2,
+   "note": "Your mount makes two hoof attacks on a foe you overrun.",
+   "page": 9,
+   "db": "Mythic Trample",
+   "ref": "feats/feats-t.md:1926-1938",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Trample"
+  },
+  "mythic:Mythic Unseat": {
+   "rating": 1,
+   "note": "A foe knocked off its mount takes 1d6 falling damage per 2 tiers.",
+   "page": 9,
+   "db": "Mythic Unseat",
+   "ref": "feats/feats-u.md:660-672",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Unseat"
+  },
+  "mythic:Mythic Improved Initiative": {
+   "rating": 4,
+   "note": "+ your tier to initiative on top of Improved Initiative, and 1 use to treat your roll as a natural 20. With amazing initiative you act first almost always.",
+   "page": 9,
+   "db": "Mythic Improved Initiative",
+   "ref": "feats/feats-i.md:1191-1203",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Initiative"
+  },
+  "mythic:Mythic Toughness": {
+   "rating": 3,
+   "note": "Toughness gives twice its hit points, and below 0 hit points you have DR 10/epic.",
+   "page": 9,
+   "db": "Mythic Toughness",
+   "ref": "feats/feats-t.md:1675-1687",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Toughness"
+  },
+  "mythic:Mythic Iron Will": {
+   "rating": 3,
+   "note": "Roll Will saves twice against non-mythic spells and abilities. Covers a martial character's weakest save.",
+   "page": 9,
+   "db": "Mythic Iron Will",
+   "ref": "feats/feats-i.md:3318-3330",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Iron%20Will"
+  },
+  "mythic:Mythic Dodge": {
+   "rating": 3,
+   "note": "+1 more dodge AC, and immediate action, 1 use: +10 dodge AC against one attack.",
+   "page": 10,
+   "db": "Mythic Dodge",
+   "ref": "feats/feats-d.md:3189-3201",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dodge",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "EitR's Dodge also covers Mobility. The mythic feat works the same.",
+    "page": 18
+   }
+  },
+  "mythic:Mythic Heroic Defiance": {
+   "rating": 3,
+   "note": "A separate once-a-day immediate action: Will save with + tier against the original DC negates the condition; failure still delays it a round.",
+   "page": 10,
+   "db": "Mythic Heroic Defiance",
+   "ref": "feats/feats-h.md:826-840",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Heroic%20Defiance"
+  },
+  "mythic:Mythic Lucky Halfling": {
+   "rating": 3,
+   "note": "Add your tier to the shared save, and 1 use lets an ally take no effect on a successful save.",
+   "page": 10,
+   "db": "Mythic Lucky Halfling",
+   "ref": "feats/feats-l.md:1332-1344",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lucky%20Halfling"
+  },
+  "mythic:Mythic Great Fortitude": {
+   "rating": 2,
+   "note": "Roll Fortitude saves twice against non-mythic spells and abilities.",
+   "page": 10,
+   "db": "Mythic Great Fortitude",
+   "ref": "feats/feats-g.md:1086-1098",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Great%20Fortitude"
+  },
+  "mythic:Mythic Lightning Reflexes": {
+   "rating": 2,
+   "note": "Roll Reflex saves twice against non-mythic spells and abilities.",
+   "page": 10,
+   "db": "Mythic Lightning Reflexes",
+   "ref": "feats/feats-l.md:819-831",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lightning%20Reflexes"
+  },
+  "mythic:Mythic Mobility": {
+   "rating": 2,
+   "note": "Mobility gives +6, and a missed attack of opportunity lets you move 5 ft. free.",
+   "page": 10,
+   "db": "Mythic Mobility",
+   "ref": "feats/feats-m.md:1820-1832",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mobility",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Mobility is merged into Dodge. Agree whether Dodge qualifies (Ask Your GM #2).",
+    "page": 18
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Heroic Recovery": {
+   "rating": 2,
+   "note": "1 use for more Heroic Recovery uses, adding your tier to the save.",
+   "page": 10,
+   "db": "Mythic Heroic Recovery",
+   "ref": "feats/feats-h.md:881-893",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Heroic%20Recovery"
+  },
+  "mythic:Mythic Strong Comeback": {
+   "rating": 2,
+   "note": "Rerolled ability checks, skill checks and saves roll two dice and take the higher.",
+   "page": 10,
+   "db": "Mythic Strong Comeback",
+   "ref": "feats/feats-s.md:6862-6874",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Strong%20Comeback"
+  },
+  "mythic:Mythic Endurance": {
+   "rating": 2,
+   "note": "Bigger Endurance bonus and half damage from forced marches and the like.",
+   "page": 10,
+   "db": "Mythic Endurance",
+   "ref": "feats/feats-e.md:1200-1214",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Endurance"
+  },
+  "mythic:Mythic Fleet": {
+   "rating": 2,
+   "note": "+5 ft. speed in any armor; as many times as you took Fleet.",
+   "page": 10,
+   "db": "Mythic Fleet",
+   "ref": "feats/feats-f.md:1791-1805",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Fleet"
+  },
+  "mythic:Mythic Run": {
+   "rating": 1,
+   "note": "Run at seven times speed (six in heavy armor), and longer running jumps.",
+   "page": 10,
+   "db": "Mythic Run",
+   "ref": "feats/feats-r.md:1989-2003",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Run"
+  },
+  "mythic:Mythic Nimble Moves": {
+   "rating": 1,
+   "note": "Move through 5 ft. of difficult terrain per 2 tiers each round.",
+   "page": 10,
+   "db": "Mythic Nimble Moves",
+   "ref": "feats/feats-n.md:664-676",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Nimble%20Moves"
+  },
+  "mythic:Extra Mythic Power": {
+   "rating": 4,
+   "note": "+2 uses of mythic power a day.",
+   "page": 10,
+   "db": "Extra Mythic Power",
+   "ref": "feats/feats-e.md:3447-3457",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Mythic%20Power"
+  },
+  "mythic:Dual Path": {
+   "rating": 4,
+   "note": "Add a second path: its 1st-tier ability (such as the guardian's or trickster's) and its path ability list for every later pick. A champion/guardian is a strong tank.",
+   "page": 10,
+   "db": "Dual Path",
+   "ref": "feats/feats-d.md:4125-4137",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dual%20Path"
+  },
+  "mythic:Extra Path Ability": {
+   "rating": 3,
+   "note": "One more path ability (needs 3rd tier).",
+   "page": 10,
+   "min_level": 3,
+   "db": "Extra Path Ability",
+   "ref": "feats/feats-e.md:3488-3500",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Path%20Ability"
+  },
+  "mythic:Mythic Paragon": {
+   "rating": 3,
+   "note": "Your tier counts as 2 higher for the strength of mythic abilities, feats and spells (not for access, power or surge dice).",
+   "page": 10,
+   "db": "Mythic Paragon",
+   "ref": "feats/feats-m.md:2817-2827",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mythic%20Paragon"
+  },
+  "mythic:Lucky Surge": {
+   "rating": 3,
+   "note": "Roll surge dice twice, take the higher. Needs Potent Surge and 3rd tier.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Lucky Surge",
+   "ref": "feats/feats-l.md:1376-1388",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lucky%20Surge"
+  },
+  "mythic:Marked for Glory": {
+   "rating": 3,
+   "note": "Surge once a day (1d6) even without mythic power, and once more if you are or become mythic. Needs Great Fortitude, Iron Will or Lightning Reflexes.",
+   "page": 10,
+   "db": "Marked for Glory",
+   "ref": "feats/feats-m.md:616-628",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Marked%20for%20Glory"
+  },
+  "mythic:Potent Surge": {
+   "rating": 2,
+   "note": "+1 to every surge. Mostly a step to Lucky Surge.",
+   "page": 10,
+   "db": "Potent Surge",
+   "ref": "feats/feats-p.md:2102-2112",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Potent%20Surge"
+  },
+  "mythic:Maximize Surge": {
+   "rating": 2,
+   "note": "Once a day, 2 uses to treat a surge die as its maximum (needs 6th tier).",
+   "page": 10,
+   "min_level": 6,
+   "db": "Maximize Surge",
+   "ref": "feats/feats-m.md:1123-1137",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Maximize%20Surge"
+  },
+  "mythic:Mythic Companion": {
+   "rating": 2,
+   "note": "A non-mythic creature (an animal companion or cohort, for example) counts as mythic for mythic spells and effects.",
+   "page": 10,
+   "db": "Mythic Companion",
+   "ref": "feats/feats-m.md:2791-2803",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mythic%20Companion"
+  },
+  "mythic:Legendary Teamwork": {
+   "rating": 2,
+   "note": "Fixed numeric bonuses from your teamwork feats rise by 1. Needs any two teamwork feats.",
+   "page": 10,
+   "db": "Legendary Teamwork",
+   "ref": "feats/feats-l.md:467-479",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Legendary%20Teamwork"
+  },
+  "mythic:Mythic Crafter": {
+   "rating": 2,
+   "note": "Craft mythic magic items for which you have the item creation feat, and +5 on checks to craft normal items.",
+   "page": 11,
+   "db": "Mythic Crafter",
+   "ref": "feats/feats-m.md:2804-2816",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mythic%20Crafter"
+  },
+  "mythic:Drink Is Life": {
+   "rating": 2,
+   "note": "Drink alcohol as a swift action for a polypurpose panacea benefit, and 1 use heals ability damage or removes a condition. Needs Con 19 and 3rd tier.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Drink Is Life",
+   "ref": "feats/feats-d.md:3960-3972",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Drink%20Is%20Life"
+  },
+  "mythic:Two-Fisted Drinker": {
+   "rating": 2,
+   "note": "Draw two potions as a move action and drink two as a standard action. Needs Quick Draw.",
+   "page": 11,
+   "db": "Two-Fisted Drinker",
+   "ref": "feats/feats-t.md:2728-2740",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Two-Fisted%20Drinker"
+  },
+  "mythic:Mythic Spell Lore": {
+   "rating": 5,
+   "note": "Learn tier mythic spells (one more each tier) and cast them for 1 use of mythic power. The spellcaster's most important mythic feat.",
+   "page": 11,
+   "db": "Mythic Spell Lore",
+   "ref": "feats/feats-m.md:2828-2840",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mythic%20Spell%20Lore"
+  },
+  "mythic:Mythic Spell Focus": {
+   "rating": 5,
+   "note": "+1 more DC for one school, and 1 use makes the targets roll their saves twice and take the lower. Rated for save-DC casters.",
+   "page": 11,
+   "db": "Mythic Spell Focus",
+   "ref": "feats/feats-s.md:4668-4682",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spell%20Focus"
+  },
+  "mythic:Mythic Elemental Focus": {
+   "rating": 4,
+   "note": "+1 more DC for one energy type, and 1 use makes the targets roll their saves twice and take the lower. Rated for blasters.",
+   "page": 11,
+   "db": "Mythic Elemental Focus",
+   "ref": "feats/feats-e.md:671-683",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Elemental%20Focus"
+  },
+  "mythic:Mythic Spell Penetration": {
+   "rating": 4,
+   "note": "+ half your tier to caster level checks against spell resistance (full tier with Greater Spell Penetration).",
+   "page": 11,
+   "db": "Mythic Spell Penetration",
+   "ref": "feats/feats-s.md:4737-4749",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spell%20Penetration"
+  },
+  "mythic:Mythic Accursed Hex": {
+   "rating": 4,
+   "note": "A second hex attempt on a creature with Accursed Hex: it rolls the save twice and takes the lower. Rated for witches.",
+   "page": 11,
+   "db": "Mythic Accursed Hex",
+   "ref": "feats/feats-a.md:209-221",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Accursed%20Hex"
+  },
+  "mythic:Mythic Augment Summoning": {
+   "rating": 3,
+   "note": "Summoned creatures count as 1st-tier mythic creatures for mythic effects, and their DR becomes DR/epic.",
+   "page": 11,
+   "db": "Mythic Augment Summoning",
+   "ref": "feats/feats-a.md:2789-2799",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Augment%20Summoning"
+  },
+  "mythic:Mythic Eschew Materials": {
+   "rating": 3,
+   "note": "Ignore material components up to 10 gp per tier, and more for 1 or 2 uses (50 or 100 gp per tier).",
+   "page": 11,
+   "db": "Mythic Eschew Materials",
+   "ref": "feats/feats-e.md:1811-1823",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Eschew%20Materials"
+  },
+  "mythic:Fabulous Figments": {
+   "rating": 3,
+   "note": "Non-mythic creatures can't identify your illusions, and allies can't help them disbelieve. Needs Spell Focus (illusion).",
+   "page": 11,
+   "db": "Fabulous Figments",
+   "ref": "feats/feats-f.md:20-32",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Fabulous%20Figments"
+  },
+  "mythic:Mythic Spontaneous Metafocus": {
+   "rating": 3,
+   "note": "Change which spell Spontaneous Metafocus applies to each morning.",
+   "page": 11,
+   "db": "Mythic Spontaneous Metafocus",
+   "ref": "feats/feats-s.md:5437-5451",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spontaneous%20Metafocus"
+  },
+  "mythic:Mythic Arcane Armor Training": {
+   "rating": 3,
+   "note": "No swift action needed for Arcane Armor Training, and 20% less spell failure in light armor. Rated for armored arcane casters.",
+   "page": 11,
+   "db": "Mythic Arcane Armor Training",
+   "ref": "feats/feats-a.md:1789-1801",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Arcane%20Armor%20Training"
+  },
+  "mythic:Mythic Eldritch Heritage": {
+   "rating": 3,
+   "note": "Your Eldritch Heritage bloodline powers work at character level - 2 (the 1st-level power at full level).",
+   "page": 11,
+   "db": "Mythic Eldritch Heritage",
+   "ref": "feats/feats-e.md:442-452",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Eldritch%20Heritage"
+  },
+  "mythic:Mythic Witch Knife": {
+   "rating": 3,
+   "note": "Your witch knife adds 1 to the DC of all your witch spells, and its hand still counts as free.",
+   "page": 11,
+   "db": "Mythic Witch Knife",
+   "ref": "feats/feats-w.md:1264-1276",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Witch%20Knife"
+  },
+  "mythic:Ascendant Spell (Metamagic)": {
+   "rating": 2,
+   "note": "A non-mythic way to cast a spell's mythic version, at a slot 5 levels higher; no augmented version or power-spending effects. Better to take Mythic Spell Lore if you are mythic.",
+   "page": 11,
+   "db": "Ascendant Spell (Metamagic)",
+   "ref": "feats/feats-a.md:2498-2510",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Ascendant%20Spell"
+  },
+  "mythic:Mythic Spell Mastery": {
+   "rating": 2,
+   "note": "Prepare mastered spells as a full-round action, or all of them at once for 1 use.",
+   "page": 11,
+   "db": "Mythic Spell Mastery",
+   "ref": "feats/feats-s.md:4709-4719",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spell%20Mastery"
+  },
+  "mythic:Mythic Improved Counterspell": {
+   "rating": 2,
+   "note": "Counter with any spell of the same school of the same or higher level.",
+   "page": 11,
+   "db": "Mythic Improved Counterspell",
+   "ref": "feats/feats-i.md:579-591",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Counterspell"
+  },
+  "mythic:Mythic Arcane Shield": {
+   "rating": 2,
+   "note": "+ half your tier to Arcane Shield's deflection bonus, and 1 use makes it last tier rounds.",
+   "page": 11,
+   "db": "Mythic Arcane Shield",
+   "ref": "feats/feats-a.md:1882-1894",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Arcane%20Shield"
+  },
+  "mythic:Mythic Arcane Blast": {
+   "rating": 2,
+   "note": "Arcane Blast can trip or bull rush (using Int or Cha for the check) at half damage.",
+   "page": 11,
+   "db": "Mythic Arcane Blast",
+   "ref": "feats/feats-a.md:1811-1823",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Arcane%20Blast"
+  },
+  "mythic:Mythic Improved Familiar": {
+   "rating": 2,
+   "note": "Your familiar gets +2 to an ability per 3 tiers, and your tier to natural armor and spell resistance.",
+   "page": 11,
+   "db": "Mythic Improved Familiar",
+   "ref": "feats/feats-i.md:876-886",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Familiar"
+  },
+  "mythic:Mythic Fire Music": {
+   "rating": 2,
+   "note": "Bard fire spells ignore fire resistance up to your tier.",
+   "page": 11,
+   "db": "Mythic Fire Music",
+   "ref": "feats/feats-f.md:1577-1591",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Fire%20Music"
+  },
+  "mythic:Mythic Gnome Trickster": {
+   "rating": 2,
+   "note": "More uses of your gnome spell-like abilities, at caster level character level + tier.",
+   "page": 11,
+   "db": "Mythic Gnome Trickster",
+   "ref": "feats/feats-g.md:549-563",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Gnome%20Trickster"
+  },
+  "mythic:Mythic Improved Channel": {
+   "rating": 3,
+   "note": "Non-mythic creatures harmed by your channel roll their saves twice and take the lower.",
+   "page": 12,
+   "db": "Mythic Improved Channel",
+   "ref": "feats/feats-i.md:478-490",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Channel"
+  },
+  "mythic:Mythic Selective Channeling": {
+   "rating": 3,
+   "note": "Channel heals or harms 2 more points for each target excluded, and 1 use excludes more.",
+   "page": 12,
+   "db": "Mythic Selective Channeling",
+   "ref": "feats/feats-s.md:1180-1190",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Selective%20Channeling"
+  },
+  "mythic:Mythic Channel Smite": {
+   "rating": 3,
+   "note": "Add your channel dice as a bonus on the Channel Smite attack, and 1 use to release the channel around the target if you miss.",
+   "page": 12,
+   "db": "Mythic Channel Smite",
+   "ref": "feats/feats-c.md:1026-1038",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Channel%20Smite"
+  },
+  "mythic:Mythic Turn Undead": {
+   "rating": 3,
+   "note": "Longer range, non-mythic undead take your tier as a save penalty, and 1 use can destroy undead instead of turning them.",
+   "page": 12,
+   "db": "Mythic Turn Undead",
+   "ref": "feats/feats-t.md:2520-2534",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Turn%20Undead"
+  },
+  "mythic:Mythic Command Undead": {
+   "rating": 3,
+   "note": "+ half your tier to the Will DC, intelligent undead get no extra saves, and non-mythic creatures can't take your undead.",
+   "page": 12,
+   "db": "Mythic Command Undead",
+   "ref": "feats/feats-c.md:2301-2311",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Command%20Undead"
+  },
+  "mythic:Mythic Undead Master": {
+   "rating": 3,
+   "note": "Add your tier to caster level for the Hit Dice of undead you can animate and control.",
+   "page": 12,
+   "db": "Mythic Undead Master",
+   "ref": "feats/feats-u.md:313-325",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Undead%20Master"
+  },
+  "mythic:Mythic Divine Interference": {
+   "rating": 3,
+   "note": "The penalty from Divine Interference doubles (triples for 1 use).",
+   "page": 12,
+   "db": "Mythic Divine Interference",
+   "ref": "feats/feats-d.md:3082-3094",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Divine%20Interference"
+  },
+  "mythic:Mythic Natural Spell": {
+   "rating": 3,
+   "note": "Use spell completion and spell trigger items, and speak, while in wild shape.",
+   "page": 12,
+   "db": "Mythic Natural Spell",
+   "ref": "feats/feats-n.md:229-241",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Natural%20Spell",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "EitR changes Natural Spell itself. The mythic feat still applies.",
+    "page": 18
+   }
+  },
+  "mythic:Mythic Powerful Shape": {
+   "rating": 3,
+   "note": "Apply the giant simple template to wild shape forms, and 1 use to combine it with Powerful Shape for tier rounds.",
+   "page": 12,
+   "db": "Mythic Powerful Shape",
+   "ref": "feats/feats-p.md:2199-2213",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Powerful%20Shape"
+  },
+  "mythic:Mythic Alignment Channel": {
+   "rating": 2,
+   "note": "Channel affects every creature of the chosen alignment (half effect), or 2 uses to treat them all as having the alignment subtype.",
+   "page": 12,
+   "db": "Mythic Alignment Channel",
+   "ref": "feats/feats-a.md:870-882",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Alignment%20Channel"
+  },
+  "mythic:Mythic Elemental Channel": {
+   "rating": 2,
+   "note": "Elemental Channel affects any elemental subtype, and 1 use adds a second.",
+   "page": 12,
+   "db": "Mythic Elemental Channel",
+   "ref": "feats/feats-e.md:562-574",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Elemental%20Channel"
+  },
+  "mythic:Mythic Warrior Priest": {
+   "rating": 2,
+   "note": "+ half your tier on initiative and on concentration to cast defensively or while grappled.",
+   "page": 12,
+   "db": "Mythic Warrior Priest",
+   "ref": "feats/feats-w.md:217-229",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Warrior%20Priest"
+  },
+  "mythic:Mythic Aspect of the Beast": {
+   "rating": 2,
+   "note": "Upgrades your chosen manifestation: longer darkvision, stronger claws, and so on.",
+   "page": 12,
+   "db": "Mythic Aspect of the Beast",
+   "ref": "feats/feats-a.md:2569-2589",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Aspect%20of%20the%20Beast"
+  },
+  "mythic:Mythic Prophetic Visionary": {
+   "rating": 2,
+   "note": "Augury at will in a 10-minute trance, with a better chance and a guidance bonus equal to your tier.",
+   "page": 12,
+   "db": "Mythic Prophetic Visionary",
+   "ref": "feats/feats-p.md:2649-2661",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Prophetic%20Visionary"
+  },
+  "mythic:Mythic Fast Empathy": {
+   "rating": 1,
+   "note": "Wild empathy as a swift action.",
+   "page": 12,
+   "db": "Mythic Fast Empathy",
+   "ref": "feats/feats-f.md:402-414",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Fast%20Empathy"
+  },
+  "mythic:Mythic Detect Expertise": {
+   "rating": 1,
+   "note": "Detect Expertise works at once, and non-mythic creatures get no save.",
+   "page": 12,
+   "db": "Mythic Detect Expertise",
+   "ref": "feats/feats-d.md:1620-1632",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Detect%20Expertise"
+  },
+  "mythic:Mythic Persuasive": {
+   "rating": 3,
+   "note": "+2 more on Diplomacy and Intimidate, and 1 use to treat a check as a natural 20. Rated for faces.",
+   "page": 12,
+   "db": "Mythic Persuasive",
+   "ref": "feats/feats-p.md:807-819",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Persuasive"
+  },
+  "mythic:Mythic Skill Focus": {
+   "rating": 3,
+   "note": "Always take 10 or 20 with the chosen skill, even when rushed or threatened. One skill per feat.",
+   "page": 12,
+   "db": "Mythic Skill Focus",
+   "ref": "feats/feats-s.md:3337-3351",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Skill%20Focus"
+  },
+  "mythic:Mythic Magical Aptitude": {
+   "rating": 2,
+   "note": "+2 more on Spellcraft and Use Magic Device, and 1 use to treat a check as a natural 20: a guaranteed wand activation (DC 20), not always a scroll (DC 20 + caster level).",
+   "page": 12,
+   "db": "Mythic Magical Aptitude",
+   "ref": "feats/feats-m.md:192-204",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Magical%20Aptitude"
+  },
+  "mythic:Mythic Deceitful": {
+   "rating": 2,
+   "note": "+2 more on Bluff and Disguise, and 1 use to treat a check as a natural 20.",
+   "page": 12,
+   "db": "Mythic Deceitful",
+   "ref": "feats/feats-d.md:809-821",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deceitful"
+  },
+  "mythic:Mythic Stealthy": {
+   "rating": 2,
+   "note": "+2 more on Escape Artist and Stealth, and 1 use to treat a check as a natural 20.",
+   "page": 13,
+   "db": "Mythic Stealthy",
+   "ref": "feats/feats-s.md:6058-6070",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Stealthy"
+  },
+  "mythic:Mythic Acrobatic": {
+   "rating": 2,
+   "note": "+2 more on Acrobatics and Fly, and 1 use to treat a check as a natural 20 (decide before rolling).",
+   "page": 13,
+   "db": "Mythic Acrobatic",
+   "ref": "feats/feats-a.md:255-267",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Acrobatic"
+  },
+  "mythic:Mythic Alertness": {
+   "rating": 2,
+   "note": "+2 more on Perception and Sense Motive, and 1 use to treat a check as a natural 20.",
+   "page": 13,
+   "db": "Mythic Alertness",
+   "ref": "feats/feats-a.md:782-794",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Alertness"
+  },
+  "mythic:Mythic Athletic": {
+   "rating": 2,
+   "note": "+2 more on Climb and Swim, and 1 use to treat a check as a natural 20.",
+   "page": 13,
+   "db": "Mythic Athletic",
+   "ref": "feats/feats-a.md:2733-2745",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Athletic"
+  },
+  "mythic:Mythic Deft Hands": {
+   "rating": 2,
+   "note": "+2 more on Disable Device and Sleight of Hand, and 1 use to treat a check as a natural 20.",
+   "page": 13,
+   "db": "Mythic Deft Hands",
+   "ref": "feats/feats-d.md:1109-1121",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deft%20Hands"
+  },
+  "mythic:Mythic Self-Sufficient": {
+   "rating": 2,
+   "note": "+2 more on Heal and Survival, and 1 use to treat a check as a natural 20.",
+   "page": 13,
+   "db": "Mythic Self-Sufficient",
+   "ref": "feats/feats-s.md:1247-1259",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Self-Sufficient"
+  },
+  "mythic:Mythic Animal Affinity": {
+   "rating": 2,
+   "note": "+2 more on Handle Animal and Ride, and 1 use to speak with animals (caster level double your tier).",
+   "page": 13,
+   "db": "Mythic Animal Affinity",
+   "ref": "feats/feats-a.md:1415-1427",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Animal%20Affinity"
+  },
+  "mythic:Mythic Rhetorical Flourish": {
+   "rating": 2,
+   "note": "Rhetorical Flourish adds your tier (half against mythic creatures) to Diplomacy.",
+   "page": 13,
+   "db": "Mythic Rhetorical Flourish",
+   "ref": "feats/feats-r.md:1568-1582",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Rhetorical%20Flourish"
+  },
+  "mythic:Mythic Voice of the Sibyl": {
+   "rating": 2,
+   "note": "+1 per 3 tiers on Bluff, Diplomacy and Perform (oratory); with 10 ranks in two of them, +2 DC on language-dependent spells.",
+   "page": 13,
+   "db": "Mythic Voice of the Sibyl",
+   "ref": "feats/feats-v.md:958-970",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Voice%20of%20the%20Sibyl"
+  },
+  "mythic:Mythic Racial Heritage": {
+   "rating": 2,
+   "note": "One racial trait (not size or ability scores) and the languages of your heritage race.",
+   "page": 13,
+   "db": "Mythic Racial Heritage",
+   "ref": "feats/feats-r.md:16-26",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Racial%20Heritage"
+  },
+  "mythic:Mythic Sociable": {
+   "rating": 1,
+   "note": "Sociable's +2 is constant, and a move action raises it to +4 for tier rounds.",
+   "page": 13,
+   "db": "Mythic Sociable",
+   "ref": "feats/feats-s.md:4219-4231",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Sociable"
+  },
+  "mythic:Mythic Deepsight": {
+   "rating": 1,
+   "note": "+10 ft. darkvision per tier.",
+   "page": 13,
+   "db": "Mythic Deepsight",
+   "ref": "feats/feats-d.md:956-968",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deepsight"
+  },
+  "mythic:Mythic Improved Stonecunning": {
+   "rating": 1,
+   "note": "Stone tell once a day (caster level double your tier).",
+   "page": 13,
+   "db": "Mythic Improved Stonecunning",
+   "ref": "feats/feats-i.md:1898-1910",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Stonecunning"
+  }
+ },
+ "builds": [],
+ "build_paths": [],
+ "feat_plans": {
+  "page": null,
+  "columns": [
+   "Two-handed melee",
+   "Archer",
+   "Arcane caster",
+   "Divine caster and channeler",
+   "Face and skills"
+  ],
+  "tier_based": true,
+  "rows": [
+   {
+    "lvl": 1,
+    "plans": [
+     "[[Mythic Power Attack]]",
+     "[[Mythic Rapid Shot]]",
+     "[[Mythic Spell Lore]]",
+     "[[Mythic Spell Lore]]",
+     "[[Mythic Persuasive]]"
+    ]
+   },
+   {
+    "lvl": 3,
+    "plans": [
+     "[[Mythic Weapon Focus]]",
+     "[[Mythic Deadly Aim]]",
+     "[[Mythic Spell Focus]]",
+     "[[Mythic Improved Channel]] or [[Mythic Spell Focus]]",
+     "[[Mythic Magical Aptitude]]"
+    ]
+   },
+   {
+    "lvl": 5,
+    "plans": [
+     "[[Mythic Improved Critical]]",
+     "[[Mythic Manyshot]]",
+     "[[Mythic Spell Penetration]]",
+     "[[Mythic Selective Channeling]]",
+     "[[Mythic Skill Focus]]"
+    ]
+   },
+   {
+    "lvl": 7,
+    "plans": [
+     "[[Mythic Iron Will]]",
+     "[[Mythic Weapon Focus]]",
+     "[[Extra Mythic Power]]",
+     "[[Extra Mythic Power]]",
+     "[[Mythic Improved Initiative]]"
+    ]
+   },
+   {
+    "lvl": 9,
+    "plans": [
+     "[[Mythic Weapon Specialization]]",
+     "[[Mythic Point-Blank Shot]]",
+     "[[Mythic Paragon]]",
+     "[[Mythic Spell Penetration]]",
+     "[[Extra Mythic Power]]"
+    ]
+   }
+  ]
+ },
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Mythic in your campaign",
+   "text": "Mythic is an optional rules layer. The GM decides when you ascend, how fast tiers come and whether every PC is mythic. Your number of mythic feat slots (tiers 1, 3, 5, 7 and 9) depends on it.",
+   "entries": [],
+   "page": 20
+  },
+  {
+   "n": 2,
+   "title": "Mythic feats when EitR removes the base feat",
+   "text": "The Elephant in the Room removes or merges several feats that mythic feats build on (Power Attack, Deadly Aim, Weapon Finesse, the Improved maneuver feats, Improved Unarmed Strike, Scorpion Style and others). EitR never mentions mythic. Agree how each mythic feat is reached: the usual ruling is that the replacement (for example Risky Strike for Power Attack) counts as the base feat.",
+   "entries": [
+    "Mythic Power Attack",
+    "Mythic Weapon Finesse",
+    "Mythic Furious Focus",
+    "Mythic Combat Expertise",
+    "Mythic Deadly Aim",
+    "Mythic Point-Blank Shot",
+    "Mythic Throw Anything",
+    "Mythic Improved Grapple",
+    "Titan Strike",
+    "Mythic Improved Trip",
+    "Mythic Improved Bull Rush",
+    "Mythic Improved Dirty Trick",
+    "Mythic Improved Unarmed Strike",
+    "Mythic Medusa's Wrath",
+    "Mythic Improved Disarm",
+    "Mythic Improved Overrun",
+    "Mythic Improved Reposition",
+    "Mythic Improved Steal",
+    "Mythic Improved Sunder",
+    "Mythic Scorpion Style",
+    "Mythic Elemental Fist",
+    "Mythic Mobility"
+   ],
+   "page": 20
+  },
+  {
+   "n": 3,
+   "title": "Feats for non-mythic characters",
+   "text": "Marked for Glory, Mythic Companion and Ascendant Spell are meant for characters without a tier, and Mythic Companion requires that you are non-mythic. Agree whether non-mythic characters in a mythic campaign can take them with normal feat slots.",
+   "entries": [],
+   "page": 20
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 18,
+  "depends_page": 18,
+  "depends_on_eitr": {
+   "Mythic Power Attack": "Rating 5 under The Elephant in the Room: Power Attack is removed. Risky Strike is free at BAB +1. If Risky Strike counts as Power Attack for this feat, it is just as strong (Ask Your GM #2).",
+   "Mythic Weapon Finesse": "Rating 5 under The Elephant in the Room: Weapon Finesse is removed (finesse weapons always use Dex to hit). Agree that finesse users qualify (Ask Your GM #2).",
+   "Mythic Two-Weapon Fighting": "Rating 4 under The Elephant in the Room: EitR changes Two-Weapon Fighting itself. The mythic feat still removes whatever attack penalties remain.",
+   "Mythic Shield Focus": "Rating 3 under The Elephant in the Room: EitR changes Shield Focus itself. The mythic feat still adds the shield to touch AC.",
+   "Mythic Furious Focus": "Rating 2 under The Elephant in the Room: Its prerequisite Power Attack is removed (Ask Your GM #2).",
+   "Mythic Catch Off-Guard": "Rating 2 under The Elephant in the Room: EitR changes Catch Off-Guard (it absorbs Throw Anything). The mythic feat's damage still applies.",
+   "Mythic Combat Expertise": "Rating 2 under The Elephant in the Room: Combat Expertise is removed. Defensive Stance is free at BAB +1 (Ask Your GM #2).",
+   "Mythic Deadly Aim": "Rating 4 under The Elephant in the Room: Deadly Aim is removed. Risky Strike is free at BAB +1. Agree whether Risky Strike counts (Ask Your GM #2).",
+   "Mythic Point-Blank Shot": "Rating 3 under The Elephant in the Room: EitR is inconsistent: its feat table keeps Point-Blank Shot (needing Precise Shot) but Appendix IV says it is gone (Ask Your GM #2).",
+   "Mythic Throw Anything": "Rating 2 under The Elephant in the Room: Throw Anything is folded into Catch Off-Guard (Ask Your GM #2).",
+   "Mythic Deflect Arrows": "Rating 2 under The Elephant in the Room: EitR changes Deflect Arrows itself. The mythic feat still adds its extra deflections.",
+   "Mythic Improved Grapple": "Rating 4 under The Elephant in the Room: Improved Grapple is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+   "Titan Strike": "Rating 4 under The Elephant in the Room: Its prerequisite rests on Improved Unarmed Strike, which EitR replaces (Ask Your GM #2).",
+   "Mythic Improved Trip": "Rating 3 under The Elephant in the Room: Improved Trip is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Bull Rush": "Rating 3 under The Elephant in the Room: Improved Bull Rush is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Dirty Trick": "Rating 3 under The Elephant in the Room: Improved Dirty Trick is replaced by Deft Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Unarmed Strike": "Rating 3 under The Elephant in the Room: Improved Unarmed Strike is replaced by Unarmed Combatant (Ask Your GM #2).",
+   "Mythic Medusa's Wrath": "Rating 3 under The Elephant in the Room: Its chain rests on Improved Unarmed Strike and Scorpion Style, which EitR replaces (Ask Your GM #2).",
+   "Mythic Improved Disarm": "Rating 2 under The Elephant in the Room: Improved Disarm is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Overrun": "Rating 2 under The Elephant in the Room: Improved Overrun is replaced by Powerful Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Reposition": "Rating 2 under The Elephant in the Room: Improved Reposition is replaced by Deft Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Steal": "Rating 2 under The Elephant in the Room: Improved Steal is replaced by Deft Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Sunder": "Rating 2 under The Elephant in the Room: Improved Sunder is replaced by Powerful Maneuvers (Ask Your GM #2).",
+   "Mythic Scorpion Style": "Rating 2 under The Elephant in the Room: Scorpion Style is removed. Scorpion Stance is the EitR feat (Ask Your GM #2).",
+   "Mythic Elemental Fist": "Rating 2 under The Elephant in the Room: Its chain rests on Improved Unarmed Strike, which EitR replaces with Unarmed Combatant (Ask Your GM #2).",
+   "Mythic Dodge": "Rating 3 under The Elephant in the Room: EitR's Dodge also covers Mobility. The mythic feat works the same.",
+   "Mythic Mobility": "Rating 2 under The Elephant in the Room: Mobility is merged into Dodge. Agree whether Dodge qualifies (Ask Your GM #2).",
+   "Mythic Natural Spell": "Rating 3 under The Elephant in the Room: EitR changes Natural Spell itself. The mythic feat still applies."
+  },
+  "dependent_keys": [
+   "mythic:Mythic Power Attack",
+   "mythic:Mythic Weapon Finesse",
+   "mythic:Mythic Two-Weapon Fighting",
+   "mythic:Mythic Shield Focus",
+   "mythic:Mythic Furious Focus",
+   "mythic:Mythic Catch Off-Guard",
+   "mythic:Mythic Combat Expertise",
+   "mythic:Mythic Deadly Aim",
+   "mythic:Mythic Point-Blank Shot",
+   "mythic:Mythic Throw Anything",
+   "mythic:Mythic Deflect Arrows",
+   "mythic:Mythic Improved Grapple",
+   "mythic:Titan Strike",
+   "mythic:Mythic Improved Trip",
+   "mythic:Mythic Improved Bull Rush",
+   "mythic:Mythic Improved Dirty Trick",
+   "mythic:Mythic Improved Unarmed Strike",
+   "mythic:Mythic Medusa's Wrath",
+   "mythic:Mythic Improved Disarm",
+   "mythic:Mythic Improved Overrun",
+   "mythic:Mythic Improved Reposition",
+   "mythic:Mythic Improved Steal",
+   "mythic:Mythic Improved Sunder",
+   "mythic:Mythic Scorpion Style",
+   "mythic:Mythic Elemental Fist",
+   "mythic:Mythic Dodge",
+   "mythic:Mythic Mobility",
+   "mythic:Mythic Natural Spell"
+  ],
+  "dependent": [
+   "mythic:Mythic Power Attack",
+   "mythic:Mythic Weapon Finesse",
+   "mythic:Mythic Two-Weapon Fighting",
+   "mythic:Mythic Shield Focus",
+   "mythic:Mythic Furious Focus",
+   "mythic:Mythic Catch Off-Guard",
+   "mythic:Mythic Combat Expertise",
+   "mythic:Mythic Deadly Aim",
+   "mythic:Mythic Point-Blank Shot",
+   "mythic:Mythic Throw Anything",
+   "mythic:Mythic Deflect Arrows",
+   "mythic:Mythic Improved Grapple",
+   "mythic:Titan Strike",
+   "mythic:Mythic Improved Trip",
+   "mythic:Mythic Improved Bull Rush",
+   "mythic:Mythic Improved Dirty Trick",
+   "mythic:Mythic Improved Unarmed Strike",
+   "mythic:Mythic Medusa's Wrath",
+   "mythic:Mythic Improved Disarm",
+   "mythic:Mythic Improved Overrun",
+   "mythic:Mythic Improved Reposition",
+   "mythic:Mythic Improved Steal",
+   "mythic:Mythic Improved Sunder",
+   "mythic:Mythic Scorpion Style",
+   "mythic:Mythic Elemental Fist",
+   "mythic:Mythic Dodge",
+   "mythic:Mythic Mobility",
+   "mythic:Mythic Natural Spell"
+  ],
+  "not_dependent": [
+   "Mythic feats whose base feat EitR keeps unchanged",
+   "Spellcasting, channel and skill mythic feats",
+   "The mythic rules"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 18,
+  "depends_page": 18,
+  "depends_on_eitr": {
+   "Mythic Power Attack": "Rating 5 under The Elephant in the Room: Power Attack is removed. Risky Strike is free at BAB +1. If Risky Strike counts as Power Attack for this feat, it is just as strong (Ask Your GM #2).",
+   "Mythic Weapon Finesse": "Rating 5 under The Elephant in the Room: Weapon Finesse is removed (finesse weapons always use Dex to hit). Agree that finesse users qualify (Ask Your GM #2).",
+   "Mythic Two-Weapon Fighting": "Rating 4 under The Elephant in the Room: EitR changes Two-Weapon Fighting itself. The mythic feat still removes whatever attack penalties remain.",
+   "Mythic Shield Focus": "Rating 3 under The Elephant in the Room: EitR changes Shield Focus itself. The mythic feat still adds the shield to touch AC.",
+   "Mythic Furious Focus": "Rating 2 under The Elephant in the Room: Its prerequisite Power Attack is removed (Ask Your GM #2).",
+   "Mythic Catch Off-Guard": "Rating 2 under The Elephant in the Room: EitR changes Catch Off-Guard (it absorbs Throw Anything). The mythic feat's damage still applies.",
+   "Mythic Combat Expertise": "Rating 2 under The Elephant in the Room: Combat Expertise is removed. Defensive Stance is free at BAB +1 (Ask Your GM #2).",
+   "Mythic Deadly Aim": "Rating 4 under The Elephant in the Room: Deadly Aim is removed. Risky Strike is free at BAB +1. Agree whether Risky Strike counts (Ask Your GM #2).",
+   "Mythic Point-Blank Shot": "Rating 3 under The Elephant in the Room: EitR is inconsistent: its feat table keeps Point-Blank Shot (needing Precise Shot) but Appendix IV says it is gone (Ask Your GM #2).",
+   "Mythic Throw Anything": "Rating 2 under The Elephant in the Room: Throw Anything is folded into Catch Off-Guard (Ask Your GM #2).",
+   "Mythic Deflect Arrows": "Rating 2 under The Elephant in the Room: EitR changes Deflect Arrows itself. The mythic feat still adds its extra deflections.",
+   "Mythic Improved Grapple": "Rating 4 under The Elephant in the Room: Improved Grapple is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+   "Titan Strike": "Rating 4 under The Elephant in the Room: Its prerequisite rests on Improved Unarmed Strike, which EitR replaces (Ask Your GM #2).",
+   "Mythic Improved Trip": "Rating 3 under The Elephant in the Room: Improved Trip is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Bull Rush": "Rating 3 under The Elephant in the Room: Improved Bull Rush is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Dirty Trick": "Rating 3 under The Elephant in the Room: Improved Dirty Trick is replaced by Deft Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Unarmed Strike": "Rating 3 under The Elephant in the Room: Improved Unarmed Strike is replaced by Unarmed Combatant (Ask Your GM #2).",
+   "Mythic Medusa's Wrath": "Rating 3 under The Elephant in the Room: Its chain rests on Improved Unarmed Strike and Scorpion Style, which EitR replaces (Ask Your GM #2).",
+   "Mythic Improved Disarm": "Rating 2 under The Elephant in the Room: Improved Disarm is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Overrun": "Rating 2 under The Elephant in the Room: Improved Overrun is replaced by Powerful Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Reposition": "Rating 2 under The Elephant in the Room: Improved Reposition is replaced by Deft Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Steal": "Rating 2 under The Elephant in the Room: Improved Steal is replaced by Deft Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Sunder": "Rating 2 under The Elephant in the Room: Improved Sunder is replaced by Powerful Maneuvers (Ask Your GM #2).",
+   "Mythic Scorpion Style": "Rating 2 under The Elephant in the Room: Scorpion Style is removed. Scorpion Stance is the EitR feat (Ask Your GM #2).",
+   "Mythic Elemental Fist": "Rating 2 under The Elephant in the Room: Its chain rests on Improved Unarmed Strike, which EitR replaces with Unarmed Combatant (Ask Your GM #2).",
+   "Mythic Dodge": "Rating 3 under The Elephant in the Room: EitR's Dodge also covers Mobility. The mythic feat works the same.",
+   "Mythic Mobility": "Rating 2 under The Elephant in the Room: Mobility is merged into Dodge. Agree whether Dodge qualifies (Ask Your GM #2).",
+   "Mythic Natural Spell": "Rating 3 under The Elephant in the Room: EitR changes Natural Spell itself. The mythic feat still applies."
+  },
+  "dependent_keys": [
+   "mythic:Mythic Power Attack",
+   "mythic:Mythic Weapon Finesse",
+   "mythic:Mythic Two-Weapon Fighting",
+   "mythic:Mythic Shield Focus",
+   "mythic:Mythic Furious Focus",
+   "mythic:Mythic Catch Off-Guard",
+   "mythic:Mythic Combat Expertise",
+   "mythic:Mythic Deadly Aim",
+   "mythic:Mythic Point-Blank Shot",
+   "mythic:Mythic Throw Anything",
+   "mythic:Mythic Deflect Arrows",
+   "mythic:Mythic Improved Grapple",
+   "mythic:Titan Strike",
+   "mythic:Mythic Improved Trip",
+   "mythic:Mythic Improved Bull Rush",
+   "mythic:Mythic Improved Dirty Trick",
+   "mythic:Mythic Improved Unarmed Strike",
+   "mythic:Mythic Medusa's Wrath",
+   "mythic:Mythic Improved Disarm",
+   "mythic:Mythic Improved Overrun",
+   "mythic:Mythic Improved Reposition",
+   "mythic:Mythic Improved Steal",
+   "mythic:Mythic Improved Sunder",
+   "mythic:Mythic Scorpion Style",
+   "mythic:Mythic Elemental Fist",
+   "mythic:Mythic Dodge",
+   "mythic:Mythic Mobility",
+   "mythic:Mythic Natural Spell"
+  ],
+  "dependent": [
+   "mythic:Mythic Power Attack",
+   "mythic:Mythic Weapon Finesse",
+   "mythic:Mythic Two-Weapon Fighting",
+   "mythic:Mythic Shield Focus",
+   "mythic:Mythic Furious Focus",
+   "mythic:Mythic Catch Off-Guard",
+   "mythic:Mythic Combat Expertise",
+   "mythic:Mythic Deadly Aim",
+   "mythic:Mythic Point-Blank Shot",
+   "mythic:Mythic Throw Anything",
+   "mythic:Mythic Deflect Arrows",
+   "mythic:Mythic Improved Grapple",
+   "mythic:Titan Strike",
+   "mythic:Mythic Improved Trip",
+   "mythic:Mythic Improved Bull Rush",
+   "mythic:Mythic Improved Dirty Trick",
+   "mythic:Mythic Improved Unarmed Strike",
+   "mythic:Mythic Medusa's Wrath",
+   "mythic:Mythic Improved Disarm",
+   "mythic:Mythic Improved Overrun",
+   "mythic:Mythic Improved Reposition",
+   "mythic:Mythic Improved Steal",
+   "mythic:Mythic Improved Sunder",
+   "mythic:Mythic Scorpion Style",
+   "mythic:Mythic Elemental Fist",
+   "mythic:Mythic Dodge",
+   "mythic:Mythic Mobility",
+   "mythic:Mythic Natural Spell"
+  ],
+  "not_dependent": [
+   "Mythic feats whose base feat EitR keeps unchanged",
+   "Spellcasting, channel and skill mythic feats",
+   "The mythic rules"
+  ]
+ },
+ "meta": {
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/mythic_feats/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "MathFinder 1e Mythic Feat Guide v1.1.pdf (v1.2 corrects the notes on Mythic Voice of the Sibyl, Magical Aptitude, Gorgon's Fist, Heroic Defiance and Dastardly Finish; v1.1 moved two stranded role headings)",
+  "lvl_label": "min_level and build path levels count tiers, not class levels"
+ }
+}

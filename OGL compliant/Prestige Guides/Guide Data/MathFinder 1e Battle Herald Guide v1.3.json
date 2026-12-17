@@ -1,0 +1,376 @@
+{
+ "guide": "MathFinder 1e Battle Herald Guide v1.3.pdf",
+ "version": "1.3",
+ "title": "Battle Herald Guide (MF1)",
+ "classes": [
+  "Battle Herald"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Inspiring Command": {
+   "rating": 5,
+   "note": "Inspire courage (bard and herald levels stack), plus one command at 1st and every odd level: a competence bonus of +1 to +4 for you and allies within 60 feet. Best: stand firm (CMD and Fortitude), keep your heads (Will and concentration), inspired tactics (crit confirmation and maneuvers), inspire hardiness (DR/—), rally and shake it off. Move action, swift at 5th, immediate at 10th; 4 + Cha rounds a day, +2 a level.",
+   "page": 2,
+   "db": "Inspiring Command (Ex)",
+   "ref": "classes/prestige.md:800-900",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Battle%20Herald"
+  },
+  "feature:Inspire Greatness": {
+   "rating": 5,
+   "note": "At 4th, the 9th-level bard performance through inspiring command: one ally at 4th, two at 7th, three at 10th.",
+   "page": 2,
+   "db": "Inspire Greatness (Ex)",
+   "ref": "classes/prestige.md:800-900",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Battle%20Herald"
+  },
+  "feature:Complex Commands": {
+   "rating": 4,
+   "note": "At 10th, several commands at once, and a bardic performance as well.",
+   "page": 2,
+   "db": "Complex Commands (Ex)",
+   "ref": "classes/prestige.md:800-900",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Battle%20Herald"
+  },
+  "feature:Banner": {
+   "rating": 4,
+   "note": "At 5th, the cavalier's banner; cavalier levels stack.",
+   "page": 2,
+   "db": "Banner (Ex)",
+   "ref": "classes/prestige.md:800-900",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Battle%20Herald"
+  },
+  "feature:Demanding Challenge": {
+   "rating": 3,
+   "note": "At 7th, the cavalier's 12th-level ability: your challenged foe takes -2 AC against everyone else while you threaten it.",
+   "page": 2,
+   "db": "Demanding Challenge (Ex)",
+   "ref": "classes/prestige.md:800-900",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Battle%20Herald"
+  },
+  "feature:Inspire Last Stand": {
+   "rating": 3,
+   "note": "At 9th, Diehard for you and allies within 30 feet, and inspire courage at negative hit points.",
+   "page": 2,
+   "db": "Inspire Last Stand (Ex)",
+   "ref": "classes/prestige.md:800-900",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Battle%20Herald"
+  },
+  "feature:Persistent Commands": {
+   "rating": 3,
+   "note": "At 8th, commands last Cha rounds after you are dazed, stunned or killed.",
+   "page": 2,
+   "db": "Persistent Commands (Ex)",
+   "ref": "classes/prestige.md:800-900",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Battle%20Herald"
+  },
+  "feature:Voice of Authority": {
+   "rating": 3,
+   "note": "+2 Diplomacy and Intimidate; levels stack with cavalier for tactician.",
+   "page": 2,
+   "db": "Voice of Authority (Ex)",
+   "ref": "classes/prestige.md:800-900",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Battle%20Herald"
+  },
+  "feature:Teamwork Feat": {
+   "rating": 3,
+   "note": "At 6th, a bonus teamwork feat you can share with tactician.",
+   "page": 2,
+   "db": "Teamwork Feat",
+   "ref": "classes/prestige.md:800-900",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Battle%20Herald"
+  },
+  "feature:Improved Leadership": {
+   "rating": 2,
+   "note": "Adds your command bonus to your Leadership score, if you have the feat.",
+   "page": 2,
+   "db": "Improved Leadership (Ex)",
+   "ref": "classes/prestige.md:800-900",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Battle%20Herald"
+  },
+  "feature:Easy March": {
+   "rating": 1,
+   "note": "At 2nd, allies hustle or force march without ill effects for a few hours a day.",
+   "page": 2,
+   "db": "Easy March (Ex)",
+   "ref": "classes/prestige.md:800-900",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Battle%20Herald"
+  },
+  "feeder:Cavalier": {
+   "rating": 4,
+   "note": "Challenge, tactician and full BAB; banner and tactician stack with herald levels.",
+   "page": 2,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feeder:Samurai": {
+   "rating": 3,
+   "note": "Challenge and full BAB; resolve in place of tactician.",
+   "page": 2,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai"
+  },
+  "feeder:Bard": {
+   "rating": 3,
+   "note": "One level for inspire courage, which stacks; more bard levels slow entry and the fighting.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Warlord captain",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Cavalier",
+     9
+    ],
+    [
+     "Bard",
+     1
+    ],
+    [
+     "Battle Herald",
+     10
+    ]
+   ],
+   "summary": "A human cavalier 4 / bard 1 who enters at 6th, leads with commands and inspire courage, and finishes as a cavalier."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Warlord captain",
+   "rating": 4,
+   "pitch": "A human cavalier 4 / bard 1 who enters at 6th, leads with commands and inspire courage, and finishes as a cavalier.",
+   "online": "Online at 5th (inspire courage); enters at 6th; inspire greatness at 9th; swift-action commands at 10th; complex commands at 15th.",
+   "round": "Swift action: issue or keep a command (from 10th); keep inspire courage going; challenge the biggest foe and full attack it.",
+   "tags": [
+    "melee",
+    "support"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 15, Dex 13, Con 14, Int 13, Wis 10, Cha 17 (15 + 2)."
+    },
+    {
+     "what": "Classes",
+     "text": "Cavalier 4, bard 1, battle herald 10, cavalier 5."
+    },
+    {
+     "what": "Gear",
+     "text": "Longsword and heavy shield; banner from 5th herald level; full plate."
+    }
+   ],
+   "multiclass": "Cavalier to 4, one bard level, all ten herald levels, then cavalier.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Cavalier 1: Weapon Focus (longsword), Iron Will (human), Precise Strike (bonus). Challenge, tactician."
+    },
+    {
+     "lvl": 3,
+     "text": "Cavalier 3: Dodge."
+    },
+    {
+     "lvl": 5,
+     "text": "Bard 1: Lingering Performance. Inspire courage; 17 skill ranks in place."
+    },
+    {
+     "lvl": 6,
+     "text": "Battle herald 1: inspiring command (keep your heads)."
+    },
+    {
+     "lvl": 7,
+     "text": "Battle herald 2: Leadership."
+    },
+    {
+     "lvl": 9,
+     "text": "Battle herald 4: Outflank. Inspire greatness."
+    },
+    {
+     "lvl": 11,
+     "text": "Battle herald 6: Extra Performance, Paired Opportunists (bonus)."
+    },
+    {
+     "lvl": 13,
+     "text": "Battle herald 8: Toughness."
+    },
+    {
+     "lvl": 15,
+     "text": "Battle herald 10: Great Fortitude. Complex commands."
+    },
+    {
+     "lvl": 16,
+     "text": "Cavalier 5: banner (cavalier and herald levels stack)."
+    },
+    {
+     "lvl": 17,
+     "text": "Cavalier 6: Vital Strike, Improved Critical (longsword) (bonus)."
+    },
+    {
+     "lvl": 19,
+     "text": "Cavalier 8: Improved Vital Strike."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of alluring charisma",
+     "why": "More Cha: more command rounds (4 + Cha a day)."
+    },
+    {
+     "item": "A magic banner",
+     "why": "From 5th herald level your banner matters, so it is worth enchanting."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Commands help everyone else's saves; mind yours."
+    }
+   ],
+   "weak_points": [
+    "Your mount and cavalier order abilities stall for ten levels.",
+    "Commands and inspire courage are both competence bonuses: avoid commands that only add more attack.",
+    "Leadership is often banned; improved leadership is then dead."
+   ],
+   "eitr": "Nothing in the herald's entry changes. Weapon Focus and Improved Critical cover the whole blades group; Dodge now includes Mobility.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Cavalier",
+     9
+    ],
+    [
+     "Bard",
+     1
+    ],
+    [
+     "Battle Herald",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Leadership",
+   "text": "Improved leadership and the sample's 7th-level feat need the Leadership feat, which many tables ban or limit. Ask first; if it is out, take Shake It Off or another teamwork feat.",
+   "entries": [
+    "Warlord captain"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Archetypes and the entry features",
+   "text": "Many bard and cavalier archetypes replace inspire courage or challenge. Agree that your archetype still has the feature the class names.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Warlord captain"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Warlord captain"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Cavalier 4 / Bard 1": 6,
+    "Bard 4 / Cavalier 1": 6,
+    "Samurai 4 / Bard 1": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_battle_herald/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.2 (rules review: key item is a headband of alluring charisma; a circlet of persuasion adds to Charisma-based checks, not to Charisma, so it gives no command rounds); 1.1 (complex commands misreading row restored to the class text); 1.0 (rules review: two misreading rows, Ask Your GM banner layout)"
+ }
+}

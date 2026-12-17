@@ -1,0 +1,352 @@
+{
+ "guide": "MathFinder 1e Spherewalker Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Spherewalker Guide (MF1)",
+ "classes": [
+  "Spherewalker"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Spells per Day": {
+   "rating": 4,
+   "note": "+1 level of spellcasting at all five levels, or domain slots if you had none.",
+   "page": 2,
+   "db": "Spells per Day",
+   "ref": "classes/prestige.md:8186-8249",
+   "source": "MathFinder #2: The Hidden Murder Cult Murders",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Spherewalker"
+  },
+  "feature:Divine Luck": {
+   "rating": 3,
+   "note": "At 4th, add a luck bonus equal to your class level to an attack, skill check or save after rolling, Cha modifier times a day.",
+   "page": 2,
+   "db": "Divine Luck (Su)",
+   "ref": "classes/prestige.md:8186-8249",
+   "source": "MathFinder #2: The Hidden Murder Cult Murders",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Spherewalker"
+  },
+  "feature:Swarm Form": {
+   "rating": 3,
+   "note": "At 5th, become a flying swarm of butterflies (40 ft., good) that nauseates and is immune to weapon damage, for a minute per use, level times a day.",
+   "page": 2,
+   "db": "Swarm Form (Su)",
+   "ref": "classes/prestige.md:8186-8249",
+   "source": "MathFinder #2: The Hidden Murder Cult Murders",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Spherewalker"
+  },
+  "feature:Star Slinger": {
+   "rating": 2,
+   "note": "At 2nd, any starknife you use counts as returning.",
+   "page": 2,
+   "db": "Star Slinger (Ex)",
+   "ref": "classes/prestige.md:8186-8249",
+   "source": "MathFinder #2: The Hidden Murder Cult Murders",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Spherewalker"
+  },
+  "feature:Landmark": {
+   "rating": 2,
+   "note": "One landmark per level: sense its direction as a standard action, and it counts one step more familiar for teleport.",
+   "page": 2,
+   "db": "Landmark (Su)",
+   "ref": "classes/prestige.md:8186-8249",
+   "source": "MathFinder #2: The Hidden Murder Cult Murders",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Spherewalker"
+  },
+  "feature:Dream Link": {
+   "rating": 2,
+   "note": "At 3rd, a permanent telepathic bond with one willing creature after 4 hours' sleep nearby.",
+   "page": 2,
+   "db": "Dream Link (Sp)",
+   "ref": "classes/prestige.md:8186-8249",
+   "source": "MathFinder #2: The Hidden Murder Cult Murders",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Spherewalker"
+  },
+  "feature:Longstrider": {
+   "rating": 1,
+   "note": "Longstrider once a day.",
+   "page": 2,
+   "db": "Longstrider (Sp)",
+   "ref": "classes/prestige.md:8186-8249",
+   "source": "MathFinder #2: The Hidden Murder Cult Murders",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Spherewalker"
+  },
+  "feature:Efficient Sleep": {
+   "rating": 1,
+   "note": "At 2nd, +4 against sleep effects and rested after 4 hours.",
+   "page": 2,
+   "db": "Efficient Sleep (Su)",
+   "ref": "classes/prestige.md:8186-8249",
+   "source": "MathFinder #2: The Hidden Murder Cult Murders",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Spherewalker"
+  },
+  "feeder:Ranger": {
+   "rating": 3,
+   "note": "Proficiency, Endurance and the skills come free; ranger casting keeps rising; favored enemy, favored terrain and combat style stall for five levels.",
+   "page": 2,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  },
+  "feeder:Cleric": {
+   "rating": 3,
+   "note": "Casting never slows; BAB +5 delays entry to 8th; channel and domain powers stall.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Fighter": {
+   "rating": 2,
+   "note": "Fastest BAB; domain slots give some casting; bonus feats stall.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Wandering starknife",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Ranger",
+     15
+    ],
+    [
+     "Spherewalker",
+     5
+    ]
+   ],
+   "summary": "A human ranger 5 who throws starknives, enters at 6th, takes all five spherewalker levels, and finishes as a ranger."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Wandering starknife",
+   "rating": 3,
+   "pitch": "A human ranger 5 who throws starknives, enters at 6th, takes all five spherewalker levels, and finishes as a ranger.",
+   "online": "Online at 6th (landmark, longstrider); returning starknives at 7th; dream link at 8th; divine luck at 9th; swarm form at 10th.",
+   "round": "Throw returning starknives with Rapid Shot, save divine luck for a missed attack or a failed save, and turn into a swarm to scout or escape.",
+   "tags": [
+    "ranged",
+    "mobility"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 13, Dex 18 (16 + 2), Con 14, Int 10, Wis 14, Cha 12."
+    },
+    {
+     "what": "Classes",
+     "text": "Ranger 5, Spherewalker 5, ranger 10."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any; agree with your GM what your faith needs."
+    }
+   ],
+   "multiclass": "Ranger to 5, all five spherewalker levels, then ranger.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Ranger 1: Point-Blank Shot, Iron Will (human)."
+    },
+    {
+     "lvl": 2,
+     "text": "Ranger 2: Rapid Shot (bonus) from combat style."
+    },
+    {
+     "lvl": 3,
+     "text": "Ranger 3: Precise Shot; Endurance (bonus) from ranger."
+    },
+    {
+     "lvl": 5,
+     "text": "Ranger 5: Weapon Focus (starknife). 5 ranks in Survival and Knowledge (geography)."
+    },
+    {
+     "lvl": 6,
+     "text": "Spherewalker 1: landmark, longstrider."
+    },
+    {
+     "lvl": 7,
+     "text": "Spherewalker 2: Quick Draw. Efficient sleep, star slinger."
+    },
+    {
+     "lvl": 8,
+     "text": "Spherewalker 3: dream link."
+    },
+    {
+     "lvl": 9,
+     "text": "Spherewalker 4: Improved Critical (starknife). Divine luck."
+    },
+    {
+     "lvl": 10,
+     "text": "Spherewalker 5: swarm form."
+    },
+    {
+     "lvl": 11,
+     "text": "Ranger 6: Deadly Aim; Far Shot (bonus) from combat style."
+    },
+    {
+     "lvl": 13,
+     "text": "Ranger 8: Toughness."
+    },
+    {
+     "lvl": 15,
+     "text": "Ranger 10: Lightning Reflexes; Improved Precise Shot (bonus) from combat style."
+    },
+    {
+     "lvl": 17,
+     "text": "Ranger 12: Great Fortitude."
+    },
+    {
+     "lvl": 19,
+     "text": "Ranger 14: Dodge; Pinpoint Targeting (bonus) from combat style."
+    }
+   ],
+   "items": [
+    {
+     "item": "Several +1 starknives",
+     "why": "Returning from star slinger; Quick Draw lets you throw more than one a round."
+    },
+    {
+     "item": "Belt of incredible dexterity",
+     "why": "Attack, AC and Reflex."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Favored enemy, favored terrain and hunter's bond stall for five levels.",
+    "Divine luck uses Charisma, a secondary score here.",
+    "Starknives return only at the start of your next turn."
+   ],
+   "eitr": "Under EitR, Martial Weapon Proficiency is removed and Point-Blank Shot needs Precise Shot, so the 1st and 3rd-level picks swap; Weapon Focus and Improved Critical cover the starknife's group; Deadly Aim is removed.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Ranger",
+     15
+    ],
+    [
+     "Spherewalker",
+     5
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Converting a 3.5-era class",
+   "text": "The class skill list uses 3.5 skills (Balance, Concentration, Jump, Spot, Tumble), and the explorer feat list names Agile, a 3.5 feat. Agree a conversion before play; this guide reads Balance, Jump and Tumble as Acrobatics and Spot as Perception, drops Concentration, and suggests Agile Maneuvers or no replacement for Agile.",
+   "entries": [
+    "Wandering starknife"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Spherewalker entry under EitR",
+   "text": "EitR removes Martial Weapon Proficiency but never mentions prestige classes. Agree whether Weapon Proficiency with the starknife's group meets starknife proficiency, and how a ranger orders Precise Shot and Point-Blank Shot.",
+   "entries": [
+    "Wandering starknife"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Wandering starknife"
+  ],
+  "not_dependent": [
+   "Skill and BAB requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Wandering starknife"
+  ],
+  "not_dependent": [
+   "Skill and BAB requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 5,
+   "routes": {
+    "Ranger 5": 6,
+    "Fighter 5": 6,
+    "Cleric 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_spherewalker/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: under EitR Rapid Shot needs only Dex 13 and Precise Shot, and a ranger combat style feat ignores prerequisites, so Rapid Shot stays at 2nd; the EitR source is Table 1-1)"
+ }
+}

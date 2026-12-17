@@ -1,0 +1,374 @@
+{
+ "guide": "MathFinder 1e Knight of Hidden Watch Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Knight of Hidden Watch Guide (MF1)",
+ "classes": [
+  "Knight of Hidden Watch"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Aegis Feat": {
+   "rating": 4,
+   "note": "At 3rd, 6th and 9th, a bonus shield feat (Shield Focus, Shield Specialization, Greater Shield Focus, Saving Shield, Missile Shield, Shield Slam and others); you must meet prerequisites, but class levels count as fighter levels for them.",
+   "page": 2,
+   "db": "Aegis Feat (Ex)",
+   "ref": "classes/prestige.md:4415-4478",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Knight%20of%20Hidden%20Watch"
+  },
+  "feature:Thwart Foul Magic": {
+   "rating": 4,
+   "note": "At 4th, Disruptive and Spellbreaker against undead casters you threaten; against any caster, +2 to the concentration DC for necromancy, death or evil spells.",
+   "page": 2,
+   "db": "Thwart Foul Magic (Ex)",
+   "ref": "classes/prestige.md:4415-4478",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Knight%20of%20Hidden%20Watch"
+  },
+  "feature:Favored Enemy": {
+   "rating": 3,
+   "note": "At 3rd, favored enemy (undead) +2, or +2 more if you already have it.",
+   "page": 2,
+   "db": "Favored Enemy (Ex)",
+   "ref": "classes/prestige.md:4415-4478",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Knight%20of%20Hidden%20Watch"
+  },
+  "feature:Raiment of Righteousness": {
+   "rating": 3,
+   "note": "At 10th, once a day for 1 minute: adamantine armor, a blinding shield, a +5 cloak of resistance and a holy sword.",
+   "page": 2,
+   "db": "Raiment of Righteousness (Su)",
+   "ref": "classes/prestige.md:4415-4478",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Knight%20of%20Hidden%20Watch"
+  },
+  "feature:Purge Malevolence": {
+   "rating": 3,
+   "note": "At 7th, once a round, a melee hit can dispel necromancy, death or evil effects on the target at your character level.",
+   "page": 2,
+   "db": "Purge Malevolence (Su)",
+   "ref": "classes/prestige.md:4415-4478",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Knight%20of%20Hidden%20Watch"
+  },
+  "feature:Teamwork Feat": {
+   "rating": 3,
+   "note": "At 2nd, 5th and 8th, a bonus teamwork feat (prerequisites apply), and you may swap one old teamwork feat.",
+   "page": 2,
+   "db": "Teamwork Feat (Ex)",
+   "ref": "classes/prestige.md:4415-4478",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Knight%20of%20Hidden%20Watch"
+  },
+  "feature:Blessed Conviction": {
+   "rating": 3,
+   "note": "At 6th, +4 morale bonus on saves against undead spells and effects.",
+   "page": 2,
+   "db": "Blessed Conviction (Su)",
+   "ref": "classes/prestige.md:4415-4478",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Knight%20of%20Hidden%20Watch"
+  },
+  "feature:Sentinel Against Undeath": {
+   "rating": 2,
+   "note": "+1/3 class level (minimum +1) on Perception and Sense Motive against undead, and as a dodge bonus to AC and CMD against their attacks.",
+   "page": 2,
+   "db": "Sentinel Against Undeath (Ex)",
+   "ref": "classes/prestige.md:4415-4478",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Knight%20of%20Hidden%20Watch"
+  },
+  "feature:Foil Deathcaster": {
+   "rating": 1,
+   "note": "At 9th, once a day, an undead caster you threaten rerolls a defensive concentration check and takes the lower.",
+   "page": 2,
+   "db": "Foil Deathcaster (Ex)",
+   "ref": "classes/prestige.md:4415-4478",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Knight%20of%20Hidden%20Watch"
+  },
+  "feeder:Paladin": {
+   "rating": 4,
+   "note": "Every proficiency, Knowledge (religion) and smite fit the theme; lay on hands and mercies stall.",
+   "page": 2,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  },
+  "feeder:Fighter": {
+   "rating": 4,
+   "note": "Every proficiency; shield feats fit; bonus feats and weapon training stall.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Warpriest": {
+   "rating": 3,
+   "note": "Every proficiency and a class skill; spells and blessings stall ten levels.",
+   "page": 2,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  },
+  "feeder:Cavalier": {
+   "rating": 2,
+   "note": "Teamwork feats suit a tactician, but order and mount stall.",
+   "page": 2,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Shield of Hidden Watch Kingdom",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Paladin",
+     10
+    ],
+    [
+     "Knight of Hidden Watch",
+     10
+    ]
+   ],
+   "summary": "A human paladin 5 with longsword and heavy shield who enters at 6th, takes all ten knight levels for shield feats and anti-undead tools, and finishes as a paladin."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Shield of Hidden Watch Kingdom",
+   "rating": 3,
+   "pitch": "A human paladin 5 with longsword and heavy shield who enters at 6th, takes all ten knight levels for shield feats and anti-undead tools, and finishes as a paladin.",
+   "online": "Online at 6th; Outflank at 7th; Shield Focus at 8th; thwart foul magic at 9th; Shield Specialization at 11th; purge malevolence at 12th; raiment at 15th.",
+   "round": "Hold the line beside an ally who shares your teamwork feats; Vital Strike when you move, full attack when you stand; purge malevolence on buffed undead.",
+   "tags": [
+    "melee",
+    "defense"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 14, Int 10, Wis 12, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Paladin 5, Knight of Hidden Watch 10, paladin 5."
+    },
+    {
+     "what": "Faith",
+     "text": "Hidden Valor Goddess; lawful good as a paladin."
+    }
+   ],
+   "multiclass": "Paladin to 5, all ten knight levels, then paladin.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Paladin 1: Power Attack, Weapon Focus (longsword) (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Paladin 3: Toughness."
+    },
+    {
+     "lvl": 5,
+     "text": "Paladin 5: Improved Initiative. 5 ranks in Knowledge (religion)."
+    },
+    {
+     "lvl": 6,
+     "text": "Knight 1: sentinel against undeath."
+    },
+    {
+     "lvl": 7,
+     "text": "Knight 2: Vital Strike; Outflank (bonus) from teamwork feat."
+    },
+    {
+     "lvl": 8,
+     "text": "Knight 3: Shield Focus (bonus) from aegis feat; favored enemy (undead)."
+    },
+    {
+     "lvl": 9,
+     "text": "Knight 4: Improved Critical (longsword). Thwart foul magic."
+    },
+    {
+     "lvl": 10,
+     "text": "Knight 5: Shield Wall (bonus) from teamwork feat."
+    },
+    {
+     "lvl": 11,
+     "text": "Knight 6: Improved Vital Strike; Shield Specialization (heavy shield) (bonus) from aegis feat; blessed conviction."
+    },
+    {
+     "lvl": 12,
+     "text": "Knight 7: purge malevolence."
+    },
+    {
+     "lvl": 13,
+     "text": "Knight 8: Critical Focus; Coordinated Defense (bonus) from teamwork feat."
+    },
+    {
+     "lvl": 14,
+     "text": "Knight 9: Greater Shield Focus (bonus) from aegis feat; foil deathcaster."
+    },
+    {
+     "lvl": 15,
+     "text": "Knight 10: Staggering Critical. Raiment of righteousness."
+    },
+    {
+     "lvl": 17,
+     "text": "Paladin 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 19,
+     "text": "Paladin 9: Greater Vital Strike."
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of giant strength",
+     "why": "Attack and damage."
+    },
+    {
+     "item": "+1 heavy steel shield",
+     "why": "Shield feats and the blinding raiment."
+    },
+    {
+     "item": "Full plate",
+     "why": "Adamantine under the raiment."
+    }
+   ],
+   "weak_points": [
+    "Teamwork feats do nothing unless an ally shares them.",
+    "Smite, lay on hands and mercies stay ten levels behind.",
+    "Most features only work against undead."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike is a free option), Shield Focus also gives +4 AC against ranged weapons, and Weapon Focus and Improved Critical cover all heavy blades; take Iron Will at 1st instead of Power Attack.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Paladin",
+     10
+    ],
+    [
+     "Knight of Hidden Watch",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Hidden Valor Goddess",
+   "text": "Entry needs you to worship Hidden Valor Goddess. Agree with your GM how the faith shows in play, and what happens if it lapses, since the reference text gives no ex-member rule.",
+   "entries": [
+    "Shield of Hidden Watch Kingdom"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Teamwork feats without a partner",
+   "text": "Teamwork feats only work with allies who have them, and the class gives no way to share them. Agree with your GM whether a party member, cohort or hireling will take them.",
+   "entries": [
+    "Shield of Hidden Watch Kingdom"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Shield of Hidden Watch Kingdom"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features other than the shield feats"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Shield of Hidden Watch Kingdom"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features other than the shield feats"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Paladin 5": 6,
+    "Fighter 5": 6,
+    "Warpriest 5": 6,
+    "Cavalier 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_knight_of_ozem/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

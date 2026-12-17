@@ -1,0 +1,362 @@
+{
+ "guide": "MathFinder 1e Soul Warden Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Soul Warden Guide (MF1)",
+ "classes": [
+  "Soul Warden"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Channel Casting": {
+   "rating": 4,
+   "note": "At 2nd, spend a channel to cast an anti-undead spell (detect undead up to heal, breath of life and undeath to death at 10th); from 3rd, those spells join your class list at half the level.",
+   "page": 2,
+   "db": "Channel Casting (Su)",
+   "ref": "classes/prestige.md:7950-8025",
+   "source": "Undead Slayer's Handbook",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Soul%20Warden"
+  },
+  "feature:Channel Damage": {
+   "rating": 3,
+   "note": "Channel positive energy to harm undead only, as a cleric of class level, 3 + Cha times a day; dice stack with other channel classes.",
+   "page": 2,
+   "db": "Channel Damage (Su)",
+   "ref": "classes/prestige.md:7950-8025",
+   "source": "Undead Slayer's Handbook",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Soul%20Warden"
+  },
+  "feature:Bonus Feats": {
+   "rating": 3,
+   "note": "At 3rd, 6th and 9th: Channel Smite, Ectoplasmic Spell, Greater Channel Smite, Quick Channel, Threnodic Spell, Turn Undead or Undead Master.",
+   "page": 2,
+   "db": "Bonus Feats",
+   "ref": "classes/prestige.md:7950-8025",
+   "source": "Undead Slayer's Handbook",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Soul%20Warden"
+  },
+  "feature:Harvest": {
+   "rating": 3,
+   "note": "At 4th, destroying an undead with channel or an instantaneous spell gives back a channel (once a round, up to class level a day).",
+   "page": 2,
+   "db": "Harvest (Su)",
+   "ref": "classes/prestige.md:7950-8025",
+   "source": "Undead Slayer's Handbook",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Soul%20Warden"
+  },
+  "feature:Undead Imposition": {
+   "rating": 3,
+   "note": "At 5th, spend a channel to control one undead within 30 ft. for rounds equal to level (Will negates).",
+   "page": 2,
+   "db": "Undead Imposition (Su)",
+   "ref": "classes/prestige.md:7950-8025",
+   "source": "Undead Slayer's Handbook",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Soul%20Warden"
+  },
+  "feature:Life Shell": {
+   "rating": 3,
+   "note": "At 10th, antilife shell against undead only, with fast healing 1 for the living inside, 10 minutes a day.",
+   "page": 2,
+   "db": "Life Shell (Sp)",
+   "ref": "classes/prestige.md:7950-8025",
+   "source": "Undead Slayer's Handbook",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Soul%20Warden"
+  },
+  "feature:Negative Energy Ward": {
+   "rating": 2,
+   "note": "At 7th, once a day, a 15-ft. ward that keeps out weaker undead and burns and staggers stronger ones that fail a save.",
+   "page": 2,
+   "db": "Negative Energy Ward (Su)",
+   "ref": "classes/prestige.md:7950-8025",
+   "source": "Undead Slayer's Handbook",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Soul%20Warden"
+  },
+  "feature:Necrotic Resistance": {
+   "rating": 2,
+   "note": "At 8th, 1 fewer point of ability drain and 1 fewer negative level from each effect; 2 at 10th.",
+   "page": 2,
+   "db": "Necrotic Resistance (Su)",
+   "ref": "classes/prestige.md:7950-8025",
+   "source": "Undead Slayer's Handbook",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Soul%20Warden"
+  },
+  "feature:Corpse Whisperer": {
+   "rating": 2,
+   "note": "At 2nd, + half level on Charisma checks and skills against undead, including to control them.",
+   "page": 2,
+   "db": "Corpse Whisperer (Ex)",
+   "ref": "classes/prestige.md:7950-8025",
+   "source": "Undead Slayer's Handbook",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Soul%20Warden"
+  },
+  "feature:Focus Item": {
+   "rating": 1,
+   "note": "You must present a focus item to channel or cast divine-focus spells.",
+   "page": 2,
+   "db": "Focus Item",
+   "ref": "classes/prestige.md:7950-8025",
+   "source": "Undead Slayer's Handbook",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Soul%20Warden"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "Channel dice stack and casting never slows; domain powers and healing channel stop rising.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Wizard": {
+   "rating": 4,
+   "note": "Casting never slows, and heal and breath of life join the wizard list through channel casting.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Oracle": {
+   "rating": 3,
+   "note": "Casting never slows; consecrate must be a spell known; revelations stall.",
+   "page": 2,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Warden of the restless dead",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Soul Warden",
+     10
+    ]
+   ],
+   "summary": "A human cleric 5 who enters at 6th, takes all ten soul warden levels without losing a caster level, and finishes as a cleric."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Warden of the restless dead",
+   "rating": 4,
+   "pitch": "A human cleric 5 who enters at 6th, takes all ten soul warden levels without losing a caster level, and finishes as a cleric.",
+   "online": "Online at 6th (channel damage); channel casting at 7th; bonus feat at 8th; harvest at 9th; undead imposition at 10th; life shell at 15th.",
+   "round": "Channel against packs of undead (selective, so allies are spared); spend channels to cast searing light or halt undead; control the strongest with undead imposition.",
+   "tags": [
+    "casting",
+    "control"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 14, Con 14, Int 10, Wis 18 (16 + 2), Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Cleric 5, Soul Warden 10, cleric 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any nonevil."
+    }
+   ],
+   "multiclass": "Cleric to 5, all ten soul warden levels, then cleric.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Cleric 1: Selective Channeling, Improved Initiative (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Cleric 3: Extra Channel."
+    },
+    {
+     "lvl": 5,
+     "text": "Cleric 5: Toughness. 5 ranks in Knowledge (religion)."
+    },
+    {
+     "lvl": 6,
+     "text": "Soul Warden 1: channel damage, focus item."
+    },
+    {
+     "lvl": 7,
+     "text": "Soul Warden 2: Quicken Spell. Channel casting, corpse whisperer."
+    },
+    {
+     "lvl": 8,
+     "text": "Soul Warden 3: Channel Smite (bonus) from soul warden."
+    },
+    {
+     "lvl": 9,
+     "text": "Soul Warden 4: Extend Spell. Harvest."
+    },
+    {
+     "lvl": 10,
+     "text": "Soul Warden 5: undead imposition."
+    },
+    {
+     "lvl": 11,
+     "text": "Soul Warden 6: Spell Penetration; Quick Channel (bonus) from soul warden."
+    },
+    {
+     "lvl": 12,
+     "text": "Soul Warden 7: negative energy ward."
+    },
+    {
+     "lvl": 13,
+     "text": "Soul Warden 8: Greater Spell Penetration. Necrotic resistance."
+    },
+    {
+     "lvl": 14,
+     "text": "Soul Warden 9: Turn Undead (bonus) from soul warden."
+    },
+    {
+     "lvl": 15,
+     "text": "Soul Warden 10: Iron Will. Life shell."
+    },
+    {
+     "lvl": 17,
+     "text": "Cleric 7: Heighten Spell."
+    },
+    {
+     "lvl": 19,
+     "text": "Cleric 9: Lightning Reflexes."
+    }
+   ],
+   "items": [
+    {
+     "item": "Phylactery of positive channeling",
+     "why": "More channel damage dice (headband slot)."
+    },
+    {
+     "item": "Holy symbol as focus item",
+     "why": "Channel and divine-focus spells."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Most features need undead foes.",
+    "Domain powers and the healing channel stop rising.",
+    "d8 and 1/2 BAB."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Soul Warden",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Channel damage dice with cleric levels",
+   "text": "Channel damage uses your soul warden level, and stacks with other channel classes for damage dice. Agree with your GM how a cleric 5 / soul warden 4 channels against undead (as cleric 9 is the usual reading) and that its uses (3 + Cha) are separate from your cleric channels.",
+   "entries": [
+    "Warden of the restless dead"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Cleric 5": 6,
+    "Wizard 5": 6,
+    "Oracle 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_soul_warden/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

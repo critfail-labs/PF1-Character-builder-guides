@@ -1,0 +1,366 @@
+{
+ "guide": "MathFinder 1e Devoted Muse Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Devoted Muse Guide (MF1)",
+ "classes": [
+  "Devoted Muse"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Artful Defense": {
+   "rating": 5,
+   "note": "In light or no armor and no shield, a dodge bonus to AC of 1 Charisma point per class level; lost when flat-footed.",
+   "page": 2,
+   "db": "Artful Defense (Ex)",
+   "ref": "classes/prestige.md:2253-2323",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Devoted%20Muse"
+  },
+  "feature:Artistic Flourish": {
+   "rating": 4,
+   "note": "At 2nd, with 1 panache, a successful feint can distract the target (20% miss chance for Cha rounds) instead of denying Dex; staggered or confused 1 round at 5th; dazed 1 round at 8th for 1 panache. Will DC 10 + class level + Cha.",
+   "page": 2,
+   "db": "Artistic Flourish (Su)",
+   "ref": "classes/prestige.md:2253-2323",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Devoted%20Muse"
+  },
+  "feature:Harmonious Strike": {
+   "rating": 4,
+   "note": "At 2nd, spend 1 panache on a hit against a flourished target: +1d4 precision damage per 2 levels (bigger dice with x3 and x4 weapons), a free 5-ft move, or at 6th a party-wide attack and damage bonus equal to your critical multiplier. At 10th, a free feint after the attack.",
+   "page": 2,
+   "db": "Harmonious Strike (Su)",
+   "ref": "classes/prestige.md:2253-2323",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Devoted%20Muse"
+  },
+  "feature:Deeds": {
+   "rating": 4,
+   "note": "Swashbuckler deeds as a swashbuckler 3 levels lower; opportune parry and riposte at 4th. Levels stack with other deeds classes.",
+   "page": 2,
+   "db": "Deeds (Ex)",
+   "ref": "classes/prestige.md:2253-2323",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Devoted%20Muse"
+  },
+  "feature:Panache": {
+   "rating": 4,
+   "note": "Panache as the swashbuckler's; levels stack with other panache classes.",
+   "page": 2,
+   "db": "Panache (Ex)",
+   "ref": "classes/prestige.md:2253-2323",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Devoted%20Muse"
+  },
+  "feature:Limitless Art": {
+   "rating": 3,
+   "note": "At 4th, +1 panache each day and +1 maximum; +2 at 7th, +3 at 10th.",
+   "page": 2,
+   "db": "Limitless Art (Ex)",
+   "ref": "classes/prestige.md:2253-2323",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Devoted%20Muse"
+  },
+  "feature:Feinting Feat": {
+   "rating": 3,
+   "note": "At 3rd, 6th and 9th: Greater Feint, Disengaging Feint, Twinned Feint, Feint Partner, Skill Focus (Bluff) or similar; you must meet prerequisites.",
+   "page": 2,
+   "db": "Feinting Feat",
+   "ref": "classes/prestige.md:2253-2323",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Devoted%20Muse"
+  },
+  "feeder:Swashbuckler": {
+   "rating": 5,
+   "note": "Enters at 6th; panache and deeds stack, and nimble and weapon training are the only losses.",
+   "page": 2,
+   "db": "Swashbuckler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler"
+  },
+  "feeder:Fighter": {
+   "rating": 3,
+   "note": "Enters at 6th with feats to spare, but no panache pool to build on.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Rogue (Unchained)": {
+   "rating": 2,
+   "note": "Enters at 8th; sneak attack stalls, though feints help it.",
+   "page": 2,
+   "db": "Rogue (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue%20%28Unchained%29"
+  },
+  "feeder:Bard": {
+   "rating": 2,
+   "note": "Enters at 8th; Charisma and Perform fit, but casting stops.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Dancing blade",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Swashbuckler",
+     10
+    ],
+    [
+     "Devoted Muse",
+     10
+    ]
+   ],
+   "summary": "A human swashbuckler 5 who enters at 6th, adds Charisma to AC, debuffs with feints, and finishes as a swashbuckler."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Dancing blade",
+   "rating": 4,
+   "pitch": "A human swashbuckler 5 who enters at 6th, adds Charisma to AC, debuffs with feints, and finishes as a swashbuckler.",
+   "online": "Online at 6th (artful defense); flourishes and harmonious strikes at 7th; staggering feints at 10th; party buff at 11th; dazing feints at 13th.",
+   "round": "Feint as a move action (Greater Feint), apply a flourish, then attack and spend panache on a harmonious strike.",
+   "tags": [
+    "melee",
+    "control"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 18 (16 + 2), Con 12, Int 13, Wis 10, Cha 16."
+    },
+    {
+     "what": "Classes",
+     "text": "Swashbuckler 5, Devoted Muse 10, swashbuckler 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any good; worships Hidden Beauty Goddess."
+    }
+   ],
+   "multiclass": "Swashbuckler to 5, all ten muse levels, then swashbuckler.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Swashbuckler 1: Combat Expertise, Weapon Finesse (human). Panache, deeds."
+    },
+    {
+     "lvl": 3,
+     "text": "Swashbuckler 3: Improved Feint."
+    },
+    {
+     "lvl": 4,
+     "text": "Swashbuckler 4: Weapon Focus (rapier) (bonus)."
+    },
+    {
+     "lvl": 5,
+     "text": "Swashbuckler 5: Dodge. Perform (dance) 5 ranks."
+    },
+    {
+     "lvl": 6,
+     "text": "Devoted Muse 1: artful defense, deeds, panache."
+    },
+    {
+     "lvl": 7,
+     "text": "Devoted Muse 2: Toughness. Artistic flourish (distracted), harmonious strike."
+    },
+    {
+     "lvl": 8,
+     "text": "Devoted Muse 3: Greater Feint (bonus)."
+    },
+    {
+     "lvl": 9,
+     "text": "Devoted Muse 4: Improved Initiative. Opportune parry and riposte; limitless art."
+    },
+    {
+     "lvl": 11,
+     "text": "Devoted Muse 6: Lunge; Twinned Feint (bonus). Inspirational strike."
+    },
+    {
+     "lvl": 13,
+     "text": "Devoted Muse 8: Iron Will. Dazing flourish."
+    },
+    {
+     "lvl": 14,
+     "text": "Devoted Muse 9: Disengaging Feint (bonus)."
+    },
+    {
+     "lvl": 15,
+     "text": "Devoted Muse 10: Great Fortitude. Masterful strike."
+    },
+    {
+     "lvl": 17,
+     "text": "Swashbuckler 7: Vital Strike."
+    },
+    {
+     "lvl": 18,
+     "text": "Swashbuckler 8: Critical Focus (bonus)."
+    },
+    {
+     "lvl": 19,
+     "text": "Swashbuckler 9: Combat Reflexes."
+    },
+    {
+     "lvl": 20,
+     "text": "Swashbuckler 10: deeds and panache for 20 stacked levels, as your GM rules (Ask Your GM #1)."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of alluring charisma",
+     "why": "AC, panache and flourish DCs."
+    },
+    {
+     "item": "Mithral chain shirt",
+     "why": "Light armor keeps artful defense."
+    },
+    {
+     "item": "+1 keen rapier",
+     "why": "More critical hits for inspirational strike."
+    }
+   ],
+   "weak_points": [
+    "Three feats spent on entry.",
+    "Deeds lag 3 levels on their own.",
+    "No shield, light armor only, for the AC bonus."
+   ],
+   "eitr": "Under EitR, Combat Expertise, Improved Feint and Weapon Finesse are all removed (Defensive Stance and finesse are free), so the 1st and 3rd-level feats become free picks, and Greater Feint and Disengaging Feint need a ruling (ASK YOUR GM #3).",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Swashbuckler",
+     10
+    ],
+    [
+     "Devoted Muse",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Stacking deeds with a swashbuckler",
+   "text": "Deeds work as a swashbuckler 3 levels lower, but levels \"otherwise stack\" with other deeds classes. Agree whether a swashbuckler 5 / muse 10 has deeds as a 15th or 12th-level swashbuckler.",
+   "entries": [
+    "Dancing blade"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Swashbuckler finesse and the feat requirement",
+   "text": "Swashbuckler finesse counts as Weapon Finesse for feat prerequisites, and lets Charisma replace Intelligence for combat feats. Agree whether it also meets this class's Weapon Finesse requirement.",
+   "entries": [
+    "Dancing blade"
+   ],
+   "page": 4
+  },
+  {
+   "n": 3,
+   "title": "Entry under EitR",
+   "text": "With EitR on, no one has Combat Expertise, Improved Feint or Weapon Finesse. Agree that they are waived for entry, and how Greater Feint and Disengaging Feint are reached.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Dancing blade"
+  ],
+  "not_dependent": [
+   "Class features",
+   "The skill and BAB requirements"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Dancing blade"
+  ],
+  "not_dependent": [
+   "Class features",
+   "The skill and BAB requirements"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Swashbuckler 5": 6,
+    "Fighter 5": 6,
+    "Rogue (Unchained) 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_devoted_muse/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

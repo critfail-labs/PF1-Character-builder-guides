@@ -1,0 +1,5384 @@
+{
+ "guide": "MathFinder 1e Gunslinger Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Gunslinger Guide (MF1)",
+ "classes": [
+  "Gunslinger"
+ ],
+ "covers": [
+  "Every class feature and capstone",
+  "Grit and all 21 gunslinger deeds",
+  "The 4 dares",
+  "Firearm rules: touch attacks, misfires, reloading, cartridges",
+  "Every firearm, with Gambit prices",
+  "All 23 gunslinger archetypes",
+  "Grit feats and firearm feats, plans to 20th",
+  "Multiclassing and the Shieldmarshal",
+  "Fourteen Build Paths",
+  "The Elephant in the Room (THIRD-PARTY)",
+  "Gambit house rules: firearms are simple and cheap"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "How to Use This Tome": 3,
+  "The Gunslinger at a Glance": 4,
+  "Ability Scores, Races and Traits": 6,
+  "Class Features and Capstones": 8,
+  "The Gunslinger Level by Level": 10,
+  "Grit, Deeds and Dares": 11,
+  "Firearms and Their Rules": 14,
+  "Archetypes": 18,
+  "Feats": 21,
+  "Skills and Gunsmithing": 25,
+  "Spells That Help and Hurt a Gunslinger": 26,
+  "Multiclassing and Prestige Classes": 27,
+  "Gear and Magic Items": 28,
+  "Build Paths": 30,
+  "Official FAQs Every Gunslinger Needs": 45,
+  "Traps and Common Misreadings": 46,
+  "Gambit House Rules for a Gunslinger": 47,
+  "The Elephant in the Room": 49,
+  "Ask Your GM": 51,
+  "Sources and Method": 53,
+  "Index": 54
+ },
+ "ratings": {
+  "role:Pistol striker": {
+   "rating": 5,
+   "note": "A pistol, Rapid Reload and paper cartridges: a free-action reload, so a full attack every round at touch AC, with Dex to damage. The default gunslinger and the Pistolero's home.",
+   "page": 4
+  },
+  "role:Musket sniper": {
+   "rating": 5,
+   "note": "A musket hits harder and reaches 40 ft. a range increment. The Musket Master reloads it as fast as a pistol.",
+   "page": 4
+  },
+  "role:Control shooter": {
+   "rating": 4,
+   "note": "Targeting (legs to knock prone, arms to disarm, head to confuse), startling shot and menacing shot. Best with a big grit pool.",
+   "page": 4
+  },
+  "role:Charismatic gunfighter": {
+   "rating": 4,
+   "note": "The Mysterious Stranger runs on Charisma: grit, damage from focused aim, and a face's skills from the same score.",
+   "page": 4
+  },
+  "role:Scatter and area damage": {
+   "rating": 3,
+   "note": "A blunderbuss or dragon pistol's cone, dragon's breath cartridges, the Scatter Gunner, Firebrand and Siege Gunner.",
+   "page": 4
+  },
+  "role:Two-gun or sword and pistol": {
+   "rating": 3,
+   "note": "Two revolvers, or a blade and a gun. Two-weapon feats and reloading make it harder than it looks (Ask Your GM).",
+   "page": 4
+  },
+  "role:Armored gun": {
+   "rating": 3,
+   "note": "The Gun Tank wears heavy armor and trades the dodge deed and nimble for fortification-style defense.",
+   "page": 4
+  },
+  "role:Skill monkey or face": {
+   "rating": 2,
+   "note": "4 + Int skills with Bluff, Intimidate, Perception and Sleight of Hand. Enough for a backup face, not a lead one.",
+   "page": 4
+  },
+  "race:Human": {
+   "rating": 5,
+   "note": "A bonus feat at 1st: Rapid Reload and Point-Blank Shot from the start. Favored class: +1/4 grit point, the extra grit every gunslinger wants.",
+   "page": 6,
+   "db": "Human",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Human",
+   "abilities": "+2 any"
+  },
+  "race:Half-Elf": {
+   "rating": 4,
+   "note": "A flexible +2, Skill Focus at 1st, low-light vision. Favored class: +1/4 grit point.",
+   "page": 6,
+   "db": "Half-Elf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Half-Elf",
+   "abilities": "+2 any"
+  },
+  "race:Hobgoblin": {
+   "rating": 4,
+   "note": "Dex and Con with no penalty, darkvision. Favored class: +1/4 grit point.",
+   "page": 6,
+   "db": "Hobgoblin",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Hobgoblin",
+   "abilities": "+2 Dex, +2 Con"
+  },
+  "race:Goblin": {
+   "rating": 4,
+   "note": "+4 Dex, the most of any race, and Small (+1 to hit and AC). Small guns deal a die less (a Small pistol 1d6), but the Goblin Gunslinger feat lets you fire Medium guns. Favored class: +1/3 on critical confirmations with firearms (max +5).",
+   "page": 6,
+   "db": "Goblin",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Goblin",
+   "ask_your_gm": [
+    13
+   ],
+   "abilities": "+4 Dex, –2 Str, –2 Cha"
+  },
+  "race:Kasatha": {
+   "rating": 4,
+   "note": "Dex and Wis with no penalty: both your key scores. No gunslinger favored class entry.",
+   "page": 6,
+   "db": "Kasatha",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Kasatha",
+   "ask_your_gm": [
+    13
+   ],
+   "abilities": "+2 Dex, +2 Wis"
+  },
+  "race:Elf": {
+   "rating": 3,
+   "note": "Dex and Int; Con penalty. Favored class: +1/3 on critical confirmations with firearms (max +5, doesn't stack with Critical Focus).",
+   "page": 6,
+   "db": "Elf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Elf",
+   "abilities": "+2 Dex, +2 Int, –2 Con"
+  },
+  "race:Halfling": {
+   "rating": 3,
+   "note": "Dex and Cha, Small. Favored class: +1/4 nimble dodge bonus (max +2) or +1/4 to the gunslinger's dodge deed's AC bonus.",
+   "page": 6,
+   "db": "Halfling",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Halfling",
+   "abilities": "+2 Dex, +2 Cha, –2 Str"
+  },
+  "race:Kobold": {
+   "rating": 3,
+   "note": "Dex, Small. Favored class: +1/4 nimble dodge bonus (max +4), the best AC bonus on the list.",
+   "page": 6,
+   "db": "Kobold",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Kobold",
+   "ask_your_gm": [
+    13
+   ],
+   "abilities": "+2 Dex, –4 Str, –2 Con"
+  },
+  "race:Ratfolk": {
+   "rating": 3,
+   "note": "Dex and Int, Small; the Gulch Gunner is a ratfolk archetype. Favored class: +1/2 on initiative with at least 1 grit.",
+   "page": 6,
+   "db": "Ratfolk",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Ratfolk",
+   "ask_your_gm": [
+    13
+   ],
+   "abilities": "+2 Dex, +2 Int, –2 Str"
+  },
+  "race:Dwarf": {
+   "rating": 3,
+   "note": "Con and Wis, darkvision; slow (20 ft.). Favored class: reduce the misfire chance of one firearm type by 1/4 (not below 1).",
+   "page": 6,
+   "db": "Dwarf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Dwarf",
+   "abilities": "+2 Con, +2 Wis, –2 Cha"
+  },
+  "race:Tengu": {
+   "rating": 3,
+   "note": "Dex and Wis; Con penalty. No gunslinger favored class entry.",
+   "page": 6,
+   "db": "Tengu",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Tengu",
+   "ask_your_gm": [
+    13
+   ],
+   "abilities": "+2 Dex, +2 Wis, –2 Con"
+  },
+  "race:Fetchling": {
+   "rating": 3,
+   "note": "Dex and Cha: a Mysterious Stranger. Favored class: +1/4 grit point.",
+   "page": 6,
+   "db": "Fetchling",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Fetchling",
+   "ask_your_gm": [
+    13
+   ],
+   "abilities": "+2 Dex, +2 Cha, –2 Wis"
+  },
+  "race:Ifrit": {
+   "rating": 3,
+   "note": "Dex and Cha: a Mysterious Stranger or Firebrand. Favored class: +1/2 on the gunslinger initiative deed's initiative bonus.",
+   "page": 7,
+   "db": "Ifrit",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Ifrit",
+   "ask_your_gm": [
+    13
+   ],
+   "abilities": "+2 Dex, +2 Cha, –2 Wis"
+  },
+  "race:Aasimar": {
+   "rating": 3,
+   "note": "Wis and Cha, darkvision: grit for either a normal or a Cha-based gunslinger. No gunslinger favored class entry.",
+   "page": 7,
+   "db": "Aasimar",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Aasimar",
+   "abilities": "+2 Wis, +2 Cha"
+  },
+  "race:Half-Orc": {
+   "rating": 2,
+   "note": "A flexible +2, darkvision. Favored class: +1/3 on attack rolls with the pistol-whip deed.",
+   "page": 7,
+   "db": "Half-Orc",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Half-Orc",
+   "abilities": "+2 any"
+  },
+  "race:Grippli": {
+   "rating": 2,
+   "note": "Dex and Wis, Small. Favored class: +1/4 on attack rolls with a utility shot or a dead shot.",
+   "page": 7,
+   "db": "Grippli",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Grippli",
+   "ask_your_gm": [
+    13
+   ],
+   "abilities": "+2 Dex, +2 Wis, –2 Str"
+  },
+  "race:Gnome": {
+   "rating": 2,
+   "note": "Con and Cha, Small. Favored class: 5 minutes less to restore a broken gun with Gunsmithing (max 50 minutes).",
+   "page": 7,
+   "db": "Gnome",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Gnome",
+   "abilities": "+2 Con, +2 Cha, –2 Str"
+  },
+  "race:Kitsune": {
+   "rating": 2,
+   "note": "Dex and Cha. Favored class: 1/6 of a Magical Tail feat.",
+   "page": 7,
+   "db": "Kitsune",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Kitsune",
+   "ask_your_gm": [
+    13
+   ],
+   "abilities": "+2 Dex, +2 Cha, –2 Str"
+  },
+  "race:Catfolk": {
+   "rating": 2,
+   "note": "Dex and Cha. No gunslinger favored class entry.",
+   "page": 7,
+   "db": "Catfolk",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Catfolk",
+   "ask_your_gm": [
+    13
+   ],
+   "abilities": "+2 Dex, +2 Cha, –2 Wis"
+  },
+  "trait:Reactionary": {
+   "rating": 4,
+   "note": "+2 initiative: on top of gunslinger initiative, you shoot first.",
+   "page": 7,
+   "db": "Reactionary",
+   "ref": "traits/basic-combat.md:1466-1481",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Reactionary"
+  },
+  "trait:Just Like New": {
+   "rating": 4,
+   "note": "Your first upgrade of the battered gun to masterwork costs 150 gp, not 300 gp, and a broken firearm (or one treated as broken) gives -1 on attacks instead of -2.",
+   "page": 7,
+   "db": "Just Like New",
+   "ref": "traits/basic-combat.md:1108-1123",
+   "source": "UCam",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Just%20Like%20New"
+  },
+  "trait:Hidden Gun City Engineer": {
+   "rating": 3,
+   "note": "With a broken early firearm, the misfire value rises by 1 less. A regional trait.",
+   "page": 7,
+   "db": "Hidden Gun City Engineer",
+   "ref": "traits/region-a-h.md:241-249",
+   "source": "People of the Wastes",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Hidden%20Gun%20City%20Engineer"
+  },
+  "trait:Black Powder Fortune": {
+   "rating": 3,
+   "note": "+2 on saves against curse, fear and emotion effects while you wield a firearm.",
+   "page": 7,
+   "db": "Black Powder Fortune",
+   "ref": "traits/basic-combat.md:233-244",
+   "source": "UCam",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Black%20Powder%20Fortune"
+  },
+  "trait:Armed Grit": {
+   "rating": 3,
+   "note": "+2 on saves against fear with a firearm drawn, and the DC to demoralize you rises by 2.",
+   "page": 7,
+   "db": "Armed Grit",
+   "ref": "traits/basic-combat.md:90-98",
+   "source": "Weapon Master's Handbook",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Armed%20Grit"
+  },
+  "trait:Reckless Contempt": {
+   "rating": 3,
+   "note": "+1 on the attack roll when firing provokes an attack of opportunity. A small bonus for a habit you should break.",
+   "page": 7,
+   "db": "Reckless Contempt",
+   "ref": "traits/basic-combat.md:1500-1511",
+   "source": "UCam",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Reckless%20Contempt"
+  },
+  "trait:Indomitable Faith": {
+   "rating": 3,
+   "note": "+1 Will, your weak save.",
+   "page": 7,
+   "db": "Indomitable Faith",
+   "ref": "traits/basic-faith.md:762-780",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Indomitable%20Faith"
+  },
+  "trait:Unblemished Barrel": {
+   "rating": 2,
+   "note": "+1 on Craft (alchemy) and Craft (weapons), and you remove the broken condition from a firearm in 30 minutes.",
+   "page": 7,
+   "db": "Unblemished Barrel",
+   "ref": "traits/basic-combat.md:1919-1931",
+   "source": "UCam",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Unblemished%20Barrel"
+  },
+  "trait:Black Powder Interjection": {
+   "rating": 2,
+   "note": "Once a day, regain 1 grit when a firearm attack interrupts a spell.",
+   "page": 7,
+   "db": "Black Powder Interjection",
+   "ref": "traits/basic-combat.md:248-258",
+   "source": "UCam",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Black%20Powder%20Interjection"
+  },
+  "trait:Never Stop Shooting": {
+   "rating": 2,
+   "note": "At 0 or fewer hit points you may act as if disabled, but only to draw, reload or fire a firearm.",
+   "page": 7,
+   "db": "Never Stop Shooting",
+   "ref": "traits/basic-combat.md:1307-1324",
+   "source": "UCam",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Never%20Stop%20Shooting"
+  },
+  "trait:Startling Report": {
+   "rating": 2,
+   "note": "+2 on Intimidate for 1 round against those who heard your shot.",
+   "page": 7,
+   "db": "Startling Report",
+   "ref": "traits/basic-combat.md:1746-1757",
+   "source": "UCam",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Startling%20Report"
+  },
+  "trait:Volatile Fuse": {
+   "rating": 1,
+   "note": "Your misfires and explosions are sometimes delayed, and your explosions deal more damage. More dangerous than useful.",
+   "page": 7,
+   "db": "Volatile Fuse",
+   "ref": "traits/basic-combat.md:2018-2026",
+   "source": "People of the Wastes",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Volatile%20Fuse"
+  },
+  "feature:Grit": {
+   "rating": 5,
+   "note": "At the start of each day you gain grit equal to your Wisdom modifier (minimum 1), which is also your usual maximum. Regain 1 by confirming a critical hit or making a killing blow with a firearm in the heat of combat, but not against a helpless or unaware foe or one with fewer Hit Dice than half your character level.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Gunslinger",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger",
+   "ask_your_gm": [
+    6
+   ]
+  },
+  "feature:Deeds": {
+   "rating": 5,
+   "note": "Spend grit (or just hold 1 point) for deeds: deadeye, gunslinger's dodge and quick clear at 1st, and more at 3rd, 7th, 11th, 15th and 19th. A deed can be repeated as long as you pay its cost. See chapter 5.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Gunslinger",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger"
+  },
+  "feature:Gun training": {
+   "rating": 5,
+   "note": "5th: pick one specific firearm type (pistol, musket, blunderbuss...). Add your Dex modifier to damage with it, and its misfire value rises by 2 instead of 4 when you misfire. A new type at 9th, 13th and 17th.",
+   "page": 8,
+   "min_level": 5,
+   "db": "Gunslinger",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger"
+  },
+  "feature:Gunsmith": {
+   "rating": 4,
+   "note": "A battered blunderbuss, musket or pistol that only you can use (others treat it as broken), and Gunsmithing as a bonus feat: restore a broken gun in an hour a day, craft guns and ammunition cheaply, and upgrade the battered gun to masterwork for 300 gp and a day's work.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Gunslinger",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger"
+  },
+  "feature:Nimble": {
+   "rating": 4,
+   "note": "2nd: +1 dodge bonus to AC in light or no armor, +1 more every 4 levels (+5 at 18th). Lost whenever you lose your Dex bonus.",
+   "page": 8,
+   "min_level": 2,
+   "db": "Gunslinger",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger"
+  },
+  "feature:Bonus feats": {
+   "rating": 4,
+   "note": "A combat or grit feat at 4th and every 4 levels, on top of your normal feats.",
+   "page": 8,
+   "min_level": 4,
+   "db": "Gunslinger",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger"
+  },
+  "feature:Weapon and armor proficiency": {
+   "rating": 3,
+   "note": "Simple and martial weapons, all firearms, light armor. No shields or medium armor.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Gunslinger",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger"
+  },
+  "feature:True grit": {
+   "rating": 3,
+   "note": "20th: two deeds you pay grit for cost 1 less (minimum 0); a deed that then costs 0, or already needed only 1 grit, works with no grit at all.",
+   "page": 8,
+   "min_level": 20,
+   "db": "Gunslinger",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger"
+  },
+  "capstone:Perfect Body, Flawless Mind": {
+   "rating": 5,
+   "note": "+8 to ability scores, split as you like. +6 Dex and +2 Wis is more attack, damage, AC and grit.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Gunslinger",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Personal Armory": {
+   "rating": 4,
+   "note": "Gun training applies to every firearm, and its damage bonus becomes 1-1/2 times your Dex bonus. With Dex +8 that is +12 damage a shot. The gunslinger's own alternate capstone.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Gunslinger",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Old Dog, New Tricks": {
+   "rating": 4,
+   "note": "Four combat feats. The gunslinger's five bonus feats can all be combat feats, so it qualifies.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Gunslinger",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Won't Stay Dead": {
+   "rating": 4,
+   "note": "Once a week you survive being killed or removed from play. GM-driven.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Gunslinger",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:True grit (default)": {
+   "rating": 3,
+   "note": "Two deeds cost 1 less grit. Good if you live on targeting or dead shot.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Gunslinger",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger"
+  },
+  "capstone:With This Sword": {
+   "rating": 3,
+   "note": "One item becomes a minor artifact with 100,000 gp of new powers, chosen with the GM. Your gun is the obvious pick.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Gunslinger",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:The Boss": {
+   "rating": 2,
+   "note": "Leadership with ten times the followers, as head of an organization.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Gunslinger",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger",
+   "ask_your_gm": [
+    14
+   ],
+   "src": "Chronicle of Legends"
+  },
+  "deed:Deadeye": {
+   "rating": 4,
+   "note": "Resolve a shot beyond your first range increment against touch AC. You still take the -2 per increment. With a musket (40 ft.), touch AC out to 80 or 120 ft. for 1 or 2 grit; advanced guns already hit touch AC in their first five increments. The Deadshot Vest cuts the cost by 1 (minimum 1). Replaced by: Black Powder Vaulter, Bolt Ace, Firebrand, Graveslinger, Gulch Gunner, Pistolero, Planar Rifter, Scatter Gunner, Siege Gunner, Techslinger.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Deadeye (Ex)",
+   "ref": "classes/gunslinger-deeds.md:44-50",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "1 grit per extra increment"
+  },
+  "deed:Gunslinger's Dodge": {
+   "rating": 3,
+   "note": "When a ranged attack is made against you, an immediate-action 5-ft. move for +2 AC against it, or drop prone for +4. The move provokes. Light or medium armor and a light load only. Musketeer's Dodge makes it +4 and stops the attack of opportunity. Replaced by: Black Powder Vaulter, Blatherskite, Gun Tank, Gunner Squire, Maverick, Musket Master.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Gunslinger's Dodge (Ex)",
+   "ref": "classes/gunslinger-deeds.md:104-110",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "1 grit"
+  },
+  "deed:Quick Clear": {
+   "rating": 4,
+   "note": "Remove the broken condition a misfire gave a gun you are wielding. Without it, one misfire takes your gun out of the fight until you rest (Gunsmithing). With 1 grit in the pool it is free in grit, just slow. Replaced by: Bolt Ace, Buccaneer, Gun Scavenger, Mysterious Stranger, Techslinger.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Quick Clear (Ex)",
+   "ref": "classes/gunslinger-deeds.md:154-160",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "0 (standard action) or 1 grit (move action)"
+  },
+  "deed:Thundering Shot": {
+   "rating": 2,
+   "note": "Chronicle of Legends. A standard-action shot that also deafens everything in a 15-ft. cone for 1 minute (Fortitude DC 10 + 1/2 level + Wis). Replaces gunslinger's dodge AND one other 1st-level deed, so it costs deadeye or quick clear too. Deafness is a weak payoff.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Thundering Shot (Ex)",
+   "ref": "classes/gunslinger-deeds.md:210-216",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "1 grit"
+  },
+  "deed:Gunslinger Initiative": {
+   "rating": 4,
+   "note": "+2 initiative, and with Quick Draw you draw one visible firearm as part of the initiative check. Acting first matters for a class that kills in one full attack. Replaced by: Black Powder Vaulter, Blatherskite, Gunner Squire, Maverick, Siege Gunner.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Gunslinger Initiative (Ex)",
+   "ref": "classes/gunslinger-deeds.md:94-100",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "needs 1 grit, costs none"
+  },
+  "deed:Pistol-Whip": {
+   "rating": 2,
+   "note": "A standard-action melee attack with the gun's butt (1d6 one-handed, 1d10 two-handed, x2) that adds the gun's enhancement bonus and can knock the target prone as a free action. Gate to the Stock-Striker feats; otherwise a poor use of a standard action. Replaced by: Blatherskite, Buccaneer, Gulch Gunner, Maverick.",
+   "page": 12,
+   "min_level": 3,
+   "db": "Pistol-Whip (Ex)",
+   "ref": "classes/gunslinger-deeds.md:144-150",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "1 grit"
+  },
+  "deed:Utility Shot": {
+   "rating": 2,
+   "note": "Blast a lock, scoot a Tiny object 15 ft., or end a bleed by pressing the hot barrel to the wound. Rarely matters, and many archetypes trade it away for something better. Replaced by: Bolt Ace, Bushwhacker, Commando, Musket Master, Scatter Gunner.",
+   "page": 12,
+   "min_level": 3,
+   "db": "Utility Shot (Ex)",
+   "ref": "classes/gunslinger-deeds.md:220-230",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "needs 1 grit, costs none"
+  },
+  "deed:Dead Shot": {
+   "rating": 3,
+   "note": "A full-round action: roll one attack per BAB attack (two at 7th, three at 11th, four at 16th) and add a weapon die for each hit after the first. The official FAQ: Rapid Shot and haste add no rolls. It misfires only if every roll misfires and beats hardness and DR better than a full attack. A fallback, not your main attack. Replaced by: Buccaneer, Firebrand, Planar Rifter, Scatter Gunner.",
+   "page": 12,
+   "min_level": 7,
+   "db": "Dead Shot (Ex)",
+   "ref": "classes/gunslinger-deeds.md:27-40",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "1 grit"
+  },
+  "deed:Startling Shot": {
+   "rating": 3,
+   "note": "A standard action: miss on purpose and leave the target flat-footed until its next turn. Sets up a rogue's sneak attack or an ally's big hit. Free in grit. Replaced by: Black Powder Vaulter, Blatherskite, Bolt Ace, Graveslinger, Pistolero, Thronewarden, Wyrm Sniper.",
+   "page": 12,
+   "min_level": 7,
+   "db": "Startling Shot (Ex)",
+   "ref": "classes/gunslinger-deeds.md:174-180",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "needs 1 grit, costs none"
+  },
+  "deed:Targeting": {
+   "rating": 5,
+   "note": "A full-round single shot at a body part: arms (drop an item, even a two-handed weapon), head (confused 1 round), legs (prone), torso (threat on 19-20) or wings (Fly DC 20 or fall). No save, and disarming a caster's focus or a fighter's sword can end a fight. Creatures immune to sneak attacks are immune. Replaced by: Bushwhacker, Gun Scavenger, Scatter Gunner.",
+   "page": 12,
+   "min_level": 7,
+   "db": "Targeting (Ex)",
+   "ref": "classes/gunslinger-deeds.md:194-206",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "1 grit"
+  },
+  "deed:Gruesome Parry": {
+   "rating": 2,
+   "note": "Chronicle of Legends. Ready a shot against a foe who declares a melee attack on you: no attack of opportunity, +4 dodge AC if it hits, and a slashing or piercing melee attack that counts as a critical threat. Replaces dead shot AND one other 7th-level deed. For a sword and pistol gunslinger only.",
+   "page": 12,
+   "min_level": 7,
+   "db": "Gruesome Parry (Ex)",
+   "ref": "classes/gunslinger-deeds.md:84-90",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "1 grit"
+  },
+  "deed:Bleeding Wound": {
+   "rating": 3,
+   "note": "On a hit, add bleed equal to your Dex modifier (1 grit), or 1 Str, Dex or Con bleed (2 grit). Creatures immune to sneak attacks are immune. Good against big brutes; spend grit on targeting first. Replaced by: Graveslinger, Mysterious Stranger, Pistolero, Thronewarden.",
+   "page": 12,
+   "min_level": 11,
+   "db": "Bleeding Wound (Ex)",
+   "ref": "classes/gunslinger-deeds.md:7-13",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "1 or 2 grit"
+  },
+  "deed:Expert Loading": {
+   "rating": 3,
+   "note": "When a broken gun misfires, spend 1 grit to stop it exploding (it stays broken). Insurance for a gunslinger who keeps firing a broken gun. Replaced by: Black Powder Vaulter, Bolt Ace, Commando, Techslinger.",
+   "page": 12,
+   "min_level": 11,
+   "db": "Expert Loading (Ex)",
+   "ref": "classes/gunslinger-deeds.md:74-80",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "1 grit"
+  },
+  "deed:Lightning Reload": {
+   "rating": 4,
+   "note": "Reload one barrel as a swift action once a round; with Rapid Reload or an alchemical cartridge, a free action. Reloading with it does not provoke. For a pistol user this is the end of reload attacks of opportunity; for a musket user it is one shot more a round. Replaced by: Bolt Ace, Buccaneer, Commando, Wyrm Sniper.",
+   "page": 12,
+   "min_level": 11,
+   "db": "Lightning Reload (Ex)",
+   "ref": "classes/gunslinger-deeds.md:124-130",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "needs 1 grit, costs none"
+  },
+  "deed:Evasive": {
+   "rating": 4,
+   "note": "Evasion, uncanny dodge and improved uncanny dodge (gunslinger level as rogue level) while you have 1 grit. A big defensive jump for free. Replaced by: Gun Tank.",
+   "page": 12,
+   "min_level": 15,
+   "db": "Evasive (Ex)",
+   "ref": "classes/gunslinger-deeds.md:64-70",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "needs 1 grit, costs none"
+  },
+  "deed:Menacing Shot": {
+   "rating": 3,
+   "note": "Fire into the air: every living creature within a 30-ft. burst saves against Fear (DC 10 + 1/2 level + Wis). It does not spare allies, so place yourself well. Replaced by: Bolt Ace, Graveslinger, Gulch Gunner, Planar Rifter, Wyrm Sniper.",
+   "page": 12,
+   "min_level": 15,
+   "db": "Menacing Shot (Ex)",
+   "ref": "classes/gunslinger-deeds.md:134-140",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "1 grit"
+  },
+  "deed:Slinger's Luck": {
+   "rating": 3,
+   "note": "Reroll a save or a skill check and take the second roll. The cost can never be reduced (true grit and Signature Deed don't work). Replaced by: Commando.",
+   "page": 12,
+   "min_level": 15,
+   "db": "Slinger's Luck (Ex)",
+   "ref": "classes/gunslinger-deeds.md:164-170",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "1 grit (skill) or 2 grit (save)"
+  },
+  "deed:Lethal Patience": {
+   "rating": 2,
+   "note": "Chronicle of Legends. A full round to line up, then next turn a standard-action shot that is a critical threat if it hits. Two turns for one critical; replaces slinger's luck AND one other 15th-level deed.",
+   "page": 12,
+   "min_level": 15,
+   "db": "Lethal Patience (Ex)",
+   "ref": "classes/gunslinger-deeds.md:114-120",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "1 grit"
+  },
+  "deed:Cheat Death": {
+   "rating": 4,
+   "note": "When you drop to 0 or fewer hit points, spend all your grit to stay at 1 instead. Keep a point for it at 19th and 20th.",
+   "page": 12,
+   "min_level": 19,
+   "db": "Cheat Death (Ex)",
+   "ref": "classes/gunslinger-deeds.md:17-23",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "all your grit (minimum 1)"
+  },
+  "deed:Death's Shot": {
+   "rating": 3,
+   "note": "On a critical hit, the target must save (Fortitude DC 10 + 1/2 level + Dex) or die. A death attack. You regain no grit from that critical or kill. Replaced by: Planar Rifter.",
+   "page": 12,
+   "min_level": 19,
+   "db": "Death's Shot (Ex)",
+   "ref": "classes/gunslinger-deeds.md:54-60",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "1 grit"
+  },
+  "deed:Stunning Shot": {
+   "rating": 3,
+   "note": "On a hit, Fortitude (DC 10 + 1/2 level + Wis) or stunned for 1 round. Creatures immune to critical hits are immune.",
+   "page": 12,
+   "min_level": 19,
+   "db": "Stunning Shot (Ex)",
+   "ref": "classes/gunslinger-deeds.md:184-190",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/GunslingerDeeds.aspx",
+   "cost": "2 grit"
+  },
+  "dare:Frantically Nimble": {
+   "rating": 3,
+   "note": "+2 dodge AC while active. Regain 1 grit or panache when enemies miss you three times in a row. Simple and always useful.",
+   "page": 13,
+   "db": "Frantically Nimble (Ex)",
+   "ref": "classes/gunslinger-dares.md:17-23",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/GunslingerDares.aspx",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "dare:Desperate Evasion": {
+   "rating": 3,
+   "note": "Evasion while active (or roll Reflex twice if you already have it). Regain 1 grit or panache after two successful Reflex saves. Before evasive at 15th, this is your only evasion.",
+   "page": 13,
+   "db": "Desperate Evasion (Ex)",
+   "ref": "classes/gunslinger-dares.md:7-13",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/GunslingerDares.aspx",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "dare:Out for Blood": {
+   "rating": 3,
+   "note": "+1 critical threat range with firearms (19-20/x4 for most guns); doesn't stack with other threat-range increases. More criticals means more grit back.",
+   "page": 13,
+   "db": "Out for Blood (Ex)",
+   "ref": "classes/gunslinger-dares.md:27-33",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/GunslingerDares.aspx",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "dare:Run Like Hell": {
+   "rating": 2,
+   "note": "+10 ft. speed and keep your Dex bonus to AC while running. Regain 1 grit or panache the first time you are over 100 ft. from the nearest enemy. A sniper's escape.",
+   "page": 13,
+   "db": "Run Like Hell (Ex)",
+   "ref": "classes/gunslinger-dares.md:37-43",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/GunslingerDares.aspx",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "firearm:Pistol": {
+   "rating": 5,
+   "note": "1d8, x4, 20 ft., misfire 1, capacity 1, one-handed. The default gun: the lowest misfire value of any early firearm, and with Rapid Reload and paper cartridges a free-action reload, so you full attack like an archer. Short range: stay within 20 ft. for touch AC.",
+   "page": 15,
+   "db": "Pistol",
+   "ref": "equipment/weapons-firearm.md:1486-1503",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Pistol",
+   "price": "1,000 gp (Gambit 100 gp)"
+  },
+  "firearm:Musket": {
+   "rating": 5,
+   "note": "1d12, x4, 40 ft., misfire 1-2, capacity 1, two-handed. Twice the range and a bigger die. Slow to reload (full-round, standard with Rapid Reload) unless you are a Musket Master or have lightning reload. A sniper's gun.",
+   "page": 15,
+   "db": "Musket",
+   "ref": "equipment/weapons-firearm.md:1353-1368",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Musket",
+   "price": "1,500 gp (Gambit 150 gp)"
+  },
+  "firearm:Double-barreled pistol": {
+   "rating": 4,
+   "note": "1d8, x4, 20 ft., misfire 1-2, capacity 2, one-handed. Two shots before reloading, or both at once at -4 each as a standard action (one target). Good before Rapid Reload, and for two-gun builds.",
+   "page": 15,
+   "db": "Double-barreled pistol",
+   "ref": "equipment/weapons-firearm.md:779-801",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Double-barreled%20pistol",
+   "price": "1,750 gp (Gambit 175 gp)"
+  },
+  "firearm:Double-barreled musket": {
+   "rating": 4,
+   "note": "1d12, x4, 40 ft., misfire 1-3, capacity 2, two-handed. Two musket shots per reload. The misfire value is high: keep it Reliable or carry a backup.",
+   "page": 15,
+   "db": "Double-barreled musket",
+   "ref": "equipment/weapons-firearm.md:753-775",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Double-barreled%20musket",
+   "price": "2,500 gp (Gambit 250 gp)"
+  },
+  "firearm:Pepperbox": {
+   "rating": 4,
+   "note": "1d8, x4, 20 ft., misfire 1-2, capacity 6, one-handed. Six barrels; turning the housing is a free action that needs a free hand. Six shots before you reload, at the cost of a higher misfire value.",
+   "page": 15,
+   "db": "Pepperbox",
+   "ref": "equipment/weapons-firearm.md:1448-1463",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Pepperbox",
+   "price": "3,000 gp (Gambit 300 gp)"
+  },
+  "firearm:Dragoon Pistol": {
+   "rating": 4,
+   "note": "1d8, x3, 30 ft., misfire 1, capacity 3, one-handed. Longer range than a pistol and three shots, but it fires only dragoon cartridges (a full-round reload, Rapid Reload helps) and is x3. Villain Codex.",
+   "page": 15,
+   "db": "Dragoon Pistol",
+   "ref": "equipment/weapons-firearm.md:888-903",
+   "source": "Villain Codex",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Dragoon%20Pistol",
+   "price": "1,500 gp (Gambit 150 gp)"
+  },
+  "firearm:Dragoon Musket": {
+   "rating": 4,
+   "note": "1d12, x3, 60 ft., misfire 1-2, capacity 3, two-handed. The longest range of the early guns. Dragoon cartridges only, and Fast Musket doesn't help reload them.",
+   "page": 15,
+   "db": "Dragoon Musket",
+   "ref": "equipment/weapons-firearm.md:869-884",
+   "source": "Villain Codex",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Dragoon%20Musket",
+   "price": "2,000 gp (Gambit 200 gp)"
+  },
+  "firearm:Blunderbuss": {
+   "rating": 3,
+   "note": "1d8, x2, 15-ft. cone (pellets) or 10 ft. (bullet), misfire 1-2, capacity 1, two-handed. A cone of pellets, or dragon's breath cartridges for 2d6 fire to everything in it. The scatter gun of the Scatter Gunner and Siege Gunner. x2 means few criticals and little grit back.",
+   "page": 15,
+   "db": "Blunderbuss",
+   "ref": "equipment/weapons-firearm.md:567-582",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Blunderbuss",
+   "price": "2,000 gp (Gambit 200 gp)"
+  },
+  "firearm:Dragon pistol": {
+   "rating": 3,
+   "note": "1d6, x4, 15-ft. cone (pellets) or 10 ft. (bullet), misfire 1-2, capacity 1, one-handed. A one-handed blunderbuss: the Firebrand's gun and a good backup cone for any gunslinger.",
+   "page": 15,
+   "db": "Dragon pistol",
+   "ref": "equipment/weapons-firearm.md:831-846",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Dragon%20pistol",
+   "price": "1,000 gp (Gambit 100 gp)"
+  },
+  "firearm:Breech-loader": {
+   "rating": 3,
+   "note": "1d6, x4, 20 ft., misfire 1, capacity 2, one-handed. A standard action (move with Rapid Reload) reloads both barrels. Smaller die than a pistol.",
+   "page": 15,
+   "db": "Breech-loader",
+   "ref": "equipment/weapons-firearm.md:586-601",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Breech-loader",
+   "price": "3,000 gp (Gambit 300 gp)"
+  },
+  "firearm:Paddle-foot pistol": {
+   "rating": 3,
+   "note": "1d6, x3, 20 ft. or 20-ft. cone, misfire 1-2, capacity 4, one-handed. Four barrels, a bullet or a scattering shot, but a maximum range of three increments.",
+   "page": 15,
+   "db": "Paddle-foot pistol",
+   "ref": "equipment/weapons-firearm.md:1395-1410",
+   "source": "People of the Wastes",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Paddle-foot%20pistol",
+   "price": "2,500 gp (Gambit 250 gp)"
+  },
+  "firearm:Air repeater": {
+   "rating": 3,
+   "note": "1d8, x4, 50 ft., misfire 1, capacity 6, two-handed. Six shots per air reservoir (1 minute to swap, a full round with Rapid Reload). A broken misfire destroys the reservoir instead of exploding.",
+   "page": 15,
+   "db": "Air repeater",
+   "ref": "equipment/weapons-firearm.md:49-64",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Air%20repeater",
+   "price": "600 gp (Gambit 60 gp)"
+  },
+  "firearm:Coat pistol": {
+   "rating": 2,
+   "note": "1d4, x3, 10 ft., misfire 1, capacity 1, one-handed. +2 Sleight of Hand to hide it. A holdout gun, not a weapon to build around.",
+   "page": 16,
+   "db": "Coat pistol",
+   "ref": "equipment/weapons-firearm.md:658-673",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Coat%20pistol",
+   "price": "750 gp (Gambit 75 gp)"
+  },
+  "firearm:Dagger pistol": {
+   "rating": 2,
+   "note": "1d4, x3, 10 ft., misfire 1, capacity 1, one-handed. A coat pistol and a dagger in one; enchanted as a double weapon.",
+   "page": 16,
+   "db": "Dagger pistol",
+   "ref": "equipment/weapons-firearm.md:715-730",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Dagger%20pistol",
+   "price": "740 gp (Gambit 74 gp)"
+  },
+  "firearm:Sword cane pistol": {
+   "rating": 2,
+   "note": "1d4, x3, 10 ft., misfire 1, capacity 1, one-handed. A coat pistol in a sword cane. DC 15 Perception to see it is a weapon.",
+   "page": 16,
+   "db": "Sword cane pistol",
+   "ref": "equipment/weapons-firearm.md:1652-1667",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Sword%20cane%20pistol",
+   "price": "775 gp (Gambit 78 gp)"
+  },
+  "firearm:Axe musket": {
+   "rating": 2,
+   "note": "1d8, x4, 30 ft., misfire 1-2, capacity 1, two-handed. A short musket with a battleaxe head: enchanted as a double weapon. Gun training needs it as its own type.",
+   "page": 16,
+   "db": "Axe musket",
+   "ref": "equipment/weapons-firearm.md:514-529",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Axe%20musket",
+   "price": "1,600 gp (Gambit 160 gp)"
+  },
+  "firearm:Warhammer musket": {
+   "rating": 2,
+   "note": "1d8, x4, 30 ft., misfire 1-2, capacity 1, two-handed. The same idea with a warhammer head.",
+   "page": 16,
+   "db": "Warhammer musket",
+   "ref": "equipment/weapons-firearm.md:1696-1711",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Warhammer%20musket",
+   "price": "1,600 gp (Gambit 160 gp)"
+  },
+  "firearm:Buckler gun": {
+   "rating": 2,
+   "note": "1d6, x4, 10 ft., misfire 1, capacity 2, one-handed. A double-barreled gun on a buckler; one barrel at a time, always an off-hand weapon, and you remove the buckler to reload.",
+   "page": 16,
+   "db": "Buckler gun",
+   "ref": "equipment/weapons-firearm.md:605-620",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Buckler%20gun",
+   "price": "750 gp (Gambit 75 gp)"
+  },
+  "firearm:Cylinder rifle": {
+   "rating": 2,
+   "note": "1d8, x4, 40 ft., misfire 1-3, capacity 8, two-handed. Eight shots, but no cartridges, two full rounds to reload, and a misfire fires every loaded bullet with a 50% chance each to hit you.",
+   "page": 16,
+   "db": "Cylinder rifle",
+   "ref": "equipment/weapons-firearm.md:696-711",
+   "source": "People of the Wastes",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Cylinder%20rifle",
+   "price": "6,000 gp (Gambit 600 gp)"
+  },
+  "firearm:Culverin": {
+   "rating": 2,
+   "note": "2d8, x4, 30 ft. scatter, misfire 1, capacity 1, two-handed. A hand cannon: -4 and knocked prone without a support. Four doses of powder a shot.",
+   "page": 16,
+   "db": "Culverin",
+   "ref": "equipment/weapons-firearm.md:677-692",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Culverin",
+   "price": "4,000 gp (Gambit 400 gp)"
+  },
+  "firearm:Double hackbut": {
+   "rating": 2,
+   "note": "2d12, x4, 50 ft., misfire 1-2, capacity 2, two-handed. Huge damage, but it must be mounted on its carriage (a full round to set up) or you take -4 and fall prone.",
+   "page": 16,
+   "db": "Double hackbut",
+   "ref": "equipment/weapons-firearm.md:734-749",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Double%20hackbut",
+   "price": "4,000 gp (Gambit 400 gp)"
+  },
+  "firearm:Fire lance": {
+   "rating": 1,
+   "note": "1d6, x4, 10 ft., misfire 1-4, capacity 1, two-handed. Targets normal AC, not touch AC, and is always treated as broken for misfires. Only a curiosity.",
+   "page": 16,
+   "db": "Fire lance",
+   "ref": "equipment/weapons-firearm.md:907-922",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Fire%20lance",
+   "price": "25 gp (Gambit 2.5 gp)"
+  },
+  "firearm:Revolver": {
+   "rating": 5,
+   "note": "1d8, x4, 20 ft., misfire 1, capacity 6, one-handed. Six metal cartridges, and the cylinder turns by itself. With Rapid Reload an advanced firearm reloads as a free action (official FAQ). The best one-handed gun when your campaign allows advanced firearms, and at the Gambit it costs 400 gp.",
+   "page": 16,
+   "db": "Revolver",
+   "ref": "equipment/weapons-firearm.md:1591-1606",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Revolver",
+   "price": "4,000 gp (Gambit 400 gp)"
+  },
+  "firearm:Rifle": {
+   "rating": 5,
+   "note": "1d10, x4, 80 ft., misfire 1, capacity 1, two-handed. 80-ft. increments and misfire 1. Move-action reload, free with Rapid Reload. The sniper's gun.",
+   "page": 16,
+   "db": "Rifle",
+   "ref": "equipment/weapons-firearm.md:1610-1627",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Rifle",
+   "price": "5,000 gp (Gambit 500 gp)"
+  },
+  "firearm:Pepperbox rifle": {
+   "rating": 4,
+   "note": "1d10, x4, 80 ft., misfire 1-2, capacity 4, two-handed. Four rifle shots; turning the housing is a free action.",
+   "page": 16,
+   "db": "Pepperbox rifle",
+   "ref": "equipment/weapons-firearm.md:1467-1482",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Pepperbox%20rifle",
+   "price": "7,000 gp (Gambit 700 gp)"
+  },
+  "firearm:Shotgun": {
+   "rating": 3,
+   "note": "1d8, x2, 30-ft. cone (pellets) or 20 ft. (slug), misfire 1-2, capacity 1, two-handed. A 30-ft. cone, twice a blunderbuss's.",
+   "page": 16,
+   "db": "Shotgun",
+   "ref": "equipment/weapons-firearm.md:1631-1648",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Shotgun",
+   "price": "5,000 gp (Gambit 500 gp)"
+  },
+  "firearm:Double-barreled shotgun": {
+   "rating": 3,
+   "note": "1d8, x2, 30-ft. cone or 20 ft., misfire 1-2, capacity 2, two-handed. Both barrels at one target with bullets: 2d8 each at -4.",
+   "page": 16,
+   "db": "Double-barreled shotgun",
+   "ref": "equipment/weapons-firearm.md:805-827",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Double-barreled%20shotgun",
+   "price": "7,000 gp (Gambit 700 gp)"
+  },
+  "ammo:Alchemical cartridge (paper, bullet or pellet)": {
+   "rating": 5,
+   "note": "Black powder and a bullet or pellets in one paper packet: reloading is one step faster (a standard action becomes a move action, a move action a free action). Misfire value +1. Every pistol user's ammunition.",
+   "page": 16,
+   "db": "Alchemical cartridge (paper, bullet or pellet)",
+   "ref": "equipment/weapons-firearm.md:319-354",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Alchemical%20cartridge%20%28paper%2C%20bullet%20or%20pellet%29",
+   "price": "12 gp each (Gambit 1.2 gp, see the note)"
+  },
+  "ammo:Firearm bullet (1)": {
+   "rating": 4,
+   "note": "With a dose of black powder, the basic load. Reloading takes the full time.",
+   "page": 16,
+   "db": "Firearm bullet (1)",
+   "ref": "equipment/weapons-firearm.md:926-942",
+   "source": "UE, MathFinder Campaign Setting, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Firearm%20bullet%20%281%29",
+   "price": "1 gp, powder 10 gp a dose"
+  },
+  "ammo:Alchemical cartridge (dragon's breath)": {
+   "rating": 4,
+   "note": "Scatter weapons only: a 2d6 fire cone (Reflex DC 15 half) instead of an attack. Misfires if either damage die rolls a 1.",
+   "page": 17,
+   "db": "Alchemical cartridge (dragon's breath)",
+   "ref": "equipment/weapons-firearm.md:85-120",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Alchemical%20cartridge%20%28dragon%27s%20breath%29",
+   "price": "40 gp"
+  },
+  "ammo:Metal cartridge": {
+   "rating": 3,
+   "note": "The only ammunition of advanced firearms. It doesn't speed reloading.",
+   "page": 17,
+   "db": "Metal cartridge",
+   "ref": "equipment/weapons-firearm.md:1305-1318",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Metal%20cartridge",
+   "price": "15 gp"
+  },
+  "ammo:Firearm bullet, silver": {
+   "rating": 3,
+   "note": "Automatically confirms critical threats against lycanthropes. -1 damage.",
+   "page": 17,
+   "db": "Firearm bullet, silver",
+   "ref": "equipment/weapons-firearm.md:963-976",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Firearm%20bullet%2C%20silver",
+   "price": "25 gp"
+  },
+  "ammo:Bullet, adamantine": {
+   "rating": 3,
+   "note": "Ignores hardness 20 or less against objects, and adamantine damage reduction.",
+   "page": 17,
+   "db": "Bullet, adamantine",
+   "ref": "equipment/weapons-firearm.md:624-637",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Bullet%2C%20adamantine",
+   "price": "61 gp"
+  },
+  "ammo:Alchemical cartridge (entangling shot)": {
+   "rating": 3,
+   "note": "Scatter weapons only: half damage, Reflex DC 15 or entangled 2d4 rounds. Misfire value +2.",
+   "page": 17,
+   "db": "Alchemical cartridge (entangling shot)",
+   "ref": "equipment/weapons-firearm.md:124-159",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Alchemical%20cartridge%20%28entangling%20shot%29",
+   "price": "40 gp"
+  },
+  "ammo:Alchemical cartridge (flare)": {
+   "rating": 3,
+   "note": "Half damage, the target is blinded 1 round (Fortitude DC 15 dazzled instead) and creatures within 20 ft. are dazzled. Misfire value +2 (+1 in a blunderbuss or dragon pistol).",
+   "page": 17,
+   "db": "Alchemical cartridge (flare)",
+   "ref": "equipment/weapons-firearm.md:163-198",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Alchemical%20cartridge%20%28flare%29",
+   "price": "10 gp"
+  },
+  "ammo:Alchemical cartridge (gray dust)": {
+   "rating": 3,
+   "note": "Half damage, -10 on concentration and no casting defensively for 1d4 rounds. A caster stopper.",
+   "page": 17,
+   "db": "Alchemical cartridge (gray dust)",
+   "ref": "equipment/weapons-firearm.md:241-276",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Alchemical%20cartridge%20%28gray%20dust%29",
+   "price": "50 gp"
+  },
+  "ammo:Alchemical cartridge (molten shot)": {
+   "rating": 2,
+   "note": "Scatter weapons only: fire damage, smoldering 1d6 a round (Reflex DC 15) and burning caltrops. Misfire value +2.",
+   "page": 17,
+   "db": "Alchemical cartridge (molten shot)",
+   "ref": "equipment/weapons-firearm.md:280-315",
+   "source": "People of the Wastes",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Alchemical%20cartridge%20%28molten%20shot%29",
+   "price": "40 gp"
+  },
+  "ammo:Alchemical cartridge (salt shot)": {
+   "rating": 2,
+   "note": "Scatter weapons only: nonlethal damage. Misfire value +1.",
+   "page": 17,
+   "db": "Alchemical cartridge (salt shot)",
+   "ref": "equipment/weapons-firearm.md:397-432",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Alchemical%20cartridge%20%28salt%20shot%29",
+   "price": "12 gp"
+  },
+  "ammo:Alchemical cartridge (smoke cartridge)": {
+   "rating": 2,
+   "note": "Scatter weapons only: no damage, a 20-ft. smoke cloud.",
+   "page": 17,
+   "db": "Alchemical cartridge (smoke cartridge)",
+   "ref": "equipment/weapons-firearm.md:436-471",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Alchemical%20cartridge%20%28smoke%20cartridge%29",
+   "price": "35 gp"
+  },
+  "ammo:Alchemical cartridge (toxin)": {
+   "rating": 2,
+   "note": "Scatter weapons only: a cone of burning gas that nauseates (Fortitude DC 15). Misfire value +1.",
+   "page": 17,
+   "db": "Alchemical cartridge (toxin)",
+   "ref": "equipment/weapons-firearm.md:475-510",
+   "source": "People of the Wastes",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Alchemical%20cartridge%20%28toxin%29",
+   "price": "100 gp"
+  },
+  "ammo:Pitted bullet": {
+   "rating": 2,
+   "note": "Holds a poison compound (DC -2 on the poison). Not with cartridges.",
+   "page": 17,
+   "db": "Pitted bullet",
+   "ref": "equipment/weapons-firearm.md:1507-1520",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Pitted%20bullet",
+   "price": "5 gp"
+  },
+  "ammo:Bullet, screaming": {
+   "rating": 2,
+   "note": "+5 on an Intimidate check, or startling shot leaves the target flat-footed one round longer.",
+   "page": 17,
+   "db": "Bullet, screaming",
+   "ref": "equipment/weapons-firearm.md:641-654",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Bullet%2C%20screaming",
+   "price": "20 gp"
+  },
+  "archetype:Mysterious Stranger": {
+   "rating": 5,
+   "note": "Grit from Charisma. Focused aim: a swift action and 1 grit add your Cha modifier to every firearm damage roll this turn (multiplied by your hits on a dead shot). Lucky (+1 to +5 luck on Will) replaces nimble; stranger's fortune ignores Cha misfires a day in place of the first gun training, which returns at 9th. Clipping shot at 11th deals half damage on a miss. Dex to hit, Cha to damage and grit, Dex to damage again from 9th: the strongest damage archetype.",
+   "page": 18,
+   "db": "Mysterious Stranger",
+   "ref": "classes/gunslinger-archetypes.md:418-435",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Mysterious%20Stranger",
+   "replaces": "quick clear deed, bleeding wound deed, grit (Cha), nimble, gun training at 5th"
+  },
+  "archetype:Musket Master": {
+   "rating": 4,
+   "note": "Two-handed firearms only (one-handed ones need a feat). Rapid Reload (muskets) free at 1st. Steady aim: a move action for +10 ft. range. Fast musket at 3rd: reload any two-handed gun as if one-handed, so a musket with paper cartridges reloads as a free action. Musket training: Dex to damage like gun training, +1 more at 9th, 13th and 17th. The sniper's archetype.",
+   "page": 18,
+   "db": "Musket Master",
+   "ref": "classes/gunslinger-archetypes.md:395-414",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Musket%20Master",
+   "replaces": "gunslinger's dodge deed, utility shot deed, proficiency (two-handed firearms only), gunsmith (musket), gun training"
+  },
+  "archetype:Pistolero": {
+   "rating": 4,
+   "note": "One-handed firearms only. Up close and deadly: 1 grit for +1d6 precision damage on a hit (half on a miss), rising to 5d6 at 20th. Deadeye arrives at 7th instead of 1st. Twin shot knockdown at 11th: two hits in a turn and 1 grit knock the target prone. Pistol training: Dex to damage, +1 more at 9th, 13th and 17th. Precision damage fails against creatures immune to it.",
+   "page": 18,
+   "db": "Pistolero",
+   "ref": "classes/gunslinger-archetypes.md:439-459",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Pistolero",
+   "replaces": "deadeye deed, startling shot deed, bleeding wound deed, proficiency (one-handed firearms only), gunsmith (pistol), gun training"
+  },
+  "archetype:Black Powder Vaulter": {
+   "rating": 4,
+   "note": "Mobile reload (reload as part of a move), daring vault (+20 ft. and a second jump off a wall), the Shot on the Run feat's benefit at 3rd while you have grit, art of the gun at 7th (no attacks of opportunity for shooting or reloading, and you threaten with your gun), and two shots on the run at 11th. Keeps gun training and nimble. A mobile pistol fighter.",
+   "page": 18,
+   "db": "Black Powder Vaulter",
+   "ref": "classes/gunslinger-archetypes.md:7-34",
+   "source": "Martial Arts Handbook",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Black%20Powder%20Vaulter",
+   "replaces": "deadeye deed, gunslinger's dodge deed, gunslinger initiative deed, startling shot deed, expert loading deed"
+  },
+  "archetype:Thronewarden": {
+   "rating": 3,
+   "note": "Hair-trigger reflexes: act in every surprise round, +1 initiative (rising), and at 10th a standard and a move action in the surprise round. Eye for trouble: 1 grit for +1d6 on Perception or Sense Motive. Warning shot staggers at 7th; opening shot lets allies act in the surprise round at 11th. Costs nimble and the 4th-level bonus feat; keeps gun training.",
+   "page": 18,
+   "db": "Thronewarden",
+   "ref": "classes/gunslinger-archetypes.md:582-609",
+   "source": "Heroes of the High Court",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Thronewarden",
+   "ask_your_gm": [
+    12
+   ],
+   "replaces": "startling shot deed, bleeding wound deed, class skills, nimble, bonus feat at 4th"
+  },
+  "archetype:Buccaneer": {
+   "rating": 3,
+   "note": "Grit from Charisma, and liquid courage (grog points from drinking, Con a day) instead of nimble. Seadog's gait, pirate's jargon (+2 Bluff and Intimidate, a confusing shout), rope swing and captain's curse. An exotic pet that grants evasion at 5th, Sword and Pistol free at 9th, raider's riposte at 17th. Gun training only at 13th: much less damage. Siege and driving feats on the bonus list.",
+   "page": 18,
+   "db": "Buccaneer",
+   "ref": "classes/gunslinger-archetypes.md:106-135",
+   "source": "ARG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Buccaneer",
+   "replaces": "quick clear deed, pistol-whip deed, dead shot deed, lightning reload deed, grit (Cha), nimble, gun training at 5th, 9th, 17th"
+  },
+  "archetype:Bushwhacker": {
+   "rating": 3,
+   "note": "Grit is Wis - 1, but a kill on a helpless or unaware foe refills it. Shifty shot: +1d6 sneak attack with firearms while you have grit, and sneak shot adds 1d6 more at 4th and every 4 levels (5d6 at 20th) in place of every bonus feat. Long range shifty shot at 7th: 60 ft. for 1 grit. For an ambusher with Stealth.",
+   "page": 18,
+   "db": "Bushwhacker",
+   "ref": "classes/gunslinger-archetypes.md:139-154",
+   "source": "ARG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Bushwhacker",
+   "replaces": "utility shot deed, targeting deed, grit (Wis - 1), bonus feats"
+  },
+  "archetype:Bolt Ace": {
+   "rating": 3,
+   "note": "Crossbows instead of firearms: proficiency, a masterwork crossbow, crossbow training (Dex to damage and +1 critical multiplier). Sharp shoot: touch AC in the first increment, but 1 grit per shot. Vigilant loading (no AoO), shooter's resolve, distracting shot, inexplicable reload, pinning shot. For a campaign with no guns; outside the Gambit it saves a fortune in ammunition.",
+   "page": 18,
+   "db": "Bolt Ace",
+   "ref": "classes/gunslinger-archetypes.md:73-102",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Bolt%20Ace",
+   "replaces": "deadeye deed, quick clear deed, utility shot deed, startling shot deed, expert loading deed, lightning reload deed, menacing shot deed, gunsmith, firearm proficiency, grit (crossbows), gun training"
+  },
+  "archetype:Gulch Gunner": {
+   "rating": 3,
+   "note": "Ratfolk. Grit from adjacent shots that provoke, not from critical hits. Flash and shock (+4 AC against a foe you shoot), powder burns (+1d6 fire adjacent), belly shot (+1d6 to +3d6 adjacent precision damage in place of the later gun trainings), staggering shot at 15th. Point-blank brawler; the first gun training stays.",
+   "page": 18,
+   "db": "Gulch Gunner",
+   "ref": "classes/gunslinger-archetypes.md:288-309",
+   "source": "ARG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Gulch%20Gunner",
+   "replaces": "deadeye deed, pistol-whip deed, menacing shot deed, class skills, grit from critical hits, gun training at 9th, 13th, 17th"
+  },
+  "archetype:Scatter Gunner": {
+   "rating": 3,
+   "note": "Blunderbuss or dragon pistol. Careful shot (allies in the cone are spared), scatter artist (line, extra square or wind), overload (a doubled cone with +1d6 to +3d6) and satchel shot (a 10-ft. explosive shell that sets foes on fire) at 7th. Keeps gun training. The area-damage gunslinger.",
+   "page": 18,
+   "db": "Scatter Gunner",
+   "ref": "classes/gunslinger-archetypes.md:502-532",
+   "source": "People of the Wastes",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Scatter%20Gunner",
+   "replaces": "deadeye deed, utility shot deed, dead shot deed, targeting deed, gunsmith (blunderbuss or dragon pistol)"
+  },
+  "archetype:Firebrand": {
+   "rating": 3,
+   "note": "A dragon pistol, grit and deed DCs from Charisma, and bombs as an alchemist of level - 4 from 5th (always explosive bombs) in place of gun training. Dragon fire adds Cha to dragon's breath DCs; scorched earth adds 1d6 fire per 4 levels to your first dragon's breath each round in place of every bonus feat. Big boom at 7th: a 30-ft. cone of gun plus bomb. Area damage, little single-target damage.",
+   "page": 19,
+   "db": "Firebrand",
+   "ref": "classes/gunslinger-archetypes.md:224-253",
+   "source": "Elemental Master's Handbook",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Firebrand",
+   "replaces": "deadeye deed, dead shot deed, gunsmith (dragon pistol), grit (Cha), bonus feats, gun training"
+  },
+  "archetype:Gun Tank": {
+   "rating": 3,
+   "note": "All armor and shields, armor training in place of the bonus feats, and bullet deflection: half your armor bonus as deflection against firearms and splash weapons. Gun tank's resolve: 1 grit for a fortification-style chance to negate a critical or sneak attack. Gun tank's resilience at 15th. No nimble and no bonus feats, so fewer feats overall.",
+   "page": 19,
+   "db": "Gun Tank",
+   "ref": "classes/gunslinger-archetypes.md:334-351",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Gun%20Tank",
+   "replaces": "gunslinger's dodge deed, evasive deed, armor proficiency, nimble, bonus feats"
+  },
+  "archetype:Siege Gunner": {
+   "rating": 3,
+   "note": "Grit from Intelligence, engineer training (+1/2 level on Knowledge (engineering)), Siege Engineer at 4th and Master Siege Engineer at 8th without prerequisites. Targeted blast adds +1 per level to one creature in your area attack; scattershot widens cones. For a campaign with cannons; loses nimble and gunslinger initiative.",
+   "page": 19,
+   "db": "Siege Gunner",
+   "ref": "classes/gunslinger-archetypes.md:536-553",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Siege%20Gunner",
+   "ask_your_gm": [
+    12
+   ],
+   "replaces": "deadeye deed, gunslinger initiative deed, grit (Int), nimble, bonus feats"
+  },
+  "archetype:Experimental Gunsmith": {
+   "rating": 2,
+   "note": "An experimental firearm with one innovation (extra barrel, bigger chamber for +1 damage, grapple launcher, recoilless +10 ft., vial launcher), and another at 5th, 9th, 13th and 17th in place of gun training. Losing Dex to damage costs more than any innovation gives.",
+   "page": 19,
+   "db": "Experimental Gunsmith",
+   "ref": "classes/gunslinger-archetypes.md:199-220",
+   "source": "ARG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Experimental%20Gunsmith",
+   "replaces": "gunsmith, gun training"
+  },
+  "archetype:Wyrm Sniper": {
+   "rating": 2,
+   "note": "Light siege engine proficiency, and gun training may pick a light siege engine. Munitions master, skeleton crew and anti-air targeting (a wing shot drops a flier) at 7th, 11th and 15th. Dragon hunting campaigns only.",
+   "page": 19,
+   "db": "Wyrm Sniper",
+   "ref": "classes/gunslinger-archetypes.md:613-681",
+   "source": "Dragonslayer's Handbook",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Wyrm%20Sniper",
+   "ask_your_gm": [
+    12
+   ],
+   "replaces": "startling shot deed, lightning reload deed, menacing shot deed"
+  },
+  "archetype:Gunner Squire": {
+   "rating": 2,
+   "note": "Spotter (a knight ally's range penalty drops by your Wis), side arm (reload several barrels or guns with cartridges) and safe handling (-1 misfire). A support role for a party with a gun-using knight.",
+   "page": 19,
+   "db": "Gunner Squire",
+   "ref": "classes/gunslinger-archetypes.md:355-368",
+   "source": "Knights of the Hidden Middle Sea",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Gunner%20Squire",
+   "ask_your_gm": [
+    12
+   ],
+   "replaces": "gunslinger's dodge deed, gunslinger initiative deed, nimble +1"
+  },
+  "archetype:Maverick": {
+   "rating": 2,
+   "note": "Stacked deck (+1d6, exploding, on Bluff, Profession (gambler) or Sleight of Hand), Improved Unarmed Strike while you have grit, and gun twirl (Dazzling Display with any firearm). A con-artist flavor archetype.",
+   "page": 19,
+   "db": "Maverick",
+   "ref": "classes/gunslinger-archetypes.md:372-391",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Maverick",
+   "replaces": "gunslinger's dodge deed, pistol-whip deed, gunslinger initiative deed"
+  },
+  "archetype:Blatherskite": {
+   "rating": 2,
+   "note": "Escape Artist and Stealth as class skills. Blatherskite's stagger (take minimum damage from a ranged hit and fall back), hide during initiative, cheap shot (+1d6 against unarmed foes) and blatherskite's surprise. Fun, but weaker than the deeds it replaces.",
+   "page": 19,
+   "db": "Blatherskite",
+   "ref": "classes/gunslinger-archetypes.md:38-69",
+   "source": "Antihero's Handbook",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Blatherskite",
+   "replaces": "gunslinger's dodge deed, gunslinger initiative deed, pistol-whip deed, startling shot deed, class skills"
+  },
+  "archetype:Planar Rifter": {
+   "rating": 2,
+   "note": "Grit attuned to an element or alignment: bullets bypass that DR or deal half energy damage, planar resistance (2 per level against one energy) in place of nimble, planar strike +1d6 (2d6 at 13th) in place of gun training, a planar rift at 15th and a banishing shot at 19th. Kills only refill grit against outsiders.",
+   "page": 19,
+   "db": "Planar Rifter",
+   "ref": "classes/gunslinger-archetypes.md:463-498",
+   "source": "Plane-Hopper's Handbook",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Planar%20Rifter",
+   "ask_your_gm": [
+    12
+   ],
+   "replaces": "deadeye deed, dead shot deed, menacing shot deed, death's shot deed, grit, nimble, gun training"
+  },
+  "archetype:Commando": {
+   "rating": 2,
+   "note": "Favored terrain instead of nimble, track, a ranger trap in place of the first gun training, trap shot, sniping shot, and camouflage and hide in plain sight while you have grit. Knowledge (geography) and (nature) and Stealth as class skills.",
+   "page": 19,
+   "db": "Commando",
+   "ref": "classes/gunslinger-archetypes.md:158-195",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Commando",
+   "replaces": "utility shot deed, expert loading deed, lightning reload deed, slinger's luck deed, class skills, nimble, bonus feat at 4th, gun training (traps optional)"
+  },
+  "archetype:Gun Scavenger": {
+   "rating": 2,
+   "note": "A mishmash gun others treat as broken, misfires always possible on a 1, change out (quick fixes that add scatter, range or pistol-whip damage), jury-rig (distance, flaming or thundering for rounds) and arbitrary aim (ignore part of a target's dodge and insight AC).",
+   "page": 19,
+   "db": "Gun Scavenger",
+   "ref": "classes/gunslinger-archetypes.md:313-330",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Gun%20Scavenger",
+   "ask_your_gm": [
+    12
+   ],
+   "replaces": "quick clear deed, targeting deed, gunsmith, nimble"
+  },
+  "archetype:Graveslinger": {
+   "rating": 2,
+   "note": "Ghostbane bullets (ghost touch against incorporeal undead, later undead bane), ectoplasmic anchor, staggering shot, and Blind-Fight with surprise-round awareness of haunts. For an undead campaign.",
+   "page": 19,
+   "db": "Graveslinger",
+   "ref": "classes/gunslinger-archetypes.md:257-284",
+   "source": "MathFinder #139: The Dead Roads",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Graveslinger",
+   "ask_your_gm": [
+    12
+   ],
+   "replaces": "deadeye deed, startling shot deed, bleeding wound deed, menacing shot deed, bonus feat at 4th"
+  },
+  "archetype:Techslinger": {
+   "rating": 2,
+   "note": "Covet charge, reliable, charge recycling and heavy weapon deeds for technological guns; technic training replaces gun training. Only with Technology Guide weapons.",
+   "page": 19,
+   "db": "Techslinger",
+   "ref": "classes/gunslinger-archetypes.md:557-578",
+   "source": "Technology Guide",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Gunslinger%20Techslinger",
+   "ask_your_gm": [
+    12
+   ],
+   "replaces": "deadeye deed, quick clear deed, expert loading deed, gun training"
+  },
+  "feat:Extra Grit": {
+   "rating": 5,
+   "note": "+2 grit at the start of each day and +2 maximum. A gunslinger can take it more than once. Your pool doubles or more.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Extra Grit",
+   "ref": "feats/feats-e.md:3226-3239",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Grit"
+  },
+  "feat:Impressive Grit": {
+   "rating": 5,
+   "note": "Pick dead shot, startling shot or targeting: use it your highest mental modifier times a day with no grit, and it costs 1 less otherwise (as Signature Deed). A gunslinger ignores the weapon training prerequisite. Take it up to three times.",
+   "page": 21,
+   "min_level": 11,
+   "db": "Impressive Grit",
+   "ref": "feats/feats-i.md:245-256",
+   "source": "Weapon Master's Handbook",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Impressive%20Grit"
+  },
+  "feat:Signature Deed": {
+   "rating": 4,
+   "note": "One deed you pay grit for costs 1 less, once a round, while you have 1 grit. Targeting, deadeye or a Mysterious Stranger's focused aim. Not slinger's luck.",
+   "page": 21,
+   "min_level": 11,
+   "db": "Signature Deed",
+   "ref": "feats/feats-s.md:2950-2959",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Signature%20Deed"
+  },
+  "feat:Deft Shootist": {
+   "rating": 4,
+   "note": "No attacks of opportunity for shooting or reloading while you have 1 grit. The fix for fighting in melee, but it needs Dodge and Mobility.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Deft Shootist",
+   "ref": "feats/feats-d.md:1122-1131",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deft%20Shootist",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Dodge includes Mobility, so it needs one feat, not two. ask=11",
+    "page": 49
+   }
+  },
+  "feat:Musketeer's Dodge": {
+   "rating": 3,
+   "note": "Your gunslinger's dodge move doesn't provoke, and its bonus is +4 dodge. Gunslinger 3rd.",
+   "page": 21,
+   "min_level": 3,
+   "db": "Musketeer's Dodge",
+   "ref": "feats/feats-m.md:2663-2672",
+   "source": "Villain Codex",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Musketeer%27s%20Dodge",
+   "ask_your_gm": [
+    10
+   ]
+  },
+  "feat:Leaping Shot": {
+   "rating": 3,
+   "note": "A full-round action: move your speed and fire each loaded gun once at your highest BAB, then fall prone. 1 grit. Two-gun builds.",
+   "page": 21,
+   "min_level": 4,
+   "db": "Leaping Shot",
+   "ref": "feats/feats-l.md:357-366",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Leaping%20Shot",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Dodge includes Mobility. ask=11",
+    "page": 49
+   }
+  },
+  "feat:Ricochet Shot Deed": {
+   "rating": 3,
+   "note": "Bank a shot off a wall to change the origin square, and for 1 grit ignore all cover and concealment. Needs Blind-Fight.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Ricochet Shot Deed",
+   "ref": "feats/feats-r.md:1598-1607",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Ricochet%20Shot%20Deed"
+  },
+  "feat:Named Bullet": {
+   "rating": 3,
+   "note": "Bake bane against one named creature into a bullet or cartridge you craft. 1 grit and -1 maximum grit until fired. For the recurring villain.",
+   "page": 21,
+   "min_level": 5,
+   "db": "Named Bullet",
+   "ref": "feats/feats-n.md:7-16",
+   "source": "Champions of Balance",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Named%20Bullet"
+  },
+  "feat:Sizzling Shot": {
+   "rating": 3,
+   "note": "While you have grit, half your firearm damage can be fire; for 1 grit, one shot gains flaming.",
+   "page": 21,
+   "min_level": 4,
+   "db": "Sizzling Shot",
+   "ref": "feats/feats-s.md:3270-3279",
+   "source": "People of the Wastes",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Sizzling%20Shot"
+  },
+  "feat:Redirected Shot": {
+   "rating": 3,
+   "note": "While you have grit, replace an ally's ranged attack roll with your own, Wis times a round. Needs Deadly Aim.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Redirected Shot",
+   "ref": "feats/feats-r.md:935-949",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Redirected%20Shot",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Its prerequisite Deadly Aim is removed by EitR. ask=11",
+    "page": 49
+   }
+  },
+  "feat:Secret Stash Deed": {
+   "rating": 3,
+   "note": "1 grit in combat: find a forgotten normal bullet and powder, or a cartridge. +4 Sleight of Hand when gambling.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Secret Stash Deed",
+   "ref": "feats/feats-s.md:1004-1013",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Secret%20Stash%20Deed"
+  },
+  "feat:Casterbane Shot": {
+   "rating": 2,
+   "note": "A readied shot that hits a caster raises the concentration DC by 5 for 1 grit.",
+   "page": 21,
+   "min_level": 4,
+   "db": "Casterbane Shot",
+   "ref": "feats/feats-c.md:232-246",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Casterbane%20Shot"
+  },
+  "feat:Dragon Shot": {
+   "rating": 2,
+   "note": "1 grit: your gun deals acid, cold, electricity or fire for a round. Needs Spellcraft 5 ranks.",
+   "page": 21,
+   "min_level": 5,
+   "db": "Dragon Shot",
+   "ref": "feats/feats-d.md:3670-3679",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dragon%20Shot"
+  },
+  "feat:Recall Ammunition": {
+   "rating": 2,
+   "note": "2 grit after a miss: the bullet reloads itself. Spellcraft 5 ranks.",
+   "page": 21,
+   "min_level": 9,
+   "db": "Recall Ammunition",
+   "ref": "feats/feats-r.md:769-778",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Recall%20Ammunition"
+  },
+  "feat:No Name": {
+   "rating": 2,
+   "note": "+2 Bluff, and 1 grit for +10 Disguise. Bluff 4 ranks.",
+   "page": 21,
+   "min_level": 4,
+   "db": "No Name",
+   "ref": "feats/feats-n.md:708-717",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=No%20Name"
+  },
+  "feat:Fabulist": {
+   "rating": 2,
+   "note": "Perform as a class skill, and 1 grit back when a far-fetched Bluff succeeds. A Charisma gunslinger's grit refill.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Fabulist",
+   "ref": "feats/feats-f.md:7-16",
+   "source": "Champions of Balance",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Fabulist"
+  },
+  "feat:Gun Twirling": {
+   "rating": 2,
+   "note": "1 grit: feint with a one-handed firearm from 30 ft.; with Quick Draw, holster as a free action. Needs Dazzling Display.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Gun Twirling",
+   "ref": "feats/feats-g.md:2500-2511",
+   "source": "Champions of Balance",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Gun%20Twirling"
+  },
+  "feat:Musketeer's Reposition": {
+   "rating": 2,
+   "note": "Pistol-whip with a two-handed gun repositions instead of tripping, without provoking. Gunslinger 6th.",
+   "page": 22,
+   "min_level": 6,
+   "db": "Musketeer's Reposition",
+   "ref": "feats/feats-m.md:2676-2685",
+   "source": "Villain Codex",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Musketeer%27s%20Reposition",
+   "ask_your_gm": [
+    10
+   ]
+  },
+  "feat:Whip-Shot Deed": {
+   "rating": 2,
+   "note": "For 2 grit, fire a bullet (a ranged touch attack) as you pistol-whip.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Whip-Shot Deed",
+   "ref": "feats/feats-w.md:765-774",
+   "source": "Magical Marketplace",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Whip-Shot%20Deed"
+  },
+  "feat:Battering Ram": {
+   "rating": 2,
+   "note": "Pistol-whip with a broken gun, and 1 grit on a hit fixes a misfire. Craft (alchemy) 3 ranks and quick clear.",
+   "page": 22,
+   "min_level": 3,
+   "db": "Battering Ram",
+   "ref": "feats/feats-b.md:256-265",
+   "source": "People of the Wastes",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Battering%20Ram"
+  },
+  "feat:Blowout Shot Deed": {
+   "rating": 2,
+   "note": "1 grit: a concussive load that pushes back what you hit (Reflex). Craft (alchemy) 3 ranks.",
+   "page": 22,
+   "min_level": 3,
+   "db": "Blowout Shot Deed",
+   "ref": "feats/feats-b.md:1864-1873",
+   "source": "Magical Marketplace",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Blowout%20Shot%20Deed"
+  },
+  "feat:Poison Shot Deed": {
+   "rating": 2,
+   "note": "1 grit: load an inhaled or ingested poison and spray it in a 15-ft. cone.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Poison Shot Deed",
+   "ref": "feats/feats-p.md:1889-1898",
+   "source": "Dirty Tactics Toolbox",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Poison%20Shot%20Deed"
+  },
+  "feat:Black Powder Spectacle": {
+   "rating": 2,
+   "note": "Burn a cartridge for +4 Intimidate or Perform for a round during performance combat.",
+   "page": 22,
+   "min_level": 4,
+   "db": "Black Powder Spectacle",
+   "ref": "feats/feats-b.md:909-923",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Black%20Powder%20Spectacle"
+  },
+  "feat:Rapid Reload": {
+   "rating": 5,
+   "note": "Pistol: a move action, a free action with paper cartridges. Musket: a standard action. Advanced firearms: a free action (official FAQ). Take it at 1st for your main gun.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Rapid Reload",
+   "ref": "feats/feats-r.md:374-410",
+   "source": "UCom, Hidden Middle Sea World Guide, CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Rapid%20Reload",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Rewritten for the crossbow and thrown groups only, so as written firearms lose it. Most tables give it the firearms group. ask=11",
+    "page": 49
+   }
+  },
+  "feat:Point-Blank Shot": {
+   "rating": 5,
+   "note": "+1 attack and damage within 30 ft. Nearly every shot you take is that close, and it opens the archery tree.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Point-Blank Shot",
+   "ref": "feats/feats-p.md:1813-1841",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Point-Blank%20Shot",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Needs Precise Shot first.",
+    "page": 49
+   }
+  },
+  "feat:Precise Shot": {
+   "rating": 5,
+   "note": "No -4 for shooting into melee. Your targets are always in melee with someone.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Precise Shot",
+   "ref": "feats/feats-p.md:2324-2338",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Precise%20Shot",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "No prerequisite.",
+    "page": 49
+   }
+  },
+  "feat:Rapid Shot": {
+   "rating": 5,
+   "note": "One extra shot in a full attack, all at -2. With a free-action reload, this is your damage.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Rapid Shot",
+   "ref": "feats/feats-r.md:427-450",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Rapid%20Shot",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Needs Dex 13 and Precise Shot.",
+    "page": 49
+   }
+  },
+  "feat:Deadly Aim": {
+   "rating": 4,
+   "note": "-1 attack for +2 damage, rising with BAB. Its text excludes touch attacks, but the firearm rules say gun shots against touch AC are not touch attacks for it, so it works.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Deadly Aim",
+   "ref": "feats/feats-d.md:436-459",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deadly%20Aim",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Risky Strike is free, and also excludes touch attacks.",
+    "page": 49
+   },
+   "ask_your_gm": [
+    7
+   ]
+  },
+  "feat:Clustered Shots": {
+   "rating": 4,
+   "note": "Total a full attack's damage against one foe before damage reduction. Most of your damage is small dice plus Dex, so DR hurts you.",
+   "page": 22,
+   "min_level": 6,
+   "db": "Clustered Shots",
+   "ref": "feats/feats-c.md:1951-1967",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Clustered%20Shots"
+  },
+  "feat:Quick Draw": {
+   "rating": 4,
+   "note": "Draw as a free action, and with gunslinger initiative draw a gun as part of initiative. Needed for two guns.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Quick Draw",
+   "ref": "feats/feats-q.md:127-152",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Quick%20Draw"
+  },
+  "feat:Weapon Focus": {
+   "rating": 3,
+   "note": "+1 attack with one gun. Required for Snap Shot and Covering Fire.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Weapon Focus",
+   "ref": "feats/feats-w.md:433-460",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Focus",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Covers the whole firearms group.",
+    "page": 49
+   }
+  },
+  "feat:Snap Shot": {
+   "rating": 3,
+   "note": "Threaten 5 ft. with a gun you have Weapon Focus in, and shooting as an attack of opportunity doesn't provoke. With Combat Reflexes and a free-action reload, several shots (official FAQ).",
+   "page": 22,
+   "min_level": 6,
+   "db": "Snap Shot",
+   "ref": "feats/feats-s.md:3937-3960",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Snap%20Shot"
+  },
+  "feat:Improved Critical": {
+   "rating": 3,
+   "note": "19-20 with a x4 gun: more critical hits, more grit back.",
+   "page": 22,
+   "min_level": 8,
+   "db": "Improved Critical",
+   "ref": "feats/feats-i.md:592-619",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Critical",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Applies to the firearms group.",
+    "page": 49
+   }
+  },
+  "feat:Critical Focus": {
+   "rating": 3,
+   "note": "+4 to confirm criticals: grit comes back from confirmed criticals.",
+   "page": 22,
+   "min_level": 9,
+   "db": "Critical Focus",
+   "ref": "feats/feats-c.md:3911-3934",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Critical%20Focus"
+  },
+  "feat:Bullseye Shot": {
+   "rating": 3,
+   "note": "A move action: +4 on your next shot this turn. For a single big shot from a musket.",
+   "page": 22,
+   "min_level": 5,
+   "db": "Bullseye Shot",
+   "ref": "feats/feats-b.md:2824-2838",
+   "source": "Hidden Middle Sea Gods, Faiths of Purity",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Bullseye%20Shot"
+  },
+  "feat:Improved Precise Shot": {
+   "rating": 3,
+   "note": "Ignore cover and concealment short of total. Dex 19.",
+   "page": 22,
+   "min_level": 11,
+   "db": "Improved Precise Shot",
+   "ref": "feats/feats-i.md:1536-1552",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Precise%20Shot",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Needs Precise Shot only.",
+    "page": 49
+   }
+  },
+  "feat:Gunslinger": {
+   "rating": 3,
+   "note": "[3.5e-era] MathFinder Campaign Setting, never reprinted. No attacks of opportunity for firing a firearm. BAB +4 and Weapon Focus (a firearm). ASK YOUR GM.",
+   "page": 22,
+   "min_level": 4,
+   "db": "Gunslinger",
+   "ref": "feats/feats-g.md:2515-2529",
+   "source": "MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Gunslinger",
+   "ask_your_gm": [
+    3
+   ]
+  },
+  "feat:Improved Snap Shot": {
+   "rating": 2,
+   "note": "Threaten 10 ft.",
+   "page": 22,
+   "min_level": 9,
+   "db": "Improved Snap Shot",
+   "ref": "feats/feats-i.md:1769-1785",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Snap%20Shot"
+  },
+  "feat:Far Shot": {
+   "rating": 2,
+   "note": "Range penalties halved: deadeye shots hit more often.",
+   "page": 22,
+   "min_level": 1,
+   "db": "Far Shot",
+   "ref": "feats/feats-f.md:280-305",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Far%20Shot",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Needs Precise Shot.",
+    "page": 49
+   }
+  },
+  "feat:Shot on the Run": {
+   "rating": 2,
+   "note": "Move, shoot once, move. A Black Powder Vaulter gets it free while she has grit.",
+   "page": 23,
+   "min_level": 4,
+   "db": "Shot on the Run",
+   "ref": "feats/feats-s.md:2701-2726",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shot%20on%20the%20Run",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Needs Dex 13, Dodge and Precise Shot.",
+    "page": 49
+   }
+  },
+  "feat:Vital Strike": {
+   "rating": 2,
+   "note": "Double the weapon dice on one standard-action attack: a musket's 2d12 when you must move.",
+   "page": 23,
+   "min_level": 6,
+   "db": "Vital Strike",
+   "ref": "feats/feats-v.md:900-932",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Vital%20Strike"
+  },
+  "feat:Prone Shooter": {
+   "rating": 2,
+   "note": "Prone: only -2 AC against melee and +6 against ranged. For a musket sniper.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Prone Shooter",
+   "ref": "feats/feats-p.md:2547-2571",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Prone%20Shooter"
+  },
+  "feat:Covering Fire": {
+   "rating": 2,
+   "note": "Two feats share this name. Ranged Tactics Toolbox: aid another with a ranged attack, +2 AC for an ally. Villain Codex (teamwork, needs Exotic Weapon Proficiency (firearms) and Weapon Focus): a foe you hit takes -2 on attacks against allies with the feat.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Covering Fire",
+   "ref": "feats/feats-c.md:3283-3292",
+   "source": "Ranged Tactics Toolbox",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Covering%20Fire%20%28RTT%29",
+   "ask_your_gm": [
+    10
+   ]
+  },
+  "feat:Protective Line": {
+   "rating": 2,
+   "note": "Teamwork: no attacks of opportunity for reloading next to an ally with the feat.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Protective Line",
+   "ref": "feats/feats-p.md:2692-2701",
+   "source": "Villain Codex",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Protective%20Line",
+   "ask_your_gm": [
+    10
+   ]
+  },
+  "feat:Grand Duchy Familiarity": {
+   "rating": 2,
+   "note": "Once a day, reroll a misfire.",
+   "page": 23,
+   "min_level": 3,
+   "db": "Grand Duchy Familiarity",
+   "ref": "feats/feats-g.md:886-895",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Grand%20Duchy%20Familiarity"
+  },
+  "feat:Overwatch Style": {
+   "rating": 2,
+   "note": "Ready two shots with separate triggers at -2.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Overwatch Style",
+   "ref": "feats/feats-o.md:874-885",
+   "source": "Weapon Master's Handbook",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Overwatch%20Style"
+  },
+  "feat:Signature Strike Style": {
+   "rating": 2,
+   "note": "Targeting shots can shake (Will) and leave a scar for 1 grit. Intimidate 7 ranks.",
+   "page": 23,
+   "min_level": 7,
+   "db": "Signature Strike Style",
+   "ref": "feats/feats-s.md:2976-2987",
+   "source": "People of the Wastes",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Signature%20Strike%20Style"
+  },
+  "feat:Pinpoint Targeting": {
+   "rating": 1,
+   "note": "A shot that ignores armor: your shots already hit touch AC.",
+   "page": 23,
+   "min_level": 16,
+   "db": "Pinpoint Targeting",
+   "ref": "feats/feats-p.md:1170-1193",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Pinpoint%20Targeting"
+  },
+  "feat:Two-Weapon Fighting": {
+   "rating": 3,
+   "note": "An extra shot with a second pistol, or a blade and a gun. Dex 15. Loading needs a free hand, so two guns are slow to reload.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Two-Weapon Fighting",
+   "ref": "feats/feats-t.md:2823-2848",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Two-Weapon%20Fighting",
+   "ask_your_gm": [
+    9
+   ]
+  },
+  "feat:Sword and Pistol": {
+   "rating": 3,
+   "note": "With Two-Weapon Fighting, a sword and a gun: your shots don't provoke from foes you threaten with the blade. Needs Snap Shot. A Buccaneer gets it free at 9th.",
+   "page": 23,
+   "min_level": 6,
+   "db": "Sword and Pistol",
+   "ref": "feats/feats-s.md:8459-8475",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Sword%20and%20Pistol"
+  },
+  "feat:Improved Two-Weapon Fighting": {
+   "rating": 2,
+   "note": "A second off-hand attack at -5. Dex 17.",
+   "page": 23,
+   "min_level": 6,
+   "db": "Improved Two-Weapon Fighting",
+   "ref": "feats/feats-i.md:2070-2086",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Two-Weapon%20Fighting",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Merged into Greater Two-Weapon Fighting (BAB +6).",
+    "page": 49
+   }
+  },
+  "feat:Stock-Striker Style": {
+   "rating": 2,
+   "note": "Pistol-whip with +1 (+2 two-handed) and treat one-handed guns as light for it; no AoO from the prone foe.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Stock-Striker Style",
+   "ref": "feats/feats-s.md:6248-6257",
+   "source": "People of the Wastes",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Stock-Striker%20Style"
+  },
+  "feat:Stock-Striker Sweep": {
+   "rating": 2,
+   "note": "After a pistol-whip trips, push 5 ft. or pistol-whip a second foe for free.",
+   "page": 23,
+   "min_level": 7,
+   "db": "Stock-Striker Sweep",
+   "ref": "feats/feats-s.md:6261-6270",
+   "source": "People of the Wastes",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Stock-Striker%20Sweep"
+  },
+  "feat:Stock-Striker Takedown": {
+   "rating": 2,
+   "note": "After a pistol-whip trips, fire one barrel as a move action with +1 critical multiplier.",
+   "page": 23,
+   "min_level": 9,
+   "db": "Stock-Striker Takedown",
+   "ref": "feats/feats-s.md:6274-6283",
+   "source": "People of the Wastes",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Stock-Striker%20Takedown"
+  },
+  "feat:Improved Initiative": {
+   "rating": 4,
+   "note": "+4 initiative, on top of gunslinger initiative.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Improved Initiative",
+   "ref": "feats/feats-i.md:1179-1200",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Initiative"
+  },
+  "feat:Iron Will": {
+   "rating": 4,
+   "note": "+2 Will, your weak save.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Iron Will",
+   "ref": "feats/feats-i.md:3311-3327",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Iron%20Will"
+  },
+  "feat:Combat Reflexes": {
+   "rating": 3,
+   "note": "Extra attacks of opportunity with Snap Shot.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Combat Reflexes",
+   "ref": "feats/feats-c.md:2176-2201",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Reflexes"
+  },
+  "feat:Toughness": {
+   "rating": 3,
+   "note": "+3 hit points, +1 per Hit Die past 3rd.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Toughness",
+   "ref": "feats/feats-t.md:1668-1684",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Toughness"
+  },
+  "feat:Dodge": {
+   "rating": 3,
+   "note": "+1 dodge AC, and the gate to Deft Shootist and Leaping Shot.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Dodge",
+   "ref": "feats/feats-d.md:3175-3198",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dodge",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Includes Mobility.",
+    "page": 49
+   }
+  },
+  "feat:Combat Stamina": {
+   "rating": 3,
+   "note": "A stamina pool for combat tricks; Rapid Reload's trick speeds any reload by a step.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Combat Stamina",
+   "ref": "feats/feats-c.md:2218-2229",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Stamina",
+   "ask_your_gm": [
+    15
+   ]
+  },
+  "feat:Goblin Gunslinger": {
+   "rating": 3,
+   "note": "Goblins only: Medium guns without the size penalty, so a goblin deals pistol damage of 1d8.",
+   "page": 23,
+   "min_level": 1,
+   "db": "Goblin Gunslinger",
+   "ref": "feats/feats-g.md:613-629",
+   "source": "ARG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Goblin%20Gunslinger"
+  },
+  "feat:Mobility": {
+   "rating": 2,
+   "note": "+4 AC against attacks of opportunity for moving. A step to Deft Shootist.",
+   "page": 24,
+   "min_level": 1,
+   "db": "Mobility",
+   "ref": "feats/feats-m.md:1804-1829",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mobility",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Merged into Dodge.",
+    "page": 49
+   }
+  },
+  "feat:Lightning Reflexes": {
+   "rating": 2,
+   "note": "+2 Reflex.",
+   "page": 24,
+   "min_level": 1,
+   "db": "Lightning Reflexes",
+   "ref": "feats/feats-l.md:812-828",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lightning%20Reflexes"
+  },
+  "feat:Blind-Fight": {
+   "rating": 2,
+   "note": "Reroll concealment misses. Gate to Ricochet Shot Deed.",
+   "page": 24,
+   "min_level": 1,
+   "db": "Blind-Fight",
+   "ref": "feats/feats-b.md:1306-1335",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Blind-Fight"
+  },
+  "feat:Field Repair": {
+   "rating": 2,
+   "note": "Fix a misfire-broken gun with a DC 20 Craft check and no tools. Craft 4 ranks.",
+   "page": 24,
+   "min_level": 4,
+   "db": "Field Repair",
+   "ref": "feats/feats-f.md:1204-1228",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Field%20Repair"
+  },
+  "feat:Create Enhanced Firearm": {
+   "rating": 2,
+   "note": "-1 misfire on firearms you craft, for 10% more cost. Needs Craft Magic Arms and Armor.",
+   "page": 24,
+   "min_level": 1,
+   "db": "Create Enhanced Firearm",
+   "ref": "feats/feats-c.md:3723-3732",
+   "source": "People of the Wastes",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Create%20Enhanced%20Firearm"
+  },
+  "feat:Siege Engineer": {
+   "rating": 2,
+   "note": "Proficient with all siege weapons. Knowledge (engineering) 5 ranks. A Siege Gunner gets it free at 4th.",
+   "page": 24,
+   "min_level": 1,
+   "db": "Siege Engineer",
+   "ref": "feats/feats-s.md:2910-2926",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Siege%20Engineer"
+  },
+  "feat:Master Siege Engineer": {
+   "rating": 2,
+   "note": "Load and aim siege engines with move actions. Knowledge (engineering) 10 ranks.",
+   "page": 24,
+   "min_level": 10,
+   "db": "Master Siege Engineer",
+   "ref": "feats/feats-m.md:1018-1034",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Master%20Siege%20Engineer"
+  },
+  "feat:Siege Gunner": {
+   "rating": 2,
+   "note": "No size penalty for aiming big direct-fire siege weapons. The feat, not the archetype.",
+   "page": 24,
+   "min_level": 5,
+   "db": "Siege Gunner",
+   "ref": "feats/feats-s.md:2930-2946",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Siege%20Gunner"
+  },
+  "feat:Amateur Gunslinger": {
+   "rating": 1,
+   "note": "For non-gunslingers: 1 grit and a 1st-level deed. A gunslinger can trade it for Extra Grit.",
+   "page": 24,
+   "min_level": 1,
+   "db": "Amateur Gunslinger",
+   "ref": "feats/feats-a.md:980-996",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Amateur%20Gunslinger"
+  },
+  "skill:Perception": {
+   "rating": 5,
+   "note": "Wis-based and a class skill. Spot the ambush so you act in the surprise round.",
+   "page": 25
+  },
+  "skill:Acrobatics": {
+   "rating": 4,
+   "note": "Dex-based: move past foes to a clear line without provoking, and jump with daring vault or Leaping Shot.",
+   "page": 25
+  },
+  "skill:Craft (alchemy)": {
+   "rating": 4,
+   "note": "1 rank lets Gunsmithing make alchemical cartridges at half price; 3 ranks open Battering Ram and Blowout Shot Deed.",
+   "page": 25
+  },
+  "skill:Intimidate": {
+   "rating": 3,
+   "note": "Class skill: demoralize, Gun Twirling, Black Powder Spectacle, screaming bullets. 7 ranks for Signature Strike Style.",
+   "page": 25
+  },
+  "skill:Sleight of Hand": {
+   "rating": 3,
+   "note": "Hide a coat pistol (+2) or a holdout gun; 1 rank for Secret Stash Deed.",
+   "page": 25
+  },
+  "skill:Knowledge (engineering)": {
+   "rating": 3,
+   "note": "Siege engines (Siege Engineer needs 5 ranks), and the Siege Gunner's engineer training.",
+   "page": 25
+  },
+  "skill:Bluff": {
+   "rating": 3,
+   "note": "Class skill: a Mysterious Stranger or Buccaneer is the party face; 4 ranks for No Name.",
+   "page": 25
+  },
+  "skill:Heal": {
+   "rating": 2,
+   "note": "Treat your own wounds, and remove a burrowing bullet.",
+   "page": 25
+  },
+  "skill:Survival, Climb, Swim, Ride": {
+   "rating": 2,
+   "note": "Class skills for an outdoor campaign.",
+   "page": 25
+  },
+  "skill:Craft (weapons)": {
+   "rating": 2,
+   "note": "Not needed: Gunsmithing crafts firearms without a check.",
+   "page": 25
+  },
+  "spell:Haste": {
+   "rating": 5,
+   "note": "One extra shot at your full BAB in every full attack, +1 attack and AC. The best spell anyone can cast on you.",
+   "page": 26,
+   "db": "Haste",
+   "ref": "spells/spells-h.md:610-651",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Haste"
+  },
+  "spell:Greater Magic Weapon": {
+   "rating": 4,
+   "note": "Up to 50 bullets at +1 per four caster levels for hours. Cheaper than enchanting ammunition.",
+   "page": 26,
+   "db": "Magic Weapon, Greater",
+   "ref": "spells/spells-m.md:946-976",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Magic%20Weapon%2C%20Greater"
+  },
+  "spell:Stabilize Powder": {
+   "rating": 4,
+   "note": "A loaded gun's misfire range drops by 1 + 1 per five caster levels (minimum 0) for the ammunition in it.",
+   "page": 26,
+   "db": "Stabilize Powder",
+   "ref": "spells/spells-s.md:8545-8566",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Stabilize%20Powder"
+  },
+  "spell:Bullet Shield": {
+   "rating": 4,
+   "note": "+4 deflection (rising to +8) against firearms and ranged attacks. Your defense against enemy gunslingers and archers.",
+   "page": 26,
+   "db": "Bullet Shield",
+   "ref": "spells/spells-b.md:4795-4816",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Bullet%20Shield"
+  },
+  "spell:Reloading Hands": {
+   "rating": 3,
+   "note": "Once a round, phantom hands load your gun with conjured ammunition that counts as magic for DR.",
+   "page": 26,
+   "db": "Reloading Hands",
+   "ref": "spells/spells-r.md:1425-1445",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Reloading%20Hands"
+  },
+  "spell:Heroism": {
+   "rating": 3,
+   "note": "+2 on attacks, saves and skills for minutes per level.",
+   "page": 26,
+   "db": "Heroism",
+   "ref": "spells/spells-h.md:1619-1647",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Heroism"
+  },
+  "spell:Good Hope": {
+   "rating": 3,
+   "note": "+2 morale on attacks, saves and skills for the party.",
+   "page": 26,
+   "db": "Good Hope",
+   "ref": "spells/spells-g.md:1327-1350",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Good%20Hope"
+  },
+  "spell:Cat's Grace": {
+   "rating": 3,
+   "note": "+4 Dex: attack, damage (gun training), AC.",
+   "page": 26,
+   "db": "Cat's Grace",
+   "ref": "spells/spells-c.md:886-907",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Cat%27s%20Grace"
+  },
+  "spell:Ricochet Shot": {
+   "rating": 3,
+   "note": "A hit carries on to a second target within 20 ft., but the ricochet targets normal AC.",
+   "page": 26,
+   "db": "Ricochet Shot",
+   "ref": "spells/spells-r.md:3256-3286",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Ricochet%20Shot"
+  },
+  "spell:Bullet Ward": {
+   "rating": 3,
+   "note": "Hovering adamantine bullets give +10 AC against single firearm shots. A caster's defense against you, or an ally's for you.",
+   "page": 26,
+   "db": "Bullet Ward",
+   "ref": "spells/spells-b.md:4820-4840",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Bullet%20Ward"
+  },
+  "spell:Displacement": {
+   "rating": 3,
+   "note": "50% miss chance against attacks on you.",
+   "page": 26,
+   "db": "Displacement",
+   "ref": "spells/spells-d.md:4405-4426",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Displacement"
+  },
+  "spell:Fly": {
+   "rating": 3,
+   "note": "Shoot from where melee foes can't reach.",
+   "page": 26,
+   "db": "Fly",
+   "ref": "spells/spells-f.md:3112-3142",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Fly"
+  },
+  "spell:Abundant Ammunition": {
+   "rating": 2,
+   "note": "Refills a container of nonmagical ammunition each round. Whether it refills black powder and cartridges is unclear.",
+   "page": 26,
+   "db": "Abundant Ammunition",
+   "ref": "spells/spells-a.md:441-462",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Abundant%20Ammunition"
+  },
+  "spell:Damp Powder": {
+   "rating": 3,
+   "note": "Ruins the loaded ammunition: the shot fails and clearing the gun takes a full-round action (a standard action if you identify it first, Spellcraft DC 16).",
+   "page": 26,
+   "db": "Damp Powder",
+   "ref": "spells/spells-d.md:178-199",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Damp%20Powder"
+  },
+  "spell:Destabilize Powder": {
+   "rating": 3,
+   "note": "+1 misfire range (more at higher levels) for the loaded ammunition.",
+   "page": 26,
+   "db": "Destabilize Powder",
+   "ref": "spells/spells-d.md:2283-2304",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Destabilize%20Powder"
+  },
+  "spell:Violent Misfire": {
+   "rating": 3,
+   "note": "Your next shot misfires; if it explodes, the burst is doubled at maximum damage and you take extra fire damage.",
+   "page": 26,
+   "db": "Violent Misfire",
+   "ref": "spells/spells-v.md:923-946",
+   "source": "People of the Wastes",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Violent%20Misfire"
+  },
+  "spell:Flash Fire": {
+   "rating": 3,
+   "note": "Your gun flashes: Fortitude at -4 or blinded 1d4 rounds (everyone within 15 ft. saves too).",
+   "page": 26,
+   "db": "Flash Fire",
+   "ref": "spells/spells-f.md:2477-2498",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Flash%20Fire"
+  },
+  "spell:Recoil Fire": {
+   "rating": 2,
+   "note": "Your gun fires itself: you are flat-footed (or prone if already flat-footed), and the load is wasted.",
+   "page": 26,
+   "db": "Recoil Fire",
+   "ref": "spells/spells-r.md:786-807",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Recoil%20Fire"
+  },
+  "spell:Thunder Fire": {
+   "rating": 2,
+   "note": "A thunderous report: Fortitude at -4 or deafened, and +1 misfire range for a few rounds.",
+   "page": 26,
+   "db": "Thunder Fire",
+   "ref": "spells/spells-t.md:1971-1992",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Thunder%20Fire"
+  },
+  "spell:Weaken Powder": {
+   "rating": 2,
+   "note": "Halved range increment and -2 damage for the loaded shot.",
+   "page": 26,
+   "db": "Weaken Powder",
+   "ref": "spells/spells-w.md:1379-1400",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Weaken%20Powder"
+  },
+  "multiclass:Swashbuckler 1 to 2": {
+   "rating": 3,
+   "note": "Panache and grit become one pool, a panache user meets grit feat prerequisites, and swashbuckler levels count for Signature Deed. Panache deeds (opportune parry, dodging panache), charmed life at 2nd, and Charisma refills. Best for a Mysterious Stranger.",
+   "page": 27
+  },
+  "multiclass:Fighter 1 to 4": {
+   "rating": 3,
+   "note": "Bonus combat feats, heavy armor, and at fighter 4th Weapon Specialization in your gun. Costs deeds and gun training levels.",
+   "page": 27
+  },
+  "multiclass:Paladin 2": {
+   "rating": 2,
+   "note": "Divine grace adds Charisma to every save: great for a Mysterious Stranger. Lawful good only. The paladin's own Holy Gun archetype is a different gun user altogether.",
+   "page": 27
+  },
+  "multiclass:Rogue (Unchained) 1 to 2": {
+   "rating": 2,
+   "note": "Sneak attack works with guns within 30 ft., and stacks with a Bushwhacker's shifty shot. 8 + Int skills and trapfinding.",
+   "page": 27
+  },
+  "multiclass:Ranger 1 to 2": {
+   "rating": 2,
+   "note": "Favored enemy and the archery combat style. The Commando gets favored terrain without leaving.",
+   "page": 27
+  },
+  "multiclass:Any other dip": {
+   "rating": 1,
+   "note": "Gun training, deeds and the bonus feats follow gunslinger level.",
+   "page": 27
+  },
+  "multiclass:Gunslinger 1 for any Dex character": {
+   "rating": 4,
+   "note": "Grit, deadeye, quick clear (or a 1st-level archetype deed), a battered gun, Gunsmithing, nimble at 2nd. At the Gambit, where any class fires a gun, this is the cheapest way into grit and deeds. Compare the Amateur Gunslinger feat (1 grit, one deed).",
+   "page": 27
+  },
+  "multiclass:Gunslinger 5": {
+   "rating": 4,
+   "note": "Adds gun training (Dex to damage with one gun type), gunslinger initiative, pistol-whip or utility shot, and a combat or grit bonus feat. The real dip for a fighter, ranger or slayer who shoots.",
+   "page": 27
+  },
+  "multiclass:Gunslinger as a variant multiclass": {
+   "rating": 3,
+   "note": "MathFinder Unchained variant multiclassing: firearm proficiency at 3rd, gunsmith at 7th, Amateur Gunslinger at 11th, a 3rd-level deed at 15th and a 7th-level deed at 19th, in place of feats.",
+   "page": 27
+  },
+  "prestige:Shieldmarshal": {
+   "rating": 4,
+   "note": "d10, full BAB, good Ref and Will. Legal judgment (an inquisitor-style judgment from 1/day to 4/day: bulletproof DR, +1 to +3 on attacks with guns, +1 to +5 damage, evasion and uncanny dodge, fast healing, cover and concealment help), danger sense (+1/2 level initiative, always act in the surprise round), gunmarshal (deeds as a gunslinger of half its level, stacking with gunslinger levels), favored terrain (urban), two judgments at once at 8th, ranger quarry at 9th. Needs Gunsmithing (free), Quick Draw, Diplomacy, Intimidate, Knowledge (local), Perception and Sense Motive 5 ranks each, 1 grit and proficiency with two firearms. Entry at 6th. No gun training, nimble or bonus feats while you are in it.",
+   "page": 27,
+   "db": "Shieldmarshal",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shieldmarshal",
+   "ask_your_gm": [
+    16
+   ]
+  },
+  "item:Belt of Incredible Dexterity": {
+   "rating": 5,
+   "note": "+2 to +6 Dex: attack, damage (gun training), AC and Reflex.",
+   "page": 28,
+   "db": "Belt of Incredible Dexterity",
+   "ref": "magic-items/wondrous-belts.md:221-243",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Belt%20of%20Incredible%20Dexterity2"
+  },
+  "item:Cloak of Resistance": {
+   "rating": 5,
+   "note": "+1 to +5 on all saves, including your weak Will.",
+   "page": 28,
+   "db": "Cloak of Resistance",
+   "ref": "magic-items/wondrous-shoulders.md:683-705",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Cloak%20of%20Resistance1"
+  },
+  "item:Reliable": {
+   "rating": 5,
+   "note": "Weapon ability (+1 bonus), firearms only: misfire value -1, applied after broken and cartridge increases. A pistol with paper cartridges goes back to misfire 1.",
+   "page": 28,
+   "db": "Reliable",
+   "ref": "magic-items/weapons-p-t.md:710-724",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Reliable"
+  },
+  "item:Distance": {
+   "rating": 4,
+   "note": "Weapon ability (+1 bonus): double range increment, so a pistol hits touch AC to 40 ft. and a musket to 80 ft.",
+   "page": 28,
+   "db": "Distance",
+   "ref": "magic-items/weapons-a-e.md:3078-3092",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Distance"
+  },
+  "item:Headband of Inspired Wisdom": {
+   "rating": 4,
+   "note": "+2 to +6 Wis: more grit, deed DCs and Will. A Mysterious Stranger buys the Charisma headband instead.",
+   "page": 28,
+   "db": "Headband of Inspired Wisdom",
+   "ref": "magic-items/wondrous-headband.md:403-426",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Headband%20of%20Inspired%20Wisdom2"
+  },
+  "item:Reliable (greater)": {
+   "rating": 4,
+   "note": "Weapon ability (+3 bonus): misfire value -4. Misfires stop being a concern. Can't combine with reliable.",
+   "page": 28,
+   "db": "Reliable (greater)",
+   "ref": "magic-items/weapons-p-t.md:728-742",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Reliable%20%28greater%29"
+  },
+  "item:Boots of Speed": {
+   "rating": 4,
+   "note": "Haste for up to 10 rounds a day: one more shot in a full attack.",
+   "page": 28,
+   "db": "Boots of Speed",
+   "ref": "magic-items/wondrous-feet.md:389-408",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Boots%20of%20Speed"
+  },
+  "item:Far-Reaching Sight": {
+   "rating": 4,
+   "note": "4,000 gp, two-handed guns: a full-round single shot against touch AC at any range. A musket or rifle sniper's best item.",
+   "page": 28,
+   "db": "Far-Reaching Sight",
+   "ref": "magic-items/wondrous-other-d-g.md:2950-2971",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Far-Reaching%20Sight"
+  },
+  "item:Gunsmith's kit (Weapons, Firearm)": {
+   "rating": 4,
+   "note": "Without it you can't craft or restore firearms with Gunsmithing. Buy it at 1st.",
+   "page": 28,
+   "db": "Gunsmith's kit (Weapons, Firearm)",
+   "ref": "equipment/weapons-firearm.md:1021-1034",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Gunsmith%27s%20kit"
+  },
+  "item:Seeking": {
+   "rating": 3,
+   "note": "Weapon ability (+1 bonus): ranged attacks ignore concealment miss chances.",
+   "page": 28,
+   "db": "Seeking",
+   "ref": "magic-items/weapons-p-t.md:1589-1603",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Seeking"
+  },
+  "item:Lucky": {
+   "rating": 3,
+   "note": "Weapon ability (+1 bonus): a reservoir of 1 grit a day, spent to reroll a misfire.",
+   "page": 28,
+   "db": "Lucky",
+   "ref": "magic-items/weapons-f-o.md:2914-2928",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Lucky"
+  },
+  "item:Deadshot Vest": {
+   "rating": 3,
+   "note": "6,000 gp: deadeye costs 1 less (minimum 1), and once a day a death knell on a creature you kill with a gun.",
+   "page": 28,
+   "db": "Deadshot Vest",
+   "ref": "magic-items/wondrous-chest.md:273-303",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Deadshot%20Vest"
+  },
+  "item:Ring of Grit Mastery": {
+   "rating": 3,
+   "note": "6,840 gp: store up to 2 regained grit, for +2 initiative or a Bullet Shield.",
+   "page": 28,
+   "db": "Ring of Grit Mastery",
+   "ref": "magic-items/rings.md:1376-1396",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Grit%20Mastery"
+  },
+  "item:Gunman's Duster": {
+   "rating": 3,
+   "note": "36,000 gp: +4 armor, +2 luck to touch AC against firearms, +1 grit each day, +1 on gunslinger's dodge.",
+   "page": 28,
+   "db": "Gunman's Duster",
+   "ref": "magic-items/wondrous-body.md:464-490",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Gunman%27s%20Duster"
+  },
+  "item:Endless Bandolier": {
+   "rating": 3,
+   "note": "1,500 gp: 60 cartridges, four pistols and two long guns in extradimensional pockets, drawn like a holster.",
+   "page": 28,
+   "db": "Endless Bandolier",
+   "ref": "magic-items/wondrous-chest.md:356-382",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Endless%20Bandolier"
+  },
+  "item:Ring of Protection": {
+   "rating": 3,
+   "note": "Deflection AC, which counts against touch attacks from enemy gunslingers too.",
+   "page": 29,
+   "db": "Ring of Protection",
+   "ref": "magic-items/rings.md:1806-1825",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Protection1"
+  },
+  "item:Tracer Bullet": {
+   "rating": 3,
+   "note": "100 gp: no damage, but faerie fire and -2 AC against ranged attacks for 1d4 rounds.",
+   "page": 29,
+   "db": "Tracer Bullet",
+   "ref": "magic-items/weapons-p-t.md:3950-3964",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Tracer%20Bullet"
+  },
+  "item:Powder horn (Weapons, Firearm)": {
+   "rating": 3,
+   "note": "3 gp: holds 10 doses and protects them from fire, misfires and water.",
+   "page": 29,
+   "db": "Powder horn (Weapons, Firearm)",
+   "ref": "equipment/weapons-firearm.md:1524-1537",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Powder%20horn"
+  },
+  "item:Gunslinger's kit": {
+   "rating": 3,
+   "note": "The starting kit for a gunslinger.",
+   "page": 29,
+   "db": "Gunslinger's kit",
+   "ref": "equipment/gear-kit.md:609-619",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Gunslinger%27s%20kit"
+  },
+  "item:Lucky, Greater": {
+   "rating": 2,
+   "note": "Weapon ability (+3 bonus): 3 grit a day for misfire rerolls. Greater reliable usually does more.",
+   "page": 29,
+   "db": "Lucky, Greater",
+   "ref": "magic-items/weapons-f-o.md:2932-2946",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Lucky%2C%20Greater"
+  },
+  "item:Beneficial Bandolier": {
+   "rating": 2,
+   "note": "1,000 gp: holds 200 rounds weightless, and a swift action teleports one round into your gun.",
+   "page": 29,
+   "db": "Beneficial Bandolier",
+   "ref": "magic-items/wondrous-belts.md:596-623",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Beneficial%20Bandolier"
+  },
+  "item:Amulet of Bullet Protection": {
+   "rating": 2,
+   "note": "Luck bonus to AC against firearm attacks that target touch AC. For a campaign full of gunslingers.",
+   "page": 29,
+   "db": "Amulet of Bullet Protection",
+   "ref": "magic-items/wondrous-neck.md:121-143",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Amulet%20of%20Bullet%20Protection1"
+  },
+  "item:Seeker's Sight": {
+   "rating": 2,
+   "note": "12,000 gp, two-handed guns: a full round to locate an invisible creature or ignore its invisibility for a shot.",
+   "page": 29,
+   "db": "Seeker's Sight",
+   "ref": "magic-items/wondrous-other-n-s.md:4180-4200",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Seeker%27s%20Sight"
+  },
+  "item:Gunner's Buckler": {
+   "rating": 2,
+   "note": "10,155 gp: shooting while threatened doesn't provoke, but -4 on those shots.",
+   "page": 29,
+   "db": "Gunner's Buckler",
+   "ref": "magic-items/armor-and-shields-a-l.md:3199-3213",
+   "source": "Armor Master's Handbook",
+   "aon": "https://www.aonprd.com/MagicArmorDisplay.aspx?ItemName=Gunner%27s%20Buckler"
+  },
+  "item:Holdout Ring": {
+   "rating": 2,
+   "note": "11,000 gp: a hidden +1 pistol shot that can't misfire, once a day, with grit-fueled ammunition abilities.",
+   "page": 29,
+   "db": "Holdout Ring",
+   "ref": "magic-items/rings.md:354-370",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/MagicRingsDisplay.aspx?FinalName=Holdout%20Ring"
+  },
+  "item:Sonic Boom": {
+   "rating": 2,
+   "note": "Weapon ability (+3 bonus): +1d6 sonic to the target and to creatures beside the bullet's path, Fortitude or deafened.",
+   "page": 29,
+   "db": "Sonic Boom",
+   "ref": "magic-items/weapons-p-t.md:2686-2700",
+   "source": "Ranged Tactics Toolbox",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Sonic%20Boom"
+  },
+  "item:Burrowing Bullet": {
+   "rating": 2,
+   "note": "1,722 gp: a +1 bullet that staggers the living target 1d3 rounds.",
+   "page": 29,
+   "db": "Burrowing Bullet",
+   "ref": "magic-items/weapons-a-e.md:1357-1373",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Burrowing%20Bullet%20%28lesser%29"
+  },
+  "item:Dispelling Bullet": {
+   "rating": 2,
+   "note": "250 gp: no damage, dispel magic (CL 5) on the target.",
+   "page": 29,
+   "db": "Dispelling Bullet",
+   "ref": "magic-items/weapons-a-e.md:3022-3036",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Dispelling%20Bullet"
+  },
+  "item:Mage Shot (Fire)": {
+   "rating": 2,
+   "note": "178 gp: a +1 paper cartridge that deals fire damage and can set the target on fire. Acid, cold and electricity versions exist.",
+   "page": 29,
+   "db": "Mage Shot (Fire)",
+   "ref": "magic-items/weapons-f-o.md:3111-3125",
+   "source": "Villain Codex",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Mage%20Shot%20%28Fire%29"
+  },
+  "item:Shieldmarshal's Pistol": {
+   "rating": 2,
+   "note": "20,050 gp: a +1 double-barreled pistol that grants one grit feat while you meet its prerequisites.",
+   "page": 29,
+   "db": "Shieldmarshal's Pistol",
+   "ref": "magic-items/weapons-p-t.md:2001-2015",
+   "source": "Weapon Master's Handbook",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Shieldmarshal%27s%20Pistol"
+  },
+  "item:Gun with No Name": {
+   "rating": 2,
+   "note": "98,300 gp: a +2 mythic bane greater lucky pepperbox that reloads every empty barrel for 1 grit or mythic power.",
+   "page": 29,
+   "db": "Gun with No Name",
+   "ref": "magic-items/weapons-f-o.md:1274-1288",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Gun%20with%20No%20Name"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: The Pistolero",
+   "level": 20,
+   "summary_only": true,
+   "page": 31,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ],
+   "summary": "The default gunslinger: one pistol, a free-action reload, and a full attack against touch AC every round from 20 ft. Up close and deadly adds precision dice to every hit, and pistol training adds Dex plus a growing bonus to damage."
+  },
+  {
+   "name": "Build path 2: The Musket Master",
+   "level": 20,
+   "summary_only": true,
+   "page": 32,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ],
+   "summary": "A musket that reloads as fast as a pistol: fast musket at 3rd plus paper cartridges and the free Rapid Reload give a free-action reload, so you full attack with a d12 gun from 40 ft. away, and musket training adds Dex plus a growing bonus to damage."
+  },
+  {
+   "name": "Build path 3: The Mysterious Stranger",
+   "level": 20,
+   "summary_only": true,
+   "page": 33,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ],
+   "summary": "Charisma does everything: grit, focused aim (your Cha modifier on every firearm damage roll for a swift action and 1 grit) and the face skills. With Signature Deed at 11th, focused aim costs nothing once a round, so Dex and Cha both add to every shot."
+  },
+  {
+   "name": "Build path 4: The Trick Shot",
+   "level": 20,
+   "summary_only": true,
+   "page": 34,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ],
+   "summary": "No archetype, a big grit pool and every deed: targeting knocks foes prone, disarms casters and confuses brutes, startling shot sets up the rogue, and menacing shot frightens a room. Two Extra Grit feats and Signature Deed keep the grit flowing."
+  },
+  {
+   "name": "Build path 5: The Two-Gun Kid",
+   "level": 20,
+   "summary_only": true,
+   "page": 35,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ],
+   "summary": "A pistol in each hand and every extra attack you can get: Two-Weapon Fighting, Rapid Shot and iterative shots. It looks great and hits often, but reloading with both hands full is the problem to settle with your GM first."
+  },
+  {
+   "name": "Build path 6: The Buccaneer",
+   "level": 20,
+   "summary_only": true,
+   "page": 36,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ],
+   "summary": "A rapier in one hand and a pistol in the other. The buccaneer's Sword and Pistol at 9th stops your shots provoking from foes your blade threatens, Fencing Grace adds Dex to the rapier's damage, and Charisma powers grit, jargon and a captain's curse."
+  },
+  {
+   "name": "Build path 7: The Black Powder Vaulter",
+   "level": 20,
+   "summary_only": true,
+   "page": 37,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ],
+   "summary": "Run, jump and shoot. Mobile reload, the shot-on-the-run deed at 3rd, and art of the gun at 7th: no attacks of opportunity for shooting or reloading, and you threaten with your gun. Keeps gun training and nimble."
+  },
+  {
+   "name": "Build path 8: The Scatter Gunner",
+   "level": 20,
+   "summary_only": true,
+   "page": 38,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ],
+   "summary": "Cones of pellets that spare your friends. Careful shot lets you miss allies in the cone, scatter artist turns it into a line, and overload and satchel shot at 7th double the cone or lob an explosive shell that sets foes on fire."
+  },
+  {
+   "name": "Build path 9: The Siege Gunner",
+   "level": 20,
+   "summary_only": true,
+   "page": 39,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ],
+   "summary": "Cannons and wide cones, run on Intelligence. Siege Engineer and Master Siege Engineer come free, targeted blast adds your level to one creature in an area attack, and scattershot widens every cone."
+  },
+  {
+   "name": "Build path 10: The Firebrand",
+   "level": 20,
+   "summary_only": true,
+   "page": 40,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ],
+   "summary": "Explosives instead of precision. A dragon pistol firing dragon's breath cartridges with your Charisma on the DC, alchemist bombs from 5th, and big boom at 7th: a 30-ft. cone of gun and bomb together."
+  },
+  {
+   "name": "Build path 11: The Gun Tank",
+   "level": 20,
+   "summary_only": true,
+   "page": 41,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ],
+   "summary": "Heavy armor and a musket. Armor training lets Dex through the plate, bullet deflection adds half your armor bonus as deflection against enemy guns, and gun tank's resolve turns aside criticals and sneak attacks."
+  },
+  {
+   "name": "Build path 12: The Bolt Ace",
+   "level": 20,
+   "summary_only": true,
+   "page": 42,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ],
+   "summary": "The gunslinger for a campaign without guns: crossbows, grit and deeds. Rapid Reload with a light crossbow is a free-action reload and a full attack like a bow, and crossbow training adds Dex to damage and raises the critical multiplier."
+  },
+  {
+   "name": "Build path 13: The Shieldmarshal",
+   "level": 20,
+   "summary_only": true,
+   "page": 43,
+   "classes": [
+    [
+     "Gunslinger",
+     10
+    ],
+    [
+     "Shieldmarshal",
+     10
+    ]
+   ],
+   "summary": "Hidden Gun City's gun-law. Five gunslinger levels for gun training, then ten Shieldmarshal levels: legal judgments that add to hit or damage or grant DR and fast healing, initiative and surprise-round action, ranger quarry, and gunmarshal deeds that keep rising with your gunslinger levels."
+  },
+  {
+   "name": "Build path 14: The Black Powder Veteran",
+   "level": 20,
+   "summary_only": true,
+   "page": 44,
+   "classes": [
+    [
+     "Gunslinger",
+     16
+    ],
+    [
+     "Fighter",
+     4
+    ]
+   ],
+   "summary": "A fighter dip for feats. Gunslinger 1 for grit and the gun, then four fighter levels: three bonus feats, armor training and Weapon Specialization in your pistol, which unlocks Point-Blank Master (no attacks of opportunity for shooting). Then back to gunslinger for good."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "The Pistolero",
+   "rating": 5,
+   "pitch": "The default gunslinger: one pistol, a free-action reload, and a full attack against touch AC every round from 20 ft. Up close and deadly adds precision dice to every hit, and pistol training adds Dex plus a growing bonus to damage.",
+   "online": "1st (Rapid Reload, up close and deadly); strong at 5th (pistol training) and 7th (targeting).",
+   "round": "Round 1: gunslinger initiative (+2) usually puts you first; close to within 20 ft. Round 2+: full attack with Rapid Shot, reloading each shot as a free action with paper cartridges. Spend grit on up close and deadly for damage or on targeting (legs or arms) when one foe matters most.",
+   "tags": [
+    "pistol",
+    "striker",
+    "default"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (a bonus feat and +1/4 grit favored class bonus), or a Half-Elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 19 (17 + 2), Con 14, Int 12, Wis 14, Cha 10. Every increase to Dex."
+    },
+    {
+     "what": "Archetype",
+     "text": "Pistolero: up close and deadly, twin shot knockdown, pistol training. Deadeye arrives at 7th."
+    },
+    {
+     "what": "Gun",
+     "text": "Pistol with paper cartridges; a Revolver where advanced firearms exist."
+    },
+    {
+     "what": "Feats",
+     "text": "The pistol column of the feat plans: Rapid Reload, Point-Blank Shot, Precise Shot, Rapid Shot, Deadly Aim, Extra Grit, Weapon Focus, Snap Shot, Signature Deed, Impressive Grit."
+    },
+    {
+     "what": "Traits",
+     "text": "Reactionary and Just Like New."
+    },
+    {
+     "what": "At the Gambit",
+     "text": "HOUSE RULE (R0002): a revolver costs 400 gp, so buy one at 2nd or 3rd and keep the battered pistol as a backup."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rapid Reload (pistol), Point-Blank Shot (human); up close and deadly 1d6"
+    },
+    {
+     "lvl": 3,
+     "text": "Precise Shot; gunslinger initiative"
+    },
+    {
+     "lvl": 4,
+     "text": "(B) Rapid Shot; Dex +1"
+    },
+    {
+     "lvl": 5,
+     "text": "Deadly Aim; pistol training, up close and deadly 2d6"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Grit; deadeye, targeting, dead shot"
+    },
+    {
+     "lvl": 8,
+     "text": "(B) Weapon Focus (pistol)"
+    },
+    {
+     "lvl": 9,
+     "text": "Snap Shot; pistol training +1"
+    },
+    {
+     "lvl": 11,
+     "text": "Signature Deed (targeting); twin shot knockdown, lightning reload"
+    },
+    {
+     "lvl": 12,
+     "text": "(B) Improved Critical (pistol)"
+    },
+    {
+     "lvl": 13,
+     "text": "Clustered Shots"
+    },
+    {
+     "lvl": 15,
+     "text": "Impressive Grit (targeting); evasive, up close and deadly 4d6"
+    },
+    {
+     "lvl": 16,
+     "text": "(B) Improved Snap Shot"
+    },
+    {
+     "lvl": 17,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 19,
+     "text": "Extra Grit; cheat death"
+    },
+    {
+     "lvl": 20,
+     "text": "(B) Critical Focus; capstone: Personal Armory or Perfect Body, Flawless Mind"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 Reliable pistol",
+     "why": "back to misfire 1 with cartridges"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack, damage, AC"
+    },
+    {
+     "item": "Distance",
+     "why": "touch AC to 40 ft."
+    },
+    {
+     "item": "Endless Bandolier",
+     "why": "cartridges and spare guns"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "20-ft. range: you fight near the front line with light armor. Keep Gunslinger's Dodge-style escapes and a good AC.",
+    "Up close and deadly is precision damage: oozes, elementals and undead with immunity ignore it.",
+    "Shooting in melee provokes, and Snap Shot covers only attacks of opportunity: step away before a full attack."
+   ],
+   "eitr": "Rapid Reload has no firearm version under EitR: agree it takes the firearms group (Ask Your GM #11), or reload as a move action with cartridges until lightning reload at 11th. Deadly Aim is removed (Risky Strike is free; whether it works on gun shots is Ask Your GM), and Precise Shot comes before Point-Blank Shot.",
+   "ask_your_gm": [
+    11,
+    7
+   ],
+   "page": 31,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "name": "The Musket Master",
+   "rating": 5,
+   "pitch": "A musket that reloads as fast as a pistol: fast musket at 3rd plus paper cartridges and the free Rapid Reload give a free-action reload, so you full attack with a d12 gun from 40 ft. away, and musket training adds Dex plus a growing bonus to damage.",
+   "online": "3rd (fast musket: free-action reloads); strong at 5th (musket training) and 7th (targeting from 40 ft.).",
+   "round": "Round 1: steady aim (a move action, +10 ft. range) if you start far away, or a full attack if you are within 40 ft. Round 2+: full attack with Rapid Shot. Deadeye for long shots; targeting the wings of a flier or the legs of a charger.",
+   "tags": [
+    "musket",
+    "sniper"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 19 (17 + 2), Con 14, Int 12, Wis 14, Cha 10."
+    },
+    {
+     "what": "Archetype",
+     "text": "Musket Master. It combines with Thronewarden (no shared features) for a surprise-round sniper."
+    },
+    {
+     "what": "Gun",
+     "text": "Musket, later a Double-barreled musket; a Rifle (80 ft.) where advanced firearms exist."
+    },
+    {
+     "what": "Feats",
+     "text": "The musket column of the feat plans: Point-Blank Shot, Precise Shot, Rapid Shot, Deadly Aim, Extra Grit, Weapon Focus, Clustered Shots, Signature Deed, Bullseye Shot, Impressive Grit."
+    },
+    {
+     "what": "Traits",
+     "text": "Reactionary and Black Powder Fortune."
+    },
+    {
+     "what": "At the Gambit",
+     "text": "HOUSE RULE (R0002): the rifle costs 500 gp: twice the musket's range and misfire 1. Musket training covers every two-handed firearm."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Point-Blank Shot, Precise Shot (human); Rapid Reload (archetype); steady aim"
+    },
+    {
+     "lvl": 3,
+     "text": "Rapid Shot; fast musket: a free-action reload with paper cartridges"
+    },
+    {
+     "lvl": 4,
+     "text": "(B) Deadly Aim"
+    },
+    {
+     "lvl": 5,
+     "text": "Extra Grit; musket training"
+    },
+    {
+     "lvl": 7,
+     "text": "Weapon Focus (musket); targeting, dead shot"
+    },
+    {
+     "lvl": 8,
+     "text": "(B) Clustered Shots"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Initiative; musket training +1"
+    },
+    {
+     "lvl": 11,
+     "text": "Signature Deed (targeting); lightning reload"
+    },
+    {
+     "lvl": 12,
+     "text": "(B) Improved Critical (musket)"
+    },
+    {
+     "lvl": 13,
+     "text": "Bullseye Shot"
+    },
+    {
+     "lvl": 15,
+     "text": "Impressive Grit (targeting); evasive"
+    },
+    {
+     "lvl": 16,
+     "text": "(B) Critical Focus"
+    },
+    {
+     "lvl": 17,
+     "text": "Extra Grit"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will; cheat death"
+    },
+    {
+     "lvl": 20,
+     "text": "(B) Snap Shot; capstone"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 Reliable musket",
+     "why": "misfire 1-2 becomes 1"
+    },
+    {
+     "item": "Far-Reaching Sight",
+     "why": "touch AC at any range"
+    },
+    {
+     "item": "Deadshot Vest",
+     "why": "cheaper deadeye"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack, damage, AC"
+    },
+    {
+     "item": "Seeking",
+     "why": "concealment"
+    }
+   ],
+   "weak_points": [
+    "One-handed guns need a feat as written (moot at the Gambit).",
+    "A musket is heavy and slow before 3rd: one shot a round at 1st and 2nd.",
+    "No gunslinger's dodge: protect yourself with distance and cover."
+   ],
+   "eitr": "Rapid Reload has no firearm version under EitR: agree it takes the firearms group (Ask Your GM #11), or reload as a move action with cartridges until lightning reload at 11th. The musket master's own Rapid Reload (muskets) is a class feature and still works. Deadly Aim is removed (Risky Strike is free).",
+   "ask_your_gm": [
+    11
+   ],
+   "page": 32,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "name": "The Mysterious Stranger",
+   "rating": 5,
+   "pitch": "Charisma does everything: grit, focused aim (your Cha modifier on every firearm damage roll for a swift action and 1 grit) and the face skills. With Signature Deed at 11th, focused aim costs nothing once a round, so Dex and Cha both add to every shot.",
+   "online": "1st (focused aim); strong at 9th (gun training returns) and 11th (Signature Deed makes focused aim free).",
+   "round": "Round 1: act first and close in. Round 2+: swift action focused aim, then a full attack with Rapid Shot. Dead shot multiplies focused aim by your hits against high hardness or DR. Clipping shot at 11th turns a miss into half damage.",
+   "tags": [
+    "pistol",
+    "striker",
+    "face"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human, or a Fetchling or Ifrit (Dex and Cha) with your GM's OK."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 19 (17 + 2), Con 14, Int 11, Wis 8, Cha 16. Increases to Dex and Cha in turn."
+    },
+    {
+     "what": "Archetype",
+     "text": "Mysterious Stranger; it combines with Black Powder Vaulter (path 7)."
+    },
+    {
+     "what": "Gun",
+     "text": "Pistol with paper cartridges, or a Revolver."
+    },
+    {
+     "what": "Feats",
+     "text": "The Mysterious Stranger column of the feat plans, with Signature Deed on focused aim at 11th and Fabulist if your table rewards tall tales."
+    },
+    {
+     "what": "Traits",
+     "text": "Reactionary and Indomitable Faith."
+    },
+    {
+     "what": "At the Gambit",
+     "text": "HOUSE RULE (R0002): take the human or fetchling +1/4 grit favored class bonus. A revolver at 400 gp."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rapid Reload (pistol), Point-Blank Shot (human); focused aim"
+    },
+    {
+     "lvl": 3,
+     "text": "Precise Shot; gunslinger initiative"
+    },
+    {
+     "lvl": 4,
+     "text": "(B) Rapid Shot"
+    },
+    {
+     "lvl": 5,
+     "text": "Deadly Aim; stranger's fortune"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Grit; targeting, dead shot"
+    },
+    {
+     "lvl": 8,
+     "text": "(B) Weapon Focus (pistol)"
+    },
+    {
+     "lvl": 9,
+     "text": "Snap Shot; gun training (pistol)"
+    },
+    {
+     "lvl": 11,
+     "text": "Signature Deed (focused aim); clipping shot"
+    },
+    {
+     "lvl": 12,
+     "text": "(B) Clustered Shots"
+    },
+    {
+     "lvl": 13,
+     "text": "Improved Critical (pistol)"
+    },
+    {
+     "lvl": 15,
+     "text": "Impressive Grit (dead shot); evasive"
+    },
+    {
+     "lvl": 16,
+     "text": "(B) Critical Focus"
+    },
+    {
+     "lvl": 17,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 19,
+     "text": "Extra Grit"
+    },
+    {
+     "lvl": 20,
+     "text": "(B) Improved Snap Shot; capstone"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "grit and damage"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack and AC"
+    },
+    {
+     "item": "+1 Reliable pistol",
+     "why": "fewer misfires"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Gunman's Duster",
+     "why": "more grit"
+    }
+   ],
+   "weak_points": [
+    "No nimble: lucky boosts Will instead, so your AC is lower than other gunslingers'.",
+    "Two key scores leave Con and Wis thin: Perception and Will (lucky helps) suffer.",
+    "Focused aim needs a swift action and grit until 11th."
+   ],
+   "eitr": "Rapid Reload has no firearm version under EitR: agree it takes the firearms group (Ask Your GM #11), or reload as a move action with cartridges until lightning reload at 11th. Deadly Aim is removed (Risky Strike is free).",
+   "ask_your_gm": [
+    11
+   ],
+   "page": 33,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "name": "The Trick Shot",
+   "rating": 4,
+   "pitch": "No archetype, a big grit pool and every deed: targeting knocks foes prone, disarms casters and confuses brutes, startling shot sets up the rogue, and menacing shot frightens a room. Two Extra Grit feats and Signature Deed keep the grit flowing.",
+   "online": "7th (targeting); strong at 11th (Signature Deed) and 15th (Impressive Grit, menacing shot, evasive).",
+   "round": "Round 1: act first. Round 2+: targeting (arms on a caster or a two-handed fighter, legs on a charger, wings on a flier), or a full attack when the foe is ordinary. Startling shot costs no grit: use it to hand an ally a flat-footed target.",
+   "tags": [
+    "pistol",
+    "control"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Half-Elf (+2 Dex, +1/4 grit) or Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 19 (17 + 2), Con 14, Int 10, Wis 16, Cha 9. Increases to Dex and Wis."
+    },
+    {
+     "what": "Archetype",
+     "text": "None: you keep every deed. Thronewarden adds surprise-round control."
+    },
+    {
+     "what": "Gun",
+     "text": "Pistol, then a Double-barreled pistol or Revolver."
+    },
+    {
+     "what": "Feats",
+     "text": "Rapid Reload, Point-Blank Shot, Precise Shot, Rapid Shot, two Extra Grit, Deadly Aim, Signature Deed, Impressive Grit."
+    },
+    {
+     "what": "Traits",
+     "text": "Reactionary and Armed Grit."
+    },
+    {
+     "what": "At the Gambit",
+     "text": "HOUSE RULE (R0002): human or half-elf grit favored class bonus. Grit matters more than damage here."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rapid Reload (pistol); deadeye, gunslinger's dodge, quick clear"
+    },
+    {
+     "lvl": 3,
+     "text": "Point-Blank Shot; gunslinger initiative"
+    },
+    {
+     "lvl": 4,
+     "text": "(B) Precise Shot"
+    },
+    {
+     "lvl": 5,
+     "text": "Rapid Shot; gun training (pistol)"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Grit; targeting, startling shot"
+    },
+    {
+     "lvl": 8,
+     "text": "(B) Deadly Aim"
+    },
+    {
+     "lvl": 9,
+     "text": "Extra Grit"
+    },
+    {
+     "lvl": 11,
+     "text": "Signature Deed (targeting); lightning reload"
+    },
+    {
+     "lvl": 12,
+     "text": "(B) Weapon Focus (pistol)"
+    },
+    {
+     "lvl": 13,
+     "text": "Snap Shot"
+    },
+    {
+     "lvl": 15,
+     "text": "Impressive Grit (targeting); menacing shot, evasive"
+    },
+    {
+     "lvl": 16,
+     "text": "(B) Clustered Shots"
+    },
+    {
+     "lvl": 17,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Critical (pistol); stunning shot"
+    },
+    {
+     "lvl": 20,
+     "text": "(B) Critical Focus; true grit (targeting, menacing shot)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "grit and deed DCs"
+    },
+    {
+     "item": "Ring of Grit Mastery",
+     "why": "stored grit"
+    },
+    {
+     "item": "+1 Reliable pistol",
+     "why": "fewer misfires"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack and AC"
+    }
+   ],
+   "weak_points": [
+    "Less damage than the archetype paths.",
+    "Targeting fails against creatures immune to sneak attacks (and legs against four-legged or trip-immune ones).",
+    "Menacing shot's burst doesn't spare allies."
+   ],
+   "eitr": "Rapid Reload has no firearm version under EitR: agree it takes the firearms group (Ask Your GM #11), or reload as a move action with cartridges until lightning reload at 11th. Deadly Aim is removed (Risky Strike is free).",
+   "ask_your_gm": [
+    11
+   ],
+   "page": 34,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "name": "The Two-Gun Kid",
+   "rating": 3,
+   "pitch": "A pistol in each hand and every extra attack you can get: Two-Weapon Fighting, Rapid Shot and iterative shots. It looks great and hits often, but reloading with both hands full is the problem to settle with your GM first.",
+   "online": "5th (gun training, Rapid Shot); strong at 9th (Improved Two-Weapon Fighting).",
+   "round": "Before the fight: load every barrel. Round 1: draw both guns with Quick Draw. Round 2+: full attack with both guns; reload as your GM rules. Double-barreled pistols give four shots before any reload; revolvers six each.",
+   "tags": [
+    "pistol",
+    "two-weapon"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 19 (17 + 2), Con 14, Int 12, Wis 14, Cha 10. Dex 15 for Two-Weapon Fighting is easy."
+    },
+    {
+     "what": "Archetype",
+     "text": "None, or Black Powder Vaulter for mobility."
+    },
+    {
+     "what": "Gun",
+     "text": "Two double-barreled pistols, or two revolvers (the cylinder turns itself, so no free hand is needed between shots)."
+    },
+    {
+     "what": "Feats",
+     "text": "Two-Weapon Fighting, Quick Draw, Rapid Reload, Rapid Shot, Improved Two-Weapon Fighting, Greater Two-Weapon Fighting."
+    },
+    {
+     "what": "Traits",
+     "text": "Reactionary and Just Like New."
+    },
+    {
+     "what": "At the Gambit",
+     "text": "HOUSE RULE (R0002): two revolvers cost 800 gp: twelve shots before reloading, which solves most of the reload question."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Two-Weapon Fighting, Point-Blank Shot (human)"
+    },
+    {
+     "lvl": 3,
+     "text": "Quick Draw; gunslinger initiative"
+    },
+    {
+     "lvl": 4,
+     "text": "(B) Rapid Reload (pistol)"
+    },
+    {
+     "lvl": 5,
+     "text": "Rapid Shot; gun training (pistol)"
+    },
+    {
+     "lvl": 7,
+     "text": "Precise Shot; targeting"
+    },
+    {
+     "lvl": 8,
+     "text": "(B) Deadly Aim"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Two-Weapon Fighting"
+    },
+    {
+     "lvl": 11,
+     "text": "Signature Deed (targeting); lightning reload"
+    },
+    {
+     "lvl": 12,
+     "text": "(B) Weapon Focus (pistol)"
+    },
+    {
+     "lvl": 13,
+     "text": "Snap Shot"
+    },
+    {
+     "lvl": 15,
+     "text": "Extra Grit; evasive"
+    },
+    {
+     "lvl": 16,
+     "text": "(B) Improved Critical (pistol)"
+    },
+    {
+     "lvl": 17,
+     "text": "Greater Two-Weapon Fighting"
+    },
+    {
+     "lvl": 19,
+     "text": "Clustered Shots"
+    },
+    {
+     "lvl": 20,
+     "text": "(B) Critical Focus"
+    }
+   ],
+   "items": [
+    {
+     "item": "Two +1 Reliable pistols",
+     "why": "twice the cost of one gun"
+    },
+    {
+     "item": "Beneficial Bandolier",
+     "why": "a swift-action reload"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "every shot"
+    },
+    {
+     "item": "Endless Bandolier",
+     "why": "spare loaded guns"
+    }
+   ],
+   "weak_points": [
+    "Loading needs a free hand (firearm rules), so a gun in each hand slows reloading (Ask Your GM #9).",
+    "Enchanting two guns costs twice as much.",
+    "The two-weapon penalties stack with Rapid Shot's -2."
+   ],
+   "eitr": "Rapid Reload has no firearm version under EitR: agree it takes the firearms group (Ask Your GM #11), or reload as a move action with cartridges until lightning reload at 11th. Improved Two-Weapon Fighting is merged into Greater Two-Weapon Fighting (BAB +6): both extra off-hand attacks at 9th, and the 17th-level feat is free for something else. Weapon Focus covers every firearm.",
+   "ask_your_gm": [
+    11,
+    9
+   ],
+   "page": 35,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "name": "The Buccaneer",
+   "rating": 3,
+   "pitch": "A rapier in one hand and a pistol in the other. The buccaneer's Sword and Pistol at 9th stops your shots provoking from foes your blade threatens, Fencing Grace adds Dex to the rapier's damage, and Charisma powers grit, jargon and a captain's curse.",
+   "online": "7th (Fencing Grace); strong at 9th (Sword and Pistol).",
+   "round": "Round 1: close in. Round 2+: full attack with rapier and pistol (Two-Weapon Fighting). Spend grit on pirate's jargon to confuse a foe, or targeting with the pistol. Drink for grog points before the fight.",
+   "tags": [
+    "melee",
+    "sword and pistol",
+    "face"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 12, Dex 18 (16 + 2), Con 14, Int 10, Wis 8, Cha 16."
+    },
+    {
+     "what": "Archetype",
+     "text": "Buccaneer: grit from Charisma, grog, an exotic pet with evasion, Sword and Pistol free at 9th. Gun training only at 13th."
+    },
+    {
+     "what": "Gun",
+     "text": "Pistol and a rapier."
+    },
+    {
+     "what": "Feats",
+     "text": "Weapon Finesse, Two-Weapon Fighting, Rapid Reload, Fencing Grace, Point-Blank Shot, Precise Shot, Extra Grit, Improved Two-Weapon Fighting."
+    },
+    {
+     "what": "Traits",
+     "text": "Reactionary and Black Powder Fortune."
+    },
+    {
+     "what": "At the Gambit",
+     "text": "HOUSE RULE (R0002): guns are cheap, but this path spends most of its money on the rapier anyway."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Finesse, Two-Weapon Fighting (human); Sea Legs (archetype); seadog's gait"
+    },
+    {
+     "lvl": 3,
+     "text": "Rapid Reload (pistol); pirate's jargon"
+    },
+    {
+     "lvl": 4,
+     "text": "(B) Point-Blank Shot"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Focus (rapier); exotic pet"
+    },
+    {
+     "lvl": 7,
+     "text": "Fencing Grace; rope swing"
+    },
+    {
+     "lvl": 8,
+     "text": "(B) Precise Shot"
+    },
+    {
+     "lvl": 9,
+     "text": "Extra Grit; Sword and Pistol (archetype)"
+    },
+    {
+     "lvl": 11,
+     "text": "Signature Deed (pirate's jargon); captain's curse"
+    },
+    {
+     "lvl": 12,
+     "text": "(B) Rapid Shot"
+    },
+    {
+     "lvl": 13,
+     "text": "Improved Two-Weapon Fighting; gun training (pistol)"
+    },
+    {
+     "lvl": 15,
+     "text": "Extra Grit; evasive"
+    },
+    {
+     "lvl": 16,
+     "text": "(B) Combat Reflexes"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Critical (rapier); raider's riposte"
+    },
+    {
+     "lvl": 19,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 20,
+     "text": "(B) Critical Focus"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 rapier and pistol",
+     "why": "both hands"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "grit and jargon DC"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "Will"
+    }
+   ],
+   "weak_points": [
+    "Little gun damage before 13th.",
+    "No nimble: grog gives AC only against attacks of opportunity.",
+    "Two weapons to enchant."
+   ],
+   "eitr": "Rapid Reload has no firearm version under EitR: agree it takes the firearms group (Ask Your GM #11), or reload as a move action with cartridges until lightning reload at 11th. Weapon Finesse is removed (finesse weapons always use Dex), which frees the 1st-level feat; Improved Two-Weapon Fighting merges into Greater Two-Weapon Fighting.",
+   "ask_your_gm": [
+    11
+   ],
+   "page": 36,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "name": "The Black Powder Vaulter",
+   "rating": 4,
+   "pitch": "Run, jump and shoot. Mobile reload, the shot-on-the-run deed at 3rd, and art of the gun at 7th: no attacks of opportunity for shooting or reloading, and you threaten with your gun. Keeps gun training and nimble.",
+   "online": "3rd (shot on the run while you have grit); strong at 7th (art of the gun) and 11th (two shots on the run).",
+   "round": "Round 1: daring vault (+20 ft.) to a good spot. Round 2+: full attack in melee range without provoking from 7th, or move-shoot-move with the deed (two shots at 11th). Pistol-whip foes that provoke.",
+   "tags": [
+    "pistol",
+    "mobile"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 19 (17 + 2), Con 14, Int 12, Wis 14, Cha 10."
+    },
+    {
+     "what": "Archetype",
+     "text": "Black Powder Vaulter; it combines with Mysterious Stranger for Charisma damage."
+    },
+    {
+     "what": "Gun",
+     "text": "Pistol or Revolver."
+    },
+    {
+     "what": "Feats",
+     "text": "Rapid Reload, Point-Blank Shot, Precise Shot, Rapid Shot, Deadly Aim, Extra Grit, Improved Initiative, Signature Deed."
+    },
+    {
+     "what": "Traits",
+     "text": "Reactionary and Reckless Contempt."
+    },
+    {
+     "what": "At the Gambit",
+     "text": "HOUSE RULE (R0002): a revolver keeps you shooting while you move. R0007's belt potion helps a path that lives in melee range."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rapid Reload (pistol), Point-Blank Shot (human); mobile reload, daring vault"
+    },
+    {
+     "lvl": 3,
+     "text": "Precise Shot; the shot-on-the-run deed"
+    },
+    {
+     "lvl": 4,
+     "text": "(B) Rapid Shot"
+    },
+    {
+     "lvl": 5,
+     "text": "Deadly Aim; gun training (pistol)"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Grit; art of the gun, targeting"
+    },
+    {
+     "lvl": 8,
+     "text": "(B) Weapon Focus (pistol)"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Initiative"
+    },
+    {
+     "lvl": 11,
+     "text": "Signature Deed (targeting); two shots on the run, lightning reload"
+    },
+    {
+     "lvl": 12,
+     "text": "(B) Clustered Shots"
+    },
+    {
+     "lvl": 13,
+     "text": "Improved Critical (pistol)"
+    },
+    {
+     "lvl": 15,
+     "text": "Extra Grit; evasive"
+    },
+    {
+     "lvl": 16,
+     "text": "(B) Critical Focus"
+    },
+    {
+     "lvl": 17,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 19,
+     "text": "Toughness; cheat death"
+    },
+    {
+     "lvl": 20,
+     "text": "(B) Combat Reflexes"
+    }
+   ],
+   "items": [
+    {
+     "item": "Boots of Speed",
+     "why": "more movement and a shot"
+    },
+    {
+     "item": "+1 Reliable pistol",
+     "why": "fewer misfires"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack and AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Before 7th, shooting in melee still provokes.",
+    "No deadeye: stay close.",
+    "Everything needs 1 grit in the pool."
+   ],
+   "eitr": "Rapid Reload has no firearm version under EitR: agree it takes the firearms group (Ask Your GM #11), or reload as a move action with cartridges until lightning reload at 11th. Deadly Aim is removed (Risky Strike is free).",
+   "ask_your_gm": [
+    11
+   ],
+   "page": 37,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "name": "The Scatter Gunner",
+   "rating": 3,
+   "pitch": "Cones of pellets that spare your friends. Careful shot lets you miss allies in the cone, scatter artist turns it into a line, and overload and satchel shot at 7th double the cone or lob an explosive shell that sets foes on fire.",
+   "online": "3rd (scatter artist); strong at 7th (overload, satchel shot).",
+   "round": "Round 1: position for a cone that catches several foes. Round 2+: scattering shots (one attack roll against each creature in the cone), overload for 1 grit when four or more foes are bunched. Dragon's breath cartridges for fire-weak foes.",
+   "tags": [
+    "blunderbuss",
+    "area"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Dwarf (Con and Wis; the misfire favored class bonus)."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 17, Con 16 (14 + 2), Int 12, Wis 16 (14 + 2), Cha 8 (10 – 2)."
+    },
+    {
+     "what": "Archetype",
+     "text": "Scatter Gunner."
+    },
+    {
+     "what": "Gun",
+     "text": "Blunderbuss, with a Dragon pistol backup; a Shotgun (30-ft. cone) where advanced firearms exist."
+    },
+    {
+     "what": "Feats",
+     "text": "Rapid Reload, Point-Blank Shot, Precise Shot, Rapid Shot, Extra Grit, Deadly Aim, Signature Deed."
+    },
+    {
+     "what": "Traits",
+     "text": "Hidden Gun City Engineer and Reactionary."
+    },
+    {
+     "what": "At the Gambit",
+     "text": "HOUSE RULE (R0002): the dwarf's misfire bonus is still the best for a misfire 1-2 gun; a shotgun at 500 gp."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rapid Reload (blunderbuss); careful shot"
+    },
+    {
+     "lvl": 3,
+     "text": "Point-Blank Shot; scatter artist"
+    },
+    {
+     "lvl": 4,
+     "text": "(B) Precise Shot"
+    },
+    {
+     "lvl": 5,
+     "text": "Rapid Shot; gun training (blunderbuss)"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Grit; overload, satchel shot"
+    },
+    {
+     "lvl": 8,
+     "text": "(B) Deadly Aim"
+    },
+    {
+     "lvl": 9,
+     "text": "Weapon Focus (blunderbuss)"
+    },
+    {
+     "lvl": 11,
+     "text": "Signature Deed (overload); lightning reload"
+    },
+    {
+     "lvl": 12,
+     "text": "(B) Improved Initiative"
+    },
+    {
+     "lvl": 13,
+     "text": "Clustered Shots"
+    },
+    {
+     "lvl": 15,
+     "text": "Extra Grit"
+    },
+    {
+     "lvl": 16,
+     "text": "(B) Snap Shot"
+    },
+    {
+     "lvl": 17,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 19,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 20,
+     "text": "(B) Critical Focus"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 Reliable blunderbuss",
+     "why": "misfire 1-2 becomes 1"
+    },
+    {
+     "item": "Sonic Boom",
+     "why": "more area damage"
+    },
+    {
+     "item": "Dragon's breath cartridges",
+     "why": "fire cones"
+    },
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "grit and careful shot"
+    }
+   ],
+   "weak_points": [
+    "x2 critical: little grit back from criticals.",
+    "Low single-target damage against a boss.",
+    "Short range: 15-ft. cones put you up front."
+   ],
+   "eitr": "Rapid Reload has no firearm version under EitR: agree it takes the firearms group (Ask Your GM #11), or reload as a move action with cartridges until lightning reload at 11th. Deadly Aim is removed (Risky Strike is free).",
+   "ask_your_gm": [
+    11
+   ],
+   "page": 38,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "name": "The Siege Gunner",
+   "rating": 2,
+   "pitch": "Cannons and wide cones, run on Intelligence. Siege Engineer and Master Siege Engineer come free, targeted blast adds your level to one creature in an area attack, and scattershot widens every cone.",
+   "online": "4th (Siege Engineer); strong where your party has a cannon or a ship.",
+   "round": "With a siege engine: lead the crew, aim with move actions from 8th, and fire. Without one: blunderbuss cones widened by scattershot, with targeted blast on the most dangerous foe.",
+   "tags": [
+    "siege",
+    "area",
+    "campaign"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 12, Dex 16, Con 14, Int 18 (16 + 2), Wis 12, Cha 7."
+    },
+    {
+     "what": "Archetype",
+     "text": "Siege Gunner (Ask Your GM #12: siege engines must exist in your campaign)."
+    },
+    {
+     "what": "Gun",
+     "text": "Blunderbuss, and the party's cannon."
+    },
+    {
+     "what": "Feats",
+     "text": "Rapid Reload, Point-Blank Shot, Precise Shot, Rapid Shot, Extra Grit, Siege Gunner, Cannon Master."
+    },
+    {
+     "what": "Traits",
+     "text": "Hidden Gun City Engineer and Reactionary."
+    },
+    {
+     "what": "At the Gambit",
+     "text": "HOUSE RULE (R0002): firearm siege engines are not covered by the tenth price in the summary this tome uses (ASK YOUR GM)."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rapid Reload (blunderbuss), Point-Blank Shot (human); targeted blast"
+    },
+    {
+     "lvl": 3,
+     "text": "Precise Shot; scattershot"
+    },
+    {
+     "lvl": 4,
+     "text": "Siege Engineer (archetype)"
+    },
+    {
+     "lvl": 5,
+     "text": "Rapid Shot; gun training (blunderbuss)"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Grit; targeting"
+    },
+    {
+     "lvl": 8,
+     "text": "Master Siege Engineer (archetype)"
+    },
+    {
+     "lvl": 9,
+     "text": "Siege Gunner"
+    },
+    {
+     "lvl": 11,
+     "text": "Signature Deed (targeted blast)"
+    },
+    {
+     "lvl": 12,
+     "text": "(B) Deadly Aim"
+    },
+    {
+     "lvl": 13,
+     "text": "Cannon Master"
+    },
+    {
+     "lvl": 15,
+     "text": "Extra Grit"
+    },
+    {
+     "lvl": 16,
+     "text": "(B) Weapon Focus (blunderbuss)"
+    },
+    {
+     "lvl": 17,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 19,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 20,
+     "text": "(B) Improved Initiative"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of vast intelligence",
+     "why": "grit"
+    },
+    {
+     "item": "+1 Reliable blunderbuss",
+     "why": "misfires"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Without siege engines the archetype is a weaker scatter gunner.",
+    "No nimble and no gunslinger initiative.",
+    "Needs Knowledge (engineering) and Profession (siege engineer) ranks."
+   ],
+   "eitr": "Rapid Reload has no firearm version under EitR: agree it takes the firearms group (Ask Your GM #11), or reload as a move action with cartridges until lightning reload at 11th. Deadly Aim is removed (Risky Strike is free).",
+   "ask_your_gm": [
+    11,
+    12
+   ],
+   "page": 39,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "name": "The Firebrand",
+   "rating": 3,
+   "pitch": "Explosives instead of precision. A dragon pistol firing dragon's breath cartridges with your Charisma on the DC, alchemist bombs from 5th, and big boom at 7th: a 30-ft. cone of gun and bomb together.",
+   "online": "5th (bombs); strong at 7th (big boom).",
+   "round": "Round 1: dragon fire (swift, 1 grit) and a dragon's breath cone. Round 2+: bombs for single targets, big boom (2 grit and a bomb) for crowds.",
+   "tags": [
+    "dragon pistol",
+    "area",
+    "bombs"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 16, Con 14, Int 11, Wis 8, Cha 19 (17 + 2)."
+    },
+    {
+     "what": "Archetype",
+     "text": "Firebrand: grit and deed DCs from Charisma, bombs, scorched earth in place of the bonus feats."
+    },
+    {
+     "what": "Gun",
+     "text": "Dragon pistol with dragon's breath cartridges."
+    },
+    {
+     "what": "Feats",
+     "text": "Rapid Reload, Point-Blank Shot, Precise Shot, Extra Grit, Rapid Shot, Signature Deed."
+    },
+    {
+     "what": "Traits",
+     "text": "Reactionary and Black Powder Fortune."
+    },
+    {
+     "what": "At the Gambit",
+     "text": "HOUSE RULE (R0002): if ammunition is a tenth too, dragon's breath cartridges cost 4 gp and this path gets much cheaper to run."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rapid Reload (dragon pistol), Point-Blank Shot (human); dragon fire"
+    },
+    {
+     "lvl": 3,
+     "text": "Precise Shot; gunslinger initiative"
+    },
+    {
+     "lvl": 4,
+     "text": "scorched earth +1d6"
+    },
+    {
+     "lvl": 5,
+     "text": "Extra Grit; bombs"
+    },
+    {
+     "lvl": 7,
+     "text": "Rapid Shot; big boom"
+    },
+    {
+     "lvl": 8,
+     "text": "scorched earth +2d6"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Initiative"
+    },
+    {
+     "lvl": 11,
+     "text": "Signature Deed (big boom); lightning reload"
+    },
+    {
+     "lvl": 12,
+     "text": "scorched earth +3d6"
+    },
+    {
+     "lvl": 13,
+     "text": "Extra Grit"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; evasive"
+    },
+    {
+     "lvl": 17,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 19,
+     "text": "Lightning Reflexes"
+    },
+    {
+     "lvl": 20,
+     "text": "scorched earth +5d6"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "DCs and bombs"
+    },
+    {
+     "item": "+1 Reliable dragon pistol",
+     "why": "misfires"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Endless Bandolier",
+     "why": "cartridges"
+    }
+   ],
+   "weak_points": [
+    "No gun training: little single-target damage.",
+    "Dragon's breath cartridges are costly outside the Gambit.",
+    "Fire-immune foes shrug off most of your attacks."
+   ],
+   "eitr": "Rapid Reload has no firearm version under EitR: agree it takes the firearms group (Ask Your GM #11), or reload as a move action with cartridges until lightning reload at 11th.",
+   "ask_your_gm": [
+    11,
+    5
+   ],
+   "page": 40,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "name": "The Gun Tank",
+   "rating": 3,
+   "pitch": "Heavy armor and a musket. Armor training lets Dex through the plate, bullet deflection adds half your armor bonus as deflection against enemy guns, and gun tank's resolve turns aside criticals and sneak attacks.",
+   "online": "2nd (bullet deflection); strong at 15th (gun tank's resilience).",
+   "round": "Stand in front where the enemy gunslingers and archers aim. Full attack with the musket; targeting from 7th.",
+   "tags": [
+    "musket",
+    "armor",
+    "defense"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 15, Dex 18 (16 + 2), Con 14, Int 10, Wis 14, Cha 8."
+    },
+    {
+     "what": "Archetype",
+     "text": "Gun Tank: all armor and shields, armor training in place of the bonus feats."
+    },
+    {
+     "what": "Gun",
+     "text": "Musket or Rifle, in mithral full plate or a breastplate."
+    },
+    {
+     "what": "Feats",
+     "text": "Rapid Reload, Point-Blank Shot, Precise Shot, Rapid Shot, Deadly Aim, Extra Grit, Signature Deed."
+    },
+    {
+     "what": "Traits",
+     "text": "Reactionary and Armed Grit."
+    },
+    {
+     "what": "At the Gambit",
+     "text": "HOUSE RULE (R0002): a rifle at 500 gp reloads as a free action with Rapid Reload (FAQ), which solves the musket's slow reload."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rapid Reload (musket), Point-Blank Shot (human); gun tank's resolve"
+    },
+    {
+     "lvl": 3,
+     "text": "Precise Shot; gunslinger initiative"
+    },
+    {
+     "lvl": 4,
+     "text": "armor training 1"
+    },
+    {
+     "lvl": 5,
+     "text": "Rapid Shot; gun training (musket)"
+    },
+    {
+     "lvl": 7,
+     "text": "Deadly Aim; targeting"
+    },
+    {
+     "lvl": 9,
+     "text": "Extra Grit"
+    },
+    {
+     "lvl": 11,
+     "text": "Signature Deed (targeting); lightning reload"
+    },
+    {
+     "lvl": 13,
+     "text": "Weapon Focus (musket)"
+    },
+    {
+     "lvl": 15,
+     "text": "Clustered Shots; gun tank's resilience"
+    },
+    {
+     "lvl": 17,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Critical (musket); cheat death"
+    }
+   ],
+   "items": [
+    {
+     "item": "Mithral full plate",
+     "why": "armor training and bullet deflection"
+    },
+    {
+     "item": "+1 Reliable musket",
+     "why": "misfires"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack and AC"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "touch AC"
+    }
+   ],
+   "weak_points": [
+    "No bonus feats: five fewer feats than other gunslingers.",
+    "A musket reloads slowly until lightning reload at 11th (or a rifle).",
+    "Heavy armor slows you."
+   ],
+   "eitr": "Rapid Reload has no firearm version under EitR: agree it takes the firearms group (Ask Your GM #11), or reload as a move action with cartridges until lightning reload at 11th. Deadly Aim is removed (Risky Strike is free).",
+   "ask_your_gm": [
+    11
+   ],
+   "page": 41,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "name": "The Bolt Ace",
+   "rating": 3,
+   "pitch": "The gunslinger for a campaign without guns: crossbows, grit and deeds. Rapid Reload with a light crossbow is a free-action reload and a full attack like a bow, and crossbow training adds Dex to damage and raises the critical multiplier.",
+   "online": "1st (Rapid Reload, sharp shoot); strong at 5th (crossbow training) and 11th (inexplicable reload).",
+   "round": "Round 1: act first. Round 2+: full attack with Rapid Shot. Sharp shoot (1 grit) for a touch-AC shot against a heavily armored foe; targeting and dead shot work with crossbows.",
+   "tags": [
+    "crossbow",
+    "no guns"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 19 (17 + 2), Con 14, Int 12, Wis 14, Cha 10."
+    },
+    {
+     "what": "Archetype",
+     "text": "Bolt Ace."
+    },
+    {
+     "what": "Gun",
+     "text": "A masterwork light crossbow (free at 1st)."
+    },
+    {
+     "what": "Feats",
+     "text": "Rapid Reload, Point-Blank Shot, Precise Shot, Rapid Shot, Deadly Aim, Extra Grit, Improved Critical, Signature Deed, Snap Shot."
+    },
+    {
+     "what": "Traits",
+     "text": "Reactionary and Indomitable Faith."
+    },
+    {
+     "what": "At the Gambit",
+     "text": "HOUSE RULE (R0002): the bolt ace has no reason to exist at the Gambit, where guns are simple and cheap, except as a flavor choice. Under EitR it is the one path whose Rapid Reload is untouched."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rapid Reload (light crossbow), Point-Blank Shot (human); sharp shoot, vigilant loading"
+    },
+    {
+     "lvl": 3,
+     "text": "Precise Shot; shooter's resolve"
+    },
+    {
+     "lvl": 4,
+     "text": "(B) Rapid Shot"
+    },
+    {
+     "lvl": 5,
+     "text": "Deadly Aim; crossbow training (light crossbow)"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Grit; distracting shot, targeting"
+    },
+    {
+     "lvl": 8,
+     "text": "(B) Weapon Focus (light crossbow)"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (light crossbow)"
+    },
+    {
+     "lvl": 11,
+     "text": "Signature Deed (targeting); inexplicable reload"
+    },
+    {
+     "lvl": 12,
+     "text": "(B) Snap Shot"
+    },
+    {
+     "lvl": 13,
+     "text": "Clustered Shots"
+    },
+    {
+     "lvl": 15,
+     "text": "Extra Grit; pinning shot"
+    },
+    {
+     "lvl": 16,
+     "text": "(B) Critical Focus"
+    },
+    {
+     "lvl": 17,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 19,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 20,
+     "text": "(B) Improved Snap Shot"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 light crossbow",
+     "why": "then Seeking or Distance"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Normal AC, not touch AC, unless you pay 1 grit a shot.",
+    "Smaller dice than guns.",
+    "No misfires, but no gun deeds either."
+   ],
+   "eitr": "Rapid Reload (crossbows group) still works under EitR and no longer provokes. Deadly Aim is removed (Risky Strike is free, and crossbow shots are not touch attacks, so it applies in full).",
+   "ask_your_gm": [],
+   "page": 42,
+   "classes": [
+    [
+     "Gunslinger",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "name": "The Shieldmarshal",
+   "rating": 4,
+   "pitch": "Hidden Gun City's gun-law. Five gunslinger levels for gun training, then ten Shieldmarshal levels: legal judgments that add to hit or damage or grant DR and fast healing, initiative and surprise-round action, ranger quarry, and gunmarshal deeds that keep rising with your gunslinger levels.",
+   "online": "6th (legal judgment, eye for detail); strong at 13th (double jeopardy) and 14th (quarry).",
+   "round": "Round 1: danger sense gets you acting in the surprise round; pronounce legal judgment (destruction or justice) as a swift action. Round 2+: full attack; double jeopardy from 13th runs two judgments at once.",
+   "tags": [
+    "prestige",
+    "pistol",
+    "investigator"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 19 (17 + 2), Con 14, Int 12, Wis 14, Cha 10."
+    },
+    {
+     "what": "Archetype",
+     "text": "None (or Pistolero)."
+    },
+    {
+     "what": "Gun",
+     "text": "Pistol, later a Revolver."
+    },
+    {
+     "what": "Skills",
+     "text": "Diplomacy, Intimidate, Knowledge (local), Perception and Sense Motive 5 ranks each by 5th."
+    },
+    {
+     "what": "Feats",
+     "text": "Gunsmithing (free) and Quick Draw for entry; Rapid Reload, Point-Blank Shot, Precise Shot, Rapid Shot, Deadly Aim, Weapon Focus, Snap Shot."
+    },
+    {
+     "what": "Traits",
+     "text": "Reactionary and Black Powder Fortune."
+    },
+    {
+     "what": "At the Gambit",
+     "text": "HOUSE RULE (R0002): the Hidden Gun City ties are a campaign question (ASK YOUR GM)."
+    }
+   ],
+   "multiclass": "Gunslinger 5 / Shieldmarshal 10 / gunslinger 5.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rapid Reload (pistol), Point-Blank Shot (human)"
+    },
+    {
+     "lvl": 3,
+     "text": "Quick Draw; gunslinger initiative"
+    },
+    {
+     "lvl": 4,
+     "text": "(B) Precise Shot"
+    },
+    {
+     "lvl": 5,
+     "text": "Rapid Shot; gun training (pistol)"
+    },
+    {
+     "lvl": 6,
+     "text": "shieldmarshal 1: legal judgment, eye for detail"
+    },
+    {
+     "lvl": 7,
+     "text": "Deadly Aim; gunmarshal: deeds as a gunslinger of 6th"
+    },
+    {
+     "lvl": 9,
+     "text": "Weapon Focus (pistol)"
+    },
+    {
+     "lvl": 11,
+     "text": "Extra Grit; deeds as a gunslinger of 8th"
+    },
+    {
+     "lvl": 13,
+     "text": "Snap Shot; double jeopardy"
+    },
+    {
+     "lvl": 14,
+     "text": "quarry"
+    },
+    {
+     "lvl": 15,
+     "text": "Clustered Shots; high shieldmarshal, deeds as a gunslinger of 10th"
+    },
+    {
+     "lvl": 16,
+     "text": "gunslinger 6: nimble +2"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Critical (pistol); gunslinger 7"
+    },
+    {
+     "lvl": 18,
+     "text": "gunslinger 8: (B) Critical Focus"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will; gunslinger 9: a second gun training"
+    },
+    {
+     "lvl": 20,
+     "text": "gunslinger 10: deeds as a gunslinger of 15th"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 Reliable pistol",
+     "why": "misfires"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": "grit, Perception and Sense Motive"
+    },
+    {
+     "item": "Armor or a shield",
+     "why": "for the bulletproof judgment"
+    }
+   ],
+   "weak_points": [
+    "No capstone, no Signature Deed (gunslinger 11th), and only two gun trainings.",
+    "Five skills at 5 ranks squeeze your Int.",
+    "How gunmarshal stacks is Ask Your GM #16; this path reads it as gunslinger level plus half the shieldmarshal level."
+   ],
+   "eitr": "Rapid Reload has no firearm version under EitR: agree it takes the firearms group (Ask Your GM #11), or reload as a move action with cartridges until lightning reload at 11th. Deadly Aim is removed (Risky Strike is free).",
+   "ask_your_gm": [
+    11,
+    16
+   ],
+   "page": 43,
+   "classes": [
+    [
+     "Gunslinger",
+     10
+    ],
+    [
+     "Shieldmarshal",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "name": "The Black Powder Veteran",
+   "rating": 3,
+   "pitch": "A fighter dip for feats. Gunslinger 1 for grit and the gun, then four fighter levels: three bonus feats, armor training and Weapon Specialization in your pistol, which unlocks Point-Blank Master (no attacks of opportunity for shooting). Then back to gunslinger for good.",
+   "online": "5th (Weapon Specialization); strong at 7th (Point-Blank Master) and 9th (gun training).",
+   "round": "Round 1: act first. Round 2+: full attack in melee range without provoking (Point-Blank Master), with Weapon Specialization on every hit.",
+   "tags": [
+    "multiclass",
+    "pistol",
+    "dip"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 19 (17 + 2), Con 14, Int 12, Wis 14, Cha 10."
+    },
+    {
+     "what": "Archetype",
+     "text": "None (Pistolero works too, but its pistol training replaces the gun training this path waits for)."
+    },
+    {
+     "what": "Gun",
+     "text": "Pistol, later a Revolver."
+    },
+    {
+     "what": "Feats",
+     "text": "Rapid Reload, Point-Blank Shot, Precise Shot, Rapid Shot, Deadly Aim, Weapon Focus, Weapon Specialization, Point-Blank Master, Snap Shot, Signature Deed."
+    },
+    {
+     "what": "Traits",
+     "text": "Reactionary and Just Like New."
+    },
+    {
+     "what": "At the Gambit",
+     "text": "HOUSE RULE (R0002): a fighter is already proficient with guns, so this path is about feats, not proficiency."
+    }
+   ],
+   "multiclass": "Gunslinger 1 / Fighter 4 / gunslinger 15.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rapid Reload (pistol), Point-Blank Shot (human); deadeye, quick clear"
+    },
+    {
+     "lvl": 2,
+     "text": "fighter 1: (B) Precise Shot"
+    },
+    {
+     "lvl": 3,
+     "text": "Rapid Shot; fighter 2: (B) Deadly Aim"
+    },
+    {
+     "lvl": 4,
+     "text": "fighter 3: armor training"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Focus (pistol); fighter 4: (B) Weapon Specialization (pistol)"
+    },
+    {
+     "lvl": 6,
+     "text": "gunslinger 2: nimble"
+    },
+    {
+     "lvl": 7,
+     "text": "Point-Blank Master (pistol); gunslinger 3"
+    },
+    {
+     "lvl": 8,
+     "text": "gunslinger 4: (B) Snap Shot"
+    },
+    {
+     "lvl": 9,
+     "text": "Clustered Shots; gunslinger 5: gun training (pistol)"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (pistol); gunslinger 7: targeting"
+    },
+    {
+     "lvl": 12,
+     "text": "gunslinger 8: (B) Critical Focus"
+    },
+    {
+     "lvl": 13,
+     "text": "Extra Grit"
+    },
+    {
+     "lvl": 15,
+     "text": "Signature Deed (targeting); gunslinger 11"
+    },
+    {
+     "lvl": 16,
+     "text": "gunslinger 12: (B) Improved Snap Shot"
+    },
+    {
+     "lvl": 17,
+     "text": "Impressive Grit (targeting)"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will; gunslinger 15: evasive"
+    },
+    {
+     "lvl": 20,
+     "text": "gunslinger 16: (B) Combat Reflexes"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 Reliable pistol",
+     "why": "misfires"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "Will"
+    }
+   ],
+   "weak_points": [
+    "Deeds and gun training come four levels late, and there is no capstone.",
+    "Fighter levels add no grit or deeds.",
+    "Greater Weapon Specialization needs fighter 12th: out of reach."
+   ],
+   "eitr": "Rapid Reload has no firearm version under EitR: agree it takes the firearms group (Ask Your GM #11), or reload as a move action with cartridges until lightning reload at 11th. Weapon Focus and Specialization cover the firearms group; Point-Blank Master works with a ranged group. Deadly Aim is removed.",
+   "ask_your_gm": [
+    11
+   ],
+   "page": 44,
+   "classes": [
+    [
+     "Gunslinger",
+     16
+    ],
+    [
+     "Fighter",
+     4
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Hit points",
+   "text": "RAW hit points are rolled. The samples show the average rounded down (RAW) and the Gambit HOUSE RULE value (average rounded up after 1st). Confirm which your table uses.",
+   "entries": [],
+   "page": 51
+  },
+  {
+   "n": 2,
+   "title": "Crafting time and discounts",
+   "text": "The level-12 standard ignores crafting time. In a normal campaign crafting takes 1 day per 1,000 gp of price; agree how much downtime you get and whether crafted items cost half price.",
+   "entries": [],
+   "page": 51
+  },
+  {
+   "n": 3,
+   "title": "The general firearm rules",
+   "text": "The Firearms chapter follows the firearm rules of Ultimate Combat (page 135): early guns hit touch AC in their first range increment and advanced guns in their first five, early guns reach five increments and advanced guns ten, loading needs a free hand and provokes, and a broken early gun that misfires explodes (damage as if hit by the gun, DC 12 Reflex for half). Firearms are an optional part of the game, so confirm your table uses these rules as written before you plan around them.",
+   "entries": [
+    "Gunslinger"
+   ],
+   "page": 51
+  },
+  {
+   "n": 4,
+   "title": "How common are guns in your campaign",
+   "text": "Whether firearms exist, how rare they are, and whether advanced firearms (revolver, rifle, shotgun) can be bought is a campaign choice. The Gambit makes them simple weapons at a tenth of the cost (R0002); confirm that advanced firearms are on sale before you plan around a revolver.",
+   "entries": [],
+   "page": 51
+  },
+  {
+   "n": 5,
+   "title": "Gambit prices for ammunition and siege guns",
+   "text": "The Gambit house rule (R0002) makes firearms simple weapons at a tenth of the price. The summary this tome uses does not say whether the tenth also covers bullets, black powder, cartridges, masterwork upgrades and firearm siege engines. Ask before you budget.",
+   "entries": [
+    "The Firebrand"
+   ],
+   "page": 51
+  },
+  {
+   "n": 6,
+   "title": "Daring acts",
+   "text": "The class text gives an optional rule: the GM may restore 1 grit for a risky, dramatic daring act. Agree whether your table uses it.",
+   "entries": [
+    "Grit"
+   ],
+   "page": 51
+  },
+  {
+   "n": 7,
+   "title": "Deadly Aim and firearm touch attacks",
+   "text": "Deadly Aim says its damage does not apply to touch attacks, but the firearm rules (Ultimate Combat page 135) say a gun shot resolved against touch AC is not a touch attack for feats and abilities such as Deadly Aim, so Deadly Aim adds its damage. Most gunslinger builds lean on it; confirm your table reads it the same way.",
+   "entries": [
+    "Deadly Aim",
+    "The Pistolero"
+   ],
+   "page": 51
+  },
+  {
+   "n": 8,
+   "title": "How a gunslinger gains a dare",
+   "text": "The four dares in the reference files give their effects and say they work for gunslingers (grit) and swashbucklers (panache), but the text that says how a character gains one is not there. Agree with your GM how and when you can take a dare.",
+   "entries": [
+    "Frantically Nimble",
+    "Desperate Evasion",
+    "Out for Blood",
+    "Run Like Hell"
+   ],
+   "page": 51
+  },
+  {
+   "n": 9,
+   "title": "Reloading two guns, and stacked reload reductions",
+   "text": "The firearm rules say loading needs at least one free hand, so a gunslinger with a gun in each hand must free a hand to reload. Whether several one-step reductions (Rapid Reload, alchemical cartridges, Fast Musket) stack in the order this tome shows is not spelled out in the reference files. Agree both before you build a two-gun or musket-master path.",
+   "entries": [
+    "Two-Weapon Fighting",
+    "The Two-Gun Kid"
+   ],
+   "page": 51
+  },
+  {
+   "n": 10,
+   "title": "Simple-weapon firearms and \"Exotic Weapon Proficiency (firearms)\"",
+   "text": "Under the Gambit rule (R0002) firearms are simple weapons. Whether a character proficient with simple weapons meets a prerequisite that names Exotic Weapon Proficiency (firearms), such as Covering Fire, Protective Line or the Musketeer feats, is a ruling.",
+   "entries": [
+    "Musketeer's Dodge",
+    "Musketeer's Reposition",
+    "Covering Fire",
+    "Protective Line"
+   ],
+   "page": 51
+  },
+  {
+   "n": 11,
+   "title": "The Elephant in the Room and firearms",
+   "text": "EitR removes Exotic Weapon Proficiency and Deadly Aim and rewrites Rapid Reload for the crossbows and thrown groups only; its Risky Strike excludes touch attacks. Agree whether firearms get Rapid Reload and whether Risky Strike works on firearm shots before you use EitR.",
+   "entries": [
+    "The Pistolero",
+    "The Musket Master",
+    "The Mysterious Stranger",
+    "The Trick Shot",
+    "The Two-Gun Kid",
+    "The Buccaneer",
+    "The Black Powder Vaulter",
+    "The Scatter Gunner",
+    "The Siege Gunner",
+    "The Firebrand",
+    "The Gun Tank",
+    "The Shieldmarshal",
+    "The Black Powder Veteran"
+   ],
+   "page": 51
+  },
+  {
+   "n": 12,
+   "title": "Adventure Path, regional and technology archetypes",
+   "text": "Graveslinger (an Adventure Path), Gunner Squire, Thronewarden, Wyrm Sniper, Siege Gunner and Gun Scavenger are tied to a region, an order or special guns, and the Techslinger needs Technology Guide weapons. Ask whether they fit the campaign.",
+   "entries": [
+    "Thronewarden",
+    "Siege Gunner",
+    "Wyrm Sniper",
+    "Gunner Squire",
+    "Planar Rifter",
+    "Gun Scavenger",
+    "Graveslinger",
+    "Techslinger",
+    "The Siege Gunner"
+   ],
+   "page": 52
+  },
+  {
+   "n": 13,
+   "title": "Uncommon races",
+   "text": "Kasatha, grippli, ratfolk, fetchling, kitsune and other races printed outside the core books need GM approval at many tables.",
+   "entries": [
+    "Goblin",
+    "Kasatha",
+    "Kobold",
+    "Ratfolk",
+    "Tengu",
+    "Fetchling",
+    "Ifrit",
+    "Grippli",
+    "Kitsune",
+    "Catfolk"
+   ],
+   "page": 52
+  },
+  {
+   "n": 14,
+   "title": "Leadership",
+   "text": "Leadership (from The Boss capstone) is banned or limited at many tables. Ask first.",
+   "entries": [
+    "The Boss"
+   ],
+   "page": 52
+  },
+  {
+   "n": 15,
+   "title": "Unchained stamina",
+   "text": "Combat Stamina and its combat tricks (one of them speeds up reloading) are an optional Unchained system. The Gambit uses Unchained (R0004), but confirm that stamina is part of it.",
+   "entries": [
+    "Combat Stamina"
+   ],
+   "page": 52
+  },
+  {
+   "n": 16,
+   "title": "Organization prestige classes",
+   "text": "The Shieldmarshal serves the Grand Duchy of Hidden Gun City. Ask whether its legal judgment and Hidden Gun City ties fit your campaign.",
+   "entries": [
+    "Shieldmarshal",
+    "The Shieldmarshal"
+   ],
+   "page": 52
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 49,
+  "depends_page": 49,
+  "depends_on_eitr": {
+   "Deft Shootist": "Rating 5 under The Elephant in the Room: Dodge includes Mobility, so it needs one feat, not two. ask=11",
+   "Leaping Shot": "Rating 3 under The Elephant in the Room: Dodge includes Mobility. ask=11",
+   "Redirected Shot": "Rating 2 under The Elephant in the Room: Its prerequisite Deadly Aim is removed by EitR. ask=11",
+   "Rapid Reload": "Removed under The Elephant in the Room: Rewritten for the crossbow and thrown groups only, so as written firearms lose it. Most tables give it the firearms group. ask=11",
+   "Point-Blank Shot": "Rating 5 under The Elephant in the Room: Needs Precise Shot first.",
+   "Precise Shot": "Rating 5 under The Elephant in the Room: No prerequisite.",
+   "Rapid Shot": "Rating 5 under The Elephant in the Room: Needs Dex 13 and Precise Shot.",
+   "Deadly Aim": "Removed under The Elephant in the Room: Risky Strike is free, and also excludes touch attacks.",
+   "Weapon Focus": "Rating 4 under The Elephant in the Room: Covers the whole firearms group.",
+   "Improved Critical": "Rating 3 under The Elephant in the Room: Applies to the firearms group.",
+   "Improved Precise Shot": "Rating 3 under The Elephant in the Room: Needs Precise Shot only.",
+   "Far Shot": "Rating 2 under The Elephant in the Room: Needs Precise Shot.",
+   "Shot on the Run": "Rating 2 under The Elephant in the Room: Needs Dex 13, Dodge and Precise Shot.",
+   "Improved Two-Weapon Fighting": "Removed under The Elephant in the Room: Merged into Greater Two-Weapon Fighting (BAB +6).",
+   "Dodge": "Rating 4 under The Elephant in the Room: Includes Mobility.",
+   "Mobility": "Removed under The Elephant in the Room: Merged into Dodge."
+  },
+  "dependent_keys": [
+   "feat:Deft Shootist",
+   "feat:Leaping Shot",
+   "feat:Redirected Shot",
+   "feat:Rapid Reload",
+   "feat:Point-Blank Shot",
+   "feat:Precise Shot",
+   "feat:Rapid Shot",
+   "feat:Deadly Aim",
+   "feat:Weapon Focus",
+   "feat:Improved Critical",
+   "feat:Improved Precise Shot",
+   "feat:Far Shot",
+   "feat:Shot on the Run",
+   "feat:Improved Two-Weapon Fighting",
+   "feat:Dodge",
+   "feat:Mobility"
+  ],
+  "dependent": [
+   "feat:Deft Shootist",
+   "feat:Leaping Shot",
+   "feat:Redirected Shot",
+   "feat:Rapid Reload",
+   "feat:Point-Blank Shot",
+   "feat:Precise Shot",
+   "feat:Rapid Shot",
+   "feat:Deadly Aim",
+   "feat:Weapon Focus",
+   "feat:Improved Critical",
+   "feat:Improved Precise Shot",
+   "feat:Far Shot",
+   "feat:Shot on the Run",
+   "feat:Improved Two-Weapon Fighting",
+   "feat:Dodge",
+   "feat:Mobility",
+   "Build path: The Pistolero",
+   "Build path: The Musket Master",
+   "Build path: The Mysterious Stranger",
+   "Build path: The Trick Shot",
+   "Build path: The Two-Gun Kid",
+   "Build path: The Buccaneer",
+   "Build path: The Black Powder Vaulter",
+   "Build path: The Scatter Gunner",
+   "Build path: The Siege Gunner",
+   "Build path: The Firebrand",
+   "Build path: The Gun Tank",
+   "Build path: The Bolt Ace",
+   "Build path: The Shieldmarshal",
+   "Build path: The Black Powder Veteran"
+  ],
+  "not_dependent": [
+   "Class features and capstones",
+   "Grit, deeds and dares",
+   "Archetypes",
+   "Firearms and their rules",
+   "Races and traits",
+   "Prestige classes",
+   "Gear"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 49,
+  "depends_page": 49,
+  "depends_on_eitr": {
+   "Deft Shootist": "Rating 5 under The Elephant in the Room: Dodge includes Mobility, so it needs one feat, not two. ask=11",
+   "Leaping Shot": "Rating 3 under The Elephant in the Room: Dodge includes Mobility. ask=11",
+   "Redirected Shot": "Rating 2 under The Elephant in the Room: Its prerequisite Deadly Aim is removed by EitR. ask=11",
+   "Rapid Reload": "Removed under The Elephant in the Room: Rewritten for the crossbow and thrown groups only, so as written firearms lose it. Most tables give it the firearms group. ask=11",
+   "Point-Blank Shot": "Rating 5 under The Elephant in the Room: Needs Precise Shot first.",
+   "Precise Shot": "Rating 5 under The Elephant in the Room: No prerequisite.",
+   "Rapid Shot": "Rating 5 under The Elephant in the Room: Needs Dex 13 and Precise Shot.",
+   "Deadly Aim": "Removed under The Elephant in the Room: Risky Strike is free, and also excludes touch attacks.",
+   "Weapon Focus": "Rating 4 under The Elephant in the Room: Covers the whole firearms group.",
+   "Improved Critical": "Rating 3 under The Elephant in the Room: Applies to the firearms group.",
+   "Improved Precise Shot": "Rating 3 under The Elephant in the Room: Needs Precise Shot only.",
+   "Far Shot": "Rating 2 under The Elephant in the Room: Needs Precise Shot.",
+   "Shot on the Run": "Rating 2 under The Elephant in the Room: Needs Dex 13, Dodge and Precise Shot.",
+   "Improved Two-Weapon Fighting": "Removed under The Elephant in the Room: Merged into Greater Two-Weapon Fighting (BAB +6).",
+   "Dodge": "Rating 4 under The Elephant in the Room: Includes Mobility.",
+   "Mobility": "Removed under The Elephant in the Room: Merged into Dodge."
+  },
+  "dependent_keys": [
+   "feat:Deft Shootist",
+   "feat:Leaping Shot",
+   "feat:Redirected Shot",
+   "feat:Rapid Reload",
+   "feat:Point-Blank Shot",
+   "feat:Precise Shot",
+   "feat:Rapid Shot",
+   "feat:Deadly Aim",
+   "feat:Weapon Focus",
+   "feat:Improved Critical",
+   "feat:Improved Precise Shot",
+   "feat:Far Shot",
+   "feat:Shot on the Run",
+   "feat:Improved Two-Weapon Fighting",
+   "feat:Dodge",
+   "feat:Mobility"
+  ],
+  "dependent": [
+   "feat:Deft Shootist",
+   "feat:Leaping Shot",
+   "feat:Redirected Shot",
+   "feat:Rapid Reload",
+   "feat:Point-Blank Shot",
+   "feat:Precise Shot",
+   "feat:Rapid Shot",
+   "feat:Deadly Aim",
+   "feat:Weapon Focus",
+   "feat:Improved Critical",
+   "feat:Improved Precise Shot",
+   "feat:Far Shot",
+   "feat:Shot on the Run",
+   "feat:Improved Two-Weapon Fighting",
+   "feat:Dodge",
+   "feat:Mobility",
+   "Build path: The Pistolero",
+   "Build path: The Musket Master",
+   "Build path: The Mysterious Stranger",
+   "Build path: The Trick Shot",
+   "Build path: The Two-Gun Kid",
+   "Build path: The Buccaneer",
+   "Build path: The Black Powder Vaulter",
+   "Build path: The Scatter Gunner",
+   "Build path: The Siege Gunner",
+   "Build path: The Firebrand",
+   "Build path: The Gun Tank",
+   "Build path: The Bolt Ace",
+   "Build path: The Shieldmarshal",
+   "Build path: The Black Powder Veteran"
+  ],
+  "not_dependent": [
+   "Class features and capstones",
+   "Grit, deeds and dares",
+   "Archetypes",
+   "Firearms and their rules",
+   "Races and traits",
+   "Prestige classes",
+   "Gear"
+  ]
+ },
+ "meta": {
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/gunslinger/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "MathFinder 1e Gunslinger Guide v1.1.pdf (v1.2 uses the Ultimate Combat firearm rules, now in the reference files: advanced guns hit touch AC in five increments, explosion damage, a free hand to load, and Deadly Aim works on gun shots)"
+ }
+}

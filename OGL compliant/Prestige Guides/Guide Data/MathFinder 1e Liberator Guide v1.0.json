@@ -1,0 +1,408 @@
+{
+ "guide": "MathFinder 1e Liberator Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Liberator Guide (MF1)",
+ "classes": [
+  "Liberator"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Steely Resolve": {
+   "rating": 4,
+   "note": "At 7th, a failed save against charm or compulsion can be retried 1 round later, once per effect.",
+   "page": 2,
+   "db": "Steely Resolve (Ex)",
+   "ref": "classes/prestige.md:4560-4628",
+   "source": "Second Darkness Player's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Liberator"
+  },
+  "feature:To the Rescue": {
+   "rating": 3,
+   "note": "A standard action gives allies within 30 ft. +1 morale on attacks, +4 on Escape Artist and +4 against fear for 3 + Cha rounds.",
+   "page": 2,
+   "db": "To the Rescue (Su)",
+   "ref": "classes/prestige.md:4560-4628",
+   "source": "Second Darkness Player's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Liberator"
+  },
+  "feature:Slaver’s Ruin": {
+   "rating": 3,
+   "note": "At 5th, a foe engaged in slavery is flat-footed against your next attack (ASK YOUR GM #2).",
+   "page": 2,
+   "db": "Slaver’s Ruin (Ex)",
+   "ref": "classes/prestige.md:4560-4628",
+   "source": "Second Darkness Player's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Liberator"
+  },
+  "feature:Greater Sunder": {
+   "rating": 2,
+   "note": "At 6th, ignore half an object's hardness, and +2 morale on sunder attempts.",
+   "page": 2,
+   "db": "Greater Sunder (Ex)",
+   "ref": "classes/prestige.md:4560-4628",
+   "source": "Second Darkness Player's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Liberator"
+  },
+  "feature:Lockbreaker": {
+   "rating": 2,
+   "note": "At 2nd, + half class level on Open Lock, and on Escape Artist against bindings.",
+   "page": 2,
+   "db": "Lockbreaker (Ex)",
+   "ref": "classes/prestige.md:4560-4628",
+   "source": "Second Darkness Player's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Liberator"
+  },
+  "feature:Poison Resistance": {
+   "rating": 2,
+   "note": "+2 on saves against poison, +4 at 7th.",
+   "page": 2,
+   "db": "Poison Resistance (Ex)",
+   "ref": "classes/prestige.md:4560-4628",
+   "source": "Second Darkness Player's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Liberator"
+  },
+  "feature:Darkvision": {
+   "rating": 2,
+   "note": "At 8th, darkvision 60 ft., or +60 ft. if you have it.",
+   "page": 2,
+   "db": "Darkvision (Su)",
+   "ref": "classes/prestige.md:4560-4628",
+   "source": "Second Darkness Player's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Liberator"
+  },
+  "feature:Bonus Feat": {
+   "rating": 1,
+   "note": "At 3rd, Blind-Fight, Iron Will or Skill Focus (a class skill).",
+   "page": 2,
+   "db": "Bonus Feat",
+   "ref": "classes/prestige.md:4560-4628",
+   "source": "Second Darkness Player's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Liberator"
+  },
+  "feature:Silent Sunder": {
+   "rating": 1,
+   "note": "At 3rd, sunder and break objects no louder than talking.",
+   "page": 2,
+   "db": "Silent Sunder (Ex)",
+   "ref": "classes/prestige.md:4560-4628",
+   "source": "Second Darkness Player's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Liberator"
+  },
+  "feature:Quick Pick": {
+   "rating": 1,
+   "note": "At 9th, pick a lock as a move action.",
+   "page": 2,
+   "db": "Quick Pick (Ex)",
+   "ref": "classes/prestige.md:4560-4628",
+   "source": "Second Darkness Player's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Liberator"
+  },
+  "feeder:Fighter": {
+   "rating": 3,
+   "note": "Feats come easily and full BAB carries on; two skills are cross-class.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Brawler": {
+   "rating": 3,
+   "note": "Full BAB and Escape Artist fit; martial flexibility stalls.",
+   "page": 2,
+   "db": "Brawler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler"
+  },
+  "feeder:Rogue": {
+   "rating": 2,
+   "note": "Both skills fit, but entry waits until 8th and sneak attack stalls.",
+   "page": 2,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "feeder:Barbarian": {
+   "rating": 2,
+   "note": "Power Attack fits, but both skills are cross-class and rage powers stall.",
+   "page": 2,
+   "db": "Barbarian",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Barbarian"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Chainbreaker",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Liberator",
+     10
+    ]
+   ],
+   "summary": "A human two-handed fighter 6 who enters at 7th, takes all ten liberator levels, and finishes as a fighter."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Chainbreaker",
+   "rating": 2,
+   "pitch": "A human two-handed fighter 6 who enters at 7th, takes all ten liberator levels, and finishes as a fighter.",
+   "online": "Online at 7th (to the rescue); slaver's ruin at 11th; greater sunder at 12th; steely resolve at 13th; freedom of movement at 16th.",
+   "round": "Rally allies with to the rescue, then full attack with Power Attack; open on a slaver with slaver's ruin.",
+   "tags": [
+    "melee",
+    "two-handed"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 14, Int 12, Wis 12, Cha 13."
+    },
+    {
+     "what": "Classes",
+     "text": "Fighter 6, Liberator 10, fighter 4."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any nonlawful."
+    }
+   ],
+   "multiclass": "Fighter to 6, all ten liberator levels, then fighter.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Fighter 1: Power Attack, Furious Focus (human); Weapon Focus (greataxe) (bonus)."
+    },
+    {
+     "lvl": 2,
+     "text": "Fighter 2: Improved Sunder (bonus)."
+    },
+    {
+     "lvl": 3,
+     "text": "Fighter 3: Stealthy."
+    },
+    {
+     "lvl": 4,
+     "text": "Fighter 4: Weapon Specialization (greataxe) (bonus)."
+    },
+    {
+     "lvl": 5,
+     "text": "Fighter 5: Toughness."
+    },
+    {
+     "lvl": 6,
+     "text": "Fighter 6: Vital Strike (bonus). 6 ranks each in Escape Artist and Disable Device."
+    },
+    {
+     "lvl": 7,
+     "text": "Liberator 1: Iron Will. To the rescue, poison resistance."
+    },
+    {
+     "lvl": 8,
+     "text": "Liberator 2: lockbreaker."
+    },
+    {
+     "lvl": 9,
+     "text": "Liberator 3: Improved Critical (greataxe); Blind-Fight (bonus) from the bonus feat; silent sunder."
+    },
+    {
+     "lvl": 11,
+     "text": "Liberator 5: Improved Vital Strike. Slaver's ruin."
+    },
+    {
+     "lvl": 12,
+     "text": "Liberator 6: greater sunder."
+    },
+    {
+     "lvl": 13,
+     "text": "Liberator 7: Critical Focus. Steely resolve."
+    },
+    {
+     "lvl": 14,
+     "text": "Liberator 8: darkvision."
+    },
+    {
+     "lvl": 15,
+     "text": "Liberator 9: Staggering Critical. Quick pick."
+    },
+    {
+     "lvl": 16,
+     "text": "Liberator 10: freedom of movement."
+    },
+    {
+     "lvl": 17,
+     "text": "Fighter 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 18,
+     "text": "Fighter 8: Greater Weapon Focus (greataxe) (bonus)."
+    },
+    {
+     "lvl": 19,
+     "text": "Fighter 9: Great Fortitude."
+    },
+    {
+     "lvl": 20,
+     "text": "Fighter 10: Greater Vital Strike (bonus)."
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of giant strength",
+     "why": "Attack and damage."
+    },
+    {
+     "item": "+1 greataxe",
+     "why": "Sunder and big crits."
+    },
+    {
+     "item": "Masterwork thieves' tools",
+     "why": "Locks and bindings."
+    }
+   ],
+   "weak_points": [
+    "Fighter bonus feats and weapon training stall for ten levels.",
+    "Two key skills are cross-class for a fighter.",
+    "Sunder and lockpicking are niche in many campaigns."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike is a free option) and Improved Sunder merges into Powerful Maneuvers, so entry needs a ruling; Furious Focus also needs one, and Weapon Focus and Improved Critical cover all axes (ASK YOUR GM #3).",
+   "ask_your_gm": [
+    1,
+    2,
+    3
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Liberator",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Converting a 3.5-era class",
+   "text": "The class uses 3.5 skills (Open Lock, Gather Information, Hide, Search, Use Rope). Agree a conversion before play; this guide uses Disable Device for Open Lock, and the usual swaps are Diplomacy, Stealth and Perception for the others.",
+   "entries": [
+    "Chainbreaker"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "How often slaver's ruin works",
+   "text": "The text gives no daily limit or action for slaver's ruin. Agree with your GM how often it can be used and what counts as engaging in slavery.",
+   "entries": [
+    "Chainbreaker"
+   ],
+   "page": 4
+  },
+  {
+   "n": 3,
+   "title": "Entry under EitR",
+   "text": "With EitR on, agree that Risky Strike meets Power Attack, that Powerful Maneuvers meets Improved Sunder, and what Furious Focus keys off.",
+   "entries": [
+    "Chainbreaker"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Chainbreaker"
+  ],
+  "not_dependent": [
+   "Class features",
+   "The skill and base attack bonus requirements"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Chainbreaker"
+  ],
+  "not_dependent": [
+   "Class features",
+   "The skill and base attack bonus requirements"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 7,
+   "qualifies_at": 6,
+   "levels": 10,
+   "routes": {
+    "Fighter 6": 7,
+    "Brawler 6": 7,
+    "Rogue 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_liberator/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

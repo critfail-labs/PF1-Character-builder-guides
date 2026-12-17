@@ -1,0 +1,378 @@
+{
+ "guide": "MathFinder 1e Low Templar Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Low Templar Guide (MF1)",
+ "classes": [
+  "Low Templar"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Ruthless": {
+   "rating": 5,
+   "note": "At 6th, when a melee attack kills or drops a foe, make another attack with the same weapon as a swift action, at the same bonus, adding your character level to damage.",
+   "page": 2,
+   "db": "Ruthless (Ex)",
+   "ref": "classes/prestige.md:4878-4953",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Low%20Templar"
+  },
+  "feature:Dirty Fighting": {
+   "rating": 4,
+   "note": "At 2nd, +2 on combat maneuver checks, no penalty with improvised weapons, and a crit can trade extra damage for a d6 effect (staggered, nauseated, blinded and others).",
+   "page": 2,
+   "db": "Dirty Fighting (Ex)",
+   "ref": "classes/prestige.md:4878-4953",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Low%20Templar"
+  },
+  "feature:Crusader": {
+   "rating": 3,
+   "note": "+1 on weapon attacks, weapon damage and Will saves against chaotic evil outsiders; +2 at 4th, +3 at 7th, +4 at 10th.",
+   "page": 2,
+   "db": "Crusader (Ex)",
+   "ref": "classes/prestige.md:4878-4953",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Low%20Templar"
+  },
+  "feature:Sneak Attack": {
+   "rating": 3,
+   "note": "+1d6 at 3rd and +2d6 at 8th; stacks with other sneak attack.",
+   "page": 2,
+   "db": "Sneak Attack (Ex)",
+   "ref": "classes/prestige.md:4878-4953",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Low%20Templar"
+  },
+  "feature:Damnation/Redemption": {
+   "rating": 3,
+   "note": "At 10th, mask a second alignment trait, and a planar cohort of your actual alignment, as if from Leadership.",
+   "page": 2,
+   "db": "Damnation/Redemption (Su)",
+   "ref": "classes/prestige.md:4878-4953",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Low%20Templar"
+  },
+  "feature:Flag of Convenience": {
+   "rating": 2,
+   "note": "+2 on Bluff, Disguise and forgeries; no Leadership penalties for moving on or losing cohorts.",
+   "page": 2,
+   "db": "Flag of Convenience (Ex)",
+   "ref": "classes/prestige.md:4878-4953",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Low%20Templar"
+  },
+  "feature:Path of Darkness/Path of Light": {
+   "rating": 2,
+   "note": "At 5th, ignore one alignment trait for alignment-based effects, and +2 Diplomacy with lawful or good (or chaotic or evil) creatures.",
+   "page": 2,
+   "db": "Path of Darkness/Path of Light (Su)",
+   "ref": "classes/prestige.md:4878-4953",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Low%20Templar"
+  },
+  "feature:Parting Shot": {
+   "rating": 2,
+   "note": "At 9th, withdraw as a move action (moving only your speed).",
+   "page": 2,
+   "db": "Parting Shot (Ex)",
+   "ref": "classes/prestige.md:4878-4953",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Low%20Templar"
+  },
+  "feature:Live to Fight Another Day": {
+   "rating": 1,
+   "note": "At 5th by the table (6th in the text), withdraw as a standard action (moving only your speed).",
+   "page": 2,
+   "db": "Live to Fight Another Day (Ex)",
+   "ref": "classes/prestige.md:4878-4953",
+   "source": "Hidden Middle Sea World Guide, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Low%20Templar"
+  },
+  "feeder:Cavalier": {
+   "rating": 4,
+   "note": "Bluff and Ride fit and Mounted Combat suits a lancer; challenge and mount stall.",
+   "page": 2,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feeder:Fighter": {
+   "rating": 3,
+   "note": "Bonus feats and full BAB; Bluff is cross-class; weapon training stalls.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Rogue": {
+   "rating": 3,
+   "note": "Sneak attack stacks and Bluff fits; the low templar adds full BAB and armor.",
+   "page": 3,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "feeder:Paladin": {
+   "rating": 2,
+   "note": "Ride fits, but smite, spells and the code sit poorly with flag of convenience.",
+   "page": 3,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Hidden Demon Rift lancer",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Cavalier",
+     10
+    ],
+    [
+     "Low Templar",
+     10
+    ]
+   ],
+   "summary": "A human cavalier 5 with a lance who enters at 6th, takes all ten levels for ruthless and the crusader bonus, and finishes as a cavalier."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Hidden Demon Rift lancer",
+   "rating": 3,
+   "pitch": "A human cavalier 5 with a lance who enters at 6th, takes all ten levels for ruthless and the crusader bonus, and finishes as a cavalier.",
+   "online": "Online at 6th (crusader); dirty fighting at 7th; sneak attack at 8th; ruthless at 11th; planar cohort at 15th.",
+   "round": "Charge with Spirited Charge and the lance; when a foe drops, ruthless gives a swift-action follow-up; use dirty fighting crit effects on survivors.",
+   "tags": [
+    "melee",
+    "mounted"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 14, Int 10, Wis 12, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Cavalier 5, Low Templar 10, cavalier 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any."
+    }
+   ],
+   "multiclass": "Cavalier to 5, all ten low templar levels, then cavalier.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Cavalier 1: Mounted Combat, Power Attack (human); Precise Strike (bonus) from tactician."
+    },
+    {
+     "lvl": 3,
+     "text": "Cavalier 3: Weapon Focus (lance)."
+    },
+    {
+     "lvl": 5,
+     "text": "Cavalier 5: Ride-By Attack. 5 ranks each in Bluff and Ride, 2 in Knowledge (nobility)."
+    },
+    {
+     "lvl": 6,
+     "text": "Low Templar 1: crusader +1, flag of convenience."
+    },
+    {
+     "lvl": 7,
+     "text": "Low Templar 2: Spirited Charge. Dirty fighting."
+    },
+    {
+     "lvl": 8,
+     "text": "Low Templar 3: sneak attack 1d6."
+    },
+    {
+     "lvl": 9,
+     "text": "Low Templar 4: Improved Critical (lance). Crusader +2."
+    },
+    {
+     "lvl": 10,
+     "text": "Low Templar 5: path of light, live to fight another day."
+    },
+    {
+     "lvl": 11,
+     "text": "Low Templar 6: Toughness. Ruthless."
+    },
+    {
+     "lvl": 12,
+     "text": "Low Templar 7: crusader +3."
+    },
+    {
+     "lvl": 13,
+     "text": "Low Templar 8: Critical Focus. Sneak attack 2d6."
+    },
+    {
+     "lvl": 14,
+     "text": "Low Templar 9: parting shot."
+    },
+    {
+     "lvl": 15,
+     "text": "Low Templar 10: Staggering Critical. Crusader +4, redemption and a planar cohort."
+    },
+    {
+     "lvl": 16,
+     "text": "Cavalier 6: Dodge (bonus)."
+    },
+    {
+     "lvl": 17,
+     "text": "Cavalier 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 19,
+     "text": "Cavalier 9: Great Fortitude; Outflank (bonus) from greater tactician."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 lance",
+     "why": "Charges and crits."
+    },
+    {
+     "item": "Belt of giant strength",
+     "why": "Attack and damage."
+    },
+    {
+     "item": "Barding for your mount",
+     "why": "The mount's progress stalls; protect it."
+    }
+   ],
+   "weak_points": [
+    "Cavalier mount, challenge and order stall for ten levels.",
+    "Crusader only works against chaotic evil outsiders.",
+    "Few skill ranks for a class with many social features."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike is a free option), and Weapon Focus and Improved Critical cover a whole weapon group; take Iron Will at 1st instead.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Cavalier",
+     10
+    ],
+    [
+     "Low Templar",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "How many chaotic evil outsiders?",
+   "text": "Crusader only works against chaotic evil outsiders, and the class is built for the Hidden Demon Rift crusade. Agree with your GM how often the campaign will face demons.",
+   "entries": [
+    "Hidden Demon Rift lancer"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "The planar cohort",
+   "text": "At 10th you gain a planar cohort as if from Leadership. Agree with your GM which outsider, its level, and how it is run at the table.",
+   "entries": [
+    "Hidden Demon Rift lancer"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Hidden Demon Rift lancer"
+  ],
+  "not_dependent": [
+   "The skill requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Hidden Demon Rift lancer"
+  ],
+  "not_dependent": [
+   "The skill requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Cavalier 5": 6,
+    "Fighter 5": 6,
+    "Rogue 5": 6,
+    "Paladin 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_low_templar/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.1 (fourth rules pass: sample build names the tactician and greater tactician teamwork feats)"
+ }
+}

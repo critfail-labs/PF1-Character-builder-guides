@@ -1,0 +1,367 @@
+{
+ "guide": "MathFinder 1e Asavir Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Asavir Guide (MF1)",
+ "classes": [
+  "Asavir"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Equine Bond": {
+   "rating": 5,
+   "note": "A horse companion at your level + 2; levels stack with one other class that gives a horse (cavalier, druid, ranger), up to your character level. No armor check penalty on Ride, and the horse is combat trained.",
+   "page": 2,
+   "db": "Equine Bond (Ex)",
+   "ref": "classes/prestige.md:434-502",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Asavir"
+  },
+  "feature:Controlled Charge": {
+   "rating": 5,
+   "note": "At 4th, +4 on mounted charge attacks (not +2) and no AC penalty after a mounted charge.",
+   "page": 2,
+   "db": "Controlled Charge (Ex)",
+   "ref": "classes/prestige.md:434-502",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Asavir"
+  },
+  "feature:Thunderous Charge": {
+   "rating": 4,
+   "note": "From 2nd, level times a day: a charge (the mount moves only its speed) that knocks creatures near its end prone (Reflex DC 10 + level + mount's Str); 10 feet at 6th, 20 at 10th; you can exclude allies.",
+   "page": 2,
+   "db": "Thunderous Charge (Su)",
+   "ref": "classes/prestige.md:434-502",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Asavir"
+  },
+  "feature:All Eyes on Me": {
+   "rating": 4,
+   "note": "At 7th, 3/day swift action: foes within 30 feet that fail a Will save are flat-footed and -2 AC against your allies until your next turn.",
+   "page": 2,
+   "db": "All Eyes on Me (Su)",
+   "ref": "classes/prestige.md:434-502",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Asavir"
+  },
+  "feature:Janni's Blessing": {
+   "rating": 4,
+   "note": "At 10th, once a day each, you and your mount roll a d20 twice and take the better; both get +1 luck on saves.",
+   "page": 2,
+   "db": "Janni’s Blessing (Su)",
+   "ref": "classes/prestige.md:434-502",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Asavir"
+  },
+  "feature:Inspiring Leader": {
+   "rating": 3,
+   "note": "At 9th, 3/day move action: allies within 60 feet add your Cha bonus as morale to weapon attack and damage for a round.",
+   "page": 2,
+   "db": "Inspiring Leader (Su)",
+   "ref": "classes/prestige.md:434-502",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Asavir"
+  },
+  "feature:Trampling Gallop": {
+   "rating": 3,
+   "note": "At 6th, the mount can trample as a full-round action, with hoof damage plus 1-1/2 times its Str.",
+   "page": 2,
+   "db": "Trampling Gallop (Ex)",
+   "ref": "classes/prestige.md:434-502",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Asavir"
+  },
+  "feature:Aura of Courage": {
+   "rating": 3,
+   "note": "At 3rd, as a 3rd-level paladin's.",
+   "page": 2,
+   "db": "Aura of Courage (Su)",
+   "ref": "classes/prestige.md:434-502",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Asavir"
+  },
+  "feature:Camaraderie": {
+   "rating": 3,
+   "note": "Aid another gives allies within 30 feet +1 more (+2 at 5th, +3 at 9th); does not stack with other aid another boosts.",
+   "page": 2,
+   "db": "Camaraderie (Ex)",
+   "ref": "classes/prestige.md:434-502",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Asavir"
+  },
+  "feeder:Cavalier": {
+   "rating": 4,
+   "note": "A horse mount that stacks, tactician and the mounted feats; challenge and order abilities stall.",
+   "page": 2,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feeder:Fighter": {
+   "rating": 3,
+   "note": "Bonus feats for the mounted feat chain; equine bond supplies the horse.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Ranger": {
+   "rating": 3,
+   "note": "A horse companion that stacks; spells, favored enemy and favored terrain stall.",
+   "page": 2,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  },
+  "feeder:Samurai": {
+   "rating": 2,
+   "note": "Like the cavalier, but whether its mount stacks is a GM call.",
+   "page": 2,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai"
+  },
+  "feeder:Paladin": {
+   "rating": 2,
+   "note": "Full BAB and a mount, but whether the divine bond mount stacks is a GM call, and smite stalls.",
+   "page": 2,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Lancer of the dunes",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Cavalier",
+     10
+    ],
+    [
+     "Asavir",
+     10
+    ]
+   ],
+   "summary": "A human cavalier 5 who enters at 6th on a heavy horse, charges with a lance, and finishes as a cavalier."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Lancer of the dunes",
+   "rating": 4,
+   "pitch": "A human cavalier 5 who enters at 6th on a heavy horse, charges with a lance, and finishes as a cavalier.",
+   "online": "Online at 5th (Spirited Charge); enters at 6th; controlled charge at 9th; trampling gallop at 11th; all eyes on me at 12th.",
+   "round": "Charge with the lance for double or triple damage; use thunderous charge to knock the crowd prone; all eyes on me before allies attack.",
+   "tags": [
+    "mounted",
+    "melee"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 14, Int 10, Wis 12, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Cavalier 5, asavir 10, cavalier 5."
+    },
+    {
+     "what": "Gear",
+     "text": "Lance and longsword, heavy shield, full plate; barding for the horse."
+    }
+   ],
+   "multiclass": "Cavalier to 5, all ten asavir levels, then cavalier.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Cavalier 1: Mounted Combat, Weapon Focus (lance) (human), Precise Strike (bonus). Challenge, mount."
+    },
+    {
+     "lvl": 3,
+     "text": "Cavalier 3: Ride-By Attack."
+    },
+    {
+     "lvl": 5,
+     "text": "Cavalier 5: Spirited Charge. Five ranks each in Handle Animal and Ride."
+    },
+    {
+     "lvl": 6,
+     "text": "Asavir 1: camaraderie, equine bond."
+    },
+    {
+     "lvl": 7,
+     "text": "Asavir 2: Trample. Thunderous charge."
+    },
+    {
+     "lvl": 9,
+     "text": "Asavir 4: Improved Critical (lance). Controlled charge."
+    },
+    {
+     "lvl": 11,
+     "text": "Asavir 6: Iron Will. Trampling gallop."
+    },
+    {
+     "lvl": 13,
+     "text": "Asavir 8: Critical Focus."
+    },
+    {
+     "lvl": 15,
+     "text": "Asavir 10: Toughness. Janni's blessing."
+    },
+    {
+     "lvl": 16,
+     "text": "Cavalier 6: Staggering Critical (bonus)."
+    },
+    {
+     "lvl": 17,
+     "text": "Cavalier 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 19,
+     "text": "Cavalier 9: Great Fortitude."
+    }
+   ],
+   "items": [
+    {
+     "item": "Mithral barding",
+     "why": "Keeps the horse fast and armored."
+    },
+    {
+     "item": "Lance (keen later)",
+     "why": "Spirited Charge triples its damage on a charge."
+    },
+    {
+     "item": "Amulet of mighty fists for the horse",
+     "why": "Its hooves and trample hit harder."
+    }
+   ],
+   "weak_points": [
+    "Indoors and in dungeons the horse often cannot follow.",
+    "Cavalier challenge and order abilities stall for ten levels.",
+    "Most features need the horse alive and present."
+   ],
+   "eitr": "Nothing in the asavir's entry changes. Weapon Focus and Improved Critical cover the whole spears group; the horse picks feats from EitR's revised companion list.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Cavalier",
+     10
+    ],
+    [
+     "Asavir",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Which mounts stack with equine bond",
+   "text": "Equine bond stacks with \"a horse companion from another class that grants a similar ability (such as cavalier, druid, or ranger)\". Agree whether a samurai's or paladin's mount counts, and whether the +2 applies on top of stacked levels (the total can never exceed your character level).",
+   "entries": [
+    "Lancer of the dunes"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Room to ride",
+   "text": "Mounted builds lose most of their power where a horse cannot go. Ask how much of the campaign will be indoors or underground.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Lancer of the dunes"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Lancer of the dunes"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Cavalier 5": 6,
+    "Fighter 5": 6,
+    "Ranger 5": 6,
+    "Samurai 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_asavir/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: cavalier 6th-level bonus feat)"
+ }
+}

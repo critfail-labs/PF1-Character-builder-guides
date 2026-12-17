@@ -1,0 +1,336 @@
+{
+ "guide": "MathFinder 1e Mystic Theurge Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Mystic Theurge Guide (MF1)",
+ "classes": [
+  "Mystic Theurge"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Spells per Day": {
+   "rating": 5,
+   "note": "Every level adds +1 level of spellcasting to one arcane class and to one divine class you had before. This is the whole point of the class.",
+   "page": 2,
+   "db": "Spells per Day",
+   "ref": "classes/prestige.md:5546-5612",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mystic%20Theurge"
+  },
+  "feature:Combined Spells": {
+   "rating": 3,
+   "note": "Prepare or cast spells of one class in slots of the other, one level higher: 1st-level spells at 1st (in 2nd-level slots), rising to 5th-level spells at 9th. Not for a spell that is on both lists. With one prepared and one spontaneous class, the spontaneous slots can cast only prepared-class spells you prepared that day (official FAQ).",
+   "page": 2,
+   "db": "Combined Spells (Su)",
+   "ref": "classes/prestige.md:5546-5612",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mystic%20Theurge"
+  },
+  "feature:Spell Synthesis": {
+   "rating": 3,
+   "note": "At 10th, once a day, cast one spell from each class in one action (same casting time). Targets of both take -2 on saves against each; +2 on caster level checks against spell resistance.",
+   "page": 2,
+   "db": "Spell Synthesis (Su)",
+   "ref": "classes/prestige.md:5546-5612",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mystic%20Theurge"
+  },
+  "feeder:Wizard": {
+   "rating": 4,
+   "note": "Best arcane half: 2nd-level spells at 3rd, the biggest list, Int for skills.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "Best divine half: 2nd-level spells at 3rd, domains, medium armor, channel energy (which stops improving).",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Witch": {
+   "rating": 4,
+   "note": "Same timing as the wizard, with hexes (they stall); a witch/shaman pair lets you choose by spirit and patron.",
+   "page": 2,
+   "db": "Witch",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Witch"
+  },
+  "feeder:Druid": {
+   "rating": 3,
+   "note": "Same timing; wild shape and the companion stall at 3rd, but the list is strong.",
+   "page": 2,
+   "db": "Druid",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid"
+  },
+  "feeder:Shaman": {
+   "rating": 3,
+   "note": "Same timing; spirit magic and hexes stall.",
+   "page": 2,
+   "db": "Shaman",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shaman"
+  },
+  "feeder:Oracle": {
+   "rating": 3,
+   "note": "Spontaneous divine casting enters a level later; pairs with a sorcerer for a single casting score.",
+   "page": 2,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  },
+  "feeder:Sorcerer": {
+   "rating": 3,
+   "note": "A level later; a Cha caster pairs best with an oracle.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  },
+  "feeder:Arcanist": {
+   "rating": 2,
+   "note": "A level later than the wizard, and its exploits stall at 4th.",
+   "page": 2,
+   "db": "Arcanist",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Arcanist"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Wizard-cleric theurge",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     7
+    ],
+    [
+     "Cleric",
+     3
+    ],
+    [
+     "Mystic Theurge",
+     10
+    ]
+   ],
+   "summary": "A human wizard 3 / cleric 3 who enters at 7th, takes all ten levels, and finishes with 9th-level wizard spells and 7th-level cleric spells."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Wizard-cleric theurge",
+   "rating": 3,
+   "pitch": "A human wizard 3 / cleric 3 who enters at 7th, takes all ten levels, and finishes with 9th-level wizard spells and 7th-level cleric spells.",
+   "online": "Enters at 7th; comes online at 9th (3rd-level spells on both lists); spell synthesis at 16th.",
+   "round": "Round 1: a buff from whichever list suits (haste, prayer, then heroism or greater ones). Then control or summons, healing when needed. Use combined spells to spend leftover slots of either list on the spell you need.",
+   "tags": [
+    "buff",
+    "utility"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and +2 to Int."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 17 (15 + 2), Wis 16, Cha 10."
+    },
+    {
+     "what": "Classes",
+     "text": "Wizard 3, cleric 3, mystic theurge 10, wizard 4. Arcane caster level 17, divine 13, at 20th."
+    },
+    {
+     "what": "Wizard",
+     "text": "Conjuration (summons and walls) or a universalist."
+    },
+    {
+     "what": "Cleric",
+     "text": "Domains for utility or extra spells; your deity's domains, from the cleric guide."
+    }
+   ],
+   "multiclass": "Wizard 3, cleric 3, all ten mystic theurge levels, then wizard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Wizard 1: Scribe Scroll (bonus), Spell Focus (conjuration), Improved Initiative (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Wizard 3: Augment Summoning."
+    },
+    {
+     "lvl": 5,
+     "text": "Cleric 2: Extend Spell."
+    },
+    {
+     "lvl": 6,
+     "text": "Cleric 3: 2nd-level arcane spells and 2nd-level divine spells."
+    },
+    {
+     "lvl": 7,
+     "text": "Mystic theurge 1: Combat Casting. Combined spells (1st)."
+    },
+    {
+     "lvl": 9,
+     "text": "Mystic theurge 3: Spell Penetration."
+    },
+    {
+     "lvl": 11,
+     "text": "Mystic theurge 5: Quicken Spell."
+    },
+    {
+     "lvl": 13,
+     "text": "Mystic theurge 7: Greater Spell Penetration."
+    },
+    {
+     "lvl": 15,
+     "text": "Mystic theurge 9: Toughness. Combined spells (5th)."
+    },
+    {
+     "lvl": 16,
+     "text": "Mystic theurge 10: spell synthesis."
+    },
+    {
+     "lvl": 17,
+     "text": "Wizard 4: Iron Will."
+    },
+    {
+     "lvl": 18,
+     "text": "Wizard 5: Craft Wondrous Item (bonus) from wizard bonus feat."
+    },
+    {
+     "lvl": 19,
+     "text": "Wizard 6: Maximize Spell."
+    },
+    {
+     "lvl": 20,
+     "text": "Wizard 7: arcane caster level 17, divine caster level 13."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of mental prowess (Int and Wis)",
+     "why": "Raises both casting scores with one item."
+    },
+    {
+     "item": "Pearls of power",
+     "why": "More prepared spells from either list."
+    },
+    {
+     "item": "Metamagic rods (extend)",
+     "why": "Long-lasting buffs from both lists."
+    }
+   ],
+   "weak_points": [
+    "Low save DCs: two casting scores split your point buy.",
+    "Highest spell levels arrive late: at 12th you cast 5th-level spells on both lists, as a 9th-level caster.",
+    "Channel energy, domains and the wizard's school powers stop at 3rd level."
+   ],
+   "eitr": null,
+   "ask_your_gm": [],
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     7
+    ],
+    [
+     "Cleric",
+     3
+    ],
+    [
+     "Mystic Theurge",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Spellcasting, combined spells and spell synthesis",
+   "The sample build (its feats are not changed by EitR)"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Spellcasting, combined spells and spell synthesis",
+   "The sample build (its feats are not changed by EitR)"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 7,
+   "qualifies_at": 6,
+   "levels": 10,
+   "routes": {
+    "Wizard 3 / Cleric 3": 7,
+    "Witch 3 / Druid 3": 7,
+    "Wizard 3 / Oracle 4": 8,
+    "Sorcerer 4 / Oracle 4": 9
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_mystic_theurge/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.1 (fourth rules pass: sample build names the wizard 5 bonus feat)"
+ }
+}

@@ -1,0 +1,5 @@
+# Hand-written A to Z notes: "Name | note". They replace the Benefit-text note (the class tome line is still added).
+Sacred Geometry | Pick two metamagic feats. When you cast, roll Knowledge (engineering) ranks in d6 and, if the dice can make one of the prime constants for the spell's new level, add those metamagic effects with no higher slot. With enough ranks it works almost every time, which is why many GMs ban it: ask before you take it.
+Advanced Armor Training | One advanced armor training option (more AC, better saves in armor, faster movement in heavy armor and more). Take it more than once, at most once per 3 fighter levels.
+Impressive Grit | Use the dead shot, startling shot or targeting deed a number of times per day equal to your best mental modifier. Gunslingers ignore the weapon training prerequisite and pay 1 less grit for that deed.
+Country Born | Once per day, ignore an effect that would leave you fatigued or exhausted (the first one that day), and +1 on Will saves.

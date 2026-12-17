@@ -1,0 +1,378 @@
+{
+ "guide": "MathFinder 1e Dragon Disciple Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Dragon Disciple Guide (MF1)",
+ "classes": [
+  "Dragon Disciple"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Blood of Dragons": {
+   "rating": 5,
+   "note": "Add your dragon disciple level to your sorcerer level for bloodline powers (an official FAQ adds draconic bloodrager powers too). Without sorcerer levels, gain the draconic bloodline's powers at your dragon disciple level. Choose a dragon type at 1st (the same as your sorcerer's).",
+   "page": 2,
+   "db": "Blood of Dragons",
+   "ref": "classes/prestige.md:2504-2585",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Dragon%20Disciple"
+  },
+  "feature:Ability Boost": {
+   "rating": 4,
+   "note": "Str +2 at 2nd and 4th, Con +2 at 6th, Int +2 at 8th, gained as if through level advancement. The Con boost and d12 hit dice make a sorcerer much harder to kill.",
+   "page": 2,
+   "db": "Ability Boost (Ex)",
+   "ref": "classes/prestige.md:2504-2585",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Dragon%20Disciple"
+  },
+  "feature:Natural Armor Increase": {
+   "rating": 4,
+   "note": "+1 natural armor at 1st, 4th and 7th, stacking with the bloodline's dragon resistances.",
+   "page": 2,
+   "db": "Natural Armor Increase (Ex)",
+   "ref": "classes/prestige.md:2504-2585",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Dragon%20Disciple"
+  },
+  "feature:Wings": {
+   "rating": 4,
+   "note": "At 9th, the bloodline's wings early (fly 60 ft.); once your bloodline level grants wings, your fly speed becomes 90 ft.",
+   "page": 2,
+   "db": "Wings (Su)",
+   "ref": "classes/prestige.md:2504-2585",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Dragon%20Disciple"
+  },
+  "feature:Breath Weapon": {
+   "rating": 3,
+   "note": "At 3rd, the bloodline's breath weapon early (1d6 per sorcerer level, Reflex half); when the bloodline would grant it, one more use a day.",
+   "page": 2,
+   "db": "Breath Weapon (Su)",
+   "ref": "classes/prestige.md:2504-2585",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Dragon%20Disciple"
+  },
+  "feature:Dragon Form": {
+   "rating": 3,
+   "note": "At 7th, form of the dragon I once a day; at 10th, form of the dragon II twice a day, at your bloodline level.",
+   "page": 2,
+   "db": "Dragon Form (Sp)",
+   "ref": "classes/prestige.md:2504-2585",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Dragon%20Disciple"
+  },
+  "feature:Bloodline Feat": {
+   "rating": 3,
+   "note": "A bonus feat from the draconic bloodline list at 2nd, 5th and 8th: Blind-Fight, Great Fortitude, Improved Initiative, Power Attack, Quicken Spell, Skill Focus (Fly or Knowledge [arcana]), Toughness.",
+   "page": 2,
+   "db": "Bloodline Feat",
+   "ref": "classes/prestige.md:2504-2585",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Dragon%20Disciple"
+  },
+  "feature:Dragon Bite": {
+   "rating": 2,
+   "note": "At 2nd, when you grow claws you also gain a primary bite (1d6 plus 1-1/2 times Str); at 6th it adds 1d6 energy. Melee builds only.",
+   "page": 2,
+   "db": "Dragon Bite (Ex)",
+   "ref": "classes/prestige.md:2504-2585",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Dragon%20Disciple"
+  },
+  "feature:Blindsense": {
+   "rating": 2,
+   "note": "30 ft. at 5th, 60 ft. at 10th.",
+   "page": 2,
+   "db": "Blindsense (Ex)",
+   "ref": "classes/prestige.md:2504-2585",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Dragon%20Disciple"
+  },
+  "feeder:Sorcerer": {
+   "rating": 5,
+   "note": "Draconic bloodline only. Blood of dragons stacks your levels for bloodline powers, and you lose only three caster levels.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  },
+  "feeder:Bloodrager": {
+   "rating": 4,
+   "note": "Full BAB and rage. With the draconic bloodline, blood of dragons raises your bloodrager bloodline powers (official FAQ); the boosts, bite and natural armor suit melee.",
+   "page": 2,
+   "db": "Bloodrager",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bloodrager"
+  },
+  "feeder:Fighter": {
+   "rating": 3,
+   "note": "Four levels of feats and armor, then dragon disciple: a strong melee character with little casting.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Bard": {
+   "rating": 3,
+   "note": "Qualifies at 5th, but gives up inspire courage progress; the Str boosts matter less to a bard.",
+   "page": 3,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Skald": {
+   "rating": 3,
+   "note": "As the bard; raging song stalls.",
+   "page": 3,
+   "db": "Skald",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Skald"
+  },
+  "feeder:Summoner": {
+   "rating": 1,
+   "note": "Qualifies, but the eidolon stops improving.",
+   "page": 3,
+   "db": "Summoner",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Summoner"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Draconic sorcerer disciple",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Sorcerer",
+     10
+    ],
+    [
+     "Dragon Disciple",
+     10
+    ]
+   ],
+   "summary": "A human draconic sorcerer 5 who enters at 6th, becomes a d12 flying caster with a breath weapon, and finishes with 8th-level spells."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Draconic sorcerer disciple",
+   "rating": 4,
+   "pitch": "A human draconic sorcerer 5 who enters at 6th, becomes a d12 flying caster with a breath weapon, and finishes with 8th-level spells.",
+   "online": "Enters at 6th; breath weapon at 8th; wings at 14th; bloodline powers at your total sorcerer plus dragon disciple level throughout.",
+   "round": "Blast with spells of your dragon's energy type (bloodline arcana adds +1 per die), breathe when foes cluster, and fly above melee from 14th. You can now survive a round in melee if you must.",
+   "tags": [
+    "blast",
+    "tank"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and +2 Cha. Learn Draconic as a bonus language or with a Linguistics rank."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 12, Dex 14, Con 14, Int 12, Wis 11, Cha 18 (16 + 2)."
+    },
+    {
+     "what": "Classes",
+     "text": "Sorcerer 5, dragon disciple 10, sorcerer 5. Arcane caster level 17 at 20th."
+    },
+    {
+     "what": "Bloodline",
+     "text": "Draconic; a red or gold dragon (fire) for the most fire spells, or another type to suit your foes."
+    }
+   ],
+   "multiclass": "Sorcerer to 5, all ten dragon disciple levels, then sorcerer.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Sorcerer 1: Eschew Materials (bonus), Improved Initiative, Spell Focus (evocation) (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Sorcerer 3: Elemental Focus (fire)."
+    },
+    {
+     "lvl": 5,
+     "text": "Sorcerer 5: Toughness."
+    },
+    {
+     "lvl": 6,
+     "text": "Dragon disciple 1: natural armor +1."
+    },
+    {
+     "lvl": 7,
+     "text": "Dragon disciple 2: Quicken Spell (B), Spell Penetration. Str +2, bite."
+    },
+    {
+     "lvl": 8,
+     "text": "Dragon disciple 3: breath weapon."
+    },
+    {
+     "lvl": 9,
+     "text": "Dragon disciple 4: Greater Spell Focus (evocation)."
+    },
+    {
+     "lvl": 10,
+     "text": "Dragon disciple 5: Great Fortitude (B). Blindsense 30 ft."
+    },
+    {
+     "lvl": 11,
+     "text": "Dragon disciple 6: Greater Elemental Focus (fire). Con +2."
+    },
+    {
+     "lvl": 13,
+     "text": "Dragon disciple 8: Skill Focus (Fly) (B), Empower Spell. Int +2."
+    },
+    {
+     "lvl": 14,
+     "text": "Dragon disciple 9: wings."
+    },
+    {
+     "lvl": 15,
+     "text": "Dragon disciple 10: Maximize Spell. Dragon form twice a day."
+    },
+    {
+     "lvl": 17,
+     "text": "Sorcerer 7: Greater Spell Penetration, Skill Focus (Knowledge (arcana)) (B)."
+    },
+    {
+     "lvl": 19,
+     "text": "Sorcerer 9: Persistent Spell."
+    },
+    {
+     "lvl": 20,
+     "text": "Sorcerer 10: arcane caster level 17; 8th-level arcane spells. Bloodline powers at 20th: power of wyrms."
+    }
+   ],
+   "items": [
+    {
+     "item": "Cloak of resistance",
+     "why": "Your Will save is good, but Reflex lags."
+    },
+    {
+     "item": "Metamagic rod (quicken, lesser)",
+     "why": "More casts a round with your slots."
+    },
+    {
+     "item": "Amulet of natural armor",
+     "why": "Its enhancement bonus adds to the natural armor the class and bloodline give."
+    }
+   ],
+   "weak_points": [
+    "Three caster levels lost: 8th-level spells at 20th, not 9th.",
+    "The Int boost at 8th does little for a sorcerer.",
+    "Sorcerer bloodline feats come late (sorcerer 7 is your 17th level)."
+   ],
+   "eitr": "Under EitR, Power Attack is no longer on the draconic bloodline list (EitR's sorcerer errata swaps it for Powerful Maneuvers). This build does not take it.",
+   "ask_your_gm": [],
+   "page": 3,
+   "classes": [
+    [
+     "Sorcerer",
+     10
+    ],
+    [
+     "Dragon Disciple",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "EitR swaps on the dragon disciple bloodline feat list",
+   "text": "EitR's errata swaps removed feats on sorcerer bloodline lists. The dragon disciple uses the draconic bloodline's list; agree that the same swap (Power Attack becomes Powerful Maneuvers) applies to it.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Draconic sorcerer disciple"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Blood of dragons, ability boosts, natural armor, breath, wings and dragon form",
+   "Spellcasting"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Draconic sorcerer disciple"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Blood of dragons, ability boosts, natural armor, breath, wings and dragon form",
+   "Spellcasting"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Sorcerer 5": 6,
+    "Fighter 4 / Sorcerer 1": 6,
+    "Bloodrager 5": 6,
+    "Bard 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_dragon_disciple/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: a/an in the EitR chapter, skald on the mage hand list, footer label)"
+ }
+}

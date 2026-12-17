@@ -1,0 +1,337 @@
+{
+ "guide": "MathFinder 1e Hidden Sun Goddess Anchorite Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Hidden Sun Goddess Anchorite Guide (MF1)",
+ "classes": [
+  "Hidden Sun Goddess Anchorite"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Bask in Radiance": {
+   "rating": 5,
+   "note": "At 3rd, any number of allies within 30 ft share your solar invocation bonuses while it lasts.",
+   "page": 2,
+   "db": "Bask in Radiance (Su)",
+   "ref": "classes/prestige.md:1959-2030",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Sun%20Goddess%20Anchorite"
+  },
+  "feature:Solar Invocation": {
+   "rating": 4,
+   "note": "A standard action (move at 5th, swift at 10th) for 2 rounds per level + Cha a day: +1 attack and damage against evil (+2 at 5th, +3 at 9th) and +1 on spell and domain DCs against evil. Only in light outdoors, with a holy symbol or scimitar shown.",
+   "page": 2,
+   "db": "Solar Invocation (Su)",
+   "ref": "classes/prestige.md:1959-2030",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Sun%20Goddess%20Anchorite"
+  },
+  "feature:Credence": {
+   "rating": 4,
+   "note": "At 2nd and every 2 levels: focused class feature (your levels count for channel, domain, wild shape, companion, blessings, bane and others), solar defense (bonus to AC and Reflex), solar weapons (flaming), divine light (indoors), extra rounds, Dervish Dance or Sunlight Summons.",
+   "page": 2,
+   "db": "Credence",
+   "ref": "classes/prestige.md:1959-2030",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Sun%20Goddess%20Anchorite"
+  },
+  "feature:Sunbeam": {
+   "rating": 3,
+   "note": "At 7th, sunbeam once a day at your Hit Dice as caster level, twice at 10th.",
+   "page": 2,
+   "db": "Sunbeam (Sp)",
+   "ref": "classes/prestige.md:1959-2030",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Sun%20Goddess%20Anchorite"
+  },
+  "feature:Hidden Sun Goddess Invocation": {
+   "rating": 3,
+   "note": "At 10th, once a day, a minute of invocation anywhere, with every bonus 1 higher and no rounds spent.",
+   "page": 2,
+   "db": "Hidden Sun Goddess Invocation (Su)",
+   "ref": "classes/prestige.md:1959-2030",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Sun%20Goddess%20Anchorite"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "Enters at 6th; focused class feature keeps channel energy or domains at full strength.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Druid": {
+   "rating": 4,
+   "note": "Enters at 6th; companion and wild shape keep growing with two credences, and the companion shares the bonus.",
+   "page": 2,
+   "db": "Druid",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid"
+  },
+  "feeder:Warpriest": {
+   "rating": 4,
+   "note": "Enters at 6th; blessings and sacred weapon keep growing; fervor and bonus feats stall.",
+   "page": 2,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  },
+  "feeder:Inquisitor": {
+   "rating": 3,
+   "note": "Enters at 6th; bane keeps growing; judgments stall.",
+   "page": 2,
+   "db": "Inquisitor",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Inquisitor"
+  },
+  "feeder:Oracle": {
+   "rating": 2,
+   "note": "Enters at 6th; revelations and mystery stall.",
+   "page": 2,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Sunlit healer",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Hidden Sun Goddess Anchorite",
+     10
+    ]
+   ],
+   "summary": "A human cleric 5 who enters at 6th, lights up the whole party against evil, keeps channel energy at full strength, and finishes as a cleric."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Sunlit healer",
+   "rating": 4,
+   "pitch": "A human cleric 5 who enters at 6th, lights up the whole party against evil, keeps channel energy at full strength, and finishes as a cleric.",
+   "online": "Online at 6th (solar invocation); channel stays full at 7th; whole party at 8th; solar defense at 9th; sunbeam at 12th; swift invocation at 15th.",
+   "round": "Invoke the sun (a move action from 10th), then cast or channel; every ally within 30 ft hits evil foes harder.",
+   "tags": [
+    "support",
+    "casting"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 12, Dex 13, Con 14, Int 10, Wis 18 (16 + 2), Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Cleric 5, Hidden Sun Goddess Anchorite 10, cleric 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Neutral good; worships Hidden Sun Goddess."
+    }
+   ],
+   "multiclass": "Cleric to 5, all ten anchorite levels, then cleric.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Cleric 1: Selective Channeling, Improved Initiative (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Cleric 3: Extra Channel."
+    },
+    {
+     "lvl": 5,
+     "text": "Cleric 5: Quick Channel. 5 ranks of Knowledge (religion)."
+    },
+    {
+     "lvl": 6,
+     "text": "Hidden Sun Goddess Anchorite 1: solar invocation."
+    },
+    {
+     "lvl": 7,
+     "text": "Hidden Sun Goddess Anchorite 2: Toughness. Credence: focused class feature (channel energy)."
+    },
+    {
+     "lvl": 8,
+     "text": "Hidden Sun Goddess Anchorite 3: bask in radiance."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Sun Goddess Anchorite 4: Extend Spell. Credence: solar defense."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Sun Goddess Anchorite 6: Quicken Spell. Credence: focused class feature (domain)."
+    },
+    {
+     "lvl": 12,
+     "text": "Hidden Sun Goddess Anchorite 7: sunbeam."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Sun Goddess Anchorite 8: Improved Channel. Credence: extra invocations."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Sun Goddess Anchorite 10: Persistent Spell. Credence: solar defense (allies); Hidden Sun Goddess invocation."
+    },
+    {
+     "lvl": 17,
+     "text": "Cleric 7: Spell Penetration."
+    },
+    {
+     "lvl": 19,
+     "text": "Cleric 9: Greater Spell Penetration."
+    },
+    {
+     "lvl": 20,
+     "text": "Cleric 10: caster level 19; 9th-level divine spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of inspired wisdom",
+     "why": "Spells and DCs."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves while you keep the party lit."
+    },
+    {
+     "item": "Phylactery of positive channeling",
+     "why": "Stronger channel energy."
+    }
+   ],
+   "weak_points": [
+    "Only against evil foes, and only in light.",
+    "Invocation rounds are limited until extra invocations.",
+    "One caster level lost."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Hidden Sun Goddess Anchorite",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Where solar invocation works",
+   "text": "It works outdoors in dim, normal or bright light, with a holy symbol or any scimitar shown; divine light extends it indoors. Agree how often your campaign is outdoors or lit.",
+   "entries": [
+    "Sunlit healer"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Focused class feature",
+   "text": "Focused class feature adds your levels to \"one class of his choice\" for one listed feature. Agree which features count, such as channel energy from two classes.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Cleric 5": 6,
+    "Druid 5": 6,
+    "Warpriest 5": 6,
+    "Inquisitor 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_dawnflower_anchorite/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

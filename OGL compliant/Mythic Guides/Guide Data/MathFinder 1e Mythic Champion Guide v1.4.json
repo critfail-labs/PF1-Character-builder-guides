@@ -1,0 +1,4066 @@
+{
+ "guide": "MathFinder 1e Mythic Champion Guide v1.4.pdf",
+ "version": "1.4",
+ "title": "Mythic Champion Guide (MF1)",
+ "classes": [
+  "Champion"
+ ],
+ "covers": [
+  "The mythic rules for players",
+  "Building a mythic character, step by step",
+  "All 3 Champion's strike choices",
+  "All 59 champion path abilities",
+  "All 50 universal path abilities",
+  "Mythic feats for champions",
+  "Base classes for a champion",
+  "12 Build Paths by tier",
+  "The Elephant in the Room (THIRD-PARTY)",
+  "Gambit house rules"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "How to Use This Tome": 3,
+  "Mythic at a Glance": 4,
+  "The Mythic Rules for Players": 5,
+  "Building a Mythic Character": 8,
+  "The Champion Path": 9,
+  "Champion Path Abilities": 10,
+  "Universal Path Abilities": 13,
+  "Mythic Feats for a Champion": 16,
+  "Base Classes for a Champion": 20,
+  "Build Paths": 21,
+  "Official FAQs Every Mythic Champion Needs": 32,
+  "Traps and Common Misreadings": 33,
+  "Gambit House Rules for a Mythic Champion": 34,
+  "The Elephant in the Room": 35,
+  "Ask Your GM": 37,
+  "Sources and Method": 38,
+  "Index": 39
+ },
+ "ratings": {
+  "role:Full-attack damage dealer": {
+   "rating": 5,
+   "note": "Fleet Warrior and Precision fix the two problems of full attacks (standing still, and missing with iteratives). The default champion.",
+   "page": 4
+  },
+  "role:Archer": {
+   "rating": 5,
+   "note": "Distant Barrage ignores cover and concealment and bypasses all DR every round; Precision works on ranged iteratives too.",
+   "page": 4
+  },
+  "role:Crowd breaker": {
+   "rating": 4,
+   "note": "Sweeping Strike and Fistful of Daggers hit everything in reach or in a cone with one roll; Groundshaker knocks crowds prone.",
+   "page": 4
+  },
+  "role:Class-feature amplifier": {
+   "rating": 4,
+   "note": "Mythic Smite, Mythic Rage, Mythic Ki and Overcharged Blast turn a class feature into a mythic one.",
+   "page": 4
+  },
+  "role:Maneuver master": {
+   "rating": 3,
+   "note": "Maneuver Expert and the grapple abilities make maneuvers safe and devastating; strongest for grapplers.",
+   "page": 4
+  },
+  "role:Mounted charger": {
+   "rating": 3,
+   "note": "Fleet Charge, Mounted Maniac and Burst Through make the charge reliable; mounts are still awkward indoors.",
+   "page": 4
+  },
+  "role:Defender": {
+   "rating": 2,
+   "note": "The champion has few defensive abilities; take the guardian path, or Dual Path, for a tank.",
+   "page": 4
+  },
+  "call:Sudden Attack": {
+   "rating": 5,
+   "note": "One extra melee attack at your highest bonus; roll twice and take the better result. The most accurate extra attack in the game, every round you have power. Default for melee.",
+   "page": 9
+  },
+  "call:Distant Barrage": {
+   "rating": 5,
+   "note": "One extra ranged attack at your highest bonus that ignores cover and concealment (except total cover). Rated for archers, gunslingers and throwers; it makes the ranged champion as good as the melee one.",
+   "page": 9
+  },
+  "call:Fleet Charge": {
+   "rating": 4,
+   "note": "Move up to your speed, attacking (melee or ranged) once at your highest bonus at any point in the move. The move is a swift action, separate from your other actions, so many tables let you full attack after it: agree that with your GM. Best for skirmishers and mounted builds.",
+   "page": 9
+  },
+  "ability:Fleet Warrior": {
+   "rating": 5,
+   "note": "When you full attack, move up to your speed before or after the attacks (it provokes as normal). Solves the biggest problem of every melee build.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Fleet Warrior (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:763-769",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Precision": {
+   "rating": 5,
+   "note": "On a full attack, your extra attacks from high BAB get +5 (never above your BAB): +12/+12/+7 at BAB 12. Take it twice for +12/+12/+12 at BAB 12. Works with bows. Not for two-weapon or flurry extra attacks.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Precision (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:1005-1011",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion",
+   "req": "more than once"
+  },
+  "ability:Perfect Strike": {
+   "rating": 4,
+   "note": "Standard action, 1 use: one attack at full BAB that deals double damage, bypasses all DR and hardness, and adds 1 to the critical multiplier. With amazing initiative, two a turn. Damage not multiplied on a crit (such as Vital Strike dice) isn't doubled.",
+   "page": 10,
+   "min_level": 6,
+   "db": "Perfect Strike (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:995-1001",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Sweeping Strike": {
+   "rating": 4,
+   "note": "When you could full attack, make one attack at your highest bonus against every opponent within reach; roll damage once. No precision damage. Superb with reach and a larger size.",
+   "page": 10,
+   "min_level": 6,
+   "db": "Sweeping Strike (Su) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:1065-1071",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Critical Master": {
+   "rating": 4,
+   "note": "Every critical threat against a non-mythic creature is confirmed and deals maximum damage. Take it again to include mythic creatures. Best with a high threat range.",
+   "page": 10,
+   "min_level": 6,
+   "db": "Critical Master (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:663-669",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion",
+   "req": "twice"
+  },
+  "ability:Titan's Rage": {
+   "rating": 4,
+   "note": "Standard action (free if you have rage), 1 use: one size larger for tier rounds: +4 size bonus to Str and Con, -2 Dex, +2 natural armor, +5 reach, bigger weapon damage. Doesn't stack with other size changes.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Titan's Rage (Su) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:1105-1111",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Groundshaker": {
+   "rating": 4,
+   "note": "Standard action, 1 use: creatures within 5 ft. per tier save (Reflex, DC 10 + tier + Str) or fall prone and are staggered; non-mythic foes are staggered even if they save. You choose up to tier creatures it ignores.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Groundshaker (Su) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:773-779",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Maximized Critical": {
+   "rating": 3,
+   "note": "Your weapon's damage dice are maximized on every critical hit (other dice, such as sneak attack, are rolled).",
+   "page": 10,
+   "min_level": 3,
+   "db": "Maximized Critical (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:873-879",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Penetrating Damage": {
+   "rating": 3,
+   "note": "Each attack overcomes one DR type of your choice: chaotic, cold iron, evil, good, lawful, magic or silver. Less needed with Sudden Attack or a smite.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Penetrating Damage (Su) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:985-991",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Disabling Strike": {
+   "rating": 3,
+   "note": "After a critical hit on an adjacent creature, 1 use to mangle a limb: 1d4 Con damage and a disabled arm (drops what it holds) or leg (half speed). Non-mythic foes get no save.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Disabling Strike (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:703-709",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Ever Ready": {
+   "rating": 3,
+   "note": "Add your tier to attack and damage on attacks of opportunity, make them while flat-footed, and one more a round at tiers 3, 6 and 9. Strong for reach lockdown builds.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Ever Ready (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:733-739",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Impossible Speed": {
+   "rating": 3,
+   "note": "+30 ft. base land speed; 1 use adds 10 ft. per tier for an hour. Great with Fleet Warrior and charges.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Impossible Speed (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:783-789",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Elemental Fury": {
+   "rating": 3,
+   "note": "Move action, 1 use: for tier rounds, immune to one energy type (acid, cold, electricity or fire) and every attack deals +1d6 of it (3d6 on a critical).",
+   "page": 10,
+   "min_level": 3,
+   "db": "Elemental Fury (Su) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:713-719",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Destroyer": {
+   "rating": 3,
+   "note": "Your attacks ignore an object's hardness, even a wall of force. A clean answer to walls and barriers.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Destroyer (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:683-689",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Incredible Parry": {
+   "rating": 3,
+   "note": "You gain the duelist's parry, and 1 use adds your tier to the parry roll; with the duelist's own parry, block two attacks a round.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Incredible Parry (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:803-809",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:To the Death": {
+   "rating": 3,
+   "note": "Below 0 hit points you are staggered, not unconscious, losing 1 hit point a turn you take a standard action. With hard to kill you fight to negative double your Con.",
+   "page": 10,
+   "min_level": 3,
+   "db": "To the Death (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:1115-1121",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Clean Blade": {
+   "rating": 3,
+   "note": "After a critical hit, a free ranged touch attack against another foe within 30 ft.: sickened for tier rounds, blinded on a critical.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Clean Blade (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:643-649",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Mythic Weapon Training": {
+   "rating": 3,
+   "note": "Proficiency with one fighter weapon group, and feats such as Weapon Focus apply to the whole group; +tier CMD against disarm and sunder with it.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Mythic Weapon Training (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:965-971",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion",
+   "req": "more than once"
+  },
+  "ability:Burst Through": {
+   "rating": 3,
+   "note": "When charging, move through allies freely and overrun enemies in your path without provoking, to reach the target.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Burst Through (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:633-639",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Myth Slayer": {
+   "rating": 3,
+   "note": "Surge against a higher-tier creature adds the tier difference (and extra damage on attacks); two free surges a day against mythic creatures. Only if your power comes from a cyclops myth-speaker.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Myth Slayer (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:923-931",
+   "source": "Distant Shores",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion",
+   "ask_your_gm": [
+    4
+   ]
+  },
+  "ability:Blowback": {
+   "rating": 2,
+   "note": "Standard action, 1 use: one attack at full BAB that knocks the foe 10 ft. per tier away, with damage if it hits something.",
+   "page": 10,
+   "min_level": 1,
+   "db": "Blowback (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:623-629",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Punishing Blow": {
+   "rating": 2,
+   "note": "A foe you hit loses regeneration and fast healing for 1 round; on a critical, also its DR. Good against trolls and demons.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Punishing Blow (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:1015-1021",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Devastating Smash": {
+   "rating": 2,
+   "note": "Hardness or DR of constructs and objects is 10 lower and you add tier to damage against them; 1 use treats it as 0 and adds double tier.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Devastating Smash (Su) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:693-699",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Lesson Learned": {
+   "rating": 2,
+   "note": "After you fail a save against a supernatural or spell-like ability, +5 on later saves against that ability for tier minutes.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Lesson Learned (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:833-839",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Armor Master": {
+   "rating": 2,
+   "note": "Light armor and shields: no armor check penalty, no arcane spell failure, no maximum Dex. Take it again for medium armor, a third time for heavy.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Armor Master (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:603-609",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion",
+   "req": "up to three times"
+  },
+  "ability:Titan's Bane": {
+   "rating": 2,
+   "note": "Move through and share the space of creatures two or more sizes larger without provoking; you gain cover from them and they are flat-footed to you.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Titan's Bane (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:1095-1101",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Always Armed": {
+   "rating": 2,
+   "note": "No penalties with improvised weapons, and they crit at x3 but break. Only for an improvised-weapon build.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Always Armed (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:593-599",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Juggernaut": {
+   "rating": 2,
+   "note": "When charging, a free Strength check to break through a door or wall; 1 use adds +10.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Juggernaut (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:813-819",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Backlash": {
+   "rating": 1,
+   "note": "An adjacent foe that confirms a critical against you provokes an attack of opportunity.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Backlash (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:613-619",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Always a Chance": {
+   "rating": 1,
+   "note": "A natural 1 on an attack roll is not an automatic miss.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Always a Chance (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:583-589",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Fistful of Daggers": {
+   "rating": 4,
+   "note": "When you could full attack with thrown weapons, one attack roll against any number of creatures in a 30-ft. cone, throwing one weapon at each; roll damage once, no precision damage. Rated for throwers: their capstone.",
+   "page": 11,
+   "min_level": 6,
+   "db": "Fistful of Daggers (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:743-749",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Unstoppable Shot": {
+   "rating": 3,
+   "note": "Standard action: one ranged attack against every creature in a line out to your weapon's maximum range; 1 use lets the line bend twice.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Unstoppable Shot (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:1145-1151",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Sniper's Riposte": {
+   "rating": 3,
+   "note": "Your ranged attacks never provoke; 1 use (swift) removes the Stealth penalty for sniping for a round.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Sniper's Riposte (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:1045-1051",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Limitless Range": {
+   "rating": 2,
+   "note": "Your ranged weapons gain a much longer range increment and no maximum range; you can throw melee weapons (20-ft. increment).",
+   "page": 11,
+   "min_level": 1,
+   "db": "Limitless Range (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:843-849",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Mighty Hurler": {
+   "rating": 2,
+   "note": "Rock throwing and rock catching with any solid object (10 ft. per tier increment). Take up to three times.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Mighty Hurler (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:893-899",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion",
+   "req": "up to three times"
+  },
+  "ability:Overcharged Blast": {
+   "rating": 5,
+   "note": "Free action, 1 use: one more infusion on a kinetic blast beyond the normal limit, and 2 less burn. Rated for kineticists.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Overcharged Blast (Su) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:975-981",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Mythic Smite": {
+   "rating": 4,
+   "note": "Free action, 1 use: regain a use of smite evil, and that turn your attacks on evil creatures bypass all DR. Needs smite evil. Rated for paladins.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Mythic Smite (Su) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:955-961",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion",
+   "req": "needs smite evil"
+  },
+  "ability:Mythic Rage": {
+   "rating": 4,
+   "note": "Free action, 1 use: regain a quarter of your rage rounds (minimum 4), and that turn your raging attacks bypass all DR. Needs rage. Rated for barbarians.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Mythic Rage (Su) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:945-951",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion",
+   "req": "needs rage"
+  },
+  "ability:Mythic Ki": {
+   "rating": 4,
+   "note": "Free action, 1 use: regain 2 ki, and that turn your unarmed strikes and monk weapons bypass all DR. Needs a ki pool. Rated for monks.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Mythic Ki (Su) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:935-941",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion",
+   "req": "needs ki pool"
+  },
+  "ability:Kinetic Font": {
+   "rating": 4,
+   "note": "Swift action, 1 use: for half your tier rounds, each blast or utility talent costs 1 less burn. Rated for kineticists.",
+   "page": 11,
+   "min_level": 6,
+   "db": "Kinetic Font (Su) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:823-829",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Shatter Spells": {
+   "rating": 4,
+   "note": "1 use and a melee touch attack with an unarmed strike or natural weapon: targeted greater dispel magic at caster level double your tier, on a creature or an effect such as a wall of fire. Rated for monks, brawlers and natural attackers.",
+   "page": 11,
+   "min_level": 6,
+   "db": "Shatter Spells (Su) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:1035-1041",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Endless Hatred": {
+   "rating": 3,
+   "note": "Free action, 1 use: +2 to all favored enemy bonuses for a minute, and that turn your attacks on a favored enemy bypass all DR. Needs favored enemy; rated for rangers. Weaker than the smite and rage versions because it only works on your favored enemies.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Endless Hatred (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:723-729",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion",
+   "req": "needs favored enemy"
+  },
+  "ability:Unorthodox Infusion": {
+   "rating": 3,
+   "note": "Learn one infusion from outside your elements and apply it to any of your blasts. Rated for kineticists.",
+   "page": 11,
+   "min_level": 3,
+   "db": "Unorthodox Infusion (Su) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:1135-1141",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Flash of Rage": {
+   "rating": 2,
+   "note": "When you or an ally within 30 ft. is critically hit, rage as a free action next turn for tier rounds, with no fatigue. Gives a non-barbarian a rage.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Flash of Rage (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:753-759",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Crusader": {
+   "rating": 2,
+   "note": "Followers as if you had Leadership, adding your tier; followers within 100 ft. can surge once a day.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Crusader (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:673-679",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Maneuver Expert": {
+   "rating": 4,
+   "note": "Your combat maneuvers never provoke, and for 1 use you get the Improved and Greater feat benefits for that maneuver. Rated for maneuver builds.",
+   "page": 12,
+   "min_level": 3,
+   "db": "Maneuver Expert (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:853-859",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Uncanny Grapple": {
+   "rating": 3,
+   "note": "On a successful check to maintain a grapple, also throw (10 ft. per tier), crush (1d6 nonlethal per tier) or swing the foe as a weapon. Opens Master Grappler. Rated for grapplers.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Uncanny Grapple (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:1125-1131",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Master Grappler": {
+   "rating": 3,
+   "note": "Upgrades Uncanny Grapple: thrown foes damage what they hit and can be thrown into other creatures as a bull rush. Needs Uncanny Grapple.",
+   "page": 12,
+   "min_level": 3,
+   "db": "Master Grappler (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:863-869",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion",
+   "req": "needs Uncanny Grapple"
+  },
+  "ability:Meat Shield": {
+   "rating": 3,
+   "note": "While grappling, an immediate-action grapple check redirects an attack against you to your grappled foe. Rated for grapplers.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Meat Shield (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:883-889",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Mounted Maniac": {
+   "rating": 3,
+   "note": "Charging while mounted, demoralize every enemy within 30 ft. of the target (+tier on the check); 1 use makes them frightened. Rated for mounted builds.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Mounted Maniac (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:903-909",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Tear Apart": {
+   "rating": 2,
+   "note": "Standard-action sunder that cuts the foe's armor, natural armor or shield bonus by half your tier.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Tear Apart (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:1085-1091",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Sunder Storm": {
+   "rating": 2,
+   "note": "Full-round action, 1 use: sunder one item on every foe in reach, ignoring hardness; a destroyed item wounds its owner.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Sunder Storm (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:1055-1061",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Wall Smasher": {
+   "rating": 2,
+   "note": "After a bull rush, reposition or ki throw, slam the foe into a wall for unarmed strike damage to both.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Wall Smasher (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:1155-1161",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Aerial Assault": {
+   "rating": 2,
+   "note": "Charge at flying foes or over obstacles with a jump (+10 ft. per tier), adding falling damage to the hit; or grapple the foe and bring it down.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Aerial Assault (Su) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:573-579",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Climbing Master": {
+   "rating": 2,
+   "note": "Climb speed equal to your land speed and +8 on Climb; climb smooth surfaces.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Climbing Master (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:653-659",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Swimming Master": {
+   "rating": 2,
+   "note": "Swim speed equal to your land speed, +8 on Swim and long breath-holding.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Swimming Master (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:1075-1081",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Seven-League Leap": {
+   "rating": 2,
+   "note": "Add tier to jumps, which aren't limited by speed; 1 use after a minute's sprint for a huge travel leap.",
+   "page": 12,
+   "min_level": 6,
+   "db": "Seven-League Leap (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:1025-1031",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Imprinting Hand": {
+   "rating": 1,
+   "note": "Touch a foe to track it within a mile and learn its weaknesses.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Imprinting Hand (Su) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:793-799",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "ability:Mule's Strength": {
+   "rating": 1,
+   "note": "Count Strength as 5 higher for carrying capacity; take it more than once.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Mule's Strength (Ex) [Champion]",
+   "ref": "classes/mythic-path-abilities-archmage-guardian.md:913-919",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Champion"
+  },
+  "universal:Extra Mythic Power": {
+   "rating": 4,
+   "note": "+2 uses of mythic power a day. Up to three times. A champion spends power every round: the best universal pick.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Extra Mythic Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:187-193",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to three times"
+  },
+  "universal:Legendary Item": {
+   "rating": 4,
+   "note": "One non-consumable item becomes legendary and bonded to you: legendary surge, legendary power and up to 3 legendary abilities (no more than your tier). Again at tier 3 (6 abilities, minor artifact) and tier 6 (10, major artifact). Your weapon: legendary surge on attacks and maneuvers.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Legendary Item (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:229-235",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to three times"
+  },
+  "universal:Pure Destiny": {
+   "rating": 4,
+   "note": "Immune to non-mythic curses and compulsions. No more dominated fighters.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Pure Destiny (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:371-377",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Burn": {
+   "rating": 4,
+   "note": "Spend mythic power to reduce burn one for one, or take 1 burn in place of a use. Needs the burn class feature. Rated for kineticists.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Mythic Burn (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:261-267",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "kineticist"
+  },
+  "universal:Extra Mythic Feat": {
+   "rating": 3,
+   "note": "One more mythic feat. Up to half your tier times.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Extra Mythic Feat (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:177-183",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to half your tier"
+  },
+  "universal:Mythic Spellcasting": {
+   "rating": 3,
+   "note": "Learn mythic versions of spells you can cast: tier spells, plus one each new tier. Up to three times (tier more each time). Rated for casting champions (paladin, ranger, magus, warpriest).",
+   "page": 13,
+   "min_level": 1,
+   "db": "Mythic Spellcasting (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:311-317",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to three times"
+  },
+  "universal:Enhanced Ability": {
+   "rating": 3,
+   "note": "+2 to one ability score, permanently. Up to six times, a different score each time.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Enhanced Ability (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:167-173",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to six times"
+  },
+  "universal:Unchanging": {
+   "rating": 3,
+   "note": "Immune to non-mythic polymorph and petrification.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Unchanging (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:501-507",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Fearless": {
+   "rating": 3,
+   "note": "Immune to fear from non-mythic sources.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Fearless (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:207-213",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Sleepless": {
+   "rating": 3,
+   "note": "No need to sleep, immune to sleep effects, and you can regain rest-based abilities (spells included) with 1 hour of meditation a day.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Sleepless (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:425-431",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Presence": {
+   "rating": 3,
+   "note": "1 use: a 30-ft. frightful presence for a minute. Non-mythic foes that fail a Will save (DC 10 + tier + Cha) are panicked for a minute, and shaken if they succeed.",
+   "page": 13,
+   "min_level": 6,
+   "db": "Mythic Presence (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:291-297",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Sight": {
+   "rating": 3,
+   "note": "Blindsense 30 ft. Take it again to see through non-mythic illusions as with true seeing.",
+   "page": 13,
+   "min_level": 6,
+   "db": "Mythic Sight (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:301-307",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "twice"
+  },
+  "universal:Seal of the Star Tower": {
+   "rating": 3,
+   "note": "Standard action, 1 use: a melee touch that stops spells, spell-like and supernatural abilities for a round.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Seal of the Star Tower (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:401-409",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Star Tower"
+  },
+  "universal:Voice of the Spire": {
+   "rating": 3,
+   "note": "1 use: act in a surprise round you would miss; 2 uses for a full set of actions in it.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Voice of the Spire (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:511-519",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mordant Spire"
+  },
+  "universal:Spellscarred": {
+   "rating": 3,
+   "note": "Spell resistance 11 + level + tier against one spell, costing 1 use only if it stops the spell.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Spellscarred (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:435-443",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mana Well"
+  },
+  "universal:As Foretold": {
+   "rating": 3,
+   "note": "Full round, 2 uses: roll your surge die + 10 and use it for a later d20 roll within 10 minutes.",
+   "page": 13,
+   "min_level": 1,
+   "db": "As Foretold (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:19-27",
+   "source": "Distant Shores",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs a cyclops myth-speaker"
+  },
+  "universal:Pure Body": {
+   "rating": 2,
+   "note": "Immune to non-mythic diseases and poisons.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Pure Body (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:361-367",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Pure Senses": {
+   "rating": 2,
+   "note": "Immune to non-mythic blindness and deafness.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Pure Senses (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:381-387",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Farwalker": {
+   "rating": 2,
+   "note": "Plane shift once a day (caster level double your tier); taken twice, three times a day.",
+   "page": 13,
+   "min_level": 6,
+   "db": "Farwalker (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:197-203",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "twice"
+  },
+  "universal:Tongues": {
+   "rating": 2,
+   "note": "Speak and understand any language, as the spell.",
+   "page": 13,
+   "min_level": 6,
+   "db": "Tongues (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:469-475",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Pierce the Darkness": {
+   "rating": 2,
+   "note": "Darkvision 60 ft., or +60 ft. if you have it.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Pierce the Darkness (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:351-357",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Sustenance": {
+   "rating": 2,
+   "note": "No need to eat, drink or breathe; immune to inhaled poisons.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Mythic Sustenance (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:321-327",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Commune with Power": {
+   "rating": 2,
+   "note": "Once a day, a 1-hour ritual that acts as commune with the source of your power.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Commune with Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:63-69",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Ultimate Versatility": {
+   "rating": 2,
+   "note": "Once a day, change one class feature choice for tier minutes (the book swaps an arcane bond item for a familiar); half uses if limited.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Ultimate Versatility (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:491-497",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Beyond Morality": {
+   "rating": 2,
+   "note": "No alignment: join any class whatever its alignment rule, and alignment-based effects treat you as the most favorable alignment. Breaking a class code can still cost class features (GM).",
+   "page": 14,
+   "min_level": 3,
+   "db": "Beyond Morality (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:31-37",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Divine Source": {
+   "rating": 2,
+   "note": "Grant divine spells and two domains to followers, and cast one domain spell of each level up to your tier a day as a spell-like ability.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Divine Source (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:157-163",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Strength": {
+   "rating": 2,
+   "note": "Free action, 1 use: +20 on one Str check or Str-based skill check, or on Str for carrying capacity for tier hours.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Display of Strength (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:137-143",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Dexterity": {
+   "rating": 2,
+   "note": "Free action, 1 use: +20 on one Dex check or Dex-based skill check.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Display of Dexterity (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:117-123",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Constitution": {
+   "rating": 2,
+   "note": "Free action, 1 use: +20 on one Con check, or on Con against heat, cold, fatigue and exhaustion for tier hours.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Display of Constitution (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:107-113",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Charisma": {
+   "rating": 2,
+   "note": "Free action, 1 use: +20 on one Cha check or Cha-based skill check.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Display of Charisma (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:97-103",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Interplanar Prestige": {
+   "rating": 2,
+   "note": "Half tier on Diplomacy and Intimidate with aligned outsiders and on Leadership for an outsider cohort; from 7th level, 2 uses to cast lesser planar ally (more at higher level and tier).",
+   "page": 14,
+   "min_level": 3,
+   "db": "Interplanar Prestige (Ex, Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:217-225",
+   "source": "Cohorts and Companions",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Cohorts and Companions"
+  },
+  "universal:Returning Flasks": {
+   "rating": 2,
+   "note": "A thrown splash weapon that misses returns to you; 1 use picks the square a miss lands in.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Returning Flasks (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:391-397",
+   "source": "Alchemy Manual",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Alchemy Manual"
+  },
+  "universal:Splash Back": {
+   "rating": 2,
+   "note": "Splash damage hits creatures giving the target soft cover; 1 use on a splash weapon critical for a direct hit on a second creature.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Splash Back (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:447-453",
+   "source": "Alchemy Manual",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Alchemy Manual"
+  },
+  "universal:Borrow Mythic Power": {
+   "rating": 2,
+   "note": "Move action: your channeled spirit gains 1 influence and gives 2 uses for that spirit's path abilities.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Borrow Mythic Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:53-59",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "medium"
+  },
+  "universal:Defy Death": {
+   "rating": 2,
+   "note": "Immediate action, 1 use: +5 on one save against energy drain, death effects or permanent negative levels; more if taken again.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Defy Death (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:85-93",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Cenotaph"
+  },
+  "universal:Hidden Name 434 Physiology": {
+   "rating": 2,
+   "note": "A permanent alchemist mutation discovery (chameleon, preserve organs, tumor familiar or vestigial arm). Retakes cost mythic power.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Hidden Name 434 Physiology (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:7-15",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Doorway to the Red Star"
+  },
+  "universal:Touched by the Depths": {
+   "rating": 2,
+   "note": "Hold breath; 1 use for a swim speed, water breathing and underwater tremorsense.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Touched by the Depths (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:479-487",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mordant Spire"
+  },
+  "universal:Mortal Herald": {
+   "rating": 2,
+   "note": "Cast domain spells of your deity as spell-like abilities for 1 use; commune at 6th tier.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Mortal Herald (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:249-257",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs a Herald trial (Mythic Origins)"
+  },
+  "universal:Longevity": {
+   "rating": 1,
+   "note": "You no longer die of old age, and aging penalties to physical scores go away.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Longevity (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:239-245",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Craft": {
+   "rating": 1,
+   "note": "Double progress on Craft checks, masterwork for its cost alone, and + tier on checks to make magic items.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Mythic Craft (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:281-287",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Intelligence": {
+   "rating": 1,
+   "note": "Free action, 1 use: +20 on one Int check or Int-based skill check.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Display of Intelligence (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:127-133",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Wisdom": {
+   "rating": 1,
+   "note": "Free action, 1 use: +20 on one Wis check or Wis-based skill check.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Display of Wisdom (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:147-153",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Binding Ritual": {
+   "rating": 1,
+   "note": "Spellcasters add binding, dimensional anchor, the magic circles and the planar bindings to their spells known; anyone can spend 1 use for a magic circle in a calling diagram.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Binding Ritual (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:41-49",
+   "source": "Cohorts and Companions",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Cohorts and Companions"
+  },
+  "universal:Mythic Contact": {
+   "rating": 1,
+   "note": "Outside contact can call a far more powerful contact (legend lore answers) for 1 use, at a high price.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Mythic Contact (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:271-277",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "outside contact"
+  },
+  "universal:Occult Mastery": {
+   "rating": 1,
+   "note": "+ tier on occult skill unlocks and tier more uses a day; 1 use to use one you lack.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Occult Mastery (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:331-337",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Occult Adventures rules"
+  },
+  "universal:Phantom Possession": {
+   "rating": 1,
+   "note": "Full round, 1 use: your phantom controls your body while you project your spirit, incorporeal with fly 60 ft.",
+   "page": 15,
+   "min_level": 6,
+   "db": "Phantom Possession (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:341-347",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "spiritualist"
+  },
+  "universal:Dampen Magic": {
+   "rating": 1,
+   "note": "Swift action, 1 use: halve the remaining duration of a spell on you.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Dampen Magic (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:73-81",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mana Well"
+  },
+  "universal:Telepathic Mindlink": {
+   "rating": 1,
+   "note": "1 use: sending or telepathic bond; twice, a permanent bond.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Telepathic Mindlink (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:457-465",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Doorway to the Red Star"
+  },
+  "universal:Waters of Contemplation": {
+   "rating": 1,
+   "note": "Turn a potion into a cognatogen for yourself.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Waters of Contemplation (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:523-531",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Doorway to the Red Star"
+  },
+  "universal:Seat of Power": {
+   "rating": 1,
+   "note": "Divine Source tied to one holy site.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Seat of Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:413-421",
+   "source": "Distant Shores",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs a cyclops myth-speaker"
+  },
+  "mythic:Mythic Power Attack": {
+   "rating": 5,
+   "note": "Power Attack gives +3 damage per step instead of +2, that bonus is doubled on a critical hit before the multiplier, and 1 use removes the attack penalty for a minute. The best damage feat in the game.",
+   "page": 16,
+   "db": "Mythic Power Attack",
+   "ref": "feats/feats-p.md:2150-2162",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Power%20Attack",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Power Attack is removed. Risky Strike is free at BAB +1. If Risky Strike counts as Power Attack for this feat, it is just as strong (Ask Your GM #2).",
+    "page": 35
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Rapid Shot": {
+   "rating": 5,
+   "note": "Ignore Rapid Shot's -2 penalty, or make two extra attacks instead of one. Rated for archers.",
+   "page": 16,
+   "db": "Mythic Rapid Shot",
+   "ref": "feats/feats-r.md:441-453",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Rapid%20Shot"
+  },
+  "mythic:Mythic Weapon Finesse": {
+   "rating": 5,
+   "note": "Add Dex instead of Str to damage with finesse attacks, and a shield's armor check penalty doesn't apply. Makes a Dex warrior work. Rated for finesse builds.",
+   "page": 16,
+   "db": "Mythic Weapon Finesse",
+   "ref": "feats/feats-w.md:412-422",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Finesse",
+   "eitr": {
+    "rating": 5,
+    "removed": false,
+    "note": "Weapon Finesse is removed (finesse weapons always use Dex to hit). Agree that finesse users qualify (Ask Your GM #2).",
+    "page": 35
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Weapon Focus": {
+   "rating": 4,
+   "note": "Doubles your Weapon Focus and Greater Weapon Focus bonuses; swift action, 1 use: + half your tier on attacks that turn.",
+   "page": 16,
+   "db": "Mythic Weapon Focus",
+   "ref": "feats/feats-w.md:449-463",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Focus"
+  },
+  "mythic:Mythic Improved Critical": {
+   "rating": 4,
+   "note": "+1 to the weapon's critical multiplier (maximum x6). Needs BAB +8.",
+   "page": 16,
+   "db": "Mythic Improved Critical",
+   "ref": "feats/feats-i.md:608-622",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Critical"
+  },
+  "mythic:Mythic Critical Focus": {
+   "rating": 4,
+   "note": "Automatically confirm critical threats against non-mythic foes; fortification rolls twice and takes the worse. The crit build's first mythic feat.",
+   "page": 16,
+   "db": "Mythic Critical Focus",
+   "ref": "feats/feats-c.md:3925-3937",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Critical%20Focus"
+  },
+  "mythic:Mythic Vital Strike": {
+   "rating": 4,
+   "note": "Vital Strike multiplies your Str bonus, magic bonus and other crit-multiplied bonuses by the dice it rolls. Rated for single-attack builds (amazing initiative, Fleet Charge, mounted).",
+   "page": 16,
+   "db": "Mythic Vital Strike",
+   "ref": "feats/feats-v.md:914-926",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Vital%20Strike"
+  },
+  "mythic:Mythic Combat Reflexes": {
+   "rating": 4,
+   "note": "Any number of attacks of opportunity a round; 1 use (swift) lets you hit foes again when they move. Rated for reach lockdown.",
+   "page": 16,
+   "db": "Mythic Combat Reflexes",
+   "ref": "feats/feats-c.md:2192-2204",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Reflexes"
+  },
+  "mythic:Mythic Improved Initiative": {
+   "rating": 4,
+   "note": "+ your tier to initiative on top of Improved Initiative, and 1 use to treat your roll as a natural 20. With amazing initiative you act first almost always.",
+   "page": 16,
+   "db": "Mythic Improved Initiative",
+   "ref": "feats/feats-i.md:1191-1203",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Initiative"
+  },
+  "mythic:Extra Mythic Power": {
+   "rating": 4,
+   "note": "+2 uses of mythic power a day.",
+   "page": 16,
+   "db": "Extra Mythic Power",
+   "ref": "feats/feats-e.md:3447-3457",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Mythic%20Power"
+  },
+  "mythic:Dual Path": {
+   "rating": 4,
+   "note": "Add a second path: its 1st-tier ability (such as the guardian's or trickster's) and its path ability list for every later pick. A champion/guardian is a strong tank.",
+   "page": 16,
+   "db": "Dual Path",
+   "ref": "feats/feats-d.md:4125-4137",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dual%20Path"
+  },
+  "mythic:Mythic Manyshot": {
+   "rating": 4,
+   "note": "Two arrows with both your first and second attacks on a full attack. Rated for archers.",
+   "page": 16,
+   "db": "Mythic Manyshot",
+   "ref": "feats/feats-m.md:512-522",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Manyshot"
+  },
+  "mythic:Mythic Deadly Aim": {
+   "rating": 4,
+   "note": "Deadly Aim gives +3 damage per step instead of +2. Rated for archers.",
+   "page": 16,
+   "db": "Mythic Deadly Aim",
+   "ref": "feats/feats-d.md:450-462",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deadly%20Aim",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Deadly Aim is removed. Risky Strike is free at BAB +1. Agree whether Risky Strike counts (Ask Your GM #2).",
+    "page": 35
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Two-Weapon Fighting": {
+   "rating": 4,
+   "note": "Immediate action, 1 use: no two-weapon attack penalties for tier rounds. Rated for two-weapon fighters.",
+   "page": 16,
+   "db": "Mythic Two-Weapon Fighting",
+   "ref": "feats/feats-t.md:2839-2851",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Two-Weapon%20Fighting",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "EitR changes Two-Weapon Fighting itself. The mythic feat still removes whatever attack penalties remain.",
+    "page": 35
+   }
+  },
+  "mythic:Mythic Improved Grapple": {
+   "rating": 4,
+   "note": "+ half your tier to grapple and to CMD against grapples, and attacks of opportunity on creatures that try to grapple you. Rated for grapplers.",
+   "page": 16,
+   "db": "Mythic Improved Grapple",
+   "ref": "feats/feats-i.md:1064-1078",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Grapple",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Improved Grapple is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+    "page": 35
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Titan Strike": {
+   "rating": 4,
+   "note": "Unarmed strikes deal damage as one size larger, plus +1 per size the target is larger on bull rush, drag, grapple, overrun, sunder and trip. Needs Mythic Improved Unarmed Strike. Rated for unarmed builds.",
+   "page": 16,
+   "db": "Titan Strike",
+   "ref": "feats/feats-t.md:1333-1345",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Titan%20Strike",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Its prerequisite rests on Improved Unarmed Strike, which EitR replaces (Ask Your GM #2).",
+    "page": 35
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Spirited Charge": {
+   "rating": 4,
+   "note": "A mounted charge hit staggers for tier rounds unless the foe makes a Fortitude save. Rated for mounted builds.",
+   "page": 16,
+   "db": "Mythic Spirited Charge",
+   "ref": "feats/feats-s.md:5267-5279",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spirited%20Charge"
+  },
+  "mythic:Mythic Weapon Specialization": {
+   "rating": 3,
+   "note": "+ half your tier damage with the weapon, stacking with Weapon and Greater Weapon Specialization.",
+   "page": 17,
+   "db": "Mythic Weapon Specialization",
+   "ref": "feats/feats-w.md:542-554",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Specialization"
+  },
+  "mythic:Mythic Critical Mastery": {
+   "rating": 3,
+   "note": "One more critical feat on each critical for every 3 tiers. Needs Mythic Critical Focus.",
+   "page": 17,
+   "db": "Mythic Critical Mastery",
+   "ref": "feats/feats-c.md:3954-3966",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Critical%20Mastery"
+  },
+  "mythic:Mythic Bleeding Critical": {
+   "rating": 3,
+   "note": "Bleed rises by your tier and is harder to stop. Needs Mythic Critical Focus.",
+   "page": 17,
+   "db": "Mythic Bleeding Critical",
+   "ref": "feats/feats-b.md:1095-1109",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Bleeding%20Critical"
+  },
+  "mythic:Mythic Cleave": {
+   "rating": 3,
+   "note": "Cleave and Great Cleave reach any foe in reach, and 1 use keeps cleaving as long as you hit.",
+   "page": 17,
+   "db": "Mythic Cleave",
+   "ref": "feats/feats-c.md:1669-1679",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Cleave"
+  },
+  "mythic:Mythic Toughness": {
+   "rating": 3,
+   "note": "Toughness gives twice its hit points, and below 0 hit points you have DR 10/epic.",
+   "page": 17,
+   "db": "Mythic Toughness",
+   "ref": "feats/feats-t.md:1675-1687",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Toughness"
+  },
+  "mythic:Mythic Iron Will": {
+   "rating": 3,
+   "note": "Roll Will saves twice against non-mythic spells and abilities. Covers a martial character's weakest save.",
+   "page": 17,
+   "db": "Mythic Iron Will",
+   "ref": "feats/feats-i.md:3318-3330",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Iron%20Will"
+  },
+  "mythic:Extra Path Ability": {
+   "rating": 3,
+   "note": "One more path ability (needs 3rd tier).",
+   "page": 17,
+   "min_level": 3,
+   "db": "Extra Path Ability",
+   "ref": "feats/feats-e.md:3488-3500",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Path%20Ability"
+  },
+  "mythic:Lucky Surge": {
+   "rating": 3,
+   "note": "Roll surge dice twice, take the higher. Needs Potent Surge and 3rd tier.",
+   "page": 17,
+   "min_level": 3,
+   "db": "Lucky Surge",
+   "ref": "feats/feats-l.md:1376-1388",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lucky%20Surge"
+  },
+  "mythic:Mythic Point-Blank Shot": {
+   "rating": 3,
+   "note": "+2 instead of +1 within 30 ft., and 1 use (swift) adds half your tier.",
+   "page": 17,
+   "db": "Mythic Point-Blank Shot",
+   "ref": "feats/feats-p.md:1825-1835",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Point-Blank%20Shot",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "EitR is inconsistent: its feat table keeps Point-Blank Shot (needing Precise Shot) but Appendix IV says it is gone (Ask Your GM #2).",
+    "page": 35
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Shot on the Run": {
+   "rating": 3,
+   "note": "Two ranged attacks at your highest bonus during the move. Needs BAB +6.",
+   "page": 17,
+   "db": "Mythic Shot on the Run",
+   "ref": "feats/feats-s.md:2717-2729",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shot%20on%20the%20Run"
+  },
+  "mythic:Mythic Rapid Reload": {
+   "rating": 3,
+   "note": "Rapid Reload for every crossbow and firearm; 1 use for a free-action reload. Rated for gunslingers and crossbows.",
+   "page": 17,
+   "db": "Mythic Rapid Reload",
+   "ref": "feats/feats-r.md:394-404",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Rapid%20Reload"
+  },
+  "mythic:Mythic Elven Accuracy": {
+   "rating": 3,
+   "note": "With a bow, ignore concealment and reroll total-concealment misses. Elves only.",
+   "page": 17,
+   "db": "Mythic Elven Accuracy",
+   "ref": "feats/feats-e.md:849-861",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Elven%20Accuracy"
+  },
+  "mythic:Mythic Dodge": {
+   "rating": 3,
+   "note": "+1 more dodge AC, and immediate action, 1 use: +10 dodge AC against one attack.",
+   "page": 17,
+   "db": "Mythic Dodge",
+   "ref": "feats/feats-d.md:3189-3201",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dodge",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "EitR's Dodge also covers Mobility. The mythic feat works the same.",
+    "page": 35
+   }
+  },
+  "mythic:Mythic Spring Attack": {
+   "rating": 3,
+   "note": "No 10-ft. minimum move before the attack, and 1 use stops the move provoking. Needs BAB +6.",
+   "page": 17,
+   "db": "Mythic Spring Attack",
+   "ref": "feats/feats-s.md:5499-5509",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spring%20Attack"
+  },
+  "mythic:Mythic Lunge": {
+   "rating": 3,
+   "note": "No AC penalty against a creature you hit with Lunge; 1 use removes it either way.",
+   "page": 17,
+   "db": "Mythic Lunge",
+   "ref": "feats/feats-l.md:1403-1415",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lunge"
+  },
+  "mythic:Mythic Two-Weapon Rend": {
+   "rating": 3,
+   "note": "Rend damage becomes 2d8 + double Str, and 1 use adds double your tier.",
+   "page": 17,
+   "db": "Mythic Two-Weapon Rend",
+   "ref": "feats/feats-t.md:2883-2895",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Two-Weapon%20Rend"
+  },
+  "mythic:Mythic Shield Focus": {
+   "rating": 3,
+   "note": "Shield and its enhancement bonus apply to touch AC; 1 use adds them to a Fort or Reflex save. Rated for shield users.",
+   "page": 17,
+   "db": "Mythic Shield Focus",
+   "ref": "feats/feats-s.md:2256-2268",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shield%20Focus",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "EitR changes Shield Focus itself. The mythic feat still adds the shield to touch AC.",
+    "page": 35
+   }
+  },
+  "mythic:Mythic Improved Trip": {
+   "rating": 3,
+   "note": "+ half your tier to trip and to CMD against trips, and attacks of opportunity on creatures that try to trip you.",
+   "page": 17,
+   "db": "Mythic Improved Trip",
+   "ref": "feats/feats-i.md:2037-2051",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Trip",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Improved Trip is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+    "page": 35
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Improved Bull Rush": {
+   "rating": 3,
+   "note": "+ half your tier to bull rush and CMD against it, and attacks of opportunity on creatures that try.",
+   "page": 17,
+   "db": "Mythic Improved Bull Rush",
+   "ref": "feats/feats-i.md:439-453",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Bull%20Rush",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Improved Bull Rush is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+    "page": 35
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Improved Unarmed Strike": {
+   "rating": 3,
+   "note": "+ half your tier to unarmed damage, and 1 use lets unarmed strikes ignore hardness up to 15 for tier rounds. Opens Titan Strike.",
+   "page": 17,
+   "db": "Mythic Improved Unarmed Strike",
+   "ref": "feats/feats-i.md:2117-2129",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Unarmed%20Strike",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Improved Unarmed Strike is replaced by Unarmed Combatant (Ask Your GM #2).",
+    "page": 35
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Stunning Fist": {
+   "rating": 3,
+   "note": "+ half your tier to the DC, use it more than once a round, and 1 use for a free attempt.",
+   "page": 17,
+   "db": "Mythic Stunning Fist",
+   "ref": "feats/feats-s.md:7103-7115",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Stunning%20Fist"
+  },
+  "mythic:Mythic Gorgon's Fist": {
+   "rating": 3,
+   "note": "The target is dazed instead of staggered; 1 use to raise the DC by half your tier.",
+   "page": 17,
+   "db": "Mythic Gorgon's Fist",
+   "ref": "feats/feats-g.md:723-735",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Gorgon%27s%20Fist"
+  },
+  "mythic:Mythic Ride-By Attack": {
+   "rating": 3,
+   "note": "Keep attacking new targets during a Ride-By Attack, one more per 3 tiers.",
+   "page": 18,
+   "db": "Mythic Ride-By Attack",
+   "ref": "feats/feats-r.md:1653-1665",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Ride-By%20Attack"
+  },
+  "mythic:Mythic Mounted Combat": {
+   "rating": 3,
+   "note": "Negate more hits on your mount, and 1 use to roll Ride for its Reflex save.",
+   "page": 18,
+   "db": "Mythic Mounted Combat",
+   "ref": "feats/feats-m.md:2428-2440",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mounted%20Combat"
+  },
+  "mythic:Valiant Vault": {
+   "rating": 3,
+   "note": "Your mount always has a running start to jump and gets big jump bonuses for 1 use. Needs Mounted Combat, Ride-By Attack, 5 ranks of Ride.",
+   "page": 18,
+   "db": "Valiant Vault",
+   "ref": "feats/feats-v.md:22-36",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Valiant%20Vault"
+  },
+  "mythic:Mythic Dazzling Display": {
+   "rating": 3,
+   "note": "Use Dazzling Display as a move or swift action at a penalty; 1 use makes foes frightened.",
+   "page": 18,
+   "db": "Mythic Dazzling Display",
+   "ref": "feats/feats-d.md:365-377",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dazzling%20Display"
+  },
+  "mythic:Mythic Intimidating Prowess": {
+   "rating": 3,
+   "note": "+ tier to Intimidate against non-mythic foes.",
+   "page": 18,
+   "db": "Mythic Intimidating Prowess",
+   "ref": "feats/feats-i.md:3164-3176",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Intimidating%20Prowess"
+  },
+  "mythic:Mythic Shatter Defenses": {
+   "rating": 3,
+   "note": "A foe you shatter is flat-footed to everyone, not just you.",
+   "page": 18,
+   "db": "Mythic Shatter Defenses",
+   "ref": "feats/feats-s.md:2152-2164",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shatter%20Defenses"
+  },
+  "mythic:Mythic Dreadful Carnage": {
+   "rating": 3,
+   "note": "Demoralize non-mythic foes out to 60 ft., and 1 use makes them frightened.",
+   "page": 18,
+   "db": "Mythic Dreadful Carnage",
+   "ref": "feats/feats-d.md:3921-3933",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dreadful%20Carnage"
+  },
+  "mythic:Mythic Deadly Stroke": {
+   "rating": 3,
+   "note": "1 use: a Deadly Stroke can kill a living non-mythic foe outright unless it saves.",
+   "page": 18,
+   "db": "Mythic Deadly Stroke",
+   "ref": "feats/feats-d.md:555-567",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deadly%20Stroke"
+  },
+  "mythic:Mythic Penetrating Strike": {
+   "rating": 3,
+   "note": "Ignore 1 more point of DR per 3 tiers, and DR/— too.",
+   "page": 18,
+   "db": "Mythic Penetrating Strike",
+   "ref": "feats/feats-p.md:622-634",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Penetrating%20Strike"
+  },
+  "mythic:Mythic Arcane Strike": {
+   "rating": 3,
+   "note": "Arcane Strike lasts a minute, and 1 use adds a weapon special ability. Rated for magi and bloodragers.",
+   "page": 18,
+   "db": "Mythic Arcane Strike",
+   "ref": "feats/feats-a.md:1909-1921",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Arcane%20Strike"
+  },
+  "mythic:Mythic Spellbreaker": {
+   "rating": 3,
+   "note": "Non-mythic foes you threaten provoke whenever they cast, even defensively or quickened.",
+   "page": 18,
+   "db": "Mythic Spellbreaker",
+   "ref": "feats/feats-s.md:4852-4866",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spellbreaker"
+  },
+  "mythic:Mythic Strike Back": {
+   "rating": 3,
+   "note": "A readied attack against a foe out of reach lets you step, or move your speed for 1 use.",
+   "page": 18,
+   "db": "Mythic Strike Back",
+   "ref": "feats/feats-s.md:6829-6841",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Strike%20Back"
+  },
+  "mythic:Mythic Guided Hand": {
+   "rating": 3,
+   "note": "Add Wis instead of Str or Dex to damage with your deity's favored weapon. Rated for warpriests and Wis-based fighters.",
+   "page": 18,
+   "db": "Mythic Guided Hand",
+   "ref": "feats/feats-g.md:2457-2469",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Guided%20Hand"
+  },
+  "mythic:Mythic Distance Thrower": {
+   "rating": 3,
+   "note": "Thrown weapons have double range. Rated for throwers.",
+   "page": 18,
+   "db": "Mythic Distance Thrower",
+   "ref": "feats/feats-d.md:2559-2571",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Distance%20Thrower"
+  },
+  "mythic:Mythic Quick Draw": {
+   "rating": 3,
+   "note": "Draw any item, not just weapons; 1 use retrieves hidden items.",
+   "page": 18,
+   "db": "Mythic Quick Draw",
+   "ref": "feats/feats-q.md:143-155",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Quick%20Draw"
+  },
+  "mythic:Mythic Charge Through": {
+   "rating": 3,
+   "note": "Ignore allies in your charge path, and 1 use for another overrun against a second foe in the same charge. Rated for chargers.",
+   "page": 18,
+   "db": "Mythic Charge Through",
+   "ref": "feats/feats-c.md:1233-1245",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Charge%20Through"
+  },
+  "mythic:Mythic Furious Focus": {
+   "rating": 2,
+   "note": "No Power Attack penalty on attacks of opportunity; 1 use removes the penalty for a round. Mythic Power Attack already does this for a minute.",
+   "page": 18,
+   "db": "Mythic Furious Focus",
+   "ref": "feats/feats-f.md:3017-3029",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Furious%20Focus",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Its prerequisite Power Attack is removed (Ask Your GM #2).",
+    "page": 35
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Great Fortitude": {
+   "rating": 2,
+   "note": "Roll Fortitude saves twice against non-mythic spells and abilities.",
+   "page": 18,
+   "db": "Mythic Great Fortitude",
+   "ref": "feats/feats-g.md:1086-1098",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Great%20Fortitude"
+  },
+  "mythic:Mythic Lightning Reflexes": {
+   "rating": 2,
+   "note": "Roll Reflex saves twice against non-mythic spells and abilities.",
+   "page": 18,
+   "db": "Mythic Lightning Reflexes",
+   "ref": "feats/feats-l.md:819-831",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lightning%20Reflexes"
+  },
+  "mythic:Potent Surge": {
+   "rating": 2,
+   "note": "+1 to every surge. Mostly a step to Lucky Surge.",
+   "page": 18,
+   "db": "Potent Surge",
+   "ref": "feats/feats-p.md:2102-2112",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Potent%20Surge"
+  },
+  "mythic:Maximize Surge": {
+   "rating": 2,
+   "note": "Once a day, 2 uses to treat a surge die as its maximum (needs 6th tier).",
+   "page": 18,
+   "min_level": 6,
+   "db": "Maximize Surge",
+   "ref": "feats/feats-m.md:1123-1137",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Maximize%20Surge"
+  },
+  "mythic:Mythic Far Shot": {
+   "rating": 2,
+   "note": "Swift action, 1 use: ignore range increment penalties for a turn.",
+   "page": 18,
+   "db": "Mythic Far Shot",
+   "ref": "feats/feats-f.md:296-308",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Far%20Shot"
+  },
+  "mythic:Mythic Mobility": {
+   "rating": 2,
+   "note": "Mobility gives +6, and a missed attack of opportunity lets you move 5 ft. free.",
+   "page": 18,
+   "db": "Mythic Mobility",
+   "ref": "feats/feats-m.md:1820-1832",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mobility",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Mobility is merged into Dodge. Agree whether Dodge qualifies (Ask Your GM #2).",
+    "page": 35
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Two-Weapon Defense": {
+   "rating": 2,
+   "note": "Add the better weapon enhancement bonus to the shield bonus.",
+   "page": 18,
+   "db": "Mythic Two-Weapon Defense",
+   "ref": "feats/feats-t.md:2775-2787",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Two-Weapon%20Defense"
+  },
+  "mythic:Mythic Shield Slam": {
+   "rating": 2,
+   "note": "A foe slammed into a wall takes 1d6 per 2 tiers.",
+   "page": 18,
+   "db": "Mythic Shield Slam",
+   "ref": "feats/feats-s.md:2386-2398",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shield%20Slam"
+  },
+  "mythic:Mythic Saving Shield": {
+   "rating": 2,
+   "note": "Saving Shield grants +3, and a negated attack lets you make an attack of opportunity.",
+   "page": 19,
+   "db": "Mythic Saving Shield",
+   "ref": "feats/feats-s.md:423-435",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Saving%20Shield"
+  },
+  "mythic:Mythic Trample": {
+   "rating": 2,
+   "note": "Your mount makes two hoof attacks on a foe you overrun.",
+   "page": 19,
+   "db": "Mythic Trample",
+   "ref": "feats/feats-t.md:1926-1938",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Trample"
+  },
+  "mythic:Mythic Disruptive": {
+   "rating": 2,
+   "note": "+ half your tier to the DC to cast defensively near you.",
+   "page": 19,
+   "db": "Mythic Disruptive",
+   "ref": "feats/feats-d.md:2457-2469",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Disruptive"
+  },
+  "mythic:Mythic Throw Anything": {
+   "rating": 2,
+   "note": "+2 attack and damage with improvised thrown and splash weapons.",
+   "page": 19,
+   "db": "Mythic Throw Anything",
+   "ref": "feats/feats-t.md:1135-1147",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Throw%20Anything",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Throw Anything is folded into Catch Off-Guard (Ask Your GM #2).",
+    "page": 35
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Catch Off-Guard": {
+   "rating": 2,
+   "note": "+ tier damage with improvised weapons.",
+   "page": 19,
+   "db": "Mythic Catch Off-Guard",
+   "ref": "feats/feats-c.md:335-347",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Catch%20Off-Guard",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "EitR changes Catch Off-Guard (it absorbs Throw Anything). The mythic feat's damage still applies.",
+    "page": 35
+   }
+  },
+  "mythic:Mythic Blind-Fight": {
+   "rating": 2,
+   "note": "Swift action, 1 use: ignore concealment miss chances for tier rounds.",
+   "page": 19,
+   "db": "Mythic Blind-Fight",
+   "ref": "feats/feats-b.md:1326-1338",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Blind-Fight"
+  },
+  "mythic:Mythic Combat Expertise": {
+   "rating": 2,
+   "note": "Combat Expertise gives +2 more dodge AC; 1 use removes its penalty for a minute.",
+   "page": 19,
+   "db": "Mythic Combat Expertise",
+   "ref": "feats/feats-c.md:2119-2131",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Expertise",
+   "eitr": {
+    "rating": 2,
+    "removed": false,
+    "note": "Combat Expertise is removed. Defensive Stance is free at BAB +1 (Ask Your GM #2).",
+    "page": 35
+   },
+   "ask_your_gm": [
+    2
+   ]
+  },
+  "mythic:Mythic Defensive Combat Training": {
+   "rating": 2,
+   "note": "+ half your tier to CMD. Needs 4th tier.",
+   "page": 19,
+   "min_level": 4,
+   "db": "Mythic Defensive Combat Training",
+   "ref": "feats/feats-d.md:1014-1026",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Defensive%20Combat%20Training"
+  },
+  "mythic:Mythic Endurance": {
+   "rating": 2,
+   "note": "Bigger Endurance bonus and half damage from forced marches and the like.",
+   "page": 19,
+   "db": "Mythic Endurance",
+   "ref": "feats/feats-e.md:1200-1214",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Endurance"
+  },
+  "mythic:Mythic Fleet": {
+   "rating": 2,
+   "note": "+5 ft. speed in any armor; as many times as you took Fleet.",
+   "page": 19,
+   "db": "Mythic Fleet",
+   "ref": "feats/feats-f.md:1791-1805",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Fleet"
+  },
+  "class:Fighter": {
+   "rating": 5,
+   "note": "Bonus feats feed every mythic feat; weapon training and armor training make the most of Precision and Fleet Warrior. The plainest, strongest champion.",
+   "page": 20,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "class:Paladin": {
+   "rating": 5,
+   "note": "Mythic Smite refills smite and bypasses all DR, divine grace covers saves, and lay on hands heals. The best all-round champion.",
+   "page": 20,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  },
+  "class:Barbarian": {
+   "rating": 5,
+   "note": "Mythic Rage refills rage and bypasses DR, and Titan's Rage is a free action while raging.",
+   "page": 20,
+   "db": "Barbarian",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Barbarian"
+  },
+  "class:Barbarian (Unchained)": {
+   "rating": 5,
+   "note": "As the barbarian, with simpler rage math.",
+   "page": 20,
+   "db": "Barbarian (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Barbarian%20%28Unchained%29"
+  },
+  "class:Ranger": {
+   "rating": 4,
+   "note": "Archery or two-weapon styles, Endless Hatred with favored enemy, and spells for Mythic Spellcasting.",
+   "page": 20,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  },
+  "class:Slayer": {
+   "rating": 4,
+   "note": "Full BAB, studied target and sneak attack; no class-feature ability, but strong with Precision.",
+   "page": 20,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "class:Monk (Unchained)": {
+   "rating": 4,
+   "note": "Mythic Ki, Shatter Spells and the unarmed feats; full BAB flurry.",
+   "page": 20,
+   "db": "Monk (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Monk%20%28Unchained%29"
+  },
+  "class:Brawler": {
+   "rating": 4,
+   "note": "Maneuvers, unarmed strikes and martial flexibility; the natural grappler champion.",
+   "page": 20,
+   "db": "Brawler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler"
+  },
+  "class:Cavalier": {
+   "rating": 4,
+   "note": "Mounted charges with Fleet Charge, Mounted Maniac and the mounted mythic feats.",
+   "page": 20,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "class:Kineticist": {
+   "rating": 4,
+   "note": "Overcharged Blast, Kinetic Font and Mythic Burn remove burn as the limit on infusions.",
+   "page": 20,
+   "db": "Kineticist",
+   "source": "OA",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Kineticist"
+  },
+  "class:Monk": {
+   "rating": 3,
+   "note": "Mythic Ki and the unarmed feats; 3/4 BAB outside flurry.",
+   "page": 20,
+   "db": "Monk",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Monk"
+  },
+  "class:Bloodrager": {
+   "rating": 3,
+   "note": "Rage for Titan's Rage, but Mythic Rage needs the rage class feature: ask whether bloodrage counts.",
+   "page": 20,
+   "db": "Bloodrager",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bloodrager"
+  },
+  "class:Warpriest": {
+   "rating": 3,
+   "note": "Sacred weapon and fervor; casting may suit the hierophant better.",
+   "page": 20,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  },
+  "class:Swashbuckler": {
+   "rating": 3,
+   "note": "Mythic Weapon Finesse and Incredible Parry fit the Dex duelist.",
+   "page": 20,
+   "db": "Swashbuckler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler"
+  },
+  "class:Gunslinger": {
+   "rating": 3,
+   "note": "Distant Barrage ignores cover and DR every round.",
+   "page": 20,
+   "db": "Gunslinger",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger"
+  },
+  "class:Samurai": {
+   "rating": 3,
+   "note": "A cavalier variant: mounted or two-handed.",
+   "page": 20,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai"
+  },
+  "class:Hunter": {
+   "rating": 3,
+   "note": "An archer with an animal companion; less BAB than a ranger.",
+   "page": 20,
+   "db": "Hunter",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Hunter"
+  },
+  "class:Shifter": {
+   "rating": 3,
+   "note": "Natural attacks for Shatter Spells and Precision.",
+   "page": 20,
+   "db": "Shifter",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Shifter"
+  },
+  "class:Magus": {
+   "rating": 3,
+   "note": "The path text names magi; Sudden Attack adds an attack to spell combat. Many magi prefer archmage.",
+   "page": 20,
+   "db": "Magus",
+   "source": "UM",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Magus"
+  },
+  "class:Inquisitor": {
+   "rating": 2,
+   "note": "Judgments and bane work, but a hierophant or trickster often suits better.",
+   "page": 20,
+   "db": "Inquisitor",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Inquisitor"
+  },
+  "class:Antipaladin": {
+   "rating": 2,
+   "note": "No smite evil, so no Mythic Smite; still a full-BAB champion.",
+   "page": 20,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "class:Rogue (Unchained)": {
+   "rating": 2,
+   "note": "The trickster path suits a rogue better.",
+   "page": 20,
+   "db": "Rogue (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue%20%28Unchained%29"
+  },
+  "class:Vigilante": {
+   "rating": 2,
+   "note": "A martial vigilante works; nothing in the path supports its social side.",
+   "page": 20,
+   "db": "Vigilante",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Vigilante"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: The Mythic Two-Hander",
+   "level": 20,
+   "summary_only": true,
+   "page": 22,
+   "classes": [
+    [
+     "Fighter",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ],
+   "summary": "A fighter with a big two-handed weapon who moves and full attacks every round, never misses with iteratives, and adds a near-certain extra hit as a swift action. The simplest champion and the strongest default."
+  },
+  {
+   "name": "Build path 2: The Reach Sentinel",
+   "level": 20,
+   "summary_only": true,
+   "page": 23,
+   "classes": [
+    [
+     "Fighter",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ],
+   "summary": "A polearm fighter who makes every move near them a mistake: unlimited attacks of opportunity with your tier added, then one swing that hits everything in reach once you are huge."
+  },
+  {
+   "name": "Build path 3: The Mythic Archer",
+   "level": 20,
+   "summary_only": true,
+   "page": 24,
+   "classes": [
+    [
+     "Fighter",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ],
+   "summary": "Arrows that ignore cover, concealment and damage reduction, a full attack wherever you stand, and iteratives that hit like your first shot."
+  },
+  {
+   "name": "Build path 4: The Critical Master",
+   "level": 20,
+   "summary_only": true,
+   "page": 25,
+   "classes": [
+    [
+     "Fighter",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ],
+   "summary": "Every threat is a confirmed critical that deals maximum damage, cripples a limb, or blinds the next foe. A high-threat weapon and the critical feats, made mythic."
+  },
+  {
+   "name": "Build path 5: The Unbreakable Grappler",
+   "level": 20,
+   "summary_only": true,
+   "page": 26,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ],
+   "summary": "Grab anything, throw it through a wall, use it as a shield, then hit with fists that count as a size larger. Built for a brawler; a monk works too."
+  },
+  {
+   "name": "Build path 6: The Mythic Lancer",
+   "level": 20,
+   "summary_only": true,
+   "page": 27,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ],
+   "summary": "A cavalier whose charge terrifies everyone near the target, staggers what it hits, and adds a second near-certain hit every time."
+  },
+  {
+   "name": "Build path 7: The Ki Fist of Legend",
+   "level": 20,
+   "summary_only": true,
+   "page": 28,
+   "classes": [
+    [
+     "Monk (Unchained)",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ],
+   "summary": "A monk whose ki never runs out, whose fists ignore all damage reduction and strike as a larger creature, and who punches spells off foes."
+  },
+  {
+   "name": "Build path 8: The Smiting Paladin",
+   "level": 20,
+   "summary_only": true,
+   "page": 29,
+   "classes": [
+    [
+     "Paladin",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ],
+   "summary": "Smite every evil foe in the fight, with every hit ignoring all damage reduction, behind divine grace and lay on hands. The best-rounded champion."
+  },
+  {
+   "name": "Build path 9: The Titan Barbarian",
+   "level": 20,
+   "summary_only": true,
+   "page": 29,
+   "classes": [
+    [
+     "Barbarian (Unchained)",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ],
+   "summary": "Rage, grow a size as a free action, and sweep everything in your doubled reach. A barbarian made into a giant."
+  },
+  {
+   "name": "Build path 10: The Mythic Kineticist",
+   "level": 20,
+   "summary_only": true,
+   "page": 30,
+   "classes": [
+    [
+     "Kineticist",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ],
+   "summary": "A kineticist who pays burn with mythic power instead: extra infusions on every blast, burn cut to nothing, and an infusion from outside your elements."
+  },
+  {
+   "name": "Build path 11: The Dagger Storm",
+   "level": 20,
+   "summary_only": true,
+   "page": 30,
+   "classes": [
+    [
+     "Fighter",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ],
+   "summary": "A thrower who fills a 30-ft. cone with daggers from tier 6, and before that full attacks on the move at any range."
+  },
+  {
+   "name": "Build path 12: The Parrying Duelist",
+   "level": 20,
+   "summary_only": true,
+   "page": 31,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ],
+   "summary": "A Dex swashbuckler who adds Dex to damage, wears armor as if it weighed nothing, parries with a mythic bonus and confirms every critical."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "The Mythic Two-Hander",
+   "rating": 5,
+   "pitch": "A fighter with a big two-handed weapon who moves and full attacks every round, never misses with iteratives, and adds a near-certain extra hit as a swift action. The simplest champion and the strongest default.",
+   "online": "Tier 1 (Sudden Attack and Mythic Power Attack); peaks at tier 4, when Fleet Warrior and Precision are both online.",
+   "round": "Spend 1 use on Mythic Power Attack as the fight starts (no attack penalty for a minute). Each round: move with Fleet Warrior, full attack, and add Sudden Attack as a swift action. From tier 6, when you can't reach a full attack, use amazing initiative for two Perfect Strikes.",
+   "tags": [
+    "melee",
+    "default"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Fighter, two-handed weapon (greatsword or a high-threat falchion)."
+    },
+    {
+     "what": "Race",
+     "text": "Human or half-orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18, Dex 13, Con 14, Int 10, Wis 12, Cha 8."
+    },
+    {
+     "what": "Strike",
+     "text": "Sudden Attack."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Str at tiers 2, 4, 6 and 10; Con at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Power Attack, Weapon Focus, Improved Critical, Weapon Specialization, Iron Will: each one is a mythic feat later."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Extra Mythic Power; Mythic Power Attack"
+    },
+    {
+     "lvl": 2,
+     "text": "Impossible Speed; +2 Str"
+    },
+    {
+     "lvl": 3,
+     "text": "Fleet Warrior; Mythic Weapon Focus"
+    },
+    {
+     "lvl": 4,
+     "text": "Precision; +2 Str"
+    },
+    {
+     "lvl": 5,
+     "text": "Pure Destiny; Mythic Improved Critical"
+    },
+    {
+     "lvl": 6,
+     "text": "Perfect Strike; +2 Str"
+    },
+    {
+     "lvl": 7,
+     "text": "Precision again; Mythic Iron Will"
+    },
+    {
+     "lvl": 8,
+     "text": "Extra Mythic Power again; +2 Con"
+    },
+    {
+     "lvl": 9,
+     "text": "Critical Master; Mythic Weapon Specialization"
+    },
+    {
+     "lvl": 10,
+     "text": "Legendary champion; Unchanging; +2 Str"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "a +6 total weapon",
+     "why": "DR/epic for attacks Sudden Attack doesn't cover"
+    }
+   ],
+   "weak_points": [
+    "At tier 1 you have 5 uses: five rounds of Sudden Attack, so save it for the fights that matter.",
+    "Will saves stay weak until Pure Destiny and Mythic Iron Will."
+   ],
+   "eitr": "Power Attack is removed and Risky Strike is free at BAB +1, so Mythic Power Attack needs a ruling (Ask Your GM #2). Nothing else changes.",
+   "ask_your_gm": [
+    2
+   ],
+   "page": 22,
+   "classes": [
+    [
+     "Fighter",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "name": "The Reach Sentinel",
+   "rating": 4,
+   "pitch": "A polearm fighter who makes every move near them a mistake: unlimited attacks of opportunity with your tier added, then one swing that hits everything in reach once you are huge.",
+   "online": "Tier 1 (Ever Ready with Mythic Combat Reflexes); a different character at tier 6 with Sweeping Strike and Titan's Rage.",
+   "round": "Stand where foes must come to you. Attacks of opportunity get your tier to hit and damage and you never run out. On your turn, full attack (or Sweeping Strike against a crowd) and Sudden Attack.",
+   "tags": [
+    "melee",
+    "control"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Fighter with a reach weapon (glaive, guisarme, lucerne hammer)."
+    },
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 17, Dex 15, Con 14, Int 10, Wis 12, Cha 8 (Dex for more attacks of opportunity)."
+    },
+    {
+     "what": "Strike",
+     "text": "Sudden Attack."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Str at tiers 2 and 4, Dex at 6, Str at 8 and 10."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Combat Reflexes, Power Attack, Weapon Focus, Improved Initiative, Stand Still, Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Ever Ready; Mythic Combat Reflexes"
+    },
+    {
+     "lvl": 2,
+     "text": "Extra Mythic Power; +2 Str"
+    },
+    {
+     "lvl": 3,
+     "text": "Fleet Warrior; Mythic Power Attack"
+    },
+    {
+     "lvl": 4,
+     "text": "Precision; +2 Str"
+    },
+    {
+     "lvl": 5,
+     "text": "Titan's Rage; Mythic Weapon Focus"
+    },
+    {
+     "lvl": 6,
+     "text": "Sweeping Strike; +2 Dex"
+    },
+    {
+     "lvl": 7,
+     "text": "Pure Destiny; Mythic Iron Will"
+    },
+    {
+     "lvl": 8,
+     "text": "Extra Mythic Power again; +2 Str"
+    },
+    {
+     "lvl": 9,
+     "text": "Precision again; Mythic Improved Initiative"
+    },
+    {
+     "lvl": 10,
+     "text": "Legendary champion; Unchanging; +2 Str"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Physical Might",
+     "why": ""
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Titan's Rage doesn't stack with enlarge person or other size changes, and costs a standard action without rage.",
+    "Flying and ranged foes ignore your zone: keep a bow."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free); Mythic Power Attack needs a ruling (Ask Your GM #2). Stand Still is removed under EitR: drop it from the plan.",
+   "ask_your_gm": [
+    2
+   ],
+   "page": 23,
+   "classes": [
+    [
+     "Fighter",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "name": "The Mythic Archer",
+   "rating": 5,
+   "pitch": "Arrows that ignore cover, concealment and damage reduction, a full attack wherever you stand, and iteratives that hit like your first shot.",
+   "online": "Tier 1 (Distant Barrage and Mythic Rapid Shot); peaks at tier 4.",
+   "round": "Swift: Distant Barrage at the target behind cover or in fog. Then move with Fleet Warrior and full attack with Rapid Shot and, at tier 5, Mythic Manyshot. Your shots don't provoke once you have Sniper's Riposte.",
+   "tags": [
+    "ranged",
+    "default"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Fighter or Ranger with a composite longbow."
+    },
+    {
+     "what": "Race",
+     "text": "Human, or elf for Mythic Elven Accuracy."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 14, Dex 18, Con 14, Int 10, Wis 12, Cha 7."
+    },
+    {
+     "what": "Strike",
+     "text": "Distant Barrage."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Dex at tiers 2, 4, 6 and 10; Str at 8 for the bow's damage."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Point-Blank Shot, Precise Shot, Rapid Shot, Deadly Aim, Manyshot, Weapon Focus."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Extra Mythic Power; Mythic Rapid Shot"
+    },
+    {
+     "lvl": 2,
+     "text": "Sniper's Riposte; +2 Dex"
+    },
+    {
+     "lvl": 3,
+     "text": "Precision; Mythic Deadly Aim"
+    },
+    {
+     "lvl": 4,
+     "text": "Fleet Warrior; +2 Dex"
+    },
+    {
+     "lvl": 5,
+     "text": "Penetrating Damage; Mythic Manyshot"
+    },
+    {
+     "lvl": 6,
+     "text": "Precision again; +2 Dex"
+    },
+    {
+     "lvl": 7,
+     "text": "Pure Destiny; Mythic Weapon Focus"
+    },
+    {
+     "lvl": 8,
+     "text": "Extra Mythic Power again; +2 Str"
+    },
+    {
+     "lvl": 9,
+     "text": "Unstoppable Shot; Mythic Point-Blank Shot"
+    },
+    {
+     "lvl": 10,
+     "text": "Legendary champion; Unchanging; +2 Dex"
+    }
+   ],
+   "items": [
+    {
+     "item": "Efficient Quiver",
+     "why": ""
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": ""
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Dex"
+    }
+   ],
+   "weak_points": [
+    "Wind effects and total cover still stop arrows."
+   ],
+   "eitr": "Deadly Aim is removed (Risky Strike is free) and EitR is inconsistent about Point-Blank Shot; Mythic Deadly Aim and Mythic Point-Blank Shot need rulings (Ask Your GM #2).",
+   "ask_your_gm": [
+    2
+   ],
+   "page": 24,
+   "classes": [
+    [
+     "Fighter",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "name": "The Critical Master",
+   "rating": 4,
+   "pitch": "Every threat is a confirmed critical that deals maximum damage, cripples a limb, or blinds the next foe. A high-threat weapon and the critical feats, made mythic.",
+   "online": "Tier 1 (Mythic Critical Focus confirms every threat against non-mythic foes); peaks at tier 6 with Critical Master.",
+   "round": "Full attack with a high-threat weapon; Sudden Attack rolls twice, so it threatens more often. Each critical: maximum damage, a critical feat effect, and Disabling Strike or Clean Blade for a use.",
+   "tags": [
+    "melee",
+    "crit"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Fighter with a scimitar, falchion or kukri (18-20 threat), later keen or Improved Critical."
+    },
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18, Dex 13, Con 14, Int 10, Wis 12, Cha 8."
+    },
+    {
+     "what": "Strike",
+     "text": "Sudden Attack."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Str at tiers 2, 4, 6 and 10; Con at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Power Attack, Improved Critical, Critical Focus, Bleeding Critical, Critical Mastery, Staggering Critical."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Extra Mythic Power; Mythic Critical Focus"
+    },
+    {
+     "lvl": 2,
+     "text": "Clean Blade; +2 Str"
+    },
+    {
+     "lvl": 3,
+     "text": "Maximized Critical; Mythic Power Attack"
+    },
+    {
+     "lvl": 4,
+     "text": "Fleet Warrior; +2 Str"
+    },
+    {
+     "lvl": 5,
+     "text": "Precision; Mythic Improved Critical"
+    },
+    {
+     "lvl": 6,
+     "text": "Critical Master; +2 Str"
+    },
+    {
+     "lvl": 7,
+     "text": "Disabling Strike; Mythic Bleeding Critical"
+    },
+    {
+     "lvl": 8,
+     "text": "Critical Master again (mythic foes too); +2 Con"
+    },
+    {
+     "lvl": 9,
+     "text": "Pure Destiny; Mythic Critical Mastery"
+    },
+    {
+     "lvl": 10,
+     "text": "Legendary champion; Precision again; +2 Str"
+    }
+   ],
+   "items": [
+    {
+     "item": "a keen weapon",
+     "why": "doubles the threat range"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Creatures immune to critical hits (oozes, elementals and incorporeal creatures) shut the build off: keep Penetrating Damage or a smite in mind.",
+    "Mythic Critical Focus and the first Critical Master only auto-confirm against non-mythic foes."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free); Mythic Power Attack needs a ruling (Ask Your GM #2). The critical feats are unchanged.",
+   "ask_your_gm": [
+    2
+   ],
+   "page": 25,
+   "classes": [
+    [
+     "Fighter",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "name": "The Unbreakable Grappler",
+   "rating": 3,
+   "pitch": "Grab anything, throw it through a wall, use it as a shield, then hit with fists that count as a size larger. Built for a brawler; a monk works too.",
+   "online": "Tier 1 (Uncanny Grapple); real at tier 5 when Maneuver Expert stops your maneuvers provoking.",
+   "round": "Grapple; each round you keep the hold, also throw, crush or swing the foe with Uncanny Grapple. Redirect attacks to your victim with Meat Shield. Sudden Attack every round on the side.",
+   "tags": [
+    "maneuver",
+    "grapple"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Brawler (or Monk (Unchained))."
+    },
+    {
+     "what": "Race",
+     "text": "Human or half-orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18, Dex 14, Con 14, Int 10, Wis 12, Cha 7."
+    },
+    {
+     "what": "Strike",
+     "text": "Sudden Attack."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Str at tiers 2, 4, 6, 8 and 10."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Improved Unarmed Strike, Improved Grapple, Greater Grapple, Power Attack, Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Uncanny Grapple; Mythic Improved Unarmed Strike"
+    },
+    {
+     "lvl": 2,
+     "text": "Meat Shield; +2 Str"
+    },
+    {
+     "lvl": 3,
+     "text": "Master Grappler; Mythic Improved Grapple"
+    },
+    {
+     "lvl": 4,
+     "text": "Fleet Warrior; +2 Str"
+    },
+    {
+     "lvl": 5,
+     "text": "Maneuver Expert; Titan Strike"
+    },
+    {
+     "lvl": 6,
+     "text": "Shatter Spells; +2 Str"
+    },
+    {
+     "lvl": 7,
+     "text": "Titan's Rage; Mythic Power Attack"
+    },
+    {
+     "lvl": 8,
+     "text": "Extra Mythic Power; +2 Str"
+    },
+    {
+     "lvl": 9,
+     "text": "Pure Destiny; Mythic Iron Will"
+    },
+    {
+     "lvl": 10,
+     "text": "Legendary champion; Unchanging; +2 Str"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": ""
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Master Grappler is from Mythic Origins (3rd tier). Freedom of movement ends the build: carry a ranged option.",
+    "Creatures several sizes larger, and incorporeal or swarm foes, resist grappling."
+   ],
+   "eitr": "Improved Unarmed Strike and Improved Grapple are replaced (Unarmed Combatant; Deft and Powerful Maneuvers). The mythic versions and Titan Strike need rulings (Ask Your GM #2).",
+   "ask_your_gm": [
+    2
+   ],
+   "page": 26,
+   "classes": [
+    [
+     "Brawler",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "name": "The Mythic Lancer",
+   "rating": 4,
+   "pitch": "A cavalier whose charge terrifies everyone near the target, staggers what it hits, and adds a second near-certain hit every time.",
+   "online": "Tier 1 (Mounted Maniac and Mythic Power Attack); strong at tier 3 with Mythic Spirited Charge.",
+   "round": "Mounted charge with a lance; on the charge, everyone within 30 ft. of the target is demoralized (Mounted Maniac), the hit staggers (Mythic Spirited Charge), and Sudden Attack adds a second attack as a swift action.",
+   "tags": [
+    "mounted",
+    "charge"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Cavalier (or Paladin with a mount)."
+    },
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18, Dex 12, Con 14, Int 10, Wis 10, Cha 11."
+    },
+    {
+     "what": "Strike",
+     "text": "Sudden Attack (simpler on a mount than Fleet Charge, whose move is your own)."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Str at tiers 2, 4, 6 and 10; Cha at 8 for Intimidate."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Mounted Combat, Ride-By Attack, Spirited Charge, Power Attack, Improved Critical."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Mounted Maniac; Mythic Power Attack"
+    },
+    {
+     "lvl": 2,
+     "text": "Extra Mythic Power; +2 Str"
+    },
+    {
+     "lvl": 3,
+     "text": "Precision; Mythic Spirited Charge"
+    },
+    {
+     "lvl": 4,
+     "text": "Burst Through; +2 Str"
+    },
+    {
+     "lvl": 5,
+     "text": "Pure Destiny; Mythic Ride-By Attack"
+    },
+    {
+     "lvl": 6,
+     "text": "Extra Mythic Power again; +2 Str"
+    },
+    {
+     "lvl": 7,
+     "text": "Penetrating Damage; Mythic Mounted Combat"
+    },
+    {
+     "lvl": 8,
+     "text": "Unchanging; +2 Cha"
+    },
+    {
+     "lvl": 9,
+     "text": "Critical Master; Valiant Vault"
+    },
+    {
+     "lvl": 10,
+     "text": "Legendary champion; Mythic Presence; +2 Str"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Physical Might",
+     "why": ""
+    },
+    {
+     "item": "barding for your mount",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Dungeons and narrow corridors stop a mount; plan a dismounted weapon.",
+    "Your mount is not mythic: protect it."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free); Mythic Power Attack needs a ruling (Ask Your GM #2). The mounted feats are unchanged.",
+   "ask_your_gm": [
+    2
+   ],
+   "page": 27,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "name": "The Ki Fist of Legend",
+   "rating": 4,
+   "pitch": "A monk whose ki never runs out, whose fists ignore all damage reduction and strike as a larger creature, and who punches spells off foes.",
+   "online": "Tier 1 (Mythic Ki); peaks at tier 6 with Shatter Spells.",
+   "round": "Free action, 1 use: Mythic Ki (2 ki back, DR gone this turn). Move with Fleet Warrior, flurry, and Sudden Attack. Against a buffed foe, Shatter Spells with an unarmed strike.",
+   "tags": [
+    "melee",
+    "unarmed"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Monk (Unchained)."
+    },
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 17, Dex 14, Con 13, Int 8, Wis 16, Cha 7."
+    },
+    {
+     "what": "Strike",
+     "text": "Sudden Attack."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Str at tiers 2, 4 and 8; Wis at 6; Str at 10."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Improved Unarmed Strike (class), Stunning Fist, Power Attack, Improved Initiative, Weapon Focus (unarmed strike)."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Mythic Ki; Mythic Improved Unarmed Strike"
+    },
+    {
+     "lvl": 2,
+     "text": "Extra Mythic Power; +2 Str"
+    },
+    {
+     "lvl": 3,
+     "text": "Fleet Warrior; Titan Strike"
+    },
+    {
+     "lvl": 4,
+     "text": "Precision; +2 Str"
+    },
+    {
+     "lvl": 5,
+     "text": "Pure Destiny; Mythic Stunning Fist"
+    },
+    {
+     "lvl": 6,
+     "text": "Shatter Spells; +2 Wis"
+    },
+    {
+     "lvl": 7,
+     "text": "Elemental Fury; Mythic Power Attack"
+    },
+    {
+     "lvl": 8,
+     "text": "Extra Mythic Power again; +2 Str"
+    },
+    {
+     "lvl": 9,
+     "text": "Precision again; Mythic Improved Initiative"
+    },
+    {
+     "lvl": 10,
+     "text": "Legendary champion; Unchanging; +2 Str"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": ""
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Precision adds to your BAB iteratives, not the extra flurry attack.",
+    "Many monk choices need Wis too: the scores are stretched."
+   ],
+   "eitr": "Improved Unarmed Strike is replaced by Unarmed Combatant (a monk still gets unarmed strike from the class); Mythic Improved Unarmed Strike and Titan Strike need rulings (Ask Your GM #2).",
+   "ask_your_gm": [
+    2
+   ],
+   "page": 28,
+   "classes": [
+    [
+     "Monk (Unchained)",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "name": "The Smiting Paladin",
+   "rating": 5,
+   "pitch": "Smite every evil foe in the fight, with every hit ignoring all damage reduction, behind divine grace and lay on hands. The best-rounded champion.",
+   "online": "Tier 1 (Mythic Smite); peaks at tier 4.",
+   "round": "Free action, 1 use: Mythic Smite to refill smite evil; smite the target. Move and full attack with Fleet Warrior, add Sudden Attack. Against a single big evil, amazing initiative and Perfect Strike from tier 6.",
+   "tags": [
+    "melee",
+    "smite"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Paladin."
+    },
+    {
+     "what": "Race",
+     "text": "Human or aasimar."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16, Dex 12, Con 14, Int 8, Wis 10, Cha 16."
+    },
+    {
+     "what": "Strike",
+     "text": "Sudden Attack."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Str at tiers 2, 4 and 8; Cha at 6 and 10."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Power Attack, Weapon Focus, Improved Critical, Toughness, Extra Lay On Hands."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Mythic Smite; Mythic Power Attack"
+    },
+    {
+     "lvl": 2,
+     "text": "Extra Mythic Power; +2 Str"
+    },
+    {
+     "lvl": 3,
+     "text": "Fleet Warrior; Mythic Weapon Focus"
+    },
+    {
+     "lvl": 4,
+     "text": "Precision; +2 Str"
+    },
+    {
+     "lvl": 5,
+     "text": "Mythic Spellcasting; Extra Mythic Power (feat)"
+    },
+    {
+     "lvl": 6,
+     "text": "Perfect Strike; +2 Cha"
+    },
+    {
+     "lvl": 7,
+     "text": "Precision again; Mythic Improved Critical"
+    },
+    {
+     "lvl": 8,
+     "text": "Extra Mythic Power again; +2 Str"
+    },
+    {
+     "lvl": 9,
+     "text": "Mythic Presence; Mythic Toughness"
+    },
+    {
+     "lvl": 10,
+     "text": "Legendary champion; Unchanging; +2 Cha"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Physical Might",
+     "why": ""
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "smite and saves"
+    }
+   ],
+   "weak_points": [
+    "Smite works only on evil foes: against neutral monsters you are a good fighter, no more.",
+    "Paladin spells are few; Mythic Spellcasting is optional."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free); Mythic Power Attack needs a ruling (Ask Your GM #2).",
+   "ask_your_gm": [
+    2
+   ],
+   "page": 29,
+   "classes": [
+    [
+     "Paladin",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "name": "The Titan Barbarian",
+   "rating": 5,
+   "pitch": "Rage, grow a size as a free action, and sweep everything in your doubled reach. A barbarian made into a giant.",
+   "online": "Tier 1 (Mythic Rage); huge at tier 3 (Titan's Rage as a free action) and tier 6 (Sweeping Strike).",
+   "round": "Rage; free action, 1 use: Titan's Rage (bigger, more reach). Against one foe: move and full attack (Fleet Warrior) with Sudden Attack. Against a crowd: Sweeping Strike hits everything in reach.",
+   "tags": [
+    "melee",
+    "rage"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Barbarian (Unchained) (or Barbarian) with a two-handed reach or large weapon."
+    },
+    {
+     "what": "Race",
+     "text": "Human or half-orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18, Dex 13, Con 14, Int 8, Wis 12, Cha 10."
+    },
+    {
+     "what": "Strike",
+     "text": "Sudden Attack."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Str at tiers 2, 4, 6 and 10; Con at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Power Attack, Weapon Focus, Improved Critical, Toughness, Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Mythic Rage; Mythic Power Attack"
+    },
+    {
+     "lvl": 2,
+     "text": "Extra Mythic Power; +2 Str"
+    },
+    {
+     "lvl": 3,
+     "text": "Titan's Rage; Mythic Weapon Focus"
+    },
+    {
+     "lvl": 4,
+     "text": "Fleet Warrior; +2 Str"
+    },
+    {
+     "lvl": 5,
+     "text": "Precision; Mythic Toughness"
+    },
+    {
+     "lvl": 6,
+     "text": "Sweeping Strike; +2 Str"
+    },
+    {
+     "lvl": 7,
+     "text": "To the Death; Mythic Iron Will"
+    },
+    {
+     "lvl": 8,
+     "text": "Extra Mythic Power again; +2 Con"
+    },
+    {
+     "lvl": 9,
+     "text": "Precision again; Mythic Improved Critical"
+    },
+    {
+     "lvl": 10,
+     "text": "Legendary champion; Pure Destiny; +2 Str"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Physical Might",
+     "why": ""
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Titan's Rage doesn't stack with enlarge person.",
+    "Rage limits your skills and spell use; Will saves are your weak point."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free); Mythic Power Attack needs a ruling (Ask Your GM #2).",
+   "ask_your_gm": [
+    2
+   ],
+   "page": 29,
+   "classes": [
+    [
+     "Barbarian (Unchained)",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "name": "The Mythic Kineticist",
+   "rating": 4,
+   "pitch": "A kineticist who pays burn with mythic power instead: extra infusions on every blast, burn cut to nothing, and an infusion from outside your elements.",
+   "online": "Tier 1 (Overcharged Blast); peaks at tier 6 with Kinetic Font.",
+   "round": "Blast with an extra infusion from Overcharged Blast (2 less burn). Fleet Charge's swift-action move frees your move action to gather power. From tier 6, Kinetic Font cuts every blast's burn by 1 for a few rounds.",
+   "tags": [
+    "blast",
+    "ranged"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Kineticist."
+    },
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 16, Con 18, Int 10, Wis 10, Cha 8."
+    },
+    {
+     "what": "Strike",
+     "text": "Fleet Charge (for the free move; the attack is optional)."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Con at tiers 2, 4, 6 and 10; Dex at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Improved Initiative, Iron Will, Toughness, Great Fortitude."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Overcharged Blast; Mythic Improved Initiative"
+    },
+    {
+     "lvl": 2,
+     "text": "Extra Mythic Power; +2 Con"
+    },
+    {
+     "lvl": 3,
+     "text": "Unorthodox Infusion; Extra Mythic Power (feat)"
+    },
+    {
+     "lvl": 4,
+     "text": "Mythic Burn; +2 Con"
+    },
+    {
+     "lvl": 5,
+     "text": "Extra Mythic Power again; Mythic Iron Will"
+    },
+    {
+     "lvl": 6,
+     "text": "Kinetic Font; +2 Con"
+    },
+    {
+     "lvl": 7,
+     "text": "Pure Destiny; Mythic Toughness"
+    },
+    {
+     "lvl": 8,
+     "text": "Extra Mythic Power (third); +2 Dex"
+    },
+    {
+     "lvl": 9,
+     "text": "Mythic Sight; Mythic Great Fortitude"
+    },
+    {
+     "lvl": 10,
+     "text": "Legendary champion; Unchanging; +2 Con"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Physical Might",
+     "why": "Con"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "The champion abilities for weapons do little for blasts: most picks are kineticist abilities and universal ones.",
+    "Every ability here costs mythic power: the pool is your burn now."
+   ],
+   "eitr": "No change: the kineticist abilities and these feats are not touched by EitR.",
+   "ask_your_gm": [],
+   "page": 30,
+   "classes": [
+    [
+     "Kineticist",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "name": "The Dagger Storm",
+   "rating": 3,
+   "pitch": "A thrower who fills a 30-ft. cone with daggers from tier 6, and before that full attacks on the move at any range.",
+   "online": "Tier 1 (Distant Barrage with a thrown weapon); real at tier 6 with Fistful of Daggers.",
+   "round": "Swift: Distant Barrage with a dagger. Move (Fleet Warrior) and full attack with thrown weapons; from tier 6, against a group, Fistful of Daggers instead: one roll against everyone in a cone.",
+   "tags": [
+    "ranged",
+    "thrown"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Fighter (or Slayer) with daggers or throwing axes."
+    },
+    {
+     "what": "Race",
+     "text": "Human or halfling."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 17, Dex 16, Con 14, Int 10, Wis 11, Cha 7."
+    },
+    {
+     "what": "Strike",
+     "text": "Distant Barrage."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Dex at tiers 2, 4 and 8; Str at 6 and 10."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Quick Draw, Point-Blank Shot, Precise Shot, Rapid Shot, Distance Thrower, Weapon Focus."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Limitless Range; Mythic Quick Draw"
+    },
+    {
+     "lvl": 2,
+     "text": "Extra Mythic Power; +2 Dex"
+    },
+    {
+     "lvl": 3,
+     "text": "Precision; Mythic Rapid Shot"
+    },
+    {
+     "lvl": 4,
+     "text": "Fleet Warrior; +2 Dex"
+    },
+    {
+     "lvl": 5,
+     "text": "Penetrating Damage; Mythic Distance Thrower"
+    },
+    {
+     "lvl": 6,
+     "text": "Fistful of Daggers; +2 Str"
+    },
+    {
+     "lvl": 7,
+     "text": "Precision again; Mythic Weapon Focus"
+    },
+    {
+     "lvl": 8,
+     "text": "Extra Mythic Power again; +2 Dex"
+    },
+    {
+     "lvl": 9,
+     "text": "Pure Destiny; Mythic Point-Blank Shot"
+    },
+    {
+     "lvl": 10,
+     "text": "Legendary champion; Unchanging; +2 Str"
+    }
+   ],
+   "items": [
+    {
+     "item": "Blinkback Belt",
+     "why": "thrown weapons return"
+    },
+    {
+     "item": "a stack of matching magic daggers",
+     "why": "Fistful uses the weakest weapon thrown"
+    }
+   ],
+   "weak_points": [
+    "Thrown weapons need a lot of magic daggers: Fistful of Daggers uses the bonuses of the least powerful one thrown.",
+    "Before tier 6 this is a weaker archer."
+   ],
+   "eitr": "EitR is inconsistent about Point-Blank Shot; Mythic Point-Blank Shot needs a ruling (Ask Your GM #2).",
+   "ask_your_gm": [
+    2
+   ],
+   "page": 30,
+   "classes": [
+    [
+     "Fighter",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "name": "The Parrying Duelist",
+   "rating": 4,
+   "pitch": "A Dex swashbuckler who adds Dex to damage, wears armor as if it weighed nothing, parries with a mythic bonus and confirms every critical.",
+   "online": "Tier 1 (Mythic Weapon Finesse: Dex to damage); peaks at tier 6.",
+   "round": "Move and full attack (Fleet Warrior) with a rapier, plus Sudden Attack. When a big hit comes, parry it with Incredible Parry (+tier for 1 use) or Mythic Dodge (+10 AC against one attack).",
+   "tags": [
+    "melee",
+    "finesse",
+    "defence"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Swashbuckler with a rapier."
+    },
+    {
+     "what": "Race",
+     "text": "Human or elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 17, Con 14, Int 12, Wis 10, Cha 14."
+    },
+    {
+     "what": "Strike",
+     "text": "Sudden Attack."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Dex at tiers 2, 4, 6 and 10; Cha at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Weapon Finesse (class), Dodge, Improved Critical, Critical Focus, Combat Reflexes."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Armor Master; Mythic Weapon Finesse"
+    },
+    {
+     "lvl": 2,
+     "text": "Extra Mythic Power; +2 Dex"
+    },
+    {
+     "lvl": 3,
+     "text": "Incredible Parry; Mythic Dodge"
+    },
+    {
+     "lvl": 4,
+     "text": "Fleet Warrior; +2 Dex"
+    },
+    {
+     "lvl": 5,
+     "text": "Precision; Mythic Critical Focus"
+    },
+    {
+     "lvl": 6,
+     "text": "Critical Master; +2 Dex"
+    },
+    {
+     "lvl": 7,
+     "text": "Precision again; Mythic Improved Critical"
+    },
+    {
+     "lvl": 8,
+     "text": "Pure Destiny; +2 Cha"
+    },
+    {
+     "lvl": 9,
+     "text": "Extra Mythic Power again; Mythic Combat Reflexes"
+    },
+    {
+     "lvl": 10,
+     "text": "Legendary champion; Unchanging; +2 Dex"
+    }
+   ],
+   "items": [
+    {
+     "item": "Mithral chain shirt",
+     "why": "with Armor Master, no max Dex"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Dex"
+    }
+   ],
+   "weak_points": [
+    "Damage is lower than a two-hander until Mythic Weapon Finesse and the critical feats come together.",
+    "Parries spend attacks of opportunity or mythic power: track both."
+   ],
+   "eitr": "Weapon Finesse is removed (finesse weapons always use Dex to hit), so Mythic Weapon Finesse needs a ruling (Ask Your GM #2): the path depends on it. Dodge also covers Mobility.",
+   "ask_your_gm": [
+    2
+   ],
+   "page": 31,
+   "classes": [
+    [
+     "Swashbuckler",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Mythic in your campaign",
+   "text": "Mythic is an optional rules layer. The GM decides when you ascend, your source of power, how many trials each tier takes and whether every PC is mythic. The rules suggest a pace that keeps your tier at about half your level. Settle all four before you plan past 1st tier.",
+   "entries": [],
+   "page": 37
+  },
+  {
+   "n": 2,
+   "title": "Mythic feats when EitR removes the base feat",
+   "text": "The Elephant in the Room removes or merges several feats that mythic feats build on (Power Attack, Deadly Aim, Weapon Finesse, the Improved maneuver feats, Improved Unarmed Strike and others). EitR never mentions mythic. Agree how each mythic feat is reached: the usual ruling is that the replacement (for example Risky Strike for Power Attack) counts as the base feat.",
+   "entries": [
+    "Mythic Power Attack",
+    "Mythic Weapon Finesse",
+    "Mythic Deadly Aim",
+    "Mythic Improved Grapple",
+    "Titan Strike",
+    "Mythic Point-Blank Shot",
+    "Mythic Improved Trip",
+    "Mythic Improved Bull Rush",
+    "Mythic Improved Unarmed Strike",
+    "Mythic Furious Focus",
+    "Mythic Mobility",
+    "Mythic Throw Anything",
+    "Mythic Combat Expertise",
+    "The Mythic Two-Hander",
+    "The Reach Sentinel",
+    "The Mythic Archer",
+    "The Critical Master",
+    "The Unbreakable Grappler",
+    "The Mythic Lancer",
+    "The Ki Fist of Legend",
+    "The Smiting Paladin",
+    "The Titan Barbarian",
+    "The Dagger Storm",
+    "The Parrying Duelist"
+   ],
+   "page": 37
+  },
+  {
+   "n": 3,
+   "title": "Force of will: 6th or 7th tier",
+   "text": "Table 1-1 lists force of will at 6th tier, but the ability's own text says 7th tier. Agree which one your table uses.",
+   "entries": [],
+   "page": 37
+  },
+  {
+   "n": 4,
+   "title": "Place-bound and source-bound path abilities",
+   "text": "Some path abilities need a Mythic Realms location (Cenotaph, Doorway to the Red Star, Mana Well, Mordant Spire, Star Tower), a Herald trial (Mythic Origins), power from a cyclops myth-speaker (Distant Shores), a godling parent or the Hidden Ascension Stone. Only take them if your campaign gives you that source.",
+   "entries": [
+    "Myth Slayer",
+    "Seal of the Star Tower",
+    "Voice of the Spire",
+    "Spellscarred",
+    "As Foretold",
+    "Defy Death",
+    "Hidden Name 434 Physiology",
+    "Touched by the Depths",
+    "Mortal Herald",
+    "Dampen Magic",
+    "Telepathic Mindlink",
+    "Waters of Contemplation",
+    "Seat of Power"
+   ],
+   "page": 37
+  },
+  {
+   "n": 5,
+   "title": "Legendary items",
+   "text": "The GM decides the trial that bonds you to a legendary item, and can change the rolls an item's legendary surge applies to. Agree the item and its first abilities when you take the path ability.",
+   "entries": [],
+   "page": 37
+  },
+  {
+   "n": 6,
+   "title": "Experience and wealth for mythic characters",
+   "text": "Mythic characters face higher adjusted CRs, so the rules suggest the medium or slow XP and treasure track. Your level-to-tier ratio, and so the Build Path tables, depend on that choice.",
+   "entries": [],
+   "page": 37
+  },
+  {
+   "n": 7,
+   "title": "When mythic power comes back",
+   "text": "The rules say you can spend your mythic power \"each day\" and that it refreshes completely each day, but not at what moment. Agree one: at dawn, or after your 8 hours of rest (when spellcasters prepare). Recuperation and other mid-day rests never restore it.",
+   "entries": [],
+   "page": 37
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 35,
+  "depends_page": 35,
+  "depends_on_eitr": {
+   "Mythic Power Attack": "Rating 5 under The Elephant in the Room: Power Attack is removed. Risky Strike is free at BAB +1. If Risky Strike counts as Power Attack for this feat, it is just as strong (Ask Your GM #2).",
+   "Mythic Weapon Finesse": "Rating 5 under The Elephant in the Room: Weapon Finesse is removed (finesse weapons always use Dex to hit). Agree that finesse users qualify (Ask Your GM #2).",
+   "Mythic Deadly Aim": "Rating 4 under The Elephant in the Room: Deadly Aim is removed. Risky Strike is free at BAB +1. Agree whether Risky Strike counts (Ask Your GM #2).",
+   "Mythic Two-Weapon Fighting": "Rating 4 under The Elephant in the Room: EitR changes Two-Weapon Fighting itself. The mythic feat still removes whatever attack penalties remain.",
+   "Mythic Improved Grapple": "Rating 4 under The Elephant in the Room: Improved Grapple is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+   "Titan Strike": "Rating 4 under The Elephant in the Room: Its prerequisite rests on Improved Unarmed Strike, which EitR replaces (Ask Your GM #2).",
+   "Mythic Point-Blank Shot": "Rating 3 under The Elephant in the Room: EitR is inconsistent: its feat table keeps Point-Blank Shot (needing Precise Shot) but Appendix IV says it is gone (Ask Your GM #2).",
+   "Mythic Dodge": "Rating 3 under The Elephant in the Room: EitR's Dodge also covers Mobility. The mythic feat works the same.",
+   "Mythic Shield Focus": "Rating 3 under The Elephant in the Room: EitR changes Shield Focus itself. The mythic feat still adds the shield to touch AC.",
+   "Mythic Improved Trip": "Rating 3 under The Elephant in the Room: Improved Trip is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Bull Rush": "Rating 3 under The Elephant in the Room: Improved Bull Rush is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Unarmed Strike": "Rating 3 under The Elephant in the Room: Improved Unarmed Strike is replaced by Unarmed Combatant (Ask Your GM #2).",
+   "Mythic Furious Focus": "Rating 2 under The Elephant in the Room: Its prerequisite Power Attack is removed (Ask Your GM #2).",
+   "Mythic Mobility": "Rating 2 under The Elephant in the Room: Mobility is merged into Dodge. Agree whether Dodge qualifies (Ask Your GM #2).",
+   "Mythic Throw Anything": "Rating 2 under The Elephant in the Room: Throw Anything is folded into Catch Off-Guard (Ask Your GM #2).",
+   "Mythic Catch Off-Guard": "Rating 2 under The Elephant in the Room: EitR changes Catch Off-Guard (it absorbs Throw Anything). The mythic feat's damage still applies.",
+   "Mythic Combat Expertise": "Rating 2 under The Elephant in the Room: Combat Expertise is removed. Defensive Stance is free at BAB +1 (Ask Your GM #2)."
+  },
+  "dependent_keys": [
+   "mythic:Mythic Power Attack",
+   "mythic:Mythic Weapon Finesse",
+   "mythic:Mythic Deadly Aim",
+   "mythic:Mythic Two-Weapon Fighting",
+   "mythic:Mythic Improved Grapple",
+   "mythic:Titan Strike",
+   "mythic:Mythic Point-Blank Shot",
+   "mythic:Mythic Dodge",
+   "mythic:Mythic Shield Focus",
+   "mythic:Mythic Improved Trip",
+   "mythic:Mythic Improved Bull Rush",
+   "mythic:Mythic Improved Unarmed Strike",
+   "mythic:Mythic Furious Focus",
+   "mythic:Mythic Mobility",
+   "mythic:Mythic Throw Anything",
+   "mythic:Mythic Catch Off-Guard",
+   "mythic:Mythic Combat Expertise"
+  ],
+  "dependent": [
+   "mythic:Mythic Power Attack",
+   "mythic:Mythic Weapon Finesse",
+   "mythic:Mythic Deadly Aim",
+   "mythic:Mythic Two-Weapon Fighting",
+   "mythic:Mythic Improved Grapple",
+   "mythic:Titan Strike",
+   "mythic:Mythic Point-Blank Shot",
+   "mythic:Mythic Dodge",
+   "mythic:Mythic Shield Focus",
+   "mythic:Mythic Improved Trip",
+   "mythic:Mythic Improved Bull Rush",
+   "mythic:Mythic Improved Unarmed Strike",
+   "mythic:Mythic Furious Focus",
+   "mythic:Mythic Mobility",
+   "mythic:Mythic Throw Anything",
+   "mythic:Mythic Catch Off-Guard",
+   "mythic:Mythic Combat Expertise",
+   "Build path: The Mythic Two-Hander",
+   "Build path: The Reach Sentinel",
+   "Build path: The Mythic Archer",
+   "Build path: The Critical Master",
+   "Build path: The Unbreakable Grappler",
+   "Build path: The Mythic Lancer",
+   "Build path: The Ki Fist of Legend",
+   "Build path: The Smiting Paladin",
+   "Build path: The Titan Barbarian",
+   "Build path: The Mythic Kineticist",
+   "Build path: The Dagger Storm",
+   "Build path: The Parrying Duelist"
+  ],
+  "not_dependent": [
+   "The mythic rules, tiers and base mythic abilities",
+   "The Champion's strike and every path ability",
+   "Universal path abilities",
+   "Mythic feats whose base feat EitR keeps unchanged",
+   "Base class ratings"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 35,
+  "depends_page": 35,
+  "depends_on_eitr": {
+   "Mythic Power Attack": "Rating 5 under The Elephant in the Room: Power Attack is removed. Risky Strike is free at BAB +1. If Risky Strike counts as Power Attack for this feat, it is just as strong (Ask Your GM #2).",
+   "Mythic Weapon Finesse": "Rating 5 under The Elephant in the Room: Weapon Finesse is removed (finesse weapons always use Dex to hit). Agree that finesse users qualify (Ask Your GM #2).",
+   "Mythic Deadly Aim": "Rating 4 under The Elephant in the Room: Deadly Aim is removed. Risky Strike is free at BAB +1. Agree whether Risky Strike counts (Ask Your GM #2).",
+   "Mythic Two-Weapon Fighting": "Rating 4 under The Elephant in the Room: EitR changes Two-Weapon Fighting itself. The mythic feat still removes whatever attack penalties remain.",
+   "Mythic Improved Grapple": "Rating 4 under The Elephant in the Room: Improved Grapple is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+   "Titan Strike": "Rating 4 under The Elephant in the Room: Its prerequisite rests on Improved Unarmed Strike, which EitR replaces (Ask Your GM #2).",
+   "Mythic Point-Blank Shot": "Rating 3 under The Elephant in the Room: EitR is inconsistent: its feat table keeps Point-Blank Shot (needing Precise Shot) but Appendix IV says it is gone (Ask Your GM #2).",
+   "Mythic Dodge": "Rating 3 under The Elephant in the Room: EitR's Dodge also covers Mobility. The mythic feat works the same.",
+   "Mythic Shield Focus": "Rating 3 under The Elephant in the Room: EitR changes Shield Focus itself. The mythic feat still adds the shield to touch AC.",
+   "Mythic Improved Trip": "Rating 3 under The Elephant in the Room: Improved Trip is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Bull Rush": "Rating 3 under The Elephant in the Room: Improved Bull Rush is replaced by Deft and Powerful Maneuvers (Ask Your GM #2).",
+   "Mythic Improved Unarmed Strike": "Rating 3 under The Elephant in the Room: Improved Unarmed Strike is replaced by Unarmed Combatant (Ask Your GM #2).",
+   "Mythic Furious Focus": "Rating 2 under The Elephant in the Room: Its prerequisite Power Attack is removed (Ask Your GM #2).",
+   "Mythic Mobility": "Rating 2 under The Elephant in the Room: Mobility is merged into Dodge. Agree whether Dodge qualifies (Ask Your GM #2).",
+   "Mythic Throw Anything": "Rating 2 under The Elephant in the Room: Throw Anything is folded into Catch Off-Guard (Ask Your GM #2).",
+   "Mythic Catch Off-Guard": "Rating 2 under The Elephant in the Room: EitR changes Catch Off-Guard (it absorbs Throw Anything). The mythic feat's damage still applies.",
+   "Mythic Combat Expertise": "Rating 2 under The Elephant in the Room: Combat Expertise is removed. Defensive Stance is free at BAB +1 (Ask Your GM #2)."
+  },
+  "dependent_keys": [
+   "mythic:Mythic Power Attack",
+   "mythic:Mythic Weapon Finesse",
+   "mythic:Mythic Deadly Aim",
+   "mythic:Mythic Two-Weapon Fighting",
+   "mythic:Mythic Improved Grapple",
+   "mythic:Titan Strike",
+   "mythic:Mythic Point-Blank Shot",
+   "mythic:Mythic Dodge",
+   "mythic:Mythic Shield Focus",
+   "mythic:Mythic Improved Trip",
+   "mythic:Mythic Improved Bull Rush",
+   "mythic:Mythic Improved Unarmed Strike",
+   "mythic:Mythic Furious Focus",
+   "mythic:Mythic Mobility",
+   "mythic:Mythic Throw Anything",
+   "mythic:Mythic Catch Off-Guard",
+   "mythic:Mythic Combat Expertise"
+  ],
+  "dependent": [
+   "mythic:Mythic Power Attack",
+   "mythic:Mythic Weapon Finesse",
+   "mythic:Mythic Deadly Aim",
+   "mythic:Mythic Two-Weapon Fighting",
+   "mythic:Mythic Improved Grapple",
+   "mythic:Titan Strike",
+   "mythic:Mythic Point-Blank Shot",
+   "mythic:Mythic Dodge",
+   "mythic:Mythic Shield Focus",
+   "mythic:Mythic Improved Trip",
+   "mythic:Mythic Improved Bull Rush",
+   "mythic:Mythic Improved Unarmed Strike",
+   "mythic:Mythic Furious Focus",
+   "mythic:Mythic Mobility",
+   "mythic:Mythic Throw Anything",
+   "mythic:Mythic Catch Off-Guard",
+   "mythic:Mythic Combat Expertise",
+   "Build path: The Mythic Two-Hander",
+   "Build path: The Reach Sentinel",
+   "Build path: The Mythic Archer",
+   "Build path: The Critical Master",
+   "Build path: The Unbreakable Grappler",
+   "Build path: The Mythic Lancer",
+   "Build path: The Ki Fist of Legend",
+   "Build path: The Smiting Paladin",
+   "Build path: The Titan Barbarian",
+   "Build path: The Mythic Kineticist",
+   "Build path: The Dagger Storm",
+   "Build path: The Parrying Duelist"
+  ],
+  "not_dependent": [
+   "The mythic rules, tiers and base mythic abilities",
+   "The Champion's strike and every path ability",
+   "Universal path abilities",
+   "Mythic feats whose base feat EitR keeps unchanged",
+   "Base class ratings"
+  ]
+ },
+ "meta": {
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/mythic_champion/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "MathFinder 1e Mythic Champion Guide v1.3.pdf (v1.4: Disabling Strike disables an arm or a leg, not a wing, and five shared mythic feat notes are corrected; v1.3 corrected which creatures are immune to critical hits)",
+  "lvl_label": "min_level and build path levels count tiers, not class levels"
+ }
+}

@@ -1,0 +1,317 @@
+{
+ "guide": "MathFinder 1e Hidden Halfling Railroad Tiller Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Hidden Halfling Railroad Tiller Guide (MF1)",
+ "classes": [
+  "Hidden Halfling Railroad Tiller"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Scarecrow": {
+   "rating": 4,
+   "note": "At 2nd, +1 morale on attack and damage against creatures that threaten attacks of opportunity on your crop, +1 every 2 levels to +5 at 10th.",
+   "page": 2,
+   "db": "Scarecrow (Ex)",
+   "ref": "classes/prestige.md:904-967",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Halfling%20Railroad%20Tiller"
+  },
+  "feature:Teamwork Feat": {
+   "rating": 4,
+   "note": "Bonus teamwork feats at 2nd, 6th and 10th.",
+   "page": 2,
+   "db": "Teamwork Feat",
+   "ref": "classes/prestige.md:904-967",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Halfling%20Railroad%20Tiller"
+  },
+  "feature:Sneak Attack": {
+   "rating": 3,
+   "note": "+1d6 at 3rd, 6th and 9th, stacking with other sneak attack.",
+   "page": 2,
+   "db": "Sneak Attack",
+   "ref": "classes/prestige.md:904-967",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Halfling%20Railroad%20Tiller"
+  },
+  "feature:Crop Guardian": {
+   "rating": 3,
+   "note": "At 2nd, aid another gives a crop member +3 instead of +2; stacks with vigilante levels for crop vigilance.",
+   "page": 2,
+   "db": "Crop Guardian (Ex)",
+   "ref": "classes/prestige.md:904-967",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Halfling%20Railroad%20Tiller"
+  },
+  "feature:Favored Barn": {
+   "rating": 3,
+   "note": "At 5th, 7th and 9th, a community where you get +2 initiative and +2 Knowledge (local), Perception, Stealth and Survival (half for your crop), leave no trail, and always find a safe house.",
+   "page": 2,
+   "db": "Favored Barn (Ex)",
+   "ref": "classes/prestige.md:904-967",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Halfling%20Railroad%20Tiller"
+  },
+  "feeder:Rogue (Unchained)": {
+   "rating": 3,
+   "note": "Sneak attack stacks, finesse training keeps working; rogue talents stall.",
+   "page": 2,
+   "db": "Rogue (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue%20%28Unchained%29"
+  },
+  "feeder:Vigilante": {
+   "rating": 3,
+   "note": "Talents meet the entry, and the Hidden Halfling Railroad harvester archetype stacks with crop guardian.",
+   "page": 2,
+   "db": "Vigilante",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Vigilante"
+  },
+  "feeder:Slayer": {
+   "rating": 2,
+   "note": "Full BAB and Survival, but enters at 7th.",
+   "page": 2,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feeder:Ninja": {
+   "rating": 2,
+   "note": "Sneak attack +2d6 at 3rd; ki tricks stall.",
+   "page": 2,
+   "db": "Ninja",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ninja"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Freedom runner",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Rogue (Unchained)",
+     10
+    ],
+    [
+     "Hidden Halfling Railroad Tiller",
+     10
+    ]
+   ],
+   "summary": "A human Unchained rogue 5 who enters at 6th, leads a crop of allies with shared teamwork feats, and finishes as a rogue."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Freedom runner",
+   "rating": 2,
+   "pitch": "A human Unchained rogue 5 who enters at 6th, leads a crop of allies with shared teamwork feats, and finishes as a rogue.",
+   "online": "Online at 6th (Hidden Halfling Railroad crop); scarecrow at 7th; first favored barn at 10th; +5 scarecrow at 15th.",
+   "round": "Designate the crop before the fight; flank with crop members using Paired Opportunists and Outflank; hit foes that threaten them for scarecrow damage.",
+   "tags": [
+    "skills",
+    "melee",
+    "support"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 18 (16 + 2), Con 12, Int 14, Wis 13, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Rogue (Unchained) 5, Hidden Halfling Railroad tiller 10, rogue 5."
+    },
+    {
+     "what": "Weapon",
+     "text": "Rapier with finesse training; a short bow; a chain shirt."
+    }
+   ],
+   "multiclass": "Rogue to 5, all ten tiller levels, then rogue.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rogue 1: Paired Opportunists, Escape Route (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Rogue 3: Precise Strike. Sneak attack +2d6."
+    },
+    {
+     "lvl": 5,
+     "text": "Rogue 5: Improved Initiative. Five ranks in Disguise, Stealth and Survival."
+    },
+    {
+     "lvl": 6,
+     "text": "Hidden Halfling Railroad tiller 1: Hidden Halfling Railroad crop, swift sower."
+    },
+    {
+     "lvl": 7,
+     "text": "Hidden Halfling Railroad tiller 2: Outflank, Shake It Off (bonus). Scarecrow +1."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Halfling Railroad tiller 4: Toughness."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Halfling Railroad tiller 6: Iron Will, Coordinated Defense (bonus)."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Halfling Railroad tiller 8: Combat Reflexes."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Halfling Railroad tiller 10: Lightning Reflexes, Swap Places (bonus). Scarecrow +5."
+    },
+    {
+     "lvl": 17,
+     "text": "Rogue 7: Great Fortitude."
+    },
+    {
+     "lvl": 19,
+     "text": "Rogue 9: Weapon Focus (rapier)."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of alluring charisma",
+     "why": "A bigger crop (3 + Cha allies)."
+    },
+    {
+     "item": "Hat of disguise",
+     "why": "Disguise is half your job."
+    },
+    {
+     "item": "Cloak of elvenkind",
+     "why": "Stealth for you; the class is about moving unseen."
+    }
+   ],
+   "weak_points": [
+    "Teamwork feats do nothing unless allies have them too.",
+    "Rogue talents stop for ten levels.",
+    "Favored barns only help inside chosen towns."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Rogue (Unchained)",
+     10
+    ],
+    [
+     "Hidden Halfling Railroad Tiller",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Teamwork feats for the party",
+   "text": "The class gives teamwork feats but no way to share them. Agree with the other players whether they will take matching teamwork feats, or whether a cavalier ally can share them with tactician. A hunter's tactics shares only with its companion, and an inquisitor's solo tactics only helps the inquisitor.",
+   "entries": [
+    "Freedom runner"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Favored barns in the campaign",
+   "text": "Favored barns need communities of 100 or more people that you will visit. Agree which towns matter before you choose them.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Rogue (Unchained) 5": 6,
+    "Vigilante 5": 6,
+    "Slayer 6": 7
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_bellflower_tiller/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

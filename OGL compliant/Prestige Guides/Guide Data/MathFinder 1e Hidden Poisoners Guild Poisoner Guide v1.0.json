@@ -1,0 +1,366 @@
+{
+ "guide": "MathFinder 1e Hidden Poisoners Guild Poisoner Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Hidden Poisoners Guild Poisoner Guide (MF1)",
+ "classes": [
+  "Hidden Poisoners Guild Poisoner"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Swift Poisoning": {
+   "rating": 4,
+   "note": "At 6th, draw and apply poison as a swift action, without provoking if a hand is free.",
+   "page": 2,
+   "db": "Swift Poisoning (Ex)",
+   "ref": "classes/prestige.md:1716-1799",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Poisoners%20Guild%20Poisoner"
+  },
+  "feature:Instantaneous Toxicology": {
+   "rating": 4,
+   "note": "At 8th, craft a poison as a full-round action (it lasts 10 minutes per level), or an unstable toxin at 1/10 the price that must be used by your next turn.",
+   "page": 2,
+   "db": "Instantaneous Toxicology (Ex)",
+   "ref": "classes/prestige.md:1716-1799",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Poisoners%20Guild%20Poisoner"
+  },
+  "feature:Toxic Trick": {
+   "rating": 3,
+   "note": "At 2nd and every 2 levels, a trick usable Int + half your level times a day, DC 10 + class level + Int: smoke and poison bombs, tailored toxin (+2 DC against a type), combine poisons, concentrate poison, poison spell-like abilities and traps.",
+   "page": 2,
+   "db": "Toxic Trick",
+   "ref": "classes/prestige.md:1716-1799",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Poisoners%20Guild%20Poisoner"
+  },
+  "feature:Quick Poisoning": {
+   "rating": 3,
+   "note": "Poison a weapon as a move action, and craft poisons in half the time.",
+   "page": 2,
+   "db": "Quick Poisoning (Ex)",
+   "ref": "classes/prestige.md:1716-1799",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Poisoners%20Guild%20Poisoner"
+  },
+  "feature:Master Poisoner": {
+   "rating": 3,
+   "note": "Half your level on Craft (alchemy) for poison, and an hour's work changes a poison to contact, ingested, inhaled or injury.",
+   "page": 2,
+   "db": "Master Poisoner (Ex)",
+   "ref": "classes/prestige.md:1716-1799",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Poisoners%20Guild%20Poisoner"
+  },
+  "feature:Treacherous Toxin": {
+   "rating": 3,
+   "note": "At 5th, give up 1d6 sneak attack damage for +1 on the poison's save DC.",
+   "page": 2,
+   "db": "Treacherous Toxin (Ex)",
+   "ref": "classes/prestige.md:1716-1799",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Poisoners%20Guild%20Poisoner"
+  },
+  "feature:Sneak Attack": {
+   "rating": 3,
+   "note": "+1d6 at 5th, +2d6 at 10th; stacks with other sneak attack.",
+   "page": 2,
+   "db": "Sneak Attack (Ex)",
+   "ref": "classes/prestige.md:1716-1799",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Poisoners%20Guild%20Poisoner"
+  },
+  "feature:Poison Resistance": {
+   "rating": 2,
+   "note": "+2 on saves against poison, +4 at 4th, +6 at 7th, immunity at 9th; alchemist levels stack.",
+   "page": 2,
+   "db": "Poison Resistance (Ex)",
+   "ref": "classes/prestige.md:1716-1799",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Poisoners%20Guild%20Poisoner"
+  },
+  "feature:Toxic Manufactory": {
+   "rating": 2,
+   "note": "At 3rd, craft Int-modifier doses of poison at once, measuring progress in gp.",
+   "page": 2,
+   "db": "Toxic Manufactory (Ex)",
+   "ref": "classes/prestige.md:1716-1799",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Poisoners%20Guild%20Poisoner"
+  },
+  "feature:Trapster": {
+   "rating": 2,
+   "note": "At 3rd, class level on Perception for traps and on poison-trap checks; +1 to +3 on your poisoned traps.",
+   "page": 2,
+   "db": "Trapster (Ex)",
+   "ref": "classes/prestige.md:1716-1799",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Poisoners%20Guild%20Poisoner"
+  },
+  "feature:Toxic Apothecary": {
+   "rating": 1,
+   "note": "At 2nd, detect poison at will as a swift action, and half your level on Heal against poison.",
+   "page": 2,
+   "db": "Toxic Apothecary (Ex and Sp)",
+   "ref": "classes/prestige.md:1716-1799",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Poisoners%20Guild%20Poisoner"
+  },
+  "feeder:Ninja": {
+   "rating": 4,
+   "note": "Enters at 6th; sneak attack and ki stack with poison; ninja tricks stall.",
+   "page": 2,
+   "db": "Ninja",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ninja"
+  },
+  "feeder:Alchemist": {
+   "rating": 3,
+   "note": "Enters at 6th; Int drives tricks and crafting; bombs, extracts and discoveries stall.",
+   "page": 2,
+   "db": "Alchemist",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Alchemist"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Venom blade",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Ninja",
+     10
+    ],
+    [
+     "Hidden Poisoners Guild Poisoner",
+     10
+    ]
+   ],
+   "summary": "A human two-weapon ninja 5 who enters at 6th, poisons both blades every round, and finishes as a ninja."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Venom blade",
+   "rating": 3,
+   "pitch": "A human two-weapon ninja 5 who enters at 6th, poisons both blades every round, and finishes as a ninja.",
+   "online": "Online at 6th (quick poisoning); first trick at 7th; treacherous toxin at 10th; swift poisoning at 11th; unstable toxins at 13th.",
+   "round": "Swift-action poison on a blade, flank, then full attack; trade sneak attack dice for a higher DC on tough foes.",
+   "tags": [
+    "melee",
+    "poison"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 18 (16 + 2), Con 14, Int 14, Wis 12, Cha 13."
+    },
+    {
+     "what": "Classes",
+     "text": "Ninja 5, Hidden Poisoners Guild Poisoner 10, ninja 5."
+    },
+    {
+     "what": "Skills",
+     "text": "Craft (alchemy), Craft (traps), Heal and Sleight of Hand to 5 by 5th."
+    }
+   ],
+   "multiclass": "Ninja to 5, all ten poisoner levels, then ninja.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Ninja 1: Weapon Finesse, Two-Weapon Fighting (human). Poison use, sneak attack."
+    },
+    {
+     "lvl": 3,
+     "text": "Ninja 3: Improved Initiative."
+    },
+    {
+     "lvl": 5,
+     "text": "Ninja 5: Weapon Focus (short sword). Four skills at 5 ranks; 1,000 gp of poison donated."
+    },
+    {
+     "lvl": 6,
+     "text": "Hidden Poisoners Guild Poisoner 1: master poisoner, quick poisoning."
+    },
+    {
+     "lvl": 7,
+     "text": "Hidden Poisoners Guild Poisoner 2: Iron Will. Toxic trick (tailored toxin: humanoid (human))."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Poisoners Guild Poisoner 4: Double Slice. Toxic trick (smoke bomb)."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Poisoners Guild Poisoner 6: Improved Two-Weapon Fighting. Swift poisoning; toxic trick (poison bomb)."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Poisoners Guild Poisoner 8: Great Fortitude. Instantaneous toxicology; toxic trick (combine poison)."
+    },
+    {
+     "lvl": 14,
+     "text": "Hidden Poisoners Guild Poisoner 9: poison immunity."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Poisoners Guild Poisoner 10: Combat Reflexes. Toxic trick (concentrate poison)."
+    },
+    {
+     "lvl": 17,
+     "text": "Ninja 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 19,
+     "text": "Ninja 9: Two-Weapon Rend."
+    },
+    {
+     "lvl": 20,
+     "text": "Ninja 10: sneak attack +5d6 from ninja, +2d6 from the poisoner."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 short swords",
+     "why": "Two blades to carry two doses of poison."
+    },
+    {
+     "item": "An alchemist's lab",
+     "why": "For changing poison types and crafting."
+    },
+    {
+     "item": "Belt of incredible dexterity",
+     "why": "Attacks, AC and Sleight of Hand."
+    }
+   ],
+   "weak_points": [
+    "Useless against poison-immune foes.",
+    "Only +2d6 sneak attack from ten levels.",
+    "Poisons and the entry donation cost gold."
+   ],
+   "eitr": "Under EitR, Weapon Finesse is removed (Dex to hit with light weapons is free) and Improved Two-Weapon Fighting is replaced by Greater Two-Weapon Fighting (Dex 15, BAB +6), so the 1st and 11th-level picks change.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Ninja",
+     10
+    ],
+    [
+     "Hidden Poisoners Guild Poisoner",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "The guild and its donation",
+   "text": "Entry needs 1,000 gp of crafted poisons donated to the Hidden Poisoners Guild Poisoners' Guild. Agree how the guild fits your campaign, and whether the donation can be made on the road.",
+   "entries": [
+    "Venom blade"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Poison in play",
+   "text": "Poison legality, prices and how many foes are immune decide how good the class is. Agree with your GM how often poison will matter, and whether using it is an evil act at your table.",
+   "entries": [
+    "Venom blade"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Venom blade"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Venom blade"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Ninja 5": 6,
+    "Alchemist 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_daggermark_poisoner/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

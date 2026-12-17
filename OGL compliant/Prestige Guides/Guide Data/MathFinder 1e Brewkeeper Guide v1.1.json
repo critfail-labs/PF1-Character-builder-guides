@@ -1,0 +1,375 @@
+{
+ "guide": "MathFinder 1e Brewkeeper Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Brewkeeper Guide (MF1)",
+ "classes": [
+  "Brewkeeper"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Distilled Spells": {
+   "rating": 5,
+   "note": "At 1st, spend 1 minute to turn a prepared spell, extract or unused slot into a draught anyone can drink, for any spell that could be a potion or oil, of any level. It lasts 24 hours and holds its slot until used or expired. An alchemist's extracts work as if infused.",
+   "page": 2,
+   "db": "Distilled Spells (Su)",
+   "ref": "classes/prestige.md:1121-1203",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brewkeeper"
+  },
+  "feature:Helpful Homebrew": {
+   "rating": 4,
+   "note": "At 2nd and every 2 levels, choose a metamagic effect: Extend or Tenacious at 2nd, Empower, Fleeting or Silent at 4th, Maximize at 6th. A swift action and brew points equal to the level increase apply it to a spell, extract or draught, with no higher slot.",
+   "page": 2,
+   "db": "Helpful Homebrew (Su)",
+   "ref": "classes/prestige.md:1121-1203",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brewkeeper"
+  },
+  "feature:Harmful Homebrew": {
+   "rating": 4,
+   "note": "At 3rd, 1 brew point as a swift action when a splash weapon or touch spell hits: Fortitude save or entangled, fatigued or prone; sickened 1 round on a save. Dazed, confused or staggered at 6th, nauseated or exhausted at 9th. Bombs count.",
+   "page": 2,
+   "db": "Harmful Homebrew (Su)",
+   "ref": "classes/prestige.md:1121-1203",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brewkeeper"
+  },
+  "feature:Potion Master": {
+   "rating": 4,
+   "note": "At 3rd, a move action to drink or give a potion with your own caster level instead of the potion's, and with a helpful homebrew. Cheap low-level potions scale with you.",
+   "page": 2,
+   "db": "Potion Master (Ex)",
+   "ref": "classes/prestige.md:1121-1203",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brewkeeper"
+  },
+  "feature:True Brewkeeper": {
+   "rating": 4,
+   "note": "At 10th, make a draught as part of casting or drawing an extract, and apply three homebrews at once; faithful drinker covers all saves.",
+   "page": 2,
+   "db": "True Brewkeeper (Su)",
+   "ref": "classes/prestige.md:1121-1203",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brewkeeper"
+  },
+  "feature:Brew Specialization": {
+   "rating": 3,
+   "note": "At 5th, apply two homebrews with one swift action, paying for both.",
+   "page": 2,
+   "db": "Brew Specialization (Su)",
+   "ref": "classes/prestige.md:1121-1203",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brewkeeper"
+  },
+  "feature:Brew Reservoir": {
+   "rating": 2,
+   "note": "At 2nd, the 3 + class level brew points that fuel homebrews, refilled when you prepare.",
+   "page": 2,
+   "db": "Brew Reservoir (Su)",
+   "ref": "classes/prestige.md:1121-1203",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brewkeeper"
+  },
+  "feature:Quick Brewing": {
+   "rating": 2,
+   "note": "At 7th, make a draught as a full-round action instead of 1 minute.",
+   "page": 2,
+   "db": "Quick Brewing (Su)",
+   "ref": "classes/prestige.md:1121-1203",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brewkeeper"
+  },
+  "feature:Faithful Drinker": {
+   "rating": 2,
+   "note": "+2 sacred on Will saves for 1 round after you drink a potion, elixir, mutagen or draught.",
+   "page": 2,
+   "db": "Faithful Drinker (Ex)",
+   "ref": "classes/prestige.md:1121-1203",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brewkeeper"
+  },
+  "feeder:Alchemist": {
+   "rating": 4,
+   "note": "Enters at 6th; bombs take harmful homebrews and extracts become draughts for the party. Bombs and discoveries stall.",
+   "page": 2,
+   "db": "Alchemist",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Alchemist"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "Enters at 6th; buff spells as draughts and potions at full caster level. Channel energy stalls.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Inquisitor": {
+   "rating": 3,
+   "note": "Enters at 6th; judgments and bane stall, but buffs and potions keep coming.",
+   "page": 2,
+   "db": "Inquisitor",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Inquisitor"
+  },
+  "feeder:Bard": {
+   "rating": 3,
+   "note": "Enters at 6th; good buffs to distill, but bardic performance stalls.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Oracle": {
+   "rating": 2,
+   "note": "Enters at 6th or later; few spells known to distill.",
+   "page": 2,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Holy bombardier",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Alchemist",
+     10
+    ],
+    [
+     "Brewkeeper",
+     10
+    ]
+   ],
+   "summary": "A human alchemist 5 who enters at 6th, throws bombs that knock foes prone or daze them, and hands out draughts before every fight."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Holy bombardier",
+   "rating": 3,
+   "pitch": "A human alchemist 5 who enters at 6th, throws bombs that knock foes prone or daze them, and hands out draughts before every fight.",
+   "online": "Online at 6th (distilled spells); harmful homebrew at 8th; two homebrews per bomb at 10th; dazing bombs at 11th; true brewkeeper at 15th.",
+   "round": "Before the fight, hand out draughts and extend them. In it, throw a bomb and spend 1 brew point to knock the target prone or daze it.",
+   "tags": [
+    "support",
+    "ranged"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 16, Con 14, Int 18 (16 + 2), Wis 12, Cha 8."
+    },
+    {
+     "what": "Classes",
+     "text": "Alchemist 5, Brewkeeper 10, alchemist 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Neutral good or chaotic good, and the class's god."
+    }
+   ],
+   "multiclass": "Alchemist to 5, all ten brewkeeper levels, then alchemist.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Alchemist 1: Point-Blank Shot, Precise Shot (human), Brew Potion (bonus). Bombs."
+    },
+    {
+     "lvl": 3,
+     "text": "Alchemist 3: Rapid Shot."
+    },
+    {
+     "lvl": 5,
+     "text": "Alchemist 5: Extra Bombs. Five ranks of Craft (alchemy)."
+    },
+    {
+     "lvl": 6,
+     "text": "Brewkeeper 1: distilled spells, faithful drinker."
+    },
+    {
+     "lvl": 7,
+     "text": "Brewkeeper 2: Improved Initiative. Brew reservoir; Extend homebrew."
+    },
+    {
+     "lvl": 8,
+     "text": "Brewkeeper 3: harmful homebrew (prone); potion master."
+    },
+    {
+     "lvl": 9,
+     "text": "Brewkeeper 4: Toughness. Empower homebrew."
+    },
+    {
+     "lvl": 10,
+     "text": "Brewkeeper 5: brew specialization."
+    },
+    {
+     "lvl": 11,
+     "text": "Brewkeeper 6: Iron Will. Maximize homebrew; dazed homebrew."
+    },
+    {
+     "lvl": 13,
+     "text": "Brewkeeper 8: Lightning Reflexes."
+    },
+    {
+     "lvl": 15,
+     "text": "Brewkeeper 10: Great Fortitude. True brewkeeper."
+    },
+    {
+     "lvl": 17,
+     "text": "Alchemist 7: Extra Discovery."
+    },
+    {
+     "lvl": 19,
+     "text": "Alchemist 9: Skill Focus (Craft (alchemy))."
+    },
+    {
+     "lvl": 20,
+     "text": "Alchemist 10: 6th-level extracts."
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of incredible dexterity",
+     "why": "Bomb attacks and AC."
+    },
+    {
+     "item": "A bandolier of cheap potions",
+     "why": "Potion master raises them to your caster level."
+    },
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Bombs, extracts and the homebrew save DC."
+    }
+   ],
+   "weak_points": [
+    "Bombs and discoveries stall at alchemist 5 for ten levels.",
+    "Draughts hold their slots until drunk or expired.",
+    "Brew points run out on long days."
+   ],
+   "eitr": "Under EitR, Precise Shot has no prerequisite and Point-Blank Shot and Rapid Shot need it; the 1st-level picks are legal either way.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Alchemist",
+     10
+    ],
+    [
+     "Brewkeeper",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Distilling personal-range extracts",
+   "text": "Spells must qualify to be made as a potion, but extracts are distilled \"as if enhanced by the infusion discovery\". Agree whether personal-range formulae can be distilled for allies.",
+   "entries": [
+    "Holy bombardier"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Worship and conduct",
+   "text": "The class needs a specific god. Agree with your GM what that worship asks of you in play.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Holy bombardier"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Holy bombardier"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Alchemist 5": 6,
+    "Cleric 5": 6,
+    "Bard 5": 6,
+    "Inquisitor 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_brewkeeper/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

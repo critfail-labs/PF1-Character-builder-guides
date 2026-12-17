@@ -1,0 +1,329 @@
+{
+ "guide": "MathFinder 1e Stargazer Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Stargazer Guide (MF1)",
+ "classes": [
+  "Stargazer"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Mystery Magic": {
+   "rating": 4,
+   "note": "A witch hex at 1st and 9th (levels stack with witch for hex effects; heavens shaman hexes join the witch list); the Stars subdomain at 3rd (stacks with cleric levels); coat of many stars at 5th and star chart at 7th (stack with oracle and cleric levels).",
+   "page": 2,
+   "db": "Mystery Magic (Ex)",
+   "ref": "classes/prestige.md:8355-8432",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Stargazer"
+  },
+  "feature:Sidereal Arcana": {
+   "rating": 4,
+   "note": "At 2nd, 4th, 6th, 8th and 10th, one constellation boon: The Stargazer (+2 initiative, never flat-footed before acting), The Wagon (+10 ft. speed), The Mother (more healing), The Rider (starlight steed with sanctuary), The Bridge (cold resistance 5, darkvision 30 ft.) and more.",
+   "page": 2,
+   "db": "Sidereal Arcana (Su or Sp)",
+   "ref": "classes/prestige.md:8355-8432",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Stargazer"
+  },
+  "feature:Guiding Light": {
+   "rating": 2,
+   "note": "A familiar, with your stargazer level as your wizard level.",
+   "page": 2,
+   "db": "Guiding Light (Su)",
+   "ref": "classes/prestige.md:8355-8432",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Stargazer"
+  },
+  "feature:Stars' Dance": {
+   "rating": 2,
+   "note": "At 10th, once a day, swap one sidereal arcana for another.",
+   "page": 2,
+   "db": "Stars’ Dance (Ex)",
+   "ref": "classes/prestige.md:8355-8432",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Stargazer"
+  },
+  "feeder:Witch": {
+   "rating": 4,
+   "note": "Hexes stack with witch levels and casting never slows; witch hexes from levels stall.",
+   "page": 2,
+   "db": "Witch",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Witch"
+  },
+  "feeder:Wizard": {
+   "rating": 3,
+   "note": "Casting never slows; the arcane school stalls; hexes and a subdomain are new tools.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Cleric": {
+   "rating": 3,
+   "note": "The subdomain stacks and casting never slows; channel energy stops rising.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Oracle": {
+   "rating": 3,
+   "note": "Revelations stack with oracle levels; 3rd-level spells delay entry to 7th.",
+   "page": 2,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Witch of the Cosmic Caravan",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Witch",
+     10
+    ],
+    [
+     "Stargazer",
+     10
+    ]
+   ],
+   "summary": "A human witch 5 who enters at 6th, takes all ten stargazer levels without losing a caster level, and finishes as a witch."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Witch of the Cosmic Caravan",
+   "rating": 4,
+   "pitch": "A human witch 5 who enters at 6th, takes all ten stargazer levels without losing a caster level, and finishes as a witch.",
+   "online": "Online at 6th (familiar, hex); first arcana at 7th; Stars subdomain at 8th; coat of many stars at 10th; star chart at 12th; second hex at 14th; stars' dance at 15th.",
+   "round": "Open with slumber or evil eye (hex DCs as a witch of full level), cast control spells, and lean on The Stargazer arcana to act first.",
+   "tags": [
+    "casting",
+    "debuff"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 15, Int 18 (16 + 2), Wis 14, Cha 10."
+    },
+    {
+     "what": "Classes",
+     "text": "Witch 5, Stargazer 10, witch 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Neutral good, chaotic good or chaotic neutral."
+    }
+   ],
+   "multiclass": "Witch to 5, all ten stargazer levels, then witch.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Witch 1: Extra Hex, Improved Initiative (human). Slumber, evil eye (hexes)."
+    },
+    {
+     "lvl": 2,
+     "text": "Witch 2: misfortune (hex)."
+    },
+    {
+     "lvl": 3,
+     "text": "Witch 3: Spell Focus (enchantment)."
+    },
+    {
+     "lvl": 4,
+     "text": "Witch 4: cackle (hex)."
+    },
+    {
+     "lvl": 5,
+     "text": "Witch 5: Toughness. 5 ranks in Knowledge (geography) and Knowledge (planes), 3 in Survival."
+    },
+    {
+     "lvl": 6,
+     "text": "Stargazer 1: guiding light, fortune (hex)."
+    },
+    {
+     "lvl": 7,
+     "text": "Stargazer 2: Spell Penetration. The Stargazer (arcana)."
+    },
+    {
+     "lvl": 8,
+     "text": "Stargazer 3: Stars subdomain."
+    },
+    {
+     "lvl": 9,
+     "text": "Stargazer 4: Extend Spell. The Wagon (arcana)."
+    },
+    {
+     "lvl": 10,
+     "text": "Stargazer 5: coat of many stars."
+    },
+    {
+     "lvl": 11,
+     "text": "Stargazer 6: Greater Spell Focus (enchantment). The Bridge (arcana)."
+    },
+    {
+     "lvl": 12,
+     "text": "Stargazer 7: star chart."
+    },
+    {
+     "lvl": 13,
+     "text": "Stargazer 8: Quicken Spell. The Follower (arcana)."
+    },
+    {
+     "lvl": 14,
+     "text": "Stargazer 9: flight (hex)."
+    },
+    {
+     "lvl": 15,
+     "text": "Stargazer 10: Greater Spell Penetration. The Daughter (arcana), stars' dance."
+    },
+    {
+     "lvl": 16,
+     "text": "Witch 6: tongues (hex)."
+    },
+    {
+     "lvl": 17,
+     "text": "Witch 7: Iron Will."
+    },
+    {
+     "lvl": 19,
+     "text": "Witch 9: Lightning Reflexes."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Spell and hex DCs."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    },
+    {
+     "item": "Pearl of power",
+     "why": "Extra slots."
+    }
+   ],
+   "weak_points": [
+    "d6 and 1/2 BAB.",
+    "Witch hexes from levels stall for ten levels.",
+    "Some arcana only work against demons."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Witch",
+     10
+    ],
+    [
+     "Stargazer",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Guiding light with a witch's familiar",
+   "text": "Guiding light grants a familiar with your stargazer level as your wizard level, but does not say it stacks with a witch's or wizard's familiar levels. Agree whether a witch keeps one familiar with stacked levels (as this guide assumes) or gains a second one.",
+   "entries": [
+    "Witch of the Cosmic Caravan"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Witch 5": 6,
+    "Wizard 5": 6,
+    "Cleric 5": 6,
+    "Oracle 6": 7
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_stargazer/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

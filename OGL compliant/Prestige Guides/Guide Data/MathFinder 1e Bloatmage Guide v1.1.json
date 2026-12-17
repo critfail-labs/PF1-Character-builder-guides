@@ -1,0 +1,333 @@
+{
+ "guide": "MathFinder 1e Bloatmage Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Bloatmage Guide (MF1)",
+ "classes": [
+  "Bloatmage"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Blood Pool": {
+   "rating": 5,
+   "note": "At 1st, blood points equal to your class level, regained when you rest. Spend points equal to a spell's level to cast it without using its slot (a prepared spell stays prepared). More points than your level makes you sickened; more than twice your level starts a 1d6-round rage that ends at -1 hp and dying.",
+   "page": 2,
+   "db": "Blood Pool",
+   "ref": "classes/prestige.md:1041-1117",
+   "source": "City of Strangers",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Bloatmage"
+  },
+  "feature:Bloat": {
+   "rating": 4,
+   "note": "A free action to gain extra blood points: once a day (1d4) at 1st, twice at 4th, three times at 8th; the dice grow with it. Best used when the pool is nearly empty.",
+   "page": 2,
+   "db": "Bloat",
+   "ref": "classes/prestige.md:1041-1117",
+   "source": "City of Strangers",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Bloatmage"
+  },
+  "feature:Absorb Bloodline": {
+   "rating": 4,
+   "note": "At 10th, once a day, drink a pint of blood (1 Con damage) from a sorcerer or affiliated creature to use that bloodline's powers for 1 hour, at your arcane caster level. With Brew Potion, store it as a draught.",
+   "page": 2,
+   "db": "Absorb Bloodline",
+   "ref": "classes/prestige.md:1041-1117",
+   "source": "City of Strangers",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Bloatmage"
+  },
+  "feature:Corpulence": {
+   "rating": 2,
+   "note": "+1 natural armor at 3rd, +2 at 7th, but 7th also costs 10 ft of speed: \"This penalty stacks with the penalty from the Bloatmage Initiate feat.\" Never below 5 ft; magical flight is unaffected.",
+   "page": 2,
+   "db": "Corpulence",
+   "ref": "classes/prestige.md:1041-1117",
+   "source": "City of Strangers",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Bloatmage"
+  },
+  "feature:Hemophilia": {
+   "rating": 1,
+   "note": "Heal DCs to stop your bleeding are 5 higher, and each bleeding wound costs a blood point.",
+   "page": 2,
+   "db": "Hemophilia",
+   "ref": "classes/prestige.md:1041-1117",
+   "source": "City of Strangers",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Bloatmage"
+  },
+  "feeder:Wizard": {
+   "rating": 5,
+   "note": "Enters at 6th; blood points recast the best prepared spells, and nothing is lost.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Witch": {
+   "rating": 4,
+   "note": "Enters at 6th; more spells for a hex caster who already stays back.",
+   "page": 2,
+   "db": "Witch",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Witch"
+  },
+  "feeder:Sorcerer": {
+   "rating": 4,
+   "note": "Enters at 7th; blood points are extra slots for few spells known. Absorb Bloodline adds a second bloodline.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  },
+  "feeder:Arcanist": {
+   "rating": 3,
+   "note": "Enters at 7th; the pool stretches a small number of slots.",
+   "page": 2,
+   "db": "Arcanist",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Arcanist"
+  },
+  "feeder:Magus": {
+   "rating": 2,
+   "note": "Enters at 8th; the Dex cap and armor check penalty hurt a gish more than a blaster.",
+   "page": 2,
+   "db": "Magus",
+   "source": "UM",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Magus"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Blood battery",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Bloatmage",
+     10
+    ]
+   ],
+   "summary": "A human evoker wizard 5 who enters at 6th, keeps every caster level, and uses blood points to cast their best spells twice."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Blood battery",
+   "rating": 4,
+   "pitch": "A human evoker wizard 5 who enters at 6th, keeps every caster level, and uses blood points to cast their best spells twice.",
+   "online": "Online at 6th (blood pool); natural armor at 8th; three bloats a day at 13th; Absorb Bloodline at 15th.",
+   "round": "Cast your strongest prepared spell, then spend blood points to keep it prepared and cast it again next round.",
+   "tags": [
+    "casting",
+    "blasting"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 19 (17 + 2), Wis 12, Cha 12."
+    },
+    {
+     "what": "Classes",
+     "text": "Wizard 5, Bloatmage 10, wizard 5."
+    },
+    {
+     "what": "School",
+     "text": "Evocation specialist; Spell Focus and Bloatmage Initiate in evocation."
+    }
+   ],
+   "multiclass": "Wizard to 5, all ten bloatmage levels, then wizard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Wizard 1: Spell Focus (evocation), Bloatmage Initiate (human), Scribe Scroll (bonus). +1 caster level for evocation."
+    },
+    {
+     "lvl": 3,
+     "text": "Wizard 3: Improved Initiative."
+    },
+    {
+     "lvl": 5,
+     "text": "Wizard 5: Toughness, Brew Potion (bonus). 3rd-level spells."
+    },
+    {
+     "lvl": 6,
+     "text": "Bloatmage 1: blood pool, bloat, hemophilia."
+    },
+    {
+     "lvl": 7,
+     "text": "Bloatmage 2: Spell Penetration."
+    },
+    {
+     "lvl": 8,
+     "text": "Bloatmage 3: corpulence (+1 natural armor)."
+    },
+    {
+     "lvl": 9,
+     "text": "Bloatmage 4: Quicken Spell. Bloat twice a day."
+    },
+    {
+     "lvl": 11,
+     "text": "Bloatmage 6: Greater Spell Focus (evocation)."
+    },
+    {
+     "lvl": 13,
+     "text": "Bloatmage 8: Greater Spell Penetration. Bloat three times a day."
+    },
+    {
+     "lvl": 15,
+     "text": "Bloatmage 10: Maximize Spell. Absorb bloodline."
+    },
+    {
+     "lvl": 17,
+     "text": "Wizard 7: Empower Spell."
+    },
+    {
+     "lvl": 19,
+     "text": "Wizard 9: Iron Will."
+    },
+    {
+     "lvl": 20,
+     "text": "Wizard 10: Craft Wondrous Item (bonus). Caster level 20; 9th-level arcane spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Spell DCs and bonus spells."
+    },
+    {
+     "item": "Winged boots or a carpet of flying",
+     "why": "Magical flight ignores the corpulence speed loss."
+    },
+    {
+     "item": "Mithral items and a bag of holding",
+     "why": "The medium load is permanent, so carry nothing heavy."
+    }
+   ],
+   "weak_points": [
+    "Speed 20 ft from 1st (the entry feat) and 10 ft from 12th without magic.",
+    "Bleed attacks drain the pool.",
+    "An unlucky bloat can push the pool past twice your level."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Bloatmage",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Bloat dice",
+   "text": "The class table says 2d4 at 4th and 3d4 at 8th; the Bloat text says 1d8 and 1d12. Agree which one you use before play.",
+   "entries": [
+    "Blood battery"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Bloatmage Initiate and later schools",
+   "text": "The feat's +1 caster level applies to one school you have Spell Focus in, chosen when you take it. Agree whether a second Spell Focus lets you move it.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Wizard 5": 6,
+    "Witch 5": 6,
+    "Sorcerer 6": 7,
+    "Magus 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_bloatmage/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

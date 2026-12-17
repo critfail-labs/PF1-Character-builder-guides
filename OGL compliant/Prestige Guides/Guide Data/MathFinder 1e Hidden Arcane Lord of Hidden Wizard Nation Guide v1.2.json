@@ -1,0 +1,340 @@
+{
+ "guide": "MathFinder 1e Hidden Arcane Lord of Hidden Wizard Nation Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Hidden Arcane Lord of Hidden Wizard Nation Guide (MF1)",
+ "classes": [
+  "Hidden Arcane Lord of Hidden Wizard Nation"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Scholiast": {
+   "rating": 5,
+   "note": "At 3rd, 6th and 9th, borrow another school's 3 + Int power (at your caster level) for two hand of the apprentice uses each time.",
+   "page": 2,
+   "db": "Scholiast (Sp)",
+   "ref": "classes/prestige.md:293-356",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Arcane%20Lord%20of%20Hidden%20Wizard%20Nation"
+  },
+  "feature:Arcane Architect": {
+   "rating": 4,
+   "note": "At 4th, craft constructs in half the time, and apply Extend and Widen Spell to conjuration (creation) spells without the feats (with Extend Spell, at no level increase).",
+   "page": 2,
+   "db": "Arcane Architect (Ex)",
+   "ref": "classes/prestige.md:293-356",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Arcane%20Lord%20of%20Hidden%20Wizard%20Nation"
+  },
+  "feature:Third Eye": {
+   "rating": 4,
+   "note": "Use Eye of the Hidden Arcane Lord one more time a day at 1st, and one more every two levels; while it is open, aid another gives an adjacent wizard +1 caster level and +2 concentration.",
+   "page": 2,
+   "db": "Third Eye (Su)",
+   "ref": "classes/prestige.md:293-356",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Arcane%20Lord%20of%20Hidden%20Wizard%20Nation"
+  },
+  "feature:Improved Third Eye": {
+   "rating": 4,
+   "note": "At 5th, open it as a move action, and spend two uses to add arcane sight or see invisibility for a minute.",
+   "page": 2,
+   "db": "Improved Third Eye (Sp)",
+   "ref": "classes/prestige.md:293-356",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Arcane%20Lord%20of%20Hidden%20Wizard%20Nation"
+  },
+  "feature:Greater Third Eye": {
+   "rating": 4,
+   "note": "At 10th, open it as a swift action, and spend four uses for greater arcane sight or true seeing until your next turn.",
+   "page": 2,
+   "db": "Greater Third Eye (Sp)",
+   "ref": "classes/prestige.md:293-356",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Arcane%20Lord%20of%20Hidden%20Wizard%20Nation"
+  },
+  "feature:Call for Aid": {
+   "rating": 3,
+   "note": "At 8th, sacrifice a 2nd-level or higher spell to teleport a bound creature (familiar, companion, eidolon, your construct, a dominated or planar-bound creature) to your side; range grows with spell level.",
+   "page": 2,
+   "db": "Call for Aid (Su)",
+   "ref": "classes/prestige.md:293-356",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Arcane%20Lord%20of%20Hidden%20Wizard%20Nation"
+  },
+  "feature:Artificer's Touch": {
+   "rating": 2,
+   "note": "At 2nd, one hand of the apprentice use for the Artifice domain's artificer's touch.",
+   "page": 2,
+   "db": "Artificer’s Touch (Sp)",
+   "ref": "classes/prestige.md:293-356",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Arcane%20Lord%20of%20Hidden%20Wizard%20Nation"
+  },
+  "feature:Extradimensional Extension": {
+   "rating": 2,
+   "note": "At 7th on the class table (the text says 6th; ASK YOUR GM #2), spells that create extradimensional spaces or move through the Ethereal Plane last twice as long; not with Extend Spell.",
+   "page": 2,
+   "db": "Extradimensional Extension (Su)",
+   "ref": "classes/prestige.md:293-356",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Arcane%20Lord%20of%20Hidden%20Wizard%20Nation"
+  },
+  "feeder:Wizard": {
+   "rating": 4,
+   "note": "Universalist wizards have hand of the apprentice; crafters already want the item creation feats.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Arcanist": {
+   "rating": 1,
+   "note": "Uses the wizard list, but has no arcane school; only an exploit or archetype that grants one could qualify (GM call).",
+   "page": 2,
+   "db": "Arcanist",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Arcanist"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Construct-crafting universalist",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Hidden Arcane Lord of Hidden Wizard Nation",
+     10
+    ]
+   ],
+   "summary": "A human universalist wizard 7 who enters at 8th, crafts constructs and items, and borrows other schools' powers."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Construct-crafting universalist",
+   "rating": 3,
+   "pitch": "A human universalist wizard 7 who enters at 8th, crafts constructs and items, and borrows other schools' powers.",
+   "online": "Online at 5th (Craft Construct); enters at 8th; arcane architect at 11th; scholiast at 10th, 13th and 16th; true seeing at 17th.",
+   "round": "Cast as a wizard; open the third eye against invisible or illusory foes; spend hand of the apprentice uses on a borrowed school power.",
+   "tags": [
+    "casting",
+    "crafting"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 19 (17 + 2), Wis 12, Cha 12."
+    },
+    {
+     "what": "Classes",
+     "text": "Wizard 7, Hidden Arcane Lord of Hidden Wizard Nation 10, wizard 3."
+    },
+    {
+     "what": "School",
+     "text": "Universalist (hand of the apprentice)."
+    }
+   ],
+   "multiclass": "Wizard to 7, all ten Hidden Arcane Lord levels, then wizard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Wizard 1: Spell Focus (conjuration), Extend Spell (human), Scribe Scroll (bonus)."
+    },
+    {
+     "lvl": 3,
+     "text": "Wizard 3: Craft Wondrous Item."
+    },
+    {
+     "lvl": 5,
+     "text": "Wizard 5: Craft Magic Arms and Armor, Craft Construct (bonus). Arcane sight."
+    },
+    {
+     "lvl": 7,
+     "text": "Wizard 7: Eye of the Hidden Arcane Lord. Two spells of every school in the spellbook."
+    },
+    {
+     "lvl": 8,
+     "text": "Hidden Arcane Lord 1: third eye, mystic pedagogue."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Arcane Lord 2: Improved Initiative."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Arcane Lord 4: Quicken Spell. Arcane architect."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Arcane Lord 6: Spell Penetration."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Arcane Lord 8: Greater Spell Penetration. Call for aid."
+    },
+    {
+     "lvl": 17,
+     "text": "Hidden Arcane Lord 10: Maximize Spell. Greater third eye."
+    },
+    {
+     "lvl": 19,
+     "text": "Wizard 9: Persistent Spell."
+    },
+    {
+     "lvl": 20,
+     "text": "Wizard 10: Empower Spell (bonus). Caster level 20; 9th-level arcane spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of vast intelligence",
+     "why": "More hand of the apprentice uses, and better spells."
+    },
+    {
+     "item": "Construct manuals",
+     "why": "Arcane architect halves the crafting time."
+    },
+    {
+     "item": "Pearls of power",
+     "why": "Call for aid spends prepared spells."
+    }
+   ],
+   "weak_points": [
+    "Two of the four entry feats do little outside this class.",
+    "Hand of the apprentice uses (3 + Int a day) are shared by every Hidden Arcane Lord ability.",
+    "A campaign set away from Hidden Wizard Nation may not offer Eye of the Hidden Arcane Lord."
+   ],
+   "eitr": "Nothing in the Hidden Arcane Lord or this build depends on EitR.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Hidden Arcane Lord of Hidden Wizard Nation",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Eye of the Hidden Arcane Lord",
+   "text": "The feat is from the Hidden Middle Sea World Guide (a 3.5-era MathFinder Campaign Setting feat reprinted there) and is tied to Hidden Wizard Nation. Agree that it is available in your campaign before planning around the third eye abilities.",
+   "entries": [
+    "Construct-crafting universalist"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "When extradimensional extension arrives",
+   "text": "The class table lists extradimensional extension at 7th level, but its text says 6th. Agree which one applies.",
+   "entries": [],
+   "page": 4
+  },
+  {
+   "n": 3,
+   "title": "Powers other than hand of the apprentice",
+   "text": "A specialist may use another 3 + Int power, at one extra use per ability. Agree which powers count, and whether an arcanist or a wizard archetype without an arcane school can qualify.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Construct-crafting universalist"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Construct-crafting universalist"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 8,
+   "qualifies_at": 7,
+   "levels": 10,
+   "routes": {
+    "Wizard 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_arclord_of_nex/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.1 (rules review: Eye of the Hidden Arcane Lord's benefit, now in the reference files, is described; extradimensional extension is at 7th on the table and 6th in the text)"
+ }
+}

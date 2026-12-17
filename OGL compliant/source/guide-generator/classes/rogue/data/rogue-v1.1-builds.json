@@ -1,0 +1,1193 @@
+[
+ {
+  "name": "Nix Vantal: invisible spell-sniper",
+  "level": 12,
+  "standard": "Vessa level-12",
+  "classes": [
+   [
+    "Rogue (Unchained)",
+    1
+   ],
+   [
+    "Wizard",
+    3,
+    "Diviner"
+   ],
+   [
+    "Arcane Trickster",
+    8
+   ]
+  ],
+  "alignment": "CN",
+  "size": "Medium",
+  "point_buy": {
+   "Str": 8,
+   "Dex": 16,
+   "Con": 14,
+   "Int": 17,
+   "Wis": 10,
+   "Cha": 9
+  },
+  "ability_increases": {
+   "4": "Int",
+   "8": "Int",
+   "12": "Int"
+  },
+  "race": {
+   "name": "Quillin",
+   "custom": true,
+   "rp": 25,
+   "power": "advanced",
+   "traits": [
+    {
+     "category": "Type",
+     "choice": "Humanoid (quillin subtype)",
+     "rp": 0
+    },
+    {
+     "category": "Size",
+     "choice": "Medium",
+     "rp": 0
+    },
+    {
+     "category": "Base speed",
+     "choice": "Normal",
+     "rp": 0
+    },
+    {
+     "category": "Ability score modifiers",
+     "choice": "Advanced (physical)",
+     "rp": 4,
+     "effect": "+2 Str, Dex and Con; +4 Int; -2 Cha"
+    },
+    {
+     "category": "Languages",
+     "choice": "Standard",
+     "rp": 0
+    },
+    {
+     "category": "Ability",
+     "choice": "Advanced Intelligence",
+     "rp": 4
+    },
+    {
+     "category": "Ability",
+     "choice": "Advanced Intelligence (second time)",
+     "rp": 5
+    },
+    {
+     "category": "Feat and skill",
+     "choice": "Flexible Bonus Feat",
+     "rp": 4
+    },
+    {
+     "category": "Feat and skill",
+     "choice": "Skill Bonus (Stealth)",
+     "rp": 2
+    },
+    {
+     "category": "Defense",
+     "choice": "Lucky, Greater (advanced)",
+     "rp": 4
+    },
+    {
+     "category": "Senses",
+     "choice": "Darkvision 60 feet",
+     "rp": 2
+    }
+   ]
+  },
+  "traits": [
+   "Reactionary",
+   "Magical Lineage (scorching ray)"
+  ],
+  "favored_class_bonus": "Wizard: +1 hit point at each wizard level",
+  "wizard": {
+   "school": "Divination (diviner)",
+   "opposition": [
+    "Enchantment",
+    "Necromancy"
+   ],
+   "arcane_bond": "Amulet of Natural Armor +1"
+  },
+  "levels": [
+   {
+    "lvl": 1,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Accomplished Sneak Attacker",
+     "Improved Initiative",
+     "Weapon Finesse"
+    ],
+    "feat_slots": {
+     "Accomplished Sneak Attacker": "character 1st",
+     "Improved Initiative": "race (Flexible Bonus Feat)",
+     "Weapon Finesse": "rogue (finesse training)"
+    },
+    "features": [
+     "Sneak attack 1d6",
+     "Trapfinding",
+     "Finesse training"
+    ]
+   },
+   {
+    "lvl": 2,
+    "class": "Wizard",
+    "feats": [
+     "Scribe Scroll"
+    ],
+    "feat_slots": {
+     "Scribe Scroll": "wizard 1st (bonus)"
+    },
+    "features": [
+     "Arcane bond (amulet)",
+     "Divination school: forewarned, diviner's fortune",
+     "Cantrips"
+    ]
+   },
+   {
+    "lvl": 3,
+    "class": "Wizard",
+    "feats": [
+     "Point-Blank Shot"
+    ]
+   },
+   {
+    "lvl": 4,
+    "class": "Wizard",
+    "ability_increase": "Int",
+    "note": "Meets every arcane trickster requirement"
+   },
+   {
+    "lvl": 5,
+    "class": "Arcane Trickster",
+    "feats": [
+     "Precise Shot"
+    ],
+    "features": [
+     "Ranged legerdemain"
+    ]
+   },
+   {
+    "lvl": 6,
+    "class": "Arcane Trickster",
+    "features": [
+     "Sneak attack +1d6"
+    ]
+   },
+   {
+    "lvl": 7,
+    "class": "Arcane Trickster",
+    "feats": [
+     "Weapon Focus (ray)"
+    ],
+    "features": [
+     "Impromptu sneak attack 1/day"
+    ]
+   },
+   {
+    "lvl": 8,
+    "class": "Arcane Trickster",
+    "features": [
+     "Sneak attack +1d6"
+    ],
+    "ability_increase": "Int"
+   },
+   {
+    "lvl": 9,
+    "class": "Arcane Trickster",
+    "feats": [
+     "Craft Wondrous Item"
+    ],
+    "features": [
+     "Tricky spells 3/day"
+    ]
+   },
+   {
+    "lvl": 10,
+    "class": "Arcane Trickster",
+    "features": [
+     "Sneak attack +1d6"
+    ]
+   },
+   {
+    "lvl": 11,
+    "class": "Arcane Trickster",
+    "feats": [
+     "Quicken Spell"
+    ],
+    "features": [
+     "Impromptu sneak attack 2/day",
+     "Tricky spells 4/day"
+    ]
+   },
+   {
+    "lvl": 12,
+    "class": "Arcane Trickster",
+    "features": [
+     "Sneak attack +1d6"
+    ],
+    "ability_increase": "Int"
+   }
+  ],
+  "skills": {
+   "Stealth": 12,
+   "Perception": 12,
+   "Disable Device": 12,
+   "Acrobatics": 12,
+   "Escape Artist": 12,
+   "Sleight of Hand": 12,
+   "Knowledge (arcana)": 12,
+   "Spellcraft": 12,
+   "Use Magic Device": 12,
+   "Bluff": 12,
+   "Sense Motive": 12,
+   "Knowledge (dungeoneering)": 8
+  },
+  "headband_skills": [
+   "Knowledge (local)",
+   "Knowledge (planes)",
+   "Linguistics"
+  ],
+  "gear": [
+   {
+    "item": "Ring of Invisibility",
+    "market": 20000,
+    "paid": 20000,
+    "how": "bought"
+   },
+   {
+    "item": "Headband of Vast Intelligence +6",
+    "market": 36000,
+    "paid": 18000,
+    "how": "crafted"
+   },
+   {
+    "item": "Belt of Incredible Dexterity +4",
+    "market": 16000,
+    "paid": 8000,
+    "how": "crafted"
+   },
+   {
+    "item": "Cloak of Resistance +3",
+    "market": 9000,
+    "paid": 4500,
+    "how": "crafted"
+   },
+   {
+    "item": "Ring of Protection +2",
+    "market": 8000,
+    "paid": 8000,
+    "how": "bought"
+   },
+   {
+    "item": "Boots of Speed",
+    "market": 12000,
+    "paid": 6000,
+    "how": "crafted"
+   },
+   {
+    "item": "Pearl of Power (4th)",
+    "market": 16000,
+    "paid": 8000,
+    "how": "crafted"
+   },
+   {
+    "item": "Pearl of Power (3rd)",
+    "market": 9000,
+    "paid": 4500,
+    "how": "crafted"
+   },
+   {
+    "item": "Pearl of Power (2nd)",
+    "qty": 2,
+    "market": 8000,
+    "paid": 4000,
+    "how": "crafted"
+   },
+   {
+    "item": "Pearl of Power (1st)",
+    "qty": 2,
+    "market": 2000,
+    "paid": 1000,
+    "how": "crafted"
+   },
+   {
+    "item": "Hat of Disguise",
+    "market": 1800,
+    "paid": 900,
+    "how": "crafted"
+   },
+   {
+    "item": "Blessed Book",
+    "market": 12500,
+    "paid": 6250,
+    "how": "crafted"
+   },
+   {
+    "item": "Amulet of Natural Armor +1",
+    "market": 2000,
+    "paid": 1000,
+    "how": "crafted",
+    "note": "bonded object"
+   },
+   {
+    "item": "Handy Haversack",
+    "market": 2000,
+    "paid": 1000,
+    "how": "crafted"
+   },
+   {
+    "item": "Lesser Rod of Extend Metamagic",
+    "market": 3000,
+    "paid": 3000,
+    "how": "bought"
+   },
+   {
+    "item": "+1 rapier",
+    "market": 2320,
+    "paid": 2320,
+    "how": "bought"
+   },
+   {
+    "item": "Wand of Cure Light Wounds (50 charges)",
+    "market": 750,
+    "paid": 750,
+    "how": "bought"
+   },
+   {
+    "item": "Scroll of Dimension Door",
+    "qty": 2,
+    "market": 1400,
+    "paid": 700,
+    "how": "crafted"
+   },
+   {
+    "item": "Tanglefoot bags x4, smokesticks x4",
+    "market": 280,
+    "paid": 280,
+    "how": "bought"
+   }
+  ],
+  "gear_totals": {
+   "market": 162050,
+   "paid": 98200,
+   "unspent": 9800
+  },
+  "spells_prepared": {
+   "0": [
+    "mage hand",
+    "detect magic",
+    "prestidigitation",
+    "message"
+   ],
+   "1": [
+    "mage armor",
+    "shield",
+    "grease",
+    "vanish",
+    "liberating command",
+    "feather fall",
+    "snapdragon fireworks",
+    "comprehend languages"
+   ],
+   "2": [
+    "scorching ray",
+    "scorching ray",
+    "scorching ray",
+    "glitterdust",
+    "mirror image",
+    "invisibility",
+    "web",
+    "see invisibility"
+   ],
+   "3": [
+    "haste",
+    "fly",
+    "displacement",
+    "dispel magic",
+    "slow",
+    "stinking cloud",
+    "major image",
+    "arcane sight"
+   ],
+   "4": [
+    "greater invisibility",
+    "greater invisibility",
+    "dimension door",
+    "black tentacles",
+    "resilient sphere",
+    "fire shield",
+    "scrying"
+   ],
+   "5": [
+    "scorching ray (quickened)",
+    "scorching ray (quickened)",
+    "wall of force",
+    "overland flight",
+    "prying eyes"
+   ],
+   "6": [
+    "disintegrate",
+    "true seeing",
+    "mislead",
+    "greater dispel magic"
+   ]
+  },
+  "summary": {
+   "hp_raw": 85,
+   "hp_house_rule": 91,
+   "ac": 23,
+   "touch": 18,
+   "flat_footed": 17,
+   "init": 13,
+   "fort": 12,
+   "ref": 18,
+   "will": 12,
+   "bab": "+5",
+   "cmb": 5,
+   "cmd": 23,
+   "sneak_attack": "6d6",
+   "caster_level": 11
+  },
+  "rulings": [
+   "ASK YOUR GM: Custom race at exactly 25 RP; Advanced ability score quality needs the advanced or monstrous power level",
+   "HOUSE RULE: Hit points 91 (average rounded up after 1st); RAW 85",
+   "ASK YOUR GM: Accomplished Sneak Attacker counts toward arcane trickster's sneak attack +2d6 requirement at 4th",
+   "FAQ: Rays count as weapons (Point-Blank Shot, Precise Shot, Weapon Focus (ray)); scorching ray's rays fired together get sneak attack once per casting",
+   "RAW: Magical Lineage (scorching ray) lowers the metamagic cost by 1: quickened scorching ray uses a 5th-level slot",
+   "RAW: Ring of invisibility ends after your first attack; greater invisibility is the combat spell",
+   "ASK YOUR GM: Crafting with Craft Wondrous Item only; amulet of natural armor needs barkskin (+5 DC); crafting time ignored per the standard",
+   "ASK YOUR GM: Headband skill ranks fixed when first worn: Knowledge (local), Knowledge (planes), Linguistics"
+  ]
+ },
+ {
+  "name": "Nix Vantal at 20th level: invisible spell-sniper",
+  "level": 20,
+  "standard": "Vessa level-20 (25-point buy, 25 RP race, 880,000 gp)",
+  "based_on": "Nix Vantal: invisible spell-sniper",
+  "classes": [
+   [
+    "Rogue (Unchained)",
+    1
+   ],
+   [
+    "Wizard",
+    9,
+    "Diviner"
+   ],
+   [
+    "Arcane Trickster",
+    10
+   ]
+  ],
+  "alignment": "CN",
+  "size": "Medium",
+  "point_buy": {
+   "Str": 8,
+   "Dex": 16,
+   "Con": 14,
+   "Int": 17,
+   "Wis": 10,
+   "Cha": 9
+  },
+  "ability_increases": {
+   "4": "Int",
+   "8": "Int",
+   "12": "Int",
+   "16": "Int",
+   "20": "Int"
+  },
+  "inherent_bonuses": {
+   "Int": 5,
+   "Dex": 5,
+   "Con": 5
+  },
+  "race": {
+   "name": "Quillin",
+   "custom": true,
+   "rp": 25,
+   "power": "advanced",
+   "traits": [
+    {
+     "category": "Type",
+     "choice": "Humanoid (quillin subtype)",
+     "rp": 0
+    },
+    {
+     "category": "Size",
+     "choice": "Medium",
+     "rp": 0
+    },
+    {
+     "category": "Base speed",
+     "choice": "Normal",
+     "rp": 0
+    },
+    {
+     "category": "Ability score modifiers",
+     "choice": "Advanced (physical)",
+     "rp": 4,
+     "effect": "+2 Str, Dex and Con; +4 Int; -2 Cha"
+    },
+    {
+     "category": "Languages",
+     "choice": "Standard",
+     "rp": 0
+    },
+    {
+     "category": "Ability",
+     "choice": "Advanced Intelligence",
+     "rp": 4
+    },
+    {
+     "category": "Ability",
+     "choice": "Advanced Intelligence (second time)",
+     "rp": 5
+    },
+    {
+     "category": "Feat and skill",
+     "choice": "Flexible Bonus Feat",
+     "rp": 4
+    },
+    {
+     "category": "Feat and skill",
+     "choice": "Skill Bonus (Stealth)",
+     "rp": 2
+    },
+    {
+     "category": "Defense",
+     "choice": "Lucky, Greater (advanced)",
+     "rp": 4
+    },
+    {
+     "category": "Senses",
+     "choice": "Darkvision 60 feet",
+     "rp": 2
+    }
+   ]
+  },
+  "traits": [
+   "Reactionary",
+   "Magical Lineage (scorching ray)"
+  ],
+  "favored_class_bonus": "Wizard: +1 hit point at each wizard level",
+  "wizard": {
+   "school": "Divination (diviner)",
+   "opposition": [
+    "Enchantment",
+    "Necromancy"
+   ],
+   "arcane_bond": "Amulet of Natural Armor +5"
+  },
+  "levels": [
+   {
+    "lvl": 1,
+    "class": "Rogue (Unchained)",
+    "feats": [
+     "Accomplished Sneak Attacker",
+     "Improved Initiative",
+     "Weapon Finesse"
+    ],
+    "feat_slots": {
+     "Accomplished Sneak Attacker": "character 1st",
+     "Improved Initiative": "race (Flexible Bonus Feat)",
+     "Weapon Finesse": "rogue (finesse training)"
+    },
+    "features": [
+     "Sneak attack 1d6",
+     "Trapfinding",
+     "Finesse training"
+    ]
+   },
+   {
+    "lvl": 2,
+    "class": "Wizard",
+    "feats": [
+     "Scribe Scroll"
+    ],
+    "feat_slots": {
+     "Scribe Scroll": "wizard 1st (bonus)"
+    },
+    "features": [
+     "Arcane bond (amulet)",
+     "Divination school: forewarned, diviner's fortune",
+     "Cantrips"
+    ]
+   },
+   {
+    "lvl": 3,
+    "class": "Wizard",
+    "feats": [
+     "Point-Blank Shot"
+    ]
+   },
+   {
+    "lvl": 4,
+    "class": "Wizard",
+    "ability_increase": "Int",
+    "note": "Meets every arcane trickster requirement"
+   },
+   {
+    "lvl": 5,
+    "class": "Arcane Trickster",
+    "feats": [
+     "Precise Shot"
+    ],
+    "features": [
+     "Ranged legerdemain"
+    ]
+   },
+   {
+    "lvl": 6,
+    "class": "Arcane Trickster",
+    "features": [
+     "Sneak attack +1d6"
+    ]
+   },
+   {
+    "lvl": 7,
+    "class": "Arcane Trickster",
+    "feats": [
+     "Weapon Focus (ray)"
+    ],
+    "features": [
+     "Impromptu sneak attack 1/day"
+    ]
+   },
+   {
+    "lvl": 8,
+    "class": "Arcane Trickster",
+    "features": [
+     "Sneak attack +1d6"
+    ],
+    "ability_increase": "Int"
+   },
+   {
+    "lvl": 9,
+    "class": "Arcane Trickster",
+    "feats": [
+     "Craft Wondrous Item"
+    ],
+    "features": [
+     "Tricky spells 3/day"
+    ]
+   },
+   {
+    "lvl": 10,
+    "class": "Arcane Trickster",
+    "features": [
+     "Sneak attack +1d6"
+    ]
+   },
+   {
+    "lvl": 11,
+    "class": "Arcane Trickster",
+    "feats": [
+     "Quicken Spell"
+    ],
+    "features": [
+     "Impromptu sneak attack 2/day",
+     "Tricky spells 4/day"
+    ]
+   },
+   {
+    "lvl": 12,
+    "class": "Arcane Trickster",
+    "features": [
+     "Sneak attack +1d6"
+    ],
+    "ability_increase": "Int"
+   },
+   {
+    "lvl": 13,
+    "class": "Arcane Trickster",
+    "features": [
+     "Invisible thief",
+     "Tricky spells 5/day"
+    ],
+    "feats": [
+     "Spell Penetration"
+    ],
+    "feat_slots": {
+     "Spell Penetration": "character 13th"
+    }
+   },
+   {
+    "lvl": 14,
+    "class": "Arcane Trickster",
+    "features": [
+     "Sneak attack +1d6",
+     "Surprise spells"
+    ]
+   },
+   {
+    "lvl": 15,
+    "class": "Wizard",
+    "features": [],
+    "feats": [
+     "Maximize Spell"
+    ],
+    "feat_slots": {
+     "Maximize Spell": "character 15th"
+    }
+   },
+   {
+    "lvl": 16,
+    "class": "Wizard",
+    "features": [
+     "Wizard bonus feat"
+    ],
+    "feats": [
+     "Empower Spell"
+    ],
+    "feat_slots": {
+     "Empower Spell": "wizard 5th (bonus)"
+    },
+    "ability_increase": "Int"
+   },
+   {
+    "lvl": 17,
+    "class": "Wizard",
+    "features": [],
+    "feats": [
+     "Greater Spell Penetration"
+    ],
+    "feat_slots": {
+     "Greater Spell Penetration": "character 17th"
+    }
+   },
+   {
+    "lvl": 18,
+    "class": "Wizard",
+    "features": []
+   },
+   {
+    "lvl": 19,
+    "class": "Wizard",
+    "features": [
+     "Scrying adept"
+    ],
+    "feats": [
+     "Toughness"
+    ],
+    "feat_slots": {
+     "Toughness": "character 19th"
+    }
+   },
+   {
+    "lvl": 20,
+    "class": "Wizard",
+    "features": [],
+    "ability_increase": "Int"
+   }
+  ],
+  "skills": {
+   "Stealth": 20,
+   "Perception": 20,
+   "Disable Device": 20,
+   "Acrobatics": 20,
+   "Escape Artist": 20,
+   "Sleight of Hand": 20,
+   "Knowledge (arcana)": 20,
+   "Spellcraft": 20,
+   "Use Magic Device": 20,
+   "Bluff": 20,
+   "Sense Motive": 20,
+   "Knowledge (dungeoneering)": 20,
+   "Fly": 13
+  },
+  "headband_skills": [
+   "Knowledge (local)",
+   "Knowledge (planes)",
+   "Linguistics"
+  ],
+  "gear": [
+   {
+    "item": "Tome of clear thought +5 (read)",
+    "market": 137500,
+    "paid": 131250,
+    "how": "crafted",
+    "note": "+5 inherent Int. The listed creation cost includes the wish components. Wish is on your list (wizard 9th-level spells at CL 19). Read at 13th."
+   },
+   {
+    "item": "Manual of quickness of action +5 (read)",
+    "market": 137500,
+    "paid": 131250,
+    "how": "crafted",
+    "note": "+5 inherent Dex."
+   },
+   {
+    "item": "Manual of bodily health +5 (read)",
+    "market": 137500,
+    "paid": 131250,
+    "how": "crafted",
+    "note": "+5 inherent Con."
+   },
+   {
+    "item": "Rod of metamagic, quicken",
+    "market": 75500,
+    "paid": 75500,
+    "how": "bought",
+    "note": "No Craft Rod: full price. Quicken a spell of 6th level or lower, 3/day: quickened disintegrate."
+   },
+   {
+    "item": "Ring of protection +5",
+    "market": 50000,
+    "paid": 50000,
+    "how": "bought",
+    "note": "No Forge Ring: full price. Replaces the +2 ring."
+   },
+   {
+    "item": "Belt of physical might +6 (Dex, Con)",
+    "market": 90000,
+    "paid": 45000,
+    "how": "crafted",
+    "note": "Replaces the belt of incredible dexterity +4. Cat's grace and bear's endurance are on your list."
+   },
+   {
+    "item": "Pearl of power (9th)",
+    "market": 81000,
+    "paid": 40500,
+    "how": "crafted",
+    "note": "Recall foresight or time stop."
+   },
+   {
+    "item": "Bracers of armor +8",
+    "market": 64000,
+    "paid": 32000,
+    "how": "crafted",
+    "note": "Half the market price (no creation cost listed). Mage armor is on your list. Armor +8, no spell failure; replaces mage armor."
+   },
+   {
+    "item": "Pearl of power (8th)",
+    "market": 64000,
+    "paid": 32000,
+    "how": "crafted",
+    "note": "Recall a quickened maximized scorching ray."
+   },
+   {
+    "item": "Amulet of natural armor +5 (bonded object)",
+    "market": 50000,
+    "paid": 25000,
+    "how": "crafted",
+    "note": "Barkskin is not on your list: +5 DC. Your arcane bond, upgraded from +1."
+   },
+   {
+    "item": "Pearl of power (7th)",
+    "market": 49000,
+    "paid": 24500,
+    "how": "crafted"
+   },
+   {
+    "item": "Ring of invisibility",
+    "market": 20000,
+    "paid": 20000,
+    "how": "bought",
+    "note": "Kept from 12th."
+   },
+   {
+    "item": "Headband of vast intelligence +6",
+    "market": 36000,
+    "paid": 18000,
+    "how": "crafted",
+    "note": "Kept from 12th: Knowledge (local), Knowledge (planes), Linguistics."
+   },
+   {
+    "item": "Pearl of power (6th)",
+    "market": 36000,
+    "paid": 18000,
+    "how": "crafted"
+   },
+   {
+    "item": "Orange prism ioun stone",
+    "market": 30000,
+    "paid": 15000,
+    "how": "crafted",
+    "note": "+1 caster level: CL 20."
+   },
+   {
+    "item": "Pale green prism ioun stone",
+    "market": 30000,
+    "paid": 15000,
+    "how": "crafted",
+    "note": "+1 competence on attacks, saves, skill and ability checks."
+   },
+   {
+    "item": "Cloak of resistance +5",
+    "market": 25000,
+    "paid": 12500,
+    "how": "crafted",
+    "note": "Replaces the +3 cloak. CL 15 needed; you have 19."
+   },
+   {
+    "item": "Pearl of power (5th)",
+    "market": 25000,
+    "paid": 12500,
+    "how": "crafted",
+    "note": "Recall a quickened scorching ray."
+   },
+   {
+    "item": "Pearl of power (4th)",
+    "market": 16000,
+    "paid": 8000,
+    "how": "crafted",
+    "note": "Recall greater invisibility."
+   },
+   {
+    "item": "Blessed book",
+    "market": 12500,
+    "paid": 6250,
+    "how": "crafted",
+    "note": "Kept from 12th."
+   },
+   {
+    "item": "Boots of speed",
+    "market": 12000,
+    "paid": 6000,
+    "how": "crafted",
+    "note": "Kept from 12th."
+   },
+   {
+    "item": "Pearl of power (3rd)",
+    "market": 9000,
+    "paid": 4500,
+    "how": "crafted",
+    "note": "Kept from 12th."
+   },
+   {
+    "item": "Pearl of power (2nd) ×2",
+    "market": 8000,
+    "paid": 4000,
+    "how": "crafted",
+    "note": "Kept from 12th."
+   },
+   {
+    "item": "Dusty rose prism ioun stone",
+    "market": 5000,
+    "paid": 2500,
+    "how": "crafted",
+    "note": "+1 insight AC."
+   },
+   {
+    "item": "Lesser rod of extend metamagic",
+    "market": 3000,
+    "paid": 3000,
+    "how": "bought",
+    "note": "Kept from 12th."
+   },
+   {
+    "item": "+1 rapier",
+    "market": 2320,
+    "paid": 2320,
+    "how": "bought",
+    "note": "Kept from 12th."
+   },
+   {
+    "item": "Pearl of power (1st) ×2",
+    "market": 2000,
+    "paid": 1000,
+    "how": "crafted",
+    "note": "Kept from 12th."
+   },
+   {
+    "item": "Handy haversack",
+    "market": 2000,
+    "paid": 1000,
+    "how": "crafted",
+    "note": "Kept from 12th."
+   },
+   {
+    "item": "Hat of disguise",
+    "market": 1800,
+    "paid": 900,
+    "how": "crafted",
+    "note": "Kept from 12th."
+   },
+   {
+    "item": "Wand of cure light wounds (50 charges)",
+    "market": 750,
+    "paid": 750,
+    "how": "bought",
+    "note": "Use Magic Device."
+   },
+   {
+    "item": "Tanglefoot bags ×4, smokesticks ×4",
+    "market": 280,
+    "paid": 280,
+    "how": "bought",
+    "note": "50 and 20 gp each."
+   },
+   {
+    "item": "Scrolls (Scribe Scroll)",
+    "market": 20000,
+    "paid": 10000,
+    "how": "crafted",
+    "note": "Emergency scrolls at half price: dimension door, teleport, greater dispel magic, and others."
+   }
+  ],
+  "gear_totals": {
+   "market": 1232650,
+   "paid": 879750,
+   "unspent": 250,
+   "budget": 880000
+  },
+  "spells_prepared": {
+   "0": [
+    "mage hand",
+    "detect magic",
+    "prestidigitation",
+    "message"
+   ],
+   "1": [
+    "comprehend languages",
+    "shield",
+    "grease",
+    "vanish",
+    "liberating command",
+    "feather fall",
+    "snapdragon fireworks",
+    "magic missile",
+    "mage armor"
+   ],
+   "2": [
+    "see invisibility",
+    "scorching ray",
+    "scorching ray",
+    "scorching ray",
+    "glitterdust",
+    "mirror image",
+    "invisibility",
+    "web",
+    "resist energy"
+   ],
+   "3": [
+    "arcane sight",
+    "haste",
+    "fly",
+    "displacement",
+    "dispel magic",
+    "slow",
+    "stinking cloud",
+    "major image",
+    "scorching ray (empowered)"
+   ],
+   "4": [
+    "scrying",
+    "greater invisibility",
+    "greater invisibility",
+    "dimension door",
+    "black tentacles",
+    "resilient sphere",
+    "fire shield",
+    "scorching ray (maximized)"
+   ],
+   "5": [
+    "prying eyes",
+    "scorching ray (quickened)",
+    "scorching ray (quickened)",
+    "wall of force",
+    "overland flight",
+    "teleport",
+    "cone of cold",
+    "dismissal"
+   ],
+   "6": [
+    "true seeing",
+    "disintegrate",
+    "disintegrate",
+    "mislead",
+    "greater dispel magic",
+    "chain lightning",
+    "contingency",
+    "scorching ray (empowered, maximized)"
+   ],
+   "7": [
+    "greater arcane sight",
+    "scorching ray (quickened, empowered)",
+    "scorching ray (quickened, empowered)",
+    "limited wish",
+    "greater teleport",
+    "prismatic spray",
+    "spell turning",
+    "forcecage"
+   ],
+   "8": [
+    "moment of prescience",
+    "scorching ray (quickened, maximized)",
+    "scorching ray (quickened, maximized)",
+    "mind blank",
+    "maze",
+    "protection from spells"
+   ],
+   "9": [
+    "foresight",
+    "time stop",
+    "wish",
+    "meteor swarm",
+    "mage's disjunction",
+    "prismatic sphere"
+   ]
+  },
+  "spells_per_day": {
+   "0": 4,
+   "1": 9,
+   "2": 9,
+   "3": 9,
+   "4": 8,
+   "5": 8,
+   "6": 8,
+   "7": 8,
+   "8": 6,
+   "9": 6
+  },
+  "summary": {
+   "hp_raw": 263,
+   "hp_house_rule": 273,
+   "ac": 38,
+   "touch": 25,
+   "flat_footed": 29,
+   "init": 19,
+   "fort": 22,
+   "ref": 27,
+   "will": 19,
+   "bab": "+9/+4",
+   "cmb": 10,
+   "cmd": 34,
+   "sneak_attack": "7d6",
+   "caster_level": 20,
+   "concentration": 35,
+   "ray_attack": 21,
+   "final_abilities": {
+    "Str": 10,
+    "Dex": 29,
+    "Con": 27,
+    "Int": 41,
+    "Wis": 10,
+    "Cha": 7
+   }
+  },
+  "rulings": [
+   "ASK YOUR GM: Custom race at exactly 25 RP; Advanced ability score quality needs the advanced or monstrous power level",
+   "HOUSE RULE: Hit points 273 (average rounded up after 1st); RAW 263",
+   "ASK YOUR GM: Accomplished Sneak Attacker counts toward arcane trickster's sneak attack +2d6 requirement at 4th",
+   "FAQ: Rays count as weapons (Point-Blank Shot, Precise Shot, Weapon Focus (ray)); scorching ray's rays fired together get sneak attack once per casting",
+   "RAW: Magical Lineage (scorching ray) lowers the metamagic cost by 1: quickened scorching ray uses a 5th-level slot",
+   "RAW: Ring of invisibility ends after your first attack; greater invisibility is the combat spell",
+   "ASK YOUR GM: Crafting with Craft Wondrous Item and Scribe Scroll; the amulet of natural armor needs barkskin (+5 DC); the tome and manuals use wish, which you cast at 9th level; crafting time ignored per the standard",
+   "ASK YOUR GM: Headband skill ranks equal your Hit Dice (20 at 20th) in the skills fixed when first worn: Knowledge (local), Knowledge (planes), Linguistics",
+   "ASK YOUR GM: the tome of clear thought is read at 13th; its +5 Int adds skill ranks from 13th on, not for earlier levels.",
+   "RAW: Magical Lineage lowers the total metamagic cost of scorching ray by 1 once: empowered 3rd, maximized 4th, quickened 5th, empowered and maximized 6th, quickened and empowered 7th, quickened and maximized 8th.",
+   "RAW: Surprise spells adds sneak attack damage to a damaging spell only against flat-footed targets; against a foe merely denied Dex by invisibility, use the normal ray sneak attack (once per spell, FAQ).",
+   "RAW: invisible thief works as greater invisibility for 10 rounds a day (free action), so it lasts through your attacks."
+  ],
+  "eitr_variant": {
+   "label": "THIRD-PARTY",
+   "changes": [
+    "Weapon Finesse is removed: finesse training grants Deft Maneuvers instead.",
+    "Point-Blank Shot and Precise Shot swap: take Precise Shot at 3rd (no prerequisite) and Point-Blank Shot at 5th.",
+    "Risky Strike does not apply to touch attacks, so it never boosts rays. Every other choice to 20th stays the same."
+   ]
+  }
+ }
+]

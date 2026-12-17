@@ -1,0 +1,388 @@
+{
+ "guide": "MathFinder 1e Hidden Viking Guard Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Hidden Viking Guard Guide (MF1)",
+ "classes": [
+  "Hidden Viking Guard"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Rage": {
+   "rating": 5,
+   "note": "Rage as a barbarian; class levels stack with other rage classes for rounds and rage powers.",
+   "page": 2,
+   "db": "Rage (Ex)",
+   "ref": "classes/prestige.md:9023-9095",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Viking%20Guard"
+  },
+  "feature:Guard Dedications": {
+   "rating": 4,
+   "note": "At 1st and every 2 levels: rage powers, uncanny dodge (improved, then shared with your ally, if you already have it), greater rage, alert guardian (rage as an immediate action), formal training (fighter feats) and more.",
+   "page": 2,
+   "db": "Guard Dedications",
+   "ref": "classes/prestige.md:9023-9095",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Viking%20Guard"
+  },
+  "feature:Reactive Strike": {
+   "rating": 4,
+   "note": "At 8th, an attack of opportunity on a foe that moves next to or attacks your chosen ally.",
+   "page": 2,
+   "db": "Reactive Strike (Ex)",
+   "ref": "classes/prestige.md:9023-9095",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Viking%20Guard"
+  },
+  "feature:Chosen Ally": {
+   "rating": 3,
+   "note": "When you rage, pick an ally; next to them, take -1 AC to give them +1 dodge AC and Reflex (+2 at 5th, +3 at 10th).",
+   "page": 2,
+   "db": "Chosen Ally (Ex)",
+   "ref": "classes/prestige.md:9023-9095",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Viking%20Guard"
+  },
+  "feature:Tight Follower": {
+   "rating": 3,
+   "note": "At 6th, when your ally moves away, move up to your speed as an immediate action to stay within 10 ft.",
+   "page": 2,
+   "db": "Tight Follower (Ex)",
+   "ref": "classes/prestige.md:9023-9095",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Viking%20Guard"
+  },
+  "feature:Unbreakable Defender": {
+   "rating": 3,
+   "note": "At 10th, Diehard near your ally and no fatigue after rage.",
+   "page": 2,
+   "db": "Unbreakable Defender (Ex)",
+   "ref": "classes/prestige.md:9023-9095",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Viking%20Guard"
+  },
+  "feature:Adaptable Guardian": {
+   "rating": 2,
+   "note": "At 4th, change your chosen ally as a move action (swift at 8th).",
+   "page": 2,
+   "db": "Adaptable Guardian (Ex)",
+   "ref": "classes/prestige.md:9023-9095",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Viking%20Guard"
+  },
+  "feature:Guarded Thoughts": {
+   "rating": 2,
+   "note": "At 2nd, a second save at +5 against a charm or compulsion that would make you attack your ally.",
+   "page": 2,
+   "db": "Guarded Thoughts (Ex)",
+   "ref": "classes/prestige.md:9023-9095",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Viking%20Guard"
+  },
+  "feeder:Barbarian": {
+   "rating": 5,
+   "note": "Rage and rage powers stack, so almost nothing stalls; Hidden Viking barbarians fit the story.",
+   "page": 2,
+   "db": "Barbarian",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Barbarian"
+  },
+  "feeder:Fighter": {
+   "rating": 3,
+   "note": "Formal training counts guard levels as fighter levels; bonus feats come early.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Paladin": {
+   "rating": 3,
+   "note": "Both skills are class skills; smite and spells stall.",
+   "page": 2,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  },
+  "feeder:Bloodrager": {
+   "rating": 2,
+   "note": "Full BAB and Perception, but bloodrage may not stack with rage.",
+   "page": 2,
+   "db": "Bloodrager",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bloodrager"
+  },
+  "feeder:Skald": {
+   "rating": 2,
+   "note": "Raging song fits the theme, but BAB +5 comes only at 7th.",
+   "page": 2,
+   "db": "Skald",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Skald"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Emperor's shield",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Barbarian",
+     10
+    ],
+    [
+     "Hidden Viking Guard",
+     10
+    ]
+   ],
+   "summary": "A Hidden Viking human barbarian 5 with a greataxe who enters at 6th, takes all ten levels to guard the party's caster, and finishes as a barbarian."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Emperor's shield",
+   "rating": 4,
+   "pitch": "A Hidden Viking human barbarian 5 with a greataxe who enters at 6th, takes all ten levels to guard the party's caster, and finishes as a barbarian.",
+   "online": "Online at 6th (chosen ally, rage on a surprise round); formal training at 8th; tight follower at 11th; reactive strike at 13th; unbreakable defender at 15th.",
+   "round": "Rage and choose the caster as your ally; stand next to them; take attacks of opportunity on anything that closes in, and Step Up after foes that try to slip away.",
+   "tags": [
+    "melee",
+    "defense"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (Hidden Viking): a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 16, Int 10, Wis 12, Cha 8."
+    },
+    {
+     "what": "Classes",
+     "text": "Barbarian 5, Hidden Viking Guard 10, barbarian 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any."
+    }
+   ],
+   "multiclass": "Barbarian to 5, all ten guard levels, then barbarian.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Barbarian 1: Power Attack, Combat Reflexes (human)."
+    },
+    {
+     "lvl": 2,
+     "text": "Barbarian 2: superstition (power)."
+    },
+    {
+     "lvl": 3,
+     "text": "Barbarian 3: Bodyguard."
+    },
+    {
+     "lvl": 4,
+     "text": "Barbarian 4: witch hunter (power)."
+    },
+    {
+     "lvl": 5,
+     "text": "Barbarian 5: In Harm's Way. 2 ranks in Knowledge (nobility), 5 in Perception, 3 in Sense Motive."
+    },
+    {
+     "lvl": 6,
+     "text": "Hidden Viking Guard 1: chosen ally, rage; guard dedication (alert guardian)."
+    },
+    {
+     "lvl": 7,
+     "text": "Hidden Viking Guard 2: Step Up. Guarded thoughts."
+    },
+    {
+     "lvl": 8,
+     "text": "Hidden Viking Guard 3: Weapon Focus (greataxe) (bonus) from formal training."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Viking Guard 4: Following Step. Adaptable guardian."
+    },
+    {
+     "lvl": 10,
+     "text": "Hidden Viking Guard 5: guard dedication (uncanny dodge: you already have improved uncanny dodge, so your adjacent chosen ally gains it)."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Viking Guard 6: Step Up and Strike. Tight follower."
+    },
+    {
+     "lvl": 12,
+     "text": "Hidden Viking Guard 7: guard dedication (greater rage)."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Viking Guard 8: Iron Will. Reactive strike."
+    },
+    {
+     "lvl": 14,
+     "text": "Hidden Viking Guard 9: guard dedication (rage power: come and get me)."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Viking Guard 10: Toughness. Capstone: unbreakable defender."
+    },
+    {
+     "lvl": 17,
+     "text": "Barbarian 7: Improved Iron Will."
+    },
+    {
+     "lvl": 19,
+     "text": "Barbarian 9: Great Fortitude."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 greataxe",
+     "why": "Damage on every attack of opportunity."
+    },
+    {
+     "item": "Belt of physical might",
+     "why": "Str and Con."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Most features need your chosen ally next to you.",
+    "Damage reduction and fast movement do not grow while you are a guard.",
+    "Only for Hidden Viking characters."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike is a free option), so the 1st-level pick goes to Toughness and the 15th-level pick to Lightning Reflexes; Step Up needs BAB +1; Weapon Focus covers the axes group.",
+   "ask_your_gm": [
+    1,
+    3
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Barbarian",
+     10
+    ],
+    [
+     "Hidden Viking Guard",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Who counts as Hidden Viking?",
+   "text": "The class needs Hidden Viking descent: in practice a human of the Hidden Viking ethnicity. Agree with your GM whether a half-elf, half-orc or other part-human with Hidden Viking parents qualifies.",
+   "entries": [
+    "Emperor's shield"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Does bloodrage stack with the guard's rage?",
+   "text": "Guard levels stack with any other class that grants rage. Agree with your GM whether a bloodrager's bloodrage counts as rage for this.",
+   "entries": [],
+   "page": 4
+  },
+  {
+   "n": 3,
+   "title": "Chosen ally and party tactics",
+   "text": "Most features work only next to or near your chosen ally, chosen when you start raging. Agree with your party who you guard, and with your GM how tight follower movement interacts with readied actions.",
+   "entries": [
+    "Emperor's shield"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Emperor's shield"
+  ],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Emperor's shield"
+  ],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Barbarian 5": 6,
+    "Fighter 5": 6,
+    "Paladin 5": 6,
+    "Bloodrager 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_ulfen_guard/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: the uncanny dodge dedication at guard 5th gives the chosen ally improved uncanny dodge, since a barbarian 5 already has both)"
+ }
+}

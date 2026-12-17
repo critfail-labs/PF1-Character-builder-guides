@@ -1,0 +1,319 @@
+{
+ "guide": "MathFinder 1e Esoteric Knight Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Esoteric Knight Guide (MF1)",
+ "classes": [
+  "Esoteric Knight"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Martial Esoterica": {
+   "rating": 4,
+   "note": "At 1st, 3rd, 5th, 7th and 9th, a bonus combat feat; knight levels count as fighter levels for feat prerequisites. You can swap the most recent one for another by spending a 1st-level slot (or 1 burn).",
+   "page": 2,
+   "db": "Martial Esoterica",
+   "ref": "classes/prestige.md:2886-2949",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Esoteric%20Knight"
+  },
+  "feature:Psychic Esoterica": {
+   "rating": 3,
+   "note": "At 2nd, 4th, 6th, 8th and 10th, one esoterica, each once. Those in the reference text: battle mind (spend a 1st-level slot to add Intuitive and Logical Spell to a spell, or Point-Blank and Precise Shot to a blast), confounding projection (a slot for flanking against one foe for 1 round), eldritch armor (Int or Cha bonus, 1 per knight level, as armor or shield enhancement, max +5) and eldritch weapon (a slot for a weapon special ability for 1 minute).",
+   "page": 2,
+   "db": "Psychic Esoterica",
+   "ref": "classes/prestige.md:2886-2949",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Esoteric%20Knight"
+  },
+  "feeder:Fighter": {
+   "rating": 4,
+   "note": "Fighter 4 or 5 sets up Weapon Specialization; knight levels then stack for fighter-only feats. Needs a psychic dip.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Occultist": {
+   "rating": 3,
+   "note": "Int casting suits eldritch armor; the dip or the main class. Implements stall.",
+   "page": 2,
+   "db": "Occultist",
+   "source": "OA",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Occultist"
+  },
+  "feeder:Kineticist": {
+   "rating": 3,
+   "note": "Enters at 8th; burn pays for esoterica; knight levels add kineticist level at even levels only.",
+   "page": 2,
+   "db": "Kineticist",
+   "source": "OA",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Kineticist"
+  },
+  "feeder:Mesmerist": {
+   "rating": 2,
+   "note": "Cha casting suits eldritch armor; hypnotic stare and tricks stall.",
+   "page": 2,
+   "db": "Mesmerist",
+   "source": "OA",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Mesmerist"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Psychic blade",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     4
+    ],
+    [
+     "Occultist",
+     6
+    ],
+    [
+     "Esoteric Knight",
+     10
+    ]
+   ],
+   "summary": "A human fighter 4 / occultist 2 who enters at 7th and builds a Vital Strike and critical-hit fighter with occult tricks."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Psychic blade",
+   "rating": 3,
+   "pitch": "A human fighter 4 / occultist 2 who enters at 7th and builds a Vital Strike and critical-hit fighter with occult tricks.",
+   "online": "Online at 7th; eldritch armor at 8th; eldritch weapon at 10th; Greater Weapon Specialization at 15th.",
+   "round": "Move and Vital Strike, or full attack; spend a 1st-level slot on confounding projection for flanking when alone.",
+   "tags": [
+    "melee",
+    "feats"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 13, Con 14, Int 15, Wis 11, Cha 7."
+    },
+    {
+     "what": "Classes",
+     "text": "Fighter 4, occultist 2, Esoteric Knight 10, occultist 4."
+    },
+    {
+     "what": "Weapon",
+     "text": "Longsword and heavy shield, in medium or heavy armor (eldritch armor adds to either)."
+    }
+   ],
+   "multiclass": "Fighter to 4, occultist to 2, all ten knight levels, then occultist.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Fighter 1: Power Attack, Weapon Focus (longsword) (human), Shield Focus (bonus)."
+    },
+    {
+     "lvl": 2,
+     "text": "Fighter 2: Dodge (bonus)."
+    },
+    {
+     "lvl": 3,
+     "text": "Fighter 3: Improved Initiative."
+    },
+    {
+     "lvl": 4,
+     "text": "Fighter 4: Weapon Specialization (longsword) (bonus)."
+    },
+    {
+     "lvl": 5,
+     "text": "Occultist 1: Iron Will. 1st-level psychic spells."
+    },
+    {
+     "lvl": 7,
+     "text": "Esoteric Knight 1: Cleave; martial esoterica: Vital Strike."
+    },
+    {
+     "lvl": 8,
+     "text": "Esoteric Knight 2: psychic esoterica: eldritch armor."
+    },
+    {
+     "lvl": 9,
+     "text": "Esoteric Knight 3: Lunge; martial esoterica: Great Cleave."
+    },
+    {
+     "lvl": 10,
+     "text": "Esoteric Knight 4: psychic esoterica: eldritch weapon."
+    },
+    {
+     "lvl": 11,
+     "text": "Esoteric Knight 5: Improved Critical (longsword); martial esoterica: Greater Weapon Focus (longsword)."
+    },
+    {
+     "lvl": 12,
+     "text": "Esoteric Knight 6: psychic esoterica: confounding projection."
+    },
+    {
+     "lvl": 13,
+     "text": "Esoteric Knight 7: Improved Vital Strike; martial esoterica: Critical Focus."
+    },
+    {
+     "lvl": 14,
+     "text": "Esoteric Knight 8: psychic esoterica: battle mind."
+    },
+    {
+     "lvl": 15,
+     "text": "Esoteric Knight 9: Toughness; martial esoterica: Greater Weapon Specialization (longsword)."
+    },
+    {
+     "lvl": 16,
+     "text": "Esoteric Knight 10: a fifth psychic esoterica from the book (Ask Your GM #1)."
+    },
+    {
+     "lvl": 17,
+     "text": "Occultist 3: Greater Vital Strike."
+    },
+    {
+     "lvl": 19,
+     "text": "Occultist 5: Staggering Critical."
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of giant strength",
+     "why": "Attack and damage."
+    },
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Eldritch armor reaches +5 sooner, and more occultist spells."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Occultist casting stays low: 4th-level spells at 20th.",
+    "Every esoterica use but eldritch armor costs a 1st-level slot, and you have few.",
+    "Low Charisma; Will rests on Iron Will and the good knight Will save."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike replaces it), so Cleave changes; Dodge includes Mobility; Weapon Focus and Improved Critical cover all heavy blades.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     4
+    ],
+    [
+     "Occultist",
+     6
+    ],
+    [
+     "Esoteric Knight",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "The rest of the psychic esoterica list",
+   "text": "The reference text for this class breaks off in the middle of eldritch weapon, so this guide names only four esoterica. Check the full list in Chronicle of Legends with your GM before choosing the fifth.",
+   "entries": [
+    "Psychic blade"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Psychic blade"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "Routes and entry levels"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Psychic blade"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "Routes and entry levels"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 7,
+   "qualifies_at": 6,
+   "levels": 10,
+   "routes": {
+    "Fighter 4 / Occultist 2": 7,
+    "Fighter 5 / Psychic 1": 7,
+    "Kineticist 7": 8,
+    "Occultist 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_esoteric_knight/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

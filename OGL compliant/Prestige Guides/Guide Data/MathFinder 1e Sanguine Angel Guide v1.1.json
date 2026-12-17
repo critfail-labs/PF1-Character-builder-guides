@@ -1,0 +1,358 @@
+{
+ "guide": "MathFinder 1e Sanguine Angel Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Sanguine Angel Guide (MF1)",
+ "classes": [
+  "Sanguine Angel"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Angel of Hidden Night Queen": {
+   "rating": 4,
+   "note": "At 10th, you become an outsider (evil, extraplanar, lawful) with fly 50 ft. (good), fire resistance 30, telepathy 50 ft. and see in darkness.",
+   "page": 2,
+   "db": "Angel of Hidden Night Queen (Su)",
+   "ref": "classes/prestige.md:7309-7386",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sanguine%20Angel"
+  },
+  "feature:Eye of Hidden Illusion Queen": {
+   "rating": 3,
+   "note": "At 5th, Alertness and +4 on Will saves against illusions; once a day, 1d4 Cha damage for true seeing for rounds equal to level.",
+   "page": 2,
+   "db": "Eye of Hidden Illusion Queen (Su)",
+   "ref": "classes/prestige.md:7309-7386",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sanguine%20Angel"
+  },
+  "feature:Hollowness of Hidden Pain Prince": {
+   "rating": 3,
+   "note": "At 9th, Diehard, +4 on saves against emotion and pain effects, and immunity to fear.",
+   "page": 2,
+   "db": "Hollowness of Hidden Pain Prince (Ex)",
+   "ref": "classes/prestige.md:7309-7386",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sanguine%20Angel"
+  },
+  "feature:Mystique of Ardad Lili": {
+   "rating": 3,
+   "note": "At 7th, +4 Diplomacy and Intimidate against your own creature type, and dominate person once a day at character level.",
+   "page": 2,
+   "db": "Mystique of Ardad Lili (Ex and Sp)",
+   "ref": "classes/prestige.md:7309-7386",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sanguine%20Angel"
+  },
+  "feature:Armored Angel": {
+   "rating": 2,
+   "note": "At 3rd, armor training with class level as fighter level, but only in Hidden Maiden Guard plate (stacks with other armor training there).",
+   "page": 2,
+   "db": "Armored Angel (Ex)",
+   "ref": "classes/prestige.md:7309-7386",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sanguine%20Angel"
+  },
+  "feeder:Fighter": {
+   "rating": 4,
+   "note": "Bonus feats pay for entry; armor training stacks with armored angel in Hidden Maiden Guard plate; weapon training stalls.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Samurai": {
+   "rating": 3,
+   "note": "Heavy armor and full BAB; resolve and challenge stall.",
+   "page": 2,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai"
+  },
+  "feeder:Cavalier": {
+   "rating": 3,
+   "note": "Heavy armor and full BAB; mount and challenge stall.",
+   "page": 2,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feeder:Warpriest": {
+   "rating": 2,
+   "note": "Enters at 8th; fervor, blessings and spells stall.",
+   "page": 2,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Maiden of the bashing shield",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Sanguine Angel",
+     10
+    ]
+   ],
+   "summary": "A human fighter 5 with a longsword and heavy shield who enters at 6th, takes all ten angel levels to run the shield-bash chain on Strength, and finishes as a fighter."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Maiden of the bashing shield",
+   "rating": 4,
+   "pitch": "A human fighter 5 with a longsword and heavy shield who enters at 6th, takes all ten angel levels to run the shield-bash chain on Strength, and finishes as a fighter.",
+   "online": "Online at 6th (maiden's shield); Shield Slam at 7th; Improved Two-Weapon Fighting at 9th; true seeing at 10th; Shield Master at 11th; flight at 15th.",
+   "round": "Full attack with longsword and shield bash; Shield Slam bull rushes on each bash; dominate person once a day on a key foe.",
+   "tags": [
+    "melee",
+    "defense"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 10, Wis 12, Cha 13."
+    },
+    {
+     "what": "Classes",
+     "text": "Fighter 5, Sanguine Angel 10, fighter 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Lawful neutral or another allowed alignment; female."
+    }
+   ],
+   "multiclass": "Fighter to 5, all ten angel levels, then fighter.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Fighter 1: Improved Shield Bash, Power Attack (human); Weapon Focus (longsword) (bonus) from fighter. Infernal as a bonus language."
+    },
+    {
+     "lvl": 2,
+     "text": "Fighter 2: Shield Focus (bonus) from fighter."
+    },
+    {
+     "lvl": 3,
+     "text": "Fighter 3: Iron Will."
+    },
+    {
+     "lvl": 4,
+     "text": "Fighter 4: Weapon Specialization (longsword) (bonus) from fighter."
+    },
+    {
+     "lvl": 5,
+     "text": "Fighter 5: Toughness."
+    },
+    {
+     "lvl": 6,
+     "text": "Angel 1: hardened heart, maiden's shield."
+    },
+    {
+     "lvl": 7,
+     "text": "Angel 2: Shield Slam. Tyrant's discipline (castling)."
+    },
+    {
+     "lvl": 8,
+     "text": "Angel 3: armored angel."
+    },
+    {
+     "lvl": 9,
+     "text": "Angel 4: Improved Two-Weapon Fighting. Tyrant's discipline (driving assault)."
+    },
+    {
+     "lvl": 10,
+     "text": "Angel 5: eye of Hidden Illusion Queen."
+    },
+    {
+     "lvl": 11,
+     "text": "Angel 6: Shield Master. Tyrant's discipline (merciless massacre)."
+    },
+    {
+     "lvl": 12,
+     "text": "Angel 7: mystique of Ardad Lili."
+    },
+    {
+     "lvl": 13,
+     "text": "Angel 8: Greater Two-Weapon Fighting. Tyrant's discipline (unyielding)."
+    },
+    {
+     "lvl": 14,
+     "text": "Angel 9: hollowness of Hidden Pain Prince."
+    },
+    {
+     "lvl": 15,
+     "text": "Angel 10: Improved Critical (longsword). Angel of Hidden Night Queen, tyrant's discipline (kinslayer)."
+    },
+    {
+     "lvl": 16,
+     "text": "Fighter 6: Bashing Finish (bonus) from fighter."
+    },
+    {
+     "lvl": 17,
+     "text": "Fighter 7: Critical Focus."
+    },
+    {
+     "lvl": 18,
+     "text": "Fighter 8: Greater Weapon Focus (longsword) (bonus) from fighter."
+    },
+    {
+     "lvl": 19,
+     "text": "Fighter 9: Lightning Reflexes."
+    },
+    {
+     "lvl": 20,
+     "text": "Fighter 10: Greater Shield Focus (bonus) from fighter."
+    }
+   ],
+   "items": [
+    {
+     "item": "Hidden Maiden Guard plate",
+     "why": "Armored angel works only in it; unyielding discipline too."
+    },
+    {
+     "item": "+1 heavy steel shield and +1 longsword",
+     "why": "Shield Master adds the shield's enhancement to bash attacks."
+    },
+    {
+     "item": "Belt of giant strength",
+     "why": "Attack and damage with both."
+    }
+   ],
+   "weak_points": [
+    "Weapon training stalls for ten levels.",
+    "Armored angel needs Hidden Maiden Guard plate.",
+    "The two-weapon feats work only with longsword and shield."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike is a free option), so the 1st-level pick goes elsewhere; Improved Two-Weapon Fighting is removed (Greater Two-Weapon Fighting gives every off-hand attack), so the 9th-level pick goes elsewhere; Weapon Focus, Weapon Specialization, Improved Critical and Greater Weapon Focus cover the heavy blades group; Shield Focus also gives +5 against ranged attacks.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Sanguine Angel",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Joining the Erinyes Company",
+   "text": "The class is the order of the Erinyes Company, women only, with a set alignment. Agree with your GM how a character joins, and whether Hidden Maiden Guard plate is available.",
+   "entries": [
+    "Maiden of the bashing shield"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Feats through maiden's shield",
+   "text": "Maiden's shield lets you take feats that need Two-Weapon Fighting without its Dexterity prerequisites. Agree with your GM that this covers the Dexterity prerequisites of Improved and Greater Two-Weapon Fighting too, as this guide assumes.",
+   "entries": [
+    "Maiden of the bashing shield"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Maiden of the bashing shield"
+  ],
+  "not_dependent": [
+   "Skill, alignment, gender and language requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Maiden of the bashing shield"
+  ],
+  "not_dependent": [
+   "Skill, alignment, gender and language requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Fighter 5": 6,
+    "Cavalier 5": 6,
+    "Samurai 5": 6,
+    "Warpriest 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_sanguine_angel/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: entry allows only lawful evil, lawful neutral or neutral evil, not any lawful or evil alignment)"
+ }
+}

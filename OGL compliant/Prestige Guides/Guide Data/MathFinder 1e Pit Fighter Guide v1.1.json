@@ -1,0 +1,358 @@
+{
+ "guide": "MathFinder 1e Pit Fighter Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Pit Fighter Guide (MF1)",
+ "classes": [
+  "Pit Fighter"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Weapon Trick": {
+   "rating": 4,
+   "note": "At 3rd, Improved Dirty Trick as a bonus feat; dirty tricks with a performance weapon also deal its damage once a round.",
+   "page": 2,
+   "db": "Weapon Trick (Ex)",
+   "ref": "classes/prestige.md:6305-6379",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Pit%20Fighter"
+  },
+  "feature:Tricky Assault": {
+   "rating": 4,
+   "note": "At 6th, Quick Dirty Trick as a bonus feat: a dirty trick in place of your first attack.",
+   "page": 2,
+   "db": "Tricky Assault (Ex)",
+   "ref": "classes/prestige.md:6305-6379",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Pit%20Fighter"
+  },
+  "feature:Brutal Trick": {
+   "rating": 3,
+   "note": "At 9th, Greater Dirty Trick as a bonus feat; removing your trick's condition provokes from you.",
+   "page": 2,
+   "db": "Brutal Trick (Ex)",
+   "ref": "classes/prestige.md:6305-6379",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Pit%20Fighter"
+  },
+  "feature:Showmanship": {
+   "rating": 3,
+   "note": "1/day (4/day at 10th), treat a fight as performance combat, with the crowd starting indifferent.",
+   "page": 2,
+   "db": "Showmanship (Ex)",
+   "ref": "classes/prestige.md:6305-6379",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Pit%20Fighter"
+  },
+  "feature:Roar of the Crowd": {
+   "rating": 3,
+   "note": "At 5th, rage (as a barbarian) in any performance-combat round when the crowd is helpful.",
+   "page": 2,
+   "db": "Roar of the Crowd (Ex)",
+   "ref": "classes/prestige.md:6305-6379",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Pit%20Fighter"
+  },
+  "feature:Greater Roar of the Crowd": {
+   "rating": 3,
+   "note": "At 10th, rage when the crowd is friendly or better; +6 Str and Con when it is helpful.",
+   "page": 2,
+   "db": "Greater Roar of the Crowd (Ex)",
+   "ref": "classes/prestige.md:6305-6379",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Pit%20Fighter"
+  },
+  "feature:Arena Weapon Expertise": {
+   "rating": 2,
+   "note": "At 2nd, +1 damage and crit confirmation with performance weapons; +2 at 5th, +3 at 8th.",
+   "page": 2,
+   "db": "Arena Weapon Expertise (Ex)",
+   "ref": "classes/prestige.md:6305-6379",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Pit%20Fighter"
+  },
+  "feature:Poor Equipment": {
+   "rating": 1,
+   "note": "A swift action ignores the broken condition on one weapon or armor piece for the encounter.",
+   "page": 2,
+   "db": "Poor Equipment (Ex)",
+   "ref": "classes/prestige.md:6305-6379",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Pit%20Fighter"
+  },
+  "feeder:Barbarian": {
+   "rating": 4,
+   "note": "Rage and Intimidate fit; the dirty trick feats come free; rage powers stall.",
+   "page": 2,
+   "db": "Barbarian",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Barbarian"
+  },
+  "feeder:Fighter": {
+   "rating": 3,
+   "note": "As a half-orc, orc ferocity qualifies; feats come early; weapon training stalls.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Bloodrager": {
+   "rating": 2,
+   "note": "Fits if bloodrage counts as rage; casting stalls.",
+   "page": 2,
+   "db": "Bloodrager",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bloodrager"
+  },
+  "feeder:Skald": {
+   "rating": 2,
+   "note": "Perform fits; casting and songs stall.",
+   "page": 2,
+   "db": "Skald",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Skald"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Arena champion",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Barbarian",
+     10
+    ],
+    [
+     "Pit Fighter",
+     10
+    ]
+   ],
+   "summary": "A human barbarian 5 with a gladius and a free hand who enters at 6th, takes all ten levels for the dirty trick chain, and finishes as a barbarian."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Arena champion",
+   "rating": 3,
+   "pitch": "A human barbarian 5 with a gladius and a free hand who enters at 6th, takes all ten levels for the dirty trick chain, and finishes as a barbarian.",
+   "online": "Online at 6th (showmanship); Improved Dirty Trick at 8th; roar of the crowd at 10th; Quick Dirty Trick at 11th; Greater Dirty Trick at 14th.",
+   "round": "Rage; full attack, swapping the first attack for a dirty trick that blinds or entangles and also deals damage; Dazzling Display to demoralize.",
+   "tags": [
+    "melee",
+    "control"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 14, Int 10, Wis 12, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Barbarian 5, Pit Fighter 10, barbarian 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any nonlawful."
+    }
+   ],
+   "multiclass": "Barbarian to 5, all ten pit fighter levels, then barbarian.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Barbarian 1: Power Attack, Weapon Focus (gladius) (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Barbarian 3: Dazzling Display."
+    },
+    {
+     "lvl": 5,
+     "text": "Barbarian 5: Intimidating Prowess. 5 ranks in Intimidate, 3 in Perform (act)."
+    },
+    {
+     "lvl": 6,
+     "text": "Pit Fighter 1: poor equipment, showmanship."
+    },
+    {
+     "lvl": 7,
+     "text": "Pit Fighter 2: Shatter Defenses. Arena weapon expertise."
+    },
+    {
+     "lvl": 8,
+     "text": "Pit Fighter 3: Improved Dirty Trick (bonus) from weapon trick."
+    },
+    {
+     "lvl": 9,
+     "text": "Pit Fighter 4: Improved Critical (gladius)."
+    },
+    {
+     "lvl": 10,
+     "text": "Pit Fighter 5: roar of the crowd."
+    },
+    {
+     "lvl": 11,
+     "text": "Pit Fighter 6: Critical Focus; Quick Dirty Trick (bonus) from tricky assault."
+    },
+    {
+     "lvl": 13,
+     "text": "Pit Fighter 8: Iron Will."
+    },
+    {
+     "lvl": 14,
+     "text": "Pit Fighter 9: Greater Dirty Trick (bonus) from brutal trick."
+    },
+    {
+     "lvl": 15,
+     "text": "Pit Fighter 10: Staggering Critical. Greater roar of the crowd."
+    },
+    {
+     "lvl": 17,
+     "text": "Barbarian 7: Toughness."
+    },
+    {
+     "lvl": 19,
+     "text": "Barbarian 9: Lightning Reflexes."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 gladius",
+     "why": "A performance weapon for arena weapon expertise and weapon trick."
+    },
+    {
+     "item": "Belt of giant strength",
+     "why": "Attack, damage and maneuvers."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Rage powers and damage reduction stall for ten levels.",
+    "Showmanship relies on rules outside the reference files.",
+    "Many features need a performance weapon."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike is a free option), so the 1st-level pick goes to Toughness; Weapon Focus and Improved Critical cover the light blades group.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Barbarian",
+     10
+    ],
+    [
+     "Pit Fighter",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Performance combat",
+   "text": "Showmanship and both roar of the crowd features use the performance combat rules from Ultimate Combat, which are not in the reference files. Agree with your GM how crowd attitude and performance checks work at your table.",
+   "entries": [
+    "Arena champion"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Does bloodrage or raging song count as rage?",
+   "text": "The special requirement names the rage class feature or orc ferocity. Agree with your GM whether a bloodrager's bloodrage or a skald's raging song qualifies.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Arena champion"
+  ],
+  "not_dependent": [
+   "The skill and special requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Arena champion"
+  ],
+  "not_dependent": [
+   "The skill and special requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Barbarian 5": 6,
+    "Bloodrager 5": 6,
+    "Skald 5": 6,
+    "Half-orc fighter 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_pit_fighter/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: Intimidating Prowess replaces Furious Focus, which needs a two-handed weapon; the path keeps a hand free for weapon trick)"
+ }
+}

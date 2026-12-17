@@ -1,0 +1,371 @@
+{
+ "guide": "MathFinder 1e Rage Prophet Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Rage Prophet Guide (MF1)",
+ "classes": [
+  "Rage Prophet"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Savage Seer": {
+   "rating": 5,
+   "note": "Prophet levels stack with barbarian levels for rage power effects, and with oracle levels for revelations and your curse. They do not give new powers or revelations.",
+   "page": 2,
+   "db": "Savage Seer",
+   "ref": "classes/prestige.md:6622-6700",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Rage%20Prophet"
+  },
+  "feature:Raging Spellstrength": {
+   "rating": 4,
+   "note": "At 8th, cast personal-range spells on yourself while raging, without moment of clarity.",
+   "page": 2,
+   "db": "Raging Spellstrength (Su)",
+   "ref": "classes/prestige.md:6622-6700",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Rage%20Prophet"
+  },
+  "feature:Raging Healer": {
+   "rating": 4,
+   "note": "At 2nd, cast cure spells on yourself while raging.",
+   "page": 2,
+   "db": "Raging Healer (Su)",
+   "ref": "classes/prestige.md:6622-6700",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Rage%20Prophet"
+  },
+  "feature:Ragecaster": {
+   "rating": 4,
+   "note": "At 4th, add your barbarian level to caster level during moment of clarity; at 7th, add your Con bonus to the DC of spells cast while raging.",
+   "page": 2,
+   "db": "Ragecaster (Su)",
+   "ref": "classes/prestige.md:6622-6700",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Rage%20Prophet"
+  },
+  "feature:Spirit Guide": {
+   "rating": 3,
+   "note": "A guidance spell every rage, plus dancing lights, ghost sound and mage hand once a day each.",
+   "page": 2,
+   "db": "Spirit Guide (Sp)",
+   "ref": "classes/prestige.md:6622-6700",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Rage%20Prophet"
+  },
+  "feature:Rage Prophet Mystery": {
+   "rating": 3,
+   "note": "At every even level, an extra oracle spell known from a short list (augury, spiritual weapon, speak with dead, divination, find the path and more).",
+   "page": 2,
+   "db": "Rage Prophet Mystery",
+   "ref": "classes/prestige.md:6622-6700",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Rage%20Prophet"
+  },
+  "feature:Greater Rage": {
+   "rating": 3,
+   "note": "At 10th, rage morale bonuses rise to +6 Str and Con and +3 Will.",
+   "page": 2,
+   "db": "Greater Rage (Ex)",
+   "ref": "classes/prestige.md:6622-6700",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Rage%20Prophet"
+  },
+  "feature:Enduring Rage": {
+   "rating": 3,
+   "note": "At 6th, sacrifice a spell slot to extend your rage by rounds equal to its level.",
+   "page": 2,
+   "db": "Enduring Rage (Su)",
+   "ref": "classes/prestige.md:6622-6700",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Rage%20Prophet"
+  },
+  "feature:Spirit Guardian": {
+   "rating": 2,
+   "note": "At 5th, guidance rises against fey, outsiders, undead and incorporeal foes, and a swift action gives your gear ghost touch for a round (1 round of rage).",
+   "page": 2,
+   "db": "Spirit Guardian (Sp)",
+   "ref": "classes/prestige.md:6622-6700",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Rage%20Prophet"
+  },
+  "feature:Spirit Warrior": {
+   "rating": 2,
+   "note": "At 9th, the guidance bonus equals your prophet level against those foes, and ghost touch becomes an immediate action.",
+   "page": 2,
+   "db": "Spirit Warrior (Su)",
+   "ref": "classes/prestige.md:6622-6700",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Rage%20Prophet"
+  },
+  "feeder:Barbarian": {
+   "rating": 4,
+   "note": "Rage and moment of clarity; rage power effects keep scaling through savage seer.",
+   "page": 2,
+   "db": "Barbarian",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Barbarian"
+  },
+  "feeder:Oracle": {
+   "rating": 4,
+   "note": "The casting, curse and revelations; take one or two levels before entry, the rest after.",
+   "page": 2,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  },
+  "feeder:Barbarian (Unchained)": {
+   "rating": 3,
+   "note": "Works the same, but greater rage is written for the core rage (ASK YOUR GM #1).",
+   "page": 2,
+   "db": "Barbarian (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Barbarian%20%28Unchained%29"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Battle seer",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Barbarian",
+     4
+    ],
+    [
+     "Oracle",
+     6
+    ],
+    [
+     "Rage Prophet",
+     10
+    ]
+   ],
+   "summary": "A human barbarian 4 / oracle 2 of the battle mystery with a greatsword who enters at 7th and finishes as an oracle."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Battle seer",
+   "rating": 3,
+   "pitch": "A human barbarian 4 / oracle 2 of the battle mystery with a greatsword who enters at 7th and finishes as an oracle.",
+   "online": "Online at 7th (spirit guide); raging healer at 8th; ragecaster at 10th; raging spellstrength at 14th; greater rage at 16th.",
+   "round": "Cast personal buffs, then rage and full attack; heal yourself without leaving the rage; use moment of clarity for a big spell.",
+   "tags": [
+    "melee",
+    "casting"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16, Dex 13, Con 14, Int 10, Wis 10, Cha 17 (15 + 2)."
+    },
+    {
+     "what": "Classes",
+     "text": "Barbarian 4, oracle 2, rage prophet 10, oracle 4."
+    },
+    {
+     "what": "Weapon",
+     "text": "Greatsword; a breastplate or other medium armor."
+    }
+   ],
+   "multiclass": "Barbarian to 4, oracle 2, all ten prophet levels, then oracle.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Barbarian 1: Improved Initiative, Toughness (human). Rage."
+    },
+    {
+     "lvl": 2,
+     "text": "Barbarian 2: rage power: moment of clarity."
+    },
+    {
+     "lvl": 3,
+     "text": "Barbarian 3: Weapon Focus (greatsword)."
+    },
+    {
+     "lvl": 5,
+     "text": "Oracle 1: Iron Will. Battle mystery; curse."
+    },
+    {
+     "lvl": 6,
+     "text": "Oracle 2: five ranks in Knowledge (religion) by now."
+    },
+    {
+     "lvl": 7,
+     "text": "Rage prophet 1: Extra Rage. Spirit guide."
+    },
+    {
+     "lvl": 9,
+     "text": "Rage prophet 3: Combat Casting."
+    },
+    {
+     "lvl": 11,
+     "text": "Rage prophet 5: Improved Critical (greatsword)."
+    },
+    {
+     "lvl": 13,
+     "text": "Rage prophet 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 15,
+     "text": "Rage prophet 9: Critical Focus."
+    },
+    {
+     "lvl": 17,
+     "text": "Oracle 3: Extra Revelation."
+    },
+    {
+     "lvl": 19,
+     "text": "Oracle 5: Quicken Spell."
+    },
+    {
+     "lvl": 20,
+     "text": "Oracle 6: caster level 13; 6th-level divine spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of physical might (Str and Con)",
+     "why": "Rage rounds, damage and ragecaster DCs."
+    },
+    {
+     "item": "Headband of alluring charisma",
+     "why": "Your spells and revelations."
+    },
+    {
+     "item": "Wand of shield of faith or another personal buff",
+     "why": "Use it before you rage."
+    }
+   ],
+   "weak_points": [
+    "Caster level 13 at 20th: no 7th-level oracle spells.",
+    "No new rage powers or revelations for ten levels.",
+    "Needs Str, Con and Cha."
+   ],
+   "eitr": "Nothing in the prophet's entry changes. EitR gives no errata for the core barbarian and suggests the Unchained one; Weapon Focus and Improved Critical cover the whole heavy blades group.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Barbarian",
+     4
+    ],
+    [
+     "Oracle",
+     6
+    ],
+    [
+     "Rage Prophet",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Greater rage with the Unchained barbarian",
+   "text": "Greater rage raises \"morale bonus to Strength and Constitution\" to +6 and Will to +3, which is how the core barbarian's rage works. The Unchained rage gives attack, damage and temporary hit points instead. Agree on an equivalent (for example the Unchained greater rage's +3 and 3 temporary hit points per Hit Die).",
+   "entries": [
+    "Battle seer"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Curses and raging",
+   "text": "Some oracle curses (clouded vision, tongues) affect a melee character heavily. Agree how your curse plays with rage before you pick it.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Battle seer"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Battle seer"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 7,
+   "qualifies_at": 6,
+   "levels": 10,
+   "routes": {
+    "Barbarian 4 / Oracle 2": 7,
+    "Barbarian 5 / Oracle 1": 7,
+    "Barbarian (Unchained) 4 / Oracle 2": 7
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_rage_prophet/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: moment of clarity is in the reference data; dropped the unverified note)"
+ }
+}

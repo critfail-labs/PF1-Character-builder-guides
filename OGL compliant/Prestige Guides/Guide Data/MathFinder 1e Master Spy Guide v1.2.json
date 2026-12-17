@@ -1,0 +1,385 @@
+{
+ "guide": "MathFinder 1e Master Spy Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Master Spy Guide (MF1)",
+ "classes": [
+  "Master Spy"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Art of Deception": {
+   "rating": 5,
+   "note": "Add your class level to all Bluff, Disguise and Sense Motive checks: +10 at 10th.",
+   "page": 2,
+   "db": "Art of Deception (Ex)",
+   "ref": "classes/prestige.md:5209-5286",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Master%20Spy"
+  },
+  "feature:Sneak Attack": {
+   "rating": 4,
+   "note": "+1d6 at 1st, 4th, 7th and 10th, stacking with sneak attack from other classes.",
+   "page": 2,
+   "db": "Sneak Attack (Ex)",
+   "ref": "classes/prestige.md:5209-5286",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Master%20Spy"
+  },
+  "feature:Hidden Mind": {
+   "rating": 4,
+   "note": "At 9th, a constant mind blank at your character level; you can suppress or resume it as a standard action.",
+   "page": 2,
+   "db": "Hidden Mind (Sp)",
+   "ref": "classes/prestige.md:5209-5286",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Master%20Spy"
+  },
+  "feature:Elude Detection": {
+   "rating": 4,
+   "note": "At 5th, constant nondetection at your character level, suppressible.",
+   "page": 2,
+   "db": "Elude Detection (Sp)",
+   "ref": "classes/prestige.md:5209-5286",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Master%20Spy"
+  },
+  "feature:Glib Lie": {
+   "rating": 4,
+   "note": "At 2nd, truth-detecting magic needs a caster level check against DC 15 + class level, as glibness (without its Bluff bonus).",
+   "page": 2,
+   "db": "Glib Lie (Su)",
+   "ref": "classes/prestige.md:5209-5286",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Master%20Spy"
+  },
+  "feature:Mask Alignment": {
+   "rating": 3,
+   "note": "At 2nd, detect as any alignment or none; standard action. It does not protect against harmful alignment effects.",
+   "page": 2,
+   "db": "Mask Alignment (Su)",
+   "ref": "classes/prestige.md:5209-5286",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Master%20Spy"
+  },
+  "feature:Shift Alignment": {
+   "rating": 3,
+   "note": "At 6th, spells and magic items treat you as your assumed alignment, for good and ill.",
+   "page": 2,
+   "db": "Shift Alignment (Su)",
+   "ref": "classes/prestige.md:5209-5286",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Master%20Spy"
+  },
+  "feature:Slippery Mind": {
+   "rating": 3,
+   "note": "At 5th, as the rogue advanced talent: a second save each round against enchantments that control you.",
+   "page": 2,
+   "db": "Slippery Mind (Su)",
+   "ref": "classes/prestige.md:5209-5286",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Master%20Spy"
+  },
+  "feature:Death Attack": {
+   "rating": 3,
+   "note": "At 8th, as the assassin's; assassin levels stack for the save DC.",
+   "page": 2,
+   "db": "Death Attack (Ex)",
+   "ref": "classes/prestige.md:5209-5286",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Master%20Spy"
+  },
+  "feature:Superficial Knowledge": {
+   "rating": 2,
+   "note": "At 3rd, untrained Knowledge and Profession checks about your cover identity, at +half your level.",
+   "page": 2,
+   "db": "Superficial Knowledge (Ex)",
+   "ref": "classes/prestige.md:5209-5286",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Master%20Spy"
+  },
+  "feeder:Rogue (Unchained)": {
+   "rating": 4,
+   "note": "Every skill is a class skill and sneak attack stacks; finesse training and debilitating injury keep working.",
+   "page": 2,
+   "db": "Rogue (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue%20%28Unchained%29"
+  },
+  "feeder:Vigilante": {
+   "rating": 3,
+   "note": "Social identity and the spy are a natural fit; enters at 8th.",
+   "page": 2,
+   "db": "Vigilante",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Vigilante"
+  },
+  "feeder:Investigator": {
+   "rating": 3,
+   "note": "Inspiration and studied combat suit the spy; extracts stall at 3rd level.",
+   "page": 2,
+   "db": "Investigator",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Investigator"
+  },
+  "feeder:Ninja": {
+   "rating": 3,
+   "note": "Sneak attack stacks and ki tricks help infiltration; ninja tricks stall.",
+   "page": 3,
+   "db": "Ninja",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ninja"
+  },
+  "feeder:Bard": {
+   "rating": 2,
+   "note": "All four skills, but spells stop at 3rd level, which hurts.",
+   "page": 3,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Slayer": {
+   "rating": 2,
+   "note": "Studied target and sneak attack, and all four skills are class skills; slayer talents stall.",
+   "page": 3,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Court infiltrator",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Rogue (Unchained)",
+     10
+    ],
+    [
+     "Master Spy",
+     10
+    ]
+   ],
+   "summary": "A human Unchained rogue 7 with a rapier who enters at 8th, lives behind a false identity, and returns to rogue for the last three levels."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Court infiltrator",
+   "rating": 3,
+   "pitch": "A human Unchained rogue 7 with a rapier who enters at 8th, lives behind a false identity, and returns to rogue for the last three levels.",
+   "online": "Online at 8th (art of deception); glib lie at 9th; nondetection at 12th; mind blank at 16th; assumption at 17th.",
+   "round": "Out of combat: talk, disguise and read people. In combat: flank or attack flat-footed foes for sneak attack, and death attack an unaware target after 3 rounds of study.",
+   "tags": [
+    "skills",
+    "face",
+    "melee"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 18 (16 + 2), Con 12, Int 14, Wis 13, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Rogue (Unchained) 7, master spy 10, rogue 3."
+    },
+    {
+     "what": "Weapon",
+     "text": "Rapier with finesse training; a hat of disguise for quick identities."
+    }
+   ],
+   "multiclass": "Rogue to 7, all ten master spy levels, then rogue.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rogue 1: Deceitful, Iron Will (human). Sneak attack +1d6, finesse training."
+    },
+    {
+     "lvl": 3,
+     "text": "Rogue 3: Skill Focus (Bluff). Finesse training (rapier)."
+    },
+    {
+     "lvl": 5,
+     "text": "Rogue 5: Improved Initiative."
+    },
+    {
+     "lvl": 7,
+     "text": "Rogue 7: Dodge. Seven ranks each in Bluff and Disguise by now."
+    },
+    {
+     "lvl": 8,
+     "text": "Master spy 1: art of deception, sneak attack +5d6."
+    },
+    {
+     "lvl": 9,
+     "text": "Master spy 2: Toughness. Glib lie, mask alignment."
+    },
+    {
+     "lvl": 11,
+     "text": "Master spy 4: Improved Iron Will."
+    },
+    {
+     "lvl": 13,
+     "text": "Master spy 6: Combat Reflexes. Shift alignment."
+    },
+    {
+     "lvl": 15,
+     "text": "Master spy 8: Weapon Focus (rapier). Death attack."
+    },
+    {
+     "lvl": 16,
+     "text": "Master spy 9: hidden mind."
+    },
+    {
+     "lvl": 17,
+     "text": "Master spy 10: Great Fortitude. Assumption."
+    },
+    {
+     "lvl": 19,
+     "text": "Rogue 9: Improved Critical (rapier)."
+    },
+    {
+     "lvl": 20,
+     "text": "Rogue 10: advanced talent (or another rogue talent)."
+    }
+   ],
+   "items": [
+    {
+     "item": "Hat of disguise",
+     "why": "Disguise self at will; quick change matters less."
+    },
+    {
+     "item": "Agile rapier",
+     "why": "Dex to damage without spending finesse training, if you prefer another weapon group."
+    },
+    {
+     "item": "Headband of alluring charisma",
+     "why": "Charisma for Bluff and Disguise; the hat of disguise already uses the head slot."
+    }
+   ],
+   "weak_points": [
+    "No rogue talents from 8th to 17th.",
+    "Most features do nothing in a plain dungeon fight.",
+    "3/4 BAB and d8 hit points: stay out of the front line."
+   ],
+   "eitr": "Nothing in the master spy's entry changes. The Unchained rogue's finesse training changes under EitR: Deft Maneuvers at 1st in place of Weapon Finesse, and Dex to damage with finesse or agile weapons from one fighter weapon group. Under EitR the rapier is an agile weapon, so the build works either way.",
+   "ask_your_gm": [],
+   "page": 3,
+   "classes": [
+    [
+     "Rogue (Unchained)",
+     10
+    ],
+    [
+     "Master Spy",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Shift alignment and alignment-restricted items",
+   "text": "Shift alignment makes \"all spells and magic items\" treat you as the assumed alignment. Agree whether that lets you use an item that punishes the wrong alignment (a holy avenger, a book of exalted deeds) without penalty, and how it interacts with class codes.",
+   "entries": [],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "What superficial knowledge covers",
+   "text": "Untrained checks work only for knowledge \"pertaining to her cover or assumed identity\". Agree what each cover reasonably knows before play.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Court infiltrator"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Court infiltrator"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 8,
+   "qualifies_at": 7,
+   "levels": 10,
+   "routes": {
+    "Rogue (Unchained) 7": 8,
+    "Bard 7": 8,
+    "Investigator 7": 8,
+    "Vigilante 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_master_spy/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.1 (fourth rules pass: key items no longer pair a hat of disguise with a circlet of persuasion (both head slot))"
+ }
+}

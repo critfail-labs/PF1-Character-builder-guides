@@ -1,0 +1,2674 @@
+{
+ "guide": "MathFinder 1e Mythic Player's Guide v1.4.pdf",
+ "version": "1.4",
+ "title": "Mythic Player's Guide Guide (MF1)",
+ "classes": [
+  "Archmage",
+  "Champion",
+  "Guardian",
+  "Hierophant",
+  "Marshal",
+  "Trickster"
+ ],
+ "covers": [
+  "What mythic is and how you ascend",
+  "How mythic modifies your character, tier by tier",
+  "Mythic power: how much, what spends it, when it resets",
+  "Surge and every base mythic ability",
+  "Choosing a path: all six, and which suits each class",
+  "All 18 tier-1 path choices rated",
+  "All 50 universal path abilities",
+  "Godling and Hidden Ascension Stone abilities",
+  "Mythic feats, spells and legendary items",
+  "Mythic flaws",
+  "Eight starter Build Paths",
+  "The Elephant in the Room (THIRD-PARTY)",
+  "Gambit house rules"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "How to Use This Guide": 3,
+  "Mythic at a Glance": 4,
+  "Becoming Mythic": 6,
+  "How Mythic Modifies Your Character": 7,
+  "Mythic Power, Surge and the Base Abilities": 9,
+  "Choosing a Path": 12,
+  "Path Abilities and the Universal List": 15,
+  "Godling and Hidden Ascension Stone Abilities": 18,
+  "Mythic Feats": 21,
+  "Mythic Spells and Legendary Items": 23,
+  "Mythic Flaws": 25,
+  "Starter Build Paths": 26,
+  "Official FAQs Every Mythic Hero Needs": 31,
+  "Traps and Common Misreadings": 32,
+  "Gambit House Rules for a Mythic Hero": 33,
+  "The Elephant in the Room": 34,
+  "Ask Your GM": 35,
+  "Sources and Method": 36,
+  "Index": 37
+ },
+ "ratings": {
+  "role:Surge": {
+   "rating": 5,
+   "note": "Add 1d6 to 1d12 to any d20 roll after you see it. Turns failed saves into successes and misses into hits.",
+   "page": 4,
+   "min_level": 1
+  },
+  "role:Hard to kill": {
+   "rating": 5,
+   "note": "Stabilize automatically, and die only at negative double your Con: very hard to kill by damage.",
+   "page": 4,
+   "min_level": 1
+  },
+  "role:Amazing initiative": {
+   "rating": 5,
+   "note": "+ tier on initiative, and an extra standard action a round for 1 use (not for a spell).",
+   "page": 4,
+   "min_level": 2
+  },
+  "role:Mythic saves": {
+   "rating": 5,
+   "note": "A successful save against a non-mythic effect means no effect at all.",
+   "page": 4,
+   "min_level": 5
+  },
+  "role:Recuperation": {
+   "rating": 4,
+   "note": "Full hit points every night, and 1 use plus an hour's rest refills half your hit points and every daily class feature.",
+   "page": 4,
+   "min_level": 3
+  },
+  "role:Force of will": {
+   "rating": 4,
+   "note": "Reroll your own d20, or force a non-mythic creature to reroll its d20.",
+   "page": 4,
+   "min_level": 6
+  },
+  "role:Unstoppable": {
+   "rating": 4,
+   "note": "End one crippling condition (stunned, paralyzed, nauseated and more) for 1 use, even on a turn you could not act.",
+   "page": 5,
+   "min_level": 8
+  },
+  "role:Immortal": {
+   "rating": 4,
+   "note": "Come back to life after 24 hours unless a mythic foe or epic weapon kills you with a coup de grace or critical hit.",
+   "page": 5,
+   "min_level": 9
+  },
+  "role:Legendary hero": {
+   "rating": 4,
+   "note": "Regain 1 use of mythic power every hour.",
+   "page": 5,
+   "min_level": 10
+  },
+  "call:Arcane Surge": {
+   "rating": 5,
+   "note": "Archmage. Swift action: cast a spell you prepared today (even one already cast) or know, without using a slot. Non-mythic foes roll saves twice and take the worse; roll caster level checks against spell resistance twice. No metamagic. A second spell every round.",
+   "page": 12,
+   "path": "Archmage"
+  },
+  "call:Wild Arcana": {
+   "rating": 4,
+   "note": "Archmage. Standard action: cast any spell on your arcane class lists of a level you can cast (casting time a standard action or less), unprepared and unknown, at +2 caster level, with metamagic you know. Unmatched versatility.",
+   "page": 12,
+   "path": "Archmage"
+  },
+  "call:Mage Strike": {
+   "rating": 3,
+   "note": "Archmage. Swift action: an extra melee attack. Burn a spell or slot for double its level to hit and 2d6 energy damage per level; the weapon damage bypasses all DR. For magi and gishes.",
+   "page": 12,
+   "path": "Archmage"
+  },
+  "call:Sudden Attack": {
+   "rating": 5,
+   "note": "Champion. Swift action: an extra melee attack at your highest bonus + tier, rolled twice (take the better); damage bypasses all DR.",
+   "page": 12,
+   "path": "Champion"
+  },
+  "call:Distant Barrage": {
+   "rating": 5,
+   "note": "Champion. Swift action: an extra ranged attack at your highest bonus + tier, ignoring cover and concealment (not total cover); damage bypasses all DR.",
+   "page": 12,
+   "path": "Champion"
+  },
+  "call:Fleet Charge (champion)": {
+   "rating": 4,
+   "note": "Champion. Swift action: move up to your speed and make one melee or ranged attack at your highest bonus + tier at any point; damage bypasses all DR.",
+   "page": 12,
+   "path": "Champion"
+  },
+  "call:Absorb Blow": {
+   "rating": 4,
+   "note": "Guardian. Immediate action: cut the damage from one source (a breath, a spell, a weapon) by 5 per tier. Each 10 points prevented gives DR 1/epic and resist 5 to every energy for a minute.",
+   "page": 12,
+   "path": "Guardian"
+  },
+  "call:Sudden Block": {
+   "rating": 4,
+   "note": "Guardian. Immediate action: + tier to your or an adjacent ally's AC against one melee attack, and the attacker rolls twice and takes the worse; then you or the ally may attack it back, bypassing all DR.",
+   "page": 12,
+   "path": "Guardian"
+  },
+  "call:Beast's Fury (guardian)": {
+   "rating": 4,
+   "note": "Guardian. Swift action: your animal companion, cohort, eidolon, familiar or bonded mount moves its speed and makes a natural attack, rolled twice, bypassing all DR. For companion builds.",
+   "page": 12,
+   "path": "Guardian"
+  },
+  "call:Recalled Blessing": {
+   "rating": 5,
+   "note": "Hierophant. Cast a divine spell you prepared today or know without using a slot (no metamagic). Non-mythic foes roll saves twice and take the worse; healing and caster level checks to cure roll twice and take the better.",
+   "page": 12,
+   "path": "Hierophant"
+  },
+  "call:Inspired Spell": {
+   "rating": 4,
+   "note": "Hierophant. Standard action: cast any spell on your divine class lists (or domain or mystery list) of a level you can cast, unprepared, at +2 caster level, with metamagic you know. The FAQ makes it match Wild Arcana.",
+   "page": 12,
+   "path": "Hierophant"
+  },
+  "call:Beast's Fury (hierophant)": {
+   "rating": 4,
+   "note": "Hierophant. As the guardian's: your companion moves and attacks, rolled twice, bypassing DR. For druids and hunters.",
+   "page": 12,
+   "path": "Hierophant"
+  },
+  "call:Rally": {
+   "rating": 5,
+   "note": "Marshal. Swift action: you and every ally within 30 ft. may reroll any one d20 before your next turn (the reroll stands).",
+   "page": 13,
+   "path": "Marshal"
+  },
+  "call:Decisive Strike": {
+   "rating": 4,
+   "note": "Marshal. Swift action: one ally within 30 ft. makes an immediate melee or ranged attack at + tier, bypassing all DR, outside its own actions.",
+   "page": 13,
+   "path": "Marshal"
+  },
+  "call:Advance": {
+   "rating": 4,
+   "note": "Marshal. Swift action: you and every ally within 30 ft. take a free move action or 5-ft. step, outside their own actions. Lets the party close and still full attack.",
+   "page": 13,
+   "path": "Marshal"
+  },
+  "call:Surprise Strike": {
+   "rating": 5,
+   "note": "Trickster. Swift action: an extra melee or ranged attack on a target within 30 ft. at + tier; the target is flat-footed whatever its abilities (so sneak attack applies), and damage bypasses DR.",
+   "page": 13,
+   "path": "Trickster"
+  },
+  "call:Fleet Charge (trickster)": {
+   "rating": 4,
+   "note": "Trickster. As the champion's: move your speed and attack once at + tier, bypassing DR.",
+   "page": 13,
+   "path": "Trickster"
+  },
+  "call:Deadly Throw": {
+   "rating": 3,
+   "note": "Trickster. Swift action: draw and throw a weapon or alchemical item without provoking, rolled twice at + tier. A miss lands next to the target. Best for alchemists with bombs.",
+   "page": 13,
+   "path": "Trickster"
+  },
+  "universal:Extra Mythic Power": {
+   "rating": 4,
+   "note": "+2 uses of mythic power a day. Up to three times. The single most useful universal pick for any path that spends power every round.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Extra Mythic Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:187-193",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to three times"
+  },
+  "universal:Legendary Item": {
+   "rating": 4,
+   "note": "One non-consumable item becomes legendary and bonded to you: legendary surge, legendary power and up to 3 legendary abilities (no more than your tier). Again at tier 3 (6 abilities, minor artifact) and tier 6 (10, major artifact). Best on the item you use every round: a weapon, armor or a caster's staff.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Legendary Item (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:229-235",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to three times"
+  },
+  "universal:Pure Destiny": {
+   "rating": 4,
+   "note": "Immune to non-mythic curses and compulsions. No more dominated allies: the defence every non-caster wants.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Pure Destiny (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:371-377",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Burn": {
+   "rating": 4,
+   "note": "Spend mythic power to reduce burn one for one, or take 1 burn in place of a use. Needs the burn class feature. Rated for kineticists, for whom it is a top pick.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Mythic Burn (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:261-267",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "kineticist"
+  },
+  "universal:Extra Mythic Feat": {
+   "rating": 3,
+   "note": "One more mythic feat. Up to half your tier times.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Extra Mythic Feat (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:177-183",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to half your tier"
+  },
+  "universal:Mythic Spellcasting": {
+   "rating": 3,
+   "note": "Learn mythic versions of spells you can cast: tier spells, plus one each new tier. Up to three times (tier more each time). Rated for casters: a staple for archmages and hierophants.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Mythic Spellcasting (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:311-317",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to three times"
+  },
+  "universal:Enhanced Ability": {
+   "rating": 3,
+   "note": "+2 to one ability score, permanently. Up to six times, a different score each time. Your attack or casting score: a permanent +1 to hit, damage or DCs.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Enhanced Ability (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:167-173",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "up to six times"
+  },
+  "universal:Unchanging": {
+   "rating": 3,
+   "note": "Immune to non-mythic polymorph and petrification.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Unchanging (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:501-507",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Fearless": {
+   "rating": 3,
+   "note": "Immune to fear from non-mythic sources.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Fearless (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:207-213",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Sleepless": {
+   "rating": 3,
+   "note": "No need to sleep, immune to sleep effects, and you can regain rest-based abilities (spells included) with 1 hour of meditation a day.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Sleepless (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:425-431",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Presence": {
+   "rating": 3,
+   "note": "1 use: a 30-ft. frightful presence for a minute. Non-mythic foes that fail a Will save (DC 10 + tier + Cha) are panicked for a minute, and shaken if they succeed.",
+   "page": 15,
+   "min_level": 6,
+   "db": "Mythic Presence (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:291-297",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Sight": {
+   "rating": 3,
+   "note": "Blindsense 30 ft. Take it again to see through non-mythic illusions as with true seeing.",
+   "page": 15,
+   "min_level": 6,
+   "db": "Mythic Sight (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:301-307",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "twice"
+  },
+  "universal:Seal of the Star Tower": {
+   "rating": 3,
+   "note": "Standard action, 1 use: a melee touch that stops spells, spell-like and supernatural abilities for a round.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Seal of the Star Tower (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:401-409",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Star Tower"
+  },
+  "universal:Voice of the Spire": {
+   "rating": 3,
+   "note": "1 use: act in a surprise round you would miss; 2 uses for a full set of actions in it.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Voice of the Spire (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:511-519",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mordant Spire"
+  },
+  "universal:Spellscarred": {
+   "rating": 3,
+   "note": "Spell resistance 11 + level + tier against one spell, costing 1 use only if it stops the spell.",
+   "page": 15,
+   "min_level": 3,
+   "db": "Spellscarred (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:435-443",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mana Well"
+  },
+  "universal:As Foretold": {
+   "rating": 3,
+   "note": "Full round, 2 uses: roll your surge die + 10 and use it for a later d20 roll within 10 minutes.",
+   "page": 16,
+   "min_level": 1,
+   "db": "As Foretold (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:19-27",
+   "source": "Distant Shores",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs a cyclops myth-speaker"
+  },
+  "universal:Pure Body": {
+   "rating": 2,
+   "note": "Immune to non-mythic diseases and poisons.",
+   "page": 16,
+   "min_level": 3,
+   "db": "Pure Body (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:361-367",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Pure Senses": {
+   "rating": 2,
+   "note": "Immune to non-mythic blindness and deafness.",
+   "page": 16,
+   "min_level": 3,
+   "db": "Pure Senses (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:381-387",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Farwalker": {
+   "rating": 2,
+   "note": "Plane shift once a day (caster level double your tier); taken twice, three times a day.",
+   "page": 16,
+   "min_level": 6,
+   "db": "Farwalker (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:197-203",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "twice"
+  },
+  "universal:Tongues": {
+   "rating": 2,
+   "note": "Speak and understand any language, as the spell.",
+   "page": 16,
+   "min_level": 6,
+   "db": "Tongues (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:469-475",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Pierce the Darkness": {
+   "rating": 2,
+   "note": "Darkvision 60 ft., or +60 ft. if you have it.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Pierce the Darkness (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:351-357",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Sustenance": {
+   "rating": 2,
+   "note": "No need to eat, drink or breathe; immune to inhaled poisons.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Mythic Sustenance (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:321-327",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Craft": {
+   "rating": 2,
+   "note": "Double progress on Craft checks, masterwork for its cost alone, and + tier on checks to make magic items.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Mythic Craft (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:281-287",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Commune with Power": {
+   "rating": 2,
+   "note": "Once a day, a 1-hour ritual that acts as commune with the source of your power.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Commune with Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:63-69",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Ultimate Versatility": {
+   "rating": 2,
+   "note": "Once a day, change one class feature choice for tier minutes (the book swaps an arcane bond item for a familiar); half uses if limited.",
+   "page": 16,
+   "min_level": 3,
+   "db": "Ultimate Versatility (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:491-497",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Beyond Morality": {
+   "rating": 2,
+   "note": "No alignment: join any class whatever its alignment rule, and alignment-based effects treat you as the most favorable alignment. Breaking a class code can still cost class features (GM).",
+   "page": 16,
+   "min_level": 3,
+   "db": "Beyond Morality (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:31-37",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Divine Source": {
+   "rating": 2,
+   "note": "Grant divine spells and two domains to followers, and cast one domain spell of each level up to your tier a day as a spell-like ability.",
+   "page": 16,
+   "min_level": 3,
+   "db": "Divine Source (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:157-163",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Strength": {
+   "rating": 2,
+   "note": "Free action, 1 use: +20 on one Str check or Str-based skill check, or on Str for carrying capacity for tier hours.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Display of Strength (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:137-143",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Dexterity": {
+   "rating": 2,
+   "note": "Free action, 1 use: +20 on one Dex check or Dex-based skill check.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Display of Dexterity (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:117-123",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Constitution": {
+   "rating": 2,
+   "note": "Free action, 1 use: +20 on one Con check, or on Con against heat, cold, fatigue and exhaustion for tier hours.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Display of Constitution (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:107-113",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Charisma": {
+   "rating": 2,
+   "note": "Free action, 1 use: +20 on one Cha check or Cha-based skill check.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Display of Charisma (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:97-103",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Interplanar Prestige": {
+   "rating": 2,
+   "note": "Half tier on Diplomacy and Intimidate with aligned outsiders and on Leadership for an outsider cohort; from 7th level, 2 uses to cast lesser planar ally (more at higher level and tier).",
+   "page": 16,
+   "min_level": 3,
+   "db": "Interplanar Prestige (Ex, Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:217-225",
+   "source": "Cohorts and Companions",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Cohorts and Companions"
+  },
+  "universal:Binding Ritual": {
+   "rating": 2,
+   "note": "Spellcasters add binding, dimensional anchor, the magic circles and the planar bindings to their spells known; anyone can spend 1 use for a magic circle in a calling diagram.",
+   "page": 16,
+   "min_level": 3,
+   "db": "Binding Ritual (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:41-49",
+   "source": "Cohorts and Companions",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Cohorts and Companions"
+  },
+  "universal:Returning Flasks": {
+   "rating": 2,
+   "note": "A thrown splash weapon that misses returns to you; 1 use picks the square a miss lands in.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Returning Flasks (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:391-397",
+   "source": "Alchemy Manual",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Alchemy Manual"
+  },
+  "universal:Splash Back": {
+   "rating": 2,
+   "note": "Splash damage hits creatures giving the target soft cover; 1 use on a splash weapon critical for a direct hit on a second creature.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Splash Back (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:447-453",
+   "source": "Alchemy Manual",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Alchemy Manual"
+  },
+  "universal:Borrow Mythic Power": {
+   "rating": 2,
+   "note": "Move action: your channeled spirit gains 1 influence and gives 2 uses for that spirit's path abilities.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Borrow Mythic Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:53-59",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "medium"
+  },
+  "universal:Defy Death": {
+   "rating": 2,
+   "note": "Immediate action, 1 use: +5 on one save against energy drain, death effects or permanent negative levels; more if taken again.",
+   "page": 16,
+   "min_level": 3,
+   "db": "Defy Death (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:85-93",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Cenotaph"
+  },
+  "universal:Hidden Name 434 Physiology": {
+   "rating": 2,
+   "note": "A permanent alchemist mutation discovery (chameleon, preserve organs, tumor familiar or vestigial arm). Retakes cost mythic power.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Hidden Name 434 Physiology (Ex) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:7-15",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Doorway to the Red Star"
+  },
+  "universal:Touched by the Depths": {
+   "rating": 2,
+   "note": "Hold breath; 1 use for a swim speed, water breathing and underwater tremorsense.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Touched by the Depths (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:479-487",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mordant Spire"
+  },
+  "universal:Mortal Herald": {
+   "rating": 2,
+   "note": "Cast domain spells of your deity as spell-like abilities for 1 use; commune at 6th tier.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Mortal Herald (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:249-257",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs a Herald trial (Mythic Origins)"
+  },
+  "universal:Longevity": {
+   "rating": 1,
+   "note": "You no longer die of old age, and aging penalties to physical scores go away.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Longevity (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:239-245",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Intelligence": {
+   "rating": 1,
+   "note": "Free action, 1 use: +20 on one Int check or Int-based skill check.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Display of Intelligence (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:127-133",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Display of Wisdom": {
+   "rating": 1,
+   "note": "Free action, 1 use: +20 on one Wis check or Wis-based skill check.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Display of Wisdom (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:147-153",
+   "source": "MA",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal"
+  },
+  "universal:Mythic Contact": {
+   "rating": 1,
+   "note": "Outside contact can call a far more powerful contact (legend lore answers) for 1 use, at a high price.",
+   "page": 17,
+   "min_level": 3,
+   "db": "Mythic Contact (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:271-277",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "outside contact"
+  },
+  "universal:Occult Mastery": {
+   "rating": 1,
+   "note": "+ tier on occult skill unlocks and tier more uses a day; 1 use to use one you lack.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Occult Mastery (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:331-337",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "Occult Adventures rules"
+  },
+  "universal:Phantom Possession": {
+   "rating": 1,
+   "note": "Full round, 1 use: your phantom controls your body while you project your spirit, incorporeal with fly 60 ft.",
+   "page": 17,
+   "min_level": 6,
+   "db": "Phantom Possession (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:341-347",
+   "source": "Heroes of MathFinder World",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "req": "spiritualist"
+  },
+  "universal:Dampen Magic": {
+   "rating": 1,
+   "note": "Swift action, 1 use: halve the remaining duration of a spell on you.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Dampen Magic (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:73-81",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Mana Well"
+  },
+  "universal:Telepathic Mindlink": {
+   "rating": 1,
+   "note": "1 use: sending or telepathic bond; twice, a permanent bond.",
+   "page": 17,
+   "min_level": 3,
+   "db": "Telepathic Mindlink (Sp) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:457-465",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Doorway to the Red Star"
+  },
+  "universal:Waters of Contemplation": {
+   "rating": 1,
+   "note": "Turn a potion into a cognatogen for yourself.",
+   "page": 17,
+   "min_level": 3,
+   "db": "Waters of Contemplation (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:523-531",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs Doorway to the Red Star"
+  },
+  "universal:Seat of Power": {
+   "rating": 1,
+   "note": "Divine Source tied to one holy site.",
+   "page": 17,
+   "min_level": 1,
+   "db": "Seat of Power (Su) [Universal]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:413-421",
+   "source": "Distant Shores",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Universal",
+   "ask_your_gm": [
+    4
+   ],
+   "req": "needs a cyclops myth-speaker"
+  },
+  "godling:Fires of Dawn": {
+   "rating": 4,
+   "note": "Swift action, 1 use: a warm fire shield dealing 1d8 + double tier fire to attackers (even with reach) for tier minutes.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Fires of Dawn (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:643-651",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Sun Goddess"
+  },
+  "godling:Mantle of the Inheritor": {
+   "rating": 4,
+   "note": "Swift action, 1 use: end one disease, fear or poison on you; standard action to end one on an ally within 30 ft.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Mantle of the Inheritor (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:667-675",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Valor Goddess"
+  },
+  "godling:Prior Claim": {
+   "rating": 4,
+   "note": "Immediate action, 1 use: delay every mind-affecting effect on you for tier rounds, renewable each round.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Prior Claim (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:679-687",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Hell Prince"
+  },
+  "godling:Eldritch Insight": {
+   "rating": 4,
+   "note": "Metamagic spells use the slot level for their save DCs; 1 use swaps a prepared spell's metamagic for other metamagic you know.",
+   "page": 18,
+   "min_level": 3,
+   "db": "Eldritch Insight (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:619-627",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Magic God"
+  },
+  "godling:Transcendent Self": {
+   "rating": 4,
+   "note": "Swift action, 1 use: +1 sacred bonus to every ability score for tier minutes; +2 for 3 uses, +3 for 5. Ki can stand in for all but 1 use.",
+   "page": 18,
+   "min_level": 6,
+   "db": "Transcendent Self (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:763-771",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Perfection God"
+  },
+  "godling:Drunken Luck": {
+   "rating": 3,
+   "note": "Immediate action after the roll, 1 use: + double your tier to AC against one attack or on one save; you are staggered for a round.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Drunken Luck (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:607-615",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Ale God"
+  },
+  "godling:Hidden Storm God's Grace": {
+   "rating": 3,
+   "note": "Move action, 1 use: wind wall against ranged attacks (+2 caster level on air spells), or waves (20% melee miss chance, half fire damage) for tier minutes.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Hidden Storm God's Grace (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:655-663",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Storm God"
+  },
+  "godling:Roar of Triumph": {
+   "rating": 3,
+   "note": "Free action on a kill, 1 use: non-mythic foes within 30 ft. are deafened and shaken (Will halves the duration).",
+   "page": 18,
+   "min_level": 1,
+   "db": "Roar of Triumph (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:691-699",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Battle God"
+  },
+  "godling:Savored Sting": {
+   "rating": 3,
+   "note": "Free action after a melee hit, 1 use: poison dealing 1d3 Dex and 1d3 Cha a round for tier rounds (Fort negates).",
+   "page": 18,
+   "min_level": 1,
+   "db": "Savored Sting (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:703-711",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Revenge Goddess"
+  },
+  "godling:Still the Blade": {
+   "rating": 3,
+   "note": "Immediate action, 1 use: one creature within 30 ft. can't attack another this action (Will negates); only lower-tier creatures.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Still the Blade (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:727-735",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Beauty Goddess"
+  },
+  "godling:Tempered Steel": {
+   "rating": 3,
+   "note": "Swift action in armor, 1 use: DR 5/adamantine until it has stopped 20 damage per tier.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Tempered Steel (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:739-747",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Forge God"
+  },
+  "godling:Wanderer's Touch": {
+   "rating": 3,
+   "note": "Swift action, 1 use: your weapon gains throwing and returning for tier minutes; 1 more use lets one full attack of throws bounce between foes.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Wanderer's Touch (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:775-783",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Star Goddess"
+  },
+  "godling:World Breaker": {
+   "rating": 3,
+   "note": "Free action after a melee critical, 1 use: difficult terrain 10 ft. per tier around the target; 2 uses for a shock wave that can collapse floors.",
+   "page": 18,
+   "min_level": 1,
+   "db": "World Breaker (Ex) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:799-807",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden World-Eater"
+  },
+  "godling:Birth Nightmare": {
+   "rating": 3,
+   "note": "Full round, 1 use and 3d6 damage to yourself: phantasmal killer (DC 10 + tier + Cha, caster level double tier) on a lower-tier creature.",
+   "page": 18,
+   "min_level": 3,
+   "db": "Birth Nightmare (Sp) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:547-555",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Monster Mother"
+  },
+  "godling:Claim the Price": {
+   "rating": 3,
+   "note": "When an adjacent foe crits you, 2 uses: a lesser geas on it (lower-tier creatures with fewer HD than your level + tier).",
+   "page": 18,
+   "min_level": 3,
+   "db": "Claim the Price (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:595-603",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "any Lord of Evil"
+  },
+  "godling:Final Rest": {
+   "rating": 3,
+   "note": "Constant detect undead; standard action, 1 use: a touch dealing 1d10 × tier to an undead (some halve with Will).",
+   "page": 18,
+   "min_level": 3,
+   "db": "Final Rest (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:631-639",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Fate Goddess"
+  },
+  "godling:Shadow of the First Vault": {
+   "rating": 3,
+   "note": "+ half tier caster level on potions, scrolls, staves and wands, and spend mythic power to add metamagic to spells cast from them.",
+   "page": 18,
+   "min_level": 3,
+   "db": "Shadow of the First Vault (Ex) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:715-723",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Coin God"
+  },
+  "godling:Tip the Balance": {
+   "rating": 3,
+   "note": "Swift action, 1 use: your attacks count as any alignment for DR, and your alignment as the most favorable, for tier minutes.",
+   "page": 18,
+   "min_level": 3,
+   "db": "Tip the Balance (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:751-759",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "any Lord of Equilibrium"
+  },
+  "godling:Champion of Weal": {
+   "rating": 3,
+   "note": "Standard action, 2 uses: a non-mythic evil creature within 30 ft. turns good for tier minutes (Will negates; not evil outsiders).",
+   "page": 18,
+   "min_level": 6,
+   "db": "Champion of Weal (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:583-591",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "any empyreal lord"
+  },
+  "godling:Way of Knowing": {
+   "rating": 2,
+   "note": "Standard action, 1 use: learn the direction to a creature you have met (or that it is on another plane).",
+   "page": 18,
+   "min_level": 1,
+   "db": "Way of Knowing (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:787-795",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Hunt God"
+  },
+  "godling:Barbs of Ecstasy": {
+   "rating": 2,
+   "note": "Permanent +2 armor spikes that hurt natural attackers and grapplers (1d6+2); 1 use makes them unholy for tier rounds.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Barbs of Ecstasy (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:535-543",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Pain God"
+  },
+  "godling:Hidden Name 25' Blessing": {
+   "rating": 2,
+   "note": "1 use: poison your weapon and allies' wielded weapons at once from doses you carry.",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Name 25' Blessing (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:559-567",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Secrets God"
+  },
+  "godling:Blade of the Undying": {
+   "rating": 2,
+   "note": "Swift action, 1 use: an arm becomes a +1 scythe that hits as two-handed for tier rounds; 1 more use adds wounding.",
+   "page": 19,
+   "min_level": 3,
+   "db": "Blade of the Undying (Su) [Godling]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:571-579",
+   "source": "Mythic Origins",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Godling",
+   "req": "Hidden Undeath Goddess"
+  },
+  "starstone:Divine Patron": {
+   "rating": 4,
+   "note": "Creatures who serve your deity treat you one step friendlier, and your divine spells on them (or yourself) are at +2 caster level. Unlocks your deity's modified 3rd-tier ability.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Divine Patron (Su) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:861-869",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Ascension Stone ascension, an accepting deity"
+  },
+  "starstone:Hidden Star Goddess (Divine Potency)": {
+   "rating": 4,
+   "note": "Each day roll 1d4 for a bonus slot of that level (2d4 if taken again at 6th tier). Bonus: Impossible Speed (champion).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Star Goddess (Divine Potency) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:851-857",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Star Goddess"
+  },
+  "starstone:Hidden Coin God (Divine Metamastery)": {
+   "rating": 3,
+   "note": "Spend 1 more use to raise Divine Metamastery's slot-increase limit by 1. Bonus path ability: Assured Skill (marshal).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Coin God (Divine Metamastery) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:811-817",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Coin God"
+  },
+  "starstone:Hidden Ale God (Domain Immunity)": {
+   "rating": 3,
+   "note": "When a spell you are immune to targets you, 1 use to turn it or heal 1d6 per spell level. Bonus: Assured Drinker (trickster).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Ale God (Domain Immunity) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:841-847",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Ale God"
+  },
+  "starstone:Hidden Hunt God (Blessed Companion)": {
+   "rating": 3,
+   "note": "Your companion may also take Ability Focus, Improved Natural Armor, Improved Natural Attack or Multiattack as a bonus feat. Bonus: Limitless Range (champion).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Hunt God (Blessed Companion) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:873-879",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Hunt God"
+  },
+  "starstone:Hidden Battle God (Hurling Vengeance)": {
+   "rating": 3,
+   "note": "Greatswords you wield gain keen (or x3 if already keen). Bonus: Blowback (champion).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Battle God (Hurling Vengeance) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:883-889",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Battle God"
+  },
+  "starstone:Hidden Valor Goddess (Enduring Blessing)": {
+   "rating": 3,
+   "note": "Extend the effect or cast it on a second adjacent creature (three if taken twice). Bonus: Crusader (champion).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Valor Goddess (Enduring Blessing) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:903-909",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Valor Goddess"
+  },
+  "starstone:Hidden Perfection God (Divine Metamastery)": {
+   "rating": 3,
+   "note": "Counts as taking Divine Metamastery one more time. Bonus: Adamantine Mind (guardian).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Perfection God (Divine Metamastery) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:913-919",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Perfection God"
+  },
+  "starstone:Hidden Magic God (Arcane Knowledge)": {
+   "rating": 3,
+   "note": "Take Arcane Knowledge at 3rd tier (sorcerer/wizard spells only), once before 6th. Bonus: Energy Conversion (archmage).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Magic God (Arcane Knowledge) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:933-939",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Magic God"
+  },
+  "starstone:Hidden Secrets God (Hurling Vengeance)": {
+   "rating": 3,
+   "note": "Works with daggers and short swords, and 1 use casts poison on a creature you damage at range. Bonus: Shadow Stealth (trickster).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Secrets God (Hurling Vengeance) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:943-949",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Secrets God"
+  },
+  "starstone:Hidden Fate Goddess (Domain Immunity)": {
+   "rating": 3,
+   "note": "A third domain from any deity, and immunity to its harmful effects. Bonus: Flash of Omniscience (archmage).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Fate Goddess (Domain Immunity) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:953-959",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Fate Goddess"
+  },
+  "starstone:Hidden World-Eater (Hurling Vengeance)": {
+   "rating": 3,
+   "note": "Greataxes gain vicious (+1d6 more if already vicious). Bonus: Flash of Rage (champion).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden World-Eater (Hurling Vengeance) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:963-969",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden World-Eater"
+  },
+  "starstone:Hidden Sun Goddess (Life Current)": {
+   "rating": 3,
+   "note": "Counts as taking Life Current one more time. Bonus: Sacrificial Shield (guardian).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Sun Goddess (Life Current) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:973-979",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Sun Goddess"
+  },
+  "starstone:Hidden Beauty Goddess (Enduring Blessing)": {
+   "rating": 3,
+   "note": "One spell of 1 minute per level can last 24 hours. Bonus: Inspiring Surge (marshal).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Beauty Goddess (Enduring Blessing) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:983-989",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Beauty Goddess"
+  },
+  "starstone:Hidden Forge God (Hurling Vengeance)": {
+   "rating": 3,
+   "note": "After a warhammer critical, an immediate extra attack on another foe within 10 ft. Bonus: Immovable (guardian).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Forge God (Hurling Vengeance) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:993-999",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Forge God"
+  },
+  "starstone:Hidden Undeath Goddess (Abundant Healing)": {
+   "rating": 3,
+   "note": "Negative-energy damage from a spell or class ability can be split onto adjacent foes (at least 10 damage to each before the next). Bonus: Control the Mindless (trickster).",
+   "page": 19,
+   "min_level": 3,
+   "db": "Hidden Undeath Goddess (Abundant Healing) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:1003-1009",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Undeath Goddess"
+  },
+  "starstone:Hidden Hell Prince (Alignment Insight)": {
+   "rating": 2,
+   "note": "Recognize outsiders within one alignment step even when disguised. Bonus: Eldritch Breach (archmage).",
+   "page": 20,
+   "min_level": 3,
+   "db": "Hidden Hell Prince (Alignment Insight) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:821-827",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Hell Prince"
+  },
+  "starstone:Hidden Revenge Goddess (Domain Immunity)": {
+   "rating": 2,
+   "note": "A turned spell can go to the caster or any creature within 15 ft. Bonus: Treacherous Critical (trickster).",
+   "page": 20,
+   "min_level": 3,
+   "db": "Hidden Revenge Goddess (Domain Immunity) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:831-837",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Revenge Goddess"
+  },
+  "starstone:Hidden Storm God (Animal Friend)": {
+   "rating": 2,
+   "note": "Animal Friend also works on plants and vermin. Bonus: Raise Animal (guardian).",
+   "page": 20,
+   "min_level": 3,
+   "db": "Hidden Storm God (Animal Friend) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:893-899",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Storm God"
+  },
+  "starstone:Hidden Monster Mother (Blessed Companion)": {
+   "rating": 2,
+   "note": "Coup de grace your own companion to regain 1d3 uses of mythic power. Bonus: Menacing Presence (marshal).",
+   "page": 20,
+   "min_level": 3,
+   "db": "Hidden Monster Mother (Blessed Companion) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:923-929",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Monster Mother"
+  },
+  "starstone:Hidden Pain God (Hand of Mercy)": {
+   "rating": 2,
+   "note": "Spend channel energy to inflict any condition Hand of Mercy removes. Bonus: Painful Gambit (marshal).",
+   "page": 20,
+   "min_level": 3,
+   "db": "Hidden Pain God (Hand of Mercy) [Hierophant (Hidden Ascension Stone)]",
+   "ref": "classes/mythic-path-abilities-universal-godling.md:1013-1019",
+   "source": "Mythic Realms",
+   "aon": "https://www.aonprd.com/PathAbilities.aspx?Path=Hierophant%20%28Starstone%29",
+   "req": "Hidden Pain God"
+  },
+  "mythic:Mythic Spell Lore": {
+   "rating": 5,
+   "note": "Learn tier mythic spells (one more each tier) and cast them for 1 use of mythic power. The spellcaster's most important mythic feat.",
+   "page": 21,
+   "db": "Mythic Spell Lore",
+   "ref": "feats/feats-m.md:2828-2840",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mythic%20Spell%20Lore"
+  },
+  "mythic:Extra Mythic Power": {
+   "rating": 4,
+   "note": "+2 uses of mythic power a day.",
+   "page": 21,
+   "db": "Extra Mythic Power",
+   "ref": "feats/feats-e.md:3447-3457",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Mythic%20Power"
+  },
+  "mythic:Dual Path": {
+   "rating": 4,
+   "note": "Add a second path: its 1st-tier ability (such as the guardian's or trickster's) and its path ability list for every later pick. A champion/guardian is a strong tank.",
+   "page": 21,
+   "db": "Dual Path",
+   "ref": "feats/feats-d.md:4125-4137",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dual%20Path"
+  },
+  "mythic:Mythic Improved Initiative": {
+   "rating": 4,
+   "note": "+ your tier to initiative on top of Improved Initiative, and 1 use to treat your roll as a natural 20. With amazing initiative you act first almost always.",
+   "page": 21,
+   "db": "Mythic Improved Initiative",
+   "ref": "feats/feats-i.md:1191-1203",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Initiative"
+  },
+  "mythic:Extra Path Ability": {
+   "rating": 3,
+   "note": "One more path ability (needs 3rd tier).",
+   "page": 21,
+   "min_level": 3,
+   "db": "Extra Path Ability",
+   "ref": "feats/feats-e.md:3488-3500",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Path%20Ability"
+  },
+  "mythic:Mythic Paragon": {
+   "rating": 3,
+   "note": "Your tier counts as 2 higher for the strength of mythic abilities, feats and spells (not for access, power or surge dice).",
+   "page": 21,
+   "db": "Mythic Paragon",
+   "ref": "feats/feats-m.md:2817-2827",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mythic%20Paragon"
+  },
+  "mythic:Lucky Surge": {
+   "rating": 3,
+   "note": "Roll surge dice twice, take the higher. Needs Potent Surge and 3rd tier.",
+   "page": 21,
+   "min_level": 3,
+   "db": "Lucky Surge",
+   "ref": "feats/feats-l.md:1376-1388",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lucky%20Surge"
+  },
+  "mythic:Marked for Glory": {
+   "rating": 3,
+   "note": "Surge once a day (1d6) even without mythic power, and once more if you are or become mythic. Needs Great Fortitude, Iron Will or Lightning Reflexes.",
+   "page": 21,
+   "db": "Marked for Glory",
+   "ref": "feats/feats-m.md:616-628",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Marked%20for%20Glory"
+  },
+  "mythic:Mythic Iron Will": {
+   "rating": 3,
+   "note": "Roll Will saves twice against non-mythic spells and abilities. Covers a martial character's weakest save.",
+   "page": 21,
+   "db": "Mythic Iron Will",
+   "ref": "feats/feats-i.md:3318-3330",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Iron%20Will"
+  },
+  "mythic:Mythic Toughness": {
+   "rating": 3,
+   "note": "Toughness gives twice its hit points, and below 0 hit points you have DR 10/epic.",
+   "page": 21,
+   "db": "Mythic Toughness",
+   "ref": "feats/feats-t.md:1675-1687",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Toughness"
+  },
+  "mythic:Potent Surge": {
+   "rating": 2,
+   "note": "+1 to every surge. Mostly a step to Lucky Surge.",
+   "page": 21,
+   "db": "Potent Surge",
+   "ref": "feats/feats-p.md:2102-2112",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Potent%20Surge"
+  },
+  "mythic:Maximize Surge": {
+   "rating": 2,
+   "note": "Once a day, 2 uses to treat a surge die as its maximum (needs 6th tier).",
+   "page": 21,
+   "min_level": 6,
+   "db": "Maximize Surge",
+   "ref": "feats/feats-m.md:1123-1137",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Maximize%20Surge"
+  },
+  "mythic:Mythic Companion": {
+   "rating": 2,
+   "note": "A non-mythic creature (an animal companion or cohort, for example) counts as mythic for mythic spells and effects.",
+   "page": 21,
+   "db": "Mythic Companion",
+   "ref": "feats/feats-m.md:2791-2803",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mythic%20Companion"
+  },
+  "mythic:Mythic Great Fortitude": {
+   "rating": 2,
+   "note": "Roll Fortitude saves twice against non-mythic spells and abilities.",
+   "page": 21,
+   "db": "Mythic Great Fortitude",
+   "ref": "feats/feats-g.md:1086-1098",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Great%20Fortitude"
+  },
+  "mythic:Mythic Lightning Reflexes": {
+   "rating": 2,
+   "note": "Roll Reflex saves twice against non-mythic spells and abilities.",
+   "page": 21,
+   "db": "Mythic Lightning Reflexes",
+   "ref": "feats/feats-l.md:819-831",
+   "source": "Mythic Adventures",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lightning%20Reflexes"
+  },
+  "legendary:Foe-Biting": {
+   "rating": 4,
+   "note": "1 use of legendary power doubles one attack's total damage (2 uses on a confirmed critical), weapon special abilities and precision damage included. Weapons only; minor or major artifact.",
+   "page": 24,
+   "req": "weapon, artifact"
+  },
+  "legendary:Powerful": {
+   "rating": 4,
+   "note": "+2 uses of legendary power a day. Up to three times (second needs a minor artifact, third a major).",
+   "page": 24,
+   "req": "persistent"
+  },
+  "legendary:Metamagician": {
+   "rating": 4,
+   "note": "Apply a metamagic feat you know as you cast, spending legendary power equal to its level increase (minimum 1), with no extra casting time. Head, headband, staff, ring or rod.",
+   "page": 24,
+   "req": "caster item"
+  },
+  "legendary:Unstoppable Strike": {
+   "rating": 4,
+   "note": "1 use: one attack against touch AC; 2 uses also ignore deflection. Weapons only; minor or major artifact.",
+   "page": 24,
+   "req": "weapon, artifact"
+  },
+  "legendary:Legendary Fortification": {
+   "rating": 3,
+   "note": "1 use: negate a critical hit or sneak attack against the wearer.",
+   "page": 24,
+   "req": "worn item"
+  },
+  "legendary:Rejuvenating": {
+   "rating": 3,
+   "note": "Standard action: 1 use heals 10 per tier, or 2 uses remove one condition. Minor or major artifact.",
+   "page": 24,
+   "req": "artifact"
+  },
+  "legendary:Flexible Bond": {
+   "rating": 3,
+   "note": "Standard action: lend full use of the item's legendary abilities to up to tier creatures.",
+   "page": 24
+  },
+  "legendary:Upgradable": {
+   "rating": 3,
+   "note": "Raise the item's normal bonus (a +1 sword to +2) by paying half the price difference.",
+   "page": 24
+  },
+  "legendary:Adroit": {
+   "rating": 3,
+   "note": "Swift action, 1 use: +20 insight on the next check with one skill the item's surge covers.",
+   "page": 24,
+   "req": "skill surge"
+  },
+  "legendary:Returning": {
+   "rating": 3,
+   "note": "1 use of mythic power teleports the item to your hand (across planes if taken again, major artifact).",
+   "page": 24
+  },
+  "legendary:Intelligent": {
+   "rating": 3,
+   "note": "The item becomes intelligent (Int, Wis, Cha 10, speech, senses 30 ft.); take again to raise scores and add powers such as spellcasting or telepathy.",
+   "page": 24,
+   "req": "persistent"
+  },
+  "legendary:Perfect Surge": {
+   "rating": 3,
+   "note": "The legendary surge works on any d20 roll, +2 on its original rolls. Major artifact.",
+   "page": 24,
+   "req": "major artifact"
+  },
+  "legendary:Unyielding": {
+   "rating": 2,
+   "note": "Double hardness, triple hit points, and non-mythic creatures can't sunder it.",
+   "page": 24,
+   "req": "persistent"
+  },
+  "legendary:Dedicated Bond": {
+   "rating": 2,
+   "note": "Only the bonded creature can use it, and it can be sealed in stone or a tree. Minor or major artifact.",
+   "page": 24,
+   "req": "artifact"
+  },
+  "legendary:Eternal Bond": {
+   "rating": 2,
+   "note": "The item stays bonded to the creature who gave it this ability while it lives and is mythic. Minor or major artifact.",
+   "page": 24,
+   "req": "artifact"
+  },
+  "legendary:Undetectable": {
+   "rating": 2,
+   "note": "While invisible and touching the item, you can't be detected or scried by any means.",
+   "page": 24
+  },
+  "legendary:Everlasting": {
+   "rating": 2,
+   "note": "You don't age, need food, water or air, or suffer from extreme heat or cold. Major artifact.",
+   "page": 24,
+   "req": "major artifact"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: The Mythic Evoker",
+   "level": 20,
+   "summary_only": true,
+   "page": 26,
+   "classes": [
+    [
+     "Sorcerer",
+     20
+    ],
+    [
+     "Archmage",
+     10
+    ]
+   ],
+   "summary": "A fire sorcerer whose blasts ignore spell resistance, deal half again as much damage and come twice a round."
+  },
+  {
+   "name": "Build path 2: The Mythic Two-Hander",
+   "level": 20,
+   "summary_only": true,
+   "page": 27,
+   "classes": [
+    [
+     "Fighter",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ],
+   "summary": "A fighter with a big two-handed weapon who moves and full attacks every round, never misses with iteratives, and adds a near-certain extra hit as a swift action. The simplest champion and the strongest default."
+  },
+  {
+   "name": "Build path 3: The Living Wall",
+   "level": 20,
+   "summary_only": true,
+   "page": 27,
+   "classes": [
+    [
+     "Fighter",
+     20
+    ],
+    [
+     "Guardian",
+     10
+    ]
+   ],
+   "summary": "A sword-and-board fighter whose armor counts half again, who blocks blows aimed at friends, and who shrugs off what still lands."
+  },
+  {
+   "name": "Build path 4: The Miracle Worker",
+   "level": 20,
+   "summary_only": true,
+   "page": 28,
+   "classes": [
+    [
+     "Cleric",
+     20
+    ],
+    [
+     "Hierophant",
+     10
+    ]
+   ],
+   "summary": "A life cleric whose channels never roll low, whose excess healing flows onto the whole front line, and whose ghost keeps healing after the cleric falls."
+  },
+  {
+   "name": "Build path 5: The War Bard",
+   "level": 20,
+   "summary_only": true,
+   "page": 28,
+   "classes": [
+    [
+     "Bard",
+     20
+    ],
+    [
+     "Marshal",
+     10
+    ]
+   ],
+   "summary": "A bard who starts inspire courage as a free action, turns it into a bonus on every save, and gives the whole party a free attack each turn."
+  },
+  {
+   "name": "Build path 6: The Shadow Knife",
+   "level": 20,
+   "summary_only": true,
+   "page": 29,
+   "classes": [
+    [
+     "Rogue (Unchained)",
+     20
+    ],
+    [
+     "Trickster",
+     10
+    ]
+   ],
+   "summary": "An unchained rogue who sneak attacks twice a round against foes that are always flat-footed, with damage that climbs every round."
+  },
+  {
+   "name": "Build path 7: The Iron Juggernaut",
+   "level": 20,
+   "summary_only": true,
+   "page": 29,
+   "classes": [
+    [
+     "Fighter",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ],
+   "summary": "A champion who takes Dual Path (guardian) at tier 1: champion offence, plus guardian armor, damage reduction and Sudden Block."
+  },
+  {
+   "name": "Build path 8: The Unseen Archmage",
+   "level": 20,
+   "summary_only": true,
+   "page": 30,
+   "classes": [
+    [
+     "Wizard",
+     20
+    ],
+    [
+     "Archmage",
+     10
+    ]
+   ],
+   "summary": "An illusionist archmage who takes Dual Path (trickster): spells no one sees you cast, greater invisibility on demand and lies no magic can catch."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "The Mythic Evoker",
+   "rating": 5,
+   "pitch": "A fire sorcerer whose blasts ignore spell resistance, deal half again as much damage and come twice a round.",
+   "online": "Tier 1 (Arcane Surge for a second fireball); peaks at tier 6 with Channel Power.",
+   "round": "Cast your main blast as a standard action and a second as a swift action with Arcane Surge. In the big fight, spend 1 more use on Channel Power for +50% damage, -4 on saves and no spell resistance.",
+   "tags": [
+    "archmage",
+    "blaster"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Sorcerer, draconic (red) or another fire bloodline."
+    },
+    {
+     "what": "Race",
+     "text": "Human or half-elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 7, Dex 14, Con 14, Int 10, Wis 12, Cha 18."
+    },
+    {
+     "what": "Arcana",
+     "text": "Arcane Surge."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Cha at tiers 2, 4, 6 and 10; Con at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Spell Focus (evocation), Elemental Focus (fire), Spell Penetration, Toughness, Quicken Spell."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Elemental Bond (fire); Mythic Spell Lore"
+    },
+    {
+     "lvl": 2,
+     "text": "Extra Mythic Power; +2 Cha"
+    },
+    {
+     "lvl": 3,
+     "text": "Arcane Metamastery; Mythic Elemental Focus"
+    },
+    {
+     "lvl": 4,
+     "text": "Mythic Spellpower; +2 Cha"
+    },
+    {
+     "lvl": 5,
+     "text": "Eldritch Breach; Mythic Spell Penetration"
+    },
+    {
+     "lvl": 6,
+     "text": "Channel Power; +2 Cha"
+    },
+    {
+     "lvl": 7,
+     "text": "Mirror Dodge; Extra Mythic Power"
+    },
+    {
+     "lvl": 8,
+     "text": "Mythic Spellpower again; +2 Con"
+    },
+    {
+     "lvl": 9,
+     "text": "Pure Destiny; Mythic Spell Focus"
+    },
+    {
+     "lvl": 10,
+     "text": "True archmage; Extra Mythic Power again; +2 Cha"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "Cha"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Rod of Metamagic, Empower",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Fire-immune foes: Energy Conversion or a non-fire spell list helps.",
+    "Fragile: stay behind the front line."
+   ],
+   "eitr": null,
+   "ask_your_gm": [],
+   "page": 26,
+   "classes": [
+    [
+     "Sorcerer",
+     20
+    ],
+    [
+     "Archmage",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "name": "The Mythic Two-Hander",
+   "rating": 5,
+   "pitch": "A fighter with a big two-handed weapon who moves and full attacks every round, never misses with iteratives, and adds a near-certain extra hit as a swift action. The simplest champion and the strongest default.",
+   "online": "Tier 1 (Sudden Attack and Mythic Power Attack); peaks at tier 4, when Fleet Warrior and Precision are both online.",
+   "round": "Spend 1 use on Mythic Power Attack as the fight starts (no attack penalty for a minute). Each round: move with Fleet Warrior, full attack, and add Sudden Attack as a swift action. From tier 6, when you can't reach a full attack, use amazing initiative for two Perfect Strikes.",
+   "tags": [
+    "champion",
+    "melee"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Fighter, two-handed weapon (greatsword or a high-threat falchion)."
+    },
+    {
+     "what": "Race",
+     "text": "Human or half-orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18, Dex 13, Con 14, Int 10, Wis 12, Cha 8."
+    },
+    {
+     "what": "Strike",
+     "text": "Sudden Attack."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Str at tiers 2, 4, 6 and 10; Con at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Power Attack, Weapon Focus, Improved Critical, Weapon Specialization, Iron Will: each one is a mythic feat later."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Extra Mythic Power; Mythic Power Attack"
+    },
+    {
+     "lvl": 2,
+     "text": "Impossible Speed; +2 Str"
+    },
+    {
+     "lvl": 3,
+     "text": "Fleet Warrior; Mythic Weapon Focus"
+    },
+    {
+     "lvl": 4,
+     "text": "Precision; +2 Str"
+    },
+    {
+     "lvl": 5,
+     "text": "Pure Destiny; Mythic Improved Critical"
+    },
+    {
+     "lvl": 6,
+     "text": "Perfect Strike; +2 Str"
+    },
+    {
+     "lvl": 7,
+     "text": "Precision again; Mythic Iron Will"
+    },
+    {
+     "lvl": 8,
+     "text": "Extra Mythic Power again; +2 Con"
+    },
+    {
+     "lvl": 9,
+     "text": "Critical Master; Mythic Weapon Specialization"
+    },
+    {
+     "lvl": 10,
+     "text": "Legendary champion; Unchanging; +2 Str"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "a +6 total weapon",
+     "why": "DR/epic for attacks Sudden Attack doesn't cover"
+    }
+   ],
+   "weak_points": [
+    "At tier 1 you have 5 uses: five rounds of Sudden Attack, so save it for the fights that matter.",
+    "Will saves stay weak until Pure Destiny and Mythic Iron Will."
+   ],
+   "eitr": "Power Attack is removed and Risky Strike is free at BAB +1, so Mythic Power Attack needs a ruling (Ask Your GM #2). Nothing else changes.",
+   "ask_your_gm": [
+    2
+   ],
+   "page": 27,
+   "classes": [
+    [
+     "Fighter",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "name": "The Living Wall",
+   "rating": 5,
+   "pitch": "A sword-and-board fighter whose armor counts half again, who blocks blows aimed at friends, and who shrugs off what still lands.",
+   "online": "Tier 1 (Sudden Block and Armored Might); peaks at tier 6 with Invincible Stand.",
+   "round": "Stand beside the ally the enemy wants. When a big melee attack comes, Sudden Block: the attacker rolls twice against your boosted AC, and you hit back through its DR. In the boss fight, Invincible Stand for DR 20/- and hold your square.",
+   "tags": [
+    "guardian",
+    "tank"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Fighter, heavy armor and a heavy shield."
+    },
+    {
+     "what": "Race",
+     "text": "Human or dwarf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18, Dex 13, Con 14, Int 10, Wis 12, Cha 8."
+    },
+    {
+     "what": "Call",
+     "text": "Sudden Block."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Str at tiers 2, 6 and 10; Con at 4 and 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Shield Focus, Saving Shield, Toughness, Combat Reflexes, Weapon Focus, Power Attack."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Armored Might; Mythic Shield Focus"
+    },
+    {
+     "lvl": 2,
+     "text": "Ever Ready; +2 Str"
+    },
+    {
+     "lvl": 3,
+     "text": "Impervious Body; Mythic Toughness"
+    },
+    {
+     "lvl": 4,
+     "text": "Extra Mythic Power; +2 Con"
+    },
+    {
+     "lvl": 5,
+     "text": "Sacrificial Shield; Mythic Saving Shield"
+    },
+    {
+     "lvl": 6,
+     "text": "Invincible Stand; +2 Str"
+    },
+    {
+     "lvl": 7,
+     "text": "Impervious Body again (DR 10/epic); Mythic Combat Reflexes"
+    },
+    {
+     "lvl": 8,
+     "text": "Mythic Resolve; +2 Con"
+    },
+    {
+     "lvl": 9,
+     "text": "Impervious Body again (DR 15/epic); Mythic Power Attack"
+    },
+    {
+     "lvl": 10,
+     "text": "True defender; Fearless; +2 Str"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Sudden Block needs the ally next to you: plan formation.",
+    "Flying and ranged foes ignore you: add Draw Fire if they are common."
+   ],
+   "eitr": "Power Attack and the shield feats change under EitR (Ask Your GM #2).",
+   "ask_your_gm": [
+    2
+   ],
+   "page": 27,
+   "classes": [
+    [
+     "Fighter",
+     20
+    ],
+    [
+     "Guardian",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "name": "The Miracle Worker",
+   "rating": 5,
+   "pitch": "A life cleric whose channels never roll low, whose excess healing flows onto the whole front line, and whose ghost keeps healing after the cleric falls.",
+   "online": "Tier 1 (Recalled Blessing and Overflowing Grace); peaks at tier 6 with Undying Healer.",
+   "round": "Buff or attack normally. When the party is hurt, channel: Life Current lifts the low dice, Abundant Healing passes the excess on, and full-health allies gain Overflowing Grace. Recalled Blessing recasts your best heal for 1 use.",
+   "tags": [
+    "hierophant",
+    "healer"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Cleric of a healing god (Healing or Sun domain)."
+    },
+    {
+     "what": "Race",
+     "text": "Human or aasimar."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 13, Con 14, Int 10, Wis 18, Cha 12."
+    },
+    {
+     "what": "Divine surge",
+     "text": "Recalled Blessing."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Wis at tiers 2, 4, 6 and 10; Cha at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Selective Channeling, Extra Channel, Improved Channel, Quicken Spell."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Overflowing Grace; Mythic Selective Channeling"
+    },
+    {
+     "lvl": 2,
+     "text": "Mythic Domain; +2 Wis"
+    },
+    {
+     "lvl": 3,
+     "text": "Abundant Healing; Mythic Spell Lore"
+    },
+    {
+     "lvl": 4,
+     "text": "Life Current; +2 Wis"
+    },
+    {
+     "lvl": 5,
+     "text": "Hand of Mercy; Extra Mythic Power"
+    },
+    {
+     "lvl": 6,
+     "text": "Undying Healer; +2 Wis"
+    },
+    {
+     "lvl": 7,
+     "text": "Life Current again; Mythic Improved Channel"
+    },
+    {
+     "lvl": 8,
+     "text": "Conduit of Divine Will; +2 Cha"
+    },
+    {
+     "lvl": 9,
+     "text": "Relentless Healing; Mythic Paragon"
+    },
+    {
+     "lvl": 10,
+     "text": "Divine vessel; Mythic Spellcasting; +2 Wis"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Inspired Wisdom",
+     "why": ""
+    },
+    {
+     "item": "Phylactery of Positive Channeling",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Healing is reactive: keep a control spell ready too.",
+    "Undying Healer needs you unconscious, not dead."
+   ],
+   "eitr": null,
+   "ask_your_gm": [],
+   "page": 28,
+   "classes": [
+    [
+     "Cleric",
+     20
+    ],
+    [
+     "Hierophant",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "name": "The War Bard",
+   "rating": 5,
+   "pitch": "A bard who starts inspire courage as a free action, turns it into a bonus on every save, and gives the whole party a free attack each turn.",
+   "online": "Tier 1 (Rally and Lightning Performance); peaks at tier 6 with Inspiring Assault.",
+   "round": "Start inspire courage as a swift action (Lightning Performance), then cast. In the hard fight, Inspiring Assault gives every ally a free attack or move each turn while you keep damaging something.",
+   "tags": [
+    "marshal",
+    "buffer"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Bard."
+    },
+    {
+     "what": "Race",
+     "text": "Human or half-elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 10, Wis 10, Cha 18."
+    },
+    {
+     "what": "Order",
+     "text": "Rally."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Cha at tiers 2, 4, 6 and 10; Con at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Lingering Performance, Spell Focus, Extra Performance."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Lightning Performance; Extra Mythic Power"
+    },
+    {
+     "lvl": 2,
+     "text": "Inspired Defense; +2 Cha"
+    },
+    {
+     "lvl": 3,
+     "text": "Words of Hope; Mythic Spell Lore"
+    },
+    {
+     "lvl": 4,
+     "text": "Confidence; +2 Cha"
+    },
+    {
+     "lvl": 5,
+     "text": "Flexible Confidence; Mythic Spell Focus"
+    },
+    {
+     "lvl": 6,
+     "text": "Inspiring Assault; +2 Cha"
+    },
+    {
+     "lvl": 7,
+     "text": "Words of Valor; Potent Surge"
+    },
+    {
+     "lvl": 8,
+     "text": "Inspire Minions; +2 Con"
+    },
+    {
+     "lvl": 9,
+     "text": "Aura of Perseverance; Mythic Paragon"
+    },
+    {
+     "lvl": 10,
+     "text": "Visionary commander; Telepathic Mindlink; +2 Cha"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": ""
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Inspiring Assault ends if you don't damage a foe: keep a damaging cantrip or attack ready.",
+    "Your swift action is busy: plan which ability uses it each round."
+   ],
+   "eitr": null,
+   "ask_your_gm": [],
+   "page": 28,
+   "classes": [
+    [
+     "Bard",
+     20
+    ],
+    [
+     "Marshal",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "name": "The Shadow Knife",
+   "rating": 5,
+   "pitch": "An unchained rogue who sneak attacks twice a round against foes that are always flat-footed, with damage that climbs every round.",
+   "online": "Tier 1 (Surprise Strike); peaks at tier 6 with Bloody Streak and Precision Critical.",
+   "round": "Flank and full attack, then a swift Surprise Strike: the target is flat-footed, so it always takes sneak attack. From tier 6, Bloody Streak adds +1d6 each round you keep it up.",
+   "tags": [
+    "trickster",
+    "sneak attack"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Rogue (Unchained), two-weapon fighting with finesse weapons."
+    },
+    {
+     "what": "Race",
+     "text": "Half-elf or halfling."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 18, Con 14, Int 14, Wis 10, Cha 8."
+    },
+    {
+     "what": "Trickster attack",
+     "text": "Surprise Strike."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Dex at tiers 2, 4, 6 and 10; Con at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Weapon Finesse (from the unchained rogue's finesse training), Two-Weapon Fighting, Weapon Focus, Combat Expertise, Improved Initiative."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Compelling Feint; Mythic Two-Weapon Fighting"
+    },
+    {
+     "lvl": 2,
+     "text": "Defensive Move; +2 Dex"
+    },
+    {
+     "lvl": 3,
+     "text": "Fickle Attack; Mythic Weapon Finesse"
+    },
+    {
+     "lvl": 4,
+     "text": "Vanishing Move; +2 Dex"
+    },
+    {
+     "lvl": 5,
+     "text": "Extra Mythic Power; Mythic Improved Initiative"
+    },
+    {
+     "lvl": 6,
+     "text": "Bloody Streak; +2 Dex"
+    },
+    {
+     "lvl": 7,
+     "text": "Precision Critical; Extra Mythic Power"
+    },
+    {
+     "lvl": 8,
+     "text": "Mirror Dodge; +2 Con"
+    },
+    {
+     "lvl": 9,
+     "text": "Slayer's Cyclone; Mythic Weapon Focus"
+    },
+    {
+     "lvl": 10,
+     "text": "Supreme trickster; Fickle Attack again; +2 Dex"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": ""
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Sneak-attack immune foes: Fickle Attack still helps.",
+    "Weapon Finesse and Combat Expertise change under EitR (Ask Your GM #2)."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    2
+   ],
+   "page": 29,
+   "classes": [
+    [
+     "Rogue (Unchained)",
+     20
+    ],
+    [
+     "Trickster",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "name": "The Iron Juggernaut",
+   "rating": 4,
+   "pitch": "A champion who takes Dual Path (guardian) at tier 1: champion offence, plus guardian armor, damage reduction and Sudden Block.",
+   "online": "Tier 1 (Sudden Attack and, through Dual Path, Sudden Block); peaks at tier 6.",
+   "round": "Full attack and a swift Sudden Attack. On the enemy's turn, Sudden Block the biggest melee attack on you or an adjacent ally. When you must hold a doorway, Invincible Stand.",
+   "tags": [
+    "dual path",
+    "champion",
+    "guardian"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Fighter, two-handed weapon and heavy armor."
+    },
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18, Dex 13, Con 14, Int 10, Wis 12, Cha 8."
+    },
+    {
+     "what": "Tier-1 choices",
+     "text": "Champion's strike: Sudden Attack. Dual Path: guardian, gaining Sudden Block."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Str at tiers 2, 4 and 8; Con at 6 and 10."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Power Attack, Weapon Focus, Toughness, Furious Focus."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Impossible Speed; Dual Path (guardian)"
+    },
+    {
+     "lvl": 2,
+     "text": "Armored Might; +2 Str"
+    },
+    {
+     "lvl": 3,
+     "text": "Fleet Warrior; Mythic Power Attack"
+    },
+    {
+     "lvl": 4,
+     "text": "Impervious Body; +2 Str"
+    },
+    {
+     "lvl": 5,
+     "text": "Precision; Extra Mythic Power"
+    },
+    {
+     "lvl": 6,
+     "text": "Invincible Stand; +2 Con"
+    },
+    {
+     "lvl": 7,
+     "text": "Perfect Strike; Mythic Toughness"
+    },
+    {
+     "lvl": 8,
+     "text": "Mythic Resolve; +2 Str"
+    },
+    {
+     "lvl": 9,
+     "text": "Critical Master; Mythic Weapon Focus"
+    },
+    {
+     "lvl": 10,
+     "text": "Legendary champion; Impervious Body again (DR 10/epic); +2 Con"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Dual Path costs your tier-1 mythic feat.",
+    "Invincible Stand ends when you move, so it fights Fleet Warrior: pick one per fight."
+   ],
+   "eitr": "Power Attack changes under EitR (Ask Your GM #2).",
+   "ask_your_gm": [
+    2
+   ],
+   "page": 29,
+   "classes": [
+    [
+     "Fighter",
+     20
+    ],
+    [
+     "Champion",
+     10
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "name": "The Unseen Archmage",
+   "rating": 4,
+   "pitch": "An illusionist archmage who takes Dual Path (trickster): spells no one sees you cast, greater invisibility on demand and lies no magic can catch.",
+   "online": "Tier 1 (Arcane Surge and Subtle Magic); peaks at tier 6.",
+   "round": "Turn invisible with Vanishing Move, cast a control spell, and a second with Arcane Surge. Foes who fail a Sense Motive check never know who cast it.",
+   "tags": [
+    "dual path",
+    "archmage",
+    "trickster"
+   ],
+   "build": [
+    {
+     "what": "Base class",
+     "text": "Wizard, illusion school."
+    },
+    {
+     "what": "Race",
+     "text": "Human or gnome."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 7, Dex 14, Con 14, Int 18, Wis 12, Cha 10."
+    },
+    {
+     "what": "Tier-1 choices",
+     "text": "Archmage arcana: Arcane Surge. Dual Path: trickster, gaining a trickster attack you will rarely use."
+    },
+    {
+     "what": "Mythic scores",
+     "text": "Int at tiers 2, 4, 6 and 10; Con at 8."
+    },
+    {
+     "what": "Normal feats",
+     "text": "Spell Focus (illusion), Greater Spell Focus, Quicken Spell, Spell Penetration."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Subtle Magic; Dual Path (trickster)"
+    },
+    {
+     "lvl": 2,
+     "text": "Abundant Casting; +2 Int"
+    },
+    {
+     "lvl": 3,
+     "text": "Arcane Metamastery; Mythic Spell Lore"
+    },
+    {
+     "lvl": 4,
+     "text": "Vanishing Move; +2 Int"
+    },
+    {
+     "lvl": 5,
+     "text": "Perfect Lie; Mythic Spell Focus"
+    },
+    {
+     "lvl": 6,
+     "text": "Channel Power; +2 Int"
+    },
+    {
+     "lvl": 7,
+     "text": "Transfer Magic; Extra Mythic Power"
+    },
+    {
+     "lvl": 8,
+     "text": "Mirror Dodge; +2 Con"
+    },
+    {
+     "lvl": 9,
+     "text": "Class Mimic; Mythic Spell Penetration"
+    },
+    {
+     "lvl": 10,
+     "text": "True archmage; Pure Destiny; +2 Int"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Vast Intelligence",
+     "why": ""
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": ""
+    }
+   ],
+   "weak_points": [
+    "Dual Path costs your tier-1 mythic feat, so Mythic Spell Lore waits until tier 3.",
+    "Vanishing Move's free invisibility ends if you do anything but move; spend 1 use for greater invisibility."
+   ],
+   "eitr": null,
+   "ask_your_gm": [],
+   "page": 30,
+   "classes": [
+    [
+     "Wizard",
+     20
+    ],
+    [
+     "Archmage",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Mythic in your campaign",
+   "text": "Mythic is an optional rules layer. The GM decides when you ascend, your source of power, how many trials each tier takes and whether every PC is mythic. The rules suggest a pace that keeps your tier at about half your level. Settle all four before you plan past 1st tier.",
+   "entries": [],
+   "page": 35
+  },
+  {
+   "n": 2,
+   "title": "Mythic feats when EitR removes the base feat",
+   "text": "The Elephant in the Room removes or merges several feats that mythic feats build on (Power Attack, Deadly Aim, Weapon Finesse, the Improved maneuver feats, Improved Unarmed Strike and others). EitR never mentions mythic. Agree how each mythic feat is reached: the usual ruling is that the replacement (for example Risky Strike for Power Attack) counts as the base feat.",
+   "entries": [
+    "The Mythic Two-Hander",
+    "The Living Wall",
+    "The Shadow Knife",
+    "The Iron Juggernaut"
+   ],
+   "page": 35
+  },
+  {
+   "n": 3,
+   "title": "Force of will: 6th or 7th tier",
+   "text": "Table 1-1 lists force of will at 6th tier, but the ability's own text says 7th tier. Agree which one your table uses.",
+   "entries": [],
+   "page": 35
+  },
+  {
+   "n": 4,
+   "title": "Place-bound and source-bound path abilities",
+   "text": "Some path abilities need a Mythic Realms location (Cenotaph, Doorway to the Red Star, Mana Well, Mordant Spire, Star Tower), a Herald trial (Mythic Origins), power from a cyclops myth-speaker (Distant Shores), a godling parent or the Hidden Ascension Stone. Only take them if your campaign gives you that source.",
+   "entries": [
+    "Seal of the Star Tower",
+    "Voice of the Spire",
+    "Spellscarred",
+    "As Foretold",
+    "Defy Death",
+    "Hidden Name 434 Physiology",
+    "Touched by the Depths",
+    "Mortal Herald",
+    "Dampen Magic",
+    "Telepathic Mindlink",
+    "Waters of Contemplation",
+    "Seat of Power"
+   ],
+   "page": 35
+  },
+  {
+   "n": 5,
+   "title": "Legendary items",
+   "text": "The GM decides the trial that bonds you to a legendary item, and can change the rolls an item's legendary surge applies to. Agree the item and its first abilities when you take the path ability.",
+   "entries": [],
+   "page": 35
+  },
+  {
+   "n": 6,
+   "title": "Experience and wealth for mythic characters",
+   "text": "Mythic characters face higher adjusted CRs, so the rules suggest the medium or slow XP and treasure track. Your level-to-tier ratio, and so the Build Path tables, depend on that choice.",
+   "entries": [],
+   "page": 35
+  },
+  {
+   "n": 7,
+   "title": "When mythic power comes back",
+   "text": "The rules say you can spend your mythic power \"each day\" and that it refreshes completely each day, but not at what moment. Agree one: at dawn, or after your 8 hours of rest (when spellcasters prepare). Recuperation and other mid-day rests never restore it.",
+   "entries": [],
+   "page": 35
+  },
+  {
+   "n": 8,
+   "title": "Dual Path and Path Dabbling",
+   "text": "Dual Path gives a second path's tier-1 ability and its whole list. Some tables limit which pairs are allowed, or ban taking the same ability twice through two paths. Agree the pairing before you plan around it.",
+   "entries": [],
+   "page": 35
+  },
+  {
+   "n": 9,
+   "title": "Godling abilities",
+   "text": "Godling path abilities are tied to a deity and suit a character whose ascension is godling (the child of a god). The rules let you take only one unless an ability says otherwise. Agree with your GM that your origin allows them.",
+   "entries": [],
+   "page": 35
+  },
+  {
+   "n": 10,
+   "title": "Mythic flaws",
+   "text": "Flaws are optional and give no benefit. The GM picks them at ascension, or lets players choose. Agree whether your table uses them.",
+   "entries": [],
+   "page": 35
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 34,
+  "depends_page": 34,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: The Mythic Two-Hander",
+   "Build path: The Living Wall",
+   "Build path: The Iron Juggernaut"
+  ],
+  "not_dependent": [
+   "The mythic rules, tiers, mythic power and the base mythic abilities",
+   "Every path feature and path ability",
+   "Godling and Hidden Ascension Stone abilities",
+   "Mythic spells and legendary items",
+   "Mythic feats whose base feat EitR keeps unchanged"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 34,
+  "depends_page": 34,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: The Mythic Two-Hander",
+   "Build path: The Living Wall",
+   "Build path: The Iron Juggernaut"
+  ],
+  "not_dependent": [
+   "The mythic rules, tiers, mythic power and the base mythic abilities",
+   "Every path feature and path ability",
+   "Godling and Hidden Ascension Stone abilities",
+   "Mythic spells and legendary items",
+   "Mythic feats whose base feat EitR keeps unchanged"
+  ]
+ },
+ "meta": {
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/mythic_guide/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "MathFinder 1e Mythic Player's Guide v1.3.pdf (v1.4 corrects five mythic feat notes, and the Miracle Worker and War Bard paths no longer take the Extra Mythic Power feat twice; v1.3 noted the artifact requirement of two legendary abilities)",
+  "lvl_label": "min_level and build path levels count tiers, not class levels"
+ }
+}

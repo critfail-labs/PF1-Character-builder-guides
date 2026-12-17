@@ -1,0 +1,4603 @@
+{
+ "guide": "MathFinder 1e Antipaladin Guide v1.3.pdf",
+ "version": "1.3",
+ "title": "Antipaladin Guide (MF1)",
+ "classes": [
+  "Antipaladin"
+ ],
+ "covers": [
+  "Every class feature and capstone",
+  "Smite good, touch of corruption and every cruelty",
+  "Channel negative energy",
+  "Fiendish boon: the weapon and the servant",
+  "All 9 archetypes",
+  "Antipaladin spells 1st to 4th",
+  "Feats by role and feat plans to 20th",
+  "Multiclassing and prestige classes",
+  "Thirteen Build Paths",
+  "The Elephant in the Room (THIRD-PARTY)",
+  "Gambit house rules"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "How to Use This Tome": 3,
+  "The Antipaladin at a Glance": 4,
+  "Ability Scores, Races and Traits": 6,
+  "Class Features and Capstones": 8,
+  "Touch of Corruption and Cruelties": 10,
+  "Fiendish Boon": 12,
+  "Archetypes": 13,
+  "Feats": 14,
+  "Spells, 1st to 4th Level": 17,
+  "Multiclassing and Prestige Classes": 21,
+  "Gear and Magic Items": 22,
+  "Build Paths": 23,
+  "Official FAQs Every Antipaladin Needs": 37,
+  "Traps and Common Misreadings": 38,
+  "Gambit House Rules for an Antipaladin": 39,
+  "The Elephant in the Room": 40,
+  "Ask Your GM": 42,
+  "Sources and Method": 43,
+  "Index": 44
+ },
+ "ratings": {
+  "role:Smiting striker": {
+   "rating": 5,
+   "note": "A two-handed weapon with Power Attack plus smite good (Cha to hit, level to damage, double on the first hit against good outsiders, good dragons and good clerics or paladins).",
+   "page": 4
+  },
+  "role:Debuffer": {
+   "rating": 4,
+   "note": "Touch of corruption with a cruelty imposes a condition on a failed Fortitude save; aura of cowardice and aura of despair make every save worse.",
+   "page": 4
+  },
+  "role:Fear specialist": {
+   "rating": 4,
+   "note": "Aura of cowardice removes immunity to fear and adds –4 on fear saves. Intimidate feats and the Fearmonger turn fear into damage and healing.",
+   "page": 4
+  },
+  "role:Front-line tank": {
+   "rating": 3,
+   "note": "Heavy armor and unholy resilience make you hard to hurt, but you can't heal yourself. The Knight of the Sepulcher and Iron Tyrant fix part of that.",
+   "page": 4
+  },
+  "role:Summoner": {
+   "rating": 3,
+   "note": "The fiendish servant is a permanent summoned monster that grows from summon monster III to IX.",
+   "page": 4
+  },
+  "role:Party buffer": {
+   "rating": 3,
+   "note": "The Dread Vanguard trades spells for an aura that gives allies attack, damage and AC bonuses and, later, fast healing.",
+   "page": 4
+  },
+  "role:Face": {
+   "rating": 2,
+   "note": "Charisma, Bluff and Intimidate are strong; Diplomacy is a class skill only for the Tyrant.",
+   "page": 4
+  },
+  "race:Human": {
+   "rating": 5,
+   "note": "A bonus feat and a flexible +2 on Str or Cha.",
+   "page": 6,
+   "db": "Human",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Human",
+   "abilities": "+2 any"
+  },
+  "race:Half-Orc": {
+   "rating": 5,
+   "note": "A flexible +2. A classic antipaladin race.",
+   "page": 6,
+   "db": "Half-Orc",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Half-Orc",
+   "abilities": "+2 any"
+  },
+  "race:Half-Elf": {
+   "rating": 4,
+   "note": "A flexible +2.",
+   "page": 6,
+   "db": "Half-Elf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Half-Elf",
+   "abilities": "+2 any"
+  },
+  "race:Drow": {
+   "rating": 4,
+   "note": "Dex and Cha. Favored class: +1/4 to the number of cruelties (one extra cruelty every four levels). Weak Con.",
+   "page": 6,
+   "db": "Drow",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Drow",
+   "abilities": "+2 Dex, +2 Cha, –2 Con"
+  },
+  "race:Nagaji": {
+   "rating": 4,
+   "note": "Str and Cha, the two scores you need.",
+   "page": 6,
+   "db": "Nagaji",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Nagaji",
+   "abilities": "+2 Str, +2 Cha, –2 Int"
+  },
+  "race:Orc": {
+   "rating": 4,
+   "note": "+4 Str. The Cha penalty hurts smite and saves, but the damage is huge.",
+   "page": 6,
+   "db": "Orc",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Orc",
+   "abilities": "+4 Str, –2 Int, –2 Wis, –2 Cha"
+  },
+  "race:Duskwalker": {
+   "rating": 3,
+   "note": "Dex and Wis. Favored class: +1/2 point of touch of corruption damage (to harm or heal).",
+   "page": 6,
+   "db": "Duskwalker",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Duskwalker",
+   "abilities": "+2 Dex, –2 Con, +2 Wis"
+  },
+  "race:Kitsune": {
+   "rating": 3,
+   "note": "Dex and Cha. Favored class (any class): 1/6 of a Magical Tail feat. Weak Str.",
+   "page": 6,
+   "db": "Kitsune",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Kitsune",
+   "abilities": "+2 Dex, +2 Cha, –2 Str"
+  },
+  "race:Dhampir": {
+   "rating": 3,
+   "note": "Dex and Cha. Weak Con.",
+   "page": 6,
+   "db": "Dhampir",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Dhampir",
+   "abilities": "+2 Dex, +2 Cha, –2 Con"
+  },
+  "race:Hobgoblin": {
+   "rating": 3,
+   "note": "Dex and Con with no penalty.",
+   "page": 7,
+   "db": "Hobgoblin",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Hobgoblin",
+   "abilities": "+2 Dex, +2 Con"
+  },
+  "race:Fetchling": {
+   "rating": 3,
+   "note": "Dex and Cha.",
+   "page": 7,
+   "db": "Fetchling",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Fetchling",
+   "abilities": "+2 Dex, +2 Cha, –2 Wis"
+  },
+  "race:Tiefling": {
+   "rating": 2,
+   "note": "Dex and Int. The Cha penalty hurts.",
+   "page": 7,
+   "db": "Tiefling",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Tiefling",
+   "abilities": "+2 Dex, +2 Int, –2 Cha"
+  },
+  "race:Dwarf": {
+   "rating": 2,
+   "note": "Con and Wis. The Cha penalty hurts.",
+   "page": 7,
+   "db": "Dwarf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Dwarf",
+   "abilities": "+2 Con, +2 Wis, –2 Cha"
+  },
+  "trait:Reactionary": {
+   "rating": 4,
+   "note": "+2 initiative. Smite or touch before the foe acts.",
+   "page": 7,
+   "db": "Reactionary",
+   "ref": "traits/basic-combat.md:1466-1481",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Reactionary"
+  },
+  "trait:Magical Knack": {
+   "rating": 4,
+   "note": "+2 caster level in antipaladin (never above your Hit Dice). Your caster level is antipaladin level –3, so this fixes most of the gap.",
+   "page": 7,
+   "db": "Magical Knack",
+   "ref": "traits/basic-magic.md:1061-1081",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Magical%20Knack"
+  },
+  "trait:Bully": {
+   "rating": 3,
+   "note": "+1 Intimidate. For a fearmonger.",
+   "page": 7,
+   "db": "Bully",
+   "ref": "traits/basic-social.md:276-291",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Bully"
+  },
+  "trait:Birthmark": {
+   "rating": 3,
+   "note": "+2 on saves against charm and compulsion, and your birthmark is a divine focus.",
+   "page": 7,
+   "db": "Birthmark",
+   "ref": "traits/basic-faith.md:182-199",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Birthmark"
+  },
+  "trait:Sacred Conduit": {
+   "rating": 3,
+   "note": "+1 to your channel energy save DC. For a channel-heavy antipaladin.",
+   "page": 7,
+   "db": "Sacred Conduit",
+   "ref": "traits/basic-faith.md:1229-1249",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Sacred%20Conduit"
+  },
+  "trait:Armor Expert": {
+   "rating": 3,
+   "note": "–1 armor check penalty. For a full-plate antipaladin who climbs or swims.",
+   "page": 7,
+   "db": "Armor Expert",
+   "ref": "traits/basic-combat.md:102-121",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Armor%20Expert"
+  },
+  "trait:Deft Dodger": {
+   "rating": 3,
+   "note": "+1 Reflex, your one weak save.",
+   "page": 7,
+   "db": "Deft Dodger",
+   "ref": "traits/basic-combat.md:542-555",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Deft%20Dodger"
+  },
+  "trait:Anatomist": {
+   "rating": 3,
+   "note": "+1 to confirm critical hits.",
+   "page": 7,
+   "db": "Anatomist",
+   "ref": "traits/basic-combat.md:71-86",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Anatomist"
+  },
+  "trait:Killer": {
+   "rating": 2,
+   "note": "Extra damage equal to your weapon's critical multiplier on a confirmed critical hit.",
+   "page": 7,
+   "db": "Killer",
+   "ref": "traits/basic-combat.md:1127-1147",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Killer"
+  },
+  "trait:Indomitable Faith": {
+   "rating": 2,
+   "note": "+1 Will. Your Will is already good.",
+   "page": 7,
+   "db": "Indomitable Faith",
+   "ref": "traits/basic-faith.md:762-780",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Indomitable%20Faith"
+  },
+  "trait:Heirloom Weapon": {
+   "rating": 2,
+   "note": "Your family weapon: a small bonus with it.",
+   "page": 7,
+   "db": "Heirloom Weapon",
+   "ref": "traits/equipment.md:45-53",
+   "source": "Adventurer's Armory",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Heirloom%20Weapon"
+  },
+  "feature:Smite good": {
+   "rating": 5,
+   "note": "A swift action: against a good target you add Cha to attacks and your level to damage (2 per level on the first hit against good outsiders, good dragons and good creatures with cleric or paladin levels), bypass all its DR, and add Cha as deflection AC against it. Lasts until it dies or you rest. Once a day, +1 at 4th and every 3 levels (7 at 19th).",
+   "page": 8,
+   "min_level": 1,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "feature:Unholy resilience": {
+   "rating": 5,
+   "note": "Your Charisma bonus on all saves from 2nd.",
+   "page": 8,
+   "min_level": 2,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "feature:Touch of corruption": {
+   "rating": 5,
+   "note": "From 2nd, 1/2 level + Cha uses a day; a standard-action touch attack that deals 1d6 per two levels and doesn't provoke. Heals undead instead. Works with anything that boosts lay on hands, such as Extra Lay On Hands.",
+   "page": 8,
+   "min_level": 2,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "feature:Cruelty": {
+   "rating": 5,
+   "note": "At 3rd and every 3 levels, add a condition to touch of corruption (Fortitude negates the condition, DC 10 + 1/2 level + Cha). See chapter 4.",
+   "page": 8,
+   "min_level": 3,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "feature:Fiendish boon": {
+   "rating": 5,
+   "note": "At 5th, a weapon that gains +1 (rising to +6) or unholy properties for a minute a level, or a fiendish servant that lasts until slain. See chapter 5.",
+   "page": 8,
+   "min_level": 5,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "feature:Aura of cowardice": {
+   "rating": 5,
+   "note": "At 3rd, enemies within 10 ft. take –4 on saves against fear, and creatures immune to fear lose that immunity there.",
+   "page": 8,
+   "min_level": 3,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "feature:Aura of despair": {
+   "rating": 4,
+   "note": "At 8th, enemies within 10 ft. take –2 on all saves (not stacking with aura of cowardice against fear). Every cruelty and spell DC gets better.",
+   "page": 8,
+   "min_level": 8,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "feature:Aura of vengeance": {
+   "rating": 4,
+   "note": "At 11th, spend two smites as a free action to give every ally within 10 ft. smite good with your bonuses.",
+   "page": 8,
+   "min_level": 11,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "feature:Channel negative energy": {
+   "rating": 4,
+   "note": "At 4th, spend two touch of corruption uses to channel as a cleric of your level. It harms the living and feeds Channel Smite.",
+   "page": 8,
+   "min_level": 4,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "feature:Spells": {
+   "rating": 4,
+   "note": "Prepared divine spells, 1st to 4th, from the antipaladin list, Cha-based. Caster level is antipaladin level –3. Buffs and litanies: Litany of Sloth, Bull's Strength, Litany of Vengeance, Unholy Sword.",
+   "page": 8,
+   "min_level": 4,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "feature:Aura of depravity": {
+   "rating": 4,
+   "note": "At 17th, DR 5/good, and enemies within 10 ft. take –4 on saves against compulsion.",
+   "page": 8,
+   "min_level": 17,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "feature:Aura of sin": {
+   "rating": 3,
+   "note": "At 14th, your weapons and attacks against foes within 10 ft. count as evil-aligned for DR.",
+   "page": 8,
+   "min_level": 14,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "feature:Plague bringer": {
+   "rating": 3,
+   "note": "At 3rd, diseases don't harm you, though you can still carry and spread them. Pairs with the diseased cruelty.",
+   "page": 8,
+   "min_level": 3,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "feature:Detect good": {
+   "rating": 3,
+   "note": "At will as the spell, or a move action to check one creature within 60 ft.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "feature:Aura of evil": {
+   "rating": 2,
+   "note": "Your aura of evil is as strong as your level; a paladin's smite deals double damage to you on the first hit.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "feature:Weapon and armor proficiency": {
+   "rating": 1,
+   "note": "Simple and martial weapons, all armor, shields except tower shields.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "capstone:Tip of the Spear": {
+   "rating": 5,
+   "note": "Three more smites a day, and you can smite any foe regardless of alignment. Fixes the class's biggest weakness.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Antipaladin",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Perfect Body, Flawless Mind": {
+   "rating": 5,
+   "note": "+8 to ability scores, split as you like. +4 Str and +4 Cha, or +8 to one.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Antipaladin",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Unholy champion": {
+   "rating": 4,
+   "note": "The antipaladin's own capstone. Maximum touch of corruption and channel damage; banishment only matters against good outsiders.",
+   "page": 9,
+   "min_level": 20
+  },
+  "capstone:Won't Stay Dead": {
+   "rating": 4,
+   "note": "Once a week you survive being killed or removed from play. GM-driven.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Antipaladin",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:With This Sword": {
+   "rating": 3,
+   "note": "One item (your fiendish weapon) becomes a minor artifact with 100,000 gp of new powers, chosen with the GM.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Antipaladin",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:The Boss": {
+   "rating": 2,
+   "note": "Leadership with ten times the followers (all chaotic evil).",
+   "page": 9,
+   "min_level": 20,
+   "db": "Antipaladin",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin",
+   "ask_your_gm": [
+    9
+   ],
+   "src": "Chronicle of Legends"
+  },
+  "cruelty:Sickened": {
+   "rating": 5,
+   "note": "–2 on attacks, damage, saves and checks for 1 round per level. The best 3rd-level pick for a fighter.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "cruelty:Shaken": {
+   "rating": 4,
+   "note": "Shaken for 1 round per level; the gate to frightened. Stacks with aura of cowardice and Intimidate.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "cruelty:Fatigued": {
+   "rating": 3,
+   "note": "Fatigued with no duration limit; the gate to exhausted.",
+   "page": 10,
+   "min_level": 3,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "cruelty:Staggered": {
+   "rating": 5,
+   "note": "Staggered for 1 round per two levels: one action a turn, no full attacks. Ends a martial foe's threat.",
+   "page": 10,
+   "min_level": 6,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "cruelty:Dazed": {
+   "rating": 4,
+   "note": "Dazed for 1 round: no actions. Short, but strong when your party acts next.",
+   "page": 10,
+   "min_level": 6,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "cruelty:Diseased": {
+   "rating": 3,
+   "note": "The target contracts a disease as contagion. Slow; plague bringer keeps you safe from it.",
+   "page": 10,
+   "min_level": 6,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "cruelty:Nauseated": {
+   "rating": 5,
+   "note": "Nauseated for 1 round per three levels: only a move action. Needs sickened.",
+   "page": 10,
+   "min_level": 9,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "cruelty:Frightened": {
+   "rating": 4,
+   "note": "Frightened for 1 round per two levels: the foe flees. Needs shaken; creatures immune to fear lose that immunity near you.",
+   "page": 10,
+   "min_level": 9,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "cruelty:Cursed": {
+   "rating": 4,
+   "note": "The target is cursed as bestow curse (CL = your level). Permanent until removed.",
+   "page": 10,
+   "min_level": 9,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "cruelty:Exhausted": {
+   "rating": 3,
+   "note": "Exhausted with no duration limit. Needs fatigued.",
+   "page": 11,
+   "min_level": 9,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "cruelty:Poisoned": {
+   "rating": 2,
+   "note": "Poisoned as the poison spell (CL = your level).",
+   "page": 11,
+   "min_level": 9,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "cruelty:Stunned": {
+   "rating": 5,
+   "note": "Stunned for 1 round per four levels: drops what it holds and loses its Dex to AC.",
+   "page": 11,
+   "min_level": 12,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "cruelty:Paralyzed": {
+   "rating": 4,
+   "note": "Paralyzed for 1 round: helpless, so a coup de grace is possible.",
+   "page": 11,
+   "min_level": 12,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "cruelty:Blinded": {
+   "rating": 4,
+   "note": "Blinded for 1 round per level.",
+   "page": 11,
+   "min_level": 12,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "cruelty:Deafened": {
+   "rating": 2,
+   "note": "Deafened for 1 round per level. Rarely matters.",
+   "page": 11,
+   "min_level": 12,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "boon:Weapon boon": {
+   "rating": 5,
+   "note": "Free enhancement or unholy, speed and vicious on demand, a minute a level. The default for every melee build.",
+   "page": 12,
+   "min_level": 5,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "boon:Servant boon": {
+   "rating": 3,
+   "note": "A permanent summoned ally that grows with you. Strong at 5th to 9th; it falls behind a full companion later unless your GM allows strong summon choices.",
+   "page": 12,
+   "min_level": 5,
+   "db": "Antipaladin",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Antipaladin"
+  },
+  "archetype:Dread Vanguard": {
+   "rating": 5,
+   "note": "Beacon of evil: spend a touch of corruption use (one extra use at 4th and every 4 levels) for a 30-ft. aura that gives you and allies +1 morale to AC, attack and damage for a minute; fast healing 3 and ranged touches of corruption at 8th; +2 at 12th, when you may also widen one of your other auras to 30 ft.; fast healing 5 at 16th; +4, 60 ft. and +1d6 unholy damage at 20th. Dark emissary at 14th. No spells.",
+   "page": 13,
+   "db": "Dread Vanguard",
+   "ref": "classes/antipaladin-archetypes.md:40-67",
+   "source": "Champions of Corruption",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Antipaladin%20Dread%20Vanguard",
+   "replaces": "spells, aura of sin"
+  },
+  "archetype:Knight of the Sepulcher": {
+   "rating": 4,
+   "note": "Touch of the crypt at 5th (+2 against mind-affecting, death and poison, healed by negative energy, 25% fortification); immunity to poison and darkvision at 8th; immune to energy drain at 10th; 75% fortification and many immunities at 15th; DR 5/bludgeoning and good at 17th; undead at 20th. No fiendish boon.",
+   "page": 13,
+   "db": "Knight of the Sepulcher",
+   "ref": "classes/antipaladin-archetypes.md:175-198",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Antipaladin%20Knight%20of%20the%20Sepulcher",
+   "replaces": "fiendish boon, aura of despair, the 10th-level smite, aura of vengeance, aura of sin, 15th-level cruelty, aura of depravity, unholy champion"
+  },
+  "archetype:Insinuator": {
+   "rating": 4,
+   "note": "Any evil alignment; invoke an outsider each day. Smite impudence (Cha to hit, half level to damage, temporary hit points) against foes not of that alignment; selfish healing (lay on hands on yourself) and greeds (mercies on yourself); a bonus combat feat at 4th and every 3 levels in place of spells; buffing auras for allies.",
+   "page": 13,
+   "db": "Insinuator",
+   "ref": "classes/antipaladin-archetypes.md:90-142",
+   "source": "Agents of Evil",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Antipaladin%20Insinuator",
+   "replaces": "aura of evil, smite good, touch of corruption, aura of cowardice, plague bringer, cruelty, spells, aura of despair, aura of vengeance, aura of sin, aura of depravity, unholy champion"
+  },
+  "archetype:Fearmonger": {
+   "rating": 4,
+   "note": "Feed on fear at 2nd: the first creature each round that fails a save against your fear effect heals you 1 per two levels (or gives temporary hit points), 1/2 level + Cha times a day. Fixed cruelties (shaken, dazed, frightened) and panicked at 12th. Loses touch of corruption, so cruelties need another way to land (Ask Your GM).",
+   "page": 13,
+   "db": "Fearmonger",
+   "ref": "classes/antipaladin-archetypes.md:71-86",
+   "source": "Monster Codex",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Antipaladin%20Fearmonger",
+   "ask_your_gm": [
+    13
+   ],
+   "replaces": "touch of corruption. alters cruelty"
+  },
+  "archetype:Iron Tyrant": {
+   "rating": 3,
+   "note": "Improved Unarmed Strike and sacred-weapon gauntlet damage at 2nd; a bonus armor or shield combat feat at 3rd and every 3 levels; unstoppable in heavy armor at 4th; the boon goes into your armor (dastard, fortification, invulnerability, spell resistance, unrighteous).",
+   "page": 13,
+   "db": "Iron Tyrant",
+   "ref": "classes/antipaladin-archetypes.md:146-171",
+   "source": "Armor Master's Handbook",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Antipaladin%20Iron%20Tyrant",
+   "replaces": "touch of corruption, cruelty, channel negative energy, fiendish boon"
+  },
+  "archetype:Seal-Breaker": {
+   "rating": 3,
+   "note": "Mindless undead leave you alone (3rd); corpse rider at 5th: a fiendish weapon, or an undead mount at your full level as a druid's companion; aura of death for undead allies (8th); aura of rebirth raises a slain foe as a mohrg (11th). Serves the Hidden Tyrant King.",
+   "page": 13,
+   "db": "Seal-Breaker",
+   "ref": "classes/antipaladin-archetypes.md:217-236",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Antipaladin%20Seal-Breaker",
+   "ask_your_gm": [
+    8
+   ],
+   "replaces": "aura of cowardice, aura of despair, aura of vengeance. alters fiendish boon"
+  },
+  "archetype:Blighted Myrmidon": {
+   "rating": 3,
+   "note": "Smite nature in place of smite good: works on any animal, plant or vermin regardless of alignment, with the first-hit bonus against elementals, fey and druids, hunters, rangers and shifters. Summon nature's ally as the servant boon; aura of decay at 11th; enervating touch at 15th.",
+   "page": 13,
+   "db": "Blighted Myrmidon",
+   "ref": "classes/antipaladin-archetypes.md:7-36",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Antipaladin%20Blighted%20Myrmidon",
+   "replaces": "replaces use of smite good gained at 10th level, aura of vengeance, cruelty gained at 15th level; changes smite good, fiendish boon, unholy champion"
+  },
+  "archetype:Rough Rampager": {
+   "rating": 2,
+   "note": "Bleed-themed auras: worse checks against bleeding and dying (3rd), 1 bleed a round to injured enemies near you (8th), and enemy healing fails near you (14th). Weaker than the auras it replaces. Hidden World-Eater only.",
+   "page": 13,
+   "db": "Rough Rampager",
+   "ref": "classes/antipaladin-archetypes.md:202-213",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Antipaladin%20Rough%20Rampager",
+   "ask_your_gm": [
+    8
+   ],
+   "replaces": "replaces aura of cowardice, aura of despair, aura of sin"
+  },
+  "archetype:Tyrant": {
+   "rating": 2,
+   "note": "Lawful evil, may work with good allies while manipulating them; Diplomacy instead of Ride as a class skill; a lawful evil servant. Official FAQ: the weapon boon takes axiomatic instead of anarchic, and anti-chaos spells replace anti-law ones.",
+   "page": 13,
+   "db": "Tyrant",
+   "ref": "classes/antipaladin-archetypes.md:240-264",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Antipaladin%20Tyrant",
+   "replaces": "-. alters code of conduct, class skills, fiendish boon"
+  },
+  "feat:Extra Lay On Hands": {
+   "rating": 5,
+   "note": "Two more touch of corruption uses a day; stacks. The class text names this feat.",
+   "page": 14,
+   "min_level": 2,
+   "db": "Extra Lay on Hands",
+   "ref": "feats/feats-e.md:3361-3372",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Lay%20on%20Hands"
+  },
+  "feat:Channel Smite": {
+   "rating": 4,
+   "note": "Spend a channel (two touch uses) as a swift action to add your channel negative energy damage to a melee hit on a living creature.",
+   "page": 14,
+   "min_level": 4,
+   "db": "Channel Smite",
+   "ref": "feats/feats-c.md:1012-1035",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Channel%20Smite"
+  },
+  "feat:Lingering Smite": {
+   "rating": 3,
+   "note": "Channel Smite's damage repeats the next round. Channel energy 3d6.",
+   "page": 14,
+   "min_level": 5,
+   "db": "Lingering Smite",
+   "ref": "feats/feats-l.md:889-898",
+   "source": "Undead Slayer's Handbook",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lingering%20Smite"
+  },
+  "feat:Selective Channeling": {
+   "rating": 3,
+   "note": "Exclude Cha-mod targets from a channel, so you can channel next to allies. Cha 13.",
+   "page": 14,
+   "min_level": 4,
+   "db": "Selective Channeling",
+   "ref": "feats/feats-s.md:1169-1197",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Selective%20Channeling"
+  },
+  "feat:Command Undead": {
+   "rating": 3,
+   "note": "Spend a channel to enslave undead within 30 ft. (Will negates). For a seal-breaker or necromantic antipaladin.",
+   "page": 14,
+   "min_level": 4,
+   "db": "Command Undead",
+   "ref": "feats/feats-c.md:2292-2318",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Command%20Undead"
+  },
+  "feat:Crusader's Fist": {
+   "rating": 3,
+   "note": "Spend a touch of corruption use to add its damage to an unarmed hit. Improved Unarmed Strike and BAB +6. For the Iron Tyrant.",
+   "page": 14,
+   "min_level": 6,
+   "db": "Crusader's Fist",
+   "ref": "feats/feats-c.md:4047-4061",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Crusader%27s%20Fist"
+  },
+  "feat:Extra Channel": {
+   "rating": 3,
+   "note": "Two more channels a day. Its Special line names only the paladin, so how it counts for an antipaladin (who channels from touch uses) is unclear.",
+   "page": 14,
+   "min_level": 4,
+   "db": "Extra Channel",
+   "ref": "feats/feats-e.md:3058-3078",
+   "source": "ACG, CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Channel",
+   "ask_your_gm": [
+    13
+   ]
+  },
+  "feat:Channel Viciousness": {
+   "rating": 2,
+   "note": "Spend a channel to give allies' melee weapons vicious for minutes equal to your Cha bonus. Channel energy 4d6, Hidden Battle God only.",
+   "page": 14,
+   "min_level": 7,
+   "db": "Channel Viciousness",
+   "ref": "feats/feats-c.md:1067-1076",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Channel%20Viciousness",
+   "ask_your_gm": [
+    5
+   ]
+  },
+  "feat:Angelbane Strike": {
+   "rating": 2,
+   "note": "Channel Smite against good targets treats 1s as 2s, and more against good outsiders and divine casters. Demon lord patron, caster level 5th.",
+   "page": 14,
+   "min_level": 8,
+   "db": "Angelbane Strike",
+   "ref": "feats/feats-a.md:1362-1373",
+   "source": "Monster Codex",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Angelbane%20Strike",
+   "ask_your_gm": [
+    5
+   ]
+  },
+  "feat:Touch of Evil": {
+   "rating": 2,
+   "note": "Three channels and a touch: the target saves or obeys a suggestion. Channel energy 6d6.",
+   "page": 14,
+   "min_level": 11,
+   "db": "Touch of Evil",
+   "ref": "feats/feats-t.md:1596-1605",
+   "source": "HA",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Touch%20of%20Evil"
+  },
+  "feat:Fiendish Obedience": {
+   "rating": 2,
+   "note": "A daily obedience to a fiendish patron for skill bonuses and, with enough Hit Dice, boons. Knowledge (religion) 3 ranks.",
+   "page": 14,
+   "min_level": 3,
+   "db": "Fiendish Obedience",
+   "ref": "feats/feats-f.md:1290-1305",
+   "source": "Book of the Damned",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Fiendish%20Obedience",
+   "ask_your_gm": [
+    5
+   ]
+  },
+  "feat:Power Attack": {
+   "rating": 5,
+   "note": "–1 attack for +2 damage, rising every 4 BAB, +50% two-handed. Every Str antipaladin takes it at 1st.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Power Attack",
+   "ref": "feats/feats-p.md:2136-2173",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Power%20Attack",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Risky Strike gives the same trade to everyone.",
+    "page": 40
+   }
+  },
+  "feat:Furious Focus": {
+   "rating": 4,
+   "note": "No Power Attack penalty on your first attack each turn with a two-handed weapon.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Furious Focus",
+   "ref": "feats/feats-f.md:3003-3026",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Furious%20Focus",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+    "page": 40
+   },
+   "ask_your_gm": [
+    10
+   ]
+  },
+  "feat:Improved Critical": {
+   "rating": 4,
+   "note": "Double the threat range of one weapon. It doesn't stack with keen, so don't spend boon points on keen once you have it.",
+   "page": 14,
+   "min_level": 8,
+   "db": "Improved Critical",
+   "ref": "feats/feats-i.md:592-619",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Critical",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Applies to a whole weapon group.",
+    "page": 40
+   }
+  },
+  "feat:Weapon Focus": {
+   "rating": 3,
+   "note": "+1 attack with one weapon; the gate to Dazzling Display.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Weapon Focus",
+   "ref": "feats/feats-w.md:433-460",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Focus",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Applies to a whole weapon group.",
+    "page": 40
+   }
+  },
+  "feat:Critical Focus": {
+   "rating": 3,
+   "note": "+4 to confirm criticals, and the gate to the critical feats.",
+   "page": 14,
+   "min_level": 9,
+   "db": "Critical Focus",
+   "ref": "feats/feats-c.md:3911-3934",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Critical%20Focus"
+  },
+  "feat:Staggering Critical": {
+   "rating": 3,
+   "note": "Criticals stagger (Fortitude).",
+   "page": 15,
+   "min_level": 13,
+   "db": "Staggering Critical",
+   "ref": "feats/feats-s.md:5748-5764",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Staggering%20Critical"
+  },
+  "feat:Blinding Critical": {
+   "rating": 3,
+   "note": "Criticals blind permanently (Fortitude for dazzled).",
+   "page": 15,
+   "min_level": 15,
+   "db": "Blinding Critical",
+   "ref": "feats/feats-b.md:1378-1394",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Blinding%20Critical"
+  },
+  "feat:Dazing Assault": {
+   "rating": 3,
+   "note": "–5 on attacks to daze everyone you hit (Fortitude). Aura of despair makes the save harder.",
+   "page": 15,
+   "min_level": 11,
+   "db": "Dazing Assault",
+   "ref": "feats/feats-d.md:304-318",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dazing%20Assault",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+    "page": 40
+   },
+   "ask_your_gm": [
+    10
+   ]
+  },
+  "feat:Vital Strike": {
+   "rating": 3,
+   "note": "Double the weapon dice on a single attack-action attack.",
+   "page": 15,
+   "min_level": 6,
+   "db": "Vital Strike",
+   "ref": "feats/feats-v.md:900-932",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Vital%20Strike"
+  },
+  "feat:Cleave": {
+   "rating": 3,
+   "note": "A standard action: if you hit, attack an adjacent second foe.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Cleave",
+   "ref": "feats/feats-c.md:1655-1691",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Cleave",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Needs only Str 13 and BAB +1.",
+    "page": 40
+   }
+  },
+  "feat:Dazzling Display": {
+   "rating": 4,
+   "note": "A full-round action: Intimidate to demoralize every foe within 30 ft. who sees you. Weapon Focus.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Dazzling Display",
+   "ref": "feats/feats-d.md:351-374",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dazzling%20Display"
+  },
+  "feat:Shatter Defenses": {
+   "rating": 4,
+   "note": "Shaken, frightened or panicked foes you hit are flat-footed to you. Dazzling Display and BAB +6.",
+   "page": 15,
+   "min_level": 6,
+   "db": "Shatter Defenses",
+   "ref": "feats/feats-s.md:2138-2161",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shatter%20Defenses"
+  },
+  "feat:Hurtful": {
+   "rating": 4,
+   "note": "When you demoralize a foe in reach, a swift-action melee attack against it. Str 13 and Power Attack.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Hurtful",
+   "ref": "feats/feats-h.md:1296-1305",
+   "source": "Monster Codex",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Hurtful",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+    "page": 40
+   },
+   "ask_your_gm": [
+    10
+   ]
+  },
+  "feat:Cornugon Smash": {
+   "rating": 3,
+   "note": "Damage with Power Attack lets you demoralize as a free action. Intimidate 6 ranks.",
+   "page": 15,
+   "min_level": 6,
+   "db": "Cornugon Smash",
+   "ref": "feats/feats-c.md:2993-3002",
+   "source": "Hidden Devil Empire, Empire of Devils",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Cornugon%20Smash",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+    "page": 40
+   },
+   "ask_your_gm": [
+    10
+   ]
+  },
+  "feat:Enforcer": {
+   "rating": 3,
+   "note": "Nonlethal melee damage lets you demoralize as a free action. Intimidate 1 rank.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Enforcer",
+   "ref": "feats/feats-e.md:1326-1343",
+   "source": "APG, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Enforcer"
+  },
+  "feat:Intimidating Prowess": {
+   "rating": 3,
+   "note": "Add Str to Intimidate as well as Cha.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Intimidating Prowess",
+   "ref": "feats/feats-i.md:3152-3173",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Intimidating%20Prowess"
+  },
+  "feat:Dreadful Carnage": {
+   "rating": 3,
+   "note": "Drop a foe and demoralize everyone within 30 ft. as a free action. Str 15, Furious Focus and BAB +11.",
+   "page": 15,
+   "min_level": 11,
+   "db": "Dreadful Carnage",
+   "ref": "feats/feats-d.md:3907-3930",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dreadful%20Carnage",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+    "page": 40
+   },
+   "ask_your_gm": [
+    10
+   ]
+  },
+  "feat:Shield Focus": {
+   "rating": 4,
+   "note": "+1 shield AC.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Shield Focus",
+   "ref": "feats/feats-s.md:2242-2265",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shield%20Focus",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Also +4 AC against ranged weapons.",
+    "page": 40
+   }
+  },
+  "feat:Combat Reflexes": {
+   "rating": 3,
+   "note": "Extra attacks of opportunity (Dex bonus).",
+   "page": 15,
+   "min_level": 1,
+   "db": "Combat Reflexes",
+   "ref": "feats/feats-c.md:2176-2201",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Reflexes"
+  },
+  "feat:Improved Shield Bash": {
+   "rating": 3,
+   "note": "Keep your shield bonus when you bash with it.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Improved Shield Bash",
+   "ref": "feats/feats-i.md:1711-1727",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Shield%20Bash"
+  },
+  "feat:Fortified Armor Training": {
+   "rating": 3,
+   "note": "Turn a critical hit into a normal hit; your armor or shield breaks.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Fortified Armor Training",
+   "ref": "feats/feats-f.md:2617-2631",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Fortified%20Armor%20Training"
+  },
+  "feat:Toughness": {
+   "rating": 3,
+   "note": "+3 hit points, +1 per Hit Die past 3rd. Worth more to a class that can't heal itself.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Toughness",
+   "ref": "feats/feats-t.md:1668-1684",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Toughness"
+  },
+  "feat:Step Up": {
+   "rating": 2,
+   "note": "Follow a foe's 5-foot step with your own.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Step Up",
+   "ref": "feats/feats-s.md:6149-6163",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Step%20Up"
+  },
+  "feat:Improved Initiative": {
+   "rating": 4,
+   "note": "+4 initiative: smite or touch before the foe acts.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Improved Initiative",
+   "ref": "feats/feats-i.md:1179-1200",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Initiative"
+  },
+  "feat:Mounted Combat": {
+   "rating": 3,
+   "note": "Once a round, a Ride check to negate a hit on your mount. For a seal-breaker on a corpse mount.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Mounted Combat",
+   "ref": "feats/feats-m.md:2414-2437",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mounted%20Combat"
+  },
+  "feat:Ride-By Attack": {
+   "rating": 3,
+   "note": "Move before and after a mounted charge.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Ride-By Attack",
+   "ref": "feats/feats-r.md:1639-1662",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Ride-By%20Attack"
+  },
+  "feat:Spirited Charge": {
+   "rating": 3,
+   "note": "Double damage on a mounted charge, triple with a lance.",
+   "page": 16,
+   "min_level": 3,
+   "db": "Spirited Charge",
+   "ref": "feats/feats-s.md:5253-5276",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spirited%20Charge"
+  },
+  "feat:Augment Summoning": {
+   "rating": 3,
+   "note": "Summoned creatures get +4 Str and Con. Spell Focus (conjuration). Whether it covers the fiendish servant (a spell-like ability) is not stated.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Augment Summoning",
+   "ref": "feats/feats-a.md:2780-2805",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Augment%20Summoning",
+   "ask_your_gm": [
+    6
+   ]
+  },
+  "feat:Combat Stamina": {
+   "rating": 3,
+   "note": "A stamina pool for Unchained combat tricks.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Combat Stamina",
+   "ref": "feats/feats-c.md:2218-2229",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Stamina",
+   "ask_your_gm": [
+    12
+   ]
+  },
+  "feat:Iron Will": {
+   "rating": 2,
+   "note": "+2 Will. Your Will is already good and unholy resilience adds Cha, so take it late.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Iron Will",
+   "ref": "feats/feats-i.md:3311-3327",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Iron%20Will"
+  },
+  "feat:Improved Iron Will": {
+   "rating": 2,
+   "note": "Reroll one Will save a day.",
+   "page": 16,
+   "min_level": 1,
+   "db": "Improved Iron Will",
+   "ref": "feats/feats-i.md:1217-1226",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Iron%20Will"
+  },
+  "spell:Litany of Sloth": {
+   "rating": 5,
+   "note": "A swift action: the target can't make attacks of opportunity or cast defensively for a round (Will negates).",
+   "page": 17,
+   "tags": [
+    "swift",
+    "ctrl"
+   ],
+   "db": "Litany of Sloth",
+   "ref": "spells/spells-l.md:1670-1693",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Litany%20of%20Sloth",
+   "spell_level": 1
+  },
+  "spell:Litany of Weakness": {
+   "rating": 4,
+   "note": "A swift action: the target is fatigued for a round, no save.",
+   "page": 17,
+   "tags": [
+    "swift",
+    "ctrl"
+   ],
+   "db": "Litany of Weakness",
+   "ref": "spells/spells-l.md:1829-1852",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Litany%20of%20Weakness",
+   "spell_level": 1
+  },
+  "spell:Litany of the Red Crusader": {
+   "rating": 4,
+   "note": "A swift action: piercing and slashing damage also makes the target bleed 1, stacking, for a round (Fortitude negates).",
+   "page": 17,
+   "tags": [
+    "swift"
+   ],
+   "db": "Litany of the Red Crusader",
+   "ref": "spells/spells-l.md:1697-1718",
+   "source": "MathFinder #140: Eulogy for Hidden Name 156's Coffer",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Litany%20of%20the%20Red%20Crusader",
+   "spell_level": 1
+  },
+  "spell:Doom": {
+   "rating": 4,
+   "note": "The target is shaken for a minute a level (Will negates). Aura of cowardice makes the save worse.",
+   "page": 17,
+   "tags": [
+    "fear"
+   ],
+   "db": "Doom",
+   "ref": "spells/spells-d.md:5012-5033",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Doom",
+   "spell_level": 1
+  },
+  "spell:Protection from Good": {
+   "rating": 4,
+   "note": "+2 deflection AC and resistance against good attackers.",
+   "page": 17,
+   "tags": [
+    "def"
+   ],
+   "db": "Protection from Good",
+   "ref": "spells/spells-p.md:4484-4510",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Protection%20from%20Good",
+   "spell_level": 1
+  },
+  "spell:Magic Weapon": {
+   "rating": 4,
+   "note": "+1 enhancement for a minute a level. Your boon replaces it from 5th.",
+   "page": 17,
+   "tags": [
+    "buff"
+   ],
+   "db": "Magic Weapon",
+   "ref": "spells/spells-m.md:919-942",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Magic%20Weapon",
+   "spell_level": 1
+  },
+  "spell:Bane": {
+   "rating": 3,
+   "note": "Enemies within 50 ft. take –1 on attacks and on saves against fear (Will negates).",
+   "page": 17,
+   "tags": [
+    "fear"
+   ],
+   "db": "Bane",
+   "ref": "spells/spells-b.md:207-233",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Bane",
+   "spell_level": 1
+  },
+  "spell:Cause Fear": {
+   "rating": 3,
+   "note": "One creature under 6 HD is frightened, or shaken for a round on a save.",
+   "page": 17,
+   "tags": [
+    "fear"
+   ],
+   "db": "Cause Fear",
+   "ref": "spells/spells-c.md:965-986",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Cause%20Fear",
+   "spell_level": 1
+  },
+  "spell:Command": {
+   "rating": 3,
+   "note": "One word the target obeys for a round (Will negates).",
+   "page": 17,
+   "tags": [
+    "ctrl"
+   ],
+   "db": "Command",
+   "ref": "spells/spells-c.md:3150-3188",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Command",
+   "spell_level": 1
+  },
+  "spell:Murderous Command": {
+   "rating": 3,
+   "note": "The target attacks its nearest ally on its next turn (Will negates).",
+   "page": 17,
+   "tags": [
+    "ctrl"
+   ],
+   "db": "Murderous Command",
+   "ref": "spells/spells-m.md:4496-4524",
+   "source": "UM",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Murderous%20Command",
+   "spell_level": 1
+  },
+  "spell:Bleeding Strike": {
+   "rating": 3,
+   "note": "Your slashing weapon adds 1 bleed on a hit; hard to stop.",
+   "page": 17,
+   "tags": [
+    "buff"
+   ],
+   "db": "Bleeding Strike",
+   "ref": "spells/spells-b.md:2363-2384",
+   "source": "MathFinder #77: Herald of the Ivory Labyrinth",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Bleeding%20Strike",
+   "spell_level": 1
+  },
+  "spell:Death Knell": {
+   "rating": 3,
+   "note": "Touch a dying creature: it dies (Will negates), and you gain temporary hit points and +2 Str.",
+   "page": 17,
+   "tags": [
+    "buff"
+   ],
+   "db": "Death Knell",
+   "ref": "spells/spells-d.md:1026-1054",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Death%20Knell",
+   "spell_level": 1
+  },
+  "spell:Hedging Weapons": {
+   "rating": 3,
+   "note": "Floating force weapons give +1 deflection AC each (self).",
+   "page": 17,
+   "tags": [
+    "def"
+   ],
+   "db": "Hedging Weapons",
+   "ref": "spells/spells-h.md:1233-1253",
+   "source": "HA",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Hedging%20Weapons",
+   "spell_level": 1
+  },
+  "spell:Pesh Vigor": {
+   "rating": 3,
+   "note": "+2 Str, raised further as a free action at the cost of nonlethal damage.",
+   "page": 17,
+   "tags": [
+    "buff"
+   ],
+   "db": "Pesh Vigor",
+   "ref": "spells/spells-p.md:1190-1214",
+   "source": "Black Markets, Dark Markets - A Guide to Hidden Trade City",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Pesh%20Vigor",
+   "spell_level": 1
+  },
+  "spell:Desperate Weapon": {
+   "rating": 2,
+   "note": "A swift action conjures an improvised weapon for a minute a level.",
+   "page": 17,
+   "tags": [
+    "swift",
+    "util"
+   ],
+   "db": "Desperate Weapon",
+   "ref": "spells/spells-d.md:2256-2279",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Desperate%20Weapon",
+   "spell_level": 1
+  },
+  "spell:Darting Duplicate": {
+   "rating": 2,
+   "note": "A swift action: foes that threaten an adjacent square save or waste an attack of opportunity on an image.",
+   "page": 17,
+   "tags": [
+    "swift"
+   ],
+   "db": "Darting Duplicate",
+   "ref": "spells/spells-d.md:545-566",
+   "source": "Melee Tactics Toolbox",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Darting%20Duplicate",
+   "spell_level": 1
+  },
+  "spell:Disguise Self": {
+   "rating": 2,
+   "note": "Change your look for 10 minutes a level.",
+   "page": 17,
+   "tags": [
+    "util"
+   ],
+   "db": "Disguise Self",
+   "ref": "spells/spells-d.md:4063-4085",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Disguise%20Self",
+   "spell_level": 1
+  },
+  "spell:Litany of Entanglement": {
+   "rating": 5,
+   "note": "A swift action: the target is entangled for a round (Will negates).",
+   "page": 18,
+   "tags": [
+    "swift",
+    "ctrl"
+   ],
+   "db": "Litany of Entanglement",
+   "ref": "spells/spells-l.md:1512-1535",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Litany%20of%20Entanglement",
+   "spell_level": 2
+  },
+  "spell:Bull's Strength": {
+   "rating": 4,
+   "note": "+4 Str for a minute a level.",
+   "page": 18,
+   "tags": [
+    "buff"
+   ],
+   "db": "Bull's Strength",
+   "ref": "spells/spells-b.md:4745-4766",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Bull%27s%20Strength",
+   "spell_level": 2
+  },
+  "spell:Eagle's Splendor": {
+   "rating": 4,
+   "note": "+4 Cha: saves, smite, touch uses, cruelty DCs and spells.",
+   "page": 18,
+   "tags": [
+    "buff"
+   ],
+   "db": "Eagle's Splendor",
+   "ref": "spells/spells-e.md:57-78",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Eagle%27s%20Splendor",
+   "spell_level": 2
+  },
+  "spell:Litany of Defense": {
+   "rating": 4,
+   "note": "A swift action: your armor's enhancement bonus doubles and you are immune to fear for a round (self).",
+   "page": 18,
+   "tags": [
+    "swift",
+    "def"
+   ],
+   "db": "Litany of Defense",
+   "ref": "spells/spells-l.md:1409-1432",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Litany%20of%20Defense",
+   "spell_level": 2
+  },
+  "spell:Mortal Terror": {
+   "rating": 4,
+   "note": "The target is shaken and must save again each round it takes damage or become more afraid.",
+   "page": 18,
+   "tags": [
+    "fear"
+   ],
+   "db": "Mortal Terror",
+   "ref": "spells/spells-m.md:4279-4300",
+   "source": "Legacy of the First World",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Mortal%20Terror",
+   "spell_level": 2
+  },
+  "spell:Inflict Pain": {
+   "rating": 4,
+   "note": "–4 on attacks, skill and ability checks for a round a level (a save cuts it to 1 round).",
+   "page": 18,
+   "tags": [
+    "ctrl"
+   ],
+   "db": "Inflict Pain",
+   "ref": "spells/spells-i.md:1551-1572",
+   "source": "OA",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Inflict%20Pain",
+   "spell_level": 2
+  },
+  "spell:Vestment of the Champion": {
+   "rating": 4,
+   "note": "Magic vestment on your own armor or shield.",
+   "page": 18,
+   "tags": [
+    "def"
+   ],
+   "db": "Vestment of the Champion",
+   "ref": "spells/spells-v.md:583-604",
+   "source": "UM",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Vestment%20of%20the%20Champion",
+   "spell_level": 2
+  },
+  "spell:Litany of Warding": {
+   "rating": 3,
+   "note": "A swift action: two more attacks of opportunity and +2 AC against them this round (self).",
+   "page": 18,
+   "tags": [
+    "swift",
+    "def"
+   ],
+   "db": "Litany of Warding",
+   "ref": "spells/spells-l.md:1803-1825",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Litany%20of%20Warding",
+   "spell_level": 2
+  },
+  "spell:Hold Person": {
+   "rating": 3,
+   "note": "A humanoid is paralyzed (Will negates, new save each round).",
+   "page": 18,
+   "tags": [
+    "ctrl"
+   ],
+   "db": "Hold Person",
+   "ref": "spells/spells-h.md:2289-2310",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Hold%20Person",
+   "spell_level": 2
+  },
+  "spell:Scare": {
+   "rating": 3,
+   "note": "Every targeted creature under 6 HD is frightened.",
+   "page": 18,
+   "tags": [
+    "fear"
+   ],
+   "db": "Scare",
+   "ref": "spells/spells-s.md:782-803",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Scare",
+   "spell_level": 2
+  },
+  "spell:Sickening Strikes": {
+   "rating": 3,
+   "note": "Every creature you hit saves or is sickened for a minute (self).",
+   "page": 18,
+   "tags": [
+    "ctrl"
+   ],
+   "db": "Sickening Strikes",
+   "ref": "spells/spells-s.md:4965-4986",
+   "source": "ARG",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Sickening%20Strikes",
+   "spell_level": 2
+  },
+  "spell:Blindness/Deafness": {
+   "rating": 3,
+   "note": "Permanent blindness or deafness (Fortitude negates).",
+   "page": 18,
+   "tags": [
+    "ctrl"
+   ],
+   "db": "Blindness/Deafness",
+   "ref": "spells/spells-b.md:2882-2908",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Blindness/Deafness",
+   "spell_level": 2
+  },
+  "spell:Widen Auras": {
+   "rating": 3,
+   "note": "Your antipaladin auras reach twice as far.",
+   "page": 18,
+   "tags": [
+    "def"
+   ],
+   "db": "Widen Auras",
+   "ref": "spells/spells-w.md:1857-1877",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Widen%20Auras",
+   "spell_level": 2
+  },
+  "spell:Blade Tutor's Spirit": {
+   "rating": 3,
+   "note": "Reduces the attack penalty from Power Attack and similar options (self).",
+   "page": 18,
+   "tags": [
+    "buff"
+   ],
+   "db": "Blade Tutor's Spirit",
+   "ref": "spells/spells-b.md:2021-2043",
+   "source": "Melee Tactics Toolbox",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Blade%20Tutor%27s%20Spirit",
+   "spell_level": 2
+  },
+  "spell:Desecrate": {
+   "rating": 3,
+   "note": "Undead in the area grow stronger, and your negative channel DC rises.",
+   "page": 18,
+   "tags": [
+    "util"
+   ],
+   "db": "Desecrate",
+   "ref": "spells/spells-d.md:2218-2252",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Desecrate",
+   "spell_level": 2
+  },
+  "spell:Invisibility": {
+   "rating": 2,
+   "note": "Invisible for a minute a level, until you attack.",
+   "page": 18,
+   "tags": [
+    "util"
+   ],
+   "db": "Invisibility",
+   "ref": "spells/spells-i.md:2794-2841",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Invisibility",
+   "spell_level": 2
+  },
+  "spell:Undetectable Alignment": {
+   "rating": 2,
+   "note": "Hide your evil aura for a day. A must in a town with paladins.",
+   "page": 18,
+   "tags": [
+    "util"
+   ],
+   "db": "Undetectable Alignment",
+   "ref": "spells/spells-u.md:531-552",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Undetectable%20Alignment",
+   "spell_level": 2
+  },
+  "spell:Litany of Admonition": {
+   "rating": 5,
+   "note": "A swift action: the target is staggered for a round (Fortitude negates).",
+   "page": 19,
+   "tags": [
+    "swift",
+    "ctrl"
+   ],
+   "db": "Litany of Admonition",
+   "ref": "spells/spells-l.md:1384-1405",
+   "source": "Disciple's Doctrine",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Litany%20of%20Admonition",
+   "spell_level": 3
+  },
+  "spell:Blade of Dark Triumph": {
+   "rating": 4,
+   "note": "Your boon weapon gains ghost touch and changes damage type as a swift action; protection against disarm and sunder.",
+   "page": 19,
+   "tags": [
+    "buff"
+   ],
+   "db": "Blade of Dark Triumph",
+   "ref": "spells/spells-b.md:1940-1961",
+   "source": "UM",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Blade%20of%20Dark%20Triumph",
+   "spell_level": 3
+  },
+  "spell:Black Sword of War": {
+   "rating": 4,
+   "note": "Your weapon adds bleed equal to half your caster level (max 5) on every damaging hit.",
+   "page": 19,
+   "tags": [
+    "buff"
+   ],
+   "db": "Black Sword of War",
+   "ref": "spells/spells-b.md:1755-1782",
+   "source": "MathFinder #71: Rasputin Must Die!",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Black%20Sword%20of%20War",
+   "spell_level": 3
+  },
+  "spell:Magic Weapon, Greater": {
+   "rating": 4,
+   "note": "+1 enhancement per four caster levels for an hour a level. Frees boon points for properties.",
+   "page": 19,
+   "tags": [
+    "buff"
+   ],
+   "db": "Magic Weapon, Greater",
+   "ref": "spells/spells-m.md:946-976",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Magic%20Weapon%2C%20Greater",
+   "spell_level": 3
+  },
+  "spell:Deadly Juggernaut": {
+   "rating": 4,
+   "note": "A growing luck bonus on melee attacks and damage, and DR, each time you drop a foe (self).",
+   "page": 19,
+   "tags": [
+    "buff"
+   ],
+   "db": "Deadly Juggernaut",
+   "ref": "spells/spells-d.md:873-893",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Deadly%20Juggernaut",
+   "spell_level": 3
+  },
+  "spell:Bestow Curse": {
+   "rating": 4,
+   "note": "A permanent curse: –6 to a score, –4 on attacks, saves and checks, or 50% chance to lose each turn (Will negates).",
+   "page": 19,
+   "tags": [
+    "ctrl"
+   ],
+   "db": "Bestow Curse",
+   "ref": "spells/spells-b.md:1125-1163",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Bestow%20Curse",
+   "spell_level": 3
+  },
+  "spell:Defile Armor": {
+   "rating": 4,
+   "note": "Your armor gives DR 5/good while you smite.",
+   "page": 19,
+   "tags": [
+    "smite",
+    "def"
+   ],
+   "db": "Defile Armor",
+   "ref": "spells/spells-d.md:1656-1684",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Defile%20Armor",
+   "spell_level": 3
+  },
+  "spell:Litany of Sight": {
+   "rating": 3,
+   "note": "A swift action: see invisible creatures within 30 ft. for a round (self).",
+   "page": 19,
+   "tags": [
+    "swift"
+   ],
+   "db": "Litany of Sight",
+   "ref": "spells/spells-l.md:1643-1666",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Litany%20of%20Sight",
+   "spell_level": 3
+  },
+  "spell:Litany of Escape": {
+   "rating": 3,
+   "note": "A swift action: an ally is freed from a grapple and teleported 10 ft.",
+   "page": 19,
+   "tags": [
+    "swift"
+   ],
+   "db": "Litany of Escape",
+   "ref": "spells/spells-l.md:1539-1560",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Litany%20of%20Escape",
+   "spell_level": 3
+  },
+  "spell:Vampiric Touch": {
+   "rating": 3,
+   "note": "1d6 per two caster levels and temporary hit points equal to the damage. The closest you get to healing yourself.",
+   "page": 19,
+   "tags": [
+    "buff"
+   ],
+   "db": "Vampiric Touch",
+   "ref": "spells/spells-v.md:83-109",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Vampiric%20Touch",
+   "spell_level": 3
+  },
+  "spell:Battle Trance": {
+   "rating": 3,
+   "note": "Ferocity, temporary hit points and +4 against mind-affecting effects; you can't retreat (self).",
+   "page": 19,
+   "tags": [
+    "buff"
+   ],
+   "db": "Battle Trance",
+   "ref": "spells/spells-b.md:568-597",
+   "source": "ARG",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Battle%20Trance",
+   "spell_level": 3
+  },
+  "spell:Burst of Speed": {
+   "rating": 3,
+   "note": "A swift action: extra speed and no attacks of opportunity for your move this turn.",
+   "page": 19,
+   "tags": [
+    "swift"
+   ],
+   "db": "Burst of Speed",
+   "ref": "spells/spells-b.md:5332-5352",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Burst%20of%20Speed",
+   "spell_level": 3
+  },
+  "spell:Bestow Auras": {
+   "rating": 3,
+   "note": "Move one of your auras onto an ally so it reaches other foes.",
+   "page": 19,
+   "tags": [
+    "util"
+   ],
+   "db": "Bestow Auras",
+   "ref": "spells/spells-b.md:1098-1121",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Bestow%20Auras",
+   "spell_level": 3
+  },
+  "spell:Contagion": {
+   "rating": 3,
+   "note": "The target contracts a disease (Fortitude negates). Slow.",
+   "page": 19,
+   "tags": [
+    "ctrl"
+   ],
+   "db": "Contagion",
+   "ref": "spells/spells-c.md:4355-4383",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Contagion",
+   "spell_level": 3
+  },
+  "spell:Dispel Magic": {
+   "rating": 3,
+   "note": "Ends one spell or suppresses an item.",
+   "page": 19,
+   "tags": [
+    "util"
+   ],
+   "db": "Dispel Magic",
+   "ref": "spells/spells-d.md:4318-4360",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Dispel%20Magic",
+   "spell_level": 3
+  },
+  "spell:Animate Dead": {
+   "rating": 3,
+   "note": "Skeletons and zombies that obey you. For a seal-breaker or an Agent of the Grave.",
+   "page": 19,
+   "tags": [
+    "util"
+   ],
+   "db": "Animate Dead",
+   "ref": "spells/spells-a.md:2624-2664",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Animate%20Dead",
+   "spell_level": 3
+  },
+  "spell:Magic Circle against Good": {
+   "rating": 2,
+   "note": "Protection from good in a 10-ft. radius.",
+   "page": 19,
+   "tags": [
+    "def"
+   ],
+   "db": "Magic Circle against Good",
+   "ref": "spells/spells-m.md:549-570",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Magic%20Circle%20against%20Good",
+   "spell_level": 3
+  },
+  "spell:Litany of Vengeance": {
+   "rating": 5,
+   "note": "A swift action: everyone who hits the target adds +5 profane damage for a round.",
+   "page": 20,
+   "tags": [
+    "swift"
+   ],
+   "db": "Litany of Vengeance",
+   "ref": "spells/spells-l.md:1776-1799",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Litany%20of%20Vengeance",
+   "spell_level": 4
+  },
+  "spell:Unholy Sword": {
+   "rating": 5,
+   "note": "Your weapon becomes a +5 unholy weapon with magic circle against good for a round a level.",
+   "page": 20,
+   "tags": [
+    "buff",
+    "smite"
+   ],
+   "db": "Unholy Sword",
+   "ref": "spells/spells-u.md:926-949",
+   "source": "UM",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Unholy%20Sword",
+   "spell_level": 4
+  },
+  "spell:Litany of Madness": {
+   "rating": 4,
+   "note": "A swift action: the target is confused until it saves.",
+   "page": 20,
+   "tags": [
+    "swift",
+    "ctrl"
+   ],
+   "db": "Litany of Madness",
+   "ref": "spells/spells-l.md:1564-1587",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Litany%20of%20Madness",
+   "spell_level": 4
+  },
+  "spell:Litany of Thunder": {
+   "rating": 4,
+   "note": "A swift action: the target is deafened and confused for a round (Fortitude negates).",
+   "page": 20,
+   "tags": [
+    "swift",
+    "ctrl"
+   ],
+   "db": "Litany of Thunder",
+   "ref": "spells/spells-l.md:1722-1745",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Litany%20of%20Thunder",
+   "spell_level": 4
+  },
+  "spell:Fear": {
+   "rating": 4,
+   "note": "A 30-ft. cone: every living creature saves or panics. Aura of cowardice strips fear immunity near you.",
+   "page": 20,
+   "tags": [
+    "fear"
+   ],
+   "db": "Fear",
+   "ref": "spells/spells-f.md:694-715",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Fear",
+   "spell_level": 4
+  },
+  "spell:Resounding Blow": {
+   "rating": 4,
+   "note": "Your hits add 1d6 sonic, and a smite target can be staggered.",
+   "page": 20,
+   "tags": [
+    "smite",
+    "buff"
+   ],
+   "db": "Resounding Blow",
+   "ref": "spells/spells-r.md:2430-2457",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Resounding%20Blow",
+   "spell_level": 4
+  },
+  "spell:Slay Living": {
+   "rating": 4,
+   "note": "A touch deals 12d6 + caster level (3d6 + caster level on a Fortitude save).",
+   "page": 20,
+   "tags": [
+    "ctrl"
+   ],
+   "db": "Slay Living",
+   "ref": "spells/spells-s.md:5745-5766",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Slay%20Living",
+   "spell_level": 4
+  },
+  "spell:Invisibility, Greater": {
+   "rating": 4,
+   "note": "Invisible for a round a level, even while attacking.",
+   "page": 20,
+   "tags": [
+    "buff"
+   ],
+   "db": "Invisibility, Greater",
+   "ref": "spells/spells-i.md:3008-3029",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Invisibility%2C%20Greater",
+   "spell_level": 4
+  },
+  "spell:Dispel Good": {
+   "rating": 4,
+   "note": "Protection against good creatures, and a touch that sends a good extraplanar creature home.",
+   "page": 20,
+   "tags": [
+    "def"
+   ],
+   "db": "Dispel Good",
+   "ref": "spells/spells-d.md:4268-4289",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Dispel%20Good",
+   "spell_level": 4
+  },
+  "spell:Cruel Jaunt": {
+   "rating": 3,
+   "note": "Teleport to a creature suffering from fear as a standard action, a round a level.",
+   "page": 20,
+   "tags": [
+    "fear",
+    "util"
+   ],
+   "db": "Cruel Jaunt",
+   "ref": "spells/spells-c.md:6073-6098",
+   "source": "HA",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Cruel%20Jaunt",
+   "spell_level": 4
+  },
+  "spell:Profane Nimbus": {
+   "rating": 3,
+   "note": "A shadowy nimbus that harms good foes who strike you (self).",
+   "page": 20,
+   "tags": [
+    "def"
+   ],
+   "db": "Profane Nimbus",
+   "ref": "spells/spells-p.md:4039-4059",
+   "source": "HA",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Profane%20Nimbus",
+   "spell_level": 4
+  },
+  "spell:Banishing Blade": {
+   "rating": 3,
+   "note": "Your weapon makes a free bull rush on its first hit each round.",
+   "page": 20,
+   "tags": [
+    "ctrl"
+   ],
+   "db": "Banishing Blade",
+   "ref": "spells/spells-b.md:264-287",
+   "source": "Arcane Anthology",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Banishing%20Blade",
+   "spell_level": 4
+  },
+  "spell:Poison": {
+   "rating": 3,
+   "note": "1d3 Con damage a round for 6 rounds (Fortitude ends it).",
+   "page": 20,
+   "tags": [
+    "ctrl"
+   ],
+   "db": "Poison",
+   "ref": "spells/spells-p.md:2896-2917",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Poison",
+   "spell_level": 4
+  },
+  "spell:Shadowform": {
+   "rating": 2,
+   "note": "Foes must disbelieve to strike the target.",
+   "page": 20,
+   "tags": [
+    "def"
+   ],
+   "db": "Shadowform",
+   "ref": "spells/spells-s.md:3515-3536",
+   "source": "Blood of Shadows",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Shadowform",
+   "spell_level": 4
+  },
+  "spell:Malediction": {
+   "rating": 2,
+   "note": "A creature that dies within a minute is damned. Flavor more than power.",
+   "page": 20,
+   "tags": [
+    "util"
+   ],
+   "db": "Malediction",
+   "ref": "spells/spells-m.md:1256-1283",
+   "source": "Book of the Damned, Book of the Damned - Volume 1: Princes of Darkness",
+   "aon": "https://www.aonprd.com/SpellDisplay.aspx?ItemName=Malediction",
+   "spell_level": 4
+  },
+  "multiclass:Fighter 1 to 2": {
+   "rating": 3,
+   "note": "Two bonus combat feats, which an antipaladin badly lacks. Costs a level of smite, touch and auras.",
+   "page": 21
+  },
+  "multiclass:Sorcerer 1 to 2": {
+   "rating": 3,
+   "note": "Cha-based arcane spells and a bloodline power; the abyssal bloodline suits the class.",
+   "page": 21
+  },
+  "multiclass:Oracle 1 to 2": {
+   "rating": 3,
+   "note": "Cha-based divine spells, including cure spells you otherwise lack, and a revelation.",
+   "page": 21
+  },
+  "multiclass:Rogue 1 to 2": {
+   "rating": 2,
+   "note": "Sneak attack and skills, with Bluff, Intimidate and Stealth already in your class.",
+   "page": 21
+  },
+  "multiclass:Any other dip": {
+   "rating": 1,
+   "note": "Every key antipaladin feature follows antipaladin level; a dip mostly delays your auras and cruelties.",
+   "page": 21
+  },
+  "prestige:Holy Vindicator": {
+   "rating": 3,
+   "note": "d10, full BAB, +1 divine casting at 7 of 10 levels, and channel energy levels stack with yours; vindicator's shield, stigmata and faith healing. Needs BAB +5, Knowledge (religion) 5 ranks, Alignment Channel or Elemental Channel, channel energy and 1st-level divine spells (antipaladin 5th at the earliest).",
+   "page": 21,
+   "db": "Holy Vindicator",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Holy%20Vindicator"
+  },
+  "prestige:Stalwart Defender": {
+   "rating": 3,
+   "note": "d12, full BAB, good Fort and Will. A defensive stance, uncanny dodge and DR. Needs BAB +7, Dodge, Endurance and Toughness. Entry at antipaladin 7th at the earliest.",
+   "page": 21,
+   "db": "Stalwart Defender",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Stalwart%20Defender"
+  },
+  "prestige:Hidden Order Knight": {
+   "rating": 3,
+   "note": "d10, full BAB. Smite chaos and Hidden Order Knight armor; an order and its disciplines. Needs a lawful alignment (only the Tyrant or Insinuator qualifies), heavy armor, BAB +5, Intimidate 5 and Knowledge (planes) 2 ranks, and slaying a devil with more Hit Dice than your level, witnessed.",
+   "page": 21,
+   "db": "Hidden Order Knight",
+   "source": "Adventurer's Guide, Hidden Middle Sea World Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "prestige:Demoniac": {
+   "rating": 3,
+   "note": "+1 casting at 9 of 10 levels, built around a demon lord. Needs chaotic evil, Fiendish Obedience, Iron Will, Intimidate, Knowledge (planes) and Spellcraft 7 ranks, Abyssal, enchantment spells of two levels (Command and Hold Person qualify at antipaladin 7th) and trauma from a demon. For a caster-leaning antipaladin.",
+   "page": 21,
+   "db": "Demoniac",
+   "source": "Book of the Damned, MathFinder #15: The Armageddon Echo, Book of the Damned - Volume 2: Lords of Chaos",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Demoniac",
+   "ask_your_gm": [
+    5
+   ]
+  },
+  "prestige:Agent of the Grave": {
+   "rating": 2,
+   "note": "Five levels, +1 casting at 4 of them, built around undead. Needs any evil, Knowledge (arcana) and Knowledge (religion) 5 ranks, the ability to cast animate dead (antipaladin 10th) and a year in the Hidden Whispering Cult. A seal-breaker's option.",
+   "page": 21,
+   "db": "Agent of the Grave",
+   "source": "MathFinder #45: Broken Moon",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Agent%20of%20the%20Grave",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "prestige:Sentinel": {
+   "rating": 2,
+   "note": "d10, full BAB. Divine boons from Deific Obedience, a symbolic weapon bonus, bonus feats. Needs Deific Obedience, Weapon Focus (your deity's favored weapon) and BAB +5.",
+   "page": 21,
+   "db": "Sentinel",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sentinel",
+   "ask_your_gm": [
+    5
+   ]
+  },
+  "item:Cloak of Resistance": {
+   "rating": 5,
+   "note": "+1 to +5 on all saves, stacking with unholy resilience.",
+   "page": 22,
+   "db": "Cloak of Resistance",
+   "ref": "magic-items/wondrous-shoulders.md:683-705",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Cloak%20of%20Resistance1"
+  },
+  "item:Belt of Giant Strength": {
+   "rating": 5,
+   "note": "+2 to +6 Str: attack and damage.",
+   "page": 22,
+   "db": "Belt of Giant Strength",
+   "ref": "magic-items/wondrous-belts.md:175-197",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Belt%20of%20Giant%20Strength2"
+  },
+  "item:Headband of Alluring Charisma": {
+   "rating": 5,
+   "note": "+2 to +6 Cha: saves, smite, touch uses, cruelty DCs and spells.",
+   "page": 22,
+   "db": "Headband of Alluring Charisma",
+   "ref": "magic-items/wondrous-headband.md:216-238",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Headband%20of%20Alluring%20Charisma2"
+  },
+  "item:Belt of Physical Might": {
+   "rating": 4,
+   "note": "+2 to +6 to two physical scores (Str and Con).",
+   "page": 22,
+   "db": "Belt of Physical Might",
+   "ref": "magic-items/wondrous-belts.md:324-347",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Belt%20of%20Physical%20Might2"
+  },
+  "item:Mithral": {
+   "rating": 4,
+   "note": "Lighter armor: full plate counts as medium for movement and has less armor check penalty.",
+   "page": 22,
+   "db": "Mithral",
+   "ref": "equipment/special-materials.md:745-792",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/SpecialMaterials.aspx"
+  },
+  "item:Dastard": {
+   "rating": 4,
+   "note": "A +1 armor property: +2 profane AC against your smite good target. Made for you.",
+   "page": 22,
+   "db": "Dastard",
+   "ref": "magic-items/armor-and-shields-a-l.md:1669-1683",
+   "source": "UE, APG",
+   "aon": "https://www.aonprd.com/MagicArmorDisplay.aspx?ItemName=Dastard"
+  },
+  "item:Ring of Protection": {
+   "rating": 4,
+   "note": "+1 to +5 deflection AC. Smite's deflection bonus doesn't stack with it.",
+   "page": 22,
+   "db": "Ring of Protection",
+   "ref": "magic-items/rings.md:1806-1825",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Protection1"
+  },
+  "item:Fortification": {
+   "rating": 4,
+   "note": "Armor or shield that can negate critical hits and sneak attacks. The Iron Tyrant's armor bond can add it.",
+   "page": 22,
+   "db": "Fortification",
+   "ref": "magic-items/armor-and-shields-a-l.md:2724-2741",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicArmorDisplay.aspx?ItemName=Fortification%20%28light%29"
+  },
+  "item:Amulet of Natural Armor": {
+   "rating": 4,
+   "note": "+1 to +5 natural armor.",
+   "page": 22,
+   "db": "Amulet of Natural Armor",
+   "ref": "magic-items/wondrous-neck.md:429-455",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Amulet%20of%20Natural%20Armor1"
+  },
+  "item:Bastard's Sting": {
+   "rating": 4,
+   "note": "A +2 adamantine bastard sword that becomes +5 unholy in an antipaladin's hands, with a negative energy aura that hurts the living. 123,035 gp.",
+   "page": 22,
+   "db": "Bastard's Sting",
+   "ref": "magic-items/weapons-a-e.md:563-579",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Bastard%27s%20Sting"
+  },
+  "item:Choker of the Rough Beast": {
+   "rating": 3,
+   "note": "Larger touch of corruption dice for a creature with the class feature; +2 profane on saves for an evil wearer. Hidden World-Eater's symbol. 100,000 gp.",
+   "page": 22,
+   "db": "Choker of the Rough Beast",
+   "ref": "magic-items/wondrous-neck.md:1363-1381",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Choker%20of%20the%20Rough%20Beast"
+  },
+  "item:Boots of Speed": {
+   "rating": 3,
+   "note": "Haste for up to 10 rounds a day. Not needed if your boon adds speed.",
+   "page": 22,
+   "db": "Boots of Speed",
+   "ref": "magic-items/wondrous-feet.md:389-408",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Boots%20of%20Speed"
+  },
+  "item:Ring of Freedom of Movement": {
+   "rating": 3,
+   "note": "Immune to grapples, paralysis and slowing magic.",
+   "page": 22,
+   "db": "Ring of Freedom of Movement",
+   "ref": "magic-items/rings.md:1340-1354",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Freedom%20of%20Movement"
+  },
+  "item:Handy Haversack": {
+   "rating": 3,
+   "note": "Your gear without weighing you down.",
+   "page": 22,
+   "db": "Handy Haversack",
+   "ref": "magic-items/wondrous-other-h-m.md:64-97",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Handy%20Haversack"
+  },
+  "item:Unrighteous": {
+   "rating": 2,
+   "note": "An armor property: righteous might (evil) once a day for 10 rounds. +27,000 gp. The Iron Tyrant can add it with the armor bond.",
+   "page": 22,
+   "db": "Unrighteous",
+   "ref": "magic-items/armor-and-shields-m-z.md:2367-2381",
+   "source": "UE, APG",
+   "aon": "https://www.aonprd.com/MagicArmorDisplay.aspx?ItemName=Unrighteous"
+  },
+  "item:Pearl of Power": {
+   "rating": 2,
+   "note": "Recall one spent spell a day.",
+   "page": 22,
+   "db": "Pearl of Power",
+   "ref": "magic-items/wondrous-other-n-s.md:1314-1355",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Pearl%20of%20Power1st"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: The Two-Handed Reaver",
+   "level": 20,
+   "summary_only": true,
+   "page": 24,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ],
+   "summary": "The classic antipaladin: full plate, a greatsword and smite good. Against a good foe you add Charisma to hit and your level to damage on every swing; against anyone else, Power Attack, a vicious or unholy boon weapon and staggering cruelties do the work."
+  },
+  {
+   "name": "Build path 2: The Terror Knight",
+   "level": 20,
+   "summary_only": true,
+   "page": 25,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ],
+   "summary": "Fear is your weapon. Aura of cowardice gives foes near you –4 against fear and strips immunity to it; Dazzling Display shakes every foe in 30 ft., Hurtful turns a demoralize into a free attack, and Shatter Defenses makes frightened foes flat-footed."
+  },
+  {
+   "name": "Build path 3: The Channel Smiter",
+   "level": 20,
+   "summary_only": true,
+   "page": 26,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ],
+   "summary": "Channel negative energy harms the living, and Channel Smite pours it into a weapon hit as a swift action. Lingering Smite makes it hurt again the next round. A good use of the touch pool when cruelties won't land."
+  },
+  {
+   "name": "Build path 4: The Dread Vanguard",
+   "level": 20,
+   "summary_only": true,
+   "page": 27,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ],
+   "summary": "The Dread Vanguard gives up spells for beacon of evil: a 30-ft. aura that gives you and your allies a morale bonus on attack, damage and AC, fast healing from 8th, and evil-aligned weapons from 16th. The rare antipaladin who makes a whole party better, and heals it."
+  },
+  {
+   "name": "Build path 5: The Knight of the Sepulcher",
+   "level": 20,
+   "summary_only": true,
+   "page": 28,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ],
+   "summary": "Sword and shield, and a body that is slowly becoming undead: fortification against critical hits from 5th, immunity to poison at 8th and energy drain at 10th, and a long list of immunities at 15th. You become undead at 20th. A tank that shrugs off what kills other warriors."
+  },
+  {
+   "name": "Build path 6: The Iron Tyrant",
+   "level": 20,
+   "summary_only": true,
+   "page": 29,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ],
+   "summary": "Blackened full plate, a spiked gauntlet and a heavy shield. The Iron Tyrant hits with gauntlet damage that grows like a warpriest's sacred weapon, gets an armor or shield combat feat every three levels, and bonds their armor instead of a weapon."
+  },
+  {
+   "name": "Build path 7: The Seal-Breaker Rider",
+   "level": 20,
+   "summary_only": true,
+   "page": 30,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ],
+   "summary": "A Seal-Breaker raises a corpse as an undead mount at full level, then charges with a lance. Mindless undead leave you alone, undead allies near you save better, and from 11th a foe slain near you rises as a mohrg to fight for you."
+  },
+  {
+   "name": "Build path 8: The Insinuator",
+   "level": 20,
+   "summary_only": true,
+   "page": 31,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ],
+   "summary": "An evil champion who isn't chaotic. The Insinuator invokes an outsider each day, smites anyone not of its alignment, heals themself with selfish healing, and trades spells for a bonus combat feat every three levels from 4th."
+  },
+  {
+   "name": "Build path 9: The Fiend-Caller",
+   "level": 20,
+   "summary_only": true,
+   "page": 32,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ],
+   "summary": "Take the fiendish servant: a permanent summoned chaotic evil creature or fiendish animal that grows from summon monster III to IX. Add summon monster spells and you bring a small warband of fiends to every fight."
+  },
+  {
+   "name": "Build path 10: The Blighted Myrmidon",
+   "level": 20,
+   "summary_only": true,
+   "page": 33,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ],
+   "summary": "For a wilderness campaign. The Blighted Myrmidon smites any animal, plant or vermin whatever its alignment, with the big first-hit bonus against elementals, fey and druids, rangers, hunters and shifters. Aura of decay at 11th hurts every living foe near you."
+  },
+  {
+   "name": "Build path 11: The Reaping Hand",
+   "level": 20,
+   "summary_only": true,
+   "page": 34,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ],
+   "summary": "A glaive and Combat Reflexes: you threaten every square 10 ft. away, so foes that close on you or on the party's casters provoke as they come. Step Up and Following Step keep a foe from slipping out of reach, Lunge strikes 15 ft. away, and Stand Still stops a charger in its tracks. Smite good and the fiendish weapon make each of those free attacks hurt."
+  },
+  {
+   "name": "Build path 12: The Smiling Tyrant (Tyrant)",
+   "level": 20,
+   "summary_only": true,
+   "page": 35,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ],
+   "summary": "The Tyrant is lawful evil and may work beside good allies, so long as it secretly serves its own ends. It trades Ride for Diplomacy as a class skill: with a high Charisma and Persuasive you are the party's face, and in a fight a longsword, a heavy shield, smite good and cruelties make you a solid front-liner. A fiendish servant must be a fiendish animal or a lawful evil creature."
+  },
+  {
+   "name": "Build path 13: The Black Arrow",
+   "level": 20,
+   "summary_only": true,
+   "page": 36,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ],
+   "summary": "A composite longbow and smite good. Smite works on every arrow you loose at its target, and the fiendish weapon boon goes on the bow, so a good foe takes your Charisma to hit and your level to damage on each of three or four arrows a round. Litanies are swift actions, so they fit around a full attack. Close in only to land touch of corruption and its cruelty."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "The Two-Handed Reaver",
+   "rating": 5,
+   "pitch": "The classic antipaladin: full plate, a greatsword and smite good. Against a good foe you add Charisma to hit and your level to damage on every swing; against anyone else, Power Attack, a vicious or unholy boon weapon and staggering cruelties do the work.",
+   "online": "1st (Power Attack and smite); strong at 5th (fiendish weapon), 6th (staggered cruelty) and 8th (aura of despair).",
+   "round": "Before the fight: Bull's Strength from 7th, and call the fiendish weapon. Round 1: smite good if the foe is good, or a swift Litany of Sloth; then charge or full attack. Round 2+: full attack. Save touch of corruption for a foe that must stop acting.",
+   "tags": [
+    "melee",
+    "striker",
+    "default"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (a bonus feat) or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 12, Con 14, Int 8, Wis 10, Cha 15. Increases to Str."
+    },
+    {
+     "what": "Boon",
+     "text": "Weapon: Vicious at 5th, Unholy against good foes, Speed from 11th."
+    },
+    {
+     "what": "Cruelties",
+     "text": "Sickened, staggered, nauseated, stunned, then shaken and frightened."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Furious Focus, Weapon Focus, Extra Lay On Hands, Iron Will, Improved Critical, Critical Focus, Staggering Critical, Dazing Assault, Blinding Critical."
+    },
+    {
+     "what": "Spells",
+     "text": "Litany of Sloth, Bull's Strength, Litany of Admonition, Litany of Vengeance, Unholy Sword."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Furious Focus (human)"
+    },
+    {
+     "lvl": 2,
+     "text": "Touch of corruption; unholy resilience"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (greatsword); cruelty: sickened"
+    },
+    {
+     "lvl": 4,
+     "text": "Channel negative energy; Litany of Sloth"
+    },
+    {
+     "lvl": 5,
+     "text": "Extra Lay On Hands; fiendish weapon"
+    },
+    {
+     "lvl": 6,
+     "text": "Cruelty: staggered"
+    },
+    {
+     "lvl": 7,
+     "text": "Iron Will; Bull's Strength"
+    },
+    {
+     "lvl": 8,
+     "text": "Aura of despair"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (greatsword); cruelty: nauseated"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; aura of vengeance"
+    },
+    {
+     "lvl": 12,
+     "text": "Cruelty: stunned"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 14,
+     "text": "Litany of Vengeance (needs Cha 18, e.g. a +4 headband)"
+    },
+    {
+     "lvl": 15,
+     "text": "Dazing Assault"
+    },
+    {
+     "lvl": 17,
+     "text": "Blinding Critical; Unholy Sword"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Tip of the Spear"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 greatsword, then more enhancement",
+     "why": "the boon adds vicious or unholy"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "smite, saves and cruelty DCs"
+    },
+    {
+     "item": "Dastard full plate",
+     "why": "AC against your smite target"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "No healing of your own; carry potions and stay near the party's healer.",
+    "Smite does nothing against neutral or evil foes.",
+    "A lower AC than a shield fighter."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free); Furious Focus and Dazing Assault still name it, so agree that they work with Risky Strike. Weapon Focus and Improved Critical cover a whole weapon group.",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 24,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "name": "The Terror Knight",
+   "rating": 5,
+   "pitch": "Fear is your weapon. Aura of cowardice gives foes near you –4 against fear and strips immunity to it; Dazzling Display shakes every foe in 30 ft., Hurtful turns a demoralize into a free attack, and Shatter Defenses makes frightened foes flat-footed.",
+   "online": "3rd (aura of cowardice and Dazzling Display); strong at 7th (Shatter Defenses) and 9th (Cornugon Smash and frightened).",
+   "round": "Round 1: Dazzling Display (a full-round action) when several foes are near, or demoralize and use Hurtful's swift attack. Round 2+: full attack shaken foes, which are flat-footed to you with Shatter Defenses. From 9th, every Power Attack hit is a free demoralize.",
+   "tags": [
+    "melee",
+    "fear",
+    "debuffer"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 17 (15 + 2), Dex 12, Con 14, Int 8, Wis 10, Cha 17. Increases to Cha and Str. Max ranks in Intimidate."
+    },
+    {
+     "what": "Archetype",
+     "text": "None. The Fearmonger heals you when foes fail fear saves but loses touch of corruption; Ask Your GM how its cruelties land."
+    },
+    {
+     "what": "Boon",
+     "text": "Weapon."
+    },
+    {
+     "what": "Cruelties",
+     "text": "Shaken, staggered, frightened, stunned."
+    },
+    {
+     "what": "Feats",
+     "text": "The fear column of the feat plans: Power Attack, Weapon Focus, Dazzling Display, Hurtful, Shatter Defenses, Cornugon Smash, Improved Critical, Critical Focus, Staggering Critical."
+    },
+    {
+     "what": "Spells",
+     "text": "Doom, Mortal Terror, Litany of Admonition, Fear, Cruel Jaunt."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Weapon Focus (greatsword) (human)"
+    },
+    {
+     "lvl": 3,
+     "text": "Dazzling Display; aura of cowardice; cruelty: shaken"
+    },
+    {
+     "lvl": 4,
+     "text": "Doom"
+    },
+    {
+     "lvl": 5,
+     "text": "Hurtful"
+    },
+    {
+     "lvl": 6,
+     "text": "Cruelty: staggered"
+    },
+    {
+     "lvl": 7,
+     "text": "Shatter Defenses; Mortal Terror"
+    },
+    {
+     "lvl": 9,
+     "text": "Cornugon Smash; cruelty: frightened"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (greatsword)"
+    },
+    {
+     "lvl": 12,
+     "text": "Cruelty: stunned"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; Fear"
+    },
+    {
+     "lvl": 15,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 17,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "Intimidate, saves and DCs"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "damage"
+    },
+    {
+     "item": "+1 greatsword",
+     "why": "the boon adds the rest"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "Mindless foes ignore Intimidate; aura of cowardice still works on their fear saves.",
+    "Dazzling Display costs a full round."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free); Hurtful and Cornugon Smash name it, so agree that they work with Risky Strike.",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 25,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "name": "The Channel Smiter",
+   "rating": 4,
+   "pitch": "Channel negative energy harms the living, and Channel Smite pours it into a weapon hit as a swift action. Lingering Smite makes it hurt again the next round. A good use of the touch pool when cruelties won't land.",
+   "online": "4th (channel); strong at 5th (Channel Smite and Lingering Smite at 7th).",
+   "round": "Round 1: smite good or a litany, then attack; declare Channel Smite (a swift action, two touch uses) before a hit you need. Round 2+: full attack. Selective Channeling lets you channel in a crowd without hurting allies.",
+   "tags": [
+    "melee",
+    "striker",
+    "channel"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 12, Con 14, Int 8, Wis 10, Cha 16. Increases to Str and Cha."
+    },
+    {
+     "what": "Boon",
+     "text": "Weapon."
+    },
+    {
+     "what": "Cruelties",
+     "text": "Sickened, staggered, nauseated, stunned."
+    },
+    {
+     "what": "Feats",
+     "text": "The channel column of the feat plans: Power Attack, Furious Focus, Extra Lay On Hands, Channel Smite, Lingering Smite, Selective Channeling, Dazing Assault."
+    },
+    {
+     "what": "Spells",
+     "text": "Litany of Weakness, Eagle's Splendor, Black Sword of War, Litany of Vengeance."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Furious Focus (human)"
+    },
+    {
+     "lvl": 3,
+     "text": "Extra Lay On Hands"
+    },
+    {
+     "lvl": 4,
+     "text": "Channel negative energy (2d6)"
+    },
+    {
+     "lvl": 5,
+     "text": "Channel Smite"
+    },
+    {
+     "lvl": 7,
+     "text": "Lingering Smite; Eagle's Splendor"
+    },
+    {
+     "lvl": 9,
+     "text": "Selective Channeling"
+    },
+    {
+     "lvl": 11,
+     "text": "Extra Lay On Hands"
+    },
+    {
+     "lvl": 13,
+     "text": "Iron Will; Litany of Vengeance"
+    },
+    {
+     "lvl": 15,
+     "text": "Dazing Assault"
+    },
+    {
+     "lvl": 17,
+     "text": "Weapon Focus (greatsword)"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "more touches, so more channels"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "damage"
+    },
+    {
+     "item": "Choker of the Rough Beast",
+     "why": "bigger touch dice (Hidden World-Eater only)"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Each Channel Smite costs two touches, so the pool runs dry in long days.",
+    "Channel damage allows a save for half (official)."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free). Channel feats are unchanged.",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 26,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "name": "The Dread Vanguard",
+   "rating": 5,
+   "pitch": "The Dread Vanguard gives up spells for beacon of evil: a 30-ft. aura that gives you and your allies a morale bonus on attack, damage and AC, fast healing from 8th, and evil-aligned weapons from 16th. The rare antipaladin who makes a whole party better, and heals it.",
+   "online": "4th (beacon of evil); strong at 8th (fast healing 3 and ranged touches) and 12th (+2, and one other aura widened to 30 ft.).",
+   "round": "Round 1: beacon of evil (a standard action, one touch use, lasts a minute). Round 2+: full attack; from 8th, touch of corruption reaches any foe in the aura with a ranged touch.",
+   "tags": [
+    "melee",
+    "support",
+    "no spells"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 12, Con 14, Int 8, Wis 10, Cha 16. Increases to Str and Cha."
+    },
+    {
+     "what": "Archetype",
+     "text": "Dread Vanguard: no spells or spell trigger items."
+    },
+    {
+     "what": "Boon",
+     "text": "Weapon."
+    },
+    {
+     "what": "Cruelties",
+     "text": "Sickened, staggered, nauseated, stunned."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Furious Focus, Extra Lay On Hands, Weapon Focus, Improved Critical, Critical Focus, Staggering Critical, Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Furious Focus (human)"
+    },
+    {
+     "lvl": 3,
+     "text": "Extra Lay On Hands"
+    },
+    {
+     "lvl": 4,
+     "text": "Beacon of evil"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Focus (greatsword)"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Lay On Hands"
+    },
+    {
+     "lvl": 8,
+     "text": "Fast healing 3 in the aura"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (greatsword)"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 12,
+     "text": "Beacon +2; widen aura of despair to 30 ft."
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 14,
+     "text": "Dark emissary"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 16,
+     "text": "Fast healing 5"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 19,
+     "text": "Blinding Critical"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "more touch uses for the aura"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "damage"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Dastard armor",
+     "why": "AC against your smite target"
+    }
+   ],
+   "weak_points": [
+    "No spells, so no litanies or Unholy Sword.",
+    "The aura costs a touch use each fight."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free).",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 27,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "name": "The Knight of the Sepulcher",
+   "rating": 4,
+   "pitch": "Sword and shield, and a body that is slowly becoming undead: fortification against critical hits from 5th, immunity to poison at 8th and energy drain at 10th, and a long list of immunities at 15th. You become undead at 20th. A tank that shrugs off what kills other warriors.",
+   "online": "5th (touch of the crypt); strong at 10th (50% fortification) and 15th (crypt lord).",
+   "round": "Round 1: smite good or a litany, then attack from behind the shield. Touch of corruption with a cruelty on the foe that threatens your allies most.",
+   "tags": [
+    "defender",
+    "tank"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 12, Con 14, Int 8, Wis 10, Cha 16."
+    },
+    {
+     "what": "Archetype",
+     "text": "Knight of the Sepulcher: no fiendish boon, fewer auras; healed by negative energy."
+    },
+    {
+     "what": "Cruelties",
+     "text": "Sickened, staggered, nauseated, stunned (the 15th-level cruelty is replaced)."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Shield Focus, Toughness, Combat Reflexes, Weapon Focus, Improved Critical, Critical Focus, Staggering Critical, Iron Will."
+    },
+    {
+     "what": "Spells",
+     "text": "Litany of Defense, Vestment of the Champion, Defile Armor, Litany of Vengeance."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Shield Focus (human)"
+    },
+    {
+     "lvl": 3,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 5,
+     "text": "Combat Reflexes; touch of the crypt"
+    },
+    {
+     "lvl": 7,
+     "text": "Weapon Focus (longsword); Litany of Defense"
+    },
+    {
+     "lvl": 8,
+     "text": "Immune to poison"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (longsword)"
+    },
+    {
+     "lvl": 10,
+     "text": "Immune to energy drain; 50% fortification"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; crypt lord"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Iron Will; DR 5/bludgeoning and good"
+    },
+    {
+     "lvl": 19,
+     "text": "Extra Lay On Hands"
+    },
+    {
+     "lvl": 20,
+     "text": "Undying champion"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 longsword, then more",
+     "why": "no boon, so buy the weapon"
+    },
+    {
+     "item": "+1 heavy shield",
+     "why": "AC"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "saves"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    }
+   ],
+   "weak_points": [
+    "Positive energy hurts you from 5th: cure spells and channels harm you. Agree how you heal (Ask Your GM).",
+    "No fiendish boon: you pay for every weapon bonus."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free). Shield Focus also guards against ranged weapons.",
+   "ask_your_gm": [
+    10,
+    11
+   ],
+   "page": 28,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "name": "The Iron Tyrant",
+   "rating": 3,
+   "pitch": "Blackened full plate, a spiked gauntlet and a heavy shield. The Iron Tyrant hits with gauntlet damage that grows like a warpriest's sacred weapon, gets an armor or shield combat feat every three levels, and bonds their armor instead of a weapon.",
+   "online": "2nd (iron fist); strong at 5th (the armor bond) and 9th (three bonus shield feats).",
+   "round": "Round 1: smite good or a litany, then attack with the gauntlet and bash with the shield. Your armor bond adds fortification or spell resistance as the fight needs.",
+   "tags": [
+    "defender",
+    "tank",
+    "unarmed"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 15, Int 8, Wis 10, Cha 15. Dex 13 for Missile Shield."
+    },
+    {
+     "what": "Archetype",
+     "text": "Iron Tyrant: no touch of corruption, cruelties or channel."
+    },
+    {
+     "what": "Boon",
+     "text": "Armor: Dastard, Fortification, invulnerability, spell resistance or Unrighteous (+4)."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Combat Reflexes, Weapon Focus, Toughness, Improved Critical, Critical Focus; bonus: Shield Focus, Improved Shield Bash, Fortified Armor Training, Saving Shield, Missile Shield, Shield Wall."
+    },
+    {
+     "what": "Spells",
+     "text": "Litany of Defense, Vestment of the Champion, Defile Armor, Resounding Blow."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Combat Reflexes (human)"
+    },
+    {
+     "lvl": 2,
+     "text": "Improved Unarmed Strike (archetype)"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (spiked gauntlet); bonus feat: Shield Focus"
+    },
+    {
+     "lvl": 4,
+     "text": "Unstoppable"
+    },
+    {
+     "lvl": 5,
+     "text": "Toughness; armor bond"
+    },
+    {
+     "lvl": 6,
+     "text": "Bonus feat: Improved Shield Bash"
+    },
+    {
+     "lvl": 7,
+     "text": "Iron Will; Litany of Defense"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (spiked gauntlet); bonus feat: Fortified Armor Training"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 12,
+     "text": "Bonus feat: Saving Shield"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Iron Will; bonus feat: Missile Shield"
+    },
+    {
+     "lvl": 17,
+     "text": "Dazing Assault"
+    },
+    {
+     "lvl": 18,
+     "text": "Bonus feat: Shield Wall"
+    },
+    {
+     "lvl": 19,
+     "text": "Blinding Critical"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 spiked gauntlet",
+     "why": "damage on top of iron fist"
+    },
+    {
+     "item": "+1 heavy shield",
+     "why": "AC"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "damage"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "saves and smite"
+    }
+   ],
+   "weak_points": [
+    "No touch of corruption or cruelties: you lose the class's debuffs.",
+    "Gauntlet damage tops out below a greatsword's with Power Attack."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free). Shield Focus also guards against ranged weapons, and Iron Guard (Shield Focus, BAB +6) gives evasion in heavy armor with a heavy shield. Improved Unarmed Strike merges into Unarmed Combatant: agree what the archetype grants.",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 29,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "name": "The Seal-Breaker Rider",
+   "rating": 3,
+   "pitch": "A Seal-Breaker raises a corpse as an undead mount at full level, then charges with a lance. Mindless undead leave you alone, undead allies near you save better, and from 11th a foe slain near you rises as a mohrg to fight for you.",
+   "online": "5th (corpse mount and Spirited Charge); strong at 11th (aura of rebirth).",
+   "round": "Round 1: smite good if you can, then charge on your mount with the lance. Ride-By Attack lets you ride out of reach. Round 2+: charge again; when a foe drops near you, spend two smites to raise it as a mohrg.",
+   "tags": [
+    "melee",
+    "mount",
+    "undead"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 12, Con 14, Int 8, Wis 10, Cha 16."
+    },
+    {
+     "what": "Archetype",
+     "text": "Seal-Breaker: serves the Hidden Tyrant King."
+    },
+    {
+     "what": "Boon",
+     "text": "Corpse mount: a Large corpse raised as an undead quadruped (heavy horse statistics), at your level as a druid's companion."
+    },
+    {
+     "what": "Feats",
+     "text": "Mounted Combat, Power Attack, Ride-By Attack, Spirited Charge, Weapon Focus, Improved Critical, Critical Focus, Command Undead."
+    },
+    {
+     "what": "Spells",
+     "text": "Desecrate, Animate Dead, Litany of Admonition, Litany of Vengeance."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Mounted Combat, Power Attack (human); Ride 1 rank"
+    },
+    {
+     "lvl": 3,
+     "text": "Ride-By Attack"
+    },
+    {
+     "lvl": 5,
+     "text": "Spirited Charge; corpse mount"
+    },
+    {
+     "lvl": 7,
+     "text": "Weapon Focus (lance); Desecrate"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (lance)"
+    },
+    {
+     "lvl": 10,
+     "text": "Animate Dead"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; aura of rebirth"
+    },
+    {
+     "lvl": 13,
+     "text": "Command Undead"
+    },
+    {
+     "lvl": 15,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 17,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 lance",
+     "why": "charges"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "damage"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "saves and smite"
+    }
+   ],
+   "weak_points": [
+    "You need a Large corpse to raise the mount.",
+    "A MathFinder World faith with a narrow code."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free). Mounted feats are unchanged.",
+   "ask_your_gm": [
+    10,
+    8
+   ],
+   "page": 30,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "name": "The Insinuator",
+   "rating": 4,
+   "pitch": "An evil champion who isn't chaotic. The Insinuator invokes an outsider each day, smites anyone not of its alignment, heals themself with selfish healing, and trades spells for a bonus combat feat every three levels from 4th.",
+   "online": "1st (smite impudence); strong at 4th (bonus feats) and 10th (Great Cleave).",
+   "round": "Round 1: smite impudence (gaining temporary hit points), then attack. Round 2+: full attack, or Cleave through crowds. Selfish healing as needed.",
+   "tags": [
+    "melee",
+    "striker",
+    "any evil"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 12, Con 14, Int 8, Wis 10, Cha 15. Increases to Str."
+    },
+    {
+     "what": "Archetype",
+     "text": "Insinuator: any evil; no spells, cruelties or touch of corruption."
+    },
+    {
+     "what": "Boon",
+     "text": "Ambitious bond: a weapon whose first property matches the outsider you invoke."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Furious Focus, Weapon Focus, Extra Lay On Hands, Improved Critical, Critical Focus; bonus: Improved Initiative, Cleave, Great Cleave, Vital Strike, Improved Vital Strike, Greater Vital Strike."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Furious Focus (human)"
+    },
+    {
+     "lvl": 2,
+     "text": "Selfish healing"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (greatsword); greed"
+    },
+    {
+     "lvl": 4,
+     "text": "Bonus feat: Improved Initiative"
+    },
+    {
+     "lvl": 5,
+     "text": "Extra Lay On Hands; ambitious bond"
+    },
+    {
+     "lvl": 7,
+     "text": "Iron Will; bonus feat: Cleave"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (greatsword)"
+    },
+    {
+     "lvl": 10,
+     "text": "Bonus feat: Great Cleave"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical; bonus feat: Vital Strike"
+    },
+    {
+     "lvl": 15,
+     "text": "Dazing Assault"
+    },
+    {
+     "lvl": 16,
+     "text": "Bonus feat: Improved Vital Strike"
+    },
+    {
+     "lvl": 17,
+     "text": "Blinding Critical"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will; bonus feat: Greater Vital Strike"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 greatsword",
+     "why": "the bond adds the rest"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "damage"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "saves"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Smite impudence adds only half your level to damage.",
+    "Each outsider brings its own code to follow that day."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free); Furious Focus, Great Cleave and Dazing Assault name it. Cleave needs only Str 13 and BAB +1.",
+   "ask_your_gm": [
+    10,
+    4
+   ],
+   "page": 31,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "name": "The Fiend-Caller",
+   "rating": 3,
+   "pitch": "Take the fiendish servant: a permanent summoned chaotic evil creature or fiendish animal that grows from summon monster III to IX. Add summon monster spells and you bring a small warband of fiends to every fight.",
+   "online": "5th (the servant); strong at 11th (advanced servant) and 17th (summon monster IX).",
+   "round": "Before the fight: the servant is already with you. Round 1: smite good, servant attacks or flanks. Round 2+: full attack beside it; cast a summon monster spell when you need more bodies.",
+   "tags": [
+    "melee",
+    "summoner"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 12, Con 14, Int 8, Wis 10, Cha 16."
+    },
+    {
+     "what": "Boon",
+     "text": "Servant: a chaotic evil creature or fiendish animal (Ask Your GM)."
+    },
+    {
+     "what": "Cruelties",
+     "text": "Sickened, staggered, nauseated, stunned."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Improved Initiative, Spell Focus, Augment Summoning, Weapon Focus, Improved Critical, Critical Focus."
+    },
+    {
+     "what": "Spells",
+     "text": "Summon Monster I, Summon Monster II, Summon Monster III, Summon Monster IV."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Improved Initiative (human)"
+    },
+    {
+     "lvl": 3,
+     "text": "Spell Focus (conjuration)"
+    },
+    {
+     "lvl": 5,
+     "text": "Augment Summoning; fiendish servant"
+    },
+    {
+     "lvl": 7,
+     "text": "Weapon Focus (greatsword)"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (greatsword)"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; advanced servant"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; servant spell resistance"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Iron Will; summon monster IX servant"
+    },
+    {
+     "lvl": 19,
+     "text": "Toughness"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "saves"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "damage"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "+1 greatsword, then more",
+     "why": "no weapon boon"
+    }
+   ],
+   "weak_points": [
+    "No weapon boon: you pay for your weapon.",
+    "Which creatures you may pick is a GM call."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free). Augment Summoning is unchanged.",
+   "ask_your_gm": [
+    10,
+    6
+   ],
+   "page": 32,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "name": "The Blighted Myrmidon",
+   "rating": 3,
+   "pitch": "For a wilderness campaign. The Blighted Myrmidon smites any animal, plant or vermin whatever its alignment, with the big first-hit bonus against elementals, fey and druids, rangers, hunters and shifters. Aura of decay at 11th hurts every living foe near you.",
+   "online": "1st (smite nature); strong at 11th (aura of decay).",
+   "round": "Round 1: smite nature on the beast, plant or nature caster in front of you, then attack. From 11th, spend two smites for aura of decay against a crowd.",
+   "tags": [
+    "melee",
+    "wilderness"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 12, Con 14, Int 8, Wis 10, Cha 15."
+    },
+    {
+     "what": "Archetype",
+     "text": "Blighted Myrmidon: smite nature instead of smite good; no 15th-level cruelty."
+    },
+    {
+     "what": "Boon",
+     "text": "Weapon, or a summon nature's ally servant."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Furious Focus, Weapon Focus, Extra Lay On Hands, Improved Critical, Critical Focus, Staggering Critical, Dazing Assault, Blinding Critical."
+    },
+    {
+     "what": "Spells",
+     "text": "Litany of Sloth, Bull's Strength, Litany of Admonition, Litany of Vengeance."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Furious Focus (human)"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (greatsword); cruelty: sickened"
+    },
+    {
+     "lvl": 5,
+     "text": "Extra Lay On Hands; fiendish weapon"
+    },
+    {
+     "lvl": 6,
+     "text": "Cruelty: staggered"
+    },
+    {
+     "lvl": 7,
+     "text": "Iron Will; Bull's Strength"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (greatsword); cruelty: nauseated"
+    },
+    {
+     "lvl": 10,
+     "text": "Feed on decay"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; aura of decay"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 15,
+     "text": "Dazing Assault; enervating touch"
+    },
+    {
+     "lvl": 17,
+     "text": "Blinding Critical"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 greatsword",
+     "why": "the boon adds the rest"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "damage"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "saves and smite"
+    }
+   ],
+   "weak_points": [
+    "Smite nature is useless in a city or a dungeon of humanoids.",
+    "Loses aura of vengeance."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free).",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 33,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "name": "The Reaping Hand",
+   "rating": 4,
+   "pitch": "A glaive and Combat Reflexes: you threaten every square 10 ft. away, so foes that close on you or on the party's casters provoke as they come. Step Up and Following Step keep a foe from slipping out of reach, Lunge strikes 15 ft. away, and Stand Still stops a charger in its tracks. Smite good and the fiendish weapon make each of those free attacks hurt.",
+   "online": "1st (Power Attack and Combat Reflexes); strong at 5th (fiendish weapon), 11th (Lunge) and 13th (Stand Still).",
+   "round": "Before the fight: Bull's Strength from 7th and call the fiendish weapon. Round 1: smite good if the foe is good, step to stand between the foes and your casters, then attack at reach. Round 2+: full attack from 10 ft.; every foe that walks up to you or past you provokes.",
+   "tags": [
+    "melee",
+    "reach",
+    "control"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (a bonus feat) or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 14, Int 8, Wis 12, Cha 15. Increases to Str. Dex 13 for Following Step."
+    },
+    {
+     "what": "Weapon",
+     "text": "A glaive (reach, two-handed)."
+    },
+    {
+     "what": "Boon",
+     "text": "Weapon: Vicious at 5th, Unholy against good foes."
+    },
+    {
+     "what": "Cruelties",
+     "text": "Sickened, staggered, nauseated, stunned, then shaken and frightened."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Combat Reflexes, Furious Focus, Weapon Focus, Step Up, Following Step, Lunge, Stand Still, Improved Critical, Critical Focus, Staggering Critical."
+    },
+    {
+     "what": "Spells",
+     "text": "Litany of Sloth, Bull's Strength, Litany of Entanglement, Litany of Admonition, Litany of Vengeance, Unholy Sword."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Combat Reflexes (human)"
+    },
+    {
+     "lvl": 2,
+     "text": "Touch of corruption; unholy resilience"
+    },
+    {
+     "lvl": 3,
+     "text": "Furious Focus; aura of cowardice; cruelty: sickened"
+    },
+    {
+     "lvl": 4,
+     "text": "Channel negative energy; Litany of Sloth"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Focus (glaive); fiendish weapon"
+    },
+    {
+     "lvl": 6,
+     "text": "Cruelty: staggered"
+    },
+    {
+     "lvl": 7,
+     "text": "Step Up; Bull's Strength"
+    },
+    {
+     "lvl": 8,
+     "text": "Aura of despair; Litany of Entanglement"
+    },
+    {
+     "lvl": 9,
+     "text": "Following Step; cruelty: nauseated"
+    },
+    {
+     "lvl": 10,
+     "text": "Litany of Admonition"
+    },
+    {
+     "lvl": 11,
+     "text": "Lunge; aura of vengeance"
+    },
+    {
+     "lvl": 12,
+     "text": "Cruelty: stunned"
+    },
+    {
+     "lvl": 13,
+     "text": "Stand Still; Litany of Vengeance"
+    },
+    {
+     "lvl": 14,
+     "text": "Aura of sin"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Critical (glaive); cruelty: shaken"
+    },
+    {
+     "lvl": 16,
+     "text": "Smite good 6/day; Unholy Sword"
+    },
+    {
+     "lvl": 17,
+     "text": "Critical Focus; aura of depravity"
+    },
+    {
+     "lvl": 18,
+     "text": "Cruelty: frightened"
+    },
+    {
+     "lvl": 19,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 20,
+     "text": "Tip of the Spear"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 glaive, then more enhancement",
+     "why": "the boon adds vicious or unholy"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "smite, saves and cruelty DCs"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC, which suffers when you Lunge"
+    }
+   ],
+   "weak_points": [
+    "Dex 13 gives only one extra attack of opportunity a round until a belt or increase raises it.",
+    "A foe adjacent to you is out of the glaive's reach: carry a backup weapon, or step back first.",
+    "Lunge costs –2 AC until your next turn."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free); Furious Focus names it, so agree that it works with Risky Strike. Weapon Focus and Improved Critical cover a whole weapon group.",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 34,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "name": "The Smiling Tyrant (Tyrant)",
+   "rating": 3,
+   "pitch": "The Tyrant is lawful evil and may work beside good allies, so long as it secretly serves its own ends. It trades Ride for Diplomacy as a class skill: with a high Charisma and Persuasive you are the party's face, and in a fight a longsword, a heavy shield, smite good and cruelties make you a solid front-liner. A fiendish servant must be a fiendish animal or a lawful evil creature.",
+   "online": "1st (Diplomacy and Intimidate at full ranks); strong at 5th (fiendish weapon) and 8th (aura of despair).",
+   "round": "Out of combat: Diplomacy to gather information and to make deals, Intimidate when they fail. Round 1: smite good or Litany of Eloquence, then attack from behind the shield. Round 2+: full attack; touch of corruption with a cruelty on the foe that matters most.",
+   "tags": [
+    "melee",
+    "face",
+    "lawful evil"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 17 (15 + 2), Dex 13, Con 14, Int 10, Wis 10, Cha 16. Increases to Cha and Str. Max ranks in Diplomacy and Intimidate."
+    },
+    {
+     "what": "Archetype",
+     "text": "Tyrant: lawful evil, a tyrant's code, Diplomacy in place of Ride."
+    },
+    {
+     "what": "Weapon",
+     "text": "A longsword and a heavy shield."
+    },
+    {
+     "what": "Boon",
+     "text": "Weapon (the official FAQ: axiomatic in place of anarchic)."
+    },
+    {
+     "what": "Cruelties",
+     "text": "Shaken, staggered, frightened, stunned."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Persuasive, Shield Focus, Weapon Focus, Iron Will, Skill Focus, Improved Critical, Critical Focus, Staggering Critical, Improved Iron Will, Extra Lay On Hands (two more touches of corruption)."
+    },
+    {
+     "what": "Spells",
+     "text": "Command, Litany of Eloquence, Litany of Escape, Litany of Madness."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Persuasive (human)"
+    },
+    {
+     "lvl": 2,
+     "text": "Touch of corruption; unholy resilience"
+    },
+    {
+     "lvl": 3,
+     "text": "Shield Focus; aura of cowardice; cruelty: shaken"
+    },
+    {
+     "lvl": 4,
+     "text": "Channel negative energy; Command"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Focus (longsword); fiendish weapon"
+    },
+    {
+     "lvl": 6,
+     "text": "Cruelty: staggered"
+    },
+    {
+     "lvl": 7,
+     "text": "Iron Will; Litany of Eloquence"
+    },
+    {
+     "lvl": 8,
+     "text": "Aura of despair"
+    },
+    {
+     "lvl": 9,
+     "text": "Skill Focus (Diplomacy); cruelty: frightened"
+    },
+    {
+     "lvl": 10,
+     "text": "Litany of Escape"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (longsword); aura of vengeance"
+    },
+    {
+     "lvl": 12,
+     "text": "Cruelty: stunned"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; Litany of Madness"
+    },
+    {
+     "lvl": 14,
+     "text": "Aura of sin"
+    },
+    {
+     "lvl": 15,
+     "text": "Staggering Critical; cruelty: sickened"
+    },
+    {
+     "lvl": 16,
+     "text": "Smite good 6/day"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Iron Will; aura of depravity"
+    },
+    {
+     "lvl": 18,
+     "text": "Cruelty: nauseated"
+    },
+    {
+     "lvl": 19,
+     "text": "Extra Lay On Hands"
+    },
+    {
+     "lvl": 20,
+     "text": "Unholy champion"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "Diplomacy, smite, saves and DCs"
+    },
+    {
+     "item": "+1 longsword",
+     "why": "the boon adds the rest"
+    },
+    {
+     "item": "+1 heavy shield",
+     "why": "AC"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "damage"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "The code is strict in its own way: an altruistic good act costs your powers. Agree with your GM what counts.",
+    "A shield and Charisma feats mean less damage than the two-handed reaver."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free). Shield Focus also gives +4 AC against ranged weapons. Weapon Focus and Improved Critical cover a whole weapon group.",
+   "ask_your_gm": [
+    4,
+    10
+   ],
+   "page": 35,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "name": "The Black Arrow",
+   "rating": 3,
+   "pitch": "A composite longbow and smite good. Smite works on every arrow you loose at its target, and the fiendish weapon boon goes on the bow, so a good foe takes your Charisma to hit and your level to damage on each of three or four arrows a round. Litanies are swift actions, so they fit around a full attack. Close in only to land touch of corruption and its cruelty.",
+   "online": "3rd (Rapid Shot); strong at 5th (fiendish weapon), 7th (Manyshot) and 9th (Clustered Shots).",
+   "round": "Round 1: smite good on the good foe, or a swift Litany of Weakness, then a full attack with Rapid Shot. Round 2+: full attacks; from 9th, Clustered Shots totals the damage against damage reduction.",
+   "tags": [
+    "archer",
+    "striker"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (a bonus feat)."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 14, Dex 18 (16 + 2), Con 14, Int 8, Wis 10, Cha 15. Increases to Dex (19 at 4th for Improved Precise Shot)."
+    },
+    {
+     "what": "Weapon",
+     "text": "A composite longbow at your Strength; a longsword for foes in your face."
+    },
+    {
+     "what": "Boon",
+     "text": "Weapon, on the bow: Unholy, Flaming or Flaming Burst, and Speed from 11th (Vicious is melee only)."
+    },
+    {
+     "what": "Cruelties",
+     "text": "Sickened, staggered, nauseated, stunned."
+    },
+    {
+     "what": "Feats",
+     "text": "Point-Blank Shot, Precise Shot, Rapid Shot, Deadly Aim, Weapon Focus, Manyshot, Clustered Shots, Improved Critical, Improved Precise Shot, Critical Focus, Iron Will."
+    },
+    {
+     "what": "Spells",
+     "text": "Litany of Weakness, Litany of Defense, Litany of Sight, Litany of Vengeance."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Point-Blank Shot, Precise Shot (human)"
+    },
+    {
+     "lvl": 2,
+     "text": "Touch of corruption; unholy resilience"
+    },
+    {
+     "lvl": 3,
+     "text": "Rapid Shot; aura of cowardice; cruelty: sickened"
+    },
+    {
+     "lvl": 4,
+     "text": "Channel negative energy; Litany of Weakness"
+    },
+    {
+     "lvl": 5,
+     "text": "Deadly Aim; fiendish weapon"
+    },
+    {
+     "lvl": 6,
+     "text": "Cruelty: staggered"
+    },
+    {
+     "lvl": 7,
+     "text": "Manyshot; Litany of Defense"
+    },
+    {
+     "lvl": 8,
+     "text": "Aura of despair"
+    },
+    {
+     "lvl": 9,
+     "text": "Clustered Shots; cruelty: nauseated"
+    },
+    {
+     "lvl": 10,
+     "text": "Litany of Sight"
+    },
+    {
+     "lvl": 11,
+     "text": "Weapon Focus (longbow); aura of vengeance"
+    },
+    {
+     "lvl": 12,
+     "text": "Cruelty: stunned"
+    },
+    {
+     "lvl": 13,
+     "text": "Improved Precise Shot; Litany of Vengeance"
+    },
+    {
+     "lvl": 14,
+     "text": "Aura of sin"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Critical (longbow); cruelty: shaken"
+    },
+    {
+     "lvl": 16,
+     "text": "Smite good 6/day"
+    },
+    {
+     "lvl": 17,
+     "text": "Critical Focus; aura of depravity"
+    },
+    {
+     "lvl": 18,
+     "text": "Cruelty: frightened"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Unholy champion"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 composite longbow, then more",
+     "why": "the boon adds unholy, flaming or speed"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "smite, saves and DCs"
+    },
+    {
+     "item": "Mithral chain shirt or breastplate",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Touch of corruption and its cruelties need you to touch the foe: you give up your best debuff from range.",
+    "Auras reach only 10 ft., so at range they help less.",
+    "Few feats to spare: you feel the lack of a fighter's bonus feats."
+   ],
+   "eitr": "Deadly Aim is removed (Risky Strike covers ranged attacks), and Point-Blank Shot needs Precise Shot: take Precise Shot at 1st, then Point-Blank Shot, and use the freed feat on Weapon Focus at 5th.",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 36,
+   "classes": [
+    [
+     "Antipaladin",
+     20
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Hit points",
+   "text": "RAW hit points are rolled. The samples show the average rounded down (RAW) and the Gambit HOUSE RULE value (average rounded up after 1st). Confirm which your table uses.",
+   "entries": [],
+   "page": 42
+  },
+  {
+   "n": 2,
+   "title": "Crafting time and discounts",
+   "text": "The level-12 standard ignores crafting time. In a normal campaign crafting takes 1 day per 1,000 gp of price; agree how much downtime you get and whether crafted items cost half price.",
+   "entries": [],
+   "page": 42
+  },
+  {
+   "n": 3,
+   "title": "An evil character in the party",
+   "text": "An antipaladin must be chaotic evil (lawful evil for the tyrant, any evil for the insinuator) and avoids good companions. Many tables don't allow evil player characters, or need a reason the party works together. Agree it before you build one.",
+   "entries": [],
+   "page": 42
+  },
+  {
+   "n": 4,
+   "title": "The code of conduct",
+   "text": "An altruistic good act or a breach of the code costs every class feature except proficiencies. How strictly it is read varies by table.",
+   "entries": [
+    "The Insinuator",
+    "The Smiling Tyrant (Tyrant)"
+   ],
+   "page": 42
+  },
+  {
+   "n": 5,
+   "title": "Patron, favored weapon and fiendish servants",
+   "text": "The reference files do not give deity favored weapons, alignments or portfolios, yet several archetypes, feats and prestige classes need a particular patron. Agree yours with your GM.",
+   "entries": [
+    "Channel Viciousness",
+    "Angelbane Strike",
+    "Fiendish Obedience",
+    "Demoniac",
+    "Sentinel"
+   ],
+   "page": 42
+  },
+  {
+   "n": 6,
+   "title": "The fiendish servant",
+   "text": "The servant is a chaotic evil creature or fiendish animal from summon monster III (rising to IX) that lasts until it dies. Settle which creatures are allowed at 5th level.",
+   "entries": [
+    "Augment Summoning",
+    "The Fiend-Caller"
+   ],
+   "page": 42
+  },
+  {
+   "n": 7,
+   "title": "Uncommon races",
+   "text": "Races from bestiaries, regional books or campaign guides need your GM's approval at many tables.",
+   "entries": [],
+   "page": 42
+  },
+  {
+   "n": 8,
+   "title": "Regional and faith-bound options",
+   "text": "The rough rampager (Hidden World-Eater), seal-breaker (the Hidden Tyrant King) and some prestige classes are tied to MathFinder World faiths and orders.",
+   "entries": [
+    "Seal-Breaker",
+    "Rough Rampager",
+    "Hidden Order Knight",
+    "Agent of the Grave",
+    "The Seal-Breaker Rider"
+   ],
+   "page": 42
+  },
+  {
+   "n": 9,
+   "title": "Leadership",
+   "text": "Leadership (from The Boss capstone) is banned or limited at many tables, and an antipaladin may only accept chaotic evil followers.",
+   "entries": [
+    "The Boss"
+   ],
+   "page": 42
+  },
+  {
+   "n": 10,
+   "title": "Feats under The Elephant in the Room",
+   "text": "EitR removes Power Attack, Deadly Aim, Combat Expertise and Weapon Finesse; feats that name a removed feat need a ruling.",
+   "entries": [
+    "Furious Focus",
+    "Dazing Assault",
+    "Hurtful",
+    "Cornugon Smash",
+    "Dreadful Carnage",
+    "The Two-Handed Reaver",
+    "The Terror Knight",
+    "The Channel Smiter",
+    "The Dread Vanguard",
+    "The Knight of the Sepulcher",
+    "The Iron Tyrant",
+    "The Seal-Breaker Rider",
+    "The Insinuator",
+    "The Fiend-Caller",
+    "The Blighted Myrmidon",
+    "The Reaping Hand",
+    "The Smiling Tyrant (Tyrant)",
+    "The Black Arrow"
+   ],
+   "page": 42
+  },
+  {
+   "n": 11,
+   "title": "Healing an antipaladin",
+   "text": "The antipaladin has no cure spells. Whether a knight of the sepulcher (healed by negative energy) heals themself with their own touch of corruption is not stated.",
+   "entries": [
+    "The Knight of the Sepulcher"
+   ],
+   "page": 42
+  },
+  {
+   "n": 12,
+   "title": "Unchained stamina",
+   "text": "Combat Stamina and the stamina tricks are an optional Unchained system. The Gambit uses Unchained (R0004), but confirm that stamina is part of it.",
+   "entries": [
+    "Combat Stamina"
+   ],
+   "page": 42
+  },
+  {
+   "n": 13,
+   "title": "Class feature interactions",
+   "text": "How a fearmonger delivers cruelties without touch of corruption, and whether Extra Channel (its Special line names only the paladin) works for an antipaladin, are not stated.",
+   "entries": [
+    "Fearmonger",
+    "Extra Channel"
+   ],
+   "page": 42
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 40,
+  "depends_page": 40,
+  "depends_on_eitr": {
+   "Power Attack": "Removed under The Elephant in the Room: Risky Strike gives the same trade to everyone.",
+   "Furious Focus": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Improved Critical": "Rating 4 under The Elephant in the Room: Applies to a whole weapon group.",
+   "Weapon Focus": "Rating 3 under The Elephant in the Room: Applies to a whole weapon group.",
+   "Dazing Assault": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Cleave": "Rating 3 under The Elephant in the Room: Needs only Str 13 and BAB +1.",
+   "Hurtful": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Cornugon Smash": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Dreadful Carnage": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Shield Focus": "Rating 4 under The Elephant in the Room: Also +4 AC against ranged weapons."
+  },
+  "dependent_keys": [
+   "feat:Power Attack",
+   "feat:Furious Focus",
+   "feat:Improved Critical",
+   "feat:Weapon Focus",
+   "feat:Dazing Assault",
+   "feat:Cleave",
+   "feat:Hurtful",
+   "feat:Cornugon Smash",
+   "feat:Dreadful Carnage",
+   "feat:Shield Focus"
+  ],
+  "dependent": [
+   "feat:Power Attack",
+   "feat:Furious Focus",
+   "feat:Improved Critical",
+   "feat:Weapon Focus",
+   "feat:Dazing Assault",
+   "feat:Cleave",
+   "feat:Hurtful",
+   "feat:Cornugon Smash",
+   "feat:Dreadful Carnage",
+   "feat:Shield Focus",
+   "Build path: The Two-Handed Reaver",
+   "Build path: The Terror Knight",
+   "Build path: The Channel Smiter",
+   "Build path: The Dread Vanguard",
+   "Build path: The Knight of the Sepulcher",
+   "Build path: The Iron Tyrant",
+   "Build path: The Seal-Breaker Rider",
+   "Build path: The Insinuator",
+   "Build path: The Fiend-Caller",
+   "Build path: The Blighted Myrmidon",
+   "Build path: The Reaping Hand",
+   "Build path: The Smiling Tyrant (Tyrant)",
+   "Build path: The Black Arrow"
+  ],
+  "not_dependent": [
+   "Class features and capstones",
+   "Smite good, touch of corruption and cruelties",
+   "Channel negative energy",
+   "Fiendish boon",
+   "Archetypes",
+   "Spells",
+   "Races and traits",
+   "Gear"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 40,
+  "depends_page": 40,
+  "depends_on_eitr": {
+   "Power Attack": "Removed under The Elephant in the Room: Risky Strike gives the same trade to everyone.",
+   "Furious Focus": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Improved Critical": "Rating 4 under The Elephant in the Room: Applies to a whole weapon group.",
+   "Weapon Focus": "Rating 3 under The Elephant in the Room: Applies to a whole weapon group.",
+   "Dazing Assault": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Cleave": "Rating 3 under The Elephant in the Room: Needs only Str 13 and BAB +1.",
+   "Hurtful": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Cornugon Smash": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Dreadful Carnage": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Shield Focus": "Rating 4 under The Elephant in the Room: Also +4 AC against ranged weapons."
+  },
+  "dependent_keys": [
+   "feat:Power Attack",
+   "feat:Furious Focus",
+   "feat:Improved Critical",
+   "feat:Weapon Focus",
+   "feat:Dazing Assault",
+   "feat:Cleave",
+   "feat:Hurtful",
+   "feat:Cornugon Smash",
+   "feat:Dreadful Carnage",
+   "feat:Shield Focus"
+  ],
+  "dependent": [
+   "feat:Power Attack",
+   "feat:Furious Focus",
+   "feat:Improved Critical",
+   "feat:Weapon Focus",
+   "feat:Dazing Assault",
+   "feat:Cleave",
+   "feat:Hurtful",
+   "feat:Cornugon Smash",
+   "feat:Dreadful Carnage",
+   "feat:Shield Focus",
+   "Build path: The Two-Handed Reaver",
+   "Build path: The Terror Knight",
+   "Build path: The Channel Smiter",
+   "Build path: The Dread Vanguard",
+   "Build path: The Knight of the Sepulcher",
+   "Build path: The Iron Tyrant",
+   "Build path: The Seal-Breaker Rider",
+   "Build path: The Insinuator",
+   "Build path: The Fiend-Caller",
+   "Build path: The Blighted Myrmidon",
+   "Build path: The Reaping Hand",
+   "Build path: The Smiling Tyrant (Tyrant)",
+   "Build path: The Black Arrow"
+  ],
+  "not_dependent": [
+   "Class features and capstones",
+   "Smite good, touch of corruption and cruelties",
+   "Channel negative energy",
+   "Fiendish boon",
+   "Archetypes",
+   "Spells",
+   "Races and traits",
+   "Gear"
+  ]
+ },
+ "meta": {
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/antipaladin/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "MathFinder 1e Antipaladin Guide v1.2.pdf (v1.3 gives the Black Arrow bow-legal weapon properties, lists Extra Lay On Hands in the Smiling Tyrant's feats and names Deadly Aim in the EitR ask item; v1.2 adds three Build Paths, for thirteen in all; v1.1 fixed the capstone sources, the cruelty count, the Dread Vanguard's 12th level, the kitsune favored class note, two path level tables and a 4th-level spell that needed more Charisma, added an Ask Your GM item for feature interactions, and kept each Build Path on one page)"
+ }
+}

@@ -1,0 +1,351 @@
+{
+ "guide": "MathFinder 1e Shieldmarshal Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Shieldmarshal Guide (MF1)",
+ "classes": [
+  "Shieldmarshal"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Legal Judgment": {
+   "rating": 5,
+   "note": "Swift action, until the combat ends: +1 to +3 attack (doubled to confirm crits), damage + half level, DR vs ranged, dodge AC, fast healing, evasion and uncanny dodge, ignore cover, or less miss chance.",
+   "page": 2,
+   "db": "Legal Judgment (Ex)",
+   "ref": "classes/prestige.md:7732-7810",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shieldmarshal"
+  },
+  "feature:Double Jeopardy": {
+   "rating": 4,
+   "note": "At 8th, each judgment gives two effects for one use.",
+   "page": 2,
+   "db": "Double Jeopardy (Ex)",
+   "ref": "classes/prestige.md:7732-7810",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shieldmarshal"
+  },
+  "feature:Gunmarshal": {
+   "rating": 4,
+   "note": "At 2nd, gunslinger deeds as a gunslinger of half your level, stacking with gunslinger levels; bonus to Charisma skills in Hidden Gun City with your badge.",
+   "page": 2,
+   "db": "Gunmarshal (Ex)",
+   "ref": "classes/prestige.md:7732-7810",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shieldmarshal"
+  },
+  "feature:Danger Sense": {
+   "rating": 3,
+   "note": "At 2nd, + half level on initiative, and you always act in a surprise round.",
+   "page": 2,
+   "db": "Danger Sense (Ex)",
+   "ref": "classes/prestige.md:7732-7810",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shieldmarshal"
+  },
+  "feature:Quarry": {
+   "rating": 3,
+   "note": "At 9th, a ranger's quarry on one target.",
+   "page": 2,
+   "db": "Quarry (Ex)",
+   "ref": "classes/prestige.md:7732-7810",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shieldmarshal"
+  },
+  "feature:Gunhunter": {
+   "rating": 3,
+   "note": "At 6th, move through urban crowds and difficult terrain freely, and hide in cities without cover.",
+   "page": 2,
+   "db": "Gunhunter (Ex)",
+   "ref": "classes/prestige.md:7732-7810",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shieldmarshal"
+  },
+  "feature:Eye for Detail": {
+   "rating": 2,
+   "note": "Add Int as well as Wis to Perception and Sense Motive; + half level against Disguise and Sleight of Hand.",
+   "page": 2,
+   "db": "Eye for Detail (Ex)",
+   "ref": "classes/prestige.md:7732-7810",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shieldmarshal"
+  },
+  "feature:Urban Commando": {
+   "rating": 2,
+   "note": "At 5th, urban favored terrain (+2, +4 at 10th), stacking with an existing urban bonus.",
+   "page": 2,
+   "db": "Urban Commando (Ex)",
+   "ref": "classes/prestige.md:7732-7810",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shieldmarshal"
+  },
+  "feature:High Shieldmarshal": {
+   "rating": 2,
+   "note": "At 10th, spend a judgment for discern lies or to take 20 on initiative or a Charisma skill.",
+   "page": 2,
+   "db": "High Shieldmarshal (Ex)",
+   "ref": "classes/prestige.md:7732-7810",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shieldmarshal"
+  },
+  "feature:Labyrinthine Cunning": {
+   "rating": 1,
+   "note": "At 3rd, never lost in cities, no movement penalty for poor visibility there; open doors as a swift action.",
+   "page": 2,
+   "db": "Labyrinthine Cunning (Ex)",
+   "ref": "classes/prestige.md:7732-7810",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shieldmarshal"
+  },
+  "feeder:Gunslinger": {
+   "rating": 5,
+   "note": "Grit, firearms and Gunsmithing are built in; deeds keep rising through gunmarshal; the first gun training comes at 5th, the rest stall.",
+   "page": 2,
+   "db": "Gunslinger",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Gunslinger"
+  },
+  "feeder:Fighter": {
+   "rating": 2,
+   "note": "Full BAB carries on, but two extra feats buy grit and firearms, and most skills are cross-class.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Badge and pistol",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Gunslinger",
+     10
+    ],
+    [
+     "Shieldmarshal",
+     10
+    ]
+   ],
+   "summary": "A human gunslinger 5 with a pistol who enters at 6th, takes all ten shieldmarshal levels, and finishes as a gunslinger."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Badge and pistol",
+   "rating": 4,
+   "pitch": "A human gunslinger 5 with a pistol who enters at 6th, takes all ten shieldmarshal levels, and finishes as a gunslinger.",
+   "online": "Online at 6th (legal judgment); danger sense and gunmarshal at 7th; urban commando at 10th; gunhunter at 11th; double jeopardy at 13th; quarry at 14th.",
+   "round": "Swift action: legal judgment (justice and destruction from 13th); full attack with the pistol against touch AC.",
+   "tags": [
+    "ranged",
+    "striker"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 18 (16 + 2), Con 14, Int 12, Wis 14, Cha 13."
+    },
+    {
+     "what": "Classes",
+     "text": "Gunslinger 5, Shieldmarshal 10, gunslinger 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any."
+    }
+   ],
+   "multiclass": "Gunslinger to 5, all ten shieldmarshal levels, then gunslinger.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "gunslinger 1: Point-Blank Shot, Precise Shot (human); Gunsmithing (bonus) from gunslinger."
+    },
+    {
+     "lvl": 3,
+     "text": "gunslinger 3: Quick Draw."
+    },
+    {
+     "lvl": 4,
+     "text": "gunslinger 4: Rapid Reload (pistol) (bonus) from gunslinger."
+    },
+    {
+     "lvl": 5,
+     "text": "gunslinger 5: Weapon Focus (pistol). Gun training (pistol). 5 ranks each in Diplomacy, Intimidate, Knowledge (local), Perception and Sense Motive."
+    },
+    {
+     "lvl": 6,
+     "text": "Shieldmarshal 1: eye for detail, legal judgment 1/day."
+    },
+    {
+     "lvl": 7,
+     "text": "Shieldmarshal 2: Deadly Aim. Danger sense, gunmarshal."
+    },
+    {
+     "lvl": 9,
+     "text": "Shieldmarshal 4: Rapid Shot. Legal judgment 2/day."
+    },
+    {
+     "lvl": 11,
+     "text": "Shieldmarshal 6: Improved Critical (pistol). Gunhunter."
+    },
+    {
+     "lvl": 13,
+     "text": "Shieldmarshal 8: Clustered Shots. Double jeopardy."
+    },
+    {
+     "lvl": 14,
+     "text": "Shieldmarshal 9: quarry."
+    },
+    {
+     "lvl": 15,
+     "text": "Shieldmarshal 10: Critical Focus. High shieldmarshal, legal judgment 4/day."
+    },
+    {
+     "lvl": 17,
+     "text": "gunslinger 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 18,
+     "text": "gunslinger 8: Improved Initiative (bonus) from gunslinger."
+    },
+    {
+     "lvl": 19,
+     "text": "gunslinger 9: Great Fortitude."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 pistol and alchemical cartridges",
+     "why": "Fast reloads for full attacks."
+    },
+    {
+     "item": "Belt of incredible dexterity",
+     "why": "Attack and AC."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Second gun training and nimble stall for ten levels.",
+    "Only 1 to 4 judgments a day.",
+    "Diplomacy and Sense Motive are cross-class for a gunslinger."
+   ],
+   "eitr": "Under EitR, Deadly Aim is removed (Risky Strike covers ranged attacks), so the 7th-level pick goes elsewhere; Point-Blank Shot needs Precise Shot (both are taken at 1st); Rapid Shot needs Precise Shot; Weapon Focus and Improved Critical cover the firearms group.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Gunslinger",
+     10
+    ],
+    [
+     "Shieldmarshal",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Gunmarshal deeds with gunslinger levels",
+   "text": "Gunmarshal gives deeds as a gunslinger of half your shieldmarshal level, stacking with gunslinger levels. Agree with your GM that a gunslinger 5 / shieldmarshal 6 has deeds as a gunslinger 8, as this guide reads it, and that the class grants no extra grit points.",
+   "entries": [
+    "Badge and pistol"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Badge and pistol"
+  ],
+  "not_dependent": [
+   "Skill requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Badge and pistol"
+  ],
+  "not_dependent": [
+   "Skill requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Gunslinger 5": 6,
+    "Fighter 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_shieldmarshal/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: the gunslinger bonus feat now comes at gunslinger 8, not 6)"
+ }
+}

@@ -1,0 +1,1035 @@
+[
+ {
+  "tome": "Alchemist Guide (MF1)",
+  "file": "MathFinder 1e Alchemist Guide v1.2.json",
+  "classes": [
+   "Alchemist"
+  ],
+  "five": [
+   "Extra Discovery",
+   "Point-Blank Shot",
+   "Precise Shot"
+  ],
+  "four": [
+   "Extra Bombs",
+   "Rapid Shot",
+   "Weapon Focus",
+   "Power Attack",
+   "Improved Natural Attack",
+   "Improved Initiative",
+   "Iron Will"
+  ]
+ },
+ {
+  "tome": "Antipaladin Guide (MF1)",
+  "file": "MathFinder 1e Antipaladin Guide v1.3.json",
+  "classes": [
+   "Antipaladin"
+  ],
+  "five": [
+   "Extra Lay On Hands",
+   "Power Attack"
+  ],
+  "four": [
+   "Channel Smite",
+   "Furious Focus",
+   "Improved Critical",
+   "Dazzling Display",
+   "Shatter Defenses",
+   "Hurtful",
+   "Shield Focus",
+   "Improved Initiative"
+  ]
+ },
+ {
+  "tome": "Arcanist Guide (MF1)",
+  "file": "MathFinder 1e Arcanist Guide v1.0.json",
+  "classes": [
+   "Arcanist"
+  ],
+  "five": [
+   "Expanded Preparation",
+   "Quicken Spell"
+  ],
+  "four": [
+   "Extra Arcanist Exploit",
+   "Persistent Spell",
+   "Dazing Spell",
+   "Improved Initiative",
+   "Augment Summoning",
+   "Craft Wondrous Item"
+  ]
+ },
+ {
+  "tome": "Barbarian Guide (MF1)",
+  "file": "MathFinder 1e Barbarian Guide v1.2.json",
+  "classes": [
+   "Barbarian (Unchained)",
+   "Barbarian"
+  ],
+  "five": [
+   "Extra Rage Power",
+   "Power Attack"
+  ],
+  "four": [
+   "Raging Brutality",
+   "Furious Focus",
+   "Weapon Focus",
+   "Improved Critical",
+   "Improved Initiative",
+   "Iron Will",
+   "Critical Focus",
+   "Improved Natural Attack",
+   "Mounted Combat",
+   "Spirited Charge",
+   "Boon Companion"
+  ]
+ },
+ {
+  "tome": "Bard Guide (MF1)",
+  "file": "MathFinder 1e Bard Guide v2.2.json",
+  "classes": [
+   "Bard"
+  ],
+  "five": [
+   "Lingering Performance",
+   "Discordant Voice",
+   "Spell Focus"
+  ],
+  "four": [
+   "Improved Dirge of Doom",
+   "Spellsong",
+   "Greater Spell Focus",
+   "Craft Wondrous Item",
+   "Persistent Spell",
+   "Improved Initiative",
+   "Weapon Finesse",
+   "Dervish Dance",
+   "Fencing Grace",
+   "Precise Shot"
+  ]
+ },
+ {
+  "tome": "Bloodrager Guide (MF1)",
+  "file": "MathFinder 1e Bloodrager Guide v1.1.json",
+  "classes": [
+   "Bloodrager"
+  ],
+  "five": [
+   "Blooded Arcane Strike",
+   "Arcane Strike",
+   "Power Attack"
+  ],
+  "four": [
+   "Raging Vitality",
+   "Furious Focus",
+   "Improved Critical",
+   "Improved Natural Attack",
+   "Combat Reflexes",
+   "Improved Initiative",
+   "Iron Will",
+   "Mounted Combat",
+   "Ride-By Attack",
+   "Spirited Charge"
+  ]
+ },
+ {
+  "tome": "Brawler Guide (MF1)",
+  "file": "MathFinder 1e Brawler Guide v2.2.json",
+  "classes": [
+   "Brawler"
+  ],
+  "five": [
+   "Improved Unarmed Strike",
+   "Power Attack",
+   "Jabbing Style",
+   "Jabbing Master",
+   "Pummeling Charge"
+  ],
+  "four": [
+   "Improved Initiative",
+   "Stunning Fist",
+   "Pummeling Style",
+   "Improved Trip",
+   "Greater Trip",
+   "Improved Grapple",
+   "Quick Dirty Trick",
+   "Iron Will"
+  ]
+ },
+ {
+  "tome": "Cavalier Guide (MF1)",
+  "file": "MathFinder 1e Cavalier Guide v1.4.json",
+  "classes": [
+   "Cavalier"
+  ],
+  "five": [
+   "Mounted Combat",
+   "Ride-By Attack",
+   "Spirited Charge",
+   "Practiced Tactician",
+   "Outflank",
+   "Paired Opportunists",
+   "Power Attack"
+  ],
+  "four": [
+   "Mounted Shield",
+   "Trample",
+   "Monstrous Mount",
+   "Huntmaster",
+   "Horse Master",
+   "Coordinated Charge",
+   "Pack Attack",
+   "Precise Strike",
+   "Shake It Off",
+   "Critical Focus",
+   "Weapon Focus",
+   "Weapon Finesse",
+   "Point-Blank Shot",
+   "Rapid Reload",
+   "Improved Initiative",
+   "Shield Focus"
+  ]
+ },
+ {
+  "tome": "Cleric Guide (MF1)",
+  "file": "MathFinder 1e Cleric Guide v1.3.json",
+  "classes": [
+   "Cleric"
+  ],
+  "five": [
+   "Selective Channeling",
+   "Extend Spell",
+   "Quicken Spell",
+   "Augment Summoning",
+   "Power Attack"
+  ],
+  "four": [
+   "Quick Channel",
+   "Channeled Revival",
+   "Channeled Shield Wall",
+   "Turn Undead",
+   "Command Undead",
+   "Extra Channel",
+   "Fateful Channel",
+   "Liberation Channel",
+   "Beacon of Hope",
+   "Divine Interference",
+   "Improved Initiative",
+   "Selective Spell",
+   "Superior Summoning",
+   "Sacred Summons",
+   "Undead Master",
+   "Weapon Focus",
+   "Furious Focus",
+   "Armor Proficiency, Heavy"
+  ]
+ },
+ {
+  "tome": "Druid Guide (MF1)",
+  "file": "MathFinder 1e Druid Guide v2.3.json",
+  "classes": [
+   "Druid"
+  ],
+  "five": [
+   "Natural Spell",
+   "Augment Summoning"
+  ],
+  "four": [
+   "Power Attack",
+   "Extend Spell",
+   "Improved Initiative",
+   "Quicken Spell",
+   "Superior Summoning",
+   "Craft Wondrous Item",
+   "Leadership"
+  ]
+ },
+ {
+  "tome": "Fighter Guide (MF1)",
+  "file": "MathFinder 1e Fighter Guide v2.2.json",
+  "classes": [
+   "Fighter"
+  ],
+  "five": [
+   "Weapon Focus",
+   "Weapon Specialization",
+   "Advanced Weapon Training",
+   "Power Attack",
+   "Furious Focus",
+   "Point-Blank Shot",
+   "Precise Shot",
+   "Rapid Shot",
+   "Deadly Aim",
+   "Manyshot",
+   "Combat Reflexes"
+  ],
+  "four": [
+   "Greater Weapon Focus",
+   "Greater Weapon Specialization",
+   "Advanced Armor Training",
+   "Martial Versatility",
+   "Martial Mastery",
+   "Vital Strike",
+   "Clustered Shots",
+   "Improved Precise Shot",
+   "Two-Weapon Fighting",
+   "Improved Two-Weapon Fighting",
+   "Shield Focus",
+   "Slashing Grace",
+   "Fencing Grace",
+   "Combat Expertise",
+   "Improved Trip",
+   "Greater Trip",
+   "Stand Still",
+   "Improved Critical",
+   "Mounted Combat",
+   "Ride-By Attack",
+   "Spirited Charge",
+   "Improved Initiative",
+   "Iron Will"
+  ]
+ },
+ {
+  "tome": "Gunslinger Guide (MF1)",
+  "file": "MathFinder 1e Gunslinger Guide v1.1.json",
+  "classes": [
+   "Gunslinger"
+  ],
+  "five": [
+   "Extra Grit",
+   "Impressive Grit",
+   "Rapid Reload",
+   "Point-Blank Shot",
+   "Precise Shot",
+   "Rapid Shot"
+  ],
+  "four": [
+   "Signature Deed",
+   "Deft Shootist",
+   "Deadly Aim",
+   "Clustered Shots",
+   "Quick Draw",
+   "Improved Initiative",
+   "Iron Will"
+  ]
+ },
+ {
+  "tome": "Hunter Guide (MF1)",
+  "file": "MathFinder 1e Hunter Guide v1.2.json",
+  "classes": [
+   "Hunter"
+  ],
+  "five": [
+   "Outflank",
+   "Pack Flanking",
+   "Paired Opportunists",
+   "Power Attack",
+   "Point-Blank Shot",
+   "Rapid Shot",
+   "Deadly Aim"
+  ],
+  "four": [
+   "Precise Strike",
+   "Shake It Off",
+   "Lookout",
+   "Coordinated Shot",
+   "Enfilading Fire",
+   "Seize the Moment",
+   "Furious Focus",
+   "Improved Initiative",
+   "Iron Will",
+   "Precise Shot",
+   "Manyshot",
+   "Improved Precise Shot",
+   "Natural Spell"
+  ]
+ },
+ {
+  "tome": "Inquisitor Guide (MF1)",
+  "file": "MathFinder 1e Inquisitor Guide v1.3.json",
+  "classes": [
+   "Inquisitor"
+  ],
+  "five": [
+   "Outflank",
+   "Paired Opportunists",
+   "Shake It Off",
+   "Instant Judgment",
+   "Power Attack",
+   "Point-Blank Shot",
+   "Rapid Shot"
+  ],
+  "four": [
+   "Precise Strike",
+   "Coordinated Shot",
+   "Enfilading Fire",
+   "Seize the Moment",
+   "Target of Opportunity",
+   "Lookout",
+   "Extended Bane",
+   "Judgment Surge",
+   "Shared Judgment",
+   "Spell Bane",
+   "Baneful Judgment",
+   "Improved Initiative",
+   "Furious Focus",
+   "Weapon Focus",
+   "Precise Shot",
+   "Manyshot",
+   "Deadly Aim",
+   "Quicken Spell",
+   "Iron Will"
+  ]
+ },
+ {
+  "tome": "Investigator Guide (MF1)",
+  "file": "MathFinder 1e Investigator Guide v1.1.json",
+  "classes": [
+   "Investigator"
+  ],
+  "five": [
+   "Weapon Finesse",
+   "Fencing Grace",
+   "Extra Inspiration"
+  ],
+  "four": [
+   "Weapon Focus",
+   "Improved Initiative",
+   "Improved Critical",
+   "Extra Investigator Talent",
+   "Iron Will",
+   "Skill Focus"
+  ]
+ },
+ {
+  "tome": "Kineticist Guide (MF1)",
+  "file": "MathFinder 1e Kineticist Guide v1.1.json",
+  "classes": [
+   "Kineticist"
+  ],
+  "five": [
+   "Extra Wild Talent",
+   "Precise Shot"
+  ],
+  "four": [
+   "Point-Blank Shot",
+   "Weapon Focus",
+   "Toughness",
+   "Improved Initiative",
+   "Iron Will",
+   "Combat Reflexes",
+   "Weapon Finesse"
+  ]
+ },
+ {
+  "tome": "Magus Guide (MF1)",
+  "file": "MathFinder 1e Magus Guide v1.1.json",
+  "classes": [
+   "Magus"
+  ],
+  "five": [
+   "Weapon Finesse",
+   "Dervish Dance",
+   "Power Attack",
+   "Point-Blank Shot",
+   "Precise Shot",
+   "Intensified Spell"
+  ],
+  "four": [
+   "Extra Arcana",
+   "Arcane Strike",
+   "Weapon Focus",
+   "Improved Initiative",
+   "Rapid Shot",
+   "Deadly Aim",
+   "Manyshot",
+   "Quicken Spell",
+   "Combat Casting"
+  ]
+ },
+ {
+  "tome": "Medium Guide (MF1)",
+  "file": "MathFinder 1e Medium Guide v1.2.json",
+  "classes": [
+   "Medium"
+  ],
+  "five": [
+   "Spirit Focus",
+   "Power Attack"
+  ],
+  "four": [
+   "Legendary Influence",
+   "Furious Focus",
+   "Improved Critical",
+   "Point-Blank Shot",
+   "Precise Shot",
+   "Rapid Shot",
+   "Extend Spell",
+   "Improved Initiative",
+   "Toughness",
+   "Craft Wondrous Item"
+  ]
+ },
+ {
+  "tome": "Mesmerist Guide (MF1)",
+  "file": "MathFinder 1e Mesmerist Guide v1.1.json",
+  "classes": [
+   "Mesmerist"
+  ],
+  "five": [
+   "Spell Focus"
+  ],
+  "four": [
+   "Manifold Stare",
+   "Intimidating Glance",
+   "Blinding Stare",
+   "Confusing Stare",
+   "Perturbing Stare",
+   "Extra Mesmerist Tricks",
+   "Reflexive Trick",
+   "Improved Initiative",
+   "Greater Spell Focus",
+   "Persistent Spell",
+   "Quicken Spell",
+   "Improved Feint",
+   "Craft Wondrous Item"
+  ]
+ },
+ {
+  "tome": "Monk Guide (MF1)",
+  "file": "MathFinder 1e Monk Guide v1.1.json",
+  "classes": [
+   "Monk (Unchained)",
+   "Monk"
+  ],
+  "five": [
+   "Medusa's Wrath",
+   "Improved Unarmed Strike",
+   "Stunning Fist",
+   "Power Attack",
+   "Dragon Style",
+   "Jabbing Style",
+   "Jabbing Master",
+   "Pummeling Charge",
+   "Crane Wing",
+   "Point-Blank Shot",
+   "Precise Shot"
+  ],
+  "four": [
+   "Snatch Arrows",
+   "Improved Trip",
+   "Dodge",
+   "Combat Reflexes",
+   "Improved Critical",
+   "Improved Initiative",
+   "Iron Will",
+   "Extra Ki",
+   "Dimensional Dervish",
+   "Dragon Ferocity",
+   "Jabbing Dancer",
+   "Pummeling Style",
+   "Crane Style",
+   "Snake Style",
+   "Snake Fang",
+   "Combat Style Master",
+   "Greater Trip",
+   "Deadly Aim",
+   "Improved Precise Shot"
+  ]
+ },
+ {
+  "tome": "Ninja Guide (MF1)",
+  "file": "MathFinder 1e Ninja Guide v1.1.json",
+  "classes": [
+   "Ninja"
+  ],
+  "five": [
+   "Two-Weapon Fighting"
+  ],
+  "four": [
+   "Weapon Finesse",
+   "Improved Initiative",
+   "Shadow Strike",
+   "Slashing Grace",
+   "Point-Blank Shot",
+   "Precise Shot",
+   "Rapid Shot",
+   "Extra Ninja Trick"
+  ]
+ },
+ {
+  "tome": "Occultist Guide (MF1)",
+  "file": "MathFinder 1e Occultist Guide v1.2.json",
+  "classes": [
+   "Occultist"
+  ],
+  "five": [
+   "Extra Focus Power"
+  ],
+  "four": [
+   "Extra Mental Focus",
+   "Power Attack",
+   "Improved Initiative",
+   "Spell Focus",
+   "Quicken Spell",
+   "Craft Wondrous Item"
+  ]
+ },
+ {
+  "tome": "Oracle Guide (MF1)",
+  "file": "MathFinder 1e Oracle Guide v1.2.json",
+  "classes": [
+   "Oracle"
+  ],
+  "five": [
+   "Extra Revelation",
+   "Expanded Arcana",
+   "Quicken Spell",
+   "Power Attack"
+  ],
+  "four": [
+   "Extend Spell",
+   "Divine Interference",
+   "Improved Initiative",
+   "Selective Channeling",
+   "Augment Summoning",
+   "Furious Focus",
+   "Weapon Focus",
+   "Armor Proficiency, Heavy"
+  ]
+ },
+ {
+  "tome": "Paladin Guide (MF1)",
+  "file": "MathFinder 1e Paladin Guide v1.2.json",
+  "classes": [
+   "Paladin"
+  ],
+  "five": [
+   "Extra Lay On Hands",
+   "Power Attack",
+   "Spirited Charge",
+   "Precise Shot",
+   "Deadly Aim",
+   "Point-Blank Shot",
+   "Rapid Shot",
+   "Manyshot"
+  ],
+  "four": [
+   "Extra Mercy",
+   "Fey Foundling",
+   "Dual Enhancement",
+   "Furious Focus",
+   "Improved Critical",
+   "Shield Focus",
+   "Bodyguard",
+   "In Harm's Way",
+   "Mounted Combat",
+   "Ride-By Attack",
+   "Clustered Shots",
+   "Improved Precise Shot",
+   "Fencing Grace",
+   "Improved Initiative"
+  ]
+ },
+ {
+  "tome": "Psychic Guide (MF1)",
+  "file": "MathFinder 1e Psychic Guide v1.0.json",
+  "classes": [
+   "Psychic"
+  ],
+  "five": [
+   "Extra Amplification",
+   "Quicken Spell",
+   "Persistent Spell"
+  ],
+  "four": [
+   "Expanded Phrenic Pool",
+   "Logical Spell",
+   "Dazing Spell",
+   "Spell Focus",
+   "Improved Initiative",
+   "Craft Wondrous Item"
+  ]
+ },
+ {
+  "tome": "Ranger Guide (MF1)",
+  "file": "MathFinder 1e Ranger Guide v1.2.json",
+  "classes": [
+   "Ranger"
+  ],
+  "five": [
+   "Boon Companion",
+   "Rapid Shot",
+   "Manyshot",
+   "Deadly Aim",
+   "Point-Blank Shot",
+   "Precise Shot",
+   "Two-Weapon Fighting",
+   "Improved Two-Weapon Fighting",
+   "Power Attack"
+  ],
+  "four": [
+   "Favored Defense",
+   "Slayer's Knack",
+   "Improved Hunter's Bond",
+   "Clustered Shots",
+   "Improved Precise Shot",
+   "Greater Two-Weapon Fighting",
+   "Double Slice",
+   "Furious Focus",
+   "Mounted Combat",
+   "Spirited Charge",
+   "Ride-By Attack",
+   "Aspect of the Beast",
+   "Improved Initiative",
+   "Iron Will",
+   "Improved Critical"
+  ]
+ },
+ {
+  "tome": "Rogue Guide (MF1)",
+  "file": "MathFinder 1e Rogue Guide v2.4.json",
+  "classes": [
+   "Rogue (Unchained)",
+   "Rogue"
+  ],
+  "five": [
+   "Two-Weapon Fighting"
+  ],
+  "four": [
+   "Improved Initiative",
+   "Weapon Finesse",
+   "Piranha Strike",
+   "Greater Feint",
+   "Improved Two-Weapon Fighting",
+   "Outflank",
+   "Point-Blank Shot",
+   "Precise Shot",
+   "Rapid Shot",
+   "Iron Will"
+  ]
+ },
+ {
+  "tome": "Samurai Guide (MF1)",
+  "file": "MathFinder 1e Samurai Guide v1.3.json",
+  "classes": [
+   "Samurai"
+  ],
+  "five": [
+   "Weapon Specialization",
+   "Power Attack"
+  ],
+  "four": [
+   "Weapon Focus",
+   "Greater Weapon Focus",
+   "Greater Weapon Specialization",
+   "Furious Focus",
+   "Improved Critical",
+   "Critical Focus",
+   "Improved Initiative",
+   "Dazzling Display",
+   "Shatter Defenses",
+   "Point-Blank Shot",
+   "Rapid Shot",
+   "Manyshot",
+   "Iron Will"
+  ]
+ },
+ {
+  "tome": "Shaman Guide (MF1)",
+  "file": "MathFinder 1e Shaman Guide v1.2.json",
+  "classes": [
+   "Shaman"
+  ],
+  "five": [
+   "Extra Hex",
+   "Accursed Hex",
+   "Extend Spell",
+   "Quicken Spell",
+   "Power Attack"
+  ],
+  "four": [
+   "Flexible Hex",
+   "Divine Interference",
+   "Improved Initiative",
+   "Spell Focus",
+   "Improved Familiar",
+   "Selective Channeling",
+   "Quick Channel",
+   "Augment Summoning",
+   "Furious Focus",
+   "Combat Reflexes"
+  ]
+ },
+ {
+  "tome": "Shifter Guide (MF1)",
+  "file": "MathFinder 1e Shifter Guide v1.1.json",
+  "classes": [
+   "Shifter"
+  ],
+  "five": [
+   "Shifter's Edge",
+   "Shifter's Rush",
+   "Power Attack",
+   "Weapon Finesse",
+   "Improved Initiative"
+  ],
+  "four": [
+   "Chimeric Adept",
+   "Extended Aspects",
+   "Raking Claws",
+   "Improved Natural Attack",
+   "Weapon Focus",
+   "Rending Claws",
+   "Iron Will",
+   "Improved Critical"
+  ]
+ },
+ {
+  "tome": "Skald Guide (MF1)",
+  "file": "MathFinder 1e Skald Guide v1.1.json",
+  "classes": [
+   "Skald"
+  ],
+  "five": [
+   "Lingering Performance",
+   "Power Attack"
+  ],
+  "four": [
+   "Discordant Voice",
+   "Greater Skald's Vigor",
+   "Improved Initiative",
+   "Point-Blank Shot",
+   "Precise Shot",
+   "Rapid Shot",
+   "Outflank",
+   "Precise Strike"
+  ]
+ },
+ {
+  "tome": "Slayer Guide (MF1)",
+  "file": "MathFinder 1e Slayer Guide v1.0.json",
+  "classes": [
+   "Slayer"
+  ],
+  "five": [
+   "Power Attack",
+   "Shatter Defenses",
+   "Two-Weapon Fighting",
+   "Point-Blank Shot",
+   "Rapid Shot"
+  ],
+  "four": [
+   "Furious Focus",
+   "Dazzling Display",
+   "Improved Initiative",
+   "Step Up",
+   "Iron Will",
+   "Improved Two-Weapon Fighting",
+   "Double Slice",
+   "Weapon Finesse",
+   "Fencing Grace",
+   "Improved Feint",
+   "Greater Feint",
+   "Precise Shot",
+   "Deadly Aim",
+   "Manyshot",
+   "Improved Trip",
+   "Greater Trip"
+  ]
+ },
+ {
+  "tome": "Sorcerer Guide (MF1)",
+  "file": "MathFinder 1e Sorcerer Guide v1.2.json",
+  "classes": [
+   "Sorcerer"
+  ],
+  "five": [
+   "Quicken Spell",
+   "Improved Initiative"
+  ],
+  "four": [
+   "Persistent Spell",
+   "Extend Spell",
+   "Dazing Spell",
+   "Spell Focus",
+   "Expanded Arcana",
+   "Augment Summoning",
+   "Craft Wondrous Item",
+   "Toughness",
+   "Arcane Strike",
+   "Power Attack"
+  ]
+ },
+ {
+  "tome": "Spiritualist Guide (MF1)",
+  "file": "MathFinder 1e Spiritualist Guide v1.0.json",
+  "classes": [
+   "Spiritualist"
+  ],
+  "five": [
+   "Emotional Conduit",
+   "Toughness"
+  ],
+  "four": [
+   "Phantom Fortification",
+   "Extend Spell",
+   "Quicken Spell",
+   "Power Attack",
+   "Improved Initiative",
+   "Lightning Reflexes",
+   "Craft Wondrous Item"
+  ]
+ },
+ {
+  "tome": "Summoner Guide (MF1)",
+  "file": "MathFinder 1e Summoner Guide v1.0.json",
+  "classes": [
+   "Summoner (Unchained)",
+   "Summoner"
+  ],
+  "five": [
+   "Extra Evolution"
+  ],
+  "four": [
+   "Resilient Eidolon",
+   "Augment Summoning",
+   "Improved Initiative",
+   "Extend Spell",
+   "Spell Focus"
+  ]
+ },
+ {
+  "tome": "Swashbuckler Guide (MF1)",
+  "file": "MathFinder 1e Swashbuckler Guide v1.2.json",
+  "classes": [
+   "Swashbuckler"
+  ],
+  "five": [
+   "Fencing Grace",
+   "Slashing Grace",
+   "Weapon Focus",
+   "Extra Panache",
+   "Combat Reflexes"
+  ],
+  "four": [
+   "Weapon Specialization",
+   "Dervish Dance",
+   "Dodge",
+   "Iron Will",
+   "Improved Initiative",
+   "Critical Focus",
+   "Whip Mastery"
+  ]
+ },
+ {
+  "tome": "Vigilante Guide (MF1)",
+  "file": "MathFinder 1e Vigilante Guide v1.2.json",
+  "classes": [
+   "Vigilante"
+  ],
+  "five": [
+   "Power Attack"
+  ],
+  "four": [
+   "Furious Focus",
+   "Weapon Focus",
+   "Weapon Specialization",
+   "Dazzling Display",
+   "Shatter Defenses",
+   "Cornugon Smash",
+   "Shadows of Fear",
+   "Outflank",
+   "Point-Blank Shot",
+   "Precise Shot",
+   "Rapid Shot",
+   "Deadly Aim",
+   "Sinister Reputation",
+   "Improved Shield Bash",
+   "Shield Slam",
+   "Mounted Combat",
+   "Ride-By Attack",
+   "Spirited Charge",
+   "Toughness",
+   "Great Fortitude",
+   "Combat Reflexes"
+  ]
+ },
+ {
+  "tome": "Warpriest Guide (MF1)",
+  "file": "MathFinder 1e Warpriest Guide v2.4.json",
+  "classes": [
+   "Warpriest"
+  ],
+  "five": [
+   "Quicken Blessing",
+   "Weapon Focus",
+   "Power Attack",
+   "Deadly Aim"
+  ],
+  "four": [
+   "Fey Foundling",
+   "Extend Spell",
+   "Greater Weapon of the Chosen",
+   "Furious Focus",
+   "Weapon Specialization",
+   "Improved Critical",
+   "Precise Shot",
+   "Rapid Shot",
+   "Manyshot",
+   "Clustered Shots",
+   "Slashing Grace",
+   "Fencing Grace",
+   "Dervish Dance",
+   "Shield Master",
+   "Jabbing Style",
+   "Cornugon Smash",
+   "Spirited Charge",
+   "Improved Initiative",
+   "Leadership"
+  ]
+ },
+ {
+  "tome": "Witch Guide (MF1)",
+  "file": "MathFinder 1e Witch Guide v1.1.json",
+  "classes": [
+   "Witch"
+  ],
+  "five": [
+   "Accursed Hex",
+   "Extra Hex",
+   "Split Hex",
+   "Extend Spell",
+   "Quicken Spell"
+  ],
+  "four": [
+   "Split Major Hex",
+   "Persistent Spell",
+   "Improved Initiative",
+   "Spell Focus",
+   "Improved Familiar",
+   "Weapon Finesse"
+  ]
+ },
+ {
+  "tome": "Wizard Guide (MF1)",
+  "file": "MathFinder 1e Wizard Guide v2.2.json",
+  "classes": [
+   "Wizard"
+  ],
+  "five": [
+   "Quicken Spell",
+   "Persistent Spell",
+   "Improved Initiative",
+   "Craft Wondrous Item"
+  ],
+  "four": [
+   "Extend Spell",
+   "Dazing Spell",
+   "Spell Focus",
+   "Augment Summoning",
+   "Toughness"
+  ]
+ }
+]

@@ -1,0 +1,394 @@
+{
+ "guide": "MathFinder 1e Hidden Mantis Order Assassin Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Hidden Mantis Order Assassin Guide (MF1)",
+ "classes": [
+  "Hidden Mantis Order Assassin"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Sabre Fighting": {
+   "rating": 5,
+   "note": "Weapon Specialization (sawtooth sabre) at 1st, Greater Weapon Focus at 5th and Greater Weapon Specialization at 7th as bonus feats with no fighter levels needed; the sabre counts as a light weapon.",
+   "page": 2,
+   "db": "Sabre Fighting (Ex)",
+   "ref": "classes/prestige.md:6774-6861",
+   "source": "Adventurer's Guide, MathFinder #9: Escape from Old Hidden Crown City, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Mantis%20Order%20Assassin"
+  },
+  "feature:Sneak Attack": {
+   "rating": 4,
+   "note": "+1d6 at 1st, +2d6 at 4th, +3d6 at 7th, +4d6 at 10th; stacks with sneak attack from other classes.",
+   "page": 2,
+   "db": "Sneak Attack (Ex)",
+   "ref": "classes/prestige.md:6774-6861",
+   "source": "Adventurer's Guide, MathFinder #9: Escape from Old Hidden Crown City, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Mantis%20Order%20Assassin"
+  },
+  "feature:Fading": {
+   "rating": 4,
+   "note": "At 8th, Con modifier times a day, an immediate action gives a 50% chance to avoid an attack or a Reflex-save effect.",
+   "page": 2,
+   "db": "Fading (Su)",
+   "ref": "classes/prestige.md:6774-6861",
+   "source": "Adventurer's Guide, MathFinder #9: Escape from Old Hidden Crown City, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Mantis%20Order%20Assassin"
+  },
+  "feature:Mantis Doom": {
+   "rating": 4,
+   "note": "At 9th, creeping doom three times a day at your character level.",
+   "page": 2,
+   "db": "Mantis Doom (Sp)",
+   "ref": "classes/prestige.md:6774-6861",
+   "source": "Adventurer's Guide, MathFinder #9: Escape from Old Hidden Crown City, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Mantis%20Order%20Assassin"
+  },
+  "feature:Red Shroud": {
+   "rating": 3,
+   "note": "At 3rd, Con modifier times a day, a move action gives +1 dodge AC and fast healing equal to your Con modifier for 1 round per level.",
+   "page": 2,
+   "db": "Red Shroud (Su)",
+   "ref": "classes/prestige.md:6774-6861",
+   "source": "Adventurer's Guide, MathFinder #9: Escape from Old Hidden Crown City, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Mantis%20Order%20Assassin"
+  },
+  "feature:Mantis Form": {
+   "rating": 3,
+   "note": "At 6th, once a day, become a giant mantis as vermin shape II with grab, lunge, mandibles and sudden strike; your sabres' enhancements go on the claws.",
+   "page": 2,
+   "db": "Mantis Form (Su)",
+   "ref": "classes/prestige.md:6774-6861",
+   "source": "Adventurer's Guide, MathFinder #9: Escape from Old Hidden Crown City, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Mantis%20Order%20Assassin"
+  },
+  "feature:Summon Mantis": {
+   "rating": 2,
+   "note": "At 4th, once a day, summon mantises as summon monster V.",
+   "page": 2,
+   "db": "Summon Mantis (Sp)",
+   "ref": "classes/prestige.md:6774-6861",
+   "source": "Adventurer's Guide, MathFinder #9: Escape from Old Hidden Crown City, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Mantis%20Order%20Assassin"
+  },
+  "feature:Prayer Attack": {
+   "rating": 2,
+   "note": "At 2nd, a standard action fascinates one foe within 30 ft. (Will DC 10 + level + Cha, +2 with two sabres); after 3 rounds, coup de grace.",
+   "page": 2,
+   "db": "Prayer Attack (Su)",
+   "ref": "classes/prestige.md:6774-6861",
+   "source": "Adventurer's Guide, MathFinder #9: Escape from Old Hidden Crown City, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Mantis%20Order%20Assassin"
+  },
+  "feature:Resurrection Sense": {
+   "rating": 1,
+   "note": "At 5th, you know if someone you killed in the last year is raised.",
+   "page": 2,
+   "db": "Resurrection Sense (Su)",
+   "ref": "classes/prestige.md:6774-6861",
+   "source": "Adventurer's Guide, MathFinder #9: Escape from Old Hidden Crown City, MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Mantis%20Order%20Assassin"
+  },
+  "feeder:Fighter": {
+   "rating": 4,
+   "note": "Bonus feats pay for the four entry feats and the two-weapon chain; weapon training stalls.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Ranger": {
+   "rating": 4,
+   "note": "All three skills fit; the two-weapon style gives the chain free; spells and companion stall.",
+   "page": 2,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  },
+  "feeder:Slayer": {
+   "rating": 3,
+   "note": "All three skills fit; sneak attack stacks with the class's; studied target stalls.",
+   "page": 3,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feeder:Rogue": {
+   "rating": 3,
+   "note": "Sneak attack stacks and skills fit, but four feats by 5th needs a human, and 3/4 BAB stays.",
+   "page": 3,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Twin sabres",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Hidden Mantis Order Assassin",
+     10
+    ]
+   ],
+   "summary": "A human Dexterity fighter 5 with two sawtooth sabres who enters at 6th, takes all ten assassin levels, and finishes as a fighter."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Twin sabres",
+   "rating": 4,
+   "pitch": "A human Dexterity fighter 5 with two sawtooth sabres who enters at 6th, takes all ten assassin levels, and finishes as a fighter.",
+   "online": "Online at 6th (sneak attack, Weapon Specialization); red shroud at 8th; Greater Weapon Focus at 10th; mantis form at 11th; Greater Weapon Specialization at 12th; fading at 13th; mantis doom at 14th.",
+   "round": "Flank and full attack with both sabres for sneak attack; red shroud when hurt; fading against the big hit or a Reflex save.",
+   "tags": [
+    "melee",
+    "striker"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 14, Dex 18 (16 + 2), Con 14, Int 12, Wis 8, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Fighter 5, Hidden Mantis Order Assassin 10, fighter 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Lawful evil."
+    }
+   ],
+   "multiclass": "Fighter to 5, all ten assassin levels, then fighter.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Fighter 1: Exotic Weapon Proficiency (sawtooth sabre), Two-Weapon Fighting (human); Weapon Focus (sawtooth sabre) (bonus) from fighter."
+    },
+    {
+     "lvl": 2,
+     "text": "Fighter 2: Weapon Finesse (bonus) from fighter."
+    },
+    {
+     "lvl": 3,
+     "text": "Fighter 3: Alertness."
+    },
+    {
+     "lvl": 4,
+     "text": "Fighter 4: Double Slice (bonus) from fighter."
+    },
+    {
+     "lvl": 5,
+     "text": "Fighter 5: Dodge. 5 ranks each in Intimidate, Perception and Stealth."
+    },
+    {
+     "lvl": 6,
+     "text": "Assassin 1: sneak attack +1d6; Weapon Specialization (sawtooth sabre) (bonus) from sabre fighting."
+    },
+    {
+     "lvl": 7,
+     "text": "Assassin 2: Improved Two-Weapon Fighting. Prayer attack."
+    },
+    {
+     "lvl": 8,
+     "text": "Assassin 3: red shroud."
+    },
+    {
+     "lvl": 9,
+     "text": "Assassin 4: Improved Critical (sawtooth sabre). Summon mantis, sneak attack +2d6."
+    },
+    {
+     "lvl": 10,
+     "text": "Assassin 5: Greater Weapon Focus (sawtooth sabre) (bonus) from sabre fighting; resurrection sense."
+    },
+    {
+     "lvl": 11,
+     "text": "Assassin 6: Iron Will. Mantis form."
+    },
+    {
+     "lvl": 12,
+     "text": "Assassin 7: Greater Weapon Specialization (sawtooth sabre) (bonus) from sabre fighting; sneak attack +3d6."
+    },
+    {
+     "lvl": 13,
+     "text": "Assassin 8: Greater Two-Weapon Fighting. Blood mantis form, fading."
+    },
+    {
+     "lvl": 14,
+     "text": "Assassin 9: mantis doom."
+    },
+    {
+     "lvl": 15,
+     "text": "Assassin 10: Toughness. Death mantis form, sneak attack +4d6."
+    },
+    {
+     "lvl": 16,
+     "text": "Fighter 6: Two-Weapon Rend (bonus) from fighter."
+    },
+    {
+     "lvl": 17,
+     "text": "Fighter 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 18,
+     "text": "Fighter 8: Critical Focus (bonus) from fighter."
+    },
+    {
+     "lvl": 19,
+     "text": "Fighter 9: Great Fortitude."
+    },
+    {
+     "lvl": 20,
+     "text": "Fighter 10: Bleeding Critical (bonus) from fighter."
+    }
+   ],
+   "items": [
+    {
+     "item": "Two +1 sawtooth sabres",
+     "why": "Both hands; the enhancements carry into mantis form."
+    },
+    {
+     "item": "Belt of incredible dexterity",
+     "why": "Attack, AC and two-weapon feats."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "3/4 BAB for ten levels.",
+    "Weapon training stalls for ten levels.",
+    "Everything hangs on one exotic weapon."
+   ],
+   "eitr": "Under EitR, Exotic Weapon Proficiency becomes Weapon Proficiency for one fighter weapon group, Weapon Finesse is removed (Dex to hit with light weapons is free), Improved Two-Weapon Fighting is removed (Greater Two-Weapon Fighting gives every off-hand attack), Dodge includes Mobility, and the weapon feats cover a whole group.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Hidden Mantis Order Assassin",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Sawtooth sabre proficiency under EitR",
+   "text": "EitR removes Exotic Weapon Proficiency but never mentions prestige classes. Agree with your GM what meets the requirement (Weapon Proficiency for the sabre's group is the closest), and which group sabre fighting's bonus feats then cover.",
+   "entries": [
+    "Twin sabres"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Joining the Hidden Mantis Order",
+   "text": "The class is the order's own assassins and is lawful evil only. Agree with your GM how a character joins, and how the order fits your party and campaign.",
+   "entries": [
+    "Twin sabres"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Twin sabres"
+  ],
+  "not_dependent": [
+   "Skill and alignment requirements",
+   "Most class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Twin sabres"
+  ],
+  "not_dependent": [
+   "Skill and alignment requirements",
+   "Most class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Fighter 5": 6,
+    "Ranger 5": 6,
+    "Slayer 5": 6,
+    "Human rogue 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_red_mantis_assassin/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

@@ -1,0 +1,331 @@
+{
+ "guide": "MathFinder 1e Pain Taster Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Pain Taster Guide (MF1)",
+ "classes": [
+  "Pain Taster"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Disciple of Pain": {
+   "rating": 4,
+   "note": "A daily hour of self-harm gives a +2 enhancement bonus to one ability score for 24 hours; starting or changing a routine costs 2,000 gp.",
+   "page": 2,
+   "db": "Disciple of Pain (Su)",
+   "ref": "classes/prestige.md:5806-5888",
+   "source": "Occult Mysteries, MathFinder #15: The Armageddon Echo",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Pain%20Taster"
+  },
+  "feature:Masochism": {
+   "rating": 4,
+   "note": "+4 on saves against pain; as a swift action, take 2 damage (more at 4th, 7th and 10th) for +1 morale on attacks and +2 damage for 1 round.",
+   "page": 2,
+   "db": "Masochism (Ex)",
+   "ref": "classes/prestige.md:5806-5888",
+   "source": "Occult Mysteries, MathFinder #15: The Armageddon Echo",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Pain%20Taster"
+  },
+  "feeder:Fighter": {
+   "rating": 4,
+   "note": "Bonus feats cover entry and the whip chain; full BAB carries on.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Slayer": {
+   "rating": 3,
+   "note": "Both skills fit and cruelty stacks with sneak attack.",
+   "page": 2,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feeder:Barbarian": {
+   "rating": 3,
+   "note": "Intimidate fits and DR stacks; rage powers stall.",
+   "page": 2,
+   "db": "Barbarian",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Barbarian"
+  },
+  "feeder:Rogue": {
+   "rating": 2,
+   "note": "Cruelty stacks with sneak attack, but the three feats are hard to fit.",
+   "page": 2,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Scourge of the pit",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Pain Taster",
+     10
+    ]
+   ],
+   "summary": "A human fighter 5 with a whip who enters at 6th, takes all ten levels for whip mastery, cruelty and DR, and finishes as a fighter."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Scourge of the pit",
+   "rating": 3,
+   "pitch": "A human fighter 5 with a whip who enters at 6th, takes all ten levels for whip mastery, cruelty and DR, and finishes as a fighter.",
+   "online": "Online at 6th (routine, masochism, Whip Mastery); cruelty and DR at 7th; Improved Whip Mastery at 12th; cruelty 5d6 and DR 5/- at 15th.",
+   "round": "Flank from 15 ft. with the whip for cruelty; masochism each round you attack; trip or disarm with the whip when it helps.",
+   "tags": [
+    "melee",
+    "reach"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 16, Int 12, Wis 10, Cha 10."
+    },
+    {
+     "what": "Classes",
+     "text": "Fighter 5, Pain Taster 10, fighter 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any nongood."
+    }
+   ],
+   "multiclass": "Fighter to 5, all ten pain taster levels, then fighter.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Fighter 1: Endurance, Diehard (human); Weapon Focus (whip) (bonus)."
+    },
+    {
+     "lvl": 2,
+     "text": "Fighter 2: Combat Reflexes (bonus)."
+    },
+    {
+     "lvl": 3,
+     "text": "Fighter 3: Great Fortitude."
+    },
+    {
+     "lvl": 4,
+     "text": "Fighter 4: Weapon Specialization (whip) (bonus)."
+    },
+    {
+     "lvl": 5,
+     "text": "Fighter 5: Power Attack. 5 ranks each in Heal and Intimidate."
+    },
+    {
+     "lvl": 6,
+     "text": "Pain Taster 1: Whip Mastery (bonus) from scourge; disciple of pain (Strength), masochism."
+    },
+    {
+     "lvl": 7,
+     "text": "Pain Taster 2: Improved Initiative. Cruelty 1d6, DR 1/-."
+    },
+    {
+     "lvl": 8,
+     "text": "Pain Taster 3: blood control, torturer's mettle."
+    },
+    {
+     "lvl": 9,
+     "text": "Pain Taster 4: Improved Critical (whip). Cruelty 2d6, DR 2/-."
+    },
+    {
+     "lvl": 10,
+     "text": "Pain Taster 5: pain mastery (Strength and Constitution)."
+    },
+    {
+     "lvl": 11,
+     "text": "Pain Taster 6: Critical Focus. Cruelty 3d6, DR 3/-."
+    },
+    {
+     "lvl": 12,
+     "text": "Pain Taster 7: Improved Whip Mastery (bonus) from exquisite lash."
+    },
+    {
+     "lvl": 13,
+     "text": "Pain Taster 8: Toughness. Cruelty 4d6, DR 4/-."
+    },
+    {
+     "lvl": 14,
+     "text": "Pain Taster 9: sadism."
+    },
+    {
+     "lvl": 15,
+     "text": "Pain Taster 10: Staggering Critical. Cruelty 5d6, DR 5/-."
+    },
+    {
+     "lvl": 16,
+     "text": "Fighter 6: Greater Whip Mastery (bonus)."
+    },
+    {
+     "lvl": 17,
+     "text": "Fighter 7: Iron Will."
+    },
+    {
+     "lvl": 18,
+     "text": "Fighter 8: Greater Weapon Focus (whip) (bonus)."
+    },
+    {
+     "lvl": 19,
+     "text": "Fighter 9: Lightning Reflexes."
+    },
+    {
+     "lvl": 20,
+     "text": "Fighter 10: Dazzling Display (bonus)."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 whip",
+     "why": "Every whip feature needs one."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    },
+    {
+     "item": "Ring of protection",
+     "why": "AC, since the class adds none."
+    }
+   ],
+   "weak_points": [
+    "Cruelty works only with a whip and needs flanking or a flat-footed foe.",
+    "Masochism costs hit points every round you use it.",
+    "Fighter bonus feats and weapon training stall for ten levels."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike is a free option), and Weapon Focus and Improved Critical cover the flails group; take Toughness at 5th instead.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Pain Taster",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "The ritual and the routines",
+   "text": "Entry needs a ritual of pain, and each routine needs an hour of self-harm and 2,000 gp to start. Agree with your GM how much of this is shown at the table.",
+   "entries": [
+    "Scourge of the pit"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Whip groups and the class feats",
+   "text": "Cruelty, scourge and exquisite lash all need a whip. Agree with your GM whether whip-like weapons (such as a scorpion whip) count.",
+   "entries": [
+    "Scourge of the pit"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Scourge of the pit"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Scourge of the pit"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Fighter 5": 6,
+    "Barbarian 5": 6,
+    "Slayer 5": 6,
+    "Rogue 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_pain_taster/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

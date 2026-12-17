@@ -1,0 +1,325 @@
+{
+ "guide": "MathFinder 1e Veiled Illusionist Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Veiled Illusionist Guide (MF1)",
+ "classes": [
+  "Veiled Illusionist"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Hidden Illusion Goddess's Veils": {
+   "rating": 4,
+   "note": "A veil at 1st and every even level, each with a power: a free illusion spell each level (human), disguised casting (halfling), SR reroll (elf), swift concentration (gnome), true seeing (cyclops), doubled illusions (naga).",
+   "page": 2,
+   "db": "Hidden Illusion Goddess’s Veils",
+   "ref": "classes/prestige.md:9167-9237",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Veiled%20Illusionist"
+  },
+  "feature:Veil Pool": {
+   "rating": 4,
+   "note": "Class level + Wis, Int or Cha points a day; 1 point for disguise self as a spell-like ability lasting hours; fools sound at 3rd, touch at 5th, blindsight and scent at 9th.",
+   "page": 2,
+   "db": "Veil Pool (Sp)",
+   "ref": "classes/prestige.md:9167-9237",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Veiled%20Illusionist"
+  },
+  "feature:True Veil": {
+   "rating": 4,
+   "note": "At 10th, the disguise becomes a polymorph: alter self, or a cyclops or naga form with bonuses and movement.",
+   "page": 2,
+   "db": "True Veil",
+   "ref": "classes/prestige.md:9167-9237",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Veiled%20Illusionist"
+  },
+  "feature:Quick Veil": {
+   "rating": 2,
+   "note": "At 5th, assume or change the disguise as a move action; a swift action at 7th.",
+   "page": 2,
+   "db": "Quick Veil",
+   "ref": "classes/prestige.md:9167-9237",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Veiled%20Illusionist"
+  },
+  "feeder:Wizard": {
+   "rating": 5,
+   "note": "Full casting, illusion school, and the human veil adds spells to the book; Bluff and Disguise are cross-class.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Bard": {
+   "rating": 4,
+   "note": "Bluff and Disguise fit and bards love illusions; performances stall.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Arcanist": {
+   "rating": 3,
+   "note": "Like a wizard, from a spellbook; exploits stall.",
+   "page": 2,
+   "db": "Arcanist",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Arcanist"
+  },
+  "feeder:Sorcerer": {
+   "rating": 3,
+   "note": "Bluff fits; the human veil adds spells known; bloodline powers stall.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  },
+  "feeder:Mesmerist": {
+   "rating": 2,
+   "note": "Social skills fit, but its psychic spell list is thin on illusions and tricks stall.",
+   "page": 2,
+   "db": "Mesmerist",
+   "source": "OA",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Mesmerist"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Thousand faces",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Veiled Illusionist",
+     10
+    ]
+   ],
+   "summary": "A human illusionist wizard 5 who enters at 6th, keeps every caster level, takes all ten veils, and finishes as a wizard."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Thousand faces",
+   "rating": 4,
+   "pitch": "A human illusionist wizard 5 who enters at 6th, keeps every caster level, takes all ten veils, and finishes as a wizard.",
+   "online": "Online at 6th (veil pool, a free illusion spell each level); disguised casting at 7th; swift concentration at 11th; true seeing at 13th; true veil at 15th.",
+   "round": "Cast a major illusion or a control spell; keep figments up with a swift action; use true seeing on demand against invisible foes.",
+   "tags": [
+    "casting",
+    "skills"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 18 (16 + 2), Wis 12, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Wizard (illusion school) 5, Veiled Illusionist 10, wizard 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any."
+    }
+   ],
+   "multiclass": "Wizard to 5, all ten veiled illusionist levels, then wizard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Wizard 1: Spell Focus (illusion), Improved Initiative (human); Scribe Scroll (bonus)."
+    },
+    {
+     "lvl": 3,
+     "text": "Wizard 3: Greater Spell Focus (illusion). 2nd-level spells."
+    },
+    {
+     "lvl": 5,
+     "text": "Wizard 5: Spell Penetration; Extend Spell (bonus). 5 ranks in Bluff and Disguise, 2 in Knowledge (arcana)."
+    },
+    {
+     "lvl": 6,
+     "text": "Veiled Illusionist 1: veil pool, human veil."
+    },
+    {
+     "lvl": 7,
+     "text": "Veiled Illusionist 2: Persistent Spell. Halfling veil."
+    },
+    {
+     "lvl": 8,
+     "text": "Veiled Illusionist 3: veil pool (auditory)."
+    },
+    {
+     "lvl": 9,
+     "text": "Veiled Illusionist 4: Quicken Spell. Elf veil."
+    },
+    {
+     "lvl": 10,
+     "text": "Veiled Illusionist 5: quick veil (move), veil pool (tactile)."
+    },
+    {
+     "lvl": 11,
+     "text": "Veiled Illusionist 6: Greater Spell Penetration. Gnome veil."
+    },
+    {
+     "lvl": 12,
+     "text": "Veiled Illusionist 7: quick veil (swift)."
+    },
+    {
+     "lvl": 13,
+     "text": "Veiled Illusionist 8: Toughness. Cyclops veil."
+    },
+    {
+     "lvl": 15,
+     "text": "Veiled Illusionist 10: Iron Will. Naga veil, true veil."
+    },
+    {
+     "lvl": 17,
+     "text": "Wizard 7: Combat Casting."
+    },
+    {
+     "lvl": 19,
+     "text": "Wizard 9: Maximize Spell."
+    },
+    {
+     "lvl": 20,
+     "text": "Wizard 10: Heighten Spell (bonus). Wizard caster level 20; 9th-level spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Spells, DCs and the veil pool if you pick Int."
+    },
+    {
+     "item": "Hat of disguise",
+     "why": "A backup disguise when the pool runs dry."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Arcane school powers and bonus feats stall for ten levels.",
+    "The veil pool is small for all the powers that share it.",
+    "Bluff and Disguise are cross-class."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Veiled Illusionist",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "True veil forms and the cyclops and naga veils",
+   "text": "True veil gives a cyclops or naga form some abilities \"possessed by the creature whose form she has taken\", from a fixed list. Agree with your GM which cyclops and naga stat blocks set those abilities.",
+   "entries": [
+    "Thousand faces"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Wizard 5": 6,
+    "Bard 5": 6,
+    "Sorcerer 5": 6,
+    "Arcanist 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_veiled_illusionist/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

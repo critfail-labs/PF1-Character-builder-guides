@@ -1,0 +1,383 @@
+{
+ "guide": "MathFinder 1e Hidden Golden Legionnaire Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Hidden Golden Legionnaire Guide (MF1)",
+ "classes": [
+  "Hidden Golden Legionnaire"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Legion Feats": {
+   "rating": 4,
+   "note": "Stand Still (2nd), Bodyguard (4th), In Harm's Way (6th) and Swift Aid (8th), without their prerequisites; if you have one already, take any combat feat instead.",
+   "page": 2,
+   "db": "Legion Feats",
+   "ref": "classes/prestige.md:3267-3337",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Golden%20Legionnaire"
+  },
+  "feature:Hold the Line": {
+   "rating": 4,
+   "note": "At 5th, a foe that 5-foot steps or withdraws out of a square next to you and threatened by you provokes an attack of opportunity.",
+   "page": 2,
+   "db": "Hold the Line (Ex)",
+   "ref": "classes/prestige.md:3267-3337",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Golden%20Legionnaire"
+  },
+  "feature:Retaliate": {
+   "rating": 3,
+   "note": "At 9th, once a round, an attack of opportunity against a foe you threaten that hits an ally next to you.",
+   "page": 2,
+   "db": "Retaliate (Ex)",
+   "ref": "classes/prestige.md:3267-3337",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Golden%20Legionnaire"
+  },
+  "feature:Preemptive Strike": {
+   "rating": 3,
+   "note": "At 7th, an attack of opportunity against a foe moving into any square you threaten, once a day per foe.",
+   "page": 2,
+   "db": "Preemptive Strike (Ex)",
+   "ref": "classes/prestige.md:3267-3337",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Golden%20Legionnaire"
+  },
+  "feature:Guardian of Liberty": {
+   "rating": 3,
+   "note": "At 10th, once a day as an immediate action, reroll your attack or save, or force a foe to reroll an attack against you or an adjacent ally.",
+   "page": 2,
+   "db": "Guardian of Liberty (Ex)",
+   "ref": "classes/prestige.md:3267-3337",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Golden%20Legionnaire"
+  },
+  "feature:United Defense": {
+   "rating": 2,
+   "note": "At 2nd, as a swift action, an adjacent ally gains a +2 dodge bonus to AC (+4 at 6th, +6 at 10th) and you take -1 (-2, -3).",
+   "page": 2,
+   "db": "United Defense (Ex)",
+   "ref": "classes/prestige.md:3267-3337",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Golden%20Legionnaire"
+  },
+  "feature:Defy Danger": {
+   "rating": 2,
+   "note": "+2 on saves against one danger (charms and compulsions, curses, disease, fear, poison, traps, or one creature type's innate powers); another +2 at 5th and 9th.",
+   "page": 2,
+   "db": "Defy Danger (Ex)",
+   "ref": "classes/prestige.md:3267-3337",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Golden%20Legionnaire"
+  },
+  "feature:Allied Retribution": {
+   "rating": 2,
+   "note": "At 3rd, a creature that attacks you or an ally within 60 feet becomes a designated adversary: +1 (+2 at 7th) morale bonus on attacks and damage against it for class level rounds.",
+   "page": 2,
+   "db": "Allied Retribution (Ex)",
+   "ref": "classes/prestige.md:3267-3337",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Golden%20Legionnaire"
+  },
+  "feature:Improved Aid": {
+   "rating": 2,
+   "note": "At 4th, your aid another gives +1 more (+2 at 9th).",
+   "page": 2,
+   "db": "Improved Aid (Ex)",
+   "ref": "classes/prestige.md:3267-3337",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Golden%20Legionnaire"
+  },
+  "feature:Intercept": {
+   "rating": 1,
+   "note": "At 2nd, + half class level on Stand Still checks and to CMD against Acrobatics through your squares.",
+   "page": 2,
+   "db": "Intercept (Ex)",
+   "ref": "classes/prestige.md:3267-3337",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Golden%20Legionnaire"
+  },
+  "feeder:Cavalier": {
+   "rating": 4,
+   "note": "Both skills are class skills; tactician and banner stack with the command bonuses. Mount and order stall.",
+   "page": 2,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feeder:Fighter": {
+   "rating": 3,
+   "note": "Bonus feats for Combat Reflexes and a weapon line; Diplomacy is cross-class.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Paladin": {
+   "rating": 3,
+   "note": "Good saves and smite; spells and lay on hands stall; Intimidate is cross-class.",
+   "page": 2,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  },
+  "feeder:Samurai": {
+   "rating": 3,
+   "note": "As the cavalier, with resolve stalling.",
+   "page": 2,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Legion shield",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Cavalier",
+     10
+    ],
+    [
+     "Hidden Golden Legionnaire",
+     10
+    ]
+   ],
+   "summary": "A human good cavalier 5 who enters at 6th, commands the party every round, and punishes foes who try to slip past."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Legion shield",
+   "rating": 3,
+   "pitch": "A human good cavalier 5 who enters at 6th, commands the party every round, and punishes foes who try to slip past.",
+   "online": "Online at 6th (commands); Stand Still at 7th; Bodyguard at 9th; hold the line at 10th; In Harm's Way at 11th; preemptive strike at 12th; swift commands at 13th; retaliate at 14th.",
+   "round": "Move-action command for the bonuses, then attack; take attacks of opportunity on foes who step away or hit your ally.",
+   "tags": [
+    "defender",
+    "support"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 12, Con 14, Int 10, Wis 10, Cha 14. The 4th-level increase goes to Dex (13, for Dodge at 7th); the rest to Str."
+    },
+    {
+     "what": "Classes",
+     "text": "Cavalier 5, Hidden Golden Legionnaire 10, cavalier 5."
+    },
+    {
+     "what": "Weapon",
+     "text": "Longsword and heavy shield, full plate."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the lion, a commander's order."
+    }
+   ],
+   "multiclass": "Cavalier to 5, all ten legionnaire levels, then cavalier.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Cavalier 1: Combat Reflexes, Weapon Focus (longsword) (human); Paired Opportunists (bonus, tactician). Order of the lion."
+    },
+    {
+     "lvl": 3,
+     "text": "Cavalier 3: Shield Focus."
+    },
+    {
+     "lvl": 5,
+     "text": "Cavalier 5: Improved Initiative. 5 ranks each in Diplomacy and Intimidate."
+    },
+    {
+     "lvl": 6,
+     "text": "Hidden Golden Legionnaire 1: authoritative command +1, defy danger (fear)."
+    },
+    {
+     "lvl": 7,
+     "text": "Hidden Golden Legionnaire 2: Dodge. Stand Still (bonus); intercept, united defense."
+    },
+    {
+     "lvl": 8,
+     "text": "Hidden Golden Legionnaire 3: allied retribution."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Golden Legionnaire 4: Vital Strike. Bodyguard (bonus); improved aid."
+    },
+    {
+     "lvl": 10,
+     "text": "Hidden Golden Legionnaire 5: defy danger (charms and compulsions), hold the line."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Golden Legionnaire 6: Iron Will. In Harm's Way (bonus); command +2."
+    },
+    {
+     "lvl": 12,
+     "text": "Hidden Golden Legionnaire 7: preemptive strike."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Golden Legionnaire 8: Improved Vital Strike. Swift Aid (bonus); command as a swift action."
+    },
+    {
+     "lvl": 14,
+     "text": "Hidden Golden Legionnaire 9: retaliate."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Golden Legionnaire 10: Critical Focus. Guardian of liberty."
+    },
+    {
+     "lvl": 16,
+     "text": "Cavalier 6: Outflank (bonus)."
+    },
+    {
+     "lvl": 17,
+     "text": "Cavalier 7: Toughness."
+    },
+    {
+     "lvl": 19,
+     "text": "Cavalier 9: Greater Vital Strike; Coordinated Defense (bonus, greater tactician)."
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of physical might (Str/Con)",
+     "why": "Attack, damage and hit points."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    },
+    {
+     "item": "Ring of protection",
+     "why": "Armor Class, as you take the hits."
+    }
+   ],
+   "weak_points": [
+    "Mount, order and challenge stall for ten levels.",
+    "Few skill ranks: Diplomacy and Intimidate eat most of them.",
+    "Commands need allies who follow them; they gain nothing if they ignore the order."
+   ],
+   "eitr": "Under EitR, Dodge includes Mobility, and Weapon Focus covers all heavy blades; nothing in entry changes.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Cavalier",
+     10
+    ],
+    [
+     "Hidden Golden Legionnaire",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Joining the Hidden Eagle Order",
+   "text": "Entry needs an invitation from a senior Hidden Eagle Order knight. Agree with your GM how your character earns it, and whether a campaign far from that organization allows the class at all.",
+   "entries": [
+    "Legion shield"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Legion shield"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "Routes and entry levels"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Legion shield"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "Routes and entry levels"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Cavalier 5": 6,
+    "Paladin 5": 6,
+    "Fighter 5": 6,
+    "Samurai 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_golden_legionnaire/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.1 (second rules pass: Dex 13 by 7th for Dodge in the Legion shield path)"
+ }
+}

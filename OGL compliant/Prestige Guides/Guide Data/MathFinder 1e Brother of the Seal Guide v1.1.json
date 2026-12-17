@@ -1,0 +1,402 @@
+{
+ "guide": "MathFinder 1e Brother of the Seal Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Brother of the Seal Guide (MF1)",
+ "classes": [
+  "Brother of the Seal"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Unarmed Combat": {
+   "rating": 5,
+   "note": "Class levels stack with monk levels for flurry of blows, stunning fist and unarmed strike damage, so the core of the monk never stalls.",
+   "page": 2,
+   "db": "Unarmed Combat (Ex)",
+   "ref": "classes/prestige.md:1280-1351",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brother%20of%20the%20Seal"
+  },
+  "feature:Awesome Blow": {
+   "rating": 4,
+   "note": "At 4th, the feat free with no prerequisites: Wisdom adds to the check, damage equals your unarmed strike. A ki point or stunning fist use lets it hit your size (two for one size larger); from 8th, your size is free and each larger size costs one.",
+   "page": 2,
+   "db": "Awesome Blow (Ex)",
+   "ref": "classes/prestige.md:1280-1351",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brother%20of%20the%20Seal"
+  },
+  "feature:Rapid Slam": {
+   "rating": 4,
+   "note": "At 8th, one awesome blow per round as part of a flurry, a charge, or a standard action such as Vital Strike.",
+   "page": 2,
+   "db": "Rapid Slam (Ex)",
+   "ref": "classes/prestige.md:1280-1351",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brother%20of%20the%20Seal"
+  },
+  "feature:Unsealing": {
+   "rating": 4,
+   "note": "At 5th, touch a ward, glyph or abjuration (with an unarmed strike or a touch attack) and spend a stunning fist use to dispel it at your character level; you take no harm if it works.",
+   "page": 2,
+   "db": "Unsealing (Su)",
+   "ref": "classes/prestige.md:1280-1351",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brother%20of%20the%20Seal"
+  },
+  "feature:Hands of Stone": {
+   "rating": 3,
+   "note": "At 7th, unarmed strike damage as if you were one size larger.",
+   "page": 2,
+   "db": "Hands of Stone (Su)",
+   "ref": "classes/prestige.md:1280-1351",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brother%20of%20the%20Seal"
+  },
+  "feature:Unraveling": {
+   "rating": 3,
+   "note": "At 10th, unsealing destroys force effects and stationary barriers such as wall of ice or prismatic sphere, even ones dispel magic cannot touch.",
+   "page": 2,
+   "db": "Unraveling (Su)",
+   "ref": "classes/prestige.md:1280-1351",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brother%20of%20the%20Seal"
+  },
+  "feature:Cascading Strike": {
+   "rating": 2,
+   "note": "At 9th, a foe knocked into another creature its size or smaller lets you try another awesome blow at -2 on it, in a line.",
+   "page": 2,
+   "db": "Cascading Strike (Ex)",
+   "ref": "classes/prestige.md:1280-1351",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brother%20of%20the%20Seal"
+  },
+  "feature:Domino Strike": {
+   "rating": 2,
+   "note": "At 6th, a foe your awesome blow knocks into an obstacle or creature takes your class level more damage, and so does the obstacle.",
+   "page": 2,
+   "db": "Domino Strike (Ex)",
+   "ref": "classes/prestige.md:1280-1351",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brother%20of%20the%20Seal"
+  },
+  "feature:Trapfinding": {
+   "rating": 2,
+   "note": "At 2nd, half your class level on Perception and Disable Device for traps, and you can disarm magical traps.",
+   "page": 2,
+   "db": "Trapfinding (Ex)",
+   "ref": "classes/prestige.md:1280-1351",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brother%20of%20the%20Seal"
+  },
+  "feature:Runefinding": {
+   "rating": 2,
+   "note": "At 3rd, the trap bonus equals your level against magical writings, with trap spotter for them.",
+   "page": 2,
+   "db": "Runefinding (Ex)",
+   "ref": "classes/prestige.md:1280-1351",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brother%20of%20the%20Seal"
+  },
+  "feature:Water Splitting Stone": {
+   "rating": 2,
+   "note": "Ignore 1 point of hardness per class level when attacking objects.",
+   "page": 2,
+   "db": "Water Splitting Stone (Ex)",
+   "ref": "classes/prestige.md:1280-1351",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brother%20of%20the%20Seal"
+  },
+  "feature:Gatekeeper": {
+   "rating": 1,
+   "note": "At 2nd, hold portal or arcane lock once a day, twice at 6th, three times at 10th.",
+   "page": 2,
+   "db": "Gatekeeper (Sp)",
+   "ref": "classes/prestige.md:1280-1351",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brother%20of%20the%20Seal"
+  },
+  "feeder:Monk (Unchained)": {
+   "rating": 4,
+   "note": "Enters at 6th with ki powers and style strikes; loses full BAB, ki pool growth and the AC bonus.",
+   "page": 2,
+   "db": "Monk (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Monk%20%28Unchained%29"
+  },
+  "feeder:Monk": {
+   "rating": 4,
+   "note": "Enters at 6th; the BAB matches, and only ki, the AC bonus and fast movement stall.",
+   "page": 2,
+   "db": "Monk",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Monk"
+  },
+  "feeder:Brawler": {
+   "rating": 1,
+   "note": "Its brawler's flurry is not flurry of blows as written (ASK YOUR GM #2).",
+   "page": 2,
+   "db": "Brawler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Seal-breaker",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Monk (Unchained)",
+     10
+    ],
+    [
+     "Brother of the Seal",
+     10
+    ]
+   ],
+   "summary": "A human Unchained monk 5 who enters at 6th, flurries with awesome blows from 13th, breaks wards with stunning fist, and finishes as a monk."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Seal-breaker",
+   "rating": 3,
+   "pitch": "A human Unchained monk 5 who enters at 6th, flurries with awesome blows from 13th, breaks wards with stunning fist, and finishes as a monk.",
+   "online": "Online at 6th (unarmed combat); awesome blow at 9th; unsealing at 10th; hands of stone at 12th; rapid slam at 13th; unraveling at 15th.",
+   "round": "Flurry, folding an awesome blow into it to throw one foe into another; stun anything that stays close.",
+   "tags": [
+    "melee",
+    "control"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16, Dex 14, Con 14, Int 10, Wis 16 (14 + 2), Cha 10."
+    },
+    {
+     "what": "Classes",
+     "text": "Monk (Unchained) 5, Brother of the Seal 10, Monk (Unchained) 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any lawful."
+    }
+   ],
+   "multiclass": "Monk (Unchained) to 5, all ten levels of the class, then monk.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Monk (Unchained) 1: Improved Initiative, Combat Reflexes (human); Improved Unarmed Strike, Stunning Fist and Dodge (bonus)."
+    },
+    {
+     "lvl": 2,
+     "text": "Monk (Unchained) 2: Deflect Arrows (bonus). Evasion."
+    },
+    {
+     "lvl": 3,
+     "text": "Monk (Unchained) 3: Toughness. Ki pool."
+    },
+    {
+     "lvl": 5,
+     "text": "Monk (Unchained) 5: Iron Will. Five ranks of Knowledge (arcana)."
+    },
+    {
+     "lvl": 6,
+     "text": "Brother of the Seal 1: unarmed combat, water splitting stone."
+    },
+    {
+     "lvl": 7,
+     "text": "Brother of the Seal 2: Vital Strike. Trapfinding, gatekeeper."
+    },
+    {
+     "lvl": 9,
+     "text": "Brother of the Seal 4: Lightning Reflexes. Awesome Blow (bonus)."
+    },
+    {
+     "lvl": 10,
+     "text": "Brother of the Seal 5: unsealing."
+    },
+    {
+     "lvl": 11,
+     "text": "Brother of the Seal 6: Great Fortitude. Domino strike."
+    },
+    {
+     "lvl": 12,
+     "text": "Brother of the Seal 7: hands of stone."
+    },
+    {
+     "lvl": 13,
+     "text": "Brother of the Seal 8: Improved Vital Strike. Rapid slam."
+    },
+    {
+     "lvl": 15,
+     "text": "Brother of the Seal 10: Step Up. Unraveling."
+    },
+    {
+     "lvl": 16,
+     "text": "Monk (Unchained) 6: a monk bonus feat."
+    },
+    {
+     "lvl": 17,
+     "text": "Monk (Unchained) 7: Lunge."
+    },
+    {
+     "lvl": 19,
+     "text": "Monk (Unchained) 9: Greater Vital Strike."
+    },
+    {
+     "lvl": 20,
+     "text": "Monk (Unchained) 10: a monk bonus feat; unarmed strike as a 20th-level monk, one size larger."
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of mighty fists",
+     "why": "Enhancement for unarmed strikes."
+    },
+    {
+     "item": "Headband of inspired wisdom",
+     "why": "Awesome blow checks, stunning fist DCs and AC."
+    },
+    {
+     "item": "Bracers of armor",
+     "why": "The monk AC bonus stalls for ten levels."
+    }
+   ],
+   "weak_points": [
+    "Ki pool and the monk AC bonus stay at monk 5 levels until 16th.",
+    "Unchained monk BAB drops to 3/4 for ten levels.",
+    "Awesome blow on bigger foes costs ki or stunning fist uses."
+   ],
+   "eitr": "Under EitR, the monk's 1st-level feat is Unarmed Combatant instead of Improved Unarmed Strike (ASK YOUR GM #1); Stunning Fist is still a free monk feat. Dodge now includes Mobility.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Monk (Unchained)",
+     10
+    ],
+    [
+     "Brother of the Seal",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Unarmed Combatant for Improved Unarmed Strike",
+   "text": "With EitR on, no one has Improved Unarmed Strike. Agree that Unarmed Combatant meets the requirement; EitR's own swap tables treat it as the replacement.",
+   "entries": [
+    "Seal-breaker"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Flurry of blows from other classes",
+   "text": "The class needs the flurry of blows class feature. Agree whether a brawler's flurry or an archetype's flurry counts, and how unarmed combat stacks with it.",
+   "entries": [
+    "Seal-breaker"
+   ],
+   "page": 4
+  },
+  {
+   "n": 3,
+   "title": "Unchained monk features",
+   "text": "Unarmed combat names monk levels. Agree that Unchained monk levels count, and that Unchained flurry stacks the same way.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Seal-breaker"
+  ],
+  "not_dependent": [
+   "Class features",
+   "The entry level for a monk"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Seal-breaker"
+  ],
+  "not_dependent": [
+   "Class features",
+   "The entry level for a monk"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Monk (Unchained) 5": 6,
+    "Monk 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_brother_of_the_seal/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

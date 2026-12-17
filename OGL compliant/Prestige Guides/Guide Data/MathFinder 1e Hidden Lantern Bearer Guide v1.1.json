@@ -1,0 +1,385 @@
+{
+ "guide": "MathFinder 1e Hidden Lantern Bearer Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Hidden Lantern Bearer Guide (MF1)",
+ "classes": [
+  "Hidden Lantern Bearer"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Favored Enemy": {
+   "rating": 4,
+   "note": "At 2nd, favored enemy from a short list (aberration, animal, fey, humanoid (elf), outsider (evil), plant); stacks with other classes' favored enemy; a second one and +2 at 8th.",
+   "page": 2,
+   "db": "Favored Enemy (Ex)",
+   "ref": "classes/prestige.md:4482-4556",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lantern%20Bearer"
+  },
+  "feature:Fade from Sight": {
+   "rating": 4,
+   "note": "At 7th, class level rounds a day, a swift action lets you use Stealth while observed and with nothing to hide behind.",
+   "page": 2,
+   "db": "Fade from Sight (Su)",
+   "ref": "classes/prestige.md:4482-4556",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lantern%20Bearer"
+  },
+  "feature:Hidden Name 118 Alignment": {
+   "rating": 3,
+   "note": "At 9th, 1/day teleport to a studied elf gate (as word of recall, yourself and 50 lbs.), and dimension door 50 ft. twice a day as a swift action.",
+   "page": 2,
+   "db": "Hidden Name 118 Alignment (Su)",
+   "ref": "classes/prestige.md:4482-4556",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lantern%20Bearer"
+  },
+  "feature:Bringer of Brightness": {
+   "rating": 3,
+   "note": "At 10th, holy aura on yourself once a day.",
+   "page": 2,
+   "db": "Bringer of Brightness (Sp)",
+   "ref": "classes/prestige.md:4482-4556",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lantern%20Bearer"
+  },
+  "feature:Celestial Weaponry": {
+   "rating": 3,
+   "note": "At 6th, your attacks count as good-aligned against damage reduction.",
+   "page": 2,
+   "db": "Celestial Weaponry (Su)",
+   "ref": "classes/prestige.md:4482-4556",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lantern%20Bearer"
+  },
+  "feature:Bitter Armament": {
+   "rating": 3,
+   "note": "At 2nd, metal weapons and fired ammunition count as cold iron against damage reduction.",
+   "page": 2,
+   "db": "Bitter Armament (Su)",
+   "ref": "classes/prestige.md:4482-4556",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lantern%20Bearer"
+  },
+  "feature:Unbounded Stride": {
+   "rating": 2,
+   "note": "At 4th, class level rounds a day, a swift action makes you immune to effects that impede movement, magical ones included.",
+   "page": 2,
+   "db": "Unbounded Stride (Su)",
+   "ref": "classes/prestige.md:4482-4556",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lantern%20Bearer"
+  },
+  "feature:Proven Weapon Familiarity": {
+   "rating": 2,
+   "note": "At 5th, +1 attack and damage with longbows, shortbows, longswords, rapiers, short swords and elven weapons.",
+   "page": 2,
+   "db": "Proven Weapon Familiarity (Ex)",
+   "ref": "classes/prestige.md:4482-4556",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lantern%20Bearer"
+  },
+  "feature:Luminous Potency": {
+   "rating": 2,
+   "note": "+ class level on caster level checks against spell resistance with any of your spells or lantern arcana.",
+   "page": 2,
+   "db": "Luminous Potency (Su)",
+   "ref": "classes/prestige.md:4482-4556",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lantern%20Bearer"
+  },
+  "feature:Superior Discernment": {
+   "rating": 1,
+   "note": "At 3rd, Eagle Eyes, Elven Accuracy or Sharp Senses as a bonus feat, ignoring prerequisites.",
+   "page": 2,
+   "db": "Superior Discernment (Ex)",
+   "ref": "classes/prestige.md:4482-4556",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lantern%20Bearer"
+  },
+  "feeder:Ranger": {
+   "rating": 5,
+   "note": "All three skills fit, favored enemy stacks, and an archery style suits the bow familiarity.",
+   "page": 2,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  },
+  "feeder:Slayer": {
+   "rating": 3,
+   "note": "Full BAB and the skills fit; studied target and sneak attack stall.",
+   "page": 2,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feeder:Fighter": {
+   "rating": 3,
+   "note": "Full BAB and bonus feats; Knowledge (nature) is cross-class; weapon training stalls.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Hunter": {
+   "rating": 2,
+   "note": "Skills fit, but entry waits until 8th and the companion and spells stall.",
+   "page": 2,
+   "db": "Hunter",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Hunter"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Elven lamplighter",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Ranger",
+     10
+    ],
+    [
+     "Hidden Lantern Bearer",
+     10
+    ]
+   ],
+   "summary": "An elf ranger 5 with a longbow who enters at 6th, takes all ten Hidden Lantern Bearer levels for favored enemy and lantern arcana, and finishes as a ranger."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Elven lamplighter",
+   "rating": 4,
+   "pitch": "An elf ranger 5 with a longbow who enters at 6th, takes all ten Hidden Lantern Bearer levels for favored enemy and lantern arcana, and finishes as a ranger.",
+   "online": "Online at 6th (faerie fire); favored enemy at 7th; see invisibility at 8th; dispel magic at 10th; fade from sight and freedom of movement at 12th; holy aura at 15th.",
+   "round": "Full attack with Rapid Shot and Manyshot against your favored enemy; faerie fire or see invisibility on hidden foes; dispel magic on enemy buffs.",
+   "tags": [
+    "ranged",
+    "utility"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Elf: elven weapon familiarity and +2 Int for lantern arcana."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 14, Dex 18 (16 + 2), Con 12 (14 - 2), Int 14 (12 + 2), Wis 14, Cha 8."
+    },
+    {
+     "what": "Classes",
+     "text": "Ranger 5, Hidden Lantern Bearer 10, ranger 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any good."
+    }
+   ],
+   "multiclass": "Ranger to 5, all ten Hidden Lantern Bearer levels, then ranger.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Ranger 1: Point-Blank Shot. Favored enemy."
+    },
+    {
+     "lvl": 2,
+     "text": "Ranger 2: Precise Shot (bonus) from combat style."
+    },
+    {
+     "lvl": 3,
+     "text": "Ranger 3: Rapid Shot. Endurance (bonus)."
+    },
+    {
+     "lvl": 5,
+     "text": "Ranger 5: Deadly Aim. BAB +5; 5 ranks each in Knowledge (dungeoneering) and Survival, 2 in Knowledge (nature)."
+    },
+    {
+     "lvl": 6,
+     "text": "Hidden Lantern Bearer 1: lantern arcana, luminous potency."
+    },
+    {
+     "lvl": 7,
+     "text": "Hidden Lantern Bearer 2: Manyshot. Favored enemy, bitter armament."
+    },
+    {
+     "lvl": 8,
+     "text": "Hidden Lantern Bearer 3: Elven Accuracy (bonus) from superior discernment."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Lantern Bearer 4: Clustered Shots. Unbounded stride."
+    },
+    {
+     "lvl": 10,
+     "text": "Hidden Lantern Bearer 5: proven weapon familiarity."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Lantern Bearer 6: Improved Critical (longbow). Celestial weaponry."
+    },
+    {
+     "lvl": 12,
+     "text": "Hidden Lantern Bearer 7: fade from sight."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Lantern Bearer 8: Weapon Focus (longbow). Second favored enemy."
+    },
+    {
+     "lvl": 14,
+     "text": "Hidden Lantern Bearer 9: aiudara alignment."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Lantern Bearer 10: Toughness. Bringer of brightness."
+    },
+    {
+     "lvl": 16,
+     "text": "Ranger 6: Improved Precise Shot (bonus) from combat style."
+    },
+    {
+     "lvl": 17,
+     "text": "Ranger 7: Iron Will."
+    },
+    {
+     "lvl": 19,
+     "text": "Ranger 9: Lightning Reflexes."
+    },
+    {
+     "lvl": 20,
+     "text": "Ranger 10: Pinpoint Targeting (bonus) from combat style."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 composite longbow (Str 14)",
+     "why": "Familiarity and Strength damage."
+    },
+    {
+     "item": "Belt of incredible dexterity",
+     "why": "Attack, AC and Reflex."
+    },
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Lantern arcana DCs and the Int floor."
+    }
+   ],
+   "weak_points": [
+    "Ranger spells and hunter's bond progress stall for ten levels.",
+    "Lantern arcana DCs use Intelligence, a secondary score here.",
+    "Favored enemy list is short."
+   ],
+   "eitr": "Under EitR, Deadly Aim is removed (Risky Strike covers ranged attacks), Point-Blank Shot needs Precise Shot (swap the 1st- and 2nd-level picks), and Weapon Focus and Improved Critical cover all bows.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Ranger",
+     10
+    ],
+    [
+     "Hidden Lantern Bearer",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "How favored enemy stacks",
+   "text": "The class says its levels stack with other classes that grant favored enemy, but not how (bonus, extra picks, or both). Agree with your GM how a ranger's favored enemy and this one combine.",
+   "entries": [
+    "Elven lamplighter"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Elven lamplighter"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Elven lamplighter"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Ranger 5": 6,
+    "Slayer 5": 6,
+    "Fighter 5": 6,
+    "Hunter 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_lantern_bearer/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (fourth rules pass: superior discernment ignores prerequisites, so its feats need no elf or keen senses)"
+ }
+}

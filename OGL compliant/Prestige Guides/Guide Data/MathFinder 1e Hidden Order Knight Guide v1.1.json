@@ -1,0 +1,383 @@
+{
+ "guide": "MathFinder 1e Hidden Order Knight Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Hidden Order Knight Guide (MF1)",
+ "classes": [
+  "Hidden Order Knight"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Smite Chaos": {
+   "rating": 4,
+   "note": "As the paladin's smite evil, against chaotic creatures: 1/day at 1st, 2 at 4th, 3 at 7th, 4 at 10th; twice as effective against chaotic outsiders, chaotic aberrations and fey.",
+   "page": 2,
+   "db": "Smite Chaos (Su)",
+   "ref": "classes/prestige.md:3730-3794",
+   "source": "Adventurer's Guide, Hidden Middle Sea World Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight"
+  },
+  "feature:Force of Will": {
+   "rating": 3,
+   "note": "+2 on Will saves against one of charm, compulsion, glamer, fear, figment, pattern or phantasm at 3rd; +4/+2 at 6th; +6/+4/+2 at 9th.",
+   "page": 2,
+   "db": "Force of Will (Ex)",
+   "ref": "classes/prestige.md:3730-3794",
+   "source": "Adventurer's Guide, Hidden Middle Sea World Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight"
+  },
+  "feature:Disciplines": {
+   "rating": 3,
+   "note": "One at 3rd (from your order), 6th (any order) and 9th (any but pentamic faith); each usable as many times a day as you have disciplines. DC 10 + level + Cha.",
+   "page": 2,
+   "db": "Disciplines",
+   "ref": "classes/prestige.md:3730-3794",
+   "source": "Adventurer's Guide, Hidden Middle Sea World Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight"
+  },
+  "feature:Infernal Armor": {
+   "rating": 3,
+   "note": "At 9th, in Hidden Order Knight armor: darkvision through any darkness, fire resistance 30, acid and cold resistance 10, and +2 on Charisma checks with lawful nongood creatures.",
+   "page": 2,
+   "db": "Infernal Armor (Su)",
+   "ref": "classes/prestige.md:3730-3794",
+   "source": "Adventurer's Guide, Hidden Middle Sea World Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight"
+  },
+  "feature:Hell’s Knight": {
+   "rating": 3,
+   "note": "At 10th, give a weapon axiomatic, flaming burst or unholy while within 100 feet; immune to fire in Hidden Order Knight plate.",
+   "page": 2,
+   "db": "Hell’s Knight (Su)",
+   "ref": "classes/prestige.md:3730-3794",
+   "source": "Adventurer's Guide, Hidden Middle Sea World Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight"
+  },
+  "feature:Hidden Order Knight Armor": {
+   "rating": 2,
+   "note": "At 2nd, wear Hidden Order Knight plate with no speed loss; its armor check penalty falls and max Dex rises by 1 (2 at 5th, 3 at 8th).",
+   "page": 2,
+   "db": "Hidden Order Knight Armor (Ex)",
+   "ref": "classes/prestige.md:3730-3794",
+   "source": "Adventurer's Guide, Hidden Middle Sea World Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight"
+  },
+  "feature:Discern Lies": {
+   "rating": 2,
+   "note": "At 2nd, discern lies 3 + Cha times a day at your character level.",
+   "page": 2,
+   "db": "Discern Lies (Sp)",
+   "ref": "classes/prestige.md:3730-3794",
+   "source": "Adventurer's Guide, Hidden Middle Sea World Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight"
+  },
+  "feature:Lawbringer": {
+   "rating": 1,
+   "note": "At 7th, your attacks count as lawful against DR.",
+   "page": 2,
+   "db": "Lawbringer (Ex)",
+   "ref": "classes/prestige.md:3730-3794",
+   "source": "Adventurer's Guide, Hidden Middle Sea World Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight"
+  },
+  "feeder:Fighter": {
+   "rating": 4,
+   "note": "Three bonus feats by 5th set up a weapon line; armor and weapon training stall.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Paladin": {
+   "rating": 3,
+   "note": "Smite chaos on top of smite evil; spells, lay on hands and mercies stall.",
+   "page": 2,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  },
+  "feeder:Cavalier": {
+   "rating": 3,
+   "note": "Intimidate as a class skill; order and challenge stall.",
+   "page": 2,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feeder:Samurai": {
+   "rating": 3,
+   "note": "As the cavalier.",
+   "page": 2,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Order's hammer",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Hidden Order Knight",
+     10
+    ]
+   ],
+   "summary": "A human lawful fighter 5 with a halberd who enters at 6th and smites chaotic foes four times a day by 15th."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Order's hammer",
+   "rating": 3,
+   "pitch": "A human lawful fighter 5 with a halberd who enters at 6th and smites chaotic foes four times a day by 15th.",
+   "online": "Online at 6th (smite chaos); discern lies at 7th; first discipline at 8th; lawbringer at 12th; infernal armor at 14th; Hell's knight at 15th.",
+   "round": "Smite the biggest chaotic foe, then Power Attack full attacks; use reach to hold the line.",
+   "tags": [
+    "melee",
+    "smite"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 14, Int 10, Wis 12, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Fighter 5, Hidden Order Knight 10, fighter 5."
+    },
+    {
+     "what": "Weapon",
+     "text": "Halberd, in Hidden Order Knight plate."
+    }
+   ],
+   "multiclass": "Fighter to 5, all ten Hidden Order Knight levels, then fighter.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Fighter 1: Power Attack, Weapon Focus (halberd) (human), Furious Focus (bonus)."
+    },
+    {
+     "lvl": 2,
+     "text": "Fighter 2: Combat Reflexes (bonus)."
+    },
+    {
+     "lvl": 3,
+     "text": "Fighter 3: Cleave."
+    },
+    {
+     "lvl": 4,
+     "text": "Fighter 4: Weapon Specialization (halberd) (bonus)."
+    },
+    {
+     "lvl": 5,
+     "text": "Fighter 5: Iron Will. 5 ranks in Intimidate, 2 in Knowledge (planes)."
+    },
+    {
+     "lvl": 6,
+     "text": "Hidden Order Knight 1: order, smite chaos 1/day, detect chaos."
+    },
+    {
+     "lvl": 7,
+     "text": "Hidden Order Knight 2: Vital Strike. Discern lies, Hidden Order Knight armor 1."
+    },
+    {
+     "lvl": 8,
+     "text": "Hidden Order Knight 3: first discipline, force of will."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Order Knight 4: Improved Critical (halberd). Smite chaos 2/day."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Order Knight 6: Great Cleave. Second discipline."
+    },
+    {
+     "lvl": 12,
+     "text": "Hidden Order Knight 7: lawbringer, smite chaos 3/day."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Order Knight 8: Improved Vital Strike."
+    },
+    {
+     "lvl": 14,
+     "text": "Hidden Order Knight 9: third discipline, infernal armor."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Order Knight 10: Critical Focus. Hell's knight, smite chaos 4/day."
+    },
+    {
+     "lvl": 16,
+     "text": "Fighter 6: Lunge (bonus)."
+    },
+    {
+     "lvl": 17,
+     "text": "Fighter 7: Dazzling Display."
+    },
+    {
+     "lvl": 18,
+     "text": "Fighter 8: Greater Weapon Focus (halberd) (bonus)."
+    },
+    {
+     "lvl": 19,
+     "text": "Fighter 9: Staggering Critical."
+    },
+    {
+     "lvl": 20,
+     "text": "Fighter 10: Bleeding Critical (bonus)."
+    }
+   ],
+   "items": [
+    {
+     "item": "Hidden Order Knight plate",
+     "why": "The class's armor; most features need it."
+    },
+    {
+     "item": "Belt of giant strength",
+     "why": "Attack and damage."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Fighter weapon and armor training stall for ten levels.",
+    "Smite chaos is wasted against lawful or neutral foes.",
+    "Few skill ranks; Knowledge (planes) is cross-class."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike replaces it), so Furious Focus changes (Cleave no longer needs Power Attack); Weapon Focus and Improved Critical cover all polearms.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Hidden Order Knight",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Slaying the devil",
+   "text": "Entry needs you to slay a devil with more Hit Dice than your character level, witnessed by a Hidden Order Knight. That is a hard fight at 5th or 6th; agree with your GM when and how it happens, since it sets your real entry level.",
+   "entries": [
+    "Order's hammer"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Orders and disciplines",
+   "text": "The reference text names the order rule but not the orders' disciplines. Agree your order and its disciplines with your GM from the source book before you plan levels 8, 11 and 14.",
+   "entries": [
+    "Order's hammer"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Order's hammer"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "Routes and entry levels"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Order's hammer"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "Routes and entry levels"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Fighter 5": 6,
+    "Cavalier 5": 6,
+    "Paladin 5": 6,
+    "Samurai 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_hellknight/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (fourth rules pass: EitR note says Cleave no longer needs Power Attack)"
+ }
+}

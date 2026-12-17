@@ -1,0 +1,376 @@
+{
+ "guide": "MathFinder 1e Mystery Cultist Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Mystery Cultist Guide (MF1)",
+ "classes": [
+  "Mystery Cultist"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Celestial Boon": {
+   "rating": 4,
+   "note": "At 3rd, 6th and 9th, your empyreal lord's three boons from Celestial Obedience, early (ASK YOUR GM #1).",
+   "page": 2,
+   "db": "Celestial Boon",
+   "ref": "classes/prestige.md:5352-5542",
+   "source": "Chronicle of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mystery%20Cultist"
+  },
+  "feature:Summon Celestial": {
+   "rating": 4,
+   "note": "At 4th, summon monster VI once a day (a lillend, bralanis or hound archons); at 8th, also summon monster VIII once a day.",
+   "page": 2,
+   "db": "Summon Celestial (Sp)",
+   "ref": "classes/prestige.md:5352-5542",
+   "source": "Chronicle of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mystery%20Cultist"
+  },
+  "feature:Brand of Healing": {
+   "rating": 4,
+   "note": "At 4th, heal once a day as a spell-like ability.",
+   "page": 2,
+   "db": "Brand of Healing (Sp)",
+   "ref": "classes/prestige.md:5352-5542",
+   "source": "Chronicle of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mystery%20Cultist"
+  },
+  "feature:Fervor": {
+   "rating": 3,
+   "note": "At 5th, class level rounds a day: +2 sacred on weapon attack and damage, DR 5/evil, +2 caster level for level-based effects, +10 ft. speed; -4 on Charisma checks after.",
+   "page": 2,
+   "db": "Fervor (Su)",
+   "ref": "classes/prestige.md:5352-5542",
+   "source": "Chronicle of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mystery%20Cultist"
+  },
+  "feature:Glorious Aura": {
+   "rating": 3,
+   "note": "At 2nd, class level rounds a day: +4 Charisma and a 10-ft. aura that frightens (Will DC 10 + class level + Cha).",
+   "page": 2,
+   "db": "Glorious Aura (Su)",
+   "ref": "classes/prestige.md:5352-5542",
+   "source": "Chronicle of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mystery%20Cultist"
+  },
+  "feature:Sacred Haven": {
+   "rating": 2,
+   "note": "At 10th, once a day, plane shift yourself and one ally per class level to your room at your patron's home.",
+   "page": 2,
+   "db": "Sacred Haven (Su)",
+   "ref": "classes/prestige.md:5352-5542",
+   "source": "Chronicle of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mystery%20Cultist"
+  },
+  "feature:Incorruptible": {
+   "rating": 2,
+   "note": "At 7th, +2 on saves against disease and poison; your body does not decay and cannot be made undead.",
+   "page": 2,
+   "db": "Incorruptible (Su)",
+   "ref": "classes/prestige.md:5352-5542",
+   "source": "Chronicle of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mystery%20Cultist"
+  },
+  "feature:Obedience": {
+   "rating": 1,
+   "note": "Perform your patron's daily obedience or lose the class's abilities.",
+   "page": 2,
+   "db": "Obedience (Ex)",
+   "ref": "classes/prestige.md:5352-5542",
+   "source": "Chronicle of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mystery%20Cultist"
+  },
+  "feature:Blessed": {
+   "rating": 1,
+   "note": "Your soul goes to the good planes; if raised, one question as contact other plane.",
+   "page": 2,
+   "db": "Blessed (Ex)",
+   "ref": "classes/prestige.md:5352-5542",
+   "source": "Chronicle of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mystery%20Cultist"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "Full casting climbs, both Knowledges fit, and Celestial is a bonus language.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Oracle": {
+   "rating": 4,
+   "note": "Full casting climbs and Charisma powers glorious aura.",
+   "page": 2,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  },
+  "feeder:Paladin": {
+   "rating": 2,
+   "note": "Spells climb slowly; smite and lay on hands stall.",
+   "page": 2,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  },
+  "feeder:Warpriest": {
+   "rating": 2,
+   "note": "Spells climb; blessings and fervor stall.",
+   "page": 2,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Herald of the empyreal",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Mystery Cultist",
+     10
+    ]
+   ],
+   "summary": "A human cleric 7 of an empyreal lord who enters at 8th, takes all ten levels for the boons, heal and summons, and finishes as a cleric."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Herald of the empyreal",
+   "rating": 3,
+   "pitch": "A human cleric 7 of an empyreal lord who enters at 8th, takes all ten levels for the boons, heal and summons, and finishes as a cleric.",
+   "online": "Online at 8th; glorious aura at 9th; first boon at 10th; heal and summon monster VI at 11th; fervor at 12th; summon monster VIII at 15th.",
+   "round": "Cast your best spell; enter fervor for +2 caster level on key spells; summon celestials once a day; heal 1/day in an emergency.",
+   "tags": [
+    "casting",
+    "support"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 14, Con 14, Int 10, Wis 18 (16 + 2), Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Cleric 7, Mystery Cultist 10, cleric 3."
+    },
+    {
+     "what": "Faith",
+     "text": "An empyreal lord; any good."
+    }
+   ],
+   "multiclass": "Cleric to 7, all ten cultist levels, then cleric.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Cleric 1: Selective Channeling, Improved Initiative (human). Celestial as a bonus language."
+    },
+    {
+     "lvl": 3,
+     "text": "Cleric 3: Celestial Obedience. 3 ranks in Knowledge (planes)."
+    },
+    {
+     "lvl": 5,
+     "text": "Cleric 5: Spell Focus (conjuration)."
+    },
+    {
+     "lvl": 7,
+     "text": "Cleric 7: Augment Summoning. 7 ranks in Knowledge (religion)."
+    },
+    {
+     "lvl": 8,
+     "text": "Mystery Cultist 1: blessed, obedience."
+    },
+    {
+     "lvl": 9,
+     "text": "Mystery Cultist 2: Extend Spell. Glorious aura."
+    },
+    {
+     "lvl": 10,
+     "text": "Mystery Cultist 3: celestial boon 1."
+    },
+    {
+     "lvl": 11,
+     "text": "Mystery Cultist 4: Quicken Spell. Brand of healing, summon celestial."
+    },
+    {
+     "lvl": 12,
+     "text": "Mystery Cultist 5: fervor."
+    },
+    {
+     "lvl": 13,
+     "text": "Mystery Cultist 6: Iron Will. Celestial boon 2."
+    },
+    {
+     "lvl": 14,
+     "text": "Mystery Cultist 7: incorruptible."
+    },
+    {
+     "lvl": 15,
+     "text": "Mystery Cultist 8: Toughness. Summon monster VIII."
+    },
+    {
+     "lvl": 16,
+     "text": "Mystery Cultist 9: celestial boon 3."
+    },
+    {
+     "lvl": 17,
+     "text": "Mystery Cultist 10: Lightning Reflexes. Sacred haven."
+    },
+    {
+     "lvl": 19,
+     "text": "Cleric 9: Great Fortitude."
+    },
+    {
+     "lvl": 20,
+     "text": "Cleric 10: cleric caster level 19; 9th-level cleric spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of inspired wisdom",
+     "why": "Spells and DCs."
+    },
+    {
+     "item": "Pearl of power",
+     "why": "Recover a used spell slot."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "One caster level is lost, at 1st.",
+    "Channel energy and domain powers stall for ten levels.",
+    "A daily obedience and a good alignment are required."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Mystery Cultist",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Your empyreal lord's boons",
+   "text": "Celestial boon and the obedience depend on your empyreal lord, and their text is in Chronicle of the Righteous, not the reference files. Read them with your GM.",
+   "entries": [
+    "Herald of the empyreal"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "The celestial awakening",
+   "text": "Entry needs a spiritual awakening by a celestial. Agree with your GM how and when that happens in your campaign.",
+   "entries": [
+    "Herald of the empyreal"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 8,
+   "qualifies_at": 7,
+   "levels": 10,
+   "routes": {
+    "Cleric 7": 8,
+    "Oracle 7": 8,
+    "Paladin 7": 8,
+    "Warpriest 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_mystery_cultist/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

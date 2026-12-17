@@ -1,0 +1,368 @@
+{
+ "guide": "MathFinder 1e Twilight Talon Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Twilight Talon Guide (MF1)",
+ "classes": [
+  "Twilight Talon"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Enhanced Tattoo": {
+   "rating": 4,
+   "note": "At 2nd and every 2 levels, one spell-like ability a day at your character level: disguise self, invisibility, glibness, modify memory, mislead and more.",
+   "page": 2,
+   "db": "Enhanced Tattoo (Sp)",
+   "ref": "classes/prestige.md:8960-9019",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Twilight%20Talon"
+  },
+  "feature:Unassuming Presence": {
+   "rating": 4,
+   "note": "At 6th, 3/day, a swift-action Bluff against every enemy within 30 ft.; if all fail, Stealth as if you had concealment, + class level.",
+   "page": 2,
+   "db": "Unassuming Presence (Su)",
+   "ref": "classes/prestige.md:8960-9019",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Twilight%20Talon"
+  },
+  "feature:Sneak Attack": {
+   "rating": 4,
+   "note": "+1d6 at 1st, 4th, 7th and 10th, stacking with other sneak attack.",
+   "page": 2,
+   "db": "Sneak Attack",
+   "ref": "classes/prestige.md:8960-9019",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Twilight%20Talon"
+  },
+  "feature:Resourceful Agent": {
+   "rating": 3,
+   "note": "At 2nd, improvised weapons deal a step more damage; at 5th they threaten on 19-20 and you get Critical Focus; Staggering Critical at 9th.",
+   "page": 2,
+   "db": "Resourceful Agent (Ex)",
+   "ref": "classes/prestige.md:8960-9019",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Twilight%20Talon"
+  },
+  "feature:Dead Drop": {
+   "rating": 2,
+   "note": "At 5th, pay into a fund in town and later buy Core Rulebook gear from a cache in the wild.",
+   "page": 2,
+   "db": "Dead Drop (Ex)",
+   "ref": "classes/prestige.md:8960-9019",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Twilight%20Talon"
+  },
+  "feature:Eye for Detail": {
+   "rating": 2,
+   "note": "At 3rd, +8 on Linguistics checks to forge government documents.",
+   "page": 2,
+   "db": "Eye for Detail (Ex)",
+   "ref": "classes/prestige.md:8960-9019",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Twilight%20Talon"
+  },
+  "feature:Many Hats": {
+   "rating": 1,
+   "note": "Use Sense Motive in place of a Profession check near someone who has that Profession.",
+   "page": 2,
+   "db": "Many Hats (Ex)",
+   "ref": "classes/prestige.md:8960-9019",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Twilight%20Talon"
+  },
+  "feeder:Rogue": {
+   "rating": 4,
+   "note": "Every skill fits and sneak attack stacks; talents stall.",
+   "page": 2,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "feeder:Investigator": {
+   "rating": 3,
+   "note": "Every skill fits and inspiration helps; studied combat stalls.",
+   "page": 2,
+   "db": "Investigator",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Investigator"
+  },
+  "feeder:Slayer": {
+   "rating": 3,
+   "note": "Sneak attack and studied target; Linguistics is cross-class; talents stall.",
+   "page": 2,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feeder:Vigilante": {
+   "rating": 2,
+   "note": "Social identity suits a spy; enters at 6th; talents stall.",
+   "page": 2,
+   "db": "Vigilante",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Vigilante"
+  },
+  "feeder:Bard": {
+   "rating": 2,
+   "note": "Social skills and Cha fit the tattoo DCs; casting stalls.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Hidden Republic infiltrator",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Rogue",
+     10
+    ],
+    [
+     "Twilight Talon",
+     10
+    ]
+   ],
+   "summary": "A human rogue 5 who enters at 6th, takes all ten levels for the tattoo spells and improvised-weapon tricks, and finishes as a rogue."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Hidden Republic infiltrator",
+   "rating": 3,
+   "pitch": "A human rogue 5 who enters at 6th, takes all ten levels for the tattoo spells and improvised-weapon tricks, and finishes as a rogue.",
+   "online": "Online at 6th (sneak attack +4d6); disguise self at 7th; Critical Focus at 10th; unassuming presence at 11th; Staggering Critical at 14th.",
+   "round": "Stay hidden or in cover; strike a flat-footed foe with an improvised weapon for sneak attack; use unassuming presence to vanish again.",
+   "tags": [
+    "skills",
+    "melee"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 14, Dex 18 (16 + 2), Con 12, Int 13, Wis 13, Cha 12."
+    },
+    {
+     "what": "Classes",
+     "text": "Rogue 5, Twilight Talon 10, rogue 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any nonevil."
+    }
+   ],
+   "multiclass": "Rogue to 5, all ten Twilight Talon levels, then rogue.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rogue 1: Catch Off-Guard, Twilight Tattoo (human)."
+    },
+    {
+     "lvl": 2,
+     "text": "Rogue 2: fast stealth (talent)."
+    },
+    {
+     "lvl": 3,
+     "text": "Rogue 3: Skill Focus (Bluff)."
+    },
+    {
+     "lvl": 4,
+     "text": "Rogue 4: combat trick (talent); Combat Reflexes (bonus) from combat trick."
+    },
+    {
+     "lvl": 5,
+     "text": "Rogue 5: Iron Will. 5 ranks in Bluff, Disguise and Stealth; 2 in Knowledge (local) and Linguistics."
+    },
+    {
+     "lvl": 6,
+     "text": "Twilight Talon 1: sneak attack, many hats."
+    },
+    {
+     "lvl": 7,
+     "text": "Twilight Talon 2: Improved Initiative. Enhanced tattoo (disguise self), resourceful agent."
+    },
+    {
+     "lvl": 8,
+     "text": "Twilight Talon 3: eye for detail."
+    },
+    {
+     "lvl": 9,
+     "text": "Twilight Talon 4: Dodge. Enhanced tattoo (invisibility)."
+    },
+    {
+     "lvl": 10,
+     "text": "Twilight Talon 5: Critical Focus (bonus) from resourceful agent. Dead drop."
+    },
+    {
+     "lvl": 11,
+     "text": "Twilight Talon 6: Toughness. Enhanced tattoo (glibness), unassuming presence."
+    },
+    {
+     "lvl": 13,
+     "text": "Twilight Talon 8: Improvised Weapon Mastery. Enhanced tattoo (modify memory)."
+    },
+    {
+     "lvl": 14,
+     "text": "Twilight Talon 9: Staggering Critical (bonus) from resourceful agent."
+    },
+    {
+     "lvl": 15,
+     "text": "Twilight Talon 10: Lightning Reflexes. Enhanced tattoo (mislead)."
+    },
+    {
+     "lvl": 17,
+     "text": "Rogue 7: Great Fortitude."
+    },
+    {
+     "lvl": 19,
+     "text": "Rogue 9: Improved Iron Will."
+    }
+   ],
+   "items": [
+    {
+     "item": "Hat of disguise",
+     "why": "Covers on demand, with the veil."
+    },
+    {
+     "item": "Belt of physical might",
+     "why": "Str for improvised weapons and Dex for Stealth."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Rogue talents and sneak attack grow slower for ten levels.",
+    "Each tattoo spell-like ability is once a day.",
+    "Improvised weapons depend on what is at hand."
+   ],
+   "eitr": "Under EitR, Catch Off-Guard's feat entry needs Unarmed Combatant and Dex 13 (ASK YOUR GM #2): take Unarmed Combatant and Catch Off-Guard at 1st and Twilight Tattoo at 3rd. Improvised Weapon Mastery then needs Unarmed Combatant and BAB +6, and only raises damage; Dodge includes Mobility.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Rogue",
+     10
+    ],
+    [
+     "Twilight Talon",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "The Hidden Eagle Order knight invitation",
+   "text": "The class needs an invitation from a senior Hidden Eagle Order knight, and Twilight Tattoo needs you to be affiliated with the Twilight Talons. Agree with your GM how your character joins, and what the Talons expect in return.",
+   "entries": [
+    "Hidden Republic infiltrator"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Catch Off-Guard under EitR",
+   "text": "EitR's Table 1-1 lists no prerequisite for Catch Off-Guard, but its feat entry needs Unarmed Combatant and Dex 13. Agree which applies, and whether resourceful agent's damage step stacks with EitR's Improvised Weapon Mastery.",
+   "entries": [
+    "Hidden Republic infiltrator"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Hidden Republic infiltrator"
+  ],
+  "not_dependent": [
+   "Skill and special requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Hidden Republic infiltrator"
+  ],
+  "not_dependent": [
+   "Skill and special requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Rogue 5": 6,
+    "Investigator 5": 6,
+    "Slayer 5": 6,
+    "Bard 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_twilight_talon/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

@@ -1,0 +1,367 @@
+{
+ "guide": "MathFinder 1e Hidden Elixir Land Alchemist Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Hidden Elixir Land Alchemist Guide (MF1)",
+ "classes": [
+  "Hidden Elixir Land Alchemist"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Healing Solution": {
+   "rating": 4,
+   "note": "A full round turns two extracts or spells into a cure light wounds extract; cure moderate at 3rd, serious at 5th, critical at 7th, breath of life at 9th.",
+   "page": 2,
+   "db": "Healing Solution (Su)",
+   "ref": "classes/prestige.md:8884-8956",
+   "source": "People of the Sands",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Elixir%20Land%20Alchemist"
+  },
+  "feature:Curative Enhancement": {
+   "rating": 3,
+   "note": "At 3rd and every 2 levels, a condition your healing solution can remove (fatigued, sickened, staggered, poisoned, paralyzed...) by curing one step less.",
+   "page": 2,
+   "db": "Curative Enhancement (Su)",
+   "ref": "classes/prestige.md:8884-8956",
+   "source": "People of the Sands",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Elixir%20Land%20Alchemist"
+  },
+  "feature:Hidden Elixir Land Discovery": {
+   "rating": 3,
+   "note": "At 2nd, 4th, 6th and 8th, a discovery from a short list (infusion, combine extracts, healing touch, shared infusion...); class levels count as alchemist levels for these.",
+   "page": 2,
+   "db": "Hidden Elixir Land Discovery",
+   "ref": "classes/prestige.md:8884-8956",
+   "source": "People of the Sands",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Elixir%20Land%20Alchemist"
+  },
+  "feature:Bombs": {
+   "rating": 2,
+   "note": "At 3rd, 6th and 9th, +1d6 bomb damage and one more bomb a day; a non-alchemist gets bombs of an alchemist of 1/3 class level.",
+   "page": 2,
+   "db": "Bombs",
+   "ref": "classes/prestige.md:8884-8956",
+   "source": "People of the Sands",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Elixir%20Land%20Alchemist"
+  },
+  "feature:Bottled Elemental": {
+   "rating": 2,
+   "note": "A Hidden Elixir Land discovery from 8th level with bottled ooze: a bottled elemental that bursts out when the bottle breaks.",
+   "page": 2,
+   "db": "Bottled Elemental (Su)",
+   "ref": "classes/prestige.md:8884-8956",
+   "source": "People of the Sands",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Elixir%20Land%20Alchemist"
+  },
+  "feature:Eternal Youth": {
+   "rating": 1,
+   "note": "At 10th, the eternal youth grand discovery: no more aging penalties.",
+   "page": 2,
+   "db": "Eternal Youth (Su)",
+   "ref": "classes/prestige.md:8884-8956",
+   "source": "People of the Sands",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Elixir%20Land%20Alchemist"
+  },
+  "feeder:Alchemist": {
+   "rating": 4,
+   "note": "Brew Potion free, every skill a class skill, and extracts advance; mutagen and bombs grow slower.",
+   "page": 2,
+   "db": "Alchemist",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Alchemist"
+  },
+  "feeder:Wizard": {
+   "rating": 2,
+   "note": "Healing solution gives a wizard cures from spare slots; Profession (herbalist) and the bonus feat cost little.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Investigator": {
+   "rating": 2,
+   "note": "Has extracts and the skills, but needs Brew Potion and a ruling on extract advancement; inspiration and talents stall.",
+   "page": 2,
+   "db": "Investigator",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Investigator"
+  },
+  "feeder:Sorcerer": {
+   "rating": 1,
+   "note": "Works, but two spells per cure is costly with few slots known.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Sun orchid healer",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Alchemist",
+     10
+    ],
+    [
+     "Hidden Elixir Land Alchemist",
+     10
+    ]
+   ],
+   "summary": "A human alchemist 5 who enters at 6th, takes all ten levels for cures that lift conditions, and finishes as an alchemist."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Sun orchid healer",
+   "rating": 3,
+   "pitch": "A human alchemist 5 who enters at 6th, takes all ten levels for cures that lift conditions, and finishes as an alchemist.",
+   "online": "Online at 6th (healing solution); infusion at 2nd; cure moderate and the first curative enhancement at 8th; healing touch at 9th; breath of life at 14th.",
+   "round": "Throw a bomb or buff; between fights or in an emergency, fuse two extracts into a cure that also removes sickened or staggered.",
+   "tags": [
+    "healing",
+    "support"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 16, Con 14, Int 18 (16 + 2), Wis 12, Cha 8."
+    },
+    {
+     "what": "Classes",
+     "text": "Alchemist 5, Hidden Elixir Land Alchemist 10, alchemist 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any."
+    }
+   ],
+   "multiclass": "Alchemist to 5, all ten Hidden Elixir Land levels, then alchemist.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Alchemist 1: Point-Blank Shot, Improved Initiative (human); Brew Potion (bonus) from alchemy; Throw Anything (bonus) from alchemist."
+    },
+    {
+     "lvl": 2,
+     "text": "Alchemist 2: discovery: infusion."
+    },
+    {
+     "lvl": 3,
+     "text": "Alchemist 3: Precise Shot."
+    },
+    {
+     "lvl": 4,
+     "text": "Alchemist 4: discovery: precise bombs."
+    },
+    {
+     "lvl": 5,
+     "text": "Alchemist 5: Extra Bombs. 5 ranks each in Craft (alchemy), Knowledge (nature), Profession (herbalist) and Spellcraft."
+    },
+    {
+     "lvl": 6,
+     "text": "Hidden Elixir Land Alchemist 1: healing solution."
+    },
+    {
+     "lvl": 7,
+     "text": "Hidden Elixir Land Alchemist 2: Toughness. Hidden Elixir Land discovery: spontaneous healing."
+    },
+    {
+     "lvl": 8,
+     "text": "Hidden Elixir Land Alchemist 3: bombs, curative enhancement (sickened)."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Elixir Land Alchemist 4: Iron Will. Hidden Elixir Land discovery: healing touch."
+    },
+    {
+     "lvl": 10,
+     "text": "Hidden Elixir Land Alchemist 5: curative enhancement (staggered)."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Elixir Land Alchemist 6: Rapid Shot. Bombs; Hidden Elixir Land discovery: shared infusion."
+    },
+    {
+     "lvl": 12,
+     "text": "Hidden Elixir Land Alchemist 7: curative enhancement (poisoned)."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Elixir Land Alchemist 8: Lightning Reflexes. Hidden Elixir Land discovery: combine extracts."
+    },
+    {
+     "lvl": 14,
+     "text": "Hidden Elixir Land Alchemist 9: bombs, curative enhancement (paralyzed)."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Elixir Land Alchemist 10: Great Fortitude. Eternal youth."
+    },
+    {
+     "lvl": 16,
+     "text": "Alchemist 6: discovery."
+    },
+    {
+     "lvl": 17,
+     "text": "Alchemist 7: Improved Iron Will."
+    },
+    {
+     "lvl": 19,
+     "text": "Alchemist 9: Combat Reflexes."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Extracts, bombs and skill points."
+    },
+    {
+     "item": "Belt of incredible dexterity",
+     "why": "Bomb attack rolls."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Bombs reach 8d6 by 19th in place of an alchemist's 10d6; mutagen stalls.",
+    "Each cure costs two extracts of its level.",
+    "Hidden Elixir Land discoveries come from a short list."
+   ],
+   "eitr": "The alchemist's 1st-level Throw Anything bonus feat no longer exists under EitR (ASK YOUR GM #1). Under EitR, Point-Blank Shot needs Precise Shot, so take Precise Shot at 1st and Point-Blank Shot at 3rd.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Alchemist",
+     10
+    ],
+    [
+     "Hidden Elixir Land Alchemist",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Throw Anything under EitR",
+   "text": "EitR removes Throw Anything (absorbed into Catch Off-Guard, whose EitR entry adds Unarmed Combatant and Dex 13) and has no alchemist errata. Agree whether an alchemist gets Catch Off-Guard in its place.",
+   "entries": [
+    "Sun orchid healer"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Discoveries from Ultimate Magic",
+   "text": "Several Hidden Elixir Land discoveries (spontaneous healing, healing touch, bottled ooze, mummification, preserve organs) come from Ultimate Magic. Agree with your GM which are in play and how they work.",
+   "entries": [
+    "Sun orchid healer"
+   ],
+   "page": 4
+  },
+  {
+   "n": 3,
+   "title": "Do an investigator's extracts advance?",
+   "text": "The class advances alchemist extracts or arcane spells. An investigator has extracts but is not an alchemist. Agree with your GM whether its extracts advance.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Sun orchid healer"
+  ],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "Bomb damage"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Sun orchid healer"
+  ],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "Bomb damage"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Alchemist 5": 6,
+    "Investigator 5": 6,
+    "Wizard 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_thuvian_alchemist/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

@@ -1,0 +1,403 @@
+{
+ "guide": "MathFinder 1e Enchanting Courtesan Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Enchanting Courtesan Guide (MF1)",
+ "classes": [
+  "Enchanting Courtesan"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Hidden Spell": {
+   "rating": 4,
+   "note": "At 3rd, +1 on save DCs and caster level checks against foes unaware of you or who think you an ally; +2 at 6th (+1 against flanked or flat-footed foes), +3 at 9th (+2).",
+   "page": 2,
+   "db": "Hidden Spell (Su)",
+   "ref": "classes/prestige.md:2740-2808",
+   "source": "Hidden Middle Sea Intrigue",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Enchanting%20Courtesan"
+  },
+  "feature:Covert Spells": {
+   "rating": 4,
+   "note": "Cast divinations and enchantments unnoticed unless observers beat your Bluff with Sense Motive (and your Sleight of Hand with Perception, for spells with somatic or material components).",
+   "page": 2,
+   "db": "Covert Spells (Su)",
+   "ref": "classes/prestige.md:2740-2808",
+   "source": "Hidden Middle Sea Intrigue",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Enchanting%20Courtesan"
+  },
+  "feature:Touch of Ecstasy": {
+   "rating": 4,
+   "note": "At 10th, a standard-action touch: staggered for 1d4 rounds, or stunned on a failed Fortitude save (DC 20 + Wis). Mind-affecting.",
+   "page": 2,
+   "db": "Touch of Ecstasy (Ex)",
+   "ref": "classes/prestige.md:2740-2808",
+   "source": "Hidden Middle Sea Intrigue",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Enchanting%20Courtesan"
+  },
+  "feature:Enchanting Touch": {
+   "rating": 3,
+   "note": "Deliver a divination or enchantment by touch to a willing target, who takes -4 to notice or identify it.",
+   "page": 2,
+   "db": "Enchanting Touch (Su)",
+   "ref": "classes/prestige.md:2740-2808",
+   "source": "Hidden Middle Sea Intrigue",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Enchanting%20Courtesan"
+  },
+  "feature:Overwhelming Touch": {
+   "rating": 3,
+   "note": "At 8th, targets roll twice and take the worse on saves against spells from your enchanting touch.",
+   "page": 2,
+   "db": "Overwhelming Touch (Su)",
+   "ref": "classes/prestige.md:2740-2808",
+   "source": "Hidden Middle Sea Intrigue",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Enchanting%20Courtesan"
+  },
+  "feature:Seductive Intuition": {
+   "rating": 3,
+   "note": "At 2nd, half your level on Bluff, Diplomacy, Sense Motive and Sleight of Hand; Sense Motive can replace Diplomacy and Sleight of Hand against attracted targets.",
+   "page": 2,
+   "db": "Seductive Intuition (Su)",
+   "ref": "classes/prestige.md:2740-2808",
+   "source": "Hidden Middle Sea Intrigue",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Enchanting%20Courtesan"
+  },
+  "feature:Seducer's Leverage": {
+   "rating": 3,
+   "note": "Once a day, an hour with your network reveals one person's influence with an organization or person, and you gain edges in verbal duels.",
+   "page": 2,
+   "db": "Seducer’s Leverage (Ex)",
+   "ref": "classes/prestige.md:2740-2808",
+   "source": "Hidden Middle Sea Intrigue",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Enchanting%20Courtesan"
+  },
+  "feature:Deluding Touch": {
+   "rating": 2,
+   "note": "At 5th, a target that saves against your touch spell or contact poison saves again to notice anything happened.",
+   "page": 2,
+   "db": "Deluding Touch (Su)",
+   "ref": "classes/prestige.md:2740-2808",
+   "source": "Hidden Middle Sea Intrigue",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Enchanting%20Courtesan"
+  },
+  "feature:Informative Liaisons": {
+   "rating": 2,
+   "note": "At 7th, in settlements you know, take 20 on one gather-information check a week, and treat one rumor check as a 20.",
+   "page": 2,
+   "db": "Informative Liaisons (Ex)",
+   "ref": "classes/prestige.md:2740-2808",
+   "source": "Hidden Middle Sea Intrigue",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Enchanting%20Courtesan"
+  },
+  "feature:Contact Poison Wielder": {
+   "rating": 2,
+   "note": "At 4th, use contact poison as a touch attack, drawn as a swift action and hidden with Sleight of Hand.",
+   "page": 2,
+   "db": "Contact Poison Wielder (Ex)",
+   "ref": "classes/prestige.md:2740-2808",
+   "source": "Hidden Middle Sea Intrigue",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Enchanting%20Courtesan"
+  },
+  "feature:Poison Use": {
+   "rating": 1,
+   "note": "At 2nd, no risk of poisoning yourself.",
+   "page": 2,
+   "db": "Poison Use (Ex)",
+   "ref": "classes/prestige.md:2740-2808",
+   "source": "Hidden Middle Sea Intrigue",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Enchanting%20Courtesan"
+  },
+  "feature:Master Poisoner": {
+   "rating": 1,
+   "note": "At 3rd, change a poison's type with Craft (alchemy), with half your level on poison checks.",
+   "page": 2,
+   "db": "Master Poisoner (Ex)",
+   "ref": "classes/prestige.md:2740-2808",
+   "source": "Hidden Middle Sea Intrigue",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Enchanting%20Courtesan"
+  },
+  "feeder:Bard": {
+   "rating": 4,
+   "note": "Enters at 6th with every skill a class skill; performances and versatile performance stall.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Sorcerer": {
+   "rating": 4,
+   "note": "Enters at 6th; Charisma drives Bluff and DCs; bloodline powers stall.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  },
+  "feeder:Wizard": {
+   "rating": 3,
+   "note": "Enters at 6th; strong spell access, but social skills are cross-class.",
+   "page": 3,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Mesmerist": {
+   "rating": 3,
+   "note": "Its stares and tricks stall, but its enchantments and Bluff fit.",
+   "page": 3,
+   "db": "Mesmerist",
+   "source": "OA",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Mesmerist"
+  },
+  "feeder:Inquisitor": {
+   "rating": 2,
+   "note": "Enters at 6th; judgments and bane stall for a social role.",
+   "page": 3,
+   "db": "Inquisitor",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Inquisitor"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Velvet spy",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Bard",
+     10
+    ],
+    [
+     "Enchanting Courtesan",
+     10
+    ]
+   ],
+   "summary": "A human bard 5 who enters at 6th, charms and reads targets unseen, and finishes as a bard."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Velvet spy",
+   "rating": 3,
+   "pitch": "A human bard 5 who enters at 6th, charms and reads targets unseen, and finishes as a bard.",
+   "online": "Online at 6th (covert spells, enchanting touch); hidden spell at 8th; deluding touch at 10th; overwhelming touch at 13th; touch of ecstasy at 15th.",
+   "round": "Out of combat, cast charms covertly. In combat, a hidden enchantment against an unaware foe, or touch of ecstasy at 15th.",
+   "tags": [
+    "social",
+    "enchantment"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 12, Wis 12, Cha 19 (17 + 2)."
+    },
+    {
+     "what": "Classes",
+     "text": "Bard 5, Enchanting Courtesan 10, bard 5."
+    },
+    {
+     "what": "Skills",
+     "text": "Bluff and Sense Motive to 5, Knowledge (arcana) and Perform (dance) to 2, by 5th."
+    }
+   ],
+   "multiclass": "Bard to 5, all ten courtesan levels, then bard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Bard 1: Spell Focus (enchantment), Improved Initiative (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Bard 3: Greater Spell Focus (enchantment)."
+    },
+    {
+     "lvl": 5,
+     "text": "Bard 5: Toughness."
+    },
+    {
+     "lvl": 6,
+     "text": "Enchanting Courtesan 1: covert spells, enchanting touch, seducer's leverage."
+    },
+    {
+     "lvl": 7,
+     "text": "Enchanting Courtesan 2: Spell Penetration. Seductive intuition, poison use."
+    },
+    {
+     "lvl": 8,
+     "text": "Enchanting Courtesan 3: hidden spell +1."
+    },
+    {
+     "lvl": 9,
+     "text": "Enchanting Courtesan 4: Quick Draw. Contact poison wielder."
+    },
+    {
+     "lvl": 10,
+     "text": "Enchanting Courtesan 5: deluding touch."
+    },
+    {
+     "lvl": 11,
+     "text": "Enchanting Courtesan 6: Combat Casting. Hidden spell +2."
+    },
+    {
+     "lvl": 13,
+     "text": "Enchanting Courtesan 8: Extend Spell. Overwhelming touch."
+    },
+    {
+     "lvl": 15,
+     "text": "Enchanting Courtesan 10: Iron Will. Touch of ecstasy."
+    },
+    {
+     "lvl": 17,
+     "text": "Bard 7: Persistent Spell."
+    },
+    {
+     "lvl": 19,
+     "text": "Bard 9: Greater Spell Penetration."
+    },
+    {
+     "lvl": 20,
+     "text": "Bard 10: caster level 19; 6th-level bard spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of alluring charisma",
+     "why": "Spell DCs, Bluff and performances."
+    },
+    {
+     "item": "Hat of disguise",
+     "why": "For the spy's life."
+    },
+    {
+     "item": "Circlet of persuasion",
+     "why": "Charisma-based checks."
+    }
+   ],
+   "weak_points": [
+    "Bardic performance stays at 5th-level strength until 16th.",
+    "Touch delivery needs a willing target.",
+    "Little help in open battle before 10th."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Bard",
+     10
+    ],
+    [
+     "Enchanting Courtesan",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Tone at the table",
+   "text": "The class is built on seduction and intimacy. Agree with your GM and the group how this is handled in play, and what stays off-screen.",
+   "entries": [
+    "Velvet spy"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Influence, verbal duels and rumors",
+   "text": "Seducer's leverage and informative liaisons use influence, verbal duels and rumor rules from Ultimate Intrigue and Hidden Middle Sea Intrigue. Agree whether your campaign uses them.",
+   "entries": [
+    "Velvet spy"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Bard 5": 6,
+    "Sorcerer 5": 6,
+    "Wizard 5": 6,
+    "Inquisitor 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_enchanting_courtesan/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

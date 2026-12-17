@@ -1,0 +1,406 @@
+{
+ "guide": "MathFinder 1e Technomancer Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Technomancer Guide (MF1)",
+ "classes": [
+  "Technomancer"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Unified Energy": {
+   "rating": 4,
+   "note": "At 6th, cast a prepared or known spell from a device's charges (2 per spell level) instead of a slot; up to twice your class level in charges a day.",
+   "page": 2,
+   "db": "Unified Energy (Su)",
+   "ref": "classes/prestige.md:8806-8880",
+   "source": "Technology Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Technomancer"
+  },
+  "feature:Recondition": {
+   "rating": 4,
+   "note": "Keep one timeworn item working with no glitches (two at 4th, three at 7th, four at 10th); 1 hour of upkeep a day.",
+   "page": 2,
+   "db": "Recondition (Su)",
+   "ref": "classes/prestige.md:8806-8880",
+   "source": "Technology Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Technomancer"
+  },
+  "feature:Technic Spell Mastery": {
+   "rating": 3,
+   "note": "At 2nd, 5th and 8th, add a technology spell to your list and get one extra casting of it each day.",
+   "page": 2,
+   "db": "Technic Spell Mastery (Ex)",
+   "ref": "classes/prestige.md:8806-8880",
+   "source": "Technology Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Technomancer"
+  },
+  "feature:Study Technology": {
+   "rating": 3,
+   "note": "At 3rd, a move action and a Knowledge (engineering) check give half your level on attacks, saves and checks against a robot, device or trap, and as dodge AC.",
+   "page": 2,
+   "db": "Study Technology (Ex)",
+   "ref": "classes/prestige.md:8806-8880",
+   "source": "Technology Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Technomancer"
+  },
+  "feature:Command Robot": {
+   "rating": 3,
+   "note": "At 5th, suggestion on a robot (not mind-affecting) once a day; twice at 7th, three times at 9th.",
+   "page": 2,
+   "db": "Command Robot (Sp)",
+   "ref": "classes/prestige.md:8806-8880",
+   "source": "Technology Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Technomancer"
+  },
+  "feature:Arcane Battery": {
+   "rating": 2,
+   "note": "At 3rd, a swift action spends a spell or slot to give a device 1 charge per spell level for that round.",
+   "page": 2,
+   "db": "Arcane Battery (Su)",
+   "ref": "classes/prestige.md:8806-8880",
+   "source": "Technology Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Technomancer"
+  },
+  "feature:Recycle Technology": {
+   "rating": 2,
+   "note": "At 4th, break technology down into crafting value for new (timeworn) items.",
+   "page": 2,
+   "db": "Recycle Technology (Ex)",
+   "ref": "classes/prestige.md:8806-8880",
+   "source": "Technology Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Technomancer"
+  },
+  "feature:Technical Expertise": {
+   "rating": 2,
+   "note": "Add your class level to Craft, Disable Device, Knowledge (engineering) and Linguistics checks about technology.",
+   "page": 2,
+   "db": "Technical Expertise (Ex)",
+   "ref": "classes/prestige.md:8806-8880",
+   "source": "Technology Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Technomancer"
+  },
+  "feature:Applied Learning": {
+   "rating": 2,
+   "note": "At 8th, evasion-like protection: a successful save against a technological effect avoids it entirely.",
+   "page": 2,
+   "db": "Applied Learning (Ex)",
+   "ref": "classes/prestige.md:8806-8880",
+   "source": "Technology Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Technomancer"
+  },
+  "feature:Efficient Construction": {
+   "rating": 1,
+   "note": "At 2nd, a technological crafting lab uses 25% less energy (50% at 10th).",
+   "page": 2,
+   "db": "Efficient Construction (Ex)",
+   "ref": "classes/prestige.md:8806-8880",
+   "source": "Technology Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Technomancer"
+  },
+  "feature:Field Improvisation": {
+   "rating": 1,
+   "note": "At 10th, recycle technology works eight times as fast.",
+   "page": 2,
+   "db": "Field Improvisation (Ex)",
+   "ref": "classes/prestige.md:8806-8880",
+   "source": "Technology Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Technomancer"
+  },
+  "feeder:Wizard": {
+   "rating": 4,
+   "note": "3rd-level spells at 5th and Int for every skill; only the 1st level loses casting; school powers stall.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Arcanist": {
+   "rating": 3,
+   "note": "Prepared casting fits unified energy; exploits stall.",
+   "page": 2,
+   "db": "Arcanist",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Arcanist"
+  },
+  "feeder:Sorcerer": {
+   "rating": 3,
+   "note": "3rd-level spells at 6th; Int is not its casting stat, so skill points are thin.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  },
+  "feeder:Magus": {
+   "rating": 2,
+   "note": "Firearms and a robot study bonus suit a gish; enters late (3rd-level spells at 7th); arcana stall.",
+   "page": 2,
+   "db": "Magus",
+   "source": "UM",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Magus"
+  },
+  "feeder:Rogue": {
+   "rating": 2,
+   "note": "A one-level dip makes Disable Device a class skill and adds trapfinding.",
+   "page": 2,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Technic League mage",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Technomancer",
+     10
+    ]
+   ],
+   "summary": "A human wizard 6 who enters at 7th, takes all ten levels in a technology campaign, crafts and fixes gear, and finishes as a wizard."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Technic League mage",
+   "rating": 3,
+   "pitch": "A human wizard 6 who enters at 7th, takes all ten levels in a technology campaign, crafts and fixes gear, and finishes as a wizard.",
+   "online": "Online at 7th (reconditioned gear); technic spell mastery at 8th; study technology at 9th; command robot at 11th; unified energy at 12th.",
+   "round": "Cast your best spell; study a robot as a move action first when one shows up; fire a reconditioned firearm or spend device charges on extra spells.",
+   "tags": [
+    "casting",
+    "utility"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 20 (18 + 2), Wis 12, Cha 8."
+    },
+    {
+     "what": "Classes",
+     "text": "Wizard 6, Technomancer 10, wizard 4."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any."
+    }
+   ],
+   "multiclass": "Wizard to 6, all ten technomancer levels, then wizard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Wizard 1: Skill Focus (Knowledge (engineering)), Technologist (human); Scribe Scroll (bonus)."
+    },
+    {
+     "lvl": 3,
+     "text": "Wizard 3: Improved Initiative."
+    },
+    {
+     "lvl": 5,
+     "text": "Wizard 5: Craft Technological Item; Craft Wondrous Item (bonus). 3rd-level spells; 5 ranks in Craft (mechanical)."
+    },
+    {
+     "lvl": 6,
+     "text": "Wizard 6: 6 ranks each in Disable Device, Knowledge (engineering) and Spellcraft."
+    },
+    {
+     "lvl": 7,
+     "text": "Technomancer 1: Craft Technological Arms and Armor. Recondition, technical expertise, firearms. 7 ranks each in Craft (mechanical) and Knowledge (engineering)."
+    },
+    {
+     "lvl": 8,
+     "text": "Technomancer 2: technic spell mastery, efficient construction."
+    },
+    {
+     "lvl": 9,
+     "text": "Technomancer 3: Spell Penetration. Arcane battery, study technology."
+    },
+    {
+     "lvl": 10,
+     "text": "Technomancer 4: recycle technology."
+    },
+    {
+     "lvl": 11,
+     "text": "Technomancer 5: Extend Spell. Command robot."
+    },
+    {
+     "lvl": 12,
+     "text": "Technomancer 6: unified energy."
+    },
+    {
+     "lvl": 13,
+     "text": "Technomancer 7: Greater Spell Penetration."
+    },
+    {
+     "lvl": 14,
+     "text": "Technomancer 8: applied learning."
+    },
+    {
+     "lvl": 15,
+     "text": "Technomancer 9: Quicken Spell."
+    },
+    {
+     "lvl": 16,
+     "text": "Technomancer 10: field improvisation."
+    },
+    {
+     "lvl": 17,
+     "text": "Wizard 7: Toughness."
+    },
+    {
+     "lvl": 19,
+     "text": "Wizard 9: Iron Will."
+    },
+    {
+     "lvl": 20,
+     "text": "Wizard 10: Maximize Spell (bonus). Wizard caster level 19; 9th-level spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Spells, DCs and skill points."
+    },
+    {
+     "item": "Charged technology (batteries, a laser pistol)",
+     "why": "Charges for unified energy and arcane battery."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Without technology in the campaign, most features do nothing.",
+    "Arcane school powers stall for ten levels.",
+    "Disable Device is cross-class."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Technomancer",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "How much technology is in the campaign?",
+   "text": "Recondition, arcane battery, unified energy, recycle technology and command robot all need technological items or robots. Agree with your GM how often you will find charged devices and timeworn gear.",
+   "entries": [
+    "Technic League mage"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Technology Guide rules",
+   "text": "Timeworn items, glitches, charges and technological crafting labs come from the Technology Guide and are only partly in the reference files. Agree with your GM which of these rules your table uses.",
+   "entries": [
+    "Technic League mage"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 7,
+   "qualifies_at": 6,
+   "levels": 10,
+   "routes": {
+    "Wizard 6": 7,
+    "Rogue 1 / wizard 5": 7,
+    "Arcanist 6": 7,
+    "Sorcerer 6": 7
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_technomancer/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: the path now lists Craft (mechanical) and Knowledge (engineering) at 7 ranks for Craft Technological Arms and Armor at 7th)"
+ }
+}

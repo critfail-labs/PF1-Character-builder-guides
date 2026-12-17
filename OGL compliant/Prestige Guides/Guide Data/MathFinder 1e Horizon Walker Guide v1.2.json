@@ -1,0 +1,342 @@
+{
+ "guide": "MathFinder 1e Horizon Walker Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Horizon Walker Guide (MF1)",
+ "classes": [
+  "Horizon Walker"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Favored Terrain": {
+   "rating": 5,
+   "note": "At 1st, 2nd, 4th, 5th, 7th, 8th and 10th, as the ranger's: +2 initiative, Knowledge (geography), Perception, Stealth and Survival in that terrain, and you can raise an existing terrain by +2 instead. Ranger abilities tied to favored terrain (camouflage, hide in plain sight) work in these too.",
+   "page": 2,
+   "db": "Favored Terrain",
+   "ref": "classes/prestige.md:4112-4212",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Horizon%20Walker"
+  },
+  "feature:Terrain Mastery": {
+   "rating": 4,
+   "note": "At 2nd, 4th, 6th and 8th, master one favored terrain: a lasting gift that works everywhere (cold or fire resistance 10, Blind-Fight underground, immunity to exhaustion in the desert, +4 Stealth in forests), and a move action that gives allies within 30 feet +2 on Climb, Stealth, Perception and Survival in that terrain.",
+   "page": 2,
+   "db": "Terrain Mastery",
+   "ref": "classes/prestige.md:4112-4212",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Horizon%20Walker"
+  },
+  "feature:Terrain Dominance": {
+   "rating": 4,
+   "note": "At 3rd, 6th and 9th, dominate a mastered terrain: your terrain bonus works as a favored-enemy bonus against its natives (it does not stack with favored enemy), plus a gift such as fly or dimension door as spell-like abilities (3 + Wis a day), DR 2/adamantine or +10 feet speed. You can take another mastery instead.",
+   "page": 2,
+   "db": "Terrain Dominance",
+   "ref": "classes/prestige.md:4112-4212",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Horizon%20Walker"
+  },
+  "feature:Master of All Lands": {
+   "rating": 4,
+   "note": "At 10th, +2 in all favored terrains and every other terrain counts as favored (+2); you pass every natural temperature or weather check; allies within 60 feet get +2 on them (+4 in a mastered terrain).",
+   "page": 2,
+   "db": "Master of All Lands (Su)",
+   "ref": "classes/prestige.md:4112-4212",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Horizon%20Walker"
+  },
+  "feeder:Ranger": {
+   "rating": 4,
+   "note": "Endurance free, a class skill, and terrain bonuses stack with the ranger's own; spells and companion stall.",
+   "page": 2,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  },
+  "feeder:Slayer": {
+   "rating": 3,
+   "note": "Full BAB and the skills; studied target and talents stall for ten levels.",
+   "page": 2,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feeder:Fighter": {
+   "rating": 3,
+   "note": "Nothing to lose but bonus feats; buys the ranks cross-class.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Barbarian (Unchained)": {
+   "rating": 2,
+   "note": "Full BAB and d12; rage powers stall.",
+   "page": 2,
+   "db": "Barbarian (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Barbarian%20%28Unchained%29"
+  },
+  "feeder:Rogue (Unchained)": {
+   "rating": 2,
+   "note": "Terrain bonuses to Stealth and Perception suit a scout, but sneak attack and rogue talents stall for ten levels.",
+   "page": 2,
+   "db": "Rogue (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue%20%28Unchained%29"
+  },
+  "feeder:Druid": {
+   "rating": 1,
+   "note": "Knowledge (geography) is a class skill, but losing ten levels of spells is a heavy cost.",
+   "page": 2,
+   "db": "Druid",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Wayfinder archer",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Ranger",
+     10
+    ],
+    [
+     "Horizon Walker",
+     10
+    ]
+   ],
+   "summary": "A human archery ranger 6 who enters at 7th, collects desert, underground, mountain and Plane of Air gifts, and finishes as a ranger."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Wayfinder archer",
+   "rating": 3,
+   "pitch": "A human archery ranger 6 who enters at 7th, collects desert, underground, mountain and Plane of Air gifts, and finishes as a ranger.",
+   "online": "Online at 3rd (first favored terrain); enters at 7th; desert dominance at 9th; fly at 15th; master of all lands at 16th.",
+   "round": "Full attack with the longbow; in a mastered terrain, spend a move action to give allies the terrain bonus first. Use your gifts to choose the ground.",
+   "tags": [
+    "ranged",
+    "skills"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 14, Dex 18 (16 + 2), Con 14, Int 12, Wis 14, Cha 8."
+    },
+    {
+     "what": "Classes",
+     "text": "Ranger 6, horizon walker 10, ranger 4."
+    },
+    {
+     "what": "Weapon",
+     "text": "Composite longbow (Str +2); chain shirt or another light armor."
+    }
+   ],
+   "multiclass": "Ranger to 6, all ten horizon walker levels, then ranger.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Ranger 1: Point-Blank Shot, Precise Shot (human)."
+    },
+    {
+     "lvl": 2,
+     "text": "Ranger 2: Rapid Shot (bonus). Archery style."
+    },
+    {
+     "lvl": 3,
+     "text": "Ranger 3: Weapon Focus (longbow). Endurance (bonus). Favored terrain: desert."
+    },
+    {
+     "lvl": 5,
+     "text": "Ranger 5: Improved Initiative."
+    },
+    {
+     "lvl": 6,
+     "text": "Ranger 6: Manyshot (bonus). Six ranks in Knowledge (geography)."
+    },
+    {
+     "lvl": 7,
+     "text": "Horizon walker 1: Clustered Shots. Favored terrain: underground."
+    },
+    {
+     "lvl": 8,
+     "text": "Horizon walker 2: favored terrain (mountain); mastery: desert."
+    },
+    {
+     "lvl": 9,
+     "text": "Horizon walker 3: Lightning Reflexes. Dominance: desert."
+    },
+    {
+     "lvl": 11,
+     "text": "Horizon walker 5: Improved Critical (longbow). Favored terrain (Plane of Air); mastery: underground (Blind-Fight) at 10th."
+    },
+    {
+     "lvl": 13,
+     "text": "Horizon walker 7: Iron Will. Mastery: mountain at 12th."
+    },
+    {
+     "lvl": 15,
+     "text": "Horizon walker 9: Toughness. Mastery: Plane of Air at 14th; dominance: Plane of Air (fly)."
+    },
+    {
+     "lvl": 16,
+     "text": "Horizon walker 10: master of all lands."
+    },
+    {
+     "lvl": 17,
+     "text": "Ranger 7: Great Fortitude."
+    },
+    {
+     "lvl": 19,
+     "text": "Ranger 9: Critical Focus."
+    },
+    {
+     "lvl": 20,
+     "text": "Ranger 10: Improved Precise Shot (bonus)."
+    }
+   ],
+   "items": [
+    {
+     "item": "Composite longbow",
+     "why": "Adaptive or matched to your Str."
+    },
+    {
+     "item": "Boots of the winterlands or similar",
+     "why": "Most climate items are made redundant by master of all lands at 16th."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Your Will save is poor."
+    }
+   ],
+   "weak_points": [
+    "Ranger spells stop at 1st level until 17th, and the companion stalls.",
+    "Gifts are chosen in advance; a campaign that never leaves one terrain wastes most of them.",
+    "The archery feats arrive slower than a straight ranger's."
+   ],
+   "eitr": "Under EitR, take Precise Shot before Point-Blank Shot (Point-Blank Shot needs it), and Weapon Focus and Improved Critical cover all bows. The ranger archery list still has Manyshot and Improved Precise Shot at 6th.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Ranger",
+     10
+    ],
+    [
+     "Horizon Walker",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Which terrains the campaign will visit",
+   "text": "Mastery and dominance gifts are picked ahead of time, and the planar ones only matter if you travel the planes. Agree with your GM which terrains are likely before you choose, and whether a retrain is allowed if the campaign moves.",
+   "entries": [
+    "Wayfinder archer"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Which creatures are \"native\" to a terrain",
+   "text": "Terrain dominance works against creatures native to that terrain. Agree a rule of thumb (the creature's listed environment) so it is not argued in play.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Wayfinder archer"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Wayfinder archer"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 7,
+   "qualifies_at": 6,
+   "levels": 10,
+   "routes": {
+    "Ranger 6": 7,
+    "Slayer 6": 7,
+    "Fighter 6": 7,
+    "Barbarian (Unchained) 6": 7
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_horizon_walker/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.1 (fourth rules pass: cloak note no longer calls Reflex a poor save for the ranger build)"
+ }
+}

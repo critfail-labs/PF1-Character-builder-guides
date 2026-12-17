@@ -1,0 +1,357 @@
+{
+ "guide": "MathFinder 1e Gray Corsair Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Gray Corsair Guide (MF1)",
+ "classes": [
+  "Gray Corsair"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Gray Boon": {
+   "rating": 4,
+   "note": "At 2nd, 4th, 6th, 8th and 10th, by your gray focus: +1 caster level (bard, cleric, inquisitor, magus, mesmerist, psychic, sorcerer, wizard), a bonus combat feat (fighter, gunslinger, swashbuckler), +1d6 sneak attack (rogue) or +1d6 studied strike (investigator).",
+   "page": 2,
+   "db": "Gray Boon",
+   "ref": "classes/prestige.md:3341-3416",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Gray%20Corsair"
+  },
+  "feature:Slaver Slayer": {
+   "rating": 4,
+   "note": "At 3rd, +2 (+4 at 6th, +6 at 9th) on weapon attack and damage against known slavers and slave owners, and you confirm critical hits against them automatically.",
+   "page": 2,
+   "db": "Slaver Slayer (Ex)",
+   "ref": "classes/prestige.md:3341-3416",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Gray%20Corsair"
+  },
+  "feature:Grim Resolve": {
+   "rating": 3,
+   "note": "At 5th, immune to fear, and add Wisdom to stabilize checks.",
+   "page": 2,
+   "db": "Grim Resolve (Ex)",
+   "ref": "classes/prestige.md:3341-3416",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Gray%20Corsair"
+  },
+  "feature:Grant Freedom": {
+   "rating": 3,
+   "note": "At 9th, constant freedom of movement; you can lend it by touch for 1 minute per level, then get it back 24 hours later.",
+   "page": 2,
+   "db": "Grant Freedom (Sp)",
+   "ref": "classes/prestige.md:3341-3416",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Gray%20Corsair"
+  },
+  "feature:Whisk to Freedom": {
+   "rating": 3,
+   "note": "At 10th, wind walk and word of recall (to a Gray Corsair ship) once a day each.",
+   "page": 2,
+   "db": "Whisk to Freedom (Sp)",
+   "ref": "classes/prestige.md:3341-3416",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Gray%20Corsair"
+  },
+  "feature:Gray Focus": {
+   "rating": 2,
+   "note": "At 1st, choose bard, cleric, fighter, gunslinger, inquisitor, investigator, magus, mesmerist, psychic, rogue, swashbuckler, sorcerer or wizard. Casters auto-succeed on concentration from ship or swimming motion; others move through threatened squares on ships or swimming without provoking.",
+   "page": 2,
+   "db": "Gray Focus",
+   "ref": "classes/prestige.md:3341-3416",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Gray%20Corsair"
+  },
+  "feature:Breathe Easy": {
+   "rating": 2,
+   "note": "Water breathing as a move or immediate action, 1/day at 4th, 2/day at 7th, 3/day at 10th.",
+   "page": 2,
+   "db": "Breathe Easy (Sp)",
+   "ref": "classes/prestige.md:3341-3416",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Gray%20Corsair"
+  },
+  "feature:Know the Ropes": {
+   "rating": 1,
+   "note": "At 2nd, +4 on Climb in rigging, one hand free, and no Dexterity loss or fall checks there.",
+   "page": 2,
+   "db": "Know the Ropes (Ex)",
+   "ref": "classes/prestige.md:3341-3416",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Gray%20Corsair"
+  },
+  "feeder:Rogue": {
+   "rating": 4,
+   "note": "+5d6 sneak attack keeps it close to a full rogue; talents stall.",
+   "page": 2,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "feeder:Swashbuckler": {
+   "rating": 3,
+   "note": "Five combat feats; deeds and panache stall; Stealth is cross-class.",
+   "page": 2,
+   "db": "Swashbuckler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Swashbuckler"
+  },
+  "feeder:Fighter": {
+   "rating": 3,
+   "note": "Five combat feats, though armor and weapon training stall.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Bard": {
+   "rating": 2,
+   "note": "Only half the caster levels; inspire courage stalls.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Slaver's bane",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Rogue",
+     10
+    ],
+    [
+     "Gray Corsair",
+     10
+    ]
+   ],
+   "summary": "A human rogue 5 who enters at 6th, keeps sneak attack climbing, and confirms every critical threat against a slaver automatically."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Slaver's bane",
+   "rating": 3,
+   "pitch": "A human rogue 5 who enters at 6th, keeps sneak attack climbing, and confirms every critical threat against a slaver automatically.",
+   "online": "Online at 6th; slaver slayer at 8th; fear immunity at 10th; slaver slayer +4 at 11th; freedom of movement at 14th; wind walk at 15th.",
+   "round": "Flank or catch foes flat-footed for sneak attack; against slavers, every critical threat confirms.",
+   "tags": [
+    "skirmisher",
+    "sneak attack"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 18 (16 + 2), Con 14, Int 14, Wis 14, Cha 10."
+    },
+    {
+     "what": "Classes",
+     "text": "Rogue 5, Gray Corsair 10, rogue 5."
+    },
+    {
+     "what": "Weapon",
+     "text": "Rapier, with a buckler or a free hand for the rigging."
+    }
+   ],
+   "multiclass": "Rogue to 5, all ten corsair levels, then rogue.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rogue 1: Weapon Finesse, Improved Initiative (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Rogue 3: Weapon Focus (rapier)."
+    },
+    {
+     "lvl": 5,
+     "text": "Rogue 5: Sea Legs. 5 ranks each in Acrobatics, Stealth and Profession (sailor)."
+    },
+    {
+     "lvl": 6,
+     "text": "Gray Corsair 1: gray focus (rogue), favored port."
+    },
+    {
+     "lvl": 7,
+     "text": "Gray Corsair 2: Dodge. Gray boon (+1d6 sneak attack), know the ropes."
+    },
+    {
+     "lvl": 8,
+     "text": "Gray Corsair 3: slaver slayer +2."
+    },
+    {
+     "lvl": 9,
+     "text": "Gray Corsair 4: Iron Will. Gray boon, breathe easy."
+    },
+    {
+     "lvl": 10,
+     "text": "Gray Corsair 5: grim resolve."
+    },
+    {
+     "lvl": 11,
+     "text": "Gray Corsair 6: Toughness. Gray boon, slaver slayer +4."
+    },
+    {
+     "lvl": 13,
+     "text": "Gray Corsair 8: Improved Critical (rapier). Gray boon."
+    },
+    {
+     "lvl": 14,
+     "text": "Gray Corsair 9: grant freedom, slaver slayer +6."
+    },
+    {
+     "lvl": 15,
+     "text": "Gray Corsair 10: Lightning Reflexes. Gray boon (+5d6 in all), whisk to freedom."
+    },
+    {
+     "lvl": 17,
+     "text": "Rogue 7: Great Fortitude."
+    },
+    {
+     "lvl": 19,
+     "text": "Rogue 9: Critical Focus."
+    },
+    {
+     "lvl": 20,
+     "text": "Rogue 10: sneak attack +10d6."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 rapier",
+     "why": "Hits for the sneak attack."
+    },
+    {
+     "item": "Belt of incredible dexterity",
+     "why": "Attack, AC and Reflex."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Rogue talents stall for ten levels.",
+    "Slaver slayer and favored ports do nothing away from the sea and slavers.",
+    "Only 3/4 BAB, like the rogue."
+   ],
+   "eitr": "Under EitR, Weapon Finesse is removed (Dexterity to hit is free), Dodge includes Mobility, and Weapon Focus and Improved Critical cover all light blades.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Rogue",
+     10
+    ],
+    [
+     "Gray Corsair",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Joining the Gray Corsairs",
+   "text": "Entry needs an invitation from a senior Hidden Eagle Order knight. Agree with your GM how your character earns it, and how often the campaign will put you at sea or against slavers, since many features need one or the other.",
+   "entries": [
+    "Slaver's bane"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Slaver's bane"
+  ],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "Routes and entry levels"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Slaver's bane"
+  ],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "Routes and entry levels"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Rogue 5": 6,
+    "Swashbuckler 5": 6,
+    "Bard 5": 6,
+    "Fighter 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_gray_corsair/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

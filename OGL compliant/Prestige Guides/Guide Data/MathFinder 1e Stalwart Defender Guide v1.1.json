@@ -1,0 +1,384 @@
+{
+ "guide": "MathFinder 1e Stalwart Defender Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Stalwart Defender Guide (MF1)",
+ "classes": [
+  "Stalwart Defender"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Defensive Stance": {
+   "rating": 5,
+   "note": "Free action to enter, 4 + Con modifier rounds a day, +2 a level after 1st: +2 dodge AC, +4 morale Str and Con, +2 morale on Will saves. You cannot move from your square by any means while in it, cannot use it while raging, and are fatigued for twice the rounds afterward.",
+   "page": 2,
+   "db": "Defensive Stance (Ex)",
+   "ref": "classes/prestige.md:8253-8351",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Stalwart%20Defender"
+  },
+  "feature:Defensive Powers": {
+   "rating": 4,
+   "note": "Five, at 2nd, 4th, 6th, 8th and 10th, working only in the stance. Best picks: intercept (take an adjacent ally's hit), increased damage reduction (twice, from 6th), mighty resilience (negate one critical or sneak attack, from 6th), clear mind (reroll a Will save) and internal fortitude (immune to sickened and nauseated). Avoid roused defense: you are exhausted for 10 minutes per round in the stance.",
+   "page": 2,
+   "db": "Defensive Powers (Ex)",
+   "ref": "classes/prestige.md:8253-8351",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Stalwart%20Defender"
+  },
+  "feature:Damage Reduction": {
+   "rating": 4,
+   "note": "DR 1/— at 5th, 3/— at 7th, 5/— at 10th. DR from armor (but no other source) adds to it: adamantine full plate makes DR 6/— at 7th.",
+   "page": 2,
+   "db": "Damage Reduction (Ex)",
+   "ref": "classes/prestige.md:8253-8351",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Stalwart%20Defender"
+  },
+  "feature:AC Bonus": {
+   "rating": 4,
+   "note": "A dodge bonus to AC, always on: +1 at 1st, +2 at 4th, +3 at 7th, +4 at 10th.",
+   "page": 2,
+   "db": "AC Bonus (Ex)",
+   "ref": "classes/prestige.md:8253-8351",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Stalwart%20Defender"
+  },
+  "feature:Uncanny Dodge": {
+   "rating": 3,
+   "note": "At 3rd, never flat-footed; a second source gives improved uncanny dodge.",
+   "page": 2,
+   "db": "Uncanny Dodge (Ex)",
+   "ref": "classes/prestige.md:8253-8351",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Stalwart%20Defender"
+  },
+  "feature:Improved Uncanny Dodge": {
+   "rating": 3,
+   "note": "At 7th, cannot be flanked except by a rogue four or more levels higher.",
+   "page": 2,
+   "db": "Improved Uncanny Dodge (Ex)",
+   "ref": "classes/prestige.md:8253-8351",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Stalwart%20Defender"
+  },
+  "feature:Mobile Defense": {
+   "rating": 3,
+   "note": "At 9th, one 5-foot step a round without losing the stance.",
+   "page": 2,
+   "db": "Mobile Defense (Ex)",
+   "ref": "classes/prestige.md:8253-8351",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Stalwart%20Defender"
+  },
+  "feature:Last Word": {
+   "rating": 2,
+   "note": "At 10th, once a day in the stance, a melee attack in response to a blow that would drop or kill you, rolling the weapon dice twice.",
+   "page": 2,
+   "db": "Last Word (Ex)",
+   "ref": "classes/prestige.md:8253-8351",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Stalwart%20Defender"
+  },
+  "feeder:Fighter": {
+   "rating": 4,
+   "note": "Bonus feats pay for Dodge and the armor and shield feats; enters at 8th, and returns to fighter for Weapon Training after.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Paladin": {
+   "rating": 3,
+   "note": "Divine grace plus the stance makes huge saves; lay on hands heals you in place. Spells and mercies stall.",
+   "page": 2,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  },
+  "feeder:Cavalier": {
+   "rating": 2,
+   "note": "Same timing; the mount and charges fit poorly with a class that stands still.",
+   "page": 2,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feeder:Barbarian (Unchained)": {
+   "rating": 2,
+   "note": "d12 and full BAB, but the stance cannot be used while raging, so the two features compete.",
+   "page": 2,
+   "db": "Barbarian (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Barbarian%20%28Unchained%29"
+  },
+  "feeder:Brawler": {
+   "rating": 2,
+   "note": "Full BAB, but needs a feat for medium armor proficiency.",
+   "page": 2,
+   "db": "Brawler",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Brawler"
+  },
+  "feeder:Warpriest": {
+   "rating": 2,
+   "note": "Enters at 11th; blessings and fervor heal and buff you in place, but casting stalls.",
+   "page": 2,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Dwarven shield wall",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Stalwart Defender",
+     10
+    ]
+   ],
+   "summary": "A dwarf fighter 7 with a waraxe and heavy shield who enters at 8th and guards allies with Bodyguard, intercept and In Harm's Way."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Dwarven shield wall",
+   "rating": 3,
+   "pitch": "A dwarf fighter 7 with a waraxe and heavy shield who enters at 8th and guards allies with Bodyguard, intercept and In Harm's Way.",
+   "online": "Online at 8th (defensive stance); DR 3/— and improved uncanny dodge at 14th; last word at 17th.",
+   "round": "Step in front of the casters, enter the stance and full attack; use Bodyguard or intercept when an ally is hit. Move before you stand.",
+   "tags": [
+    "melee",
+    "defense"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Dwarf: +2 Con and Wis, -2 Cha; weapon familiarity makes the dwarven waraxe a martial weapon."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 17, Dex 13, Con 16 (14 + 2), Int 12, Wis 14 (12 + 2), Cha 8 (10 - 2)."
+    },
+    {
+     "what": "Classes",
+     "text": "Fighter 7, stalwart defender 10, fighter 3."
+    },
+    {
+     "what": "Gear",
+     "text": "Dwarven waraxe, heavy steel shield, full plate (adamantine when you can afford it)."
+    }
+   ],
+   "multiclass": "Fighter to 7, all ten stalwart defender levels, then fighter.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Fighter 1: Endurance, Dodge (bonus)."
+    },
+    {
+     "lvl": 2,
+     "text": "Fighter 2: Weapon Focus (dwarven waraxe) (bonus)."
+    },
+    {
+     "lvl": 3,
+     "text": "Fighter 3: Toughness."
+    },
+    {
+     "lvl": 4,
+     "text": "Fighter 4: Weapon Specialization (dwarven waraxe) (bonus)."
+    },
+    {
+     "lvl": 5,
+     "text": "Fighter 5: Power Attack."
+    },
+    {
+     "lvl": 6,
+     "text": "Fighter 6: Shield Focus (bonus)."
+    },
+    {
+     "lvl": 7,
+     "text": "Fighter 7: Combat Reflexes."
+    },
+    {
+     "lvl": 8,
+     "text": "Stalwart Defender 1: defensive stance, AC bonus +1."
+    },
+    {
+     "lvl": 9,
+     "text": "Stalwart Defender 2: Bodyguard. Power: clear mind."
+    },
+    {
+     "lvl": 11,
+     "text": "Stalwart Defender 4: Iron Will. Power: internal fortitude."
+    },
+    {
+     "lvl": 13,
+     "text": "Stalwart Defender 6: In Harm's Way. Power: mighty resilience."
+    },
+    {
+     "lvl": 15,
+     "text": "Stalwart Defender 8: Improved Critical (dwarven waraxe). Power: increased damage reduction."
+    },
+    {
+     "lvl": 17,
+     "text": "Stalwart Defender 10: Great Fortitude. Power: increased damage reduction. DR 5/—, last word."
+    },
+    {
+     "lvl": 18,
+     "text": "Fighter 8: Greater Weapon Focus (dwarven waraxe) (bonus)."
+    },
+    {
+     "lvl": 19,
+     "text": "Fighter 9: Improved Iron Will."
+    },
+    {
+     "lvl": 20,
+     "text": "Fighter 10: Critical Focus (bonus)."
+    }
+   ],
+   "items": [
+    {
+     "item": "Adamantine full plate",
+     "why": "Its DR 3/— adds to the class DR from 5th."
+    },
+    {
+     "item": "Belt of mighty constitution",
+     "why": "More stance rounds a day (the stance's own +4 Con does not add rounds)."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves are what get past a high AC."
+    }
+   ],
+   "weak_points": [
+    "You hold one square: flying, ranged or mobile foes can ignore you.",
+    "The stance runs out, and you are fatigued afterward.",
+    "Little damage of its own; you rely on fighter feats."
+   ],
+   "eitr": "Dodge now includes Mobility, so the entry costs the same feat but gives more; Power Attack is removed (Risky Strike is free), which frees the 5th-level feat. EitR's Defensive Stance option is not this class's defensive stance (ASK YOUR GM #1).",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Stalwart Defender",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "EitR Defensive Stance and the class defensive stance",
+   "text": "Under EitR, \"Defensive Stance\" is also a free combat option (-1 attack for +1 dodge AC, -2/+2 at BAB +4). The texts never connect them. Agree that they are separate, and whether the dodge bonuses stack (dodge bonuses normally do).",
+   "entries": [
+    "Dwarven shield wall"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "What counts as moving in the stance",
+   "text": "You cannot willingly move from your square by any means, including teleportation or being carried, until mobile defense at 9th. Agree how forced movement by a foe (bull rush, reposition) interacts: the text ends the stance only when you move under your own power through Bluff or enchantment.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Dwarven shield wall"
+  ],
+  "not_dependent": [
+   "Class features",
+   "Base attack bonus and armor requirements",
+   "Endurance and Toughness"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Dwarven shield wall"
+  ],
+  "not_dependent": [
+   "Class features",
+   "Base attack bonus and armor requirements",
+   "Endurance and Toughness"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 8,
+   "qualifies_at": 7,
+   "levels": 10,
+   "routes": {
+    "Fighter 7": 8,
+    "Paladin 7": 8,
+    "Barbarian (Unchained) 7": 8,
+    "Cavalier 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_stalwart_defender/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: warpriest entry level)"
+ }
+}

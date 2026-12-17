@@ -1,0 +1,425 @@
+{
+ "guide": "MathFinder 1e Champion of Hidden Perfection God Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Champion of Hidden Perfection God Guide (MF1)",
+ "classes": [
+  "Champion of Hidden Perfection God"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Martial Artist": {
+   "rating": 5,
+   "note": "Class levels stack with monk levels for AC bonus, flurry of blows, stunning fist and unarmed strike damage.",
+   "page": 2,
+   "db": "Martial Artist (Ex)",
+   "ref": "classes/prestige.md:1355-1426",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Champion%20of%20Hidden%20Perfection%20God"
+  },
+  "feature:Smite Chaos": {
+   "rating": 4,
+   "note": "At 1st, one more smite evil a day (another at 8th), which can smite chaos instead; class levels add to smite damage, doubled on chaotic outsiders, aberrations and fey.",
+   "page": 2,
+   "db": "Smite Chaos (Su)",
+   "ref": "classes/prestige.md:1355-1426",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Champion%20of%20Hidden%20Perfection%20God"
+  },
+  "feature:Ki Pool": {
+   "rating": 4,
+   "note": "At 2nd, ki equal to half your class level + Wis, stacking with a monk's; 2 ki can trigger smite evil or lay on hands, at your combined levels.",
+   "page": 2,
+   "db": "Ki Pool (Su)",
+   "ref": "classes/prestige.md:1355-1426",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Champion%20of%20Hidden%20Perfection%20God"
+  },
+  "feature:Sweeping Smite": {
+   "rating": 4,
+   "note": "At 3rd, a standard-action unarmed strike while smiting: on a hit, attack an adjacent evil or chaotic foe and smite it too; at 6th, a chain of adjacent foes. No extra smite use.",
+   "page": 2,
+   "db": "Sweeping Smite (Ex)",
+   "ref": "classes/prestige.md:1355-1426",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Champion%20of%20Hidden%20Perfection%20God"
+  },
+  "feature:Whirlwind Smite": {
+   "rating": 4,
+   "note": "At 10th, a full-round unarmed strike against every foe you threaten, and smite them all for Wis rounds.",
+   "page": 2,
+   "db": "Whirlwind Smite (Ex)",
+   "ref": "classes/prestige.md:1355-1426",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Champion%20of%20Hidden%20Perfection%20God"
+  },
+  "feature:Valiant Stand": {
+   "rating": 3,
+   "note": "At 4th, a sacred bonus on attacks and AC of half your class level when adjacent to two or more foes and no ally.",
+   "page": 2,
+   "db": "Valiant Stand (Su)",
+   "ref": "classes/prestige.md:1355-1426",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Champion%20of%20Hidden%20Perfection%20God"
+  },
+  "feature:Perfect Strike": {
+   "rating": 3,
+   "note": "At 9th, 1 ki as a swift action: roll attack and damage twice on your next unarmed attack and keep the better.",
+   "page": 2,
+   "db": "Perfect Strike (Su)",
+   "ref": "classes/prestige.md:1355-1426",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Champion%20of%20Hidden%20Perfection%20God"
+  },
+  "feature:One Finger": {
+   "rating": 3,
+   "note": "At 8th, a standard-action unarmed attack resolved as a touch attack.",
+   "page": 2,
+   "db": "One Finger (Su)",
+   "ref": "classes/prestige.md:1355-1426",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Champion%20of%20Hidden%20Perfection%20God"
+  },
+  "feature:Shield the Weak": {
+   "rating": 3,
+   "note": "At 5th, an immediate action: give up your Reflex save to give Wis-modifier adjacent allies +4 and improved evasion against an area.",
+   "page": 2,
+   "db": "Shield the Weak (Su)",
+   "ref": "classes/prestige.md:1355-1426",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Champion%20of%20Hidden%20Perfection%20God"
+  },
+  "feature:Pursuit of Knowledge": {
+   "rating": 2,
+   "note": "At 2nd, half your class level on Knowledge checks, and all Knowledge untrained.",
+   "page": 2,
+   "db": "Pursuit of Knowledge (Ex)",
+   "ref": "classes/prestige.md:1355-1426",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Champion%20of%20Hidden%20Perfection%20God"
+  },
+  "feature:Skill Mastery": {
+   "rating": 2,
+   "note": "At 6th, as the rogue's advanced talent: take 10 on chosen skills under pressure.",
+   "page": 2,
+   "db": "Skill Mastery",
+   "ref": "classes/prestige.md:1355-1426",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Champion%20of%20Hidden%20Perfection%20God"
+  },
+  "feature:Perfect Opening": {
+   "rating": 2,
+   "note": "At 7th, an attack of opportunity on a foe that confirms a crit on you or an ally, as an automatic threat.",
+   "page": 2,
+   "db": "Perfect Opening (Ex)",
+   "ref": "classes/prestige.md:1355-1426",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Champion%20of%20Hidden%20Perfection%20God"
+  },
+  "feature:Detect Chaos": {
+   "rating": 1,
+   "note": "Detect chaos at will, like a paladin's detect evil.",
+   "page": 2,
+   "db": "Detect Chaos (Sp)",
+   "ref": "classes/prestige.md:1355-1426",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Champion%20of%20Hidden%20Perfection%20God"
+  },
+  "feature:Code of Conduct": {
+   "rating": 1,
+   "note": "A paladin's code, no debts or loans, and no cohort, follower, animal companion, familiar or mount. A willing evil act costs all class features.",
+   "page": 2,
+   "db": "Code of Conduct",
+   "ref": "classes/prestige.md:1355-1426",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Champion%20of%20Hidden%20Perfection%20God"
+  },
+  "feeder:Monk (Unchained)": {
+   "rating": 5,
+   "note": "Four levels for still mind, with full BAB to match the champion.",
+   "page": 2,
+   "db": "Monk (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Monk%20%28Unchained%29"
+  },
+  "feeder:Monk": {
+   "rating": 4,
+   "note": "Still mind at 3rd; the champion's full BAB is a step up from the monk's.",
+   "page": 3,
+   "db": "Monk",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Monk"
+  },
+  "feeder:Paladin": {
+   "rating": 4,
+   "note": "One level for smite evil is enough; more levels add smite damage but delay the monk side.",
+   "page": 3,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Iron palm",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Paladin",
+     1
+    ],
+    [
+     "Monk (Unchained)",
+     9
+    ],
+    [
+     "Champion of Hidden Perfection God",
+     10
+    ]
+   ],
+   "summary": "A human paladin 1 / Unchained monk 4 who enters at 6th, smites evil and chaos through a flurry, and finishes as an Unchained monk."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Iron palm",
+   "rating": 4,
+   "pitch": "A human paladin 1 / Unchained monk 4 who enters at 6th, smites evil and chaos through a flurry, and finishes as an Unchained monk.",
+   "online": "Online at 6th (martial artist); ki-fuelled smites at 7th; sweeping smite at 8th; chain sweeping smite at 11th; whirlwind smite at 15th.",
+   "round": "Smite the strongest evil foe, sweep the smite to its neighbors, then flurry; spend ki on more smites.",
+   "tags": [
+    "melee",
+    "smiting"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16, Dex 14, Con 13, Int 10, Wis 16 (14 + 2), Cha 12."
+    },
+    {
+     "what": "Classes",
+     "text": "Paladin 1, Monk (Unchained) 4, Champion of Hidden Perfection God 10, Monk (Unchained) 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Lawful good, and the class's god."
+    }
+   ],
+   "multiclass": "Paladin 1, Unchained monk to 4, all ten champion levels, then monk.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Paladin 1: Improved Initiative, Combat Reflexes (human). Smite evil."
+    },
+    {
+     "lvl": 2,
+     "text": "Monk (Unchained) 1: Improved Unarmed Strike, Stunning Fist and Dodge (bonus). Flurry of blows."
+    },
+    {
+     "lvl": 3,
+     "text": "Monk (Unchained) 2: Toughness; Deflect Arrows (bonus)."
+    },
+    {
+     "lvl": 4,
+     "text": "Monk (Unchained) 3: ki pool."
+    },
+    {
+     "lvl": 5,
+     "text": "Monk (Unchained) 4: Iron Will. Still mind; 5 ranks each in Knowledge (religion) and Knowledge (history)."
+    },
+    {
+     "lvl": 6,
+     "text": "Champion of Hidden Perfection God 1: martial artist, smite chaos."
+    },
+    {
+     "lvl": 7,
+     "text": "Champion of Hidden Perfection God 2: Vital Strike. Ki pool stacks; ki for smites."
+    },
+    {
+     "lvl": 8,
+     "text": "Champion of Hidden Perfection God 3: sweeping smite."
+    },
+    {
+     "lvl": 9,
+     "text": "Champion of Hidden Perfection God 4: Lightning Reflexes. Valiant stand."
+    },
+    {
+     "lvl": 11,
+     "text": "Champion of Hidden Perfection God 6: Great Fortitude. Sweeping smite on a chain of foes."
+    },
+    {
+     "lvl": 13,
+     "text": "Champion of Hidden Perfection God 8: Step Up. One finger; one more smite a day."
+    },
+    {
+     "lvl": 15,
+     "text": "Champion of Hidden Perfection God 10: Lunge. Whirlwind smite."
+    },
+    {
+     "lvl": 17,
+     "text": "Monk (Unchained) 6: Improved Vital Strike; a monk bonus feat."
+    },
+    {
+     "lvl": 19,
+     "text": "Monk (Unchained) 8: Greater Vital Strike."
+    },
+    {
+     "lvl": 20,
+     "text": "Monk (Unchained) 9: unarmed strike, flurry and AC bonus as a 19th-level monk."
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of mighty fists",
+     "why": "Enhancement for unarmed strikes."
+    },
+    {
+     "item": "Headband of inspired wisdom",
+     "why": "AC, ki and stunning fist DCs."
+    },
+    {
+     "item": "Belt of physical might",
+     "why": "Str and Dex or Con for a build that needs four scores."
+    }
+   ],
+   "weak_points": [
+    "Four ability scores to feed: Str, Dex, Wis and Cha.",
+    "No cohort, companion or mount, ever.",
+    "Paladin spells, mercies and auras never come."
+   ],
+   "eitr": "Under EitR, the monk's 1st-level feat is Unarmed Combatant instead of Improved Unarmed Strike, and Dodge now includes Mobility; Stunning Fist is still a free monk feat. None of this changes entry.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Paladin",
+     1
+    ],
+    [
+     "Monk (Unchained)",
+     9
+    ],
+    [
+     "Champion of Hidden Perfection God",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "The code and companions",
+   "text": "You must discharge any cohort, follower, animal companion, familiar or mount, and may not lend or borrow. Agree how strictly this applies to party loans and hirelings.",
+   "entries": [
+    "Iron palm"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Unchained monk and the champion",
+   "text": "Martial artist and ki pool name monk features. Agree that Unchained monk levels stack the same way, and how its flurry stacks with champion levels.",
+   "entries": [
+    "Iron palm"
+   ],
+   "page": 4
+  },
+  {
+   "n": 3,
+   "title": "Worship and conduct",
+   "text": "The class needs a specific god. Agree with your GM what that worship asks of you in play.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Iron palm"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Iron palm"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Paladin 1 / Monk (Unchained) 4": 6,
+    "Paladin 1 / Monk 4": 6,
+    "Paladin 2 / Monk 3": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_champion_of_irori/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

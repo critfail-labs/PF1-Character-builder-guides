@@ -1,0 +1,367 @@
+{
+ "guide": "MathFinder 1e Daivrat Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Daivrat Guide (MF1)",
+ "classes": [
+  "Daivrat"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Spell-Fetch": {
+   "rating": 5,
+   "note": "At 2nd, once a day while preparing, a minor genie fetches one spell you don't know, from any list: up to 3rd level, 6th at 5th, 8th at 8th. Prepare or cast it for 24 hours as 1 level higher (2 if not on your list).",
+   "page": 2,
+   "db": "Spell-Fetch (Su)",
+   "ref": "classes/prestige.md:1803-1875",
+   "source": "Hidden Desert Satrapy, Gateway to the East",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Daivrat"
+  },
+  "feature:Elemental Focus": {
+   "rating": 4,
+   "note": "Choose acid, air, cold, earth, electricity, fire or water: you count as having Spell Focus for spells of that descriptor (not stacking with another Spell Focus).",
+   "page": 2,
+   "db": "Elemental Focus (Su)",
+   "ref": "classes/prestige.md:1803-1875",
+   "source": "Hidden Desert Satrapy, Gateway to the East",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Daivrat"
+  },
+  "feature:Genie-kin": {
+   "rating": 4,
+   "note": "At 10th, you become a native outsider with acid, cold, electricity and fire resistance 5 (10 for your attuned energy) and DR 5/-.",
+   "page": 2,
+   "db": "Genie-kin (Ex)",
+   "ref": "classes/prestige.md:1803-1875",
+   "source": "Hidden Desert Satrapy, Gateway to the East",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Daivrat"
+  },
+  "feature:Greater Elemental Focus": {
+   "rating": 3,
+   "note": "At 7th, Greater Spell Focus for the same descriptor.",
+   "page": 2,
+   "db": "Greater Elemental Focus (Su)",
+   "ref": "classes/prestige.md:1803-1875",
+   "source": "Hidden Desert Satrapy, Gateway to the East",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Daivrat"
+  },
+  "feature:Zhyen Familiar": {
+   "rating": 2,
+   "note": "At 6th, a zhyen familiar as if you had Improved Familiar: a Tiny minor genie (outsider, CR 1/2) with fly 30 ft (perfect), darkvision, resistance 5 to acid, cold, electricity and fire, and mage hand and mending at will.",
+   "page": 2,
+   "db": "Zhyen Familiar",
+   "ref": "classes/prestige.md:1803-1875",
+   "source": "Hidden Desert Satrapy, Gateway to the East",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Daivrat"
+  },
+  "feature:Genie's Friend": {
+   "rating": 2,
+   "note": "+2 caster level when conjuring genies at 3rd, +4 at 9th.",
+   "page": 2,
+   "db": "Genie’s Friend (Su)",
+   "ref": "classes/prestige.md:1803-1875",
+   "source": "Hidden Desert Satrapy, Gateway to the East",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Daivrat"
+  },
+  "feature:Elemental Attunement": {
+   "rating": 2,
+   "note": "At 4th, resistance 5 to acid, cold, electricity or fire.",
+   "page": 2,
+   "db": "Elemental Attunement (Ex)",
+   "ref": "classes/prestige.md:1803-1875",
+   "source": "Hidden Desert Satrapy, Gateway to the East",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Daivrat"
+  },
+  "feature:Genie-Tongue": {
+   "rating": 1,
+   "note": "+2 to influence genies and their allies; +4 on Knowledge about genies.",
+   "page": 2,
+   "db": "Genie-Tongue",
+   "ref": "classes/prestige.md:1803-1875",
+   "source": "Hidden Desert Satrapy, Gateway to the East",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Daivrat"
+  },
+  "feeder:Wizard": {
+   "rating": 5,
+   "note": "Enters at 8th; fetched spells fill the gaps in any spellbook, from prohibited schools to cleric healing.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Sorcerer": {
+   "rating": 4,
+   "note": "Enters at 8th; a fetched spell is a daily extra spell known.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  },
+  "feeder:Arcanist": {
+   "rating": 4,
+   "note": "Enters at 8th; flexible slots make the higher-level cost easy to pay.",
+   "page": 2,
+   "db": "Arcanist",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Arcanist"
+  },
+  "feeder:Witch": {
+   "rating": 3,
+   "note": "Enters at 8th; hexes stall, but fetched spells widen a small list.",
+   "page": 2,
+   "db": "Witch",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Witch"
+  },
+  "feeder:Cleric": {
+   "rating": 1,
+   "note": "Can qualify, but its casting never advances.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Genie-friend evoker",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Daivrat",
+     10
+    ]
+   ],
+   "summary": "A human fire-focused wizard 7 who enters at 8th, borrows the day's missing spell from a genie, and finishes as a wizard."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Genie-friend evoker",
+   "rating": 4,
+   "pitch": "A human fire-focused wizard 7 who enters at 8th, borrows the day's missing spell from a genie, and finishes as a wizard.",
+   "online": "Online at 8th (elemental focus); spell-fetch at 9th; zhyen familiar at 13th; greater elemental focus at 14th; genie-kin at 17th.",
+   "round": "Blast with fire spells (+1 DC from 8th, +2 from 14th), or cast the fetched spell the day called for.",
+   "tags": [
+    "casting",
+    "blasting"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 19 (17 + 2), Wis 12, Cha 12."
+    },
+    {
+     "what": "Classes",
+     "text": "Wizard 7, Daivrat 10, wizard 3."
+    },
+    {
+     "what": "Languages",
+     "text": "Ignan from Intelligence; fire as the element."
+    }
+   ],
+   "multiclass": "Wizard to 7, all ten daivrat levels, then wizard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Wizard 1: Scribe Scroll (bonus); Spell Focus (conjuration), Improved Initiative (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Wizard 3: Toughness."
+    },
+    {
+     "lvl": 5,
+     "text": "Wizard 5: Craft Wondrous Item; Extend Spell (bonus)."
+    },
+    {
+     "lvl": 7,
+     "text": "Wizard 7: Spell Penetration. 7 ranks each in Knowledge (arcana) and (planes)."
+    },
+    {
+     "lvl": 8,
+     "text": "Daivrat 1: elemental focus (fire), genie-tongue."
+    },
+    {
+     "lvl": 9,
+     "text": "Daivrat 2: Quicken Spell. Spell-fetch (3rd)."
+    },
+    {
+     "lvl": 11,
+     "text": "Daivrat 4: Greater Spell Penetration. Elemental attunement (fire)."
+    },
+    {
+     "lvl": 12,
+     "text": "Daivrat 5: spell-fetch (6th)."
+    },
+    {
+     "lvl": 13,
+     "text": "Daivrat 6: Maximize Spell. Zhyen familiar."
+    },
+    {
+     "lvl": 14,
+     "text": "Daivrat 7: greater elemental focus (fire)."
+    },
+    {
+     "lvl": 15,
+     "text": "Daivrat 8: Empower Spell. Spell-fetch (8th)."
+    },
+    {
+     "lvl": 17,
+     "text": "Daivrat 10: Persistent Spell. Genie-kin."
+    },
+    {
+     "lvl": 19,
+     "text": "Wizard 9: Iron Will."
+    },
+    {
+     "lvl": 20,
+     "text": "Wizard 10: Craft Rod (bonus). Caster level 19; 9th-level arcane spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Spell DCs and bonus spells."
+    },
+    {
+     "item": "Pearls of power",
+     "why": "Recover the higher slots that fetched spells cost."
+    },
+    {
+     "item": "Metamagic rods",
+     "why": "Extra flexibility on top of spell-fetch."
+    }
+   ],
+   "weak_points": [
+    "Entry waits until 8th for the skill ranks.",
+    "One caster level lost.",
+    "Wizard school powers stay at 7th-level strength until 18th."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     10
+    ],
+    [
+     "Daivrat",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Meeting a true genie",
+   "text": "Entry needs peaceful contact with a djinni, efreeti, marid or shaitan. Agree with your GM how and when that happens. The class text also says daivrat are never evil; agree whether that binds you.",
+   "entries": [
+    "Genie-friend evoker"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "What spell-fetch can reach",
+   "text": "The genie fetches \"one spell he does not know\", even from another class's list. Agree how spells that exist on several lists at different levels are counted, and which lists are available.",
+   "entries": [
+    "Genie-friend evoker"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 8,
+   "qualifies_at": 7,
+   "levels": 10,
+   "routes": {
+    "Wizard 7": 8,
+    "Sorcerer 7": 8,
+    "Arcanist 7": 8,
+    "Witch 7": 8
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_daivrat/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.1 (rules review: the zhyen, now in the reference files, is described)"
+ }
+}

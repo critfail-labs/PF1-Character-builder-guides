@@ -1,0 +1,345 @@
+{
+ "guide": "MathFinder 1e Genie Binder Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Genie Binder Guide (MF1)",
+ "classes": [
+  "Genie Binder"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Elemental Seal": {
+   "rating": 4,
+   "note": "A touch rune (standard action) that lasts 24 hours: seal of air (1st), earth (2nd), fire (3rd), water (4th). On an ally: resistance 10 to one energy (20 at 5th) and feather fall, barkskin, a flaming weapon, or freedom of movement and water breathing. On a matching genie: charm monster on a failed Will save. On a surface: a blast glyph. DC 10 + class level + Cha.",
+   "page": 2,
+   "db": "Elemental Seal (Sp)",
+   "ref": "classes/prestige.md:3203-3263",
+   "source": "Elemental Master's Handbook, MathFinder #22: The End of Eternity",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Genie%20Binder"
+  },
+  "feature:Genie Mastery": {
+   "rating": 4,
+   "note": "At 1st, choose for good: spellcasting (an extra caster level at 3rd, so four of five) or a genie eidolon, with genie binder levels as summoner levels (stacking with summoner).",
+   "page": 2,
+   "db": "Genie Mastery (Su)",
+   "ref": "classes/prestige.md:3203-3263",
+   "source": "Elemental Master's Handbook, MathFinder #22: The End of Eternity",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Genie%20Binder"
+  },
+  "feature:Genie Summoner": {
+   "rating": 3,
+   "note": "At 2nd, add djinni (summon monster V), efreeti or shaitan (VI), and marid (VII) to your summon lists; each costs a binding point and cannot cast wish.",
+   "page": 2,
+   "db": "Genie Summoner (Su)",
+   "ref": "classes/prestige.md:3203-3263",
+   "source": "Elemental Master's Handbook, MathFinder #22: The End of Eternity",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Genie%20Binder"
+  },
+  "feature:Extra Seal": {
+   "rating": 3,
+   "note": "Keep two seals at once at 3rd, three at 5th.",
+   "page": 2,
+   "db": "Extra Seal (Su)",
+   "ref": "classes/prestige.md:3203-3263",
+   "source": "Elemental Master's Handbook, MathFinder #22: The End of Eternity",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Genie%20Binder"
+  },
+  "feature:Binding Pool": {
+   "rating": 2,
+   "note": "2 points per class level a day; each seal, extension or genie summon costs one, or add 1d6 to a Charisma check with a genie.",
+   "page": 2,
+   "db": "Binding Pool (Su)",
+   "ref": "classes/prestige.md:3203-3263",
+   "source": "Elemental Master's Handbook, MathFinder #22: The End of Eternity",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Genie%20Binder"
+  },
+  "feature:Unstoppable Seal": {
+   "rating": 1,
+   "note": "At 5th, spend a point to raise a seal's DC against a genie by 2.",
+   "page": 2,
+   "db": "Unstoppable Seal (Su)",
+   "ref": "classes/prestige.md:3203-3263",
+   "source": "Elemental Master's Handbook, MathFinder #22: The End of Eternity",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Genie%20Binder"
+  },
+  "feeder:Wizard": {
+   "rating": 4,
+   "note": "Enters at 12th with planar binding; loses one caster level with the spellcasting choice.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Summoner": {
+   "rating": 3,
+   "note": "Enters at 12th; the genie eidolon option makes the eidolon keep growing.",
+   "page": 2,
+   "db": "Summoner",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Summoner"
+  },
+  "feeder:Cleric": {
+   "rating": 3,
+   "note": "Enters at 12th with planar ally; domains and channel stall for five levels.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Sorcerer": {
+   "rating": 2,
+   "note": "Enters at 13th; Charisma suits the seals, but Knowledge (planes) is cross-class.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Genie-binding conjurer",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     15
+    ],
+    [
+     "Genie Binder",
+     5
+    ]
+   ],
+   "summary": "A human nongood conjurer, wizard 11, who enters at 12th, picks spellcasting, and buffs the party with day-long seals."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Genie-binding conjurer",
+   "rating": 3,
+   "pitch": "A human nongood conjurer, wizard 11, who enters at 12th, picks spellcasting, and buffs the party with day-long seals.",
+   "online": "Online at 12th (seal of air); earth seal and genie summons at 13th; fire seal and two seals at 14th; water seal at 15th; three seals at 16th.",
+   "round": "Before the day starts, seal the fighter with earth (barkskin) and yourself with water (freedom of movement); in combat, summon and cast.",
+   "tags": [
+    "casting",
+    "buffs"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 14, Con 14, Int 18 (16 + 2), Wis 12, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Wizard 11, Genie Binder 5, wizard 4."
+    },
+    {
+     "what": "School",
+     "text": "Conjuration; nongood alignment."
+    }
+   ],
+   "multiclass": "Wizard to 11, all five genie binder levels, then wizard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Wizard 1: Spell Focus (conjuration), Persuasive (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Wizard 3: Augment Summoning."
+    },
+    {
+     "lvl": 5,
+     "text": "Wizard 5: Improved Initiative; Extend Spell (wizard bonus)."
+    },
+    {
+     "lvl": 7,
+     "text": "Wizard 7: Spell Penetration."
+    },
+    {
+     "lvl": 9,
+     "text": "Wizard 9: Superior Summoning."
+    },
+    {
+     "lvl": 10,
+     "text": "Wizard 10: Quicken Spell (wizard bonus)."
+    },
+    {
+     "lvl": 11,
+     "text": "Wizard 11: Greater Spell Penetration. Planar binding; 11 ranks in Knowledge (planes), 4 each in Diplomacy and Knowledge (nobility)."
+    },
+    {
+     "lvl": 12,
+     "text": "Genie Binder 1: genie mastery (spellcasting), binding pool, seal of air."
+    },
+    {
+     "lvl": 13,
+     "text": "Genie Binder 2: Persistent Spell. Seal of earth, genie summoner."
+    },
+    {
+     "lvl": 14,
+     "text": "Genie Binder 3: seal of fire, extra seal (two seals)."
+    },
+    {
+     "lvl": 15,
+     "text": "Genie Binder 4: Toughness. Seal of water."
+    },
+    {
+     "lvl": 16,
+     "text": "Genie Binder 5: extra seal (three seals), unstoppable seal; seals give resistance 20."
+    },
+    {
+     "lvl": 17,
+     "text": "Wizard 12: Maximize Spell."
+    },
+    {
+     "lvl": 19,
+     "text": "Wizard 14: Heighten Spell."
+    },
+    {
+     "lvl": 20,
+     "text": "Wizard 15: Empower Spell (wizard bonus)."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of mental prowess (Int/Cha)",
+     "why": "Spells and seal DCs."
+    },
+    {
+     "item": "Metamagic rod of extend",
+     "why": "Longer buffs without higher slots."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Enters at 12th, so the seals arrive late in a campaign.",
+    "Persuasive is a feat spent only for entry.",
+    "The binding pool is small: 10 points at 5th, shared by seals, extensions and genie summons."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Wizard",
+     15
+    ],
+    [
+     "Genie Binder",
+     5
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Do lesser planar binding or lesser planar ally count?",
+   "text": "The requirement names planar ally and planar binding. This guide reads that as the spells of those names, not the lesser versions. With the 11 ranks in Knowledge (planes) it changes nothing for a wizard, cleric or summoner, but a sorcerer casts lesser planar binding at 10th and would enter at 12th instead of 13th.",
+   "entries": [
+    "Genie-binding conjurer"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "The genie eidolon",
+   "text": "The genie minion option gives an eidolon with the genie subtype. Agree with your GM which rules build it, since the reference text does not.",
+   "entries": [
+    "Genie-binding conjurer"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 12,
+   "qualifies_at": 11,
+   "levels": 5,
+   "routes": {
+    "Wizard 11": 12,
+    "Cleric 11": 12,
+    "Summoner 11": 12,
+    "Sorcerer 12": 13
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_genie_binder/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (third rules pass: lesser planar binding would let a sorcerer enter a level earlier; feat name Superior Summoning)"
+ }
+}

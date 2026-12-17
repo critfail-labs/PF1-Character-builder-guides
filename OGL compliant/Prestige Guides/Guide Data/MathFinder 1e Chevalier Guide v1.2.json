@@ -1,0 +1,365 @@
+{
+ "guide": "MathFinder 1e Chevalier Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Chevalier Guide (MF1)",
+ "classes": [
+  "Chevalier"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Smite Evil": {
+   "rating": 4,
+   "note": "At 3rd, smite evil once a day as a paladin of your character level: Cha to attack, character level to damage (doubled on the first hit against evil outsiders, dragons and undead), and a deflection bonus to AC.",
+   "page": 2,
+   "db": "Smite Evil (Su)",
+   "ref": "classes/prestige.md:1515-1564",
+   "source": "MathFinder #14: Children of the Void",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Chevalier"
+  },
+  "feature:Recklessness": {
+   "rating": 4,
+   "note": "+class level morale bonus on attack and damage in the round you enter a battle, once a day against each foe or group of foes.",
+   "page": 2,
+   "db": "Recklessness (Ex)",
+   "ref": "classes/prestige.md:1515-1564",
+   "source": "MathFinder #14: Children of the Void",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Chevalier"
+  },
+  "feature:Poison Immunity": {
+   "rating": 4,
+   "note": "At 3rd, immunity to poison.",
+   "page": 2,
+   "db": "Poison Immunity (Ex)",
+   "ref": "classes/prestige.md:1515-1564",
+   "source": "MathFinder #14: Children of the Void",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Chevalier"
+  },
+  "feature:Aura of Courage": {
+   "rating": 3,
+   "note": "Immune to fear, and allies within 10 ft get +4 on saves against fear, as a 3rd-level paladin.",
+   "page": 2,
+   "db": "Aura of Courage (Su)",
+   "ref": "classes/prestige.md:1515-1564",
+   "source": "MathFinder #14: Children of the Void",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Chevalier"
+  },
+  "feature:Stubborn Mind": {
+   "rating": 3,
+   "note": "At 3rd (the class table lists it at 2nd; ASK YOUR GM #3), a second save 1 round later against an enchantment you failed.",
+   "page": 2,
+   "db": "Stubborn Mind (Ex)",
+   "ref": "classes/prestige.md:1515-1564",
+   "source": "MathFinder #14: Children of the Void",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Chevalier"
+  },
+  "feature:Controlled Charge": {
+   "rating": 2,
+   "note": "At 2nd, no -2 AC penalty when you charge.",
+   "page": 2,
+   "db": "Controlled Charge (Ex)",
+   "ref": "classes/prestige.md:1515-1564",
+   "source": "MathFinder #14: Children of the Void",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Chevalier"
+  },
+  "feeder:Fighter": {
+   "rating": 4,
+   "note": "Enters at 7th; only bonus feats and weapon training wait, and the smite and immunities fill gaps.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Barbarian": {
+   "rating": 4,
+   "note": "Enters at 7th; fear immunity, enchantment resistance and the first-round bonus suit a charger.",
+   "page": 2,
+   "db": "Barbarian",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Barbarian"
+  },
+  "feeder:Ranger": {
+   "rating": 3,
+   "note": "Enters at 7th; a ranger's spells and combat style stall for three levels.",
+   "page": 2,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  },
+  "feeder:Slayer": {
+   "rating": 3,
+   "note": "Enters at 7th; studied target and sneak attack stall for three levels.",
+   "page": 2,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feeder:Bard": {
+   "rating": 2,
+   "note": "Enters at 9th; the skills fit, but three caster levels are lost.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Wandering champion",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     17
+    ],
+    [
+     "Chevalier",
+     3
+    ]
+   ],
+   "summary": "A human two-handed fighter 6 who enters at 7th, takes all three levels for the smite and immunities, and finishes as a fighter."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Wandering champion",
+   "rating": 3,
+   "pitch": "A human two-handed fighter 6 who enters at 7th, takes all three levels for the smite and immunities, and finishes as a fighter.",
+   "online": "Online at 7th (recklessness, aura of courage); controlled charge at 8th; smite evil, poison immunity and stubborn mind at 9th.",
+   "round": "Charge in the first round with recklessness; smite the evil leader; then full attack with Power Attack.",
+   "tags": [
+    "melee",
+    "two-handed"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 14, Int 10, Wis 14, Cha 12."
+    },
+    {
+     "what": "Classes",
+     "text": "Fighter 6, Chevalier 3, fighter 11."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any good."
+    }
+   ],
+   "multiclass": "Fighter to 6, all three chevalier levels, then fighter.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Fighter 1: Power Attack, Furious Focus (human); Weapon Focus (greatsword) (bonus)."
+    },
+    {
+     "lvl": 2,
+     "text": "Fighter 2: Cleave (bonus)."
+    },
+    {
+     "lvl": 3,
+     "text": "Fighter 3: Toughness."
+    },
+    {
+     "lvl": 4,
+     "text": "Fighter 4: Weapon Specialization (greatsword) (bonus)."
+    },
+    {
+     "lvl": 5,
+     "text": "Fighter 5: Iron Will."
+    },
+    {
+     "lvl": 6,
+     "text": "Fighter 6: Vital Strike (bonus). BAB +6; 4 ranks each in Diplomacy and Knowledge (local)."
+    },
+    {
+     "lvl": 7,
+     "text": "Chevalier 1: Improved Initiative. Aura of courage, recklessness."
+    },
+    {
+     "lvl": 9,
+     "text": "Chevalier 3: Great Cleave. Smite evil, poison immunity, stubborn mind."
+    },
+    {
+     "lvl": 11,
+     "text": "Fighter 8: Improved Vital Strike; Greater Weapon Focus (greatsword) (bonus)."
+    },
+    {
+     "lvl": 13,
+     "text": "Fighter 10: Improved Critical (greatsword); Critical Focus (bonus)."
+    },
+    {
+     "lvl": 15,
+     "text": "Fighter 12: Lightning Reflexes; Greater Weapon Specialization (greatsword) (bonus)."
+    },
+    {
+     "lvl": 17,
+     "text": "Fighter 14: Great Fortitude; Staggering Critical (bonus)."
+    },
+    {
+     "lvl": 19,
+     "text": "Fighter 16: Greater Vital Strike; Bleeding Critical (bonus)."
+    },
+    {
+     "lvl": 20,
+     "text": "Fighter 17: weapon training 4."
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of giant strength",
+     "why": "Attack and damage."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Reflex is the chevalier's weak save."
+    },
+    {
+     "item": "Holy greatsword",
+     "why": "Extra damage against the evil foes you smite."
+    }
+   ],
+   "weak_points": [
+    "Three levels of fighter bonus feats and weapon training delayed.",
+    "Smite evil only once a day.",
+    "Needs a GM conversion and a heroic deed."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike is a free option), so Furious Focus needs a ruling; Cleave now needs only Str 13 and BAB +1, and Great Cleave only Cleave and BAB +4. The 1st-level feats can go to Weapon Focus and Toughness instead.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     17
+    ],
+    [
+     "Chevalier",
+     3
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Converting a 3.5-era class",
+   "text": "The class uses 3.5 skills. Agree a conversion before play; the usual one is Gather Information to Diplomacy, and Balance and Tumble to Acrobatics.",
+   "entries": [
+    "Wandering champion"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "The heroic deed",
+   "text": "Entry needs a challenge of great heroism, such as an encounter 3 or more levels above you. Agree what counts in your campaign.",
+   "entries": [
+    "Wandering champion"
+   ],
+   "page": 4
+  },
+  {
+   "n": 3,
+   "title": "When stubborn mind arrives",
+   "text": "The class table lists stubborn mind at 2nd level, but its text says 3rd. This guide uses 3rd; agree which one applies.",
+   "entries": [],
+   "page": 4
+  },
+  {
+   "n": 4,
+   "title": "Power Attack feats under EitR",
+   "text": "With EitR on, Power Attack is gone. Agree whether Furious Focus keys off Risky Strike or must be swapped. Cleave and Great Cleave no longer need Power Attack under EitR.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Wandering champion"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Wandering champion"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 7,
+   "qualifies_at": 6,
+   "levels": 3,
+   "routes": {
+    "Fighter 6": 7,
+    "Barbarian 6": 7,
+    "Ranger 6": 7,
+    "Bard 8": 9
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_chevalier/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.1 (rules review: under EitR, Cleave needs only Str 13 and BAB +1, so only Furious Focus needs a ruling)"
+ }
+}

@@ -1,0 +1,403 @@
+{
+ "guide": "MathFinder 1e Sentinel Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Sentinel Guide (MF1)",
+ "classes": [
+  "Sentinel"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Symbolic Weapon": {
+   "rating": 5,
+   "note": "+1 sacred or profane bonus on attack and damage with your deity's favored weapon, +2 at 3rd, +3 at 6th, +4 at 9th; it is also your holy symbol.",
+   "page": 2,
+   "db": "Symbolic Weapon (Su)",
+   "ref": "classes/prestige.md:7460-7548",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sentinel"
+  },
+  "feature:Bonus Feat": {
+   "rating": 5,
+   "note": "At 2nd and 7th, a combat feat (with the favored weapon if it names one); sentinel levels stack with fighter levels for feat prerequisites.",
+   "page": 2,
+   "db": "Bonus Feat",
+   "ref": "classes/prestige.md:7460-7548",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sentinel"
+  },
+  "feature:Divine Boon": {
+   "rating": 4,
+   "note": "Your deity's three obedience boons at 3rd, 6th and 9th instead of at 12, 16 and 20 Hit Dice; spell-like boons use character level.",
+   "page": 2,
+   "db": "Divine Boon",
+   "ref": "classes/prestige.md:7460-7548",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sentinel"
+  },
+  "feature:Unstoppable Warrior": {
+   "rating": 4,
+   "note": "At 10th, DR set by your deity's alignment (10 for LG, LN, CN and LE deities; 5 with a second type, or 3/-, for the rest), act at negative hit points, and cure critical wounds on yourself once a day.",
+   "page": 2,
+   "db": "Unstoppable Warrior (Su)",
+   "ref": "classes/prestige.md:7460-7548",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sentinel"
+  },
+  "feature:Aligned Strike": {
+   "rating": 3,
+   "note": "At 5th, your favored weapon counts as axiomatic, anarchic, holy or unholy (one, by your deity) for damage reduction.",
+   "page": 2,
+   "db": "Aligned Strike (Su)",
+   "ref": "classes/prestige.md:7460-7548",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sentinel"
+  },
+  "feature:Righteous Leader": {
+   "rating": 3,
+   "note": "At 8th, Leadership as a bonus feat, with no penalty for moving around.",
+   "page": 2,
+   "db": "Righteous Leader (Ex)",
+   "ref": "classes/prestige.md:7460-7548",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sentinel"
+  },
+  "feature:Divine Quickness": {
+   "rating": 2,
+   "note": "At 4th, +2 initiative while carrying the favored weapon; +4 at 8th.",
+   "page": 2,
+   "db": "Divine Quickness (Ex)",
+   "ref": "classes/prestige.md:7460-7548",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sentinel"
+  },
+  "feature:Practiced Combatant": {
+   "rating": 2,
+   "note": "At 7th, +2 on combat maneuvers with the favored weapon.",
+   "page": 2,
+   "db": "Practiced Combatant (Ex)",
+   "ref": "classes/prestige.md:7460-7548",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sentinel"
+  },
+  "feature:Stalwart": {
+   "rating": 2,
+   "note": "At 5th, +2 on saves against divine spells.",
+   "page": 2,
+   "db": "Stalwart (Su)",
+   "ref": "classes/prestige.md:7460-7548",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sentinel"
+  },
+  "feature:Obedience": {
+   "rating": 1,
+   "note": "A cost, not a benefit: miss the daily obedience and lose the class's abilities.",
+   "page": 2,
+   "db": "Obedience (Ex)",
+   "ref": "classes/prestige.md:7460-7548",
+   "source": "Hidden Middle Sea Gods",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Sentinel"
+  },
+  "feeder:Fighter": {
+   "rating": 5,
+   "note": "Sentinel levels count as fighter levels for feats, so Weapon Specialization and the Greater feats stay on time; only weapon and armor training stall.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Barbarian": {
+   "rating": 3,
+   "note": "Full BAB and rage rounds carry on; rage powers stall.",
+   "page": 2,
+   "db": "Barbarian",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Barbarian"
+  },
+  "feeder:Paladin": {
+   "rating": 3,
+   "note": "Knowledge (religion) fits; smite, spells and auras stall.",
+   "page": 2,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  },
+  "feeder:Warpriest": {
+   "rating": 2,
+   "note": "The favored weapon fits, but entry is at 8th and blessings, fervor and spells stall.",
+   "page": 2,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Champion of the faith",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Sentinel",
+     10
+    ]
+   ],
+   "summary": "A human fighter 5 who enters at 6th, takes all ten sentinel levels with the deity's favored weapon, and finishes as a fighter."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Champion of the faith",
+   "rating": 5,
+   "pitch": "A human fighter 5 who enters at 6th, takes all ten sentinel levels with the deity's favored weapon, and finishes as a fighter.",
+   "online": "Online at 6th (symbolic weapon +1); first boon at 8th; aligned strike at 10th; second boon at 11th; Greater Weapon Specialization at 12th; Leadership at 13th; third boon at 14th; DR at 15th.",
+   "round": "Full attack with the favored weapon at up to +4 sacred or profane attack and damage, with Power Attack; Vital Strike when you must move.",
+   "tags": [
+    "melee",
+    "striker"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 14, Int 10, Wis 12, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Fighter 5, Sentinel 10, fighter 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Within one step of your deity."
+    }
+   ],
+   "multiclass": "Fighter to 5, all ten sentinel levels, then fighter.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Fighter 1: Power Attack, Weapon Focus (favored weapon) (human); Improved Initiative (bonus) from fighter."
+    },
+    {
+     "lvl": 2,
+     "text": "Fighter 2: Combat Reflexes (bonus) from fighter."
+    },
+    {
+     "lvl": 3,
+     "text": "Fighter 3: Deific Obedience. 3 ranks in Knowledge (religion)."
+    },
+    {
+     "lvl": 4,
+     "text": "Fighter 4: Weapon Specialization (favored weapon) (bonus) from fighter."
+    },
+    {
+     "lvl": 5,
+     "text": "Fighter 5: Iron Will."
+    },
+    {
+     "lvl": 6,
+     "text": "Sentinel 1: obedience, symbolic weapon +1."
+    },
+    {
+     "lvl": 7,
+     "text": "Sentinel 2: Vital Strike; Lunge (bonus) from sentinel."
+    },
+    {
+     "lvl": 8,
+     "text": "Sentinel 3: divine boon 1, symbolic weapon +2."
+    },
+    {
+     "lvl": 9,
+     "text": "Sentinel 4: Improved Critical (favored weapon). Divine quickness +2."
+    },
+    {
+     "lvl": 10,
+     "text": "Sentinel 5: aligned strike, stalwart."
+    },
+    {
+     "lvl": 11,
+     "text": "Sentinel 6: Greater Weapon Focus (favored weapon). Divine boon 2, symbolic weapon +3."
+    },
+    {
+     "lvl": 12,
+     "text": "Sentinel 7: Greater Weapon Specialization (favored weapon) (bonus) from sentinel; practiced combatant."
+    },
+    {
+     "lvl": 13,
+     "text": "Sentinel 8: Critical Focus. Divine quickness +4; Leadership (bonus) from righteous leader."
+    },
+    {
+     "lvl": 14,
+     "text": "Sentinel 9: divine boon 3, symbolic weapon +4."
+    },
+    {
+     "lvl": 15,
+     "text": "Sentinel 10: Staggering Critical. Unstoppable warrior."
+    },
+    {
+     "lvl": 16,
+     "text": "Fighter 6: Improved Vital Strike (bonus) from fighter."
+    },
+    {
+     "lvl": 17,
+     "text": "Fighter 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 18,
+     "text": "Fighter 8: Greater Vital Strike (bonus) from fighter."
+    },
+    {
+     "lvl": 19,
+     "text": "Fighter 9: Great Fortitude."
+    },
+    {
+     "lvl": 20,
+     "text": "Fighter 10: Bleeding Critical (bonus) from fighter."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 favored weapon",
+     "why": "Every class feature keys off it."
+    },
+    {
+     "item": "Belt of giant strength",
+     "why": "Attack and damage."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves; Will is poor."
+    }
+   ],
+   "weak_points": [
+    "Weapon and armor training stall for ten levels.",
+    "Everything keys off one weapon chosen by your deity.",
+    "Miss the obedience and lose the class."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike is a free option), so the 1st-level pick goes elsewhere; Weapon Focus, Weapon Specialization, Improved Critical and the Greater weapon feats cover the favored weapon's whole fighter weapon group.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Sentinel",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Your deity, alignment, weapon and boons",
+   "text": "Entry needs an alignment within one step of your deity's, and the favored weapon, obedience and boons come from your deity's entry (Hidden Middle Sea Gods), outside the reference files. Agree them with your GM; this guide does not list them.",
+   "entries": [
+    "Champion of the faith"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Sentinel levels as fighter levels",
+   "text": "Sentinel levels stack with fighter levels for feat prerequisites. This guide reads that for every feat (Greater Weapon Focus at 11th: fighter 5 plus sentinel 6), not only the class bonus feats; agree it with your GM.",
+   "entries": [
+    "Champion of the faith"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Champion of the faith"
+  ],
+  "not_dependent": [
+   "Deity, alignment and BAB requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Champion of the faith"
+  ],
+  "not_dependent": [
+   "Deity, alignment and BAB requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Fighter 5": 6,
+    "Warpriest 7": 8,
+    "Paladin 5": 6,
+    "Barbarian 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_sentinel/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: obedience boons arrive 4 to 6 levels early, not 7 to 11)"
+ }
+}

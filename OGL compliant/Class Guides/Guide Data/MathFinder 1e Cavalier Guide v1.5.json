@@ -1,0 +1,5142 @@
+{
+ "guide": "MathFinder 1e Cavalier Guide v1.5.pdf",
+ "version": "1.5",
+ "title": "Cavalier Guide (MF1)",
+ "classes": [
+  "Cavalier"
+ ],
+ "covers": [
+  "Every class feature and capstone",
+  "Challenge, tactician and banner",
+  "Every cavalier order, rated",
+  "The mount list, rated, and companion archetypes",
+  "All 37 archetypes",
+  "Feats by role, teamwork feats included",
+  "Feat plans to 20th",
+  "Multiclassing and prestige classes",
+  "Thirteen Build Paths",
+  "The Elephant in the Room (THIRD-PARTY)",
+  "Gambit house rules"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "How to Use This Tome": 3,
+  "The Cavalier at a Glance": 4,
+  "Ability Scores, Races and Traits": 6,
+  "Class Features and Capstones": 8,
+  "Orders": 10,
+  "The Mount": 12,
+  "Archetypes": 15,
+  "Feats": 18,
+  "Multiclassing and Prestige Classes": 22,
+  "Gear and Magic Items": 23,
+  "Build Paths": 25,
+  "Official FAQs Every Cavalier Needs": 39,
+  "Traps and Common Misreadings": 40,
+  "Gambit House Rules for a Cavalier": 41,
+  "The Elephant in the Room": 42,
+  "Ask Your GM": 44,
+  "Sources and Method": 45,
+  "Index": 46
+ },
+ "ratings": {
+  "role:Mounted striker": {
+   "rating": 5,
+   "note": "A lance, Spirited Charge and challenge: double or triple damage on a charge, with your level added against the challenged foe.",
+   "page": 4
+  },
+  "role:Battlefield leader": {
+   "rating": 5,
+   "note": "Tactician hands your teamwork feats to every ally; the Order of the Dragon and lion add attack, AC and movement for the party.",
+   "page": 4
+  },
+  "role:Defender": {
+   "rating": 4,
+   "note": "The Honor Guard, Knight of Hidden Name 147 and order of the shield protect an ally and punish foes who ignore you.",
+   "page": 4
+  },
+  "role:Foot fighter": {
+   "rating": 3,
+   "note": "Off the horse you are a fighter with fewer feats but challenge damage; the Daring Champion and Castellan are built for it.",
+   "page": 4
+  },
+  "role:Ranged": {
+   "rating": 3,
+   "note": "The Musketeer and Luring Cavalier fight at range; most cavaliers don't.",
+   "page": 4
+  },
+  "role:Face": {
+   "rating": 3,
+   "note": "Charisma, Diplomacy, Sense Motive and Intimidate are class skills; the Courtly Knight adds more.",
+   "page": 4
+  },
+  "race:Human": {
+   "rating": 5,
+   "note": "A bonus feat and a flexible +2. Favored class: +1/4 to the banner bonus.",
+   "page": 6,
+   "db": "Human",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Human",
+   "abilities": "+2 any"
+  },
+  "race:Half-Orc": {
+   "rating": 4,
+   "note": "A flexible +2. Favored class: +1 hit point for your mount.",
+   "page": 6,
+   "db": "Half-Orc",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Half-Orc",
+   "abilities": "+2 any"
+  },
+  "race:Half-Elf": {
+   "rating": 4,
+   "note": "A flexible +2. Favored class: +1 ft. to your mount's speed (every 5 picks add 5 ft.).",
+   "page": 6,
+   "db": "Half-Elf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Half-Elf",
+   "abilities": "+2 any"
+  },
+  "race:Dwarf": {
+   "rating": 4,
+   "note": "Con and Wis. Favored class: +1/2 damage against your challenge target, the best damage option. Slow on foot, but you ride.",
+   "page": 6,
+   "db": "Dwarf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Dwarf",
+   "abilities": "+2 Con, +2 Wis, –2 Cha"
+  },
+  "race:Halfling": {
+   "rating": 4,
+   "note": "Dex and Cha, Small: rides a Medium wolf or dog indoors. Favored class: +1/2 level for attack of opportunity damage against your challenge target. Weak Str.",
+   "page": 6,
+   "db": "Halfling",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Halfling",
+   "abilities": "+2 Dex, +2 Cha, –2 Str"
+  },
+  "race:Orc": {
+   "rating": 4,
+   "note": "+4 Str. Favored class: +1 CMB to bull rush or overrun a challenged foe.",
+   "page": 6,
+   "db": "Orc",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Orc",
+   "abilities": "+4 Str, –2 Int, –2 Wis, –2 Cha"
+  },
+  "race:Aasimar": {
+   "rating": 3,
+   "note": "Wis and Cha. Favored class: +1/4 damage against your challenge target.",
+   "page": 6,
+   "db": "Aasimar",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Aasimar",
+   "abilities": "+2 Wis, +2 Cha"
+  },
+  "race:Gnome": {
+   "rating": 3,
+   "note": "Con and Cha, Small. Favored class: +1 ft. to your mounted speed. Weak Str.",
+   "page": 6,
+   "db": "Gnome",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Gnome",
+   "abilities": "+2 Con, +2 Cha, –2 Str"
+  },
+  "race:Catfolk": {
+   "rating": 3,
+   "note": "Dex and Cha. Favored class: +1/4 to the banner bonus.",
+   "page": 6,
+   "db": "Catfolk",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Catfolk",
+   "abilities": "+2 Dex, +2 Cha, –2 Wis"
+  },
+  "race:Hobgoblin": {
+   "rating": 3,
+   "note": "Dex and Con with no penalty. Favored class: +1/2 on Intimidate and Ride.",
+   "page": 7,
+   "db": "Hobgoblin",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Hobgoblin",
+   "abilities": "+2 Dex, +2 Con"
+  },
+  "race:Nagaji": {
+   "rating": 3,
+   "note": "Str and Cha. Favored class: +1 ft. to your mount's speed.",
+   "page": 7,
+   "db": "Nagaji",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Nagaji",
+   "abilities": "+2 Str, +2 Cha, –2 Int"
+  },
+  "race:Elf": {
+   "rating": 2,
+   "note": "Dex and Int. Favored class: +1 hit point for your mount. Weak Con.",
+   "page": 7,
+   "db": "Elf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Elf",
+   "abilities": "+2 Dex, +2 Int, –2 Con"
+  },
+  "race:Kitsune": {
+   "rating": 2,
+   "note": "Dex and Cha. Favored class: +1/4 to the banner bonus. Weak Str.",
+   "page": 7,
+   "db": "Kitsune",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Kitsune",
+   "abilities": "+2 Dex, +2 Cha, –2 Str"
+  },
+  "race:Vanara": {
+   "rating": 2,
+   "note": "Dex and Wis. Favored class: +1/2 level for tactician's duration.",
+   "page": 7,
+   "db": "Vanara",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Vanara",
+   "abilities": "+2 Dex, +2 Wis, –2 Cha"
+  },
+  "race:Kobold": {
+   "rating": 2,
+   "note": "Dex, Small. Favored class: +5 ft. to your mount's speed when it charges or withdraws (max +15). Weak Str and Con.",
+   "page": 7,
+   "db": "Kobold",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Kobold",
+   "abilities": "+2 Dex, –4 Str, –2 Con"
+  },
+  "trait:Reactionary": {
+   "rating": 4,
+   "note": "+2 initiative. Challenge and charge before the foe acts.",
+   "page": 7,
+   "db": "Reactionary",
+   "ref": "traits/basic-combat.md:1466-1481",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Reactionary"
+  },
+  "trait:Armor Expert": {
+   "rating": 3,
+   "note": "–1 armor check penalty, including on Ride when you aren't on your own mount.",
+   "page": 7,
+   "db": "Armor Expert",
+   "ref": "traits/basic-combat.md:102-121",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Armor%20Expert"
+  },
+  "trait:Deft Dodger": {
+   "rating": 3,
+   "note": "+1 Reflex, a weak save.",
+   "page": 7,
+   "db": "Deft Dodger",
+   "ref": "traits/basic-combat.md:542-555",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Deft%20Dodger"
+  },
+  "trait:Indomitable Faith": {
+   "rating": 3,
+   "note": "+1 Will, a weak save.",
+   "page": 7,
+   "db": "Indomitable Faith",
+   "ref": "traits/basic-faith.md:762-780",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Indomitable%20Faith"
+  },
+  "trait:Anatomist": {
+   "rating": 3,
+   "note": "+1 to confirm critical hits. Good with mighty charge's doubled threat range.",
+   "page": 7,
+   "db": "Anatomist",
+   "ref": "traits/basic-combat.md:71-86",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Anatomist"
+  },
+  "trait:Killer": {
+   "rating": 2,
+   "note": "Extra damage equal to your weapon's critical multiplier on a confirmed critical hit.",
+   "page": 7,
+   "db": "Killer",
+   "ref": "traits/basic-combat.md:1127-1147",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Killer"
+  },
+  "trait:Bully": {
+   "rating": 2,
+   "note": "+1 Intimidate.",
+   "page": 7,
+   "db": "Bully",
+   "ref": "traits/basic-social.md:276-291",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Bully"
+  },
+  "trait:Heirloom Weapon": {
+   "rating": 2,
+   "note": "Your family weapon: a small bonus with it.",
+   "page": 7,
+   "db": "Heirloom Weapon",
+   "ref": "traits/equipment.md:45-53",
+   "source": "Adventurer's Armory",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Heirloom%20Weapon"
+  },
+  "feature:Challenge": {
+   "rating": 5,
+   "note": "A swift action: your melee attacks deal extra damage equal to your level against one foe, plus your order's challenge effect; –2 AC against everyone else. Lasts until it falls or the fight ends. Once a day, +1 at 4th and every 3 levels (7 at 19th).",
+   "page": 8,
+   "min_level": 1,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feature:Mount": {
+   "rating": 5,
+   "note": "A mount that works as a druid's animal companion at your full level: combat trained, Light Armor Proficiency, no armor check penalty on Ride while riding it. No share spells. See chapter 5.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feature:Order": {
+   "rating": 5,
+   "note": "Your cause: a challenge bonus, two class skills and abilities at 2nd, 8th and 15th. Breaking an edict costs the challenge bonus for 24 hours. See chapter 4.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feature:Cavalier's charge": {
+   "rating": 5,
+   "note": "At 3rd, +4 on melee attacks on a mounted charge (not +2), and no AC penalty after a mounted charge.",
+   "page": 8,
+   "min_level": 3,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feature:Mighty charge": {
+   "rating": 5,
+   "note": "At 11th, double the threat range of weapons used on a mounted charge (not stacking with Improved Critical or keen), and a free bull rush, disarm, sunder or trip when the charge hits.",
+   "page": 8,
+   "min_level": 11,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feature:Tactician": {
+   "rating": 4,
+   "note": "A teamwork feat at 1st; a standard action grants it to all allies within 30 ft. for 3 rounds + 1 per two levels, without prerequisites. Once a day, +1 at 5th and every 5 levels.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feature:Greater tactician": {
+   "rating": 4,
+   "note": "At 9th, a second teamwork feat, and tactician becomes a swift action.",
+   "page": 8,
+   "min_level": 9,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feature:Master tactician": {
+   "rating": 4,
+   "note": "At 17th, a third teamwork feat; tactician grants any two teamwork feats you know.",
+   "page": 8,
+   "min_level": 17,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feature:Banner": {
+   "rating": 4,
+   "note": "At 5th, allies within 60 ft. who can see your banner get +2 morale on saves against fear and +1 morale on charge attacks; +1 at 10th and every 5 levels.",
+   "page": 8,
+   "min_level": 5,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feature:Bonus feat": {
+   "rating": 4,
+   "note": "A combat feat at 6th, 12th and 18th.",
+   "page": 8,
+   "min_level": 6,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feature:Demanding challenge": {
+   "rating": 4,
+   "note": "At 12th, your challenge target takes –2 AC against everyone else while it is in your reach.",
+   "page": 8,
+   "min_level": 12,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feature:Greater banner": {
+   "rating": 3,
+   "note": "At 14th, +2 morale on saves against charm and compulsion; once a day per ally, a standard action gives allies within 60 ft. a new save against one effect.",
+   "page": 8,
+   "min_level": 14,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feature:Expert trainer": {
+   "rating": 3,
+   "note": "At 4th, +1/2 level on Handle Animal with mounts, and much faster training.",
+   "page": 8,
+   "min_level": 4,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feature:Weapon and armor proficiency": {
+   "rating": 1,
+   "note": "Simple and martial weapons, all armor, shields except tower shields.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "capstone:Supreme charge": {
+   "rating": 5,
+   "note": "The cavalier's own capstone, for a mounted lancer. How it combines with Spirited Charge is Ask Your GM #5.",
+   "page": 9,
+   "min_level": 20,
+   "ask_your_gm": [
+    5
+   ]
+  },
+  "capstone:Perfect Body, Flawless Mind": {
+   "rating": 5,
+   "note": "+8 to ability scores, split as you like.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Cavalier",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Tactical Genius": {
+   "rating": 4,
+   "note": "A bonus teamwork feat, tactician grants up to three, and its range grows by 90 ft. For a leader.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Cavalier",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Great Beast": {
+   "rating": 4,
+   "note": "+4 Str, Dex, Con and Wis for your mount.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Cavalier",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Won't Stay Dead": {
+   "rating": 4,
+   "note": "Once a week you survive being killed or removed from play. GM-driven.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Cavalier",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:With This Sword": {
+   "rating": 3,
+   "note": "One item (your lance or banner) becomes a minor artifact with 100,000 gp of new powers, chosen with the GM.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Cavalier",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:The Boss": {
+   "rating": 3,
+   "note": "Leadership with ten times the followers. Fits a cavalier's order.",
+   "page": 9,
+   "min_level": 20,
+   "db": "Cavalier",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier",
+   "ask_your_gm": [
+    9
+   ],
+   "src": "Chronicle of Legends"
+  },
+  "order:Order of the Dragon": {
+   "rating": 5,
+   "note": "Challenge: allies get +1 on melee attacks against your target while you threaten it. Aid another gives +3 (2nd, rising); strategy at 8th: a standard action gives each ally within 30 ft. +2 AC, +2 attack or a free move; act as one at 15th: you and every ally within 30 ft. move and attack (or charge) at +2. The best party order.",
+   "page": 10,
+   "db": "Order of the Dragon",
+   "ref": "classes/cavalier-orders.md:327-346",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Dragon"
+  },
+  "order:Order of the Lion": {
+   "rating": 5,
+   "note": "Challenge: +1 dodge AC against your target. Lion's call (2nd): allies get Cha on saves against fear and +1 attack for rounds equal to your level; for the king (8th): a swift action gives allies within 30 ft. your Cha on attack and damage for a round, once a combat; shield of the liege (15th).",
+   "page": 10,
+   "db": "Order of the Lion",
+   "ref": "classes/cavalier-orders.md:607-626",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Lion"
+  },
+  "order:Order of the Sword": {
+   "rating": 4,
+   "note": "Challenge: +1 attack while you are astride your mount. By my honor (+2 on one save); mounted mastery at 8th: no armor check penalty on Ride, +4 AC against set weapons, your mount's Str on charge damage and a mounted bonus feat; knight's challenge at 15th (Cha to attack and damage once a day). The lancer's order.",
+   "page": 10,
+   "db": "Order of the Sword",
+   "ref": "classes/cavalier-orders.md:908-927",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Sword"
+  },
+  "order:Order of the Cockatrice": {
+   "rating": 4,
+   "note": "Challenge: +1 damage while you alone threaten your target. Braggart (2nd): Dazzling Display as a bonus feat and +2 attack against demoralized foes; steal glory (8th): an attack of opportunity when an ally crits; moment of triumph (15th). Selfish edicts.",
+   "page": 10,
+   "db": "Order of the Cockatrice",
+   "ref": "classes/cavalier-orders.md:304-323",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Cockatrice"
+  },
+  "order:Order of the Star": {
+   "rating": 4,
+   "note": "Challenge: +1 on all saves while you threaten your target, fixing your weak saves. Calling (2nd): Cha on four kinds of roll after a prayer; for the faith (8th): Cha on attack for a round, half to allies of your faith; retribution (15th). Needs a faith.",
+   "page": 10,
+   "db": "Order of the Star",
+   "ref": "classes/cavalier-orders.md:885-904",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Star"
+  },
+  "order:Order of the Flame": {
+   "rating": 4,
+   "note": "No challenge bonus: when your target drops, issue a free glorious challenge to a foe within 15 ft. (more damage, –2 more AC). Foolhardy rush (2nd), daunting success (8th), blaze of glory (15th). For a reckless striker.",
+   "page": 10,
+   "db": "Order of the Flame",
+   "ref": "classes/cavalier-orders.md:467-488",
+   "source": "Blood of the Elements",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Flame"
+  },
+  "order:Order of the Shield": {
+   "rating": 3,
+   "note": "Challenge: +1 attack against your target after it attacks someone else. Resolute (2nd): convert lethal damage in heavy armor; Stand Still as a bonus feat with an attack instead of a maneuver (8th); protect the meek (15th). A defender's order.",
+   "page": 10,
+   "db": "Order of the Shield",
+   "ref": "classes/cavalier-orders.md:793-812",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Shield"
+  },
+  "order:Order of the Blue Rose": {
+   "rating": 3,
+   "note": "Challenge: +1 attack against an intelligent foe offered surrender. Flat of the blade (2nd), inner peace (8th: ignore level + Cha damage once a day), shield of blades (15th).",
+   "page": 10,
+   "db": "Order of the Blue Rose",
+   "ref": "classes/cavalier-orders.md:281-300",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Blue%20Rose"
+  },
+  "order:Order of the Hammer": {
+   "rating": 3,
+   "note": "Challenge: a free grapple or sunder whenever you full attack your target. Mighty bash (2nd), Chokehold at 8th, inspiring flex (15th). A grappler on foot.",
+   "page": 10,
+   "db": "Order of the Hammer",
+   "ref": "classes/cavalier-orders.md:538-557",
+   "source": "The Hidden Tarot Handbook",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Hammer"
+  },
+  "order:Order of the Seal": {
+   "rating": 3,
+   "note": "Challenge: a free bull rush or trip whenever you full attack your target. Keeper (2nd), I shall not be moved (8th), staggering assault (15th). A guardian.",
+   "page": 10,
+   "db": "Order of the Seal",
+   "ref": "classes/cavalier-orders.md:770-789",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Seal"
+  },
+  "order:Order of the Warrior": {
+   "rating": 3,
+   "note": "Written for the samurai. Challenge: DR 1/— against your target, rising. Honor in all things (2nd), way of the samurai (8th), strike true (15th).",
+   "page": 10,
+   "db": "Order of the Warrior",
+   "ref": "classes/cavalier-orders.md:954-973",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Warrior"
+  },
+  "order:Order of the Penitent": {
+   "rating": 3,
+   "note": "Challenge: +1 CMD against your target. Expert captor (2nd), Improved Disarm at 8th, saving grace (15th: knock out instead of kill).",
+   "page": 10,
+   "db": "Order of the Penitent",
+   "ref": "classes/cavalier-orders.md:676-695",
+   "source": "Knights of the Hidden Middle Sea",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Penitent",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "order:Order of the Land": {
+   "rating": 3,
+   "note": "Challenge: +1 on ranged attacks against your target. Catch Off-Guard (2nd), terrain training for allies (8th), wild charge (15th).",
+   "page": 10,
+   "db": "Order of the Land",
+   "ref": "classes/cavalier-orders.md:584-603",
+   "source": "Knights of the Hidden Middle Sea",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Land",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "order:Order of the Saddle": {
+   "rating": 3,
+   "note": "Challenge: charge your target and keep moving, as with Ride-By Attack. Mounted Combat and +2 initiative mounted (2nd), Toughness for your mount (8th), protective partner (15th).",
+   "page": 10,
+   "db": "Order of the Saddle",
+   "ref": "classes/cavalier-orders.md:722-743",
+   "source": "Hidden Desert Satrapy, Jewel of the East",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Saddle",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "order:Order of the Hero": {
+   "rating": 3,
+   "note": "Challenge: +1 damage against a target at least one size larger. Monster expert (2nd), resist energy (8th), counterstriking challenge (15th). For a monster hunter.",
+   "page": 10,
+   "db": "Order of the Hero",
+   "ref": "classes/cavalier-orders.md:561-580",
+   "source": "Monster Hunter's Handbook",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Hero"
+  },
+  "order:Order of the Tome": {
+   "rating": 3,
+   "note": "Challenge: +2 on saves against your target's spells and on Bluff and Sense Motive against it. Knowledge (2nd), use scrolls at level –4 (8th), defensive knowledge (15th).",
+   "page": 10,
+   "db": "Order of the Tome",
+   "ref": "classes/cavalier-orders.md:931-950",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Tome"
+  },
+  "order:Order of the Beast (ISC)": {
+   "rating": 3,
+   "note": "Challenge: +1 damage with Cleave against your target. Improved Sunder and object damage (2nd), trample for your mount (8th), unstoppable ravager (15th). A destroyer.",
+   "page": 11,
+   "db": "Order of the Beast (ISC)",
+   "ref": "classes/cavalier-orders.md:233-254",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Beast%20%28ISC%29"
+  },
+  "order:Order of the Beast (ACG)": {
+   "rating": 3,
+   "note": "Challenge: your mount gets +1 attack against your target. Wild empathy (2nd), turn your mount into another animal once a day (8th), ferocious charge (15th).",
+   "page": 11,
+   "db": "Order of the Beast (ACG)",
+   "ref": "classes/cavalier-orders.md:202-229",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Beast%20%28ACG%29"
+  },
+  "order:Order of the Paw": {
+   "rating": 3,
+   "note": "Challenge: your mount gets +1 dodge AC while it threatens your target. Danger ward (2nd), canine ferocity for a dog or wolf (8th), giant slayer (15th). For a halfling or gnome on a wolf.",
+   "page": 11,
+   "db": "Order of the Paw",
+   "ref": "classes/cavalier-orders.md:653-672",
+   "source": "ARG",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Paw"
+  },
+  "order:Order of the Reins": {
+   "rating": 3,
+   "note": "Challenge: allied animals within 60 ft. get +1 attack and +2 AC against your target. Control the herd (2nd), teamwork tricks (8th), stampede (15th).",
+   "page": 11,
+   "db": "Order of the Reins",
+   "ref": "classes/cavalier-orders.md:699-718",
+   "source": "Merchant's Manifest",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Reins"
+  },
+  "order:Order of the Scales": {
+   "rating": 3,
+   "note": "Challenge: +1 on combat maneuvers and attacks of opportunity against your target. Step Up as a bonus feat, usable mounted (2nd).",
+   "page": 11,
+   "db": "Order of the Scales",
+   "ref": "classes/cavalier-orders.md:747-766",
+   "source": "Champions of Balance",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Scales"
+  },
+  "order:Order of Vengeance": {
+   "rating": 3,
+   "note": "Challenge: +1 attack against a foe whose kind you met in the past day. Air grievances (2nd), Critical Focus and tactician grants critical feats (8th), retribution (15th).",
+   "page": 11,
+   "db": "Order of Vengeance",
+   "ref": "classes/cavalier-orders.md:1023-1042",
+   "source": "People of the River",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20Vengeance",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "order:Order of the Eastern Star": {
+   "rating": 3,
+   "note": "Challenge: +1 dodge AC and insight on saves against your target in light armor. Guarded (2nd: DR and saves while fighting defensively), pierce the guard (8th). For a light-armor duelist.",
+   "page": 11,
+   "db": "Order of the Eastern Star",
+   "ref": "classes/cavalier-orders.md:350-371",
+   "source": "OA",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Eastern%20Star"
+  },
+  "order:Order of the Asp": {
+   "rating": 2,
+   "note": "Challenge: +1 attack and damage against a target with a condition. Indiscriminate demoralizing (2nd). Mean-spirited edicts.",
+   "page": 11,
+   "db": "Order of the Asp",
+   "ref": "classes/cavalier-orders.md:179-198",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Asp",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "order:Order of the Guard": {
+   "rating": 2,
+   "note": "Challenge: protects a chosen ward each day. Prepared for the journey (2nd), close at hand (8th), quick retort (15th).",
+   "page": 11,
+   "db": "Order of the Guard",
+   "ref": "classes/cavalier-orders.md:515-534",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Guard"
+  },
+  "order:Order of the Staff": {
+   "rating": 2,
+   "note": "Challenge: your target takes –1 on saves against spells for a round after you hit it. Spell aid (2nd), arcane vessel (8th). For a party with casters.",
+   "page": 11,
+   "db": "Order of the Staff",
+   "ref": "classes/cavalier-orders.md:862-881",
+   "source": "Knights of the Hidden Middle Sea",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Staff",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "order:Order of the Monument": {
+   "rating": 2,
+   "note": "Challenge: AC when flanked and saves. Sworn defender (2nd), protector of the people (8th). Tied to one settlement.",
+   "page": 11,
+   "db": "Order of the Monument",
+   "ref": "classes/cavalier-orders.md:630-649",
+   "source": "Disciple's Doctrine",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Monument",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "order:Order of the Green": {
+   "rating": 2,
+   "note": "Can't challenge animals or plants; +1 attack, more against aberrations and undead. Favored terrain (2nd), cut the corruption (8th).",
+   "page": 11,
+   "db": "Order of the Green",
+   "ref": "classes/cavalier-orders.md:492-511",
+   "source": "UW, Heroes of the Wild",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Green"
+  },
+  "order:Order of the Shroud": {
+   "rating": 2,
+   "note": "Challenge works only on undead. Spiritual shield (2nd), destroyer of the undead (8th). An undead campaign only.",
+   "page": 11,
+   "db": "Order of the Shroud",
+   "ref": "classes/cavalier-orders.md:816-835",
+   "source": "OA",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Shroud"
+  },
+  "order:Order of the First Law": {
+   "rating": 2,
+   "note": "Challenge: temporary hit points each round you attack your target. Refuse all divine magic (2nd), threat of reason (8th), godslayer (15th).",
+   "page": 11,
+   "db": "Order of the First Law",
+   "ref": "classes/cavalier-orders.md:444-463",
+   "source": "People of the Sands",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20First%20Law",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "order:Order of the Ennead Star": {
+   "rating": 2,
+   "note": "Challenge: bonuses against chaotic foes and lawbreakers. Hidden Order Knight cavaliers.",
+   "page": 11,
+   "db": "Order of the Ennead Star",
+   "ref": "classes/cavalier-orders.md:421-440",
+   "source": "Path of the Hidden Order Knight",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Ennead%20Star",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "order:Order of the Blossom": {
+   "rating": 2,
+   "note": "Challenge: your target takes a penalty on saves against fey and your spell-like abilities. Sneak attack (2nd), fey enchantments (8th).",
+   "page": 11,
+   "db": "Order of the Blossom",
+   "ref": "classes/cavalier-orders.md:258-277",
+   "source": "Legacy of the First World",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Blossom"
+  },
+  "order:Order of the Eel": {
+   "rating": 2,
+   "note": "Challenge: allies of other races get +1 attack against your target. Temporary alliance (2nd).",
+   "page": 11,
+   "db": "Order of the Eel",
+   "ref": "classes/cavalier-orders.md:398-417",
+   "source": "Blood of the Sea",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Eel"
+  },
+  "order:Order of the Whip": {
+   "rating": 2,
+   "note": "Challenge: +1 damage if you hit the target last round. Whip Mastery (2nd). A slaver's order; most tables won't allow it.",
+   "page": 11,
+   "db": "Order of the Whip",
+   "ref": "classes/cavalier-orders.md:1000-1019",
+   "source": "Villain Codex",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Whip"
+  },
+  "order:Ronin": {
+   "rating": 2,
+   "note": "Written for the samurai. Challenge: +attack only against a foe that challenged or smote you first. Self reliant (2nd), without master (8th).",
+   "page": 11,
+   "db": "Ronin",
+   "ref": "classes/cavalier-orders.md:1046-1067",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Ronin"
+  },
+  "order:Order of the Songbird": {
+   "rating": 2,
+   "note": "Written for the samurai. Challenge: +1 dodge AC and sacred bonus on saves against your target. Versatile performance (2nd).",
+   "page": 11,
+   "db": "Order of the Songbird",
+   "ref": "classes/cavalier-orders.md:839-858",
+   "source": "Heroes from the Fringe",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Songbird"
+  },
+  "order:Order of the Eclipse": {
+   "rating": 1,
+   "note": "Written for the samurai. Challenge: +Intimidate against your target. Darkness tricks.",
+   "page": 11,
+   "db": "Order of the Eclipse",
+   "ref": "classes/cavalier-orders.md:375-394",
+   "source": "Distant Shores",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Eclipse",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "order:Order of the Waves": {
+   "rating": 1,
+   "note": "Challenge: +saves only underwater. An aquatic campaign only.",
+   "page": 11,
+   "db": "Order of the Waves",
+   "ref": "classes/cavalier-orders.md:977-996",
+   "source": "Aquatic Adventures",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Waves"
+  },
+  "banner:Fleet Standard": {
+   "rating": 4,
+   "note": "Allies get +5 ft. speed and +1 dodge AC in a round they moved 10 ft.; at 14th +2 on Reflex against areas. Waving it: every ally within 60 ft. moves its speed as an immediate action.",
+   "page": 11,
+   "db": "Fleet Standard (Ex)",
+   "ref": "classes/cavalier-banners.md:13-18",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/CavalierBanners.aspx"
+  },
+  "banner:Stalwart Standard": {
+   "rating": 3,
+   "note": "Allies get +2 morale CMD and +1 attack against foes threatening an ally; at 14th they count as a size larger against maneuvers. Waving it: allies move 10 ft. without provoking.",
+   "page": 11,
+   "db": "Stalwart Standard (Ex)",
+   "ref": "classes/cavalier-banners.md:40-45",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/CavalierBanners.aspx"
+  },
+  "banner:Knave Standard": {
+   "rating": 3,
+   "note": "Allies get +2 dodge AC against movement attacks of opportunity and +1 attack when flanking; at 14th sneak attack +1d6. Waving it: Cha-mod allies feint as an immediate action.",
+   "page": 11,
+   "db": "Knave Standard (Ex)",
+   "ref": "classes/cavalier-banners.md:31-36",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/CavalierBanners.aspx"
+  },
+  "banner:Jinx Standard": {
+   "rating": 2,
+   "note": "Allies get +1 on caster level checks against spell resistance and +1 to hex, necromancy and enchantment DCs. For a party of casters.",
+   "page": 11,
+   "db": "Jinx Standard (Ex)",
+   "ref": "classes/cavalier-banners.md:22-27",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/CavalierBanners.aspx"
+  },
+  "mount:Horse": {
+   "rating": 5,
+   "note": "Large, 50 ft., +4 natural armor, bite and two hooves; combat trained. The standard Medium mount.",
+   "page": 12,
+   "db": "Horse",
+   "ref": "classes/companion-druid-companions.md:1716-1729",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Horse"
+  },
+  "mount:Camel": {
+   "rating": 4,
+   "note": "Large, 50 ft., Str 18 and a sickening spit. Desert campaigns.",
+   "page": 12,
+   "db": "Camel",
+   "ref": "classes/companion-druid-companions.md:436-449",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Camel"
+  },
+  "mount:Zebra": {
+   "rating": 4,
+   "note": "Large, 50 ft., primary hooves. A horse with a different look.",
+   "page": 12,
+   "db": "Zebra",
+   "ref": "classes/companion-druid-companions.md:3615-3627",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Zebra"
+  },
+  "mount:Wolf": {
+   "rating": 4,
+   "note": "Medium, 50 ft., a bite that trips; Large at 7th-level advancement. The best Small mount.",
+   "page": 12,
+   "db": "Wolf",
+   "ref": "classes/companion-druid-companions.md:3496-3509",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Wolf"
+  },
+  "mount:Wolfdog": {
+   "rating": 4,
+   "note": "Medium, 40 ft., a bite that adds bleed at 4th-level advancement. A strong Small mount.",
+   "page": 12,
+   "db": "Wolfdog",
+   "ref": "classes/companion-druid-companions.md:3513-3524",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Wolfdog"
+  },
+  "mount:Axe Beak": {
+   "rating": 4,
+   "note": "Medium, 50 ft.; Large with +8 Str and sudden charge at 4th-level advancement, so a Medium rider waits until then.",
+   "page": 12,
+   "db": "Axe Beak",
+   "ref": "classes/companion-druid-companions.md:193-206",
+   "source": "B3",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Axe%20Beak"
+  },
+  "mount:Pony": {
+   "rating": 3,
+   "note": "Medium, 40 ft. The plain Small mount.",
+   "page": 13,
+   "db": "Pony",
+   "ref": "classes/companion-druid-companions.md:2531-2544",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Pony"
+  },
+  "mount:Elk": {
+   "rating": 3,
+   "note": "Medium, 50 ft.; Large with +8 Str at 7th-level advancement.",
+   "page": 13,
+   "db": "Elk",
+   "ref": "classes/companion-druid-companions.md:1277-1290",
+   "source": "B3, MathFinder #31: Stolen Land, Hidden Name 87 Player's Guide",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Elk"
+  },
+  "mount:Giraffe": {
+   "rating": 3,
+   "note": "Medium, 50 ft.; Large at 7th-level advancement.",
+   "page": 13,
+   "db": "Giraffe",
+   "ref": "classes/companion-druid-companions.md:1490-1503",
+   "source": "B4",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Giraffe"
+  },
+  "mount:Boar": {
+   "rating": 3,
+   "note": "Small, Medium at 4th-level advancement, +6 natural armor and ferocity. A Small mount from 4th.",
+   "page": 13,
+   "db": "Boar",
+   "ref": "classes/companion-druid-companions.md:354-367",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Boar"
+  },
+  "mount:Dog": {
+   "rating": 3,
+   "note": "Small, Medium at 4th-level advancement, 40 ft. A Small mount from 4th.",
+   "page": 13,
+   "db": "Dog",
+   "ref": "classes/companion-druid-companions.md:1159-1172",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Dog"
+  },
+  "mount:Lizard (Giant Gecko)": {
+   "rating": 3,
+   "note": "Small, Medium at 4th-level advancement, expert climber. Rides up walls.",
+   "page": 13,
+   "db": "Lizard (Giant Gecko)",
+   "ref": "classes/companion-druid-companions.md:1867-1880",
+   "source": "B3",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Lizard%20%28Giant%20Gecko%29"
+  },
+  "mount:Ram": {
+   "rating": 3,
+   "note": "Small, Medium at 4th-level advancement with powerful charge and Improved Bull Rush.",
+   "page": 13,
+   "db": "Ram",
+   "ref": "classes/companion-druid-companions.md:2646-2659",
+   "source": "B2",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Ram"
+  },
+  "mount:Kangaroo": {
+   "rating": 3,
+   "note": "Medium, 40 ft. (50 ft. at 4th-level advancement), a kick.",
+   "page": 13,
+   "db": "Kangaroo",
+   "ref": "classes/companion-druid-companions.md:1783-1796",
+   "source": "B3",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Kangaroo"
+  },
+  "mount:Seahorse, Giant": {
+   "rating": 3,
+   "note": "Large, swim only. Underwater campaigns.",
+   "page": 13,
+   "db": "Seahorse, Giant",
+   "ref": "classes/companion-druid-companions.md:2875-2888",
+   "source": "B4",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Seahorse%2C%20Giant"
+  },
+  "mount:Tortoise, Giant": {
+   "rating": 2,
+   "note": "Medium, 10 ft., +6 natural armor; Large at 7th-level advancement. Very slow.",
+   "page": 13,
+   "db": "Tortoise, Giant",
+   "ref": "classes/companion-druid-companions.md:3310-3323",
+   "source": "B4",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Tortoise%2C%20Giant"
+  },
+  "mount:Antelope": {
+   "rating": 2,
+   "note": "Small, 60 ft., Dex 17. Fast but fragile.",
+   "page": 13,
+   "db": "Antelope",
+   "ref": "classes/companion-druid-companions.md:94-107",
+   "source": "B3",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Antelope"
+  },
+  "mount:Stag": {
+   "rating": 2,
+   "note": "Small, Medium at 4th-level advancement with gore and hooves.",
+   "page": 13,
+   "db": "Stag",
+   "ref": "classes/companion-druid-companions.md:3176-3189",
+   "source": "B4",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Stag"
+  },
+  "mount:Reindeer": {
+   "rating": 2,
+   "note": "Medium, 50 ft. Cold campaigns.",
+   "page": 13,
+   "db": "Reindeer",
+   "ref": "classes/companion-druid-companions.md:2711-2722",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Reindeer"
+  },
+  "mount:Weasel, Giant": {
+   "rating": 2,
+   "note": "Small, Medium at 4th-level advancement, grab and blood drain.",
+   "page": 13,
+   "db": "Weasel, Giant",
+   "ref": "classes/companion-druid-companions.md:3444-3457",
+   "source": "B4, MathFinder #67: The Snows of Summer",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Weasel%2C%20Giant"
+  },
+  "mount:Capybara": {
+   "rating": 2,
+   "note": "Medium, 30 ft., swim 20 ft.",
+   "page": 13,
+   "db": "Capybara",
+   "ref": "classes/companion-druid-companions.md:470-481",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Capybara"
+  },
+  "companion-archetype:Bodyguard": {
+   "rating": 4,
+   "note": "More defensive feats on its list, shared Alertness when adjacent, always acts in a surprise round (3rd), uncanny dodge (9th). Keeps the companion beside you.",
+   "page": 13,
+   "db": "Bodyguard",
+   "ref": "classes/companion-archetypes.md:181-204",
+   "source": "UW, Animal Archive",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Bodyguard",
+   "replaces": "replaces share spells, evasion, Multiattack, improved evasion"
+  },
+  "companion-archetype:Totem Guide": {
+   "rating": 4,
+   "note": "Guidance at will on itself or you (3rd), speaks with you (6th), Eldritch Claws (9th), full damage to incorporeal foes (15th).",
+   "page": 13,
+   "db": "Totem Guide",
+   "ref": "classes/companion-archetypes.md:399-420",
+   "source": "UW, Animal Archive",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Totem%20Guide",
+   "replaces": "replaces evasion, devotion, Multiattack, improved evasion"
+  },
+  "companion-archetype:Ambusher": {
+   "rating": 3,
+   "note": "+4 Stealth in its home terrain, uncanny dodge (3rd) and initiative and surprise-round bonuses (6th). A scouting companion.",
+   "page": 13,
+   "db": "Ambusher",
+   "ref": "classes/companion-archetypes.md:73-86",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Ambusher",
+   "replaces": "replaces share spells, improved evasion, evasion, devotion, Multiattack"
+  },
+  "companion-archetype:Bully": {
+   "rating": 3,
+   "note": "Greater bull rush, overrun, reposition and trip feats on its list; a free follow-up on a successful maneuver from 9th.",
+   "page": 13,
+   "db": "Bully",
+   "ref": "classes/companion-archetypes.md:208-221",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Bully",
+   "replaces": "replaces share spells, Multiattack"
+  },
+  "companion-archetype:Racer": {
+   "rating": 3,
+   "note": "+10 ft. speed unarmored and lightly loaded, racer feats, and a 10x sprint on a charge or run once an hour (6th). A fast mount.",
+   "page": 13,
+   "db": "Racer",
+   "ref": "classes/companion-archetypes.md:380-395",
+   "source": "UW, Animal Archive",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Racer",
+   "replaces": "replaces share spells, devotion"
+  },
+  "companion-archetype:Wrecker": {
+   "rating": 3,
+   "note": "Sunder feats on its list; its natural attacks ignore 5 points of an object's hardness. A demolition companion.",
+   "page": 13,
+   "db": "Wrecker",
+   "ref": "classes/companion-archetypes.md:473-484",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Wrecker",
+   "replaces": "replaces share spells, Multiattack"
+  },
+  "companion-archetype:Draconic Companion": {
+   "rating": 3,
+   "note": "Darkvision, energy resistance (3rd), immunity to sleep and paralysis (6th), a breath weapon once a day (9th).",
+   "page": 13,
+   "db": "Draconic Companion",
+   "ref": "classes/companion-archetypes.md:290-315",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Draconic%20Companion",
+   "replaces": "replaces share spells, evasion, devotion, Multiattack, improved evasion"
+  },
+  "companion-archetype:Elemental Companion": {
+   "rating": 3,
+   "note": "An elemental subtype and two elemental manifestations (2nd and 9th), such as a fly speed for air.",
+   "page": 13,
+   "db": "Elemental Companion",
+   "ref": "classes/companion-archetypes.md:319-334",
+   "source": "Plane-Hopper's Handbook",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Elemental%20Companion",
+   "replaces": "replaces evasion, improved evasion, multiattack"
+  },
+  "companion-archetype:Verdant Companion": {
+   "rating": 3,
+   "note": "Photosynthesis and bonuses on saves against mind-affecting, paralysis, poison, polymorph, sleep and stun.",
+   "page": 13,
+   "db": "Verdant Companion",
+   "ref": "classes/companion-archetypes.md:456-469",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Verdant%20Companion",
+   "replaces": "replaces share spells, evasion, devotion, improved evasion"
+  },
+  "companion-archetype:Feytouched Companion": {
+   "rating": 3,
+   "note": "Only for a companion that starts Small or smaller: dancing lights, a readied action for your spells (3rd) and DR/cold iron.",
+   "page": 14,
+   "db": "Feytouched Companion",
+   "ref": "classes/companion-archetypes.md:338-359",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Feytouched%20Companion",
+   "replaces": "replaces 4th- or 7th-level ability score, size advancement, share spells, Multiattack, evasion, devotion, improved evasion"
+  },
+  "companion-archetype:Daredevil": {
+   "rating": 2,
+   "note": "Acrobatics bonus, Mobility (6th), can't be flanked (9th).",
+   "page": 14,
+   "db": "Daredevil",
+   "ref": "classes/companion-archetypes.md:246-263",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Daredevil",
+   "replaces": "replaces share spells, devotion, Multiattack"
+  },
+  "companion-archetype:Tracker": {
+   "rating": 2,
+   "note": "Scent tracking bonuses and full-speed tracking (6th).",
+   "page": 14,
+   "db": "Tracker",
+   "ref": "classes/companion-archetypes.md:424-437",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Tracker",
+   "replaces": "replaces share spells, devotion"
+  },
+  "companion-archetype:Precocious Companion": {
+   "rating": 2,
+   "note": "Twice the bonus tricks (3rd). Utility.",
+   "page": 14,
+   "db": "Precocious Companion",
+   "ref": "classes/companion-archetypes.md:363-376",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Precocious%20Companion",
+   "replaces": "replaces evasion, improved evasion, 4th- or 7th-level ability score advancement"
+  },
+  "companion-archetype:Apex Species": {
+   "rating": 2,
+   "note": "Bonuses and abilities tied to one favored terrain.",
+   "page": 14,
+   "db": "Apex Species",
+   "ref": "classes/companion-archetypes.md:90-137",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Apex%20Species",
+   "replaces": "replaces share spells, evasion, devotion, improved evasion, multiattack"
+  },
+  "companion-archetype:Aberrant Companion": {
+   "rating": 2,
+   "note": "Darkvision, immunity to animal-only mind effects (6th), compression (9th). Harder to handle.",
+   "page": 14,
+   "db": "Aberrant Companion",
+   "ref": "classes/companion-archetypes.md:7-28",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Aberrant%20Companion",
+   "replaces": "replaces share spells, devotion, Multiattack, +2 natural armor increase at 9th level"
+  },
+  "companion-archetype:Deathtouched Companion": {
+   "rating": 2,
+   "note": "Reacts to positive and negative energy as undead; Fortitude bonuses (6th).",
+   "page": 14,
+   "db": "Deathtouched Companion",
+   "ref": "classes/companion-archetypes.md:267-286",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Deathtouched%20Companion",
+   "replaces": "replaces share spells, devotion"
+  },
+  "companion-archetype:Augmented Companion": {
+   "rating": 2,
+   "note": "Construct parts: half healing from positive energy, Fortitude bonuses (6th).",
+   "page": 14,
+   "db": "Augmented Companion",
+   "ref": "classes/companion-archetypes.md:141-158",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Augmented%20Companion",
+   "replaces": "replaces share spells, devotion"
+  },
+  "companion-archetype:Auspice": {
+   "rating": 2,
+   "note": "Any neutral alignment, guidance at will, aligned attacks (15th).",
+   "page": 14,
+   "db": "Auspice",
+   "ref": "classes/companion-archetypes.md:162-177",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Auspice",
+   "replaces": "replaces share spells, evasion, improved evasion"
+  },
+  "companion-archetype:Accursed Companion": {
+   "rating": 1,
+   "note": "A horror-campaign companion haunted by a curse.",
+   "page": 14,
+   "db": "Accursed Companion",
+   "ref": "classes/companion-archetypes.md:32-69",
+   "source": "Horror Realms",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Accursed%20Companion"
+  },
+  "companion-archetype:Unexpected Intellectual": {
+   "rating": 1,
+   "note": "Vermin only: Int 2, so it can learn skills and feats.",
+   "page": 14,
+   "db": "Unexpected Intellectual",
+   "ref": "classes/companion-archetypes.md:441-452",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Companion%20Unexpected%20Intellectual",
+   "replaces": "replaces share spells"
+  },
+  "archetype:Gendarme": {
+   "rating": 5,
+   "note": "Bonus feats at 1st, 5th and every three levels from Improved Bull Rush, Mounted Combat, Power Attack, Ride-By Attack, Spirited Charge, Spring Attack and Unseat (any combat feat once those are taken); triple damage on a mounted charge at 20th (quadruple with a lance). No tactician.",
+   "page": 15,
+   "db": "Gendarme",
+   "ref": "classes/cavalier-archetypes.md:378-387",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Gendarme",
+   "replaces": "tactician, greater tactician, master tactician, bonus feats, supreme charge"
+  },
+  "archetype:Strategist": {
+   "rating": 5,
+   "note": "Tactician more often (+1 at 5th and every four levels), drill instructor (4th: a challenge use grants a teamwork feat to four allies for 10 minutes or more), a free move when you use tactician (14th), and turn foes' teamwork against them (18th).",
+   "page": 15,
+   "db": "Strategist",
+   "ref": "classes/cavalier-archetypes.md:887-900",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Strategist",
+   "replaces": "expert trainer, greater banner, 18th-level bonus feat"
+  },
+  "archetype:Honor Guard": {
+   "rating": 4,
+   "note": "Name a ward when you challenge; Bodyguard at 3rd without its prerequisite; warding charge at 11th; your target takes –2 attack against anyone else at 12th. The best defender.",
+   "page": 15,
+   "db": "Honor Guard",
+   "ref": "classes/cavalier-archetypes.md:481-494",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Honor%20Guard",
+   "replaces": "cavalier's charge, mighty charge, demanding challenge. alters challenge"
+  },
+  "archetype:Musketeer": {
+   "rating": 4,
+   "note": "Firearm proficiency and a gifted pistol or musket with Gunsmithing; Rapid Reload at 4th; reload free when you challenge at 14th. No heavy armor and no mount.",
+   "page": 15,
+   "db": "Musketeer",
+   "ref": "classes/cavalier-archetypes.md:655-674",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Musketeer",
+   "replaces": "mount, expert trainer"
+  },
+  "archetype:Daring Champion": {
+   "rating": 4,
+   "note": "Finesse with light or one-handed piercing weapons, Cha for combat-expertise prerequisites; +1 dodge AC (3rd); panache and swashbuckler deeds from 4th and 11th; auto-confirmed criticals at 20th. No mount, light and medium armor and bucklers only.",
+   "page": 15,
+   "db": "Daring Champion",
+   "ref": "classes/cavalier-archetypes.md:151-168",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Daring%20Champion",
+   "replaces": "weapon and armor proficiencies, mount, cavalier's charge, expert trainer, mighty charge, supreme charge"
+  },
+  "archetype:Beast Rider": {
+   "rating": 4,
+   "note": "Ride an exotic animal (any big enough to carry you) as your mount at full level. Light and medium armor only. Opens the best mounts in the game.",
+   "page": 15,
+   "db": "Beast Rider",
+   "ref": "classes/cavalier-archetypes.md:7-30",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Beast%20Rider",
+   "replaces": "mount, expert trainer"
+  },
+  "archetype:Standard Bearer": {
+   "rating": 4,
+   "note": "Banner at 1st (bonuses grow at 5th and every 5 levels); the mount comes at 5th; banner of solace at 11th (temporary hit points and +2 damage for allies); awesome pennon at 20th. A party buffer.",
+   "page": 15,
+   "db": "Standard Bearer",
+   "ref": "classes/cavalier-archetypes.md:870-883",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Standard%20Bearer",
+   "replaces": "mount, banner, mighty charge, supreme charge"
+  },
+  "archetype:Emissary": {
+   "rating": 4,
+   "note": "Mounted Combat at 1st and normal speed in medium armor; Mobility for you and your mount at 5th; Trick Riding at 9th and Mounted Skirmisher at 14th without prerequisites; Endurance, Fleet or Run as bonus feats. No heavy armor.",
+   "page": 15,
+   "db": "Emissary",
+   "ref": "classes/cavalier-archetypes.md:257-276",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Emissary",
+   "replaces": "tactician, banner, greater tactician, greater banner, supreme charge"
+  },
+  "archetype:Castellan": {
+   "rating": 3,
+   "note": "Fights on foot from a fortress: +1 AC and attack from higher ground (1st), Castle lore (3rd), a guard animal companion (4th), doubled threat range on readied attacks (11th), no AC penalty from challenge (12th).",
+   "page": 15,
+   "db": "Castellan",
+   "ref": "classes/cavalier-archetypes.md:34-51",
+   "source": "Melee Tactics Toolbox",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Castellan",
+   "replaces": "mount, cavalier's charge, expert trainer, mighty charge, demanding challenge, supreme charge"
+  },
+  "archetype:Courtly Knight": {
+   "rating": 3,
+   "note": "+1 on Bluff, Diplomacy, Intimidate and Sense Motive, rising to +6; imperious attitude (9th); grand boast (17th). A social cavalier.",
+   "page": 15,
+   "db": "Courtly Knight",
+   "ref": "classes/cavalier-archetypes.md:130-147",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Courtly%20Knight",
+   "replaces": "tactician, greater tactician, master tactician"
+  },
+  "archetype:Fell Rider": {
+   "rating": 3,
+   "note": "A brute steed (+2 Str, –2 Dex); Trample at 3rd; Intimidate from the saddle (4th); fell presence (5th: –2 on saves for enemies within 60 ft.); deadly rampage (11th); terror (14th). Half-orcs and orcs.",
+   "page": 15,
+   "db": "Fell Rider",
+   "ref": "classes/cavalier-archetypes.md:307-326",
+   "source": "ARG",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Fell%20Rider",
+   "replaces": "cavalier's charge, expert trainer, banner, mighty charge, greater banner, supreme charge"
+  },
+  "archetype:Knight of Hidden Name 147": {
+   "rating": 3,
+   "note": "Shield Focus at 1st and cavalier levels count as fighter levels for shield feats; shield bonus to touch AC (4th); a shield banner (5th); shield bonus on saves against curses (9th) and death effects (17th); defensive challenge (12th).",
+   "page": 15,
+   "db": "Knight of Hidden Name 147",
+   "ref": "classes/cavalier-archetypes.md:597-626",
+   "source": "Armor Master's Handbook",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Knight%20of%20Arnisant",
+   "replaces": "tactician, expert trainer, greater tactician, demanding challenge. alters banner"
+  },
+  "archetype:Huntmaster": {
+   "rating": 3,
+   "note": "A bird or dog animal companion and hunting pack instead of a mount; the pack shares your challenge; Step Up feats for all; swift tracker, quarry and improved quarry.",
+   "page": 15,
+   "db": "Huntmaster",
+   "ref": "classes/cavalier-archetypes.md:529-562",
+   "source": "Animal Archive",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Huntmaster",
+   "replaces": "mount, cavalier's charge, banner, bonus feats, mighty charge, greater banner, supreme charge"
+  },
+  "archetype:Disciple of the Pike": {
+   "rating": 3,
+   "note": "Fights on foot with a polearm or spear: +1 dodge AC against larger foes, pike charge (3rd), monster lore (4th), weapon training (5th), deadly charge (20th).",
+   "page": 16,
+   "db": "Disciple of the Pike",
+   "ref": "classes/cavalier-archetypes.md:207-236",
+   "source": "Monster Hunter's Handbook",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Disciple%20of%20the%20Pike",
+   "replaces": "mount, cavalier's charge, expert trainer, banner, greater banner, mighty charge, supreme charge"
+  },
+  "archetype:Luring Cavalier": {
+   "rating": 3,
+   "note": "Far challenge for ranged attacks; careful aim (3rd: ignore range penalties for three increments); infuriating aim (11th). A mounted archer.",
+   "page": 16,
+   "db": "Luring Cavalier",
+   "ref": "classes/cavalier-archetypes.md:630-651",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Luring%20Cavalier",
+   "replaces": "cavalier's charge, mighty charge, demanding challenge, supreme charge"
+  },
+  "archetype:Esquire": {
+   "rating": 3,
+   "note": "An aide-de-camp NPC at 3rd who shares your teamwork feats and challenge and can carry your banner. No mount.",
+   "page": 16,
+   "db": "Esquire",
+   "ref": "classes/cavalier-archetypes.md:280-303",
+   "source": "Cohorts and Companions",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Esquire",
+   "ask_your_gm": [
+    9
+   ],
+   "replaces": "mount, cavalier's charge, expert trainer, mighty charge, supreme charge. alters banner"
+  },
+  "archetype:Daring General": {
+   "rating": 3,
+   "note": "A modified Leadership at 6th with grooms, squires, a standard bearer and units of followers; followers share your challenge at 12th; grant any number of teamwork feats at 20th.",
+   "page": 16,
+   "db": "Daring General",
+   "ref": "classes/cavalier-archetypes.md:172-203",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Daring%20General",
+   "ask_your_gm": [
+    9
+   ],
+   "replaces": "bonus feats, demanding challenge, supreme charge"
+  },
+  "archetype:Hussar": {
+   "rating": 3,
+   "note": "Light armor only; a faster mount; Acrobatics, Escape Artist, Stealth and Survival; skillful rider (6th), maneuverable mount (9th), sudden swerve (17th).",
+   "page": 16,
+   "db": "Hussar",
+   "ref": "classes/cavalier-archetypes.md:566-593",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Hussar",
+   "replaces": "armor proficiencies, tactician, banner, bonus feats, greater tactician, greater banner, master tactician"
+  },
+  "archetype:Hidden Desert Satrapy Horselord": {
+   "rating": 3,
+   "note": "A horse or pony that gets faster; favored terrain (desert) at 3rd; Mobility (6th) and Spring Attack (9th) while mounted; sand scourge (17th). No heavy armor or tactician.",
+   "page": 16,
+   "db": "Hidden Desert Satrapy Horselord",
+   "ref": "classes/cavalier-archetypes.md:722-755",
+   "source": "Adventurer's Guide, Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Qadiran%20Horselord",
+   "ask_your_gm": [
+    8
+   ],
+   "replaces": "weapon and armor proficiencies, tactician, cavalier's charge, the 6th-level bonus feat, greater tactician, master tactician. alters mount"
+  },
+  "archetype:Constable": {
+   "rating": 3,
+   "note": "An urban cavalier on foot: Improved Unarmed Strike and a grapple at the end of a charge; plans with tactician; quick interrogation; a badge instead of a banner.",
+   "page": 16,
+   "db": "Constable",
+   "ref": "classes/cavalier-archetypes.md:107-126",
+   "source": "Heroes of the Streets",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Constable",
+   "replaces": "mount, cavalier's charge, expert trainer, banner, mighty charge, greater banner, supreme charge"
+  },
+  "archetype:Verdivant": {
+   "rating": 3,
+   "note": "A plant mount and efflorescences (2nd): auras that stop attacks of opportunity, give fast healing, energy resistance, freedom of movement or rerolls. No tactician or banner.",
+   "page": 16,
+   "db": "Verdivant",
+   "ref": "classes/cavalier-archetypes.md:904-951",
+   "source": "Wilderness Origins",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Verdivant",
+   "replaces": "mount (alters), tactician, banner, greater tactician, greater banner, master tactician, bonus feats"
+  },
+  "archetype:Ghost Rider": {
+   "rating": 3,
+   "note": "A phantom mount of ectoplasm, frightful gaze (1st), immune to fear with an aura for allies (3rd), a mount that walks on water (8th) and air (11th).",
+   "page": 16,
+   "db": "Ghost Rider",
+   "ref": "classes/cavalier-archetypes.md:391-416",
+   "source": "OA",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Ghost%20Rider",
+   "replaces": "mount, tactician, greater tactician, master tactician, cavalier's charge, expert trainer, banner, mighty charge, greater banner"
+  },
+  "archetype:Hidden Scarred Desert Drifter": {
+   "rating": 3,
+   "note": "Amateur Gunslinger, Gunsmithing and gunslinger deeds; Rapid Reload; a hat as a banner; spell resistance at 12th. A gunslinger-cavalier.",
+   "page": 16,
+   "db": "Hidden Scarred Desert Drifter",
+   "ref": "classes/cavalier-archetypes.md:839-866",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Spellscar%20Drifter",
+   "ask_your_gm": [
+    8
+   ],
+   "replaces": "weapon and armor proficiencies, tactician, cavalier's charge, banner, bonus feats, greater tactician, mighty charge, demanding challenge, master tactician, supreme charge"
+  },
+  "archetype:Herald Squire": {
+   "rating": 3,
+   "note": "Diplomacy to influence twice (1st), fast movement (2nd) and tongues three times a day (3rd). A messenger.",
+   "page": 16,
+   "db": "Herald Squire",
+   "ref": "classes/cavalier-archetypes.md:466-477",
+   "source": "Knights of the Hidden Middle Sea",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Herald%20Squire",
+   "ask_your_gm": [
+    8
+   ],
+   "replaces": "tactician, 2nd-level order ability, cavalier's charge"
+  },
+  "archetype:Hooded Knight": {
+   "rating": 3,
+   "note": "A feytouched mount, bonuses on roads, dimension door at 9th and greater teleport at 17th.",
+   "page": 16,
+   "db": "Hooded Knight",
+   "ref": "classes/cavalier-archetypes.md:498-525",
+   "source": "Legacy of the First World",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Hooded%20Knight",
+   "replaces": "tactician, greater tactician, master tactician. alters class skills, mount"
+  },
+  "archetype:Drakerider": {
+   "rating": 3,
+   "note": "A drake companion that can fly instead of a mount; cavalier's charge at 9th; only orders the drake approves.",
+   "page": 16,
+   "db": "Drakerider",
+   "ref": "classes/cavalier-archetypes.md:240-253",
+   "source": "Legacy of Dragons",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Drakerider",
+   "replaces": "mount, tactician, expert trainer, banner, greater tactician, greater banner, master tactician. alters cavalier's charge"
+  },
+  "archetype:Circuit Judge": {
+   "rating": 2,
+   "note": "Inquisitor-like judgments when you sentence a foe, two at 12th, in place of challenge. Hidden Order Knights.",
+   "page": 16,
+   "db": "Circuit Judge",
+   "ref": "classes/cavalier-archetypes.md:78-103",
+   "source": "Path of the Hidden Order Knight",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Circuit%20Judge",
+   "ask_your_gm": [
+    8
+   ],
+   "replaces": "tactician, greater tactician, master tactician, challenge, demanding challenge"
+  },
+  "archetype:Sister-in-Arms": {
+   "rating": 2,
+   "note": "Half challenge damage; a Hidden Maiden Guard order and devoted defender (3rd). Hidden Maiden Guard only.",
+   "page": 17,
+   "db": "Sister-in-Arms",
+   "ref": "classes/cavalier-archetypes.md:804-835",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Sister-in-Arms",
+   "ask_your_gm": [
+    8
+   ],
+   "replaces": "cavalier's charge, expert trainer, mighty charge, supreme charge. alters challenge, order, mount"
+  },
+  "archetype:Green Knight": {
+   "rating": 2,
+   "note": "Order of the Green only; Endurance and Diehard, ferocious (3rd), woodland stride, immunities at 11th, take their heads (17th), indestructible (20th). No mount, tactician or banner.",
+   "page": 17,
+   "db": "Green Knight",
+   "ref": "classes/cavalier-archetypes.md:420-462",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Green%20Knight",
+   "replaces": "tactician, mount, cavalier's charge, expert trainer, banner, greater tactician, mighty charge, greater banner, master tactician, supreme charge"
+  },
+  "archetype:Saurian Champion": {
+   "rating": 2,
+   "note": "A dinosaur mount that grows a size at 10th; titanic challenge (only half your level on damage against Medium or smaller foes, +1 to hit foes two sizes larger); no order and no double lance damage. Light armor only.",
+   "page": 17,
+   "db": "Saurian Champion",
+   "ref": "classes/cavalier-archetypes.md:759-800",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Saurian%20Champion",
+   "replaces": "order, tactician, greater tactician, master tactician, banner, greater banner. alters class skills, weapon and armor proficiencies, challenge, mount"
+  },
+  "archetype:Charger": {
+   "rating": 2,
+   "note": "Centaurs only: a hoof attack that grows, faster speed, ride down.",
+   "page": 17,
+   "db": "Charger",
+   "ref": "classes/cavalier-archetypes.md:55-74",
+   "source": "Hidden Middle Sea Monster Codex",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Charger",
+   "ask_your_gm": [
+    8
+   ],
+   "replaces": "weapon and armor proficiencies, mount, cavalier's charge, expert trainer, mighty charge. alters class skills"
+  },
+  "archetype:Gallant": {
+   "rating": 2,
+   "note": "Must be of the blue rose, guard, lion or sword; a personal crest instead of a banner.",
+   "page": 17,
+   "db": "Gallant",
+   "ref": "classes/cavalier-archetypes.md:357-374",
+   "source": "Heroes of the High Court",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Gallant",
+   "replaces": "banner, greater banner. alters order"
+  },
+  "archetype:Hidden Name 164 Outrider": {
+   "rating": 2,
+   "note": "Combat Expertise and an improved maneuver feat at 1st; mindlink with allies. A kasatha's archetype.",
+   "page": 17,
+   "db": "Hidden Name 164 Outrider",
+   "ref": "classes/cavalier-archetypes.md:695-718",
+   "source": "People of the Stars",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Qabarat%20Outrider",
+   "ask_your_gm": [
+    8
+   ],
+   "replaces": "tactician, greater tactician, master tactician, banner, greater banner"
+  },
+  "archetype:Vermin Tamer": {
+   "rating": 2,
+   "note": "A Hidden Underworld vermin mount; disorienting challenge at 12th.",
+   "page": 17,
+   "db": "Vermin Tamer",
+   "ref": "classes/cavalier-archetypes.md:955-974",
+   "source": "Heroes of the Hidden Underworld",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Vermin%20Tamer",
+   "ask_your_gm": [
+    8
+   ],
+   "replaces": "expert trainer, demanding challenge. alters mount"
+  },
+  "archetype:First Mother's Fang": {
+   "rating": 2,
+   "note": "A giant constrictor snake mount and all Knowledge skills; no order.",
+   "page": 17,
+   "db": "First Mother's Fang",
+   "ref": "classes/cavalier-archetypes.md:330-353",
+   "source": "Blood of the Beast",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20First%20Mother%27s%20Fang",
+   "ask_your_gm": [
+    8
+   ],
+   "replaces": "order. alters class skills, weapon proficiencies, mount"
+  },
+  "archetype:Oceanrider": {
+   "rating": 2,
+   "note": "A seahorse or orca mount. An aquatic campaign only.",
+   "page": 17,
+   "db": "Oceanrider",
+   "ref": "classes/cavalier-archetypes.md:678-691",
+   "source": "Aquatic Adventures",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Oceanrider",
+   "replaces": "expert trainer. alters armor proficiency, mount"
+  },
+  "archetype:Wave Rider": {
+   "rating": 2,
+   "note": "A hippocampus mount through Monstrous Mount; no shields. An aquatic campaign only.",
+   "page": 17,
+   "db": "Wave Rider",
+   "ref": "classes/cavalier-archetypes.md:978-987",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Cavalier%20Wave%20Rider",
+   "replaces": "weapon and armor proficiencies, mount"
+  },
+  "feat:Mounted Combat": {
+   "rating": 5,
+   "note": "Once a round, a Ride check (an immediate action) negates a hit on your mount. The gate to every mounted feat.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Mounted Combat",
+   "ref": "feats/feats-m.md:2414-2437",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mounted%20Combat"
+  },
+  "feat:Ride-By Attack": {
+   "rating": 5,
+   "note": "On a mounted charge, move, attack and keep moving; no attack of opportunity from the foe you charged.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Ride-By Attack",
+   "ref": "feats/feats-r.md:1639-1662",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Ride-By%20Attack"
+  },
+  "feat:Spirited Charge": {
+   "rating": 5,
+   "note": "Double damage on a mounted charge with a melee weapon, triple with a lance. The cavalier's signature feat.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Spirited Charge",
+   "ref": "feats/feats-s.md:5253-5276",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Spirited%20Charge",
+   "ask_your_gm": [
+    5
+   ]
+  },
+  "feat:Mounted Shield": {
+   "rating": 4,
+   "note": "Add your shield bonus (with Shield Focus) to your mount's AC and to Mounted Combat checks. Shield Focus.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Mounted Shield",
+   "ref": "feats/feats-m.md:2456-2470",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mounted%20Shield"
+  },
+  "feat:Trample": {
+   "rating": 4,
+   "note": "A mounted overrun can't be avoided, and your mount gets a hoof attack on a foe you knock down.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Trample",
+   "ref": "feats/feats-t.md:1912-1935",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Trample"
+  },
+  "feat:Mounted Onslaught": {
+   "rating": 3,
+   "note": "Overrun more than one creature in a turn (–5 per extra attempt). Trample and Ride 5 ranks.",
+   "page": 18,
+   "min_level": 5,
+   "db": "Mounted Onslaught",
+   "ref": "feats/feats-m.md:2441-2452",
+   "source": "Adventurer's Guide, Cities of MathFinder World",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mounted%20Onslaught"
+  },
+  "feat:Unseat": {
+   "rating": 3,
+   "note": "A lance hit on a mounted charge gives a free bull rush to knock the rider off. Str 13, Power Attack, Improved Bull Rush.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Unseat",
+   "ref": "feats/feats-u.md:646-669",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Unseat",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Str 13, Ride 1 rank, Mounted Combat, Powerful Maneuvers and BAB +1 (no Power Attack or Improved Bull Rush).",
+    "page": 42
+   }
+  },
+  "feat:Armored Rider": {
+   "rating": 3,
+   "note": "No armor check penalty on Ride, and you stay in the saddle if knocked out. Ride 3 ranks. Your mount already waives it.",
+   "page": 18,
+   "min_level": 3,
+   "db": "Armored Rider",
+   "ref": "feats/feats-a.md:2378-2389",
+   "source": "Adventurer's Guide",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Armored%20Rider"
+  },
+  "feat:Mounted Blade": {
+   "rating": 3,
+   "note": "When a Ride-By Attack hits, attack a foe adjacent to the first at –5. Ride 3 ranks.",
+   "page": 18,
+   "min_level": 3,
+   "db": "Mounted Blade",
+   "ref": "feats/feats-m.md:2401-2410",
+   "source": "Adventurer's Guide, Hidden Desert Satrapy, Gateway to the East, Hidden Desert Satrapy, Jewel of the East",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mounted%20Blade"
+  },
+  "feat:Trick Riding": {
+   "rating": 3,
+   "note": "In light or no armor, Ride tasks of DC 15 or less need no roll, and Mounted Combat works twice a round. Ride 9 ranks.",
+   "page": 18,
+   "min_level": 9,
+   "db": "Trick Riding",
+   "ref": "feats/feats-t.md:2150-2164",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Trick%20Riding"
+  },
+  "feat:Mounted Skirmisher": {
+   "rating": 3,
+   "note": "Full attack after your mount moves its speed or less. Trick Riding and Ride 14 ranks, so light armor too.",
+   "page": 18,
+   "min_level": 14,
+   "db": "Mounted Skirmisher",
+   "ref": "feats/feats-m.md:2474-2490",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mounted%20Skirmisher"
+  },
+  "feat:Mounted Archery": {
+   "rating": 2,
+   "note": "Halves the penalty for ranged attacks while mounted. For a Luring Cavalier or a mounted Musketeer.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Mounted Archery",
+   "ref": "feats/feats-m.md:2374-2397",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mounted%20Archery"
+  },
+  "feat:Cavalry Formation": {
+   "rating": 2,
+   "note": "Share space with, and charge through, an allied mount whose rider has it.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Cavalry Formation",
+   "ref": "feats/feats-c.md:400-414",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Cavalry%20Formation"
+  },
+  "feat:Practiced Tactician": {
+   "rating": 5,
+   "note": "One more use of tactician a day; you can take it more than once.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Practiced Tactician",
+   "ref": "feats/feats-p.md:2296-2307",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Practiced%20Tactician"
+  },
+  "feat:Monstrous Mount": {
+   "rating": 4,
+   "note": "Pick a monstrous mount (an exotic beast) in place of an animal. Handle Animal and Ride 4 ranks, effective druid level 4.",
+   "page": 18,
+   "min_level": 4,
+   "db": "Monstrous Mount",
+   "ref": "feats/feats-m.md:2135-2146",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Monstrous%20Mount",
+   "ask_your_gm": [
+    6
+   ]
+  },
+  "feat:Huntmaster": {
+   "rating": 4,
+   "note": "A horse mount counts you as one level higher, and +2 on Handle Animal with horses. Human only.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Huntmaster",
+   "ref": "feats/feats-h.md:1268-1279",
+   "source": "ARG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Huntmaster"
+  },
+  "feat:Horse Master": {
+   "rating": 4,
+   "note": "Your character level sets your mount's level, for a multiclassed cavalier. Expert trainer and Ride 6 ranks.",
+   "page": 19,
+   "min_level": 6,
+   "db": "Horse Master",
+   "ref": "feats/feats-h.md:1166-1182",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Horse%20Master"
+  },
+  "feat:Chain Challenge": {
+   "rating": 3,
+   "note": "When your challenge target drops, challenge a new foe within 30 ft. without spending a use (Cha bonus times). Character level 7th.",
+   "page": 19,
+   "min_level": 7,
+   "db": "Chain Challenge",
+   "ref": "feats/feats-c.md:614-623",
+   "source": "Monster Codex",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Chain%20Challenge"
+  },
+  "feat:Undersized Mount": {
+   "rating": 3,
+   "note": "Ride a creature of your own size: a Medium rider on a Medium wolf or axe beak.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Undersized Mount",
+   "ref": "feats/feats-u.md:421-437",
+   "source": "Gallows of Madness, ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Undersized%20Mount"
+  },
+  "feat:Wolf Rider": {
+   "rating": 3,
+   "note": "Pick a wolf as your mount (with Undersized Mount, or at effective level 7th). Knowledge (nature) 1 rank.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Wolf Rider",
+   "ref": "feats/feats-w.md:1303-1312",
+   "source": "UW",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Wolf%20Rider"
+  },
+  "feat:Celestial Servant": {
+   "rating": 3,
+   "note": "Your mount gets the celestial template and becomes a magical beast. Aasimar only.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Celestial Servant",
+   "ref": "feats/feats-c.md:490-506",
+   "source": "ARG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Celestial%20Servant",
+   "ask_your_gm": [
+    7
+   ]
+  },
+  "feat:Beast Rider": {
+   "rating": 3,
+   "note": "Adds elephant, pteranodon, rhinoceros, stegosaurus or triceratops to your mount list at +2 effective druid level. Character level 7th, half-orc or orc.",
+   "page": 19,
+   "min_level": 7,
+   "db": "Beast Rider",
+   "ref": "feats/feats-b.md:424-433",
+   "source": "ARG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Beast%20Rider"
+  },
+  "feat:Bully Breed": {
+   "rating": 2,
+   "note": "Your mount can demoralize as a move action after it damages a foe. Handle Animal and Intimidate 4 ranks.",
+   "page": 19,
+   "min_level": 4,
+   "db": "Bully Breed",
+   "ref": "feats/feats-b.md:2842-2855",
+   "source": "HA",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Bully%20Breed"
+  },
+  "feat:Banner of Doom": {
+   "rating": 2,
+   "note": "Enemies within 60 ft. of your banner take –2 on saves against fear. BAB +8, banner, tiefling.",
+   "page": 19,
+   "min_level": 8,
+   "db": "Banner of Doom",
+   "ref": "feats/feats-b.md:117-126",
+   "source": "Blood of Fiends",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Banner%20of%20Doom",
+   "ask_your_gm": [
+    7
+   ]
+  },
+  "feat:Leadership": {
+   "rating": 2,
+   "note": "A cohort and followers. Character level 7th.",
+   "page": 19,
+   "min_level": 7,
+   "db": "Leadership",
+   "ref": "feats/feats-l.md:223-309",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Leadership",
+   "ask_your_gm": [
+    9
+   ]
+  },
+  "feat:Outflank": {
+   "rating": 5,
+   "note": "When you and an ally with it flank a foe, the flanking bonus becomes +4, and your crits give the ally an attack of opportunity. BAB +4.",
+   "page": 19,
+   "min_level": 4,
+   "db": "Outflank",
+   "ref": "feats/feats-o.md:759-773",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Outflank"
+  },
+  "feat:Paired Opportunists": {
+   "rating": 5,
+   "note": "+4 on attacks of opportunity next to an ally with it, and you both threaten when one provokes.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Paired Opportunists",
+   "ref": "feats/feats-p.md:176-188",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Paired%20Opportunists"
+  },
+  "feat:Coordinated Charge": {
+   "rating": 4,
+   "note": "When an ally with it charges, you charge the same foe as an immediate action. Two other teamwork feats and BAB +10.",
+   "page": 19,
+   "min_level": 10,
+   "db": "Coordinated Charge",
+   "ref": "feats/feats-c.md:2888-2902",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Coordinated%20Charge"
+  },
+  "feat:Pack Attack": {
+   "rating": 4,
+   "note": "Next to an ally with it, an immediate-action 5-foot step the first time you attack a foe, even after moving. BAB +1.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Pack Attack",
+   "ref": "feats/feats-p.md:22-38",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Pack%20Attack"
+  },
+  "feat:Precise Strike": {
+   "rating": 4,
+   "note": "+1d6 precision damage when you flank with an ally who has it. Dex 13.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Precise Strike",
+   "ref": "feats/feats-p.md:2342-2356",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Precise%20Strike"
+  },
+  "feat:Shake It Off": {
+   "rating": 4,
+   "note": "+1 on saves for each adjacent ally with it (max +4).",
+   "page": 19,
+   "min_level": 1,
+   "db": "Shake It Off",
+   "ref": "feats/feats-s.md:1707-1714",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shake%20It%20Off"
+  },
+  "feat:Seize the Moment": {
+   "rating": 3,
+   "note": "When an ally with it confirms a critical on a foe you threaten, you get an attack of opportunity. Combat Reflexes and Improved Critical.",
+   "page": 19,
+   "min_level": 8,
+   "db": "Seize the Moment",
+   "ref": "feats/feats-s.md:1151-1165",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Seize%20the%20Moment"
+  },
+  "feat:Lookout": {
+   "rating": 3,
+   "note": "Act in the surprise round if an adjacent ally with it can.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Lookout",
+   "ref": "feats/feats-l.md:1170-1182",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lookout"
+  },
+  "feat:Coordinated Maneuvers": {
+   "rating": 3,
+   "note": "+2 on combat maneuvers next to an ally with it (+4 to break a grapple).",
+   "page": 19,
+   "min_level": 1,
+   "db": "Coordinated Maneuvers",
+   "ref": "feats/feats-c.md:2933-2945",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Coordinated%20Maneuvers"
+  },
+  "feat:Shield Wall": {
+   "rating": 3,
+   "note": "Your shield bonus rises when the adjacent ally with it carries a shield.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Shield Wall",
+   "ref": "feats/feats-s.md:2439-2453",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shield%20Wall"
+  },
+  "feat:Target of Opportunity": {
+   "rating": 3,
+   "note": "When an ally with it hits a foe within 30 ft. at range, a ranged attack at it. Point-Blank Shot and BAB +6. For the Musketeer.",
+   "page": 19,
+   "min_level": 6,
+   "db": "Target of Opportunity",
+   "ref": "feats/feats-t.md:328-342",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Target%20of%20Opportunity"
+  },
+  "feat:Escape Route": {
+   "rating": 3,
+   "note": "An adjacent ally with it moves through your squares without provoking.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Escape Route",
+   "ref": "feats/feats-e.md:1793-1800",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Escape%20Route"
+  },
+  "feat:Broken Wing Gambit": {
+   "rating": 2,
+   "note": "A free action after a hit gives the foe +2 to hit you; an ally with it gets an attack of opportunity if it attacks you. Bluff 5 ranks.",
+   "page": 19,
+   "min_level": 5,
+   "db": "Broken Wing Gambit",
+   "ref": "feats/feats-b.md:2582-2596",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Broken%20Wing%20Gambit"
+  },
+  "feat:Swap Places": {
+   "rating": 2,
+   "note": "Trade places with an adjacent ally with it as part of your move.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Swap Places",
+   "ref": "feats/feats-s.md:8230-8242",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Swap%20Places"
+  },
+  "feat:Back to Back": {
+   "rating": 2,
+   "note": "+2 AC against flanking when an adjacent ally with it is flanked too. Perception 3 ranks.",
+   "page": 20,
+   "min_level": 3,
+   "db": "Back to Back",
+   "ref": "feats/feats-b.md:39-48",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Back%20to%20Back"
+  },
+  "feat:Duck and Cover": {
+   "rating": 2,
+   "note": "Use the better Reflex roll of you and an adjacent ally with it.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Duck and Cover",
+   "ref": "feats/feats-d.md:4138-4145",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Duck%20and%20Cover"
+  },
+  "feat:Tandem Trip": {
+   "rating": 2,
+   "note": "Roll twice to trip a foe threatened by an ally with it.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Tandem Trip",
+   "ref": "feats/feats-t.md:241-253",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Tandem%20Trip"
+  },
+  "feat:Power Attack": {
+   "rating": 5,
+   "note": "–1 attack for +2 damage, rising every 4 BAB, +50% two-handed. Spirited Charge multiplies it.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Power Attack",
+   "ref": "feats/feats-p.md:2136-2173",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Power%20Attack",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Risky Strike gives the same trade to everyone.",
+    "page": 42
+   }
+  },
+  "feat:Critical Focus": {
+   "rating": 4,
+   "note": "+4 to confirm criticals, and the gate to the critical feats. Mighty charge doubles your threat range on a charge at 11th.",
+   "page": 20,
+   "min_level": 9,
+   "db": "Critical Focus",
+   "ref": "feats/feats-c.md:3911-3934",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Critical%20Focus"
+  },
+  "feat:Weapon Focus": {
+   "rating": 4,
+   "note": "+1 attack with one weapon.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Weapon Focus",
+   "ref": "feats/feats-w.md:433-460",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Focus",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Applies to a whole weapon group.",
+    "page": 42
+   }
+  },
+  "feat:Improved Critical": {
+   "rating": 3,
+   "note": "Double the threat range of one weapon. It doesn't stack with mighty charge, so take it for a weapon you full attack with.",
+   "page": 20,
+   "min_level": 8,
+   "db": "Improved Critical",
+   "ref": "feats/feats-i.md:592-619",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Critical",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Applies to a whole weapon group.",
+    "page": 42
+   }
+  },
+  "feat:Staggering Critical": {
+   "rating": 3,
+   "note": "Criticals stagger (Fortitude).",
+   "page": 20,
+   "min_level": 13,
+   "db": "Staggering Critical",
+   "ref": "feats/feats-s.md:5748-5764",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Staggering%20Critical"
+  },
+  "feat:Blinding Critical": {
+   "rating": 3,
+   "note": "Criticals blind permanently (Fortitude for dazzled).",
+   "page": 20,
+   "min_level": 15,
+   "db": "Blinding Critical",
+   "ref": "feats/feats-b.md:1378-1394",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Blinding%20Critical"
+  },
+  "feat:Furious Focus": {
+   "rating": 3,
+   "note": "No Power Attack penalty on your first attack each turn with a two-handed weapon. A lance is two-handed only on foot.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Furious Focus",
+   "ref": "feats/feats-f.md:3003-3026",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Furious%20Focus",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+    "page": 42
+   },
+   "ask_your_gm": [
+    10
+   ]
+  },
+  "feat:Improved Bull Rush": {
+   "rating": 3,
+   "note": "No attack of opportunity when you bull rush, +2 CMB. A gate to Unseat. Str 13 and Power Attack.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Improved Bull Rush",
+   "ref": "feats/feats-i.md:423-450",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Bull%20Rush",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Powerful Maneuvers (Str 13, BAB +1) covers bull rush, overrun and sunder.",
+    "page": 42
+   }
+  },
+  "feat:Cleave": {
+   "rating": 3,
+   "note": "A standard action: if you hit, attack an adjacent second foe.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Cleave",
+   "ref": "feats/feats-c.md:1655-1691",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Cleave",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Needs only Str 13 and BAB +1.",
+    "page": 42
+   }
+  },
+  "feat:Vital Strike": {
+   "rating": 2,
+   "note": "Double the weapon dice on an attack action. It doesn't work on a charge.",
+   "page": 20,
+   "min_level": 6,
+   "db": "Vital Strike",
+   "ref": "feats/feats-v.md:900-932",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Vital%20Strike"
+  },
+  "feat:Lunge": {
+   "rating": 2,
+   "note": "+5 ft. reach this turn for –2 AC until your next turn.",
+   "page": 20,
+   "min_level": 6,
+   "db": "Lunge",
+   "ref": "feats/feats-l.md:1389-1412",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lunge"
+  },
+  "feat:Dazzling Display": {
+   "rating": 2,
+   "note": "Demoralize every foe within 30 ft. as a full-round action. The Order of the Cockatrice gets it free.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Dazzling Display",
+   "ref": "feats/feats-d.md:351-374",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dazzling%20Display"
+  },
+  "feat:Weapon Finesse": {
+   "rating": 4,
+   "note": "Dex to attack with light weapons and a rapier. The Daring Champion has it free.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Weapon Finesse",
+   "ref": "feats/feats-w.md:398-429",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Finesse",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Anyone may use Dex to hit with light (finesse) weapons and agile weapons such as the rapier.",
+    "page": 42
+   }
+  },
+  "feat:Point-Blank Shot": {
+   "rating": 4,
+   "note": "+1 attack and damage within 30 ft. The gate for a Musketeer.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Point-Blank Shot",
+   "ref": "feats/feats-p.md:1813-1841",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Point-Blank%20Shot"
+  },
+  "feat:Rapid Reload": {
+   "rating": 4,
+   "note": "Faster reloading for one firearm or crossbow. The musketeer gets it as a class feature.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Rapid Reload",
+   "ref": "feats/feats-r.md:374-410",
+   "source": "UCom, Hidden Middle Sea World Guide, CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Rapid%20Reload"
+  },
+  "feat:Precise Shot": {
+   "rating": 3,
+   "note": "No –4 for shooting into melee. Point-Blank Shot.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Precise Shot",
+   "ref": "feats/feats-p.md:2324-2338",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Precise%20Shot"
+  },
+  "feat:Deadly Aim": {
+   "rating": 3,
+   "note": "–1 ranged attack for +2 damage, rising every 4 BAB. Dex 13.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Deadly Aim",
+   "ref": "feats/feats-d.md:436-459",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deadly%20Aim",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Risky Strike gives the same trade to everyone.",
+    "page": 42
+   }
+  },
+  "feat:Improved Initiative": {
+   "rating": 4,
+   "note": "+4 initiative: challenge and charge before the foe acts.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Improved Initiative",
+   "ref": "feats/feats-i.md:1179-1200",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Initiative"
+  },
+  "feat:Shield Focus": {
+   "rating": 4,
+   "note": "+1 shield AC; the gate to Mounted Shield.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Shield Focus",
+   "ref": "feats/feats-s.md:2242-2265",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shield%20Focus",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Also +4 AC against ranged weapons.",
+    "page": 42
+   }
+  },
+  "feat:Combat Reflexes": {
+   "rating": 3,
+   "note": "Extra attacks of opportunity (Dex bonus). A gate to Bodyguard and Seize the Moment.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Combat Reflexes",
+   "ref": "feats/feats-c.md:2176-2201",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Reflexes"
+  },
+  "feat:Bodyguard": {
+   "rating": 3,
+   "note": "Use an attack of opportunity to aid an adjacent ally's AC. The Honor Guard gets it free at 3rd.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Bodyguard",
+   "ref": "feats/feats-b.md:2050-2073",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Bodyguard"
+  },
+  "feat:In Harm's Way": {
+   "rating": 3,
+   "note": "Take a hit meant for the ally you are aiding. Bodyguard.",
+   "page": 21,
+   "min_level": 1,
+   "db": "In Harm's Way",
+   "ref": "feats/feats-i.md:2319-2333",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=In%20Harm%27s%20Way"
+  },
+  "feat:Toughness": {
+   "rating": 3,
+   "note": "+3 hit points, +1 per Hit Die past 3rd.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Toughness",
+   "ref": "feats/feats-t.md:1668-1684",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Toughness"
+  },
+  "feat:Iron Will": {
+   "rating": 3,
+   "note": "+2 Will, your weak save.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Iron Will",
+   "ref": "feats/feats-i.md:3311-3327",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Iron%20Will"
+  },
+  "feat:Improved Iron Will": {
+   "rating": 2,
+   "note": "Reroll one Will save a day.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Improved Iron Will",
+   "ref": "feats/feats-i.md:1217-1226",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Iron%20Will"
+  },
+  "feat:Stand Still": {
+   "rating": 2,
+   "note": "Stop a foe moving past you. The Order of the Shield gets a version free at 8th.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Stand Still",
+   "ref": "feats/feats-s.md:5829-5843",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Stand%20Still",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "What stem the tide grants instead needs a ruling. ASK YOUR GM.",
+    "page": 42
+   },
+   "ask_your_gm": [
+    10
+   ]
+  },
+  "feat:Combat Stamina": {
+   "rating": 2,
+   "note": "A stamina pool for Unchained combat tricks; mounted feats have good ones.",
+   "page": 21,
+   "min_level": 1,
+   "db": "Combat Stamina",
+   "ref": "feats/feats-c.md:2218-2229",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Stamina",
+   "ask_your_gm": [
+    11
+   ]
+  },
+  "multiclass:Fighter 1 to 2": {
+   "rating": 3,
+   "note": "Two bonus combat feats, and Fighter levels count for Weapon Specialization. Costs a level of challenge and mount.",
+   "page": 22
+  },
+  "multiclass:Bard 1": {
+   "rating": 3,
+   "note": "Inspire courage, the gate to the Battle Herald, and Cha-based spells. Perform (oratory) is a skill you need anyway.",
+   "page": 22
+  },
+  "multiclass:Paladin 1 to 2": {
+   "rating": 2,
+   "note": "Smite evil at 1st and Cha to saves at 2nd. Needs a lawful good alignment and its code.",
+   "page": 22
+  },
+  "multiclass:Oracle 1": {
+   "rating": 2,
+   "note": "Cha-based divine spells, cure spells and a revelation.",
+   "page": 22
+  },
+  "multiclass:Any other dip": {
+   "rating": 1,
+   "note": "Every key cavalier feature follows cavalier level; a dip delays mighty charge and your order abilities.",
+   "page": 22
+  },
+  "prestige:Battle Herald": {
+   "rating": 4,
+   "note": "d10, full BAB, good Fort and Will. Inspiring commands stack with inspire courage; demanding challenge at 4th; cavalier levels stack for the banner at 5th; a teamwork feat at 6th that tactician grants as a move action. Needs BAB +4, challenge and inspire courage (a bard or skald level), Diplomacy, Intimidate and Perform (oratory) 5 ranks, Profession (soldier) 2 ranks.",
+   "page": 22,
+   "db": "Battle Herald",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Battle%20Herald"
+  },
+  "prestige:Mammoth Rider": {
+   "rating": 3,
+   "note": "d12, full BAB. A huge steed that grows (+10 Str, +6 Con by 10th) and replaces your mount. Needs BAB +6, Handle Animal and Ride 9 ranks, Survival 5 ranks and a mount with 6 Hit Dice. Its levels stack with classes that grant an animal companion; whether the cavalier mount counts is a GM call.",
+   "page": 22,
+   "db": "Mammoth Rider",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mammoth%20Rider",
+   "ask_your_gm": [
+    6
+   ]
+  },
+  "prestige:Hidden Golden Legionnaire": {
+   "rating": 3,
+   "note": "d10, full BAB. Authoritative commands and defenses for allies. Needs a good alignment, heavy armor proficiency, BAB +5, Diplomacy and Intimidate 5 ranks and a Hidden Eagle Order knight's invitation. A leader's option.",
+   "page": 22,
+   "db": "Hidden Golden Legionnaire",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Golden%20Legionnaire",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "prestige:Hidden Order Knight": {
+   "rating": 3,
+   "note": "d10, full BAB. Smite chaos, Hidden Order Knight armor and an order. Needs a lawful alignment, heavy armor, BAB +5, Intimidate 5 and Knowledge (planes) 2 ranks, and slaying a devil with more Hit Dice than your level, witnessed.",
+   "page": 22,
+   "db": "Hidden Order Knight",
+   "source": "Adventurer's Guide, Hidden Middle Sea World Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "prestige:Stalwart Defender": {
+   "rating": 3,
+   "note": "d12, full BAB, good Fort and Will. A defensive stance, uncanny dodge and DR. Needs BAB +7, Dodge, Endurance and Toughness. For an Honor Guard on foot.",
+   "page": 22,
+   "db": "Stalwart Defender",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Stalwart%20Defender"
+  },
+  "prestige:Knight of Hidden Watch": {
+   "rating": 2,
+   "note": "d10, full BAB. Aegis feats and abilities against undead. Needs heavy armor and shield proficiency, longsword proficiency, Knowledge (religion) 5 ranks and worship of Hidden Valor Goddess.",
+   "page": 22,
+   "db": "Knight of Hidden Watch",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Knight%20of%20Hidden%20Watch",
+   "ask_your_gm": [
+    8
+   ]
+  },
+  "item:Lance": {
+   "rating": 5,
+   "note": "1d8 ×3, reach. Double damage from a charging mount, one hand while mounted; Spirited Charge makes it triple.",
+   "page": 23,
+   "db": "Lance",
+   "ref": "equipment/weapons-martial.md:928-950",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Lance"
+  },
+  "item:Belt of Giant Strength": {
+   "rating": 5,
+   "note": "+2 to +6 Str: attack and damage.",
+   "page": 23,
+   "db": "Belt of Giant Strength",
+   "ref": "magic-items/wondrous-belts.md:175-197",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Belt%20of%20Giant%20Strength2"
+  },
+  "item:Cloak of Resistance": {
+   "rating": 5,
+   "note": "+1 to +5 on all saves; your Will and Reflex are weak.",
+   "page": 23,
+   "db": "Cloak of Resistance",
+   "ref": "magic-items/wondrous-shoulders.md:683-705",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Cloak%20of%20Resistance1"
+  },
+  "item:Champion's Banner": {
+   "rating": 4,
+   "note": "Your challenge works as if you were 4 levels higher (damage and order bonuses, not uses). 8,000 gp.",
+   "page": 23,
+   "db": "Champion's Banner",
+   "ref": "magic-items/wondrous-other-a-c.md:3956-3972",
+   "source": "Knights of the Hidden Middle Sea",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Champion%27s%20Banner"
+  },
+  "item:Commander's Banner": {
+   "rating": 4,
+   "note": "One more tactician use a day, 60 ft. range and 2 rounds longer. 10,000 gp.",
+   "page": 23,
+   "db": "Commander's Banner",
+   "ref": "magic-items/wondrous-other-a-c.md:4698-4714",
+   "source": "Knights of the Hidden Middle Sea",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Commander%27s%20Banner"
+  },
+  "item:Valiant": {
+   "rating": 4,
+   "note": "A +1 weapon property: +1d6 damage against your challenge target, and help against its disarm and sunder.",
+   "page": 23,
+   "db": "Valiant",
+   "ref": "magic-items/weapons-u-z.md:153-167",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Valiant"
+  },
+  "item:Barding": {
+   "rating": 4,
+   "note": "Armor for the mount at ×2 cost for Medium, ×4 for Large. Medium or heavy barding slows it.",
+   "page": 23,
+   "db": "Barding",
+   "ref": "equipment/gear-animal-gear.md:77-109",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Barding%20%28Large%20creature%29"
+  },
+  "item:Horseshoes of Speed": {
+   "rating": 4,
+   "note": "+30 ft. land speed for a hoofed mount. 3,000 gp.",
+   "page": 23,
+   "db": "Horseshoes of Speed",
+   "ref": "magic-items/wondrous-feet.md:1390-1410",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Horseshoes%20of%20Speed"
+  },
+  "item:Amulet of Natural Armor": {
+   "rating": 4,
+   "note": "+1 to +5 natural armor for you or the mount.",
+   "page": 23,
+   "db": "Amulet of Natural Armor",
+   "ref": "magic-items/wondrous-neck.md:429-455",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Amulet%20of%20Natural%20Armor1"
+  },
+  "item:Mithral": {
+   "rating": 4,
+   "note": "Lighter armor: full plate counts as medium for movement and has less armor check penalty.",
+   "page": 23,
+   "db": "Mithral",
+   "ref": "equipment/special-materials.md:745-792",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/SpecialMaterials.aspx"
+  },
+  "item:War Lance": {
+   "rating": 4,
+   "note": "A +3 lance that gives you and your mount a +2 shield bonus while mounted. 10,310 gp.",
+   "page": 23,
+   "db": "War Lance",
+   "ref": "magic-items/weapons-u-z.md:489-503",
+   "source": "Knights of the Hidden Middle Sea",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=War%20Lance"
+  },
+  "item:Saddle": {
+   "rating": 3,
+   "note": "A military saddle gives +2 on Ride to stay in the saddle and a 75% chance to stay on if knocked out.",
+   "page": 23,
+   "db": "Saddle",
+   "ref": "equipment/gear-animal-gear.md:565-595",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentMiscDisplay.aspx?ItemName=Saddle%20%28exotic%2C%20military%29"
+  },
+  "item:Horsemaster's Saddle": {
+   "rating": 3,
+   "note": "+5 on Ride, +5 on the mount's Acrobatics, and the mount gains your teamwork feats. 12,000 gp.",
+   "page": 23,
+   "db": "Horsemaster's Saddle",
+   "ref": "magic-items/wondrous-other-h-m.md:1195-1213",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Horsemaster%27s%20Saddle"
+  },
+  "item:Knight-Captain's Lance": {
+   "rating": 3,
+   "note": "A +2 silver lance whose pennon can be your banner; three times a day a hit gives allies +2 against that target. 22,710 gp.",
+   "page": 23,
+   "db": "Knight-Captain's Lance",
+   "ref": "magic-items/weapons-f-o.md:2484-2498",
+   "source": "Knights of the Hidden Middle Sea",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Knight-Captain%27s%20Lance"
+  },
+  "item:Headband of Alluring Charisma": {
+   "rating": 3,
+   "note": "+2 to +6 Cha: order abilities that scale with Cha, Diplomacy and Intimidate.",
+   "page": 23,
+   "db": "Headband of Alluring Charisma",
+   "ref": "magic-items/wondrous-headband.md:216-238",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Headband%20of%20Alluring%20Charisma2"
+  },
+  "item:Impact": {
+   "rating": 3,
+   "note": "A +2 weapon property: damage as one size larger, and its enhancement on bull rush (Unseat).",
+   "page": 24,
+   "db": "Impact",
+   "ref": "magic-items/weapons-f-o.md:1977-1998",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Impact"
+  },
+  "item:Ring of Protection": {
+   "rating": 3,
+   "note": "+1 to +5 deflection AC.",
+   "page": 24,
+   "db": "Ring of Protection",
+   "ref": "magic-items/rings.md:1806-1825",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Protection1"
+  },
+  "item:Equestrian Belt": {
+   "rating": 3,
+   "note": "Ride checks for staying on and fighting succeed automatically in medium or lighter armor; +4 on other Ride checks. 3,200 gp.",
+   "page": 24,
+   "db": "Equestrian Belt",
+   "ref": "magic-items/wondrous-belts.md:884-904",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Equestrian%20Belt"
+  },
+  "item:Courageous": {
+   "rating": 3,
+   "note": "Morale bonuses on saves against fear grow; pairs with your banner.",
+   "page": 24,
+   "db": "Courageous",
+   "ref": "magic-items/weapons-a-e.md:1984-2005",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Courageous"
+  },
+  "item:Lance of Jousting": {
+   "rating": 2,
+   "note": "A +1 lance; a hit on a mounted foe forces a Ride check to stay in the saddle. 4,310 gp.",
+   "page": 24,
+   "db": "Lance of Jousting",
+   "ref": "magic-items/weapons-f-o.md:2592-2606",
+   "source": "UE, APG",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Lance%20of%20Jousting"
+  },
+  "item:Collar of the True Companion": {
+   "rating": 2,
+   "note": "+2 Int for an animal: the mount understands a language. 10,000 gp.",
+   "page": 24,
+   "db": "Collar of the True Companion",
+   "ref": "magic-items/wondrous-neck.md:1463-1495",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Collar%20of%20the%20True%20Companion"
+  },
+  "item:War Saddle": {
+   "rating": 2,
+   "note": "The wearer acts as combat trained and the rider gets +5 on Ride. Your mount is combat trained already. 5,000 gp.",
+   "page": 24,
+   "db": "War Saddle",
+   "ref": "magic-items/wondrous-belts.md:1524-1538",
+   "source": "Knights of the Hidden Middle Sea",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=War%20Saddle"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: The Lance Charger",
+   "level": 20,
+   "summary_only": true,
+   "page": 26,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ],
+   "summary": "The classic knight: full plate, a horse, a lance and a shield. A mounted charge with Spirited Charge deals triple lance damage, cavalier's charge adds +4 to hit, and challenge adds your level against the foe you named. From 11th, mighty charge doubles your threat range on the charge, so one hit can end a fight."
+  },
+  {
+   "name": "Build path 2: The Dragon Tactician",
+   "level": 20,
+   "summary_only": true,
+   "page": 27,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ],
+   "summary": "You make the whole party better. Your challenge gives every ally +1 (rising) on melee attacks against your target, aid another gives +3, and tactician hands out your teamwork feats. At 8th, strategy grants +2 AC, +2 attack or a free move to every ally; at 15th, act as one lets the whole party move and attack at +2."
+  },
+  {
+   "name": "Build path 3: The Gendarme",
+   "level": 20,
+   "summary_only": true,
+   "page": 28,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ],
+   "summary": "All charge, no tactics. The Gendarme trades tactician for seven mounted bonus feats (at 1st, 5th and every three levels), so you have the whole mounted line by 5th and Unseat by 11th. At 20th, transfixing charge triples mounted charge damage (quadruple with a lance) and maximizes the weapon's damage on a critical."
+  },
+  {
+   "name": "Build path 4: The Banner Knight",
+   "level": 20,
+   "summary_only": true,
+   "page": 29,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ],
+   "summary": "Your banner leads the army. The Standard Bearer raises the banner at 1st (bonuses grow at 5th and every five levels), gets the mount at 5th, and at 11th waves the banner for temporary hit points and +2 damage for every ally within 60 ft. The order of the star adds your Charisma to one roll of each kind after a prayer, and to attacks from 8th."
+  },
+  {
+   "name": "Build path 5: The Halfling Wolf Rider",
+   "level": 20,
+   "summary_only": true,
+   "page": 30,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ],
+   "summary": "A Small knight on a Medium wolf fits through every door and down every stair, so the charge works where a horse can't go. The wolf trips with its bite and grows to Large at 7th-level advancement; the order of the paw shields it and turns it into a bull rusher at 8th."
+  },
+  {
+   "name": "Build path 6: The Pistoleer",
+   "level": 20,
+   "summary_only": true,
+   "page": 31,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ],
+   "summary": "A cavalier with a gun. The Musketeer gets a gifted pistol and firearm proficiency; the Luring Cavalier adds far challenge, a separate daily ability that adds your level to ranged damage. A firearm targets touch AC in its first range increment, and careful aim stretches that to two. One heavy shot a round with Vital Strike hits hard and almost never misses."
+  },
+  {
+   "name": "Build path 7: The Daring Champion",
+   "level": 20,
+   "summary_only": true,
+   "page": 32,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ],
+   "summary": "A swashbuckling knight with a rapier and no horse. The Daring Champion has Weapon Finesse free, a dodge bonus in light armor, panache with precise strike from 4th and superior feint and targeted strike from 11th. At 20th, its threats confirm automatically. The order of the lion adds AC against your target and Cha to the party's attacks."
+  },
+  {
+   "name": "Build path 8: The Honor Guard",
+   "level": 20,
+   "summary_only": true,
+   "page": 33,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ],
+   "summary": "You keep one ally alive. The Honor Guard names a ward with each challenge and gives it +1 dodge AC; Bodyguard comes free at 3rd, warding charge at 11th lets you charge any foe that attacks the ward, and from 12th your target takes –2 on attacks against anyone but you. The order of the shield turns lethal damage nonlethal and stops foes with Stand Still."
+  },
+  {
+   "name": "Build path 9: The Fell Rider",
+   "level": 20,
+   "summary_only": true,
+   "page": 34,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ],
+   "summary": "A brute on a brute steed, trampling foes and terrifying the rest. The Fell Rider gets Trample free at 3rd, a free demoralize on every foe it tramples or charges from 4th, –2 on fear saves for enemies within 60 ft. from 5th, and terror at 14th. The order of the cockatrice adds Dazzling Display and +2 to hit demoralized foes, and Shatter Defenses makes them flat-footed."
+  },
+  {
+   "name": "Build path 10: The Dismounted Knight",
+   "level": 20,
+   "summary_only": true,
+   "page": 35,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ],
+   "summary": "For a campaign of dungeons and cities, where a horse can't follow. Fight on foot with a greatsword: challenge adds your level to every hit, and the order of the flame chains glorious challenges from foe to foe, adding +2 damage per foe while your AC drops. Keep the mount for travel and outdoor fights."
+  },
+  {
+   "name": "Build path 11: The Field Marshal (Strategist)",
+   "level": 20,
+   "summary_only": true,
+   "page": 36,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ],
+   "summary": "The party's drill sergeant. The Strategist uses tactician more often (twice at 5th, up to five times at 17th), and from 4th drill instructor spends a challenge and 10 minutes to give four allies one of your teamwork feats before the fight. The Order of the Lion adds AC against your target, lion's call gives every ally +1 to hit, and for the king adds your Charisma to the party's attack and damage once a combat. You fight on foot with sword and board as the anchor they flank around."
+  },
+  {
+   "name": "Build path 12: The Beast Knight (Beast Rider)",
+   "level": 20,
+   "summary_only": true,
+   "page": 37,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ],
+   "summary": "A knight on a war beast. The Beast Rider rides an exotic mount at full druid level; from 7th a Medium rider takes an arsinoitherium, Large with a 2d8 gore, powerful charge and trample. The Order of the Beast (ACG) gives the mount +1 to hit your challenge target (rising), turns it into another animal from 8th and into a dragon from 15th, and frightens what you charge."
+  },
+  {
+   "name": "Build path 13: The Monster Pike (Disciple of the Pike)",
+   "level": 20,
+   "summary_only": true,
+   "page": 38,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ],
+   "summary": "A Hidden Order Knight monster hunter on foot. The Disciple of the Pike trades the mount and banner for a dodge bonus against bigger foes, a +4 pike charge with no AC penalty, untrained monster lore and a fighter's weapon training with polearms. The Order of the Seal adds a free trip (or bull rush) that doesn't provoke every time you full attack your challenge target, so a guisarme puts the foe on the ground at reach and your attacks of opportunity hit it as it stands."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "The Lance Charger",
+   "rating": 5,
+   "pitch": "The classic knight: full plate, a horse, a lance and a shield. A mounted charge with Spirited Charge deals triple lance damage, cavalier's charge adds +4 to hit, and challenge adds your level against the foe you named. From 11th, mighty charge doubles your threat range on the charge, so one hit can end a fight.",
+   "online": "1st (Mounted Combat and challenge); strong at 3rd (cavalier's charge), 5th (Spirited Charge) and 11th (mighty charge).",
+   "round": "Round 1: challenge (a swift action) and charge with Ride-By Attack, ending out of reach. Round 2+: wheel around and charge again. If you can't charge, the mount full attacks while you attack once. Save tactician for a round when allies can flank.",
+   "tags": [
+    "mounted",
+    "striker",
+    "default"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (a bonus feat; +1/4 banner bonus as favored class) or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 12, Con 14, Int 10, Wis 10, Cha 14. Increases to Str. Max ranks in Ride."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Sword: +1 attack while mounted on your challenge target, and a mounted feat at 8th."
+    },
+    {
+     "what": "Mount",
+     "text": "Horse, with light Barding at 1st and better barding later."
+    },
+    {
+     "what": "Feats",
+     "text": "Mounted Combat, Power Attack, Ride-By Attack, Spirited Charge, Weapon Focus, Shield Focus, Mounted Shield, Critical Focus, Staggering Critical, Blinding Critical."
+    },
+    {
+     "what": "Teamwork",
+     "text": "Pack Attack, Outflank, Coordinated Charge."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Mounted Combat, Power Attack (human); teamwork: Pack Attack"
+    },
+    {
+     "lvl": 2,
+     "text": "By my honor"
+    },
+    {
+     "lvl": 3,
+     "text": "Ride-By Attack; cavalier's charge"
+    },
+    {
+     "lvl": 5,
+     "text": "Spirited Charge; banner"
+    },
+    {
+     "lvl": 6,
+     "text": "Weapon Focus (lance)"
+    },
+    {
+     "lvl": 7,
+     "text": "Shield Focus"
+    },
+    {
+     "lvl": 8,
+     "text": "Trample (bonus); mounted mastery"
+    },
+    {
+     "lvl": 9,
+     "text": "Mounted Shield; teamwork: Outflank"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; mighty charge"
+    },
+    {
+     "lvl": 12,
+     "text": "Mounted Blade; demanding challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; knight's challenge"
+    },
+    {
+     "lvl": 17,
+     "text": "Blinding Critical; teamwork: Coordinated Charge"
+    },
+    {
+     "lvl": 18,
+     "text": "Mounted Onslaught"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Supreme charge"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 lance, then Valiant",
+     "why": "more damage on your challenge target"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Horseshoes of Speed",
+     "why": "longer charges"
+    },
+    {
+     "item": "Champion's Banner",
+     "why": "challenge as if 4 levels higher"
+    },
+    {
+     "item": "War Lance",
+     "why": "a shield bonus for you and the mount"
+    }
+   ],
+   "weak_points": [
+    "Indoors, in tight dungeons or on stairs, the charge is gone; carry a longsword.",
+    "A weak Will save.",
+    "Your mount is a target; keep its hit points and AC up."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat. Weapon Focus covers the spear group, which holds the lance.",
+   "ask_your_gm": [
+    4,
+    5
+   ],
+   "page": 26,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "name": "The Dragon Tactician",
+   "rating": 5,
+   "pitch": "You make the whole party better. Your challenge gives every ally +1 (rising) on melee attacks against your target, aid another gives +3, and tactician hands out your teamwork feats. At 8th, strategy grants +2 AC, +2 attack or a free move to every ally; at 15th, act as one lets the whole party move and attack at +2.",
+   "online": "1st (challenge and tactician); strong at 8th (strategy) and 9th (greater tactician as a swift action).",
+   "round": "Round 1: challenge, then tactician (a swift action from 9th) so allies share Outflank and Paired Opportunists. Round 2: strategy (a standard action) when the party needs AC or attack. Then attack or aid another the ally who hits hardest.",
+   "tags": [
+    "mounted",
+    "leader",
+    "support"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Elf (+1 ft. mount speed)."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 12, Con 14, Int 10, Wis 8, Cha 16. Increases to Str, then Cha."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Dragon."
+    },
+    {
+     "what": "Mount",
+     "text": "Horse."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Mounted Combat, Combat Reflexes, Practiced Tactician, Ride-By Attack, Spirited Charge, Improved Critical, Seize the Moment, Chain Challenge."
+    },
+    {
+     "what": "Teamwork",
+     "text": "Paired Opportunists, Outflank, Coordinated Charge; Shake It Off as a feat."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Mounted Combat (human); teamwork: Paired Opportunists"
+    },
+    {
+     "lvl": 2,
+     "text": "Aid allies"
+    },
+    {
+     "lvl": 3,
+     "text": "Combat Reflexes"
+    },
+    {
+     "lvl": 5,
+     "text": "Practiced Tactician; banner"
+    },
+    {
+     "lvl": 6,
+     "text": "Ride-By Attack"
+    },
+    {
+     "lvl": 7,
+     "text": "Shake It Off"
+    },
+    {
+     "lvl": 8,
+     "text": "Strategy"
+    },
+    {
+     "lvl": 9,
+     "text": "Spirited Charge; teamwork: Outflank; greater tactician"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (longsword); mighty charge"
+    },
+    {
+     "lvl": 12,
+     "text": "Seize the Moment"
+    },
+    {
+     "lvl": 13,
+     "text": "Chain Challenge"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; act as one"
+    },
+    {
+     "lvl": 17,
+     "text": "Practiced Tactician; teamwork: Coordinated Charge; master tactician"
+    },
+    {
+     "lvl": 18,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Tactical Genius (capstone)"
+    }
+   ],
+   "items": [
+    {
+     "item": "Commander's Banner",
+     "why": "one more tactician, 60 ft. and longer"
+    },
+    {
+     "item": "Horsemaster's Saddle",
+     "why": "the mount shares your teamwork feats"
+    },
+    {
+     "item": "Knight-Captain's Lance",
+     "why": "+2 for allies on your target"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "more Chain Challenges"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Less damage than the lance charger; you win through the party.",
+    "Teamwork feats need allies who stand where they work.",
+    "Strategy works on each ally once per combat."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat. Improved Critical covers a whole weapon group.",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 27,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "name": "The Gendarme",
+   "rating": 5,
+   "pitch": "All charge, no tactics. The Gendarme trades tactician for seven mounted bonus feats (at 1st, 5th and every three levels), so you have the whole mounted line by 5th and Unseat by 11th. At 20th, transfixing charge triples mounted charge damage (quadruple with a lance) and maximizes the weapon's damage on a critical.",
+   "online": "1st (Mounted Combat free); strong at 5th (Spirited Charge free) and 11th (mighty charge and Unseat).",
+   "round": "Round 1: challenge and charge. Round 2+: Ride-By Attack charges, Unseat a mounted foe, Trample anything that falls. Spring Attack from 14th lets you hit and move away when you fight on foot.",
+   "tags": [
+    "mounted",
+    "striker",
+    "archetype"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Half-Orc (+1 hit point for the mount) or Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 13, Con 14, Int 11, Wis 8, Cha 14. Increases to Str. Dex 13 for Dodge and Spring Attack, the last feat on the gendarme list."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Sword (Trample from mounted mastery at 8th)."
+    },
+    {
+     "what": "Archetype",
+     "text": "Gendarme: bonus feats from Improved Bull Rush, Mounted Combat, Power Attack, Ride-By Attack, Spirited Charge, Spring Attack and Unseat, then any combat feat."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Ride-By Attack, Dodge, Mobility, Critical Focus, Weapon Focus, Staggering Critical, Iron Will, Blinding Critical."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Mounted Combat (bonus), Power Attack"
+    },
+    {
+     "lvl": 2,
+     "text": "By my honor"
+    },
+    {
+     "lvl": 3,
+     "text": "Ride-By Attack; cavalier's charge"
+    },
+    {
+     "lvl": 5,
+     "text": "Spirited Charge (bonus), Dodge; banner"
+    },
+    {
+     "lvl": 7,
+     "text": "Mobility"
+    },
+    {
+     "lvl": 8,
+     "text": "Improved Bull Rush (bonus), Trample (bonus); mounted mastery"
+    },
+    {
+     "lvl": 9,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 11,
+     "text": "Unseat (bonus), Weapon Focus (lance); mighty charge"
+    },
+    {
+     "lvl": 12,
+     "text": "Demanding challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 14,
+     "text": "Spring Attack (bonus)"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; knight's challenge"
+    },
+    {
+     "lvl": 17,
+     "text": "Mounted Onslaught (bonus), Blinding Critical"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Lunge (bonus); transfixing charge"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 lance, then Impact",
+     "why": "bigger dice and bull rush for Unseat"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "damage"
+    },
+    {
+     "item": "Horseshoes of Speed",
+     "why": "charge range"
+    },
+    {
+     "item": "Lance of Jousting",
+     "why": "unseat riders"
+    },
+    {
+     "item": "Amulet of Natural Armor",
+     "why": "for the mount"
+    }
+   ],
+   "weak_points": [
+    "No teamwork feats or tactician: you help the party only by killing things.",
+    "Every bonus feat is mounted until the list runs out.",
+    "Indoors you are a fighter with fewer feats."
+   ],
+   "eitr": "Power Attack, Improved Bull Rush and Mobility are removed (Dodge now includes Mobility; Spring Attack needs Dex 13, Dodge and BAB +4). Agree what replaces them on the gendarme list; EitR's sorcerer table (Powerful Maneuvers, Greater Bull Rush, Spring Attack) is a fair guide. Unseat needs Powerful Maneuvers instead of Improved Bull Rush. ASK YOUR GM.",
+   "ask_your_gm": [
+    10,
+    5
+   ],
+   "page": 28,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "name": "The Banner Knight",
+   "rating": 4,
+   "pitch": "Your banner leads the army. The Standard Bearer raises the banner at 1st (bonuses grow at 5th and every five levels), gets the mount at 5th, and at 11th waves the banner for temporary hit points and +2 damage for every ally within 60 ft. The order of the star adds your Charisma to one roll of each kind after a prayer, and to attacks from 8th.",
+   "online": "1st (banner); strong at 8th (for the faith), 11th (banner of solace) and 20th (awesome pennon: allies immune to fear).",
+   "round": "Before the fight: calling (a standard action) for Cha on attack and saves. Round 1: challenge and tactician. From 11th, wave the banner (a full-round action) once a day when the party is hurt. Then fight from the saddle.",
+   "tags": [
+    "leader",
+    "support",
+    "archetype"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (+1/4 banner bonus as favored class)."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 12, Con 14, Int 10, Wis 8, Cha 16. Increases to Str and Cha."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Star: pick a faith your party shares, so for the faith helps them too."
+    },
+    {
+     "what": "Archetype",
+     "text": "Standard Bearer: no cavalier's banner at 5th, no mighty charge or supreme charge."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Mounted Combat, Improved Initiative, Ride-By Attack, Spirited Charge, Shield Focus, Mounted Shield, Practiced Tactician, Critical Focus, Staggering Critical."
+    },
+    {
+     "what": "Teamwork",
+     "text": "Shake It Off, Outflank, Coordinated Charge."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Mounted Combat (human); teamwork: Shake It Off; banner"
+    },
+    {
+     "lvl": 2,
+     "text": "Calling"
+    },
+    {
+     "lvl": 3,
+     "text": "Improved Initiative; cavalier's charge"
+    },
+    {
+     "lvl": 5,
+     "text": "Ride-By Attack; mount"
+    },
+    {
+     "lvl": 6,
+     "text": "Shield Focus"
+    },
+    {
+     "lvl": 7,
+     "text": "Spirited Charge"
+    },
+    {
+     "lvl": 8,
+     "text": "For the faith"
+    },
+    {
+     "lvl": 9,
+     "text": "Mounted Shield; teamwork: Outflank; greater tactician"
+    },
+    {
+     "lvl": 11,
+     "text": "Practiced Tactician; banner of solace"
+    },
+    {
+     "lvl": 12,
+     "text": "Trample; demanding challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 14,
+     "text": "Greater banner"
+    },
+    {
+     "lvl": 15,
+     "text": "Staggering Critical; retribution"
+    },
+    {
+     "lvl": 17,
+     "text": "Iron Will; teamwork: Coordinated Charge"
+    },
+    {
+     "lvl": 18,
+     "text": "Mounted Onslaught"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Awesome pennon"
+    }
+   ],
+   "items": [
+    {
+     "item": "Commander's Banner",
+     "why": "more tactician"
+    },
+    {
+     "item": "Courageous weapon",
+     "why": "bigger fear saves with your banner"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "calling and for the faith"
+    },
+    {
+     "item": "Knight-Captain's Lance",
+     "why": "a pennon that is your banner"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "damage"
+    }
+   ],
+   "weak_points": [
+    "No mount until 5th, and no mighty charge.",
+    "For the faith helps only allies of your faith.",
+    "Your banner must be visible; darkness and walls stop it."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat. Shield Focus also gives +4 AC against ranged weapons.",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 29,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "name": "The Halfling Wolf Rider",
+   "rating": 4,
+   "pitch": "A Small knight on a Medium wolf fits through every door and down every stair, so the charge works where a horse can't go. The wolf trips with its bite and grows to Large at 7th-level advancement; the order of the paw shields it and turns it into a bull rusher at 8th.",
+   "online": "1st (a Medium wolf from day one); strong at 5th (Spirited Charge) and 8th (canine ferocity).",
+   "round": "Round 1: challenge, then charge through the corridor; the wolf bites and trips. Round 2+: if the foe is prone, the wolf gets +4 to hit it. Use danger ward (a standard action) before a fight with a big caster.",
+   "tags": [
+    "mounted",
+    "striker",
+    "small"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Halfling (+1/2 level on attacks of opportunity against your challenge target, as favored class)."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 15 (17 – 2), Dex 14 (12 + 2), Con 14, Int 10, Wis 8, Cha 17 (15 + 2). Increases to Str."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Paw: your mount must be a wolf or a dog."
+    },
+    {
+     "what": "Mount",
+     "text": "Wolf, Medium at 1st and Large at 7th-level advancement; a Wolfdog also works."
+    },
+    {
+     "what": "Feats",
+     "text": "Mounted Combat, Ride-By Attack, Spirited Charge, Power Attack, Toughness, Improved Initiative, Critical Focus, Staggering Critical, Blinding Critical."
+    },
+    {
+     "what": "Teamwork",
+     "text": "Pack Attack, Paired Opportunists, Coordinated Charge."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Mounted Combat; teamwork: Pack Attack"
+    },
+    {
+     "lvl": 2,
+     "text": "Danger ward"
+    },
+    {
+     "lvl": 3,
+     "text": "Ride-By Attack; cavalier's charge"
+    },
+    {
+     "lvl": 5,
+     "text": "Spirited Charge; banner"
+    },
+    {
+     "lvl": 6,
+     "text": "Power Attack"
+    },
+    {
+     "lvl": 7,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 8,
+     "text": "Trample (bonus); canine ferocity"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Initiative; teamwork: Paired Opportunists"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; mighty charge"
+    },
+    {
+     "lvl": 12,
+     "text": "Mounted Blade; demanding challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; giant slayer"
+    },
+    {
+     "lvl": 17,
+     "text": "Blinding Critical; teamwork: Coordinated Charge"
+    },
+    {
+     "lvl": 18,
+     "text": "Mounted Onslaught"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Supreme charge"
+    }
+   ],
+   "items": [
+    {
+     "item": "Small +1 lance",
+     "why": "triple damage with Spirited Charge"
+    },
+    {
+     "item": "Amulet of Natural Armor",
+     "why": "for the wolf"
+    },
+    {
+     "item": "Chain shirt Barding",
+     "why": "Medium barding costs ×2"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "make up for Str 15"
+    },
+    {
+     "item": "Champion's Banner",
+     "why": "challenge damage"
+    }
+   ],
+   "weak_points": [
+    "Lower Str than a Medium knight, so less damage per hit.",
+    "A Medium wolf has fewer hit points than a horse until it grows.",
+    "Your Small lance deals 1d6, not 1d8."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat. Nothing else changes.",
+   "ask_your_gm": [
+    4
+   ],
+   "page": 30,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "name": "The Pistoleer",
+   "rating": 4,
+   "pitch": "A cavalier with a gun. The Musketeer gets a gifted pistol and firearm proficiency; the Luring Cavalier adds far challenge, a separate daily ability that adds your level to ranged damage. A firearm targets touch AC in its first range increment, and careful aim stretches that to two. One heavy shot a round with Vital Strike hits hard and almost never misses.",
+   "online": "1st (pistol and far challenge); strong at 3rd (careful aim), 6th (Vital Strike) and 8th (gifted focus with Improved Critical).",
+   "round": "Round 1: far challenge (a swift action) on the biggest foe and shoot. Round 2+: shoot with Vital Strike (an attack action), then reload (a move action with Rapid Reload). Far challenge gives the target +4 to hit you, so stay behind the front line.",
+   "tags": [
+    "ranged",
+    "striker",
+    "archetype"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 13, Dex 19 (17 + 2), Con 14, Int 11, Wis 8, Cha 14. Increases to Dex."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Star: calling and for the faith add Cha to your shots."
+    },
+    {
+     "what": "Archetypes",
+     "text": "Musketeer (replaces the mount and expert trainer) and Luring Cavalier (replaces cavalier's charge, mighty charge, demanding challenge and supreme charge; far challenge is extra, and your normal challenge stays). They replace nothing in common, so you can take both."
+    },
+    {
+     "what": "Feats",
+     "text": "Point-Blank Shot, Precise Shot, Weapon Focus, Improved Initiative, Vital Strike, Improved Vital Strike, Improved Precise Shot, Greater Vital Strike, Critical Focus."
+    },
+    {
+     "what": "Teamwork",
+     "text": "Lookout, Target of Opportunity, Shake It Off."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Point-Blank Shot, Precise Shot (human); teamwork: Lookout; gifted firearm (pistol)"
+    },
+    {
+     "lvl": 2,
+     "text": "Calling"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (pistol); careful aim"
+    },
+    {
+     "lvl": 4,
+     "text": "Rapid Reload (archetype)"
+    },
+    {
+     "lvl": 5,
+     "text": "Improved Initiative; banner"
+    },
+    {
+     "lvl": 6,
+     "text": "Vital Strike"
+    },
+    {
+     "lvl": 7,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 8,
+     "text": "For the faith; gifted focus"
+    },
+    {
+     "lvl": 9,
+     "text": "Iron Will; teamwork: Target of Opportunity"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Vital Strike"
+    },
+    {
+     "lvl": 12,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 13,
+     "text": "Improved Precise Shot"
+    },
+    {
+     "lvl": 15,
+     "text": "Staggering Critical; retribution"
+    },
+    {
+     "lvl": 17,
+     "text": "Greater Vital Strike; teamwork: Shake It Off"
+    },
+    {
+     "lvl": 18,
+     "text": "Blinding Critical"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 pistol, then Reliable",
+     "why": "fewer misfires"
+    },
+    {
+     "item": "Distance",
+     "why": "longer touch-AC range"
+    },
+    {
+     "item": "Mithral chain shirt",
+     "why": "no heavy armor"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "calling"
+    }
+   ],
+   "weak_points": [
+    "Firearms are rare and expensive in many campaigns; ask your GM. Misfires break the gun.",
+    "No mount and no mighty charge.",
+    "Far challenge gives the target +4 to hit you until it hits you in melee."
+   ],
+   "eitr": "Weapon Focus covers the firearms group. Improved Precise Shot needs Dex 19, Precise Shot and BAB +11 (Table 1-1).",
+   "ask_your_gm": [],
+   "page": 31,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "name": "The Daring Champion",
+   "rating": 4,
+   "pitch": "A swashbuckling knight with a rapier and no horse. The Daring Champion has Weapon Finesse free, a dodge bonus in light armor, panache with precise strike from 4th and superior feint and targeted strike from 11th. At 20th, its threats confirm automatically. The order of the lion adds AC against your target and Cha to the party's attacks.",
+   "online": "3rd (Fencing Grace for Dex to damage); strong at 4th (panache and precise strike) and 8th (for the king).",
+   "round": "Round 1: challenge (+1 dodge AC against the target from the lion). Round 2+: full attack with the rapier; precise strike adds damage while you have panache. Once a combat, for the king (a swift action) adds Cha to every ally's attack and damage.",
+   "tags": [
+    "melee",
+    "finesse",
+    "archetype"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human, Half-Elf or Catfolk."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 12, Dex 18 (16 + 2), Con 14, Int 10, Wis 8, Cha 16. Increases to Dex."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Lion."
+    },
+    {
+     "what": "Archetype",
+     "text": "Daring Champion: light and medium armor and bucklers; no mount or charge features."
+    },
+    {
+     "what": "Feats",
+     "text": "Weapon Focus, Dodge, Fencing Grace, Improved Initiative, Mobility, Combat Reflexes, Improved Critical, Critical Focus, Spring Attack, Staggering Critical."
+    },
+    {
+     "what": "Teamwork",
+     "text": "Paired Opportunists, Outflank, Coordinated Charge."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Finesse (archetype), Weapon Focus (rapier), Dodge (human); teamwork: Paired Opportunists"
+    },
+    {
+     "lvl": 2,
+     "text": "Lion's call"
+    },
+    {
+     "lvl": 3,
+     "text": "Fencing Grace; nimble"
+    },
+    {
+     "lvl": 4,
+     "text": "Panache and deeds"
+    },
+    {
+     "lvl": 5,
+     "text": "Improved Initiative; banner"
+    },
+    {
+     "lvl": 6,
+     "text": "Mobility"
+    },
+    {
+     "lvl": 7,
+     "text": "Combat Reflexes"
+    },
+    {
+     "lvl": 8,
+     "text": "For the king"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (rapier); teamwork: Outflank"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; advanced deeds"
+    },
+    {
+     "lvl": 12,
+     "text": "Spring Attack"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; shield of the liege"
+    },
+    {
+     "lvl": 17,
+     "text": "Blinding Critical; teamwork: Coordinated Charge"
+    },
+    {
+     "lvl": 18,
+     "text": "Lunge"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Champion's weapon mastery"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 rapier, then keen or more enhancement",
+     "why": "a wide threat range"
+    },
+    {
+     "item": "Mithral chain shirt",
+     "why": "keeps nimble"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "panache and for the king"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "No mount and no charge features: you are a duelist, not a knight.",
+    "Light armor: nimble needs light or no armor.",
+    "Fencing Grace is rapier only; another weapon needs another grace feat."
+   ],
+   "eitr": "Weapon Finesse is removed (the rapier is an agile weapon anyone may use Dex with), and Dodge now includes Mobility, so you gain a feat at 6th. Weapon Focus and Improved Critical cover the light blades group.",
+   "ask_your_gm": [],
+   "page": 32,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "name": "The Honor Guard",
+   "rating": 4,
+   "pitch": "You keep one ally alive. The Honor Guard names a ward with each challenge and gives it +1 dodge AC; Bodyguard comes free at 3rd, warding charge at 11th lets you charge any foe that attacks the ward, and from 12th your target takes –2 on attacks against anyone but you. The order of the shield turns lethal damage nonlethal and stops foes with Stand Still.",
+   "online": "3rd (Bodyguard); strong at 8th (stem the tide), 11th (warding charge) and 12th (defensive challenge).",
+   "round": "Round 1: challenge the biggest threat and name the party's caster as ward; stand next to the ward. Round 2+: attack the target, and use attacks of opportunity for Bodyguard. A foe that moves past you stops on a hit.",
+   "tags": [
+    "melee",
+    "defender",
+    "archetype"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Dwarf (+1/2 damage on your challenge target, as favored class) or Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 17, Dex 12, Con 16 (14 + 2), Int 10, Wis 12 (10 + 2), Cha 12 (14 – 2). Increases to Str and Con."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Shield."
+    },
+    {
+     "what": "Archetype",
+     "text": "Honor Guard: no cavalier's charge or mighty charge, so fight on foot with a longsword and a heavy shield."
+    },
+    {
+     "what": "Feats",
+     "text": "Shield Focus, Combat Reflexes, Power Attack, In Harm's Way, Toughness, Iron Will, Improved Shield Bash, Weapon Focus, Lunge, Step Up."
+    },
+    {
+     "what": "Teamwork",
+     "text": "Shield Wall, Paired Opportunists, Coordinated Charge."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Shield Focus; teamwork: Shield Wall; sworn defense"
+    },
+    {
+     "lvl": 2,
+     "text": "Resolute"
+    },
+    {
+     "lvl": 3,
+     "text": "Combat Reflexes; Bodyguard (archetype)"
+    },
+    {
+     "lvl": 5,
+     "text": "Power Attack; banner"
+    },
+    {
+     "lvl": 6,
+     "text": "In Harm's Way"
+    },
+    {
+     "lvl": 7,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 8,
+     "text": "Stand Still (bonus); stem the tide"
+    },
+    {
+     "lvl": 9,
+     "text": "Iron Will; teamwork: Paired Opportunists"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Shield Bash; warding charge"
+    },
+    {
+     "lvl": 12,
+     "text": "Weapon Focus (longsword); defensive challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 15,
+     "text": "Lunge; protect the meek"
+    },
+    {
+     "lvl": 17,
+     "text": "Step Up; teamwork: Coordinated Charge"
+    },
+    {
+     "lvl": 18,
+     "text": "Vital Strike"
+    },
+    {
+     "lvl": 19,
+     "text": "Lightning Reflexes"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 heavy shield, then more",
+     "why": "AC and Shield Wall"
+    },
+    {
+     "item": "Full plate, then Fortification",
+     "why": "resolute works in heavy armor"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Con"
+    }
+   ],
+   "weak_points": [
+    "Low damage for a full-BAB class.",
+    "Your ward must stay next to you for sworn defense.",
+    "Bodyguard spends your attacks of opportunity."
+   ],
+   "eitr": "Shield Focus also gives +4 AC against ranged weapons, and Iron Guard (Shield Focus, BAB +6) gives evasion with a heavy shield. Power Attack is removed, so you gain a feat. Stand Still is removed too, so stem the tide needs a ruling. ASK YOUR GM.",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 33,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "name": "The Fell Rider",
+   "rating": 4,
+   "pitch": "A brute on a brute steed, trampling foes and terrifying the rest. The Fell Rider gets Trample free at 3rd, a free demoralize on every foe it tramples or charges from 4th, –2 on fear saves for enemies within 60 ft. from 5th, and terror at 14th. The order of the cockatrice adds Dazzling Display and +2 to hit demoralized foes, and Shatter Defenses makes them flat-footed.",
+   "online": "3rd (Trample); strong at 4th (dread rider), 9th (Shatter Defenses) and 14th (terror). Weapon Focus comes first so braggart's Dazzling Display has its prerequisite.",
+   "round": "Round 1: challenge and charge or overrun; dread rider demoralizes for free. Round 2+: shaken foes are flat-footed to you and take +2 from braggart. Mounted Onslaught from 12th tramples a line of foes.",
+   "tags": [
+    "mounted",
+    "fear",
+    "archetype"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Half-Orc or Orc. The archetype is written for them; other races are Ask Your GM."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 12, Con 14, Int 10, Wis 10, Cha 14. Increases to Str. Max ranks in Intimidate and Ride."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Cockatrice: you fight for yourself."
+    },
+    {
+     "what": "Archetype",
+     "text": "Fell Rider: no cavalier's charge, expert trainer, banner, mighty charge, greater banner or supreme charge."
+    },
+    {
+     "what": "Mount",
+     "text": "Horse, +2 Str and –2 Dex from brute steed."
+    },
+    {
+     "what": "Feats",
+     "text": "Mounted Combat, Ride-By Attack, Spirited Charge, Power Attack, Weapon Focus, Shatter Defenses, Critical Focus, Mounted Onslaught, Staggering Critical, Improved Overrun."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Focus (lance); teamwork: Pack Attack; brute steed"
+    },
+    {
+     "lvl": 2,
+     "text": "Dazzling Display (bonus); braggart"
+    },
+    {
+     "lvl": 3,
+     "text": "Mounted Combat; Trample (archetype)"
+    },
+    {
+     "lvl": 4,
+     "text": "Dread rider"
+    },
+    {
+     "lvl": 5,
+     "text": "Ride-By Attack; fell presence"
+    },
+    {
+     "lvl": 6,
+     "text": "Power Attack"
+    },
+    {
+     "lvl": 7,
+     "text": "Spirited Charge"
+    },
+    {
+     "lvl": 8,
+     "text": "Steal glory"
+    },
+    {
+     "lvl": 9,
+     "text": "Shatter Defenses; teamwork: Outflank"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; deadly rampage"
+    },
+    {
+     "lvl": 12,
+     "text": "Mounted Onslaught"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 14,
+     "text": "Terror"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; moment of triumph"
+    },
+    {
+     "lvl": 17,
+     "text": "Blinding Critical; teamwork: Coordinated Charge"
+    },
+    {
+     "lvl": 18,
+     "text": "Improved Overrun"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 lance",
+     "why": "charges"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "overrun and damage"
+    },
+    {
+     "item": "Barding for the brute steed",
+     "why": "it takes hits"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "terror DC"
+    },
+    {
+     "item": "Horseshoes of Speed",
+     "why": "reach the next foe"
+    }
+   ],
+   "weak_points": [
+    "No cavalier's charge or mighty charge: your charge is weaker than a lancer's.",
+    "Fear-immune foes (undead, constructs) ignore half your build.",
+    "The cockatrice's edicts are selfish; agree them with the party."
+   ],
+   "eitr": "Power Attack and Improved Overrun are removed (Risky Strike is free; Powerful Maneuvers covers overrun): take Powerful Maneuvers at 18th. Dazzling Display and Shatter Defenses keep their place.",
+   "ask_your_gm": [
+    10,
+    3
+   ],
+   "page": 34,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "name": "The Dismounted Knight",
+   "rating": 4,
+   "pitch": "For a campaign of dungeons and cities, where a horse can't follow. Fight on foot with a greatsword: challenge adds your level to every hit, and the order of the flame chains glorious challenges from foe to foe, adding +2 damage per foe while your AC drops. Keep the mount for travel and outdoor fights.",
+   "online": "1st (Power Attack and challenge); strong at 2nd (foolhardy rush) and 8th (daunting success).",
+   "round": "Round 1: on a good initiative roll, foolhardy rush moves you up before anyone acts; challenge and attack. Round 2+: full attack. When the target drops, issue a glorious challenge to the next foe within 15 ft. and Cleave into it.",
+   "tags": [
+    "melee",
+    "striker",
+    "indoors"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 12, Con 14, Int 10, Wis 10, Cha 14. Increases to Str."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Flame: no challenge bonus, but glorious challenges after each kill."
+    },
+    {
+     "what": "Mount",
+     "text": "Horse for travel; it waits outside."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Furious Focus, Weapon Focus, Improved Initiative, Cleave, Toughness, Improved Critical, Critical Focus, Great Cleave, Staggering Critical, Dazing Assault."
+    },
+    {
+     "what": "Teamwork",
+     "text": "Paired Opportunists, Outflank, Coordinated Charge."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Furious Focus (human); teamwork: Paired Opportunists"
+    },
+    {
+     "lvl": 2,
+     "text": "Foolhardy rush"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (greatsword)"
+    },
+    {
+     "lvl": 5,
+     "text": "Improved Initiative; banner"
+    },
+    {
+     "lvl": 6,
+     "text": "Cleave"
+    },
+    {
+     "lvl": 7,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 8,
+     "text": "Daunting success"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (greatsword); teamwork: Outflank"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 12,
+     "text": "Great Cleave; demanding challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; blaze of glory"
+    },
+    {
+     "lvl": 17,
+     "text": "Blinding Critical; teamwork: Coordinated Charge"
+    },
+    {
+     "lvl": 18,
+     "text": "Dazing Assault"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Perfect Body, Flawless Mind (capstone)"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 greatsword, then Valiant",
+     "why": "challenge damage"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "damage"
+    },
+    {
+     "item": "Full plate",
+     "why": "your AC drops with each glorious challenge"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Amulet of Natural Armor",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "Glorious challenges stack AC penalties fast; stop chaining when you are hurt.",
+    "No mounted charge bonuses on foot.",
+    "Foolhardy rush needs an 11 or more on the initiative die."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free); Furious Focus, Great Cleave and Dazing Assault still name it, so agree that they work with Risky Strike. Cleave needs only Str 13 and BAB +1.",
+   "ask_your_gm": [
+    10
+   ],
+   "page": 35,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "name": "The Field Marshal (Strategist)",
+   "rating": 4,
+   "pitch": "The party's drill sergeant. The Strategist uses tactician more often (twice at 5th, up to five times at 17th), and from 4th drill instructor spends a challenge and 10 minutes to give four allies one of your teamwork feats before the fight. The Order of the Lion adds AC against your target, lion's call gives every ally +1 to hit, and for the king adds your Charisma to the party's attack and damage once a combat. You fight on foot with sword and board as the anchor they flank around.",
+   "online": "1st (tactician and challenge); strong at 4th (drill instructor), 8th (for the king) and 9th (greater tactician as a swift action).",
+   "round": "Before the fight: drill instructor shares Outflank or Coordinated Defense with four allies. Round 1: challenge and lion's call (a standard action) if the fight will be long; otherwise tactician and attack. Once a combat, for the king (a swift action) on the round everyone can hit. Bodyguard turns your spare attacks of opportunity into AC for the ally next to you.",
+   "tags": [
+    "leader",
+    "support",
+    "archetype"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (a bonus feat; +1/4 banner bonus as favored class) or Half-Elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 12, Con 14, Int 10, Wis 8, Cha 16. Increases to Str, then Cha."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Lion: you serve a sovereign, so agree who it is (Ask Your GM on edicts)."
+    },
+    {
+     "what": "Archetype",
+     "text": "Strategist: no expert trainer, greater banner or 18th-level bonus feat."
+    },
+    {
+     "what": "Mount",
+     "text": "Horse for travel and open battlefields; the path works on foot."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Combat Reflexes, Bodyguard, Shield Focus, Weapon Focus, Outflank, In Harm's Way, Improved Critical, Seize the Moment, Practiced Tactician, Critical Focus, Iron Will, Staggering Critical."
+    },
+    {
+     "what": "Teamwork",
+     "text": "Paired Opportunists, Coordinated Defense, Coordinated Charge; Outflank as a feat."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Combat Reflexes (human); teamwork: Paired Opportunists; tactician 1/day"
+    },
+    {
+     "lvl": 2,
+     "text": "Lion's call"
+    },
+    {
+     "lvl": 3,
+     "text": "Bodyguard; cavalier's charge"
+    },
+    {
+     "lvl": 4,
+     "text": "Drill instructor; challenge 2/day"
+    },
+    {
+     "lvl": 5,
+     "text": "Shield Focus; banner; tactician 2/day"
+    },
+    {
+     "lvl": 6,
+     "text": "Weapon Focus (longsword) (bonus)"
+    },
+    {
+     "lvl": 7,
+     "text": "Outflank; challenge 3/day"
+    },
+    {
+     "lvl": 8,
+     "text": "For the king"
+    },
+    {
+     "lvl": 9,
+     "text": "In Harm's Way; teamwork: Coordinated Defense; greater tactician; tactician 3/day"
+    },
+    {
+     "lvl": 10,
+     "text": "Challenge 4/day"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (longsword); mighty charge"
+    },
+    {
+     "lvl": 12,
+     "text": "Seize the Moment (bonus); demanding challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "Practiced Tactician; tactician 4/day"
+    },
+    {
+     "lvl": 14,
+     "text": "Tactical advantage"
+    },
+    {
+     "lvl": 15,
+     "text": "Critical Focus; shield of the liege"
+    },
+    {
+     "lvl": 16,
+     "text": "Challenge 6/day"
+    },
+    {
+     "lvl": 17,
+     "text": "Iron Will; teamwork: Coordinated Charge; master tactician; tactician 5/day"
+    },
+    {
+     "lvl": 18,
+     "text": "Strategic supremacy"
+    },
+    {
+     "lvl": 19,
+     "text": "Staggering Critical; challenge 7/day"
+    },
+    {
+     "lvl": 20,
+     "text": "Supreme charge"
+    }
+   ],
+   "items": [
+    {
+     "item": "Commander's Banner",
+     "why": "one more tactician, wider and longer"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "for the king and lion's call"
+    },
+    {
+     "item": "+1 longsword, heavy shield and full plate",
+     "why": "you stand in front"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Your damage is ordinary; the party must stand where your teamwork feats work.",
+    "Drill instructor costs a challenge, so you have fewer for yourself.",
+    "For the king works once per combat; spend it on the round that matters."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat. Improved Critical and Weapon Focus cover the whole heavy blades group.",
+   "ask_your_gm": [
+    3,
+    10
+   ],
+   "page": 36,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "name": "The Beast Knight (Beast Rider)",
+   "rating": 4,
+   "pitch": "A knight on a war beast. The Beast Rider rides an exotic mount at full druid level; from 7th a Medium rider takes an arsinoitherium, Large with a 2d8 gore, powerful charge and trample. The Order of the Beast (ACG) gives the mount +1 to hit your challenge target (rising), turns it into another animal from 8th and into a dragon from 15th, and frightens what you charge.",
+   "online": "1st (Mounted Combat and challenge on a horse); strong at 7th (the arsinoitherium) and 11th (mighty charge).",
+   "round": "Round 1: challenge and charge with Ride-By Attack; the mount's gore adds powerful charge damage. Round 2+: charge again, or stand and let the mount full attack while you attack once. Trample anything small in the way.",
+   "tags": [
+    "mounted",
+    "striker",
+    "archetype"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc (+1 hit point for the mount as favored class)."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 12, Con 14, Int 10, Wis 10, Cha 14. Increases to Str. Max ranks in Ride."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Beast (ACG): protect nature (its edicts limit when you may kill animals)."
+    },
+    {
+     "what": "Archetype",
+     "text": "Beast Rider: light and medium armor only; no expert trainer. The mount begins with Endurance."
+    },
+    {
+     "what": "Mount",
+     "text": "Horse to 6th, then arsinoitherium or triceratops at 7th, when its 7th-level advancement makes it Large."
+    },
+    {
+     "what": "Feats",
+     "text": "Mounted Combat, Power Attack, Ride-By Attack, Spirited Charge, Weapon Focus, Trample, Shield Focus, Mounted Shield, Mounted Blade, Critical Focus, Iron Will, Staggering Critical, Mounted Onslaught."
+    },
+    {
+     "what": "Teamwork",
+     "text": "Pack Attack, Outflank, Coordinated Charge."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Mounted Combat, Power Attack (human); teamwork: Pack Attack; mount: horse"
+    },
+    {
+     "lvl": 2,
+     "text": "Wild empathy"
+    },
+    {
+     "lvl": 3,
+     "text": "Ride-By Attack; cavalier's charge"
+    },
+    {
+     "lvl": 4,
+     "text": "Challenge 2/day"
+    },
+    {
+     "lvl": 5,
+     "text": "Spirited Charge; banner"
+    },
+    {
+     "lvl": 6,
+     "text": "Weapon Focus (lance) (bonus)"
+    },
+    {
+     "lvl": 7,
+     "text": "Trample; new mount: arsinoitherium"
+    },
+    {
+     "lvl": 8,
+     "text": "Wild mount shape"
+    },
+    {
+     "lvl": 9,
+     "text": "Shield Focus; teamwork: Outflank"
+    },
+    {
+     "lvl": 10,
+     "text": "Challenge 4/day; wild mount shape 2/day"
+    },
+    {
+     "lvl": 11,
+     "text": "Mounted Shield; mighty charge"
+    },
+    {
+     "lvl": 12,
+     "text": "Critical Focus (bonus); demanding challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "Mounted Blade"
+    },
+    {
+     "lvl": 14,
+     "text": "Greater banner; wild mount shape 3/day"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; ferocious charge; dragon form for the mount"
+    },
+    {
+     "lvl": 16,
+     "text": "Challenge 6/day"
+    },
+    {
+     "lvl": 17,
+     "text": "Mounted Onslaught; teamwork: Coordinated Charge"
+    },
+    {
+     "lvl": 18,
+     "text": "Staggering Critical (bonus); wild mount shape 4/day"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Supreme charge"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 lance, then Valiant",
+     "why": "challenge damage"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Amulet of Natural Armor",
+     "why": "for the mount"
+    },
+    {
+     "item": "Barding",
+     "why": "medium or heavy, for the mount"
+    },
+    {
+     "item": "Mithral breastplate",
+     "why": "your best armor without heavy armor"
+    }
+   ],
+   "weak_points": [
+    "A horse until 7th, and the big mount fits through even fewer doors than a horse.",
+    "Medium armor only, so your AC trails the lance charger's.",
+    "The order's edicts make you spare animals and magical beasts you could calm."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat. Weapon Focus covers the spear group, which holds the lance.",
+   "ask_your_gm": [
+    12,
+    4,
+    5,
+    3
+   ],
+   "page": 37,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "name": "The Monster Pike (Disciple of the Pike)",
+   "rating": 3,
+   "pitch": "A Hidden Order Knight monster hunter on foot. The Disciple of the Pike trades the mount and banner for a dodge bonus against bigger foes, a +4 pike charge with no AC penalty, untrained monster lore and a fighter's weapon training with polearms. The Order of the Seal adds a free trip (or bull rush) that doesn't provoke every time you full attack your challenge target, so a guisarme puts the foe on the ground at reach and your attacks of opportunity hit it as it stands.",
+   "online": "1st (challenge and Power Attack); strong at 3rd (pike charge and Improved Trip), 5th (weapon training) and 7th (Greater Trip).",
+   "round": "Round 1: challenge and charge with the guisarme (+4, no AC penalty). Round 2+: full attack the target; the seal's free trip comes first, then Greater Trip's attack of opportunity as it falls and another when it stands. Against something huge, the dodge bonus from bigger they are keeps you standing.",
+   "tags": [
+    "melee",
+    "control",
+    "archetype"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 13, Wis 12, Cha 10. Increases to Str. Int 13 for Combat Expertise."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Seal: you guard a charge (a place, thing or secret)."
+    },
+    {
+     "what": "Archetype",
+     "text": "Disciple of the Pike: no mount, cavalier's charge, expert trainer, banner, greater banner, mighty charge or supreme charge."
+    },
+    {
+     "what": "Weapon",
+     "text": "A guisarme (reach, trip)."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Combat Expertise, Improved Trip, Combat Reflexes, Furious Focus, Greater Trip, Weapon Focus, Felling Smash, Lunge, Critical Focus, Dazing Assault, Staggering Critical, Stand Still, Iron Will."
+    },
+    {
+     "what": "Teamwork",
+     "text": "Paired Opportunists, Outflank, Coordinated Charge."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Combat Expertise (human); teamwork: Paired Opportunists; bigger they are"
+    },
+    {
+     "lvl": 2,
+     "text": "Keeper"
+    },
+    {
+     "lvl": 3,
+     "text": "Improved Trip; pike charge"
+    },
+    {
+     "lvl": 4,
+     "text": "Monster hunter; challenge 2/day"
+    },
+    {
+     "lvl": 5,
+     "text": "Combat Reflexes; weapon training (polearms) +1"
+    },
+    {
+     "lvl": 6,
+     "text": "Furious Focus (bonus); bigger they are +3"
+    },
+    {
+     "lvl": 7,
+     "text": "Greater Trip; challenge 3/day"
+    },
+    {
+     "lvl": 8,
+     "text": "I shall not be moved"
+    },
+    {
+     "lvl": 9,
+     "text": "Weapon Focus (guisarme); teamwork: Outflank; weapon training +2"
+    },
+    {
+     "lvl": 10,
+     "text": "Challenge 4/day"
+    },
+    {
+     "lvl": 11,
+     "text": "Felling Smash; agile charger"
+    },
+    {
+     "lvl": 12,
+     "text": "Lunge (bonus); demanding challenge; bigger they are +4"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; weapon training +3"
+    },
+    {
+     "lvl": 14,
+     "text": "Monster hunter +7"
+    },
+    {
+     "lvl": 15,
+     "text": "Dazing Assault; staggering assault"
+    },
+    {
+     "lvl": 16,
+     "text": "Challenge 6/day"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical; teamwork: Coordinated Charge; weapon training +4"
+    },
+    {
+     "lvl": 18,
+     "text": "Stand Still (bonus)"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Deadly charge"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 guisarme, then Valiant",
+     "why": "challenge damage"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "attack, damage and CMB"
+    },
+    {
+     "item": "Full plate",
+     "why": "heavy armor is still yours"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Amulet of Natural Armor",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "Oozes, swarms, flyers and creatures with many legs or no legs can't be tripped, or resist it.",
+    "No mount and no mighty charge: outdoors you are slower than the other cavaliers.",
+    "A reach weapon can't hit adjacent foes; Lunge and a backup weapon help."
+   ],
+   "eitr": "Power Attack, Combat Expertise and Improved Trip are removed (Risky Strike is free; Deft Maneuvers covers trip and needs Dex 13): take Deft Maneuvers at 1st and keep Int 13 only if you want it. Greater Trip and Felling Smash name removed feats, so agree how they read. Weapon Focus covers the polearms group. ASK YOUR GM.",
+   "ask_your_gm": [
+    8,
+    3,
+    10
+   ],
+   "page": 38,
+   "classes": [
+    [
+     "Cavalier",
+     20
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Hit points",
+   "text": "RAW hit points are rolled. The samples show the average rounded down (RAW) and the Gambit HOUSE RULE value (average rounded up after 1st). Confirm which your table uses.",
+   "entries": [],
+   "page": 44
+  },
+  {
+   "n": 2,
+   "title": "Crafting time and discounts",
+   "text": "The level-12 standard ignores crafting time. In a normal campaign crafting takes 1 day per 1,000 gp of price; agree how much downtime you get and whether crafted items cost half price.",
+   "entries": [],
+   "page": 44
+  },
+  {
+   "n": 3,
+   "title": "Order edicts",
+   "text": "Breaking an edict costs your order's challenge benefit for 24 hours, and what counts as a breach is the GM's call. Changing order takes a full level with no order benefits. Agree what your edicts mean in play before you pick an order.",
+   "entries": [
+    "The Fell Rider",
+    "The Field Marshal (Strategist)",
+    "The Beast Knight (Beast Rider)",
+    "The Monster Pike (Disciple of the Pike)"
+   ],
+   "page": 44
+  },
+  {
+   "n": 4,
+   "title": "Mounts in the campaign",
+   "text": "A Large horse can't follow you through most dungeons, doors and stairs. Ask how much of the campaign is indoors, underground or aboard ship before you build around the mount; a Small cavalier on a Medium mount fits far more places.",
+   "entries": [
+    "The Lance Charger",
+    "The Halfling Wolf Rider",
+    "The Beast Knight (Beast Rider)"
+   ],
+   "page": 44
+  },
+  {
+   "n": 5,
+   "title": "Damage multipliers on a charge",
+   "text": "Spirited Charge doubles damage on a mounted charge (triple with a lance) and supreme charge does the same at 20th. Which bonuses that multiplies (challenge damage, Power Attack), and how two multipliers combine, follow the core rules on multiplying damage; agree them with your GM before you rely on the numbers.",
+   "entries": [
+    "Supreme charge",
+    "Spirited Charge",
+    "The Lance Charger",
+    "The Gendarme",
+    "The Beast Knight (Beast Rider)"
+   ],
+   "page": 44
+  },
+  {
+   "n": 6,
+   "title": "Item slots and spells for a mount",
+   "text": "Which magic item slots a mount can use, and whether spells that target an animal companion also work on it, are GM calls at many tables.",
+   "entries": [
+    "Monstrous Mount",
+    "Mammoth Rider"
+   ],
+   "page": 44
+  },
+  {
+   "n": 7,
+   "title": "Uncommon races",
+   "text": "Races from bestiaries, regional books or campaign guides need your GM's approval at many tables.",
+   "entries": [
+    "Celestial Servant",
+    "Banner of Doom"
+   ],
+   "page": 44
+  },
+  {
+   "n": 8,
+   "title": "Regional and setting-bound options",
+   "text": "Many orders and archetypes come from MathFinder World regional books (Hidden Desert Satrapy, the Hidden Order Knights, the Hidden Maiden Guard, the Hidden Scarred Desert Desert, the Hidden Underworld). They may need a background reason or GM approval.",
+   "entries": [
+    "Order of the Penitent",
+    "Order of the Land",
+    "Order of the Saddle",
+    "Order of Vengeance",
+    "Order of the Asp",
+    "Order of the Staff",
+    "Order of the Monument",
+    "Order of the First Law",
+    "Order of the Ennead Star",
+    "Order of the Eclipse",
+    "Hidden Desert Satrapy Horselord",
+    "Hidden Scarred Desert Drifter",
+    "Herald Squire",
+    "Circuit Judge",
+    "Sister-in-Arms",
+    "Charger",
+    "Hidden Name 164 Outrider",
+    "Vermin Tamer",
+    "First Mother's Fang",
+    "Hidden Golden Legionnaire",
+    "Hidden Order Knight",
+    "Knight of Hidden Watch",
+    "The Monster Pike (Disciple of the Pike)"
+   ],
+   "page": 44
+  },
+  {
+   "n": 9,
+   "title": "Leadership and followers",
+   "text": "Leadership (from The Boss capstone, the daring general's aides-de-camp and the esquire's aide) is banned or limited at many tables.",
+   "entries": [
+    "The Boss",
+    "Esquire",
+    "Daring General",
+    "Leadership"
+   ],
+   "page": 44
+  },
+  {
+   "n": 10,
+   "title": "Feats under The Elephant in the Room",
+   "text": "EitR removes Power Attack, Combat Expertise and Weapon Finesse; feats that name a removed feat need a ruling.",
+   "entries": [
+    "Furious Focus",
+    "Stand Still",
+    "The Dragon Tactician",
+    "The Gendarme",
+    "The Banner Knight",
+    "The Honor Guard",
+    "The Fell Rider",
+    "The Dismounted Knight",
+    "The Field Marshal (Strategist)",
+    "The Monster Pike (Disciple of the Pike)"
+   ],
+   "page": 44
+  },
+  {
+   "n": 11,
+   "title": "Unchained stamina",
+   "text": "Combat Stamina and the stamina tricks are an optional Unchained system. The Gambit uses Unchained (R0004), but confirm that stamina is part of it.",
+   "entries": [
+    "Combat Stamina"
+   ],
+   "page": 44
+  },
+  {
+   "n": 12,
+   "title": "Beast rider mounts at 4th",
+   "text": "The beast rider lists big mounts (tiger, arsinoitherium, triceratops and others) from 4th, but their companion entries stay Medium until 7th-level advancement, and a Medium rider needs a Large or Huge mount. This tome rides a horse until 7th; agree with your GM whether a 4th-level pick is Large at once.",
+   "entries": [
+    "The Beast Knight (Beast Rider)"
+   ],
+   "page": 44
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 42,
+  "depends_page": 42,
+  "depends_on_eitr": {
+   "Unseat": "Rating 3 under The Elephant in the Room: Str 13, Ride 1 rank, Mounted Combat, Powerful Maneuvers and BAB +1 (no Power Attack or Improved Bull Rush).",
+   "Power Attack": "Removed under The Elephant in the Room: Risky Strike gives the same trade to everyone.",
+   "Weapon Focus": "Rating 3 under The Elephant in the Room: Applies to a whole weapon group.",
+   "Improved Critical": "Rating 4 under The Elephant in the Room: Applies to a whole weapon group.",
+   "Furious Focus": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Improved Bull Rush": "Removed under The Elephant in the Room: Powerful Maneuvers (Str 13, BAB +1) covers bull rush, overrun and sunder.",
+   "Cleave": "Rating 3 under The Elephant in the Room: Needs only Str 13 and BAB +1.",
+   "Weapon Finesse": "Removed under The Elephant in the Room: Anyone may use Dex to hit with light (finesse) weapons and agile weapons such as the rapier.",
+   "Deadly Aim": "Removed under The Elephant in the Room: Risky Strike gives the same trade to everyone.",
+   "Shield Focus": "Rating 4 under The Elephant in the Room: Also +4 AC against ranged weapons.",
+   "Stand Still": "Removed under The Elephant in the Room: What stem the tide grants instead needs a ruling. ASK YOUR GM."
+  },
+  "dependent_keys": [
+   "feat:Unseat",
+   "feat:Power Attack",
+   "feat:Weapon Focus",
+   "feat:Improved Critical",
+   "feat:Furious Focus",
+   "feat:Improved Bull Rush",
+   "feat:Cleave",
+   "feat:Weapon Finesse",
+   "feat:Deadly Aim",
+   "feat:Shield Focus",
+   "feat:Stand Still"
+  ],
+  "dependent": [
+   "feat:Unseat",
+   "feat:Power Attack",
+   "feat:Weapon Focus",
+   "feat:Improved Critical",
+   "feat:Furious Focus",
+   "feat:Improved Bull Rush",
+   "feat:Cleave",
+   "feat:Weapon Finesse",
+   "feat:Deadly Aim",
+   "feat:Shield Focus",
+   "feat:Stand Still",
+   "Build path: The Lance Charger",
+   "Build path: The Dragon Tactician",
+   "Build path: The Gendarme",
+   "Build path: The Banner Knight",
+   "Build path: The Halfling Wolf Rider",
+   "Build path: The Pistoleer",
+   "Build path: The Daring Champion",
+   "Build path: The Honor Guard",
+   "Build path: The Fell Rider",
+   "Build path: The Dismounted Knight",
+   "Build path: The Field Marshal (Strategist)",
+   "Build path: The Beast Knight (Beast Rider)",
+   "Build path: The Monster Pike (Disciple of the Pike)"
+  ],
+  "not_dependent": [
+   "Class features and capstones",
+   "Orders",
+   "The mount",
+   "Archetypes",
+   "Races and traits",
+   "Gear"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 42,
+  "depends_page": 42,
+  "depends_on_eitr": {
+   "Unseat": "Rating 3 under The Elephant in the Room: Str 13, Ride 1 rank, Mounted Combat, Powerful Maneuvers and BAB +1 (no Power Attack or Improved Bull Rush).",
+   "Power Attack": "Removed under The Elephant in the Room: Risky Strike gives the same trade to everyone.",
+   "Weapon Focus": "Rating 3 under The Elephant in the Room: Applies to a whole weapon group.",
+   "Improved Critical": "Rating 4 under The Elephant in the Room: Applies to a whole weapon group.",
+   "Furious Focus": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Improved Bull Rush": "Removed under The Elephant in the Room: Powerful Maneuvers (Str 13, BAB +1) covers bull rush, overrun and sunder.",
+   "Cleave": "Rating 3 under The Elephant in the Room: Needs only Str 13 and BAB +1.",
+   "Weapon Finesse": "Removed under The Elephant in the Room: Anyone may use Dex to hit with light (finesse) weapons and agile weapons such as the rapier.",
+   "Deadly Aim": "Removed under The Elephant in the Room: Risky Strike gives the same trade to everyone.",
+   "Shield Focus": "Rating 4 under The Elephant in the Room: Also +4 AC against ranged weapons.",
+   "Stand Still": "Removed under The Elephant in the Room: What stem the tide grants instead needs a ruling. ASK YOUR GM."
+  },
+  "dependent_keys": [
+   "feat:Unseat",
+   "feat:Power Attack",
+   "feat:Weapon Focus",
+   "feat:Improved Critical",
+   "feat:Furious Focus",
+   "feat:Improved Bull Rush",
+   "feat:Cleave",
+   "feat:Weapon Finesse",
+   "feat:Deadly Aim",
+   "feat:Shield Focus",
+   "feat:Stand Still"
+  ],
+  "dependent": [
+   "feat:Unseat",
+   "feat:Power Attack",
+   "feat:Weapon Focus",
+   "feat:Improved Critical",
+   "feat:Furious Focus",
+   "feat:Improved Bull Rush",
+   "feat:Cleave",
+   "feat:Weapon Finesse",
+   "feat:Deadly Aim",
+   "feat:Shield Focus",
+   "feat:Stand Still",
+   "Build path: The Lance Charger",
+   "Build path: The Dragon Tactician",
+   "Build path: The Gendarme",
+   "Build path: The Banner Knight",
+   "Build path: The Halfling Wolf Rider",
+   "Build path: The Pistoleer",
+   "Build path: The Daring Champion",
+   "Build path: The Honor Guard",
+   "Build path: The Fell Rider",
+   "Build path: The Dismounted Knight",
+   "Build path: The Field Marshal (Strategist)",
+   "Build path: The Beast Knight (Beast Rider)",
+   "Build path: The Monster Pike (Disciple of the Pike)"
+  ],
+  "not_dependent": [
+   "Class features and capstones",
+   "Orders",
+   "The mount",
+   "Archetypes",
+   "Races and traits",
+   "Gear"
+  ]
+ },
+ "meta": {
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/cavalier/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "MathFinder 1e Cavalier Guide v1.4.pdf (v1.5 fixes the Replaces entries of four archetypes (Hidden Desert Satrapy Horselord, Hidden Scarred Desert Drifter, Charger, Saurian Champion) and the Saurian Champion's titanic challenge; v1.4 makes the Beast Knight's bonus feats combat feats; v1.3 adds three Build Paths, for thirteen in all: the Field Marshal, the Beast Knight and the Monster Pike; v1.2 used EitR's revised Unseat; v1.1 fixed the Pistoleer and the Fell Rider)"
+ }
+}

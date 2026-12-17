@@ -1,0 +1,340 @@
+{
+ "guide": "MathFinder 1e Divine Scion Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Divine Scion Guide (MF1)",
+ "classes": [
+  "Divine Scion"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Divine Awe": {
+   "rating": 4,
+   "note": "At 8th, a creature of your opposed alignment that fails a save against your spell is also staggered for 1 round.",
+   "page": 2,
+   "db": "Divine Awe (Su)",
+   "ref": "classes/prestige.md:2404-2500",
+   "source": "Hidden Middle Sea Magic",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Divine%20Scion"
+  },
+  "feature:Domain Specialization": {
+   "rating": 4,
+   "note": "At 3rd, choose one of your god's domains: its domain spells heal you 2 hp per spell level, and you gain a spell-like ability (such as divine favor 3/day for Luck or fly 1/day for Air) and a +2 or +4 bonus on one kind of roll.",
+   "page": 2,
+   "db": "Domain Specialization (Su)",
+   "ref": "classes/prestige.md:2404-2500",
+   "source": "Hidden Middle Sea Magic",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Divine%20Scion"
+  },
+  "feature:Divine Wrath": {
+   "rating": 3,
+   "note": "At 4th, +1 damage per die against your opposed alignment.",
+   "page": 2,
+   "db": "Divine Wrath (Su)",
+   "ref": "classes/prestige.md:2404-2500",
+   "source": "Hidden Middle Sea Magic",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Divine%20Scion"
+  },
+  "feature:True Scion": {
+   "rating": 3,
+   "note": "At 10th, double domain healing, +2 damage per die, DR 5, and +1 Wisdom or Charisma.",
+   "page": 2,
+   "db": "True Scion",
+   "ref": "classes/prestige.md:2404-2500",
+   "source": "Hidden Middle Sea Magic",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Divine%20Scion"
+  },
+  "feature:Deific Defense": {
+   "rating": 3,
+   "note": "At 7th, DR 2 bypassed only by your opposed alignment (DR 2/evil, for example).",
+   "page": 2,
+   "db": "Deific Defense (Su)",
+   "ref": "classes/prestige.md:2404-2500",
+   "source": "Hidden Middle Sea Magic",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Divine%20Scion"
+  },
+  "feature:Opposition Alignment": {
+   "rating": 2,
+   "note": "Choose chaotic, evil, good or lawful (not your own): +1 on caster level checks against spell resistance of those creatures.",
+   "page": 2,
+   "db": "Opposition Alignment (Ex)",
+   "ref": "classes/prestige.md:2404-2500",
+   "source": "Hidden Middle Sea Magic",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Divine%20Scion"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "Enters at 6th with all three skills; spells keep coming, domains and channel stall.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Oracle": {
+   "rating": 4,
+   "note": "Enters at 6th; spells known keep coming; revelations and mystery stall.",
+   "page": 2,
+   "db": "Oracle",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Oracle"
+  },
+  "feeder:Inquisitor": {
+   "rating": 3,
+   "note": "Enters at 6th; judgments and bane stall, so less for a front-liner.",
+   "page": 2,
+   "db": "Inquisitor",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Inquisitor"
+  },
+  "feeder:Druid": {
+   "rating": 2,
+   "note": "Enters at 6th if it worships a god; wild shape and the companion stall.",
+   "page": 2,
+   "db": "Druid",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Chosen of the faith",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Divine Scion",
+     10
+    ]
+   ],
+   "summary": "A human good cleric 5 who enters at 6th, keeps every caster level, and staggers evil foes with every failed save."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Chosen of the faith",
+   "rating": 3,
+   "pitch": "A human good cleric 5 who enters at 6th, keeps every caster level, and staggers evil foes with every failed save.",
+   "online": "Online at 6th (opposition alignment); domain specialization at 8th; divine wrath at 9th; DR at 12th; divine awe at 13th; true scion at 15th.",
+   "round": "Cast your best save-or-suffer spell at evil foes: failed saves also stagger them, and damage spells deal +1 per die.",
+   "tags": [
+    "casting",
+    "anti-evil"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 13, Dex 14, Con 14, Int 12, Wis 18 (16 + 2), Cha 10."
+    },
+    {
+     "what": "Classes",
+     "text": "Cleric 5, Divine Scion 10, cleric 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Matching your god; evil as the opposed alignment; Luck as the specialized domain."
+    }
+   ],
+   "multiclass": "Cleric to 5, all ten scion levels, then cleric.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Cleric 1: Iron Will, Improved Initiative (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Cleric 3: Weapon Focus (your god's favored weapon)."
+    },
+    {
+     "lvl": 5,
+     "text": "Cleric 5: Extend Spell. 5 ranks each in Knowledge (planes), Knowledge (religion) and Spellcraft."
+    },
+    {
+     "lvl": 6,
+     "text": "Divine Scion 1: opposition alignment (evil)."
+    },
+    {
+     "lvl": 7,
+     "text": "Divine Scion 2: Quicken Spell."
+    },
+    {
+     "lvl": 8,
+     "text": "Divine Scion 3: domain specialization (Luck: divine favor 3/day, +2 Reflex)."
+    },
+    {
+     "lvl": 9,
+     "text": "Divine Scion 4: Spell Penetration. Divine wrath."
+    },
+    {
+     "lvl": 11,
+     "text": "Divine Scion 6: Persistent Spell."
+    },
+    {
+     "lvl": 12,
+     "text": "Divine Scion 7: deific defense (DR 2/evil)."
+    },
+    {
+     "lvl": 13,
+     "text": "Divine Scion 8: Greater Spell Penetration. Divine awe."
+    },
+    {
+     "lvl": 15,
+     "text": "Divine Scion 10: Toughness. True scion: +1 Wisdom."
+    },
+    {
+     "lvl": 17,
+     "text": "Cleric 7: Heighten Spell."
+    },
+    {
+     "lvl": 19,
+     "text": "Cleric 9: Maximize Spell."
+    },
+    {
+     "lvl": 20,
+     "text": "Cleric 10: caster level 20; 9th-level divine spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of inspired wisdom",
+     "why": "Spells and DCs."
+    },
+    {
+     "item": "Metamagic rod of extend",
+     "why": "Longer buffs without higher slots."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Channel energy and domain powers stay at 5th-level strength until 16th.",
+    "Most features only work against evil foes.",
+    "Weapon Focus is a wasted feat for a caster."
+   ],
+   "eitr": "Under EitR, Weapon Focus covers your god's weapon's whole group; nothing else changes.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Divine Scion",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "An alignment identical to your god's",
+   "text": "Entry needs your alignment to match your god's exactly. Agree on your god's alignment and domains from your campaign's sources, since this guide does not list them.",
+   "entries": [
+    "Chosen of the faith"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Specializing in a domain you lack",
+   "text": "Domain specialization can take any domain your god grants, even one you do not have. Agree which domain spells count as \"domain spells\" for its healing if you lack that domain.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Chosen of the faith"
+  ],
+  "not_dependent": [
+   "Class features",
+   "The skill and spell requirements"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Chosen of the faith"
+  ],
+  "not_dependent": [
+   "Class features",
+   "The skill and spell requirements"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Cleric 5": 6,
+    "Oracle 5": 6,
+    "Inquisitor 5": 6,
+    "Druid 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_divine_scion/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

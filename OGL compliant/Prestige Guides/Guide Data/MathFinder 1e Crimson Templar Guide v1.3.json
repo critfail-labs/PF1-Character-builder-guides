@@ -1,0 +1,392 @@
+{
+ "guide": "MathFinder 1e Crimson Templar Guide v1.3.pdf",
+ "version": "1.3",
+ "title": "Crimson Templar Guide (MF1)",
+ "classes": [
+  "Crimson Templar"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Fiendish Studies": {
+   "rating": 4,
+   "note": "A move action (swift from 2nd) on an evil outsider: +2 on attack, damage, many skills and your class DCs against it, +4 at 5th and +6 at 10th, on more targets at 5th and 10th. Stacks with studied target and favored enemy.",
+   "page": 2,
+   "db": "Fiendish Studies (Ex)",
+   "ref": "classes/prestige.md:1568-1635",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Crimson%20Templar"
+  },
+  "feature:Sneak Attack": {
+   "rating": 4,
+   "note": "+1d6 at 2nd, +2d6 at 5th, +3d6 at 8th; stacks with other sneak attack. A sneak attack on an evil outsider lets you study it as an immediate action.",
+   "page": 2,
+   "db": "Sneak Attack (Ex)",
+   "ref": "classes/prestige.md:1568-1635",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Crimson%20Templar"
+  },
+  "feature:Heavenly Fire": {
+   "rating": 4,
+   "note": "At 4th, a sneak attack on a studied foe forces a Fortitude save (DC 10 + class level + Cha) or 1d6 per class level more damage, half of it divine.",
+   "page": 2,
+   "db": "Heavenly Fire (Su)",
+   "ref": "classes/prestige.md:1568-1635",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Crimson%20Templar"
+  },
+  "feature:Shield of Wings": {
+   "rating": 4,
+   "note": "Fire resistance 5, rising to immunity at 9th; as a swift action, burning wings give a 40 ft fly speed for your class level in minutes, but no fire protection while you use them and for as long afterward.",
+   "page": 2,
+   "db": "Shield of Wings (Su)",
+   "ref": "classes/prestige.md:1568-1635",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Crimson%20Templar"
+  },
+  "feature:Bonus Feat": {
+   "rating": 3,
+   "note": "A bonus combat feat at 3rd, 6th and 9th; you must meet prerequisites.",
+   "page": 2,
+   "db": "Bonus Feat",
+   "ref": "classes/prestige.md:1568-1635",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Crimson%20Templar"
+  },
+  "feature:Immolate": {
+   "rating": 3,
+   "note": "At 7th, an evil creature you drop below 0 hp with a sneak attack or coup de grace must save or be disintegrated; no save if heavenly fire dropped it.",
+   "page": 2,
+   "db": "Immolate (Su)",
+   "ref": "classes/prestige.md:1568-1635",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Crimson%20Templar"
+  },
+  "feature:Obedience": {
+   "rating": 3,
+   "note": "Deific Obedience free at 1st, or a combat feat if you already have it.",
+   "page": 2,
+   "db": "Obedience",
+   "ref": "classes/prestige.md:1568-1635",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Crimson%20Templar"
+  },
+  "feature:Divine Boon": {
+   "rating": 2,
+   "note": "The god's obedience boons at 4th, 7th and 10th, earlier than the feat alone gives them. Their text is outside the reference files (unverified).",
+   "page": 2,
+   "db": "Divine Boon",
+   "ref": "classes/prestige.md:1568-1635",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Crimson%20Templar"
+  },
+  "feature:Ruthlessness": {
+   "rating": 2,
+   "note": "At 2nd, a coup de grace with a bastard sword as a standard action.",
+   "page": 2,
+   "db": "Ruthlessness (Ex)",
+   "ref": "classes/prestige.md:1568-1635",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Crimson%20Templar"
+  },
+  "feeder:Fighter": {
+   "rating": 4,
+   "note": "Enters at 7th with all three feats from bonus feats; weapon training waits.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Paladin": {
+   "rating": 4,
+   "note": "Enters at 8th; smite evil and fiendish studies stack on fiends, but paladin spells and auras stall.",
+   "page": 2,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  },
+  "feeder:Slayer": {
+   "rating": 3,
+   "note": "Enters at 8th (Vital Strike at 7th); studied target and sneak attack stack with the templar's.",
+   "page": 2,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  },
+  "feeder:Warpriest": {
+   "rating": 2,
+   "note": "Enters at 10th; spells and blessings stall for ten levels.",
+   "page": 2,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Hellbane blade",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Crimson Templar",
+     10
+    ]
+   ],
+   "summary": "A human bastard-sword fighter 6 who enters at 7th, hunts devils with studies and heavenly fire, and finishes as a fighter."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Hellbane blade",
+   "rating": 3,
+   "pitch": "A human bastard-sword fighter 6 who enters at 7th, hunts devils with studies and heavenly fire, and finishes as a fighter.",
+   "online": "Online at 7th (fiendish studies, wings); sneak attack at 8th; heavenly fire at 10th; immolate at 13th; fire immunity at 15th.",
+   "round": "Study the fiend as a swift action, flank with an ally, and Vital Strike or full attack for sneak attack and heavenly fire. Wield the bastard sword two-handed: Furious Focus works only then.",
+   "tags": [
+    "melee",
+    "outsider-hunter"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 14, Int 10, Wis 12, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Fighter 6, Crimson Templar 10, fighter 4."
+    },
+    {
+     "what": "Alignment",
+     "text": "Lawful good; Knowledge (religion) 3 ranks by 7th for Deific Obedience."
+    }
+   ],
+   "multiclass": "Fighter to 6, all ten templar levels, then fighter.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Fighter 1: Power Attack, Exotic Weapon Proficiency (bastard sword) (human); Weapon Focus (bastard sword) (bonus)."
+    },
+    {
+     "lvl": 2,
+     "text": "Fighter 2: Furious Focus (bonus)."
+    },
+    {
+     "lvl": 3,
+     "text": "Fighter 3: Iron Will."
+    },
+    {
+     "lvl": 4,
+     "text": "Fighter 4: Weapon Specialization (bastard sword) (bonus)."
+    },
+    {
+     "lvl": 5,
+     "text": "Fighter 5: Toughness."
+    },
+    {
+     "lvl": 6,
+     "text": "Fighter 6: Vital Strike (bonus). BAB +6."
+    },
+    {
+     "lvl": 7,
+     "text": "Crimson Templar 1: Improved Initiative; Deific Obedience (bonus). Fiendish studies, shield of wings."
+    },
+    {
+     "lvl": 8,
+     "text": "Crimson Templar 2: sneak attack +1d6, ruthlessness."
+    },
+    {
+     "lvl": 9,
+     "text": "Crimson Templar 3: Lightning Reflexes; Cleave (bonus)."
+    },
+    {
+     "lvl": 10,
+     "text": "Crimson Templar 4: heavenly fire, first boon."
+    },
+    {
+     "lvl": 11,
+     "text": "Crimson Templar 5: Great Fortitude. Studies +4."
+    },
+    {
+     "lvl": 12,
+     "text": "Crimson Templar 6: Improved Vital Strike (bonus)."
+    },
+    {
+     "lvl": 13,
+     "text": "Crimson Templar 7: Improved Critical (bastard sword). Immolate."
+    },
+    {
+     "lvl": 15,
+     "text": "Crimson Templar 9: Critical Focus; Great Cleave (bonus). Fire immunity."
+    },
+    {
+     "lvl": 17,
+     "text": "Fighter 7: Staggering Critical."
+    },
+    {
+     "lvl": 18,
+     "text": "Fighter 8: Greater Weapon Focus (bastard sword) (bonus)."
+    },
+    {
+     "lvl": 19,
+     "text": "Fighter 9: Greater Vital Strike."
+    },
+    {
+     "lvl": 20,
+     "text": "Fighter 10: Bleeding Critical (bonus)."
+    }
+   ],
+   "items": [
+    {
+     "item": "Holy bastard sword",
+     "why": "Extra damage against evil outsiders and good-aligned to bypass their DR."
+    },
+    {
+     "item": "Belt of giant strength",
+     "why": "Attack and damage."
+    },
+    {
+     "item": "Headband of alluring charisma",
+     "why": "Heavenly fire and immolate DCs."
+    }
+   ],
+   "weak_points": [
+    "Most features only work against evil outsiders.",
+    "Sneak attack needs flanking or an unaware foe.",
+    "Weapon training and fighter bonus feats wait ten levels."
+   ],
+   "eitr": "Under EitR, Exotic Weapon Proficiency and Power Attack are removed, so the 1st-level picks change to Weapon Proficiency (heavy blades) and a free Risky Strike; Furious Focus needs a ruling, and Cleave no longer needs Power Attack (ASK YOUR GM #3).",
+   "ask_your_gm": [
+    1,
+    3
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Fighter",
+     10
+    ],
+    [
+     "Crimson Templar",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "How many evil outsiders?",
+   "text": "Fiendish studies, heavenly fire and much of the class only work on evil outsiders. Agree with your GM how often the campaign will face them.",
+   "entries": [
+    "Hellbane blade"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "The god's boons",
+   "text": "Divine boon gives the obedience boons early, but their text is in Chronicle of the Righteous, not the reference files. Read them with your GM.",
+   "entries": [],
+   "page": 4
+  },
+  {
+   "n": 3,
+   "title": "Entry under EitR",
+   "text": "With EitR on, agree that Weapon Proficiency (heavy blades) meets Exotic Weapon Proficiency (bastard sword), and that Risky Strike meets Power Attack.",
+   "entries": [
+    "Hellbane blade"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Hellbane blade"
+  ],
+  "not_dependent": [
+   "Class features",
+   "The base attack bonus requirement"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Hellbane blade"
+  ],
+  "not_dependent": [
+   "Class features",
+   "The base attack bonus requirement"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 7,
+   "qualifies_at": 6,
+   "levels": 10,
+   "routes": {
+    "Fighter 6": 7,
+    "Paladin 7": 8,
+    "Warpriest 9": 10
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_crimson_templar/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.2 (rules review: warpriest row no longer calls its 6th-level casting full casting); 1.1 (second rules pass: Furious Focus needs the bastard sword in both hands)"
+ }
+}

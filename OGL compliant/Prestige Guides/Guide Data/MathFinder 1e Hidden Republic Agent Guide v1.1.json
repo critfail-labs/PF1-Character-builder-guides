@@ -1,0 +1,374 @@
+{
+ "guide": "MathFinder 1e Hidden Republic Agent Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Hidden Republic Agent Guide (MF1)",
+ "classes": [
+  "Hidden Republic Agent"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 3,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Enemy of Slavers": {
+   "rating": 4,
+   "note": "+2 (+4 at 5th, +6 at 9th) on weapon attacks and damage and on Bluff, Knowledge, Perception, Sense Motive and Survival against slavers and slave owners; a favored enemy bonus that does not stack with others.",
+   "page": 2,
+   "db": "Enemy of Slavers (Ex)",
+   "ref": "classes/prestige.md:8436-8501",
+   "source": "Adventurer's Guide, Hidden Republic, Spirit of Liberty",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Republic%20Agent"
+  },
+  "feature:Heroic Speech": {
+   "rating": 4,
+   "note": "At 3rd, inspire courage as a bard of your class level, stacking with bard levels, for level + Cha rounds a day.",
+   "page": 2,
+   "db": "Heroic Speech (Su)",
+   "ref": "classes/prestige.md:8436-8501",
+   "source": "Adventurer's Guide, Hidden Republic, Spirit of Liberty",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Republic%20Agent"
+  },
+  "feature:Heart of Freedom": {
+   "rating": 3,
+   "note": "+4 morale bonus on saves against charm, compulsion and possession.",
+   "page": 2,
+   "db": "Heart of Freedom (Ex)",
+   "ref": "classes/prestige.md:8436-8501",
+   "source": "Adventurer's Guide, Hidden Republic, Spirit of Liberty",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Republic%20Agent"
+  },
+  "feature:Luck of the Eagle": {
+   "rating": 3,
+   "note": "At 2nd, reroll a d20 before the result is known, once a day (twice at 6th, three times at 10th).",
+   "page": 2,
+   "db": "Luck of the Eagle (Ex)",
+   "ref": "classes/prestige.md:8436-8501",
+   "source": "Adventurer's Guide, Hidden Republic, Spirit of Liberty",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Republic%20Agent"
+  },
+  "feature:Superior Aid": {
+   "rating": 3,
+   "note": "At 4th, aid another gives +4 instead of +2.",
+   "page": 2,
+   "db": "Superior Aid (Ex)",
+   "ref": "classes/prestige.md:8436-8501",
+   "source": "Adventurer's Guide, Hidden Republic, Spirit of Liberty",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Republic%20Agent"
+  },
+  "feature:Hidden Unicorn Lord's Fury": {
+   "rating": 3,
+   "note": "Once a day, a 30-ft. fear aura (CL 10th, Will DC 15 + Cha) that also lets allies resave against charm, compulsion and possession.",
+   "page": 2,
+   "db": "Hidden Unicorn Lord’s Fury (Su)",
+   "ref": "classes/prestige.md:8436-8501",
+   "source": "Adventurer's Guide, Hidden Republic, Spirit of Liberty",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Republic%20Agent"
+  },
+  "feature:Comrade's Bond": {
+   "rating": 2,
+   "note": "At 4th, allies within 30 ft. gain half your slaver bonus for Cha rounds; move action once a day, swift twice a day at 7th, free three times at 10th.",
+   "page": 2,
+   "db": "Comrade’s Bond (Ex)",
+   "ref": "classes/prestige.md:8436-8501",
+   "source": "Adventurer's Guide, Hidden Republic, Spirit of Liberty",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Republic%20Agent"
+  },
+  "feature:Natural Traps": {
+   "rating": 2,
+   "note": "At 3rd, Learn Ranger Trap as a bonus feat (no Survival needed); a second trap at 6th, a third at 9th.",
+   "page": 2,
+   "db": "Natural Traps (Ex)",
+   "ref": "classes/prestige.md:8436-8501",
+   "source": "Adventurer's Guide, Hidden Republic, Spirit of Liberty",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Republic%20Agent"
+  },
+  "feature:Hidden Unicorn Lord's Blessing": {
+   "rating": 2,
+   "note": "At 5th, constant feather fall, +4 Perception and +10 on jumps.",
+   "page": 2,
+   "db": "Hidden Unicorn Lord’s Blessing (Su)",
+   "ref": "classes/prestige.md:8436-8501",
+   "source": "Adventurer's Guide, Hidden Republic, Spirit of Liberty",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Republic%20Agent"
+  },
+  "feature:Subtle Manipulator": {
+   "rating": 1,
+   "note": "At 5th, study a foe for a round and win a Sense Motive check for +5 on Diplomacy with it for days.",
+   "page": 2,
+   "db": "Subtle Manipulator (Ex)",
+   "ref": "classes/prestige.md:8436-8501",
+   "source": "Adventurer's Guide, Hidden Republic, Spirit of Liberty",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Republic%20Agent"
+  },
+  "feature:Chainbreaker": {
+   "rating": 1,
+   "note": "At 6th, ignore 10 hardness on chains and bindings; +10 to escape manacles or ropes.",
+   "page": 2,
+   "db": "Chainbreaker (Ex)",
+   "ref": "classes/prestige.md:8436-8501",
+   "source": "Adventurer's Guide, Hidden Republic, Spirit of Liberty",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Republic%20Agent"
+  },
+  "feature:Sailor and Survivalist": {
+   "rating": 1,
+   "note": "Add your class level to Profession (sailor) and to Survival to navigate.",
+   "page": 2,
+   "db": "Sailor and Survivalist (Ex)",
+   "ref": "classes/prestige.md:8436-8501",
+   "source": "Adventurer's Guide, Hidden Republic, Spirit of Liberty",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Republic%20Agent"
+  },
+  "feeder:Bard": {
+   "rating": 3,
+   "note": "Gains d10 and full BAB, and heroic speech keeps inspire courage rising; spellcasting stops.",
+   "page": 3,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Paladin": {
+   "rating": 3,
+   "note": "Skills fit and Will saves are high; smite, spells and mercies stall.",
+   "page": 3,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  },
+  "feeder:Cavalier": {
+   "rating": 2,
+   "note": "Skills fit; challenge and order abilities stall.",
+   "page": 3,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Voice of liberty",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Bard",
+     10
+    ],
+    [
+     "Hidden Republic Agent",
+     10
+    ]
+   ],
+   "summary": "A human bard 5 with a two-handed longsword (no shield) who enters at 6th, takes all ten steel falcon levels for full BAB and stacking inspire courage, and finishes as a bard."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Voice of liberty",
+   "rating": 3,
+   "pitch": "A human bard 5 with a two-handed longsword (no shield) who enters at 6th, takes all ten steel falcon levels for full BAB and stacking inspire courage, and finishes as a bard.",
+   "online": "Online at 6th (enemy of slavers); luck of the eagle at 7th; heroic speech and traps at 8th; superior aid at 9th; blessing at 10th; fear aura at 13th.",
+   "round": "Start inspire courage, Power Attack with the longsword in two hands (Furious Focus), and spend luck of the eagle on a missed key roll; share your slaver bonus with comrade's bond against slavers.",
+   "tags": [
+    "melee",
+    "buff"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 17 (15 + 2), Dex 14, Con 14, Int 10, Wis 13, Cha 14."
+    },
+    {
+     "what": "Classes",
+     "text": "Bard 5, Hidden Republic Agent 10, bard 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any good."
+    }
+   ],
+   "multiclass": "Bard to 5, all ten steel falcon levels, then bard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Bard 1: Iron Will, Toughness (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Bard 3: Power Attack."
+    },
+    {
+     "lvl": 5,
+     "text": "Bard 5: Weapon Focus (longsword). 5 ranks in Diplomacy and Sense Motive, 2 in Knowledge (history) and Knowledge (local)."
+    },
+    {
+     "lvl": 6,
+     "text": "Hidden Republic Agent 1: enemy of slavers, heart of freedom."
+    },
+    {
+     "lvl": 7,
+     "text": "Hidden Republic Agent 2: Furious Focus. Luck of the eagle."
+    },
+    {
+     "lvl": 8,
+     "text": "Hidden Republic Agent 3: Learn Ranger Trap (bonus) from steel falcon. Heroic speech."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Republic Agent 4: Improved Initiative. Comrade's bond, superior aid."
+    },
+    {
+     "lvl": 10,
+     "text": "Hidden Republic Agent 5: Hidden Unicorn Lord's blessing, subtle manipulator."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Republic Agent 6: Vital Strike. Chainbreaker."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Republic Agent 8: Improved Critical (longsword). Hidden Unicorn Lord's fury."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Republic Agent 10: Improved Vital Strike."
+    },
+    {
+     "lvl": 17,
+     "text": "Bard 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 19,
+     "text": "Bard 9: Greater Vital Strike."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 longsword",
+     "why": "Your main weapon, wielded in two hands."
+    },
+    {
+     "item": "Belt of giant strength",
+     "why": "Attack and damage."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "No spellcasting for ten levels.",
+    "The best features only work against slavers.",
+    "Needs an invitation from a senior Hidden Eagle Order knight."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike is a free option), so the 3rd and 7th-level picks change; Weapon Focus and Improved Critical cover the heavy blades group.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Bard",
+     10
+    ],
+    [
+     "Hidden Republic Agent",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Hidden Unicorn Lord's fury: 7th or 8th level",
+   "text": "The class table lists Hidden Unicorn Lord's fury at 8th; the feature text says 7th. Agree which applies; this guide uses the table (8th).",
+   "entries": [
+    "Voice of liberty"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Voice of liberty"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Voice of liberty"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Bard 5": 6,
+    "Paladin 5": 6,
+    "Cavalier 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_steel_falcon/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (rules review: Furious Focus needs a two-handed weapon, so the longsword is wielded in two hands)"
+ }
+}

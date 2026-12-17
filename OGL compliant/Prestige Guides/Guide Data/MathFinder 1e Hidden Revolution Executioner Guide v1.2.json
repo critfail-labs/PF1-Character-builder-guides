@@ -1,0 +1,398 @@
+{
+ "guide": "MathFinder 1e Hidden Revolution Executioner Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Hidden Revolution Executioner Guide (MF1)",
+ "classes": [
+  "Hidden Revolution Executioner"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Harsh Judgment": {
+   "rating": 4,
+   "note": "At 2nd, the inquisitor's judgment (destruction, piercing, purity or smiting only), 1/day (2 at 6th, 3 at 10th); class levels stack with inquisitor levels for the bonuses.",
+   "page": 2,
+   "db": "Harsh Judgment (Su)",
+   "ref": "classes/prestige.md:3420-3493",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Revolution%20Executioner"
+  },
+  "feature:Second Judgment": {
+   "rating": 4,
+   "note": "At 4th, each judgment or harsh judgment use gives two judgments, and you can swap one as a swift action.",
+   "page": 2,
+   "db": "Second Judgment (Su)",
+   "ref": "classes/prestige.md:3420-3493",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Revolution%20Executioner"
+  },
+  "feature:Bane": {
+   "rating": 3,
+   "note": "At 3rd, the inquisitor's bane for class level rounds a day: +2 and +2d6 against a chosen creature type.",
+   "page": 2,
+   "db": "Bane (Su)",
+   "ref": "classes/prestige.md:3420-3493",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Revolution%20Executioner"
+  },
+  "feature:Improved Bane": {
+   "rating": 3,
+   "note": "At 5th, bane damage rises to 3d6.",
+   "page": 2,
+   "db": "Improved Bane (Su)",
+   "ref": "classes/prestige.md:3420-3493",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Revolution%20Executioner"
+  },
+  "feature:Greater Bane": {
+   "rating": 3,
+   "note": "At 9th, bane damage rises to 4d6.",
+   "page": 2,
+   "db": "Greater Bane (Su)",
+   "ref": "classes/prestige.md:3420-3493",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Revolution%20Executioner"
+  },
+  "feature:Slaying Judgment": {
+   "rating": 3,
+   "note": "At 8th, once a day during judgment, a hit forces a Fortitude save as a slaying arrow (DC 10 + class level + Wis).",
+   "page": 2,
+   "db": "Slaying Judgment (Su)",
+   "ref": "classes/prestige.md:3420-3493",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Revolution%20Executioner"
+  },
+  "feature:Sneak Attack": {
+   "rating": 2,
+   "note": "+1d6 at 1st, +2d6 at 5th, +3d6 at 9th; stacks with other sneak attack.",
+   "page": 2,
+   "db": "Sneak Attack (Ex)",
+   "ref": "classes/prestige.md:3420-3493",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Revolution%20Executioner"
+  },
+  "feature:Execution Feats": {
+   "rating": 2,
+   "note": "At 4th, 6th, 8th and 10th, a bonus feat without prerequisites: Enforcer, Gang Up, Sidestep or Vital Strike; from 8th, Dastardly Finish or Deadly Finish too.",
+   "page": 2,
+   "db": "Execution Feats (Ex)",
+   "ref": "classes/prestige.md:3420-3493",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Revolution%20Executioner"
+  },
+  "feature:Stern Gaze": {
+   "rating": 2,
+   "note": "At 2nd, + half class level on Intimidate and Sense Motive; stacks with inquisitor stern gaze.",
+   "page": 2,
+   "db": "Stern Gaze (Ex)",
+   "ref": "classes/prestige.md:3420-3493",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Revolution%20Executioner"
+  },
+  "feature:Grim Investigator": {
+   "rating": 2,
+   "note": "At 4th, use Intimidate to gather information, and reroll a Sense Motive check against Bluff.",
+   "page": 2,
+   "db": "Grim Investigator (Ex)",
+   "ref": "classes/prestige.md:3420-3493",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Revolution%20Executioner"
+  },
+  "feature:True Death": {
+   "rating": 2,
+   "note": "At 10th, raising a creature you killed needs a DC 25 caster level check.",
+   "page": 2,
+   "db": "True Death (Su)",
+   "ref": "classes/prestige.md:3420-3493",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Revolution%20Executioner"
+  },
+  "feature:Sinister Bane": {
+   "rating": 1,
+   "note": "At 7th, a bane melee weapon also gains menacing.",
+   "page": 2,
+   "db": "Sinister Bane (Su)",
+   "ref": "classes/prestige.md:3420-3493",
+   "source": "Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Revolution%20Executioner"
+  },
+  "feeder:Inquisitor": {
+   "rating": 4,
+   "note": "Every skill is a class skill; judgments and stern gaze stack; second judgment comes at 9th, one level after a straight inquisitor.",
+   "page": 2,
+   "db": "Inquisitor",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Inquisitor"
+  },
+  "feeder:Warpriest": {
+   "rating": 3,
+   "note": "Enters at 6th; gains judgment and bane from nothing; blessings, fervor and bonus feats stall.",
+   "page": 2,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  },
+  "feeder:Cleric": {
+   "rating": 2,
+   "note": "Enters at 6th; many skills cross-class; domains and channel stall.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Masked executioner",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Inquisitor",
+     10
+    ],
+    [
+     "Hidden Revolution Executioner",
+     10
+    ]
+   ],
+   "summary": "A human inquisitor 5 with a greataxe who enters at 6th, stacks judgments, and swings a 4d6 bane by 14th."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Masked executioner",
+   "rating": 3,
+   "pitch": "A human inquisitor 5 with a greataxe who enters at 6th, stacks judgments, and swings a 4d6 bane by 14th.",
+   "online": "Online at 6th; harsh judgment at 7th; extra bane rounds at 8th; second judgment at 9th; improved bane at 10th; slaying judgment at 13th; greater bane at 14th.",
+   "round": "Start judgment (two at once from 9th), switch on bane, then Vital Strike or full attack; flank for sneak attack.",
+   "tags": [
+    "melee",
+    "judgment"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 12, Con 14, Int 10, Wis 16, Cha 8."
+    },
+    {
+     "what": "Classes",
+     "text": "Inquisitor 5, Hidden Revolution Executioner 10, inquisitor 5."
+    },
+    {
+     "what": "Weapon",
+     "text": "Greataxe, in medium armor."
+    }
+   ],
+   "multiclass": "Inquisitor to 5, all ten gardener levels, then inquisitor.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Inquisitor 1: Combat Reflexes, Iron Will (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Inquisitor 3: Power Attack. Paired Opportunists (bonus)."
+    },
+    {
+     "lvl": 5,
+     "text": "Inquisitor 5: Weapon Focus (greataxe). Ranks: Intimidate and Sense Motive 5, Bluff, Diplomacy, Disguise and Perception 2."
+    },
+    {
+     "lvl": 6,
+     "text": "Hidden Revolution Executioner 1: anonymity, sneak attack +1d6."
+    },
+    {
+     "lvl": 7,
+     "text": "Hidden Revolution Executioner 2: Furious Focus. Harsh judgment, stern gaze."
+    },
+    {
+     "lvl": 8,
+     "text": "Hidden Revolution Executioner 3: bane, dramatic interrogation."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Revolution Executioner 4: Vital Strike; Enforcer (bonus). Second judgment, grim investigator."
+    },
+    {
+     "lvl": 10,
+     "text": "Hidden Revolution Executioner 5: improved bane, sneak attack +2d6."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Revolution Executioner 6: Toughness; Gang Up (bonus). Harsh judgment 2/day."
+    },
+    {
+     "lvl": 12,
+     "text": "Hidden Revolution Executioner 7: sinister bane."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Revolution Executioner 8: Improved Critical (greataxe); Dastardly Finish (bonus). Slaying judgment."
+    },
+    {
+     "lvl": 14,
+     "text": "Hidden Revolution Executioner 9: greater bane, sneak attack +3d6."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Revolution Executioner 10: Critical Focus; Deadly Finish (bonus). Final demise, true death."
+    },
+    {
+     "lvl": 16,
+     "text": "Inquisitor 6: Outflank (bonus)."
+    },
+    {
+     "lvl": 17,
+     "text": "Inquisitor 7: Improved Vital Strike."
+    },
+    {
+     "lvl": 19,
+     "text": "Inquisitor 9: Bleeding Critical; Swap Places (bonus)."
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of giant strength",
+     "why": "Attack and damage."
+    },
+    {
+     "item": "Headband of inspired wisdom",
+     "why": "Spells and slaying judgment DC."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Inquisitor spells fall three caster levels behind.",
+    "Bane rounds come from class level only (see Ask Your GM).",
+    "The entry rite can clash with a good party or campaign."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike replaces it), so Furious Focus changes; Weapon Focus and Improved Critical cover all axes.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Inquisitor",
+     10
+    ],
+    [
+     "Hidden Revolution Executioner",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "The public execution",
+   "text": "Entry needs you to publicly execute a tried and sentenced person, whether guilty or innocent. Agree with your GM and your table whether this fits the campaign and how it plays out, before you plan the class.",
+   "entries": [
+    "Masked executioner"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Bane with inquisitor levels",
+   "text": "The class's bane is \"identical to the inquisitor's bane\" with class level rounds a day, and the text does not say its rounds stack with inquisitor bane. This guide treats them as separate pools; agree it with your GM.",
+   "entries": [
+    "Masked executioner"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Masked executioner"
+  ],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "Routes and entry levels"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Masked executioner"
+  ],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "Routes and entry levels"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Inquisitor 5": 6,
+    "Warpriest 5": 6,
+    "Cleric 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_gray_gardener/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.1 (third rules pass: an inquisitor 5 gets second judgment at 9th, a level after a straight inquisitor, not early)"
+ }
+}

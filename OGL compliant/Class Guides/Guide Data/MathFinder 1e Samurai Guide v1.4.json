@@ -1,0 +1,3812 @@
+{
+ "guide": "MathFinder 1e Samurai Guide v1.4.pdf",
+ "version": "1.4",
+ "title": "Samurai Guide (MF1)",
+ "classes": [
+  "Samurai"
+ ],
+ "covers": [
+  "Every class feature and capstone",
+  "Challenge and resolve",
+  "The order of the warrior, ronin and the cavalier orders",
+  "The mount",
+  "All 7 archetypes",
+  "Feats by role",
+  "Feat plans to 20th",
+  "Multiclassing and prestige classes",
+  "Thirteen Build Paths",
+  "The Elephant in the Room (THIRD-PARTY)",
+  "Gambit house rules"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "How to Use This Tome": 3,
+  "The Samurai at a Glance": 4,
+  "Ability Scores, Races and Traits": 6,
+  "Class Features and Capstones": 8,
+  "Orders": 11,
+  "Archetypes": 12,
+  "Feats": 13,
+  "Multiclassing and Prestige Classes": 16,
+  "Gear and Magic Items": 17,
+  "Build Paths": 18,
+  "Official FAQs Every Samurai Needs": 32,
+  "Traps and Common Misreadings": 33,
+  "Gambit House Rules for a Samurai": 34,
+  "The Elephant in the Room": 35,
+  "Ask Your GM": 37,
+  "Sources and Method": 38,
+  "Index": 39
+ },
+ "ratings": {
+  "role:Melee striker": {
+   "rating": 5,
+   "note": "A katana or naginata with Weapon Specialization from 4th, challenge damage and the critical line.",
+   "page": 4
+  },
+  "role:Tank": {
+   "rating": 4,
+   "note": "Resolve, the warrior order's DR against your target and honorable stand keep you up; the Yojimbo protects an ally.",
+   "page": 4
+  },
+  "role:Duelist": {
+   "rating": 4,
+   "note": "The Sword Saint's iaijutsu strike and the Warrior Poet's Spring Attack line.",
+   "page": 4
+  },
+  "role:Mounted warrior": {
+   "rating": 3,
+   "note": "A horse at full level and mounted archer at 4th, but no cavalier's charge or mighty charge.",
+   "page": 4
+  },
+  "role:Archer": {
+   "rating": 3,
+   "note": "Weapon expertise works with the longbow, but challenge damage doesn't apply to ranged attacks.",
+   "page": 4
+  },
+  "role:Face": {
+   "rating": 3,
+   "note": "Diplomacy, Intimidate, Sense Motive and Bluff are class skills.",
+   "page": 4
+  },
+  "race:Human": {
+   "rating": 5,
+   "note": "A bonus feat and a flexible +2.",
+   "page": 6,
+   "db": "Human",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Human",
+   "abilities": "+2 any"
+  },
+  "race:Half-Orc": {
+   "rating": 4,
+   "note": "A flexible +2.",
+   "page": 6,
+   "db": "Half-Orc",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Half-Orc",
+   "abilities": "+2 any"
+  },
+  "race:Half-Elf": {
+   "rating": 4,
+   "note": "A flexible +2.",
+   "page": 6,
+   "db": "Half-Elf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Half-Elf",
+   "abilities": "+2 any"
+  },
+  "race:Dwarf": {
+   "rating": 4,
+   "note": "Con and Wis: hit points and the weak Will save. Slow, but steady.",
+   "page": 6,
+   "db": "Dwarf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Dwarf",
+   "abilities": "+2 Con, +2 Wis, –2 Cha"
+  },
+  "race:Orc": {
+   "rating": 4,
+   "note": "+4 Str for the biggest blade. Weak Will and Cha.",
+   "page": 6,
+   "db": "Orc",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Orc",
+   "abilities": "+4 Str, –2 Int, –2 Wis, –2 Cha"
+  },
+  "race:Hobgoblin": {
+   "rating": 3,
+   "note": "Dex and Con with no penalty: a tough archer.",
+   "page": 6,
+   "db": "Hobgoblin",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Hobgoblin",
+   "abilities": "+2 Dex, +2 Con"
+  },
+  "race:Nagaji": {
+   "rating": 3,
+   "note": "Str and Cha.",
+   "page": 6,
+   "db": "Nagaji",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Nagaji",
+   "abilities": "+2 Str, +2 Cha, –2 Int"
+  },
+  "race:Kitsune": {
+   "rating": 3,
+   "note": "Dex and Cha: a warrior poet. Favored class: 1/6 of a Magical Tail feat. Weak Str.",
+   "page": 6,
+   "db": "Kitsune",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Kitsune",
+   "abilities": "+2 Dex, +2 Cha, –2 Str"
+  },
+  "race:Tengu": {
+   "rating": 3,
+   "note": "Dex and Wis; a swordtrained race.",
+   "page": 6,
+   "db": "Tengu",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Tengu",
+   "abilities": "+2 Dex, +2 Wis, –2 Con"
+  },
+  "race:Aasimar": {
+   "rating": 3,
+   "note": "Wis and Cha.",
+   "page": 7,
+   "db": "Aasimar",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Aasimar",
+   "abilities": "+2 Wis, +2 Cha"
+  },
+  "race:Elf": {
+   "rating": 2,
+   "note": "Dex and Int, for a warrior poet or archer. Weak Con.",
+   "page": 7,
+   "db": "Elf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Elf",
+   "abilities": "+2 Dex, +2 Int, –2 Con"
+  },
+  "race:Halfling": {
+   "rating": 2,
+   "note": "Dex and Cha, Small: a pony or wolf mount. Weak Str.",
+   "page": 7,
+   "db": "Halfling",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Halfling",
+   "abilities": "+2 Dex, +2 Cha, –2 Str"
+  },
+  "trait:Reactionary": {
+   "rating": 4,
+   "note": "+2 initiative. Challenge before the foe acts.",
+   "page": 7,
+   "db": "Reactionary",
+   "ref": "traits/basic-combat.md:1466-1481",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Reactionary"
+  },
+  "trait:Armor Expert": {
+   "rating": 3,
+   "note": "–1 armor check penalty.",
+   "page": 7,
+   "db": "Armor Expert",
+   "ref": "traits/basic-combat.md:102-121",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Armor%20Expert"
+  },
+  "trait:Deft Dodger": {
+   "rating": 3,
+   "note": "+1 Reflex, a weak save.",
+   "page": 7,
+   "db": "Deft Dodger",
+   "ref": "traits/basic-combat.md:542-555",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Deft%20Dodger"
+  },
+  "trait:Indomitable Faith": {
+   "rating": 3,
+   "note": "+1 Will, a weak save.",
+   "page": 7,
+   "db": "Indomitable Faith",
+   "ref": "traits/basic-faith.md:762-780",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Indomitable%20Faith"
+  },
+  "trait:Anatomist": {
+   "rating": 3,
+   "note": "+1 to confirm critical hits, on top of weapon expertise's +2.",
+   "page": 7,
+   "db": "Anatomist",
+   "ref": "traits/basic-combat.md:71-86",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Anatomist"
+  },
+  "trait:Killer": {
+   "rating": 2,
+   "note": "Extra damage equal to your weapon's critical multiplier on a confirmed critical hit.",
+   "page": 7,
+   "db": "Killer",
+   "ref": "traits/basic-combat.md:1127-1147",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Killer"
+  },
+  "trait:Bully": {
+   "rating": 2,
+   "note": "+1 Intimidate.",
+   "page": 7,
+   "db": "Bully",
+   "ref": "traits/basic-social.md:276-291",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Bully"
+  },
+  "trait:Heirloom Weapon": {
+   "rating": 2,
+   "note": "Your family blade: a small bonus with it.",
+   "page": 7,
+   "db": "Heirloom Weapon",
+   "ref": "traits/equipment.md:45-53",
+   "source": "Adventurer's Armory",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Heirloom%20Weapon"
+  },
+  "feature:Challenge": {
+   "rating": 5,
+   "note": "A swift action: your melee attacks deal extra damage equal to your level against one foe, plus your order's challenge effect; –2 AC against everyone else. Once a day, +1 at 4th and every 3 levels (7 at 19th). Melee only.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai"
+  },
+  "feature:Resolve": {
+   "rating": 5,
+   "note": "Once a day, +1 per two levels after 1st; defeating your challenge target gives one back. Spend it to remove fatigued, shaken or sickened (worse conditions from 8th), to roll a Fort or Will save twice (an immediate action), or to stay conscious and stable below 0 hit points.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai",
+   "ask_your_gm": [
+    5
+   ]
+  },
+  "feature:Weapon expertise": {
+   "rating": 5,
+   "note": "At 3rd, pick the katana, longbow, naginata or wakizashi: draw it as a free action, +2 to confirm criticals, and samurai levels count as fighter levels for feats that select it (Weapon Specialization at 4th).",
+   "page": 8,
+   "min_level": 3,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai"
+  },
+  "feature:Order": {
+   "rating": 5,
+   "note": "Your cause: a challenge bonus, two class skills and abilities at 2nd, 8th and 15th. See chapter 4.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai",
+   "ask_your_gm": [
+    3
+   ]
+  },
+  "feature:Honorable stand": {
+   "rating": 4,
+   "note": "At 11th (twice a day from 16th), a swift action: immune to fear, you don't fall unconscious below 0 hit points, and resolve rerolls any save. Retreat from the foe and you lose challenge for 24 hours.",
+   "page": 8,
+   "min_level": 11,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai"
+  },
+  "feature:Bonus feat": {
+   "rating": 4,
+   "note": "A combat feat at 6th, 12th and 18th.",
+   "page": 8,
+   "min_level": 6,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai"
+  },
+  "feature:Greater resolve": {
+   "rating": 4,
+   "note": "At 9th, spend resolve to turn a confirmed critical hit on you into a normal hit.",
+   "page": 8,
+   "min_level": 9,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai"
+  },
+  "feature:Demanding challenge": {
+   "rating": 4,
+   "note": "At 12th, your challenge target takes –2 AC against everyone else while it is in your reach.",
+   "page": 8,
+   "min_level": 12,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai"
+  },
+  "feature:True resolve": {
+   "rating": 4,
+   "note": "At 17th, spend all your remaining resolve (two or more) to survive a killing blow, stable at –1 hit points.",
+   "page": 8,
+   "min_level": 17,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai"
+  },
+  "feature:Mount": {
+   "rating": 4,
+   "note": "A horse or camel (pony or wolf for a Small samurai; boar or dog from 4th) that works as a druid's animal companion at your full level: combat trained, no armor check penalty on Ride. No share spells.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai",
+   "ask_your_gm": [
+    4
+   ]
+  },
+  "feature:Banner": {
+   "rating": 3,
+   "note": "At 5th, allies within 60 ft. who can see your banner get +2 morale on saves against fear and +1 morale on charge attacks; +1 at 10th and every 5 levels.",
+   "page": 8,
+   "min_level": 5,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai"
+  },
+  "feature:Greater banner": {
+   "rating": 3,
+   "note": "At 14th, +2 morale on saves against charm and compulsion; once a day per ally, a standard action gives allies within 60 ft. a new save against one effect.",
+   "page": 8,
+   "min_level": 14,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai"
+  },
+  "feature:Mounted archer": {
+   "rating": 3,
+   "note": "At 4th, only –2 on ranged attacks while your mount double moves (–4 running).",
+   "page": 8,
+   "min_level": 4,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai"
+  },
+  "feature:Weapon and armor proficiency": {
+   "rating": 3,
+   "note": "Simple and martial weapons, the katana, naginata and wakizashi; all armor and shields except tower shields. The katana is exotic for most classes.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Samurai",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai"
+  },
+  "mount:Horse": {
+   "rating": 5,
+   "note": "Large, 50 ft., +4 natural armor, bite and two hooves; combat trained. The Medium samurai's mount.",
+   "page": 9,
+   "db": "Horse",
+   "ref": "classes/companion-druid-companions.md:1716-1729",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Horse"
+  },
+  "mount:Camel": {
+   "rating": 4,
+   "note": "Large, 50 ft., Str 18 and a sickening spit. Desert campaigns.",
+   "page": 9,
+   "db": "Camel",
+   "ref": "classes/companion-druid-companions.md:436-449",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Camel"
+  },
+  "mount:Wolf": {
+   "rating": 4,
+   "note": "Medium, 50 ft., a bite that trips; Large at 7th-level advancement. The best Small mount.",
+   "page": 9,
+   "db": "Wolf",
+   "ref": "classes/companion-druid-companions.md:3496-3509",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Wolf"
+  },
+  "mount:Pony": {
+   "rating": 3,
+   "note": "Medium, 40 ft. The plain Small mount.",
+   "page": 9,
+   "db": "Pony",
+   "ref": "classes/companion-druid-companions.md:2531-2544",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Pony"
+  },
+  "mount:Boar": {
+   "rating": 3,
+   "note": "Small, Medium at 4th-level advancement, +6 natural armor and ferocity. A Small mount from 4th.",
+   "page": 9,
+   "db": "Boar",
+   "ref": "classes/companion-druid-companions.md:354-367",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Boar"
+  },
+  "mount:Dog": {
+   "rating": 3,
+   "note": "Small, Medium at 4th-level advancement, 40 ft. A Small mount from 4th.",
+   "page": 9,
+   "db": "Dog",
+   "ref": "classes/companion-druid-companions.md:1159-1172",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/DruidCompanions.aspx?ItemName=Dog"
+  },
+  "capstone:Last stand": {
+   "rating": 5,
+   "note": "The samurai's own capstone: near-immortal against weapons while you fight your challenge target. Spells and other damage still hurt.",
+   "page": 10,
+   "min_level": 20
+  },
+  "capstone:Perfect Body, Flawless Mind": {
+   "rating": 5,
+   "note": "+8 to ability scores, split as you like.",
+   "page": 10,
+   "min_level": 20,
+   "db": "Samurai",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Indomitable Spirit": {
+   "rating": 4,
+   "note": "Your banner reaches 90 ft. farther, its bonuses rise by 2, and waving it is a move action. For a banner-carrying samurai.",
+   "page": 10,
+   "min_level": 20,
+   "db": "Samurai",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Won't Stay Dead": {
+   "rating": 4,
+   "note": "Once a week you survive being killed or removed from play. GM-driven.",
+   "page": 10,
+   "min_level": 20,
+   "db": "Samurai",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:With This Sword": {
+   "rating": 3,
+   "note": "Your blade becomes a minor artifact with 100,000 gp of new powers, chosen with the GM.",
+   "page": 10,
+   "min_level": 20,
+   "db": "Samurai",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:Great Beast": {
+   "rating": 3,
+   "note": "+4 Str, Dex, Con and Wis for your mount.",
+   "page": 10,
+   "min_level": 20,
+   "db": "Samurai",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai",
+   "src": "Chronicle of Legends"
+  },
+  "capstone:The Boss": {
+   "rating": 3,
+   "note": "Leadership with ten times the followers.",
+   "page": 10,
+   "min_level": 20,
+   "db": "Samurai",
+   "source": "Chronicle of Legends",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Samurai",
+   "ask_your_gm": [
+    8
+   ],
+   "src": "Chronicle of Legends"
+  },
+  "order:Order of the Warrior": {
+   "rating": 5,
+   "note": "Challenge: DR 1/— against your target, +1 every four levels. Honor in all things (2nd): +4 morale on a skill check or save, once a day +1 per four levels. Way of the samurai (8th): spend resolve to roll an attack, skill check or save three times. Strike true (15th): once a day an automatic threat for maximum damage that ignores DR and blinds, deafens, sickens or staggers.",
+   "page": 11,
+   "db": "Order of the Warrior",
+   "ref": "classes/cavalier-orders.md:954-973",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Warrior"
+  },
+  "order:Ronin": {
+   "rating": 4,
+   "note": "Challenge: when a foe challenges, smites or marks you as quarry and you challenge it back, +1 attack and +1 dodge AC against it (rising to +6). Self reliant (2nd): a second Will save against long effects, and roll twice to stabilize. Without master (8th): once a combat, stay at 1 hit point, reroll a critical confirmation, or take 10. Chosen destiny (15th): roll twice against charm and compulsion, and a natural 20 once a day. You write your own edicts.",
+   "page": 11,
+   "db": "Ronin",
+   "ref": "classes/cavalier-orders.md:1046-1067",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Ronin"
+  },
+  "order:Order of the Dragon": {
+   "rating": 4,
+   "note": "Challenge: allies get +1 on melee attacks against your target while you threaten it. Aid another gives +3 (2nd); strategy (8th): allies get +2 AC, +2 attack or a free move; act as one (15th). The best party order.",
+   "page": 11,
+   "db": "Order of the Dragon",
+   "ref": "classes/cavalier-orders.md:327-346",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Dragon",
+   "ask_your_gm": [
+    3
+   ]
+  },
+  "order:Order of the Lion": {
+   "rating": 4,
+   "note": "Challenge: +1 dodge AC against your target. Lion's call (2nd); for the king (8th): allies add your Cha to attack and damage for a round, once a combat; shield of the liege (15th).",
+   "page": 11,
+   "db": "Order of the Lion",
+   "ref": "classes/cavalier-orders.md:607-626",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Lion",
+   "ask_your_gm": [
+    3
+   ]
+  },
+  "order:Order of the Cockatrice": {
+   "rating": 4,
+   "note": "Challenge: +1 damage while you alone threaten your target. Braggart (2nd): Dazzling Display free and +2 attack against demoralized foes; steal glory (8th); moment of triumph (15th). Pairs with a sword saint's terrifying iaijutsu.",
+   "page": 11,
+   "db": "Order of the Cockatrice",
+   "ref": "classes/cavalier-orders.md:304-323",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Cockatrice",
+   "ask_your_gm": [
+    3
+   ]
+  },
+  "order:Order of the Flame": {
+   "rating": 3,
+   "note": "No challenge bonus: glorious challenges chain from foe to foe for more damage and less AC. Each kill also gives back resolve if it was your challenge target.",
+   "page": 11,
+   "db": "Order of the Flame",
+   "ref": "classes/cavalier-orders.md:467-488",
+   "source": "Blood of the Elements",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Flame",
+   "ask_your_gm": [
+    3
+   ]
+  },
+  "order:Order of the Star": {
+   "rating": 3,
+   "note": "Challenge: +1 on all saves while you threaten your target. Calling (2nd), for the faith (8th), retribution (15th). Needs a faith.",
+   "page": 11,
+   "db": "Order of the Star",
+   "ref": "classes/cavalier-orders.md:885-904",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Star",
+   "ask_your_gm": [
+    3
+   ]
+  },
+  "order:Order of the Shield": {
+   "rating": 3,
+   "note": "Challenge: +1 attack against your target after it attacks someone else. Resolute (2nd), stem the tide (8th), protect the meek (15th). For a Yojimbo.",
+   "page": 11,
+   "db": "Order of the Shield",
+   "ref": "classes/cavalier-orders.md:793-812",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Shield",
+   "ask_your_gm": [
+    3
+   ]
+  },
+  "order:Order of the Blue Rose": {
+   "rating": 3,
+   "note": "Challenge: +1 attack against an intelligent foe offered surrender. Flat of the blade (2nd), inner peace (8th), shield of blades (15th). For an Ironbound Sword.",
+   "page": 11,
+   "db": "Order of the Blue Rose",
+   "ref": "classes/cavalier-orders.md:281-300",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Blue%20Rose",
+   "ask_your_gm": [
+    3
+   ]
+  },
+  "order:Order of the Songbird": {
+   "rating": 3,
+   "note": "Written for the samurai. Challenge: +1 dodge AC and +1 sacred bonus on saves against your target (rising every 4 levels), only in light or no armor with no shield. Versatile performance (2nd). Poetic inspiration (8th): once a combat, a swift action gives allies within 30 ft. your Cha on attack and weapon damage for 1 round. Beautiful strike (15th): once a day a confirmed critical on your target becomes nonlethal and may charm it (Will). For a Warrior Poet.",
+   "page": 11,
+   "db": "Order of the Songbird",
+   "ref": "classes/cavalier-orders.md:839-858",
+   "source": "Heroes from the Fringe",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Songbird",
+   "ask_your_gm": [
+    3
+   ]
+  },
+  "order:Order of the Eclipse": {
+   "rating": 1,
+   "note": "Written for the samurai. Challenge: +Intimidate against your target, and darkness tricks.",
+   "page": 11,
+   "db": "Order of the Eclipse",
+   "ref": "classes/cavalier-orders.md:375-394",
+   "source": "Distant Shores",
+   "aon": "https://www.aonprd.com/CavalierOrders.aspx?ItemName=Order%20of%20the%20Eclipse",
+   "ask_your_gm": [
+    3
+   ]
+  },
+  "archetype:Sword Saint": {
+   "rating": 5,
+   "note": "Iaijutsu strike: against your challenge target, from a sheathed sword, +1d6 damage at 1st rising to +10d6 at 19th (a standard action from 10th), once a day per foe; +1/2 level to confirm its criticals (3rd); it shakes foes within 30 ft. (5th) and deafens them (14th). Katana or wakizashi only.",
+   "page": 12,
+   "db": "Sword Saint",
+   "ref": "classes/samurai-archetypes.md:88-114",
+   "source": "Dragon Empires Primer",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Samurai%20Sword%20Saint",
+   "replaces": "mount, mounted archer, banner, greater banner. alters weapon expertise"
+  },
+  "archetype:Yojimbo": {
+   "rating": 4,
+   "note": "Name a ward with each challenge; while adjacent you can spend resolve, greater resolve and true resolve on it. Armor training with one armor type (3rd); Bodyguard free at 4th.",
+   "page": 12,
+   "db": "Yojimbo",
+   "ref": "classes/samurai-archetypes.md:196-213",
+   "source": "Armor Master's Handbook",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Samurai%20Yojimbo",
+   "replaces": "mount, weapon expertise, mounted archer"
+  },
+  "archetype:Warrior Poet": {
+   "rating": 4,
+   "note": "AC bonus equal to Cha in no armor; Weapon Finesse with the katana, naginata and glaive; +1/2 level damage when finessing (4th); Spring Attack and its line as bonus feats; seven flourishes. Challenge damage applies only to your first hit each round.",
+   "page": 12,
+   "db": "Warrior Poet",
+   "ref": "classes/samurai-archetypes.md:151-192",
+   "source": "Heroes from the Fringe",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Samurai%20Warrior%20Poet",
+   "ask_your_gm": [
+    7
+   ],
+   "replaces": "armor and shield proficiency, mount, weapon expertise, banner, greater banner, mounted archer, demanding challenge, bonus feats. alters challenge"
+  },
+  "archetype:Brawling Blademaster": {
+   "rating": 4,
+   "note": "Improved Unarmed Strike with monk damage; nimble (2nd); Two-Weapon Fighting at 3rd and bonus feats that ignore its Dex prerequisites; no two-weapon penalty mixing a blade and a fist against your target (4th); no AC penalty during challenge (5th). Light armor, no shields.",
+   "page": 12,
+   "db": "Brawling Blademaster",
+   "ref": "classes/samurai-archetypes.md:7-36",
+   "source": "Martial Arts Handbook",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Samurai%20Brawling%20Blademaster",
+   "replaces": "mount, weapon expertise, mounted archer, banner, greater banner"
+  },
+  "archetype:Ironbound Sword": {
+   "rating": 3,
+   "note": "Nonlethal attacks with any weapon at no penalty and +2 on maneuvers after one; samurai levels count as fighter levels for all fighter prerequisites (3rd); subduing knockout (5th); blade reversal (14th).",
+   "page": 12,
+   "db": "Ironbound Sword",
+   "ref": "classes/samurai-archetypes.md:40-57",
+   "source": "Blood of the Ancients",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Samurai%20Ironbound%20Sword",
+   "ask_your_gm": [
+    7
+   ],
+   "replaces": "weapon expertise, banner, greater banner"
+  },
+  "archetype:Sovereign Blade": {
+   "rating": 3,
+   "note": "+2 on saves against alignment-descriptor spells; spend resolve for energy resistance (4th); a sonic breath cone (6th). Must be partly neutral.",
+   "page": 12,
+   "db": "Sovereign Blade",
+   "ref": "classes/samurai-archetypes.md:61-84",
+   "source": "Legacy of Dragons",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Samurai%20Sovereign%20Blade",
+   "ask_your_gm": [
+    7
+   ],
+   "replaces": "mount, mounted archer, bonus feats at 6th, 12th and 18th"
+  },
+  "archetype:Ward Speaker": {
+   "rating": 2,
+   "note": "Rituals at kami shrines for fortunes in place of resolve. Needs shrines in the campaign. Nonevil.",
+   "page": 12,
+   "db": "Ward Speaker",
+   "ref": "classes/samurai-archetypes.md:118-147",
+   "source": "Disciple's Doctrine",
+   "aon": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Samurai%20Ward%20Speaker",
+   "ask_your_gm": [
+    7
+   ],
+   "replaces": "resolve, greater resolve, true resolve (changes alignment, honorable stand)"
+  },
+  "feat:Weapon Specialization": {
+   "rating": 5,
+   "note": "+2 damage with your expertise weapon. Samurai levels count as fighter levels for it from 3rd.",
+   "page": 13,
+   "min_level": 4,
+   "db": "Weapon Specialization",
+   "ref": "feats/feats-w.md:526-561",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Specialization"
+  },
+  "feat:Power Attack": {
+   "rating": 5,
+   "note": "–1 attack for +2 damage, rising every 4 BAB, +50% two-handed.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Power Attack",
+   "ref": "feats/feats-p.md:2136-2173",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Power%20Attack",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Risky Strike gives the same trade to everyone.",
+    "page": 35
+   }
+  },
+  "feat:Weapon Focus": {
+   "rating": 4,
+   "note": "+1 attack with one weapon; take it with your expertise weapon.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Weapon Focus",
+   "ref": "feats/feats-w.md:433-460",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Focus",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Applies to a whole weapon group.",
+    "page": 35
+   }
+  },
+  "feat:Greater Weapon Focus": {
+   "rating": 4,
+   "note": "Another +1 attack with your expertise weapon (fighter level 8, which samurai levels count as).",
+   "page": 13,
+   "min_level": 8,
+   "db": "Greater Weapon Focus",
+   "ref": "feats/feats-g.md:2018-2034",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Weapon%20Focus"
+  },
+  "feat:Greater Weapon Specialization": {
+   "rating": 4,
+   "note": "Another +2 damage with your expertise weapon (fighter level 12).",
+   "page": 13,
+   "min_level": 12,
+   "db": "Greater Weapon Specialization",
+   "ref": "feats/feats-g.md:2069-2085",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Weapon%20Specialization"
+  },
+  "feat:Furious Focus": {
+   "rating": 4,
+   "note": "No Power Attack penalty on your first attack each turn with a two-handed weapon: a two-handed katana or naginata.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Furious Focus",
+   "ref": "feats/feats-f.md:3003-3026",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Furious%20Focus",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+    "page": 35
+   },
+   "ask_your_gm": [
+    9
+   ]
+  },
+  "feat:Improved Critical": {
+   "rating": 4,
+   "note": "Double the threat range: a katana threatens on 15 to 20.",
+   "page": 13,
+   "min_level": 8,
+   "db": "Improved Critical",
+   "ref": "feats/feats-i.md:592-619",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Critical",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Applies to a whole weapon group.",
+    "page": 35
+   }
+  },
+  "feat:Critical Focus": {
+   "rating": 4,
+   "note": "+4 to confirm criticals, stacking with weapon expertise's +2; the gate to the critical feats.",
+   "page": 13,
+   "min_level": 9,
+   "db": "Critical Focus",
+   "ref": "feats/feats-c.md:3911-3934",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Critical%20Focus"
+  },
+  "feat:Staggering Critical": {
+   "rating": 3,
+   "note": "Criticals stagger (Fortitude).",
+   "page": 13,
+   "min_level": 13,
+   "db": "Staggering Critical",
+   "ref": "feats/feats-s.md:5748-5764",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Staggering%20Critical"
+  },
+  "feat:Blinding Critical": {
+   "rating": 3,
+   "note": "Criticals blind permanently (Fortitude for dazzled).",
+   "page": 13,
+   "min_level": 15,
+   "db": "Blinding Critical",
+   "ref": "feats/feats-b.md:1378-1394",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Blinding%20Critical"
+  },
+  "feat:Dazing Assault": {
+   "rating": 3,
+   "note": "–5 on attacks to daze everyone you hit (Fortitude).",
+   "page": 13,
+   "min_level": 11,
+   "db": "Dazing Assault",
+   "ref": "feats/feats-d.md:304-318",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dazing%20Assault",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+    "page": 35
+   },
+   "ask_your_gm": [
+    9
+   ]
+  },
+  "feat:Vital Strike": {
+   "rating": 3,
+   "note": "Double the weapon dice on an attack action. A sword saint's iaijutsu is a full-round or standard action, so it doesn't combine.",
+   "page": 13,
+   "min_level": 6,
+   "db": "Vital Strike",
+   "ref": "feats/feats-v.md:900-932",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Vital%20Strike"
+  },
+  "feat:Cleave": {
+   "rating": 2,
+   "note": "A standard action: if you hit, attack an adjacent second foe.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Cleave",
+   "ref": "feats/feats-c.md:1655-1691",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Cleave",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Needs only Str 13 and BAB +1.",
+    "page": 35
+   }
+  },
+  "feat:Improved Initiative": {
+   "rating": 4,
+   "note": "+4 initiative: challenge and strike first. A sword saint needs it most.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Improved Initiative",
+   "ref": "feats/feats-i.md:1179-1200",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Initiative"
+  },
+  "feat:Dazzling Display": {
+   "rating": 4,
+   "note": "Demoralize every foe within 30 ft. as a full-round action. Weapon Focus.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Dazzling Display",
+   "ref": "feats/feats-d.md:351-374",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dazzling%20Display"
+  },
+  "feat:Shatter Defenses": {
+   "rating": 4,
+   "note": "Shaken or frightened foes you hit are flat-footed to you. Pairs with terrifying iaijutsu. Dazzling Display and BAB +6.",
+   "page": 13,
+   "min_level": 6,
+   "db": "Shatter Defenses",
+   "ref": "feats/feats-s.md:2138-2161",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shatter%20Defenses"
+  },
+  "feat:Combat Reflexes": {
+   "rating": 3,
+   "note": "Extra attacks of opportunity; with a naginata's reach you control a wide area.",
+   "page": 13,
+   "min_level": 1,
+   "db": "Combat Reflexes",
+   "ref": "feats/feats-c.md:2176-2201",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Reflexes"
+  },
+  "feat:Step Up": {
+   "rating": 3,
+   "note": "Follow a foe's 5-foot step with your own.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Step Up",
+   "ref": "feats/feats-s.md:6149-6163",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Step%20Up"
+  },
+  "feat:Intimidating Prowess": {
+   "rating": 3,
+   "note": "Add Str to Intimidate as well as Cha.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Intimidating Prowess",
+   "ref": "feats/feats-i.md:3152-3173",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Intimidating%20Prowess"
+  },
+  "feat:Combat Expertise": {
+   "rating": 3,
+   "note": "–1 attack for +1 dodge AC; the gate to the trip and feint lines. Int 13.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Combat Expertise",
+   "ref": "feats/feats-c.md:2105-2128",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Expertise",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Defensive Stance gives the same trade to everyone.",
+    "page": 35
+   }
+  },
+  "feat:Improved Trip": {
+   "rating": 3,
+   "note": "Trip without provoking, +2. Int 13 and Combat Expertise. For an Ironbound Sword with a naginata.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Improved Trip",
+   "ref": "feats/feats-i.md:2021-2048",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Trip",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Its prerequisite Combat Expertise is removed by EitR. ASK YOUR GM.",
+    "page": 35
+   },
+   "ask_your_gm": [
+    9
+   ]
+  },
+  "feat:Greater Trip": {
+   "rating": 3,
+   "note": "Foes you trip provoke attacks of opportunity. Improved Trip and BAB +6.",
+   "page": 14,
+   "min_level": 6,
+   "db": "Greater Trip",
+   "ref": "feats/feats-g.md:1938-1963",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Greater%20Trip"
+  },
+  "feat:Point-Blank Shot": {
+   "rating": 4,
+   "note": "+1 attack and damage within 30 ft. The gate for an archer.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Point-Blank Shot",
+   "ref": "feats/feats-p.md:1813-1841",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Point-Blank%20Shot"
+  },
+  "feat:Rapid Shot": {
+   "rating": 4,
+   "note": "One more arrow on a full attack, –2 on all. Dex 13.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Rapid Shot",
+   "ref": "feats/feats-r.md:427-450",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Rapid%20Shot"
+  },
+  "feat:Manyshot": {
+   "rating": 4,
+   "note": "Two arrows with your first full-attack shot. Dex 17 and BAB +6.",
+   "page": 14,
+   "min_level": 6,
+   "db": "Manyshot",
+   "ref": "feats/feats-m.md:498-528",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Manyshot"
+  },
+  "feat:Precise Shot": {
+   "rating": 3,
+   "note": "No –4 for shooting into melee.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Precise Shot",
+   "ref": "feats/feats-p.md:2324-2338",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Precise%20Shot"
+  },
+  "feat:Deadly Aim": {
+   "rating": 3,
+   "note": "–1 ranged attack for +2 damage, rising every 4 BAB. Dex 13.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Deadly Aim",
+   "ref": "feats/feats-d.md:436-459",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deadly%20Aim",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Risky Strike gives the same trade to everyone.",
+    "page": 35
+   }
+  },
+  "feat:Improved Precise Shot": {
+   "rating": 3,
+   "note": "Ignore cover and concealment short of total. Dex 19 and BAB +11.",
+   "page": 14,
+   "min_level": 11,
+   "db": "Improved Precise Shot",
+   "ref": "feats/feats-i.md:1536-1552",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Precise%20Shot"
+  },
+  "feat:Pinpoint Targeting": {
+   "rating": 3,
+   "note": "One ranged attack ignores armor and shield. BAB +16.",
+   "page": 14,
+   "min_level": 16,
+   "db": "Pinpoint Targeting",
+   "ref": "feats/feats-p.md:1170-1193",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Pinpoint%20Targeting"
+  },
+  "feat:Mounted Combat": {
+   "rating": 3,
+   "note": "Once a round, a Ride check negates a hit on your mount. Mounted archer already halves your ranged penalty.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Mounted Combat",
+   "ref": "feats/feats-m.md:2414-2437",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mounted%20Combat"
+  },
+  "feat:Iron Will": {
+   "rating": 4,
+   "note": "+2 Will; resolve rerolls it, so this makes the reroll count.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Iron Will",
+   "ref": "feats/feats-i.md:3311-3327",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Iron%20Will"
+  },
+  "feat:Improved Iron Will": {
+   "rating": 3,
+   "note": "Reroll one Will save a day.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Improved Iron Will",
+   "ref": "feats/feats-i.md:1217-1226",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Iron%20Will"
+  },
+  "feat:Toughness": {
+   "rating": 3,
+   "note": "+3 hit points, +1 per Hit Die past 3rd; more time below 0 with unstoppable.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Toughness",
+   "ref": "feats/feats-t.md:1668-1684",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Toughness"
+  },
+  "feat:Diehard": {
+   "rating": 3,
+   "note": "Stay conscious below 0 hit points. Resolve's unstoppable already does this once a use. Endurance.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Diehard",
+   "ref": "feats/feats-d.md:1791-1804",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Diehard"
+  },
+  "feat:Bodyguard": {
+   "rating": 3,
+   "note": "Use an attack of opportunity to aid an adjacent ally's AC. The Yojimbo gets it at 4th.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Bodyguard",
+   "ref": "feats/feats-b.md:2050-2073",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Bodyguard"
+  },
+  "feat:In Harm's Way": {
+   "rating": 3,
+   "note": "Take a hit meant for the ally you are aiding. Bodyguard.",
+   "page": 14,
+   "min_level": 1,
+   "db": "In Harm's Way",
+   "ref": "feats/feats-i.md:2319-2333",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=In%20Harm%27s%20Way"
+  },
+  "feat:Two-Weapon Fighting": {
+   "rating": 3,
+   "note": "Fight with two weapons at lower penalties. The Brawling Blademaster gets it free. Dex 15.",
+   "page": 14,
+   "min_level": 1,
+   "db": "Two-Weapon Fighting",
+   "ref": "feats/feats-t.md:2823-2848",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Two-Weapon%20Fighting"
+  },
+  "feat:Dodge": {
+   "rating": 3,
+   "note": "+1 dodge AC; the gate to Spring Attack. Dex 13.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Dodge",
+   "ref": "feats/feats-d.md:3175-3198",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dodge",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Now includes Mobility.",
+    "page": 35
+   }
+  },
+  "feat:Lightning Reflexes": {
+   "rating": 2,
+   "note": "+2 Reflex, your weak save that resolve can't reroll.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Lightning Reflexes",
+   "ref": "feats/feats-l.md:812-828",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lightning%20Reflexes"
+  },
+  "feat:Combat Stamina": {
+   "rating": 2,
+   "note": "A stamina pool for Unchained combat tricks.",
+   "page": 15,
+   "min_level": 1,
+   "db": "Combat Stamina",
+   "ref": "feats/feats-c.md:2218-2229",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Stamina",
+   "ask_your_gm": [
+    10
+   ]
+  },
+  "multiclass:Fighter 1 to 2": {
+   "rating": 3,
+   "note": "Two bonus combat feats, and fighter levels stack with samurai levels for your expertise weapon's feats. Costs a challenge use and resolve.",
+   "page": 16
+  },
+  "multiclass:Paladin 1 to 2": {
+   "rating": 2,
+   "note": "Smite evil at 1st and Cha to saves at 2nd. Needs a lawful good alignment and its code.",
+   "page": 16
+  },
+  "multiclass:Bard 1": {
+   "rating": 2,
+   "note": "Inspire courage, the gate to the Battle Herald.",
+   "page": 16
+  },
+  "multiclass:Barbarian 1": {
+   "rating": 2,
+   "note": "Rage, fast movement and uncanny dodge at 2nd. Rage stops you using Intimidate and some order skills.",
+   "page": 16
+  },
+  "multiclass:Any other dip": {
+   "rating": 1,
+   "note": "Every key samurai feature follows samurai level; a dip delays resolve, honorable stand and your order abilities.",
+   "page": 16
+  },
+  "prestige:Stalwart Defender": {
+   "rating": 4,
+   "note": "d12, full BAB, good Fort and Will. A defensive stance, uncanny dodge and DR 3/— to 5/—. Needs BAB +7, Dodge, Endurance and Toughness, light and medium armor proficiency. For a Yojimbo or a tank who stands still.",
+   "page": 16,
+   "db": "Stalwart Defender",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Stalwart%20Defender"
+  },
+  "prestige:Battle Herald": {
+   "rating": 3,
+   "note": "d10, full BAB, good Fort and Will. Inspiring commands; demanding challenge at 4th; a banner at 3rd. Needs BAB +4, challenge and inspire courage (a bard or skald level), Diplomacy, Intimidate and Perform (oratory) 5 ranks, Profession (soldier) 2 ranks. Its text stacks cavalier levels for the banner; whether samurai levels count is a GM call.",
+   "page": 16,
+   "db": "Battle Herald",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Battle%20Herald",
+   "ask_your_gm": [
+    11
+   ]
+  },
+  "prestige:Hidden Golden Legionnaire": {
+   "rating": 3,
+   "note": "d10, full BAB. Authoritative commands and defenses for allies. Needs a good alignment, heavy armor proficiency, BAB +5, Diplomacy and Intimidate 5 ranks and a Hidden Eagle Order knight's invitation.",
+   "page": 16,
+   "db": "Hidden Golden Legionnaire",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Golden%20Legionnaire",
+   "ask_your_gm": [
+    7
+   ]
+  },
+  "prestige:Hidden Order Knight": {
+   "rating": 3,
+   "note": "d10, full BAB. Smite chaos, Hidden Order Knight armor and an order. Needs a lawful alignment, heavy armor, BAB +5, Intimidate 5 and Knowledge (planes) 2 ranks, and slaying a devil with more Hit Dice than your level, witnessed.",
+   "page": 16,
+   "db": "Hidden Order Knight",
+   "source": "Adventurer's Guide, Hidden Middle Sea World Guide",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Order%20Knight",
+   "ask_your_gm": [
+    7
+   ]
+  },
+  "prestige:Mammoth Rider": {
+   "rating": 2,
+   "note": "d12, full BAB. A huge steed that grows. Needs BAB +6, Handle Animal and Ride 9 ranks, Survival 5 ranks and a mount from a class feature that progresses as an animal companion, with 6 Hit Dice: the samurai mount does.",
+   "page": 16,
+   "db": "Mammoth Rider",
+   "source": "Adventurer's Guide, Paths of Prestige",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Mammoth%20Rider",
+   "ask_your_gm": [
+    4
+   ]
+  },
+  "prestige:Duelist": {
+   "rating": 1,
+   "note": "Needs Weapon Finesse, Dodge and Mobility, Acrobatics and Perform 2 ranks. Only a Warrior Poet gets Weapon Finesse free, and it loses more than it gains.",
+   "page": 16,
+   "db": "Duelist",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Duelist"
+  },
+  "item:Katana": {
+   "rating": 5,
+   "note": "1d8, 18 to 20 ×2, deadly. One-handed, or two-handed for 1.5 × Str and the two-handed Power Attack bonus. You are proficient.",
+   "page": 17,
+   "db": "Katana",
+   "ref": "equipment/weapons-exotic.md:1469-1484",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Katana"
+  },
+  "item:Headband of Deathless Devotion": {
+   "rating": 5,
+   "note": "+2 morale on stabilization and on saves against ongoing effects, and a samurai uses resolve as if two levels higher. 6,400 gp.",
+   "page": 17,
+   "db": "Headband of Deathless Devotion",
+   "ref": "magic-items/wondrous-headband.md:315-339",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Headband%20of%20Deathless%20Devotion"
+  },
+  "item:Belt of Giant Strength": {
+   "rating": 5,
+   "note": "+2 to +6 Str: attack and damage.",
+   "page": 17,
+   "db": "Belt of Giant Strength",
+   "ref": "magic-items/wondrous-belts.md:175-197",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Belt%20of%20Giant%20Strength2"
+  },
+  "item:Cloak of Resistance": {
+   "rating": 5,
+   "note": "+1 to +5 on all saves; your Reflex and Will are weak.",
+   "page": 17,
+   "db": "Cloak of Resistance",
+   "ref": "magic-items/wondrous-shoulders.md:683-705",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Cloak%20of%20Resistance1"
+  },
+  "item:O-yoroi": {
+   "rating": 4,
+   "note": "Heavy armor, +8 armor, max Dex +2, check penalty –6. 1,700 gp.",
+   "page": 17,
+   "db": "O-yoroi",
+   "ref": "equipment/armor-heavy.md:226-240",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentArmorDisplay.aspx?ItemName=O-yoroi"
+  },
+  "item:Naginata": {
+   "rating": 4,
+   "note": "1d8 ×4, reach, two-handed. A martial weapon; with Combat Reflexes it guards a wide area.",
+   "page": 17,
+   "db": "Naginata",
+   "ref": "equipment/weapons-martial.md:1217-1232",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Naginata"
+  },
+  "item:Champion's Banner": {
+   "rating": 4,
+   "note": "A character with challenge treats its class level as 4 higher for the challenge's effects. 8,000 gp.",
+   "page": 17,
+   "db": "Champion's Banner",
+   "ref": "magic-items/wondrous-other-a-c.md:3956-3972",
+   "source": "Knights of the Hidden Middle Sea",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Champion%27s%20Banner"
+  },
+  "item:Ring of Protection": {
+   "rating": 4,
+   "note": "+1 to +5 deflection AC.",
+   "page": 17,
+   "db": "Ring of Protection",
+   "ref": "magic-items/rings.md:1806-1825",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Protection1"
+  },
+  "item:Amulet of Natural Armor": {
+   "rating": 4,
+   "note": "+1 to +5 natural armor.",
+   "page": 17,
+   "db": "Amulet of Natural Armor",
+   "ref": "magic-items/wondrous-neck.md:429-455",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Amulet%20of%20Natural%20Armor1"
+  },
+  "item:Tatami-do": {
+   "rating": 3,
+   "note": "Heavy armor, +7 armor, max Dex +3, check penalty –6. 1,000 gp.",
+   "page": 17,
+   "db": "Tatami-do",
+   "ref": "equipment/armor-heavy.md:283-297",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentArmorDisplay.aspx?ItemName=Tatami-do"
+  },
+  "item:Valiant": {
+   "rating": 3,
+   "note": "A +1 weapon property: +1d6 damage against your challenge target and help against its disarm and sunder. Its text names a cavalier; a samurai's challenge works the same way, but ask.",
+   "page": 17,
+   "db": "Valiant",
+   "ref": "magic-items/weapons-u-z.md:153-167",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Valiant",
+   "ask_your_gm": [
+    11
+   ]
+  },
+  "item:Daikyu of Commanding Presence": {
+   "rating": 3,
+   "note": "A +2 seeking composite longbow that matches your Strength bonus, with a once-a-day rallying arrow. 26,000 gp.",
+   "page": 17,
+   "db": "Daikyu of Commanding Presence",
+   "ref": "magic-items/weapons-a-e.md:2398-2414",
+   "source": "MathFinder #53: Tide of Honor",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Daikyu%20of%20Commanding%20Presence"
+  },
+  "item:O-Yoroi of Imperial Rule": {
+   "rating": 3,
+   "note": "+4 adamantine o-yoroi with more powers. 68,400 gp.",
+   "page": 17,
+   "db": "O-Yoroi of Imperial Rule",
+   "ref": "magic-items/armor-and-shields-m-z.md:461-475",
+   "source": "MathFinder #54: The Empty Throne",
+   "aon": "https://www.aonprd.com/MagicArmorDisplay.aspx?ItemName=O-Yoroi%20of%20Imperial%20Rule"
+  },
+  "item:Fortification": {
+   "rating": 3,
+   "note": "Armor that may negate critical hits; greater resolve does this once per use.",
+   "page": 17,
+   "db": "Fortification",
+   "ref": "magic-items/armor-and-shields-a-l.md:2724-2741",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicArmorDisplay.aspx?ItemName=Fortification%20%28light%29"
+  },
+  "item:Lamellar (steel)": {
+   "rating": 2,
+   "note": "Medium armor, +6 armor, max Dex +3, check penalty –5. 150 gp: a cheap start.",
+   "page": 17,
+   "db": "Lamellar (steel)",
+   "ref": "equipment/armor-medium.md:205-219",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentArmorDisplay.aspx?ItemName=Lamellar%20%28steel%29"
+  },
+  "item:Belt of Incredible Dexterity": {
+   "rating": 2,
+   "note": "+2 to +6 Dex, for an archer or a warrior poet.",
+   "page": 17,
+   "db": "Belt of Incredible Dexterity",
+   "ref": "magic-items/wondrous-belts.md:221-243",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Belt%20of%20Incredible%20Dexterity2"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: The Katana Master",
+   "level": 20,
+   "summary_only": true,
+   "page": 19,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ],
+   "summary": "The classic samurai: heavy armor, a katana in both hands, and the fighter's weapon line for one blade. Weapon expertise lets samurai levels count as fighter levels for katana feats, so Weapon Specialization comes at 5th and the Greater feats at 12th and 18th. Challenge adds your level to damage against the foe that matters, and the order of the warrior adds DR against it."
+  },
+  {
+   "name": "Build path 2: The Mounted Archer",
+   "level": 20,
+   "summary_only": true,
+   "page": 20,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ],
+   "summary": "The horse archer of old: weapon expertise with the longbow, mounted archer at 4th (only –2 on shots while your horse double moves), and the full archery line. You trade challenge damage, which is melee only, for safety and range. Challenge still gives its order effect, and resolve still keeps you up."
+  },
+  {
+   "name": "Build path 3: The Naginata Ronin",
+   "level": 20,
+   "summary_only": true,
+   "page": 21,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ],
+   "summary": "A masterless warrior with a reach blade. The naginata's reach and Combat Reflexes let you strike anything that comes close, and its ×4 critical pairs with weapon expertise's +2 to confirm. As a ronin you write your own edicts; your challenge pays off against a foe that targets you first, and without master keeps you on your feet once a combat."
+  },
+  {
+   "name": "Build path 4: The Sword Saint",
+   "level": 20,
+   "summary_only": true,
+   "page": 22,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ],
+   "summary": "One perfect draw. The Sword Saint challenges a foe, then draws and strikes in one motion for +1d6 damage at 1st, rising to +10d6 at 19th. From 5th the strike shakes every foe within 30 ft., and Dazzling Display and Shatter Defenses turn shaken foes flat-footed. You give up the mount and banner; every iaijutsu strike needs a sheathed sword and an empty off hand."
+  },
+  {
+   "name": "Build path 5: The Yojimbo",
+   "level": 20,
+   "summary_only": true,
+   "page": 23,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ],
+   "summary": "The bodyguard. Each time you challenge, the Yojimbo names an ally as its ward, and while adjacent you can spend your resolve on the ward: a rerolled save, a removed condition, staying up below 0. Bodyguard at 4th (and +1 more when you aid AC) and In Harm's Way let you take the blow yourself. Armor expertise gives armor training in your chosen armor."
+  },
+  {
+   "name": "Build path 6: The Warrior Poet",
+   "level": 20,
+   "summary_only": true,
+   "page": 24,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ],
+   "summary": "Combat as an art. The Warrior Poet fights in no armor with Charisma to AC, finesses a katana, naginata or glaive with Dexterity, and adds half its level to damage from 4th. Spring Attack comes free at 6th, then Improved and Greater Spring Attack at 12th and 18th, so you hit and move every round. Flourishes add speed, uncanny dodge and Vital Strike on the move."
+  },
+  {
+   "name": "Build path 7: The Brawling Blademaster",
+   "level": 20,
+   "summary_only": true,
+   "page": 25,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ],
+   "summary": "Blade and fist. The Brawling Blademaster strikes with a katana in one hand and kicks and punches with the rest, with monk unarmed damage. Two-Weapon Fighting comes free at 3rd; from 4th, mixing a blade and a fist against your challenge target costs no extra –2, and from 5th challenge no longer lowers your AC. Bonus feats from the two-weapon line ignore their Dex prerequisites."
+  },
+  {
+   "name": "Build path 8: The Ironbound Sword",
+   "level": 20,
+   "summary_only": true,
+   "page": 26,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ],
+   "summary": "Win without killing. The Ironbound Sword deals nonlethal damage with any weapon at no penalty, gets +2 on maneuvers against a foe its last hit struck nonlethally, and from 3rd counts samurai levels as fighter levels for every fighter prerequisite. With a naginata and the trip line you knock foes down and strike them as they rise; subduing knockout ends a fight once a day."
+  },
+  {
+   "name": "Build path 9: The Daisho Duelist",
+   "level": 20,
+   "summary_only": true,
+   "page": 27,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ],
+   "summary": "The paired swords: a katana in the main hand and a wakizashi in the other. Samurai are proficient with both, so the katana needs no exotic feat. Weapon expertise puts the fighter's weapon line on the katana, and challenge adds your full level to every hit on the challenged foe, so each extra attack from the two-weapon line is worth more to you than to most fighters."
+  },
+  {
+   "name": "Build path 10: The Glory Seeker (Order of the Flame)",
+   "level": 20,
+   "summary_only": true,
+   "page": 28,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ],
+   "summary": "Fame at any price. The Order of the Flame has no flat challenge bonus: when you drop your challenge target you issue a glorious challenge to a foe within 15 ft., and each one in a row adds +2 more damage and –2 more AC. Cornugon Smash demoralizes with every Power Attack hit, daunting success shakes everyone near you on a critical, and Shatter Defenses makes the shaken foes flat-footed."
+  },
+  {
+   "name": "Build path 11: The Dragon Captain (Order of the Dragon)",
+   "level": 20,
+   "summary_only": true,
+   "page": 29,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ],
+   "summary": "A samurai who fights for the band. The Order of the Dragon gives every ally +1 to hit your challenge target while you threaten it (rising every four levels), +3 when you aid another, and from 8th a standard action that gives the whole party AC, attack or a free move. With a wakizashi and a heavy shield you hold the line, share teamwork feats with the party's melee and take hits meant for others."
+  },
+  {
+   "name": "Build path 12: The Mounted Lancer (Order of the Lion)",
+   "level": 20,
+   "summary_only": true,
+   "page": 30,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ],
+   "summary": "The charging horseman. A samurai's mount is a combat-trained horse at your full level, and a lance deals triple damage with Spirited Charge, plus your level against the challenge target. Ride-By Attack lets you charge through and keep moving, the banner adds to every charge, and the Order of the Lion gives AC against your target and rallies allies for your lord."
+  },
+  {
+   "name": "Build path 13: The Sovereign Blade",
+   "level": 20,
+   "summary_only": true,
+   "page": 31,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ],
+   "summary": "A samurai taught by the sovereign dragons. The Sovereign Blade gives up the mount and the three bonus feats for +2 on saves against spells of an opposed alignment descriptor, resolve spent to turn your armor golden (energy resistance equal to half your level) from 4th, and from 6th a 30-ft. sonic cone that works as dragon's breath. Weapon expertise and the banner stay, so the katana line is intact, one feat lighter at each of 6th, 12th and 18th."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "The Katana Master",
+   "rating": 5,
+   "pitch": "The classic samurai: heavy armor, a katana in both hands, and the fighter's weapon line for one blade. Weapon expertise lets samurai levels count as fighter levels for katana feats, so Weapon Specialization comes at 5th and the Greater feats at 12th and 18th. Challenge adds your level to damage against the foe that matters, and the order of the warrior adds DR against it.",
+   "online": "1st (challenge and Power Attack); strong at 5th (Weapon Specialization), 11th (honorable stand) and 15th (strike true).",
+   "round": "Round 1: challenge (a swift action) and close in or attack. Round 2+: full attack the challenged foe. Spend resolve to reroll a failed Fort or Will save, or to shake off shaken or sickened. From 11th, declare an honorable stand on a foe you will not run from.",
+   "tags": [
+    "striker",
+    "default"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (a bonus feat) or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 12, Con 14, Int 10, Wis 10, Cha 14. Increases to Str."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Warrior: DR against your challenge target, and honor in all things for a +4 on the roll that matters."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Furious Focus, Weapon Focus, Weapon Specialization, Improved Initiative, Iron Will, Improved Critical, Critical Focus, Greater Weapon Focus, Staggering Critical, Dazing Assault, Blinding Critical, Greater Weapon Specialization."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Furious Focus (human); challenge, resolve"
+    },
+    {
+     "lvl": 2,
+     "text": "Honor in all things"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (katana); weapon expertise (katana)"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Specialization (katana); banner"
+    },
+    {
+     "lvl": 6,
+     "text": "Improved Initiative"
+    },
+    {
+     "lvl": 7,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 8,
+     "text": "Way of the samurai"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (katana); greater resolve"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; honorable stand"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Focus (katana); demanding challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 15,
+     "text": "Dazing Assault; strike true"
+    },
+    {
+     "lvl": 17,
+     "text": "Blinding Critical; true resolve"
+    },
+    {
+     "lvl": 18,
+     "text": "Greater Weapon Specialization (katana)"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 Katana, then +2",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Headband of Deathless Devotion",
+     "why": "resolve as if two levels higher"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "attack and damage"
+    },
+    {
+     "item": "O-yoroi",
+     "why": "AC"
+    },
+    {
+     "item": "Champion's Banner",
+     "why": "challenge as if 4 levels higher"
+    }
+   ],
+   "weak_points": [
+    "A weak Reflex save, and resolve can't reroll it.",
+    "Few challenges a day early on: save them for the big foe.",
+    "No ranged option beyond a backup bow."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat; Furious Focus and Dazing Assault still name it (Ask Your GM). Weapon Focus and the weapon line apply to a weapon group (heavy blades); whether expertise counts for a group feat is a GM call.",
+   "ask_your_gm": [
+    9,
+    5
+   ],
+   "page": 19,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "name": "The Mounted Archer",
+   "rating": 3,
+   "pitch": "The horse archer of old: weapon expertise with the longbow, mounted archer at 4th (only –2 on shots while your horse double moves), and the full archery line. You trade challenge damage, which is melee only, for safety and range. Challenge still gives its order effect, and resolve still keeps you up.",
+   "online": "1st (Point-Blank Shot); strong at 4th (mounted archer), 7th (Manyshot) and 11th (Improved Precise Shot).",
+   "round": "Round 1: challenge for the order effect if it helps, and shoot. Round 2+: full attack from 30 ft. if you can stand still; if you need to move, let the horse double move and shoot at –2. Close to melee with a katana only when a foe is already hurt.",
+   "tags": [
+    "ranged",
+    "mounted"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (a bonus feat) or Hobgoblin."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 14, Dex 19 (17 + 2), Con 14, Int 12, Wis 10, Cha 10. Increases to Dex."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Warrior: honor in all things helps a save or skill check, and way of the samurai pays resolve for a triple-rolled shot."
+    },
+    {
+     "what": "Mount",
+     "text": "A Horse with light barding."
+    },
+    {
+     "what": "Feats",
+     "text": "Point-Blank Shot, Mounted Combat, Precise Shot, Weapon Focus, Rapid Shot, Manyshot, Weapon Specialization, Improved Precise Shot, Greater Weapon Focus, Deadly Aim, Clustered Shots, Pinpoint Targeting, Greater Weapon Specialization."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Point-Blank Shot, Mounted Combat (human); challenge, resolve"
+    },
+    {
+     "lvl": 2,
+     "text": "Honor in all things"
+    },
+    {
+     "lvl": 3,
+     "text": "Precise Shot; weapon expertise (longbow)"
+    },
+    {
+     "lvl": 4,
+     "text": "Mounted archer"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Focus (longbow); banner"
+    },
+    {
+     "lvl": 6,
+     "text": "Rapid Shot"
+    },
+    {
+     "lvl": 7,
+     "text": "Manyshot"
+    },
+    {
+     "lvl": 8,
+     "text": "Way of the samurai"
+    },
+    {
+     "lvl": 9,
+     "text": "Weapon Specialization (longbow); greater resolve"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Precise Shot; honorable stand"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Focus (longbow)"
+    },
+    {
+     "lvl": 13,
+     "text": "Deadly Aim"
+    },
+    {
+     "lvl": 15,
+     "text": "Clustered Shots; strike true"
+    },
+    {
+     "lvl": 17,
+     "text": "Pinpoint Targeting; true resolve"
+    },
+    {
+     "lvl": 18,
+     "text": "Greater Weapon Specialization (longbow)"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 composite longbow at your Strength",
+     "why": "damage"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack and AC"
+    },
+    {
+     "item": "Daikyu of Commanding Presence",
+     "why": "a seeking bow that matches your Strength"
+    },
+    {
+     "item": "Headband of Deathless Devotion",
+     "why": "resolve"
+    },
+    {
+     "item": "Amulet of Natural Armor",
+     "why": "for the horse"
+    }
+   ],
+   "weak_points": [
+    "No challenge damage on arrows: an archer fighter or ranger out-damages you.",
+    "Indoors, the horse and its double move are gone.",
+    "Mounted Archery adds nothing: mounted archer already gives the same –2 and –4."
+   ],
+   "eitr": "Deadly Aim is removed (Risky Strike is free), so you gain a feat. Point-Blank Shot now needs Precise Shot: take Precise Shot at 1st and Point-Blank Shot at 3rd. Weapon Focus covers the bows group.",
+   "ask_your_gm": [
+    12,
+    4
+   ],
+   "page": 20,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "name": "The Naginata Ronin",
+   "rating": 5,
+   "pitch": "A masterless warrior with a reach blade. The naginata's reach and Combat Reflexes let you strike anything that comes close, and its ×4 critical pairs with weapon expertise's +2 to confirm. As a ronin you write your own edicts; your challenge pays off against a foe that targets you first, and without master keeps you on your feet once a combat.",
+   "online": "1st (Power Attack with a reach weapon); strong at 6th (Weapon Specialization) and 8th (without master).",
+   "round": "Round 1: challenge (a swift action) and step to threaten as much ground as you can. Round 2+: full attack, and take attacks of opportunity on every foe that walks in. Step Up keeps a foe from slipping out of reach.",
+   "tags": [
+    "striker",
+    "control"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Half-Orc or Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 12, Con 14, Int 10, Wis 10, Cha 14. Increases to Str."
+    },
+    {
+     "what": "Order",
+     "text": "Ronin: self reliant, without master and chosen destiny, with edicts you write (Ask Your GM)."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Combat Reflexes, Weapon Focus, Weapon Specialization, Step Up, Improved Critical, Critical Focus, Greater Weapon Focus, Staggering Critical, Iron Will, Blinding Critical, Greater Weapon Specialization, Improved Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack; challenge, resolve"
+    },
+    {
+     "lvl": 2,
+     "text": "Self reliant"
+    },
+    {
+     "lvl": 3,
+     "text": "Combat Reflexes; weapon expertise (naginata)"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Focus (naginata); banner"
+    },
+    {
+     "lvl": 6,
+     "text": "Weapon Specialization (naginata)"
+    },
+    {
+     "lvl": 7,
+     "text": "Step Up"
+    },
+    {
+     "lvl": 8,
+     "text": "Without master"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (naginata); greater resolve"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; honorable stand"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Focus (naginata); demanding challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 15,
+     "text": "Iron Will; chosen destiny"
+    },
+    {
+     "lvl": 17,
+     "text": "Blinding Critical; true resolve"
+    },
+    {
+     "lvl": 18,
+     "text": "Greater Weapon Specialization (naginata)"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 Naginata",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "damage"
+    },
+    {
+     "item": "Headband of Deathless Devotion",
+     "why": "resolve"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Fortification",
+     "why": "fewer critical hits"
+    }
+   ],
+   "weak_points": [
+    "The ronin challenge bonus waits for a foe to target you first.",
+    "A foe adjacent to you is inside your reach: step back, or carry a Wakizashi as a backup.",
+    "No human feat: the plan is lean until 6th."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat. Weapon Focus and the weapon line apply to the polearms group.",
+   "ask_your_gm": [
+    3,
+    9
+   ],
+   "page": 21,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "name": "The Sword Saint",
+   "rating": 5,
+   "pitch": "One perfect draw. The Sword Saint challenges a foe, then draws and strikes in one motion for +1d6 damage at 1st, rising to +10d6 at 19th. From 5th the strike shakes every foe within 30 ft., and Dazzling Display and Shatter Defenses turn shaken foes flat-footed. You give up the mount and banner; every iaijutsu strike needs a sheathed sword and an empty off hand.",
+   "online": "1st (iaijutsu strike); strong at 5th (terrifying iaijutsu), 7th (Shatter Defenses) and 10th (iaijutsu as a standard action).",
+   "round": "Before the fight: keep the katana sheathed. Round 1: challenge (a swift action), then iaijutsu strike (a full-round action until 10th, then a standard action, so you can move first). Round 2+: full attack the shaken, flat-footed foe. Each foe takes one iaijutsu strike a day.",
+   "tags": [
+    "striker",
+    "archetype",
+    "duelist"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (a bonus feat)."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 12, Con 14, Int 10, Wis 10, Cha 14. Increases to Str. Cha sets terrifying iaijutsu's DC."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Warrior, or Ronin for a wanderer."
+    },
+    {
+     "what": "Archetype",
+     "text": "Sword Saint: no mount, mounted archer, banner or greater banner; weapon expertise must pick the katana or the wakizashi."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Weapon Focus, Improved Initiative, Weapon Specialization, Dazzling Display, Shatter Defenses, Improved Critical, Critical Focus, Greater Weapon Focus, Staggering Critical, Blinding Critical, Iron Will, Greater Weapon Specialization."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Weapon Focus (katana) (human); iaijutsu strike"
+    },
+    {
+     "lvl": 2,
+     "text": "Honor in all things"
+    },
+    {
+     "lvl": 3,
+     "text": "Improved Initiative; weapon expertise (katana), brutal slash"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Specialization (katana); terrifying iaijutsu"
+    },
+    {
+     "lvl": 6,
+     "text": "Dazzling Display"
+    },
+    {
+     "lvl": 7,
+     "text": "Shatter Defenses"
+    },
+    {
+     "lvl": 8,
+     "text": "Way of the samurai"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (katana); greater resolve"
+    },
+    {
+     "lvl": 10,
+     "text": "Iaijutsu as a standard action"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; honorable stand"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Focus (katana); demanding challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 14,
+     "text": "Roaring iaijutsu"
+    },
+    {
+     "lvl": 15,
+     "text": "Blinding Critical; strike true"
+    },
+    {
+     "lvl": 17,
+     "text": "Iron Will; true resolve"
+    },
+    {
+     "lvl": 18,
+     "text": "Greater Weapon Specialization (katana)"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 Katana, then +2",
+     "why": "the iaijutsu strike"
+    },
+    {
+     "item": "Headband of Deathless Devotion",
+     "why": "resolve"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "damage"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "terrifying iaijutsu DC"
+    },
+    {
+     "item": "Champion's Banner",
+     "why": "challenge as if 4 levels higher"
+    }
+   ],
+   "weak_points": [
+    "Iaijutsu works once per foe per day, and only before you attack that foe: a long fight runs on the normal katana line.",
+    "One-handed: no two-handed Power Attack bonus.",
+    "Until 10th the strike is a full-round action, so you must start adjacent."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat. Dazzling Display and Shatter Defenses are kept. Weapon Focus applies to the heavy blades group.",
+   "ask_your_gm": [
+    9,
+    7
+   ],
+   "page": 22,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "name": "The Yojimbo",
+   "rating": 4,
+   "pitch": "The bodyguard. Each time you challenge, the Yojimbo names an ally as its ward, and while adjacent you can spend your resolve on the ward: a rerolled save, a removed condition, staying up below 0. Bodyguard at 4th (and +1 more when you aid AC) and In Harm's Way let you take the blow yourself. Armor expertise gives armor training in your chosen armor.",
+   "online": "1st (resolute defense); strong at 4th (Bodyguard), 5th (In Harm's Way) and 9th (greater resolve on the ward).",
+   "round": "Round 1: challenge the foe going for your ward, and step next to the ward. Round 2+: attack the challenged foe, and use your attacks of opportunity for Bodyguard (aid the ward's AC by +3). If the ward fails a Will save against a deadly spell, resolute lets the ward roll twice.",
+   "tags": [
+    "tank",
+    "support",
+    "archetype"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Dwarf (Con and Wis)."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 17, Dex 12, Con 16 (14 + 2), Int 10, Wis 12 (10 + 2), Cha 12 (14 – 2). Increases to Str."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Warrior for one master, or Order of the Shield to protect the weak (Ask Your GM)."
+    },
+    {
+     "what": "Archetype",
+     "text": "Yojimbo: no mount, weapon expertise or mounted archer. Armor expertise with O-yoroi or full plate."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Combat Reflexes, Bodyguard (free), In Harm's Way, Shield Focus, Weapon Focus, Saving Shield, Iron Will, Improved Critical, Critical Focus, Staggering Critical, Improved Iron Will, Step Up, Toughness."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack; resolute defense"
+    },
+    {
+     "lvl": 2,
+     "text": "Honor in all things"
+    },
+    {
+     "lvl": 3,
+     "text": "Combat Reflexes; armor expertise"
+    },
+    {
+     "lvl": 4,
+     "text": "Bodyguard (archetype); intercept"
+    },
+    {
+     "lvl": 5,
+     "text": "In Harm's Way; banner"
+    },
+    {
+     "lvl": 6,
+     "text": "Shield Focus"
+    },
+    {
+     "lvl": 7,
+     "text": "Weapon Focus (longsword)"
+    },
+    {
+     "lvl": 8,
+     "text": "Way of the samurai"
+    },
+    {
+     "lvl": 9,
+     "text": "Saving Shield; greater resolve"
+    },
+    {
+     "lvl": 11,
+     "text": "Iron Will; honorable stand"
+    },
+    {
+     "lvl": 12,
+     "text": "Improved Critical (longsword); demanding challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 15,
+     "text": "Staggering Critical; strike true"
+    },
+    {
+     "lvl": 17,
+     "text": "Improved Iron Will; true resolve"
+    },
+    {
+     "lvl": 18,
+     "text": "Step Up"
+    },
+    {
+     "lvl": 19,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "O-yoroi, then mithral",
+     "why": "AC with armor training"
+    },
+    {
+     "item": "+1 heavy shield",
+     "why": "AC"
+    },
+    {
+     "item": "Headband of Deathless Devotion",
+     "why": "resolve for two"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "No weapon expertise: Weapon Specialization and the Greater feats are out of reach.",
+    "You must stay adjacent to the ward to share resolve.",
+    "Your own damage is low; you win by keeping the party alive."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat. Shield Focus is improved (+4 AC against ranged weapons) and Iron Guard (Shield Focus, BAB +6) gives evasion with a heavy shield: take it at 7th.",
+   "ask_your_gm": [
+    3,
+    7
+   ],
+   "page": 23,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "name": "The Warrior Poet",
+   "rating": 4,
+   "pitch": "Combat as an art. The Warrior Poet fights in no armor with Charisma to AC, finesses a katana, naginata or glaive with Dexterity, and adds half its level to damage from 4th. Spring Attack comes free at 6th, then Improved and Greater Spring Attack at 12th and 18th, so you hit and move every round. Flourishes add speed, uncanny dodge and Vital Strike on the move.",
+   "online": "1st (Weapon Finesse and dancer's grace); strong at 4th (graceful strike), 6th (Spring Attack) and 13th (Vital Strike with Spring Attack).",
+   "round": "Round 1: challenge (a swift action), then move, strike and move away with Spring Attack. Round 2+: keep moving: challenge damage applies only to your first hit each round, so one big hit a round costs you little.",
+   "tags": [
+    "duelist",
+    "skirmisher",
+    "archetype"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (a bonus feat) or Elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 19 (17 + 2), Con 13, Int 11, Wis 8, Cha 16. Increases to Dex, then Cha."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Songbird (written for the samurai: dodge AC and saves against your target in no armor, and poetic inspiration at 8th) or Order of the Warrior."
+    },
+    {
+     "what": "Archetype",
+     "text": "Warrior Poet: no medium or heavy armor or shields, no mount, weapon expertise, banners, mounted archer, demanding challenge or bonus combat feats."
+    },
+    {
+     "what": "Flourishes",
+     "text": "Exodus of Hidden Elf Isle at 1st (+10 ft.), Kitsune's Mystique at 3rd (Improved Feint), Hidden Name 871's Guidance at 5th (uncanny dodge), Exodus of Hidden Elf Isle at 9th, Chrysanthemum's Blooming at 13th, Hidden Name 871's Guidance at 17th, Petals on the Wind at 20th."
+    },
+    {
+     "what": "Feats",
+     "text": "Dodge, Weapon Focus, Combat Reflexes, Improved Initiative, Iron Will, Improved Critical, Critical Focus, Toughness, Improved Vital Strike, Staggering Critical, Improved Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Finesse (archetype), Dodge, Weapon Focus (katana) (human); flourish: Exodus of Hidden Elf Isle"
+    },
+    {
+     "lvl": 2,
+     "text": "Versatile performance"
+    },
+    {
+     "lvl": 3,
+     "text": "Combat Reflexes, Improved Feint (archetype); flourish: Kitsune's Mystique"
+    },
+    {
+     "lvl": 4,
+     "text": "Graceful strike"
+    },
+    {
+     "lvl": 5,
+     "text": "Improved Initiative; flourish: Hidden Name 871's Guidance"
+    },
+    {
+     "lvl": 6,
+     "text": "Spring Attack (archetype)"
+    },
+    {
+     "lvl": 7,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 8,
+     "text": "Poetic inspiration"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (katana); flourish: Exodus of Hidden Elf Isle"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; honorable stand"
+    },
+    {
+     "lvl": 12,
+     "text": "Improved Spring Attack (archetype)"
+    },
+    {
+     "lvl": 13,
+     "text": "Toughness, Vital Strike (archetype); flourish: Chrysanthemum's Blooming"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Vital Strike"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical; flourish: Hidden Name 871's Guidance"
+    },
+    {
+     "lvl": 18,
+     "text": "Greater Spring Attack (archetype)"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand; flourish: Petals on the Wind"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 Katana",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack and AC"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "dancer's grace AC"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    },
+    {
+     "item": "Bracers of Armor",
+     "why": "armor AC in no armor"
+    }
+   ],
+   "weak_points": [
+    "Low hit points (Con 13) for a front-liner, and no armor; Toughness at 13th helps a little.",
+    "Challenge damage only once a round.",
+    "Graceful strike needs a Dex-to-hit attack, so Str stays low and damage comes from half your level."
+   ],
+   "eitr": "Weapon Finesse is removed, but EitR finesse covers only light and agile weapons: the warrior poet's own rule still matters for a katana. Dodge includes Mobility. Improved Feint becomes Deft Maneuvers. The Spring Attack line is free and ignores prerequisites, so nothing else changes.",
+   "ask_your_gm": [
+    7,
+    9
+   ],
+   "page": 24,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "name": "The Brawling Blademaster",
+   "rating": 4,
+   "pitch": "Blade and fist. The Brawling Blademaster strikes with a katana in one hand and kicks and punches with the rest, with monk unarmed damage. Two-Weapon Fighting comes free at 3rd; from 4th, mixing a blade and a fist against your challenge target costs no extra –2, and from 5th challenge no longer lowers your AC. Bonus feats from the two-weapon line ignore their Dex prerequisites.",
+   "online": "3rd (Two-Weapon Fighting); strong at 4th (harmonious flow), 6th (Improved Two-Weapon Fighting) and 12th (Greater).",
+   "round": "Round 1: challenge (a swift action) and close. Round 2+: full attack with the katana and unarmed strikes against the challenged foe; challenge damage adds to every hit, so more attacks means more damage.",
+   "tags": [
+    "striker",
+    "archetype"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (a bonus feat) or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 15, Con 14, Int 10, Wis 10, Cha 10. Increases to Str. Dex 15 for Double Slice."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Warrior."
+    },
+    {
+     "what": "Archetype",
+     "text": "Brawling Blademaster: light armor and no shields; no mount, weapon expertise, mounted archer or banners."
+    },
+    {
+     "what": "Feats",
+     "text": "Improved Unarmed Strike (free), Power Attack, Weapon Focus, Two-Weapon Fighting (free), Improved Initiative, Double Slice, Improved Two-Weapon Fighting, Combat Reflexes, Improved Critical, Critical Focus, Greater Two-Weapon Fighting, Staggering Critical, Blinding Critical, Two-Weapon Rend."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Improved Unarmed Strike (archetype), Power Attack, Weapon Focus (katana) (human); challenge, resolve"
+    },
+    {
+     "lvl": 2,
+     "text": "Honor in all things; nimble"
+    },
+    {
+     "lvl": 3,
+     "text": "Two-Weapon Fighting (archetype), Improved Initiative"
+    },
+    {
+     "lvl": 4,
+     "text": "Harmonious flow"
+    },
+    {
+     "lvl": 5,
+     "text": "Double Slice; perfect clarity"
+    },
+    {
+     "lvl": 6,
+     "text": "Improved Two-Weapon Fighting (bonus feat, no Dex prerequisite)"
+    },
+    {
+     "lvl": 7,
+     "text": "Combat Reflexes"
+    },
+    {
+     "lvl": 8,
+     "text": "Way of the samurai"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (katana); greater resolve"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; honorable stand"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Two-Weapon Fighting (bonus feat, no Dex prerequisite); demanding challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 14,
+     "text": "Superior focus"
+    },
+    {
+     "lvl": 15,
+     "text": "Blinding Critical; strike true"
+    },
+    {
+     "lvl": 17,
+     "text": "Iron Will; true resolve"
+    },
+    {
+     "lvl": 18,
+     "text": "Two-Weapon Rend (bonus feat, no Dex prerequisite)"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 Katana",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "enhancement for unarmed strikes"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "damage on every hit"
+    },
+    {
+     "item": "Mithral chain shirt",
+     "why": "light armor AC"
+    },
+    {
+     "item": "Headband of Deathless Devotion",
+     "why": "resolve"
+    }
+   ],
+   "weak_points": [
+    "Light armor only: lower AC than other samurai, though perfect clarity removes the challenge penalty.",
+    "No weapon expertise: no Weapon Specialization.",
+    "Two weapons to enchant (the katana and an amulet for your fists)."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free). Improved Unarmed Strike becomes Unarmed Combatant and Improved Two-Weapon Fighting merges into Greater Two-Weapon Fighting (Dex 15, BAB +6): take Greater at 6th and gain a feat at 12th. Agree what the archetype's free Improved Unarmed Strike grants (Ask Your GM).",
+   "ask_your_gm": [
+    9,
+    7
+   ],
+   "page": 25,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "name": "The Ironbound Sword",
+   "rating": 4,
+   "pitch": "Win without killing. The Ironbound Sword deals nonlethal damage with any weapon at no penalty, gets +2 on maneuvers against a foe its last hit struck nonlethally, and from 3rd counts samurai levels as fighter levels for every fighter prerequisite. With a naginata and the trip line you knock foes down and strike them as they rise; subduing knockout ends a fight once a day.",
+   "online": "1st (Improved Trip); strong at 3rd (merciful combatant), 5th (subduing knockout) and 6th (Greater Trip).",
+   "round": "Round 1: challenge, then trip from reach. Round 2+: full attack with nonlethal blows; a tripped foe that stands provokes from Greater Trip. Save subduing knockout for the foe you most need out of the fight.",
+   "tags": [
+    "control",
+    "archetype"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (a bonus feat)."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 13, Con 14, Int 13, Wis 8, Cha 13. Increases to Str."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Blue Rose: offer surrender, then fight; flat of the blade fits the archetype (Ask Your GM)."
+    },
+    {
+     "what": "Archetype",
+     "text": "Ironbound Sword: no weapon expertise, banner or greater banner."
+    },
+    {
+     "what": "Feats",
+     "text": "Combat Expertise, Improved Trip, Power Attack, Weapon Focus, Greater Trip, Weapon Specialization, Combat Reflexes, Felling Smash, Improved Critical, Critical Focus, Greater Weapon Focus, Staggering Critical, Greater Weapon Specialization."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Combat Expertise, Improved Trip (human); challenge, resolve"
+    },
+    {
+     "lvl": 2,
+     "text": "Flat of the blade"
+    },
+    {
+     "lvl": 3,
+     "text": "Power Attack; merciful combatant"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Focus (naginata); subduing knockout"
+    },
+    {
+     "lvl": 6,
+     "text": "Greater Trip"
+    },
+    {
+     "lvl": 7,
+     "text": "Weapon Specialization (naginata)"
+    },
+    {
+     "lvl": 8,
+     "text": "Inner peace"
+    },
+    {
+     "lvl": 9,
+     "text": "Combat Reflexes; greater resolve"
+    },
+    {
+     "lvl": 11,
+     "text": "Felling Smash; honorable stand"
+    },
+    {
+     "lvl": 12,
+     "text": "Improved Critical (naginata); demanding challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 14,
+     "text": "Blade reversal"
+    },
+    {
+     "lvl": 15,
+     "text": "Greater Weapon Focus (naginata); shield of blades"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical; true resolve"
+    },
+    {
+     "lvl": 18,
+     "text": "Greater Weapon Specialization (naginata)"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 Naginata, then +2",
+     "why": "attack, damage and trip"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "maneuvers"
+    },
+    {
+     "item": "Headband of Deathless Devotion",
+     "why": "resolve"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "Large and four-legged foes are hard to trip.",
+    "Nonlethal does nothing to undead and constructs: switch to lethal blows.",
+    "Int 13 and Dex 13 thin out your Str and Con."
+   ],
+   "eitr": "Combat Expertise and Improved Trip merge into Deft Maneuvers (Dex 13); Greater Trip needs Deft Maneuvers, Dex 13 and BAB +6. Power Attack is removed. You gain two feats and can drop Int to 10. Felling Smash names removed feats (Ask Your GM).",
+   "ask_your_gm": [
+    3,
+    9
+   ],
+   "page": 26,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "name": "The Daisho Duelist",
+   "rating": 4,
+   "pitch": "The paired swords: a katana in the main hand and a wakizashi in the other. Samurai are proficient with both, so the katana needs no exotic feat. Weapon expertise puts the fighter's weapon line on the katana, and challenge adds your full level to every hit on the challenged foe, so each extra attack from the two-weapon line is worth more to you than to most fighters.",
+   "online": "1st (Two-Weapon Fighting); strong at 6th (Improved Two-Weapon Fighting), 11th (Greater) and 13th (Two-Weapon Rend).",
+   "round": "Round 1: challenge (a swift action) and close. Round 2+: full attack with both blades; challenge damage applies to every hit on your target. Weapon expertise draws the katana as a free action, so you can start with a bow and switch.",
+   "tags": [
+    "striker",
+    "two-weapon"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (a bonus feat)."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16, Dex 17 (15 + 2), Con 14, Int 10, Wis 11, Cha 12. Increases to Dex at 4th and 8th (19 for Greater Two-Weapon Fighting), then Str."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Warrior: DR against your target makes up for the lighter armor a Dex build wears."
+    },
+    {
+     "what": "Weapons",
+     "text": "A Katana (main hand) and a Wakizashi (off hand, light)."
+    },
+    {
+     "what": "Feats",
+     "text": "Two-Weapon Fighting, Weapon Focus, Double Slice, Weapon Specialization, Improved Two-Weapon Fighting, Two-Weapon Defense, Improved Critical, Greater Two-Weapon Fighting, Greater Weapon Focus, Two-Weapon Rend, Critical Focus, Staggering Critical, Greater Weapon Specialization, Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Two-Weapon Fighting, Weapon Focus (katana) (human); challenge, resolve"
+    },
+    {
+     "lvl": 2,
+     "text": "Honor in all things"
+    },
+    {
+     "lvl": 3,
+     "text": "Double Slice; weapon expertise (katana)"
+    },
+    {
+     "lvl": 4,
+     "text": "Challenge 2/day; Dex to 18"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Specialization (katana); banner"
+    },
+    {
+     "lvl": 6,
+     "text": "Improved Two-Weapon Fighting"
+    },
+    {
+     "lvl": 7,
+     "text": "Two-Weapon Defense; challenge 3/day"
+    },
+    {
+     "lvl": 8,
+     "text": "Way of the samurai; Dex to 19"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (katana); greater resolve"
+    },
+    {
+     "lvl": 10,
+     "text": "Challenge 4/day"
+    },
+    {
+     "lvl": 11,
+     "text": "Greater Two-Weapon Fighting; honorable stand"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Focus (katana); demanding challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "Two-Weapon Rend"
+    },
+    {
+     "lvl": 14,
+     "text": "Greater banner"
+    },
+    {
+     "lvl": 15,
+     "text": "Critical Focus; strike true"
+    },
+    {
+     "lvl": 16,
+     "text": "Challenge 6/day"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical; true resolve"
+    },
+    {
+     "lvl": 18,
+     "text": "Greater Weapon Specialization (katana)"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 Katana and +1 Wakizashi",
+     "why": "two weapons to enchant"
+    },
+    {
+     "item": "Belt of Physical Might",
+     "why": "Str and Dex"
+    },
+    {
+     "item": "Mithral breastplate",
+     "why": "medium armor with a higher Dex cap"
+    },
+    {
+     "item": "Headband of Deathless Devotion",
+     "why": "resolve"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Two weapons to enchant and a split between Str and Dex: each hit is smaller than a two-hander's.",
+    "Full attacks or nothing: a foe that keeps moving leaves you with one katana swing a round.",
+    "The wakizashi gets none of the katana's feats; weapon expertise covers one weapon only."
+   ],
+   "eitr": "Improved Two-Weapon Fighting merges into Greater Two-Weapon Fighting (Dex 15, BAB +6): take Greater at 6th and gain a feat at 11th. Weapon Focus and the weapon line apply to the heavy blades group, which covers the katana; whether weapon expertise counts for a group feat is a GM call.",
+   "ask_your_gm": [
+    9
+   ],
+   "page": 27,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "name": "The Glory Seeker (Order of the Flame)",
+   "rating": 3,
+   "pitch": "Fame at any price. The Order of the Flame has no flat challenge bonus: when you drop your challenge target you issue a glorious challenge to a foe within 15 ft., and each one in a row adds +2 more damage and –2 more AC. Cornugon Smash demoralizes with every Power Attack hit, daunting success shakes everyone near you on a critical, and Shatter Defenses makes the shaken foes flat-footed.",
+   "online": "1st (Power Attack and challenge); strong at 7th (Cornugon Smash), 8th (daunting success) and 9th (Shatter Defenses).",
+   "round": "Round 1: challenge (a swift action) the weakest foe you can drop fast, and close. Round 2+: full attack; each Power Attack hit demoralizes. When the target drops, issue a glorious challenge to the next foe within 15 ft. and keep going. Stop the chain before the AC penalty gets you killed.",
+   "tags": [
+    "striker",
+    "intimidate"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (a bonus feat) or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 12, Con 14, Int 10, Wis 10, Cha 14. Increases to Str. Cha for Intimidate and blaze of glory."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Flame: foolhardy rush (2nd), daunting success (8th), blaze of glory (15th). Knowledge (local) and Survival become class skills, and you add 1/2 your level to Intimidate while at full hit points."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Furious Focus, Weapon Focus, Weapon Specialization, Dazzling Display, Cornugon Smash, Shatter Defenses, Improved Critical, Greater Weapon Focus, Critical Focus, Staggering Critical, Deadly Stroke, Greater Weapon Specialization, Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Furious Focus (human); challenge, resolve"
+    },
+    {
+     "lvl": 2,
+     "text": "Foolhardy rush"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (katana); weapon expertise (katana)"
+    },
+    {
+     "lvl": 4,
+     "text": "Challenge 2/day; Str to 20"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Specialization (katana); banner"
+    },
+    {
+     "lvl": 6,
+     "text": "Dazzling Display"
+    },
+    {
+     "lvl": 7,
+     "text": "Cornugon Smash; challenge 3/day"
+    },
+    {
+     "lvl": 8,
+     "text": "Daunting success"
+    },
+    {
+     "lvl": 9,
+     "text": "Shatter Defenses; greater resolve"
+    },
+    {
+     "lvl": 10,
+     "text": "Challenge 4/day"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Critical (katana); honorable stand"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Focus (katana); demanding challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 14,
+     "text": "Greater banner"
+    },
+    {
+     "lvl": 15,
+     "text": "Staggering Critical; blaze of glory"
+    },
+    {
+     "lvl": 16,
+     "text": "Challenge 6/day"
+    },
+    {
+     "lvl": 17,
+     "text": "Deadly Stroke; true resolve"
+    },
+    {
+     "lvl": 18,
+     "text": "Greater Weapon Specialization (katana)"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 Katana, then +2",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "attack, damage and Intimidate"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "Intimidate"
+    },
+    {
+     "item": "Headband of Deathless Devotion",
+     "why": "resolve"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Each glorious challenge stacks –2 AC: a long chain against a crowd can drop you.",
+    "No flat challenge bonus: the order pays off only when foes fall one after another.",
+    "Demoralizing does nothing to mindless foes and those immune to fear."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat; Furious Focus and Cornugon Smash name it (Ask Your GM). Dazzling Display, Shatter Defenses and Deadly Stroke are kept. Weapon Focus applies to the heavy blades group.",
+   "ask_your_gm": [
+    3,
+    9
+   ],
+   "page": 28,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "name": "The Dragon Captain (Order of the Dragon)",
+   "rating": 4,
+   "pitch": "A samurai who fights for the band. The Order of the Dragon gives every ally +1 to hit your challenge target while you threaten it (rising every four levels), +3 when you aid another, and from 8th a standard action that gives the whole party AC, attack or a free move. With a wakizashi and a heavy shield you hold the line, share teamwork feats with the party's melee and take hits meant for others.",
+   "online": "1st (Paired Opportunists and the shield); strong at 2nd (aid allies), 8th (strategy) and 15th (act as one).",
+   "round": "Round 1: challenge the foe the party is fighting, and step to flank it with an ally. Round 2+: attack, or use aid another for +3 on an ally's attack or AC. From 8th, open a hard fight with strategy (+2 attack for everyone in 30 ft.).",
+   "tags": [
+    "support",
+    "tank",
+    "teamwork"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (a bonus feat)."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 14, Con 14, Int 10, Wis 13, Cha 12. Increases to Str."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Dragon: Perception and Survival become class skills."
+    },
+    {
+     "what": "Weapons",
+     "text": "A Wakizashi and a heavy steel shield; Full Plate or O-yoroi."
+    },
+    {
+     "what": "Feats",
+     "text": "Shield Focus, Paired Opportunists, Weapon Focus, Outflank, Weapon Specialization, Saving Shield, Combat Reflexes, Bodyguard, Greater Weapon Focus, In Harm's Way, Improved Critical, Critical Focus, Greater Weapon Specialization, Iron Will."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Shield Focus, Paired Opportunists (human); challenge, resolve"
+    },
+    {
+     "lvl": 2,
+     "text": "Aid allies"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (wakizashi); weapon expertise (wakizashi)"
+    },
+    {
+     "lvl": 4,
+     "text": "Challenge 2/day"
+    },
+    {
+     "lvl": 5,
+     "text": "Outflank; banner"
+    },
+    {
+     "lvl": 6,
+     "text": "Weapon Specialization (wakizashi)"
+    },
+    {
+     "lvl": 7,
+     "text": "Saving Shield; challenge 3/day"
+    },
+    {
+     "lvl": 8,
+     "text": "Strategy"
+    },
+    {
+     "lvl": 9,
+     "text": "Combat Reflexes; greater resolve"
+    },
+    {
+     "lvl": 10,
+     "text": "Challenge 4/day"
+    },
+    {
+     "lvl": 11,
+     "text": "Bodyguard; honorable stand"
+    },
+    {
+     "lvl": 12,
+     "text": "Greater Weapon Focus (wakizashi); demanding challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "In Harm's Way"
+    },
+    {
+     "lvl": 14,
+     "text": "Greater banner"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Critical (wakizashi); act as one"
+    },
+    {
+     "lvl": 16,
+     "text": "Challenge 6/day"
+    },
+    {
+     "lvl": 17,
+     "text": "Critical Focus; true resolve"
+    },
+    {
+     "lvl": 18,
+     "text": "Greater Weapon Specialization (wakizashi)"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 Wakizashi",
+     "why": "attack and damage"
+    },
+    {
+     "item": "+1 heavy shield, then +3",
+     "why": "AC"
+    },
+    {
+     "item": "Full Plate",
+     "why": "AC"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    },
+    {
+     "item": "Champion's Banner",
+     "why": "challenge as if 4 levels higher"
+    }
+   ],
+   "weak_points": [
+    "Teamwork feats need an ally who has them too: talk to the party before you take Paired Opportunists and Outflank.",
+    "Low damage of your own; you win by making the party hit harder.",
+    "Strategy and act as one cost a standard action each."
+   ],
+   "eitr": "Shield Focus is improved (+4 AC against ranged weapons), and Iron Guard (Shield Focus, BAB +6) gives evasion with a heavy shield: take it at 7th in place of Saving Shield if you like. Weapon Focus applies to the light blades group.",
+   "ask_your_gm": [
+    3,
+    9
+   ],
+   "page": 29,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "name": "The Mounted Lancer (Order of the Lion)",
+   "rating": 3,
+   "pitch": "The charging horseman. A samurai's mount is a combat-trained horse at your full level, and a lance deals triple damage with Spirited Charge, plus your level against the challenge target. Ride-By Attack lets you charge through and keep moving, the banner adds to every charge, and the Order of the Lion gives AC against your target and rallies allies for your lord.",
+   "online": "1st (Mounted Combat); strong at 3rd (Ride-By Attack), 5th (Spirited Charge and the banner) and 8th (for the king).",
+   "round": "Round 1: challenge (a swift action), then charge with the lance; Ride-By Attack carries you past. Round 2+: charge again from a distance, or dismount and fight with a katana where the horse can't go.",
+   "tags": [
+    "mounted",
+    "charger"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (a bonus feat)."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 12, Con 14, Int 10, Wis 10, Cha 14. Increases to Str. Cha for for the king."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Lion: lion's call (2nd), for the king (8th), shield of the liege (15th)."
+    },
+    {
+     "what": "Mount",
+     "text": "A Horse with barding."
+    },
+    {
+     "what": "Weapons",
+     "text": "A Lance for the charge and a Katana for the ground (weapon expertise draws it as a free action)."
+    },
+    {
+     "what": "Feats",
+     "text": "Mounted Combat, Power Attack, Ride-By Attack, Spirited Charge, Weapon Focus, Trample, Improved Critical, Critical Focus, Iron Will, Staggering Critical, Improved Iron Will, Blinding Critical, Toughness, Improved Initiative."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Mounted Combat, Power Attack (human); challenge, resolve, mount"
+    },
+    {
+     "lvl": 2,
+     "text": "Lion's call"
+    },
+    {
+     "lvl": 3,
+     "text": "Ride-By Attack; weapon expertise (katana)"
+    },
+    {
+     "lvl": 4,
+     "text": "Mounted archer; challenge 2/day"
+    },
+    {
+     "lvl": 5,
+     "text": "Spirited Charge; banner"
+    },
+    {
+     "lvl": 6,
+     "text": "Weapon Focus (lance)"
+    },
+    {
+     "lvl": 7,
+     "text": "Trample; challenge 3/day"
+    },
+    {
+     "lvl": 8,
+     "text": "For the king"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (lance); greater resolve"
+    },
+    {
+     "lvl": 10,
+     "text": "Challenge 4/day"
+    },
+    {
+     "lvl": 11,
+     "text": "Iron Will; honorable stand"
+    },
+    {
+     "lvl": 12,
+     "text": "Critical Focus; demanding challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 14,
+     "text": "Greater banner"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Iron Will; shield of the liege"
+    },
+    {
+     "lvl": 16,
+     "text": "Challenge 6/day"
+    },
+    {
+     "lvl": 17,
+     "text": "Toughness; true resolve"
+    },
+    {
+     "lvl": 18,
+     "text": "Blinding Critical"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Initiative; challenge 7/day"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 Lance, then +2",
+     "why": "attack and charge damage"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "damage"
+    },
+    {
+     "item": "Barding and an Amulet of Natural Armor",
+     "why": "for the horse"
+    },
+    {
+     "item": "Champion's Banner",
+     "why": "challenge and banner"
+    },
+    {
+     "item": "Headband of Deathless Devotion",
+     "why": "resolve"
+    }
+   ],
+   "weak_points": [
+    "Indoors and in dungeons the horse is left behind, and so is most of this build.",
+    "One big hit a round: charges need a straight, clear line.",
+    "The katana gets no feats: on foot you are a plain fighter with challenge."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat. The mounted feats are unchanged. Weapon Focus applies to the spears group.",
+   "ask_your_gm": [
+    4,
+    3,
+    9
+   ],
+   "page": 30,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "name": "The Sovereign Blade",
+   "rating": 3,
+   "pitch": "A samurai taught by the sovereign dragons. The Sovereign Blade gives up the mount and the three bonus feats for +2 on saves against spells of an opposed alignment descriptor, resolve spent to turn your armor golden (energy resistance equal to half your level) from 4th, and from 6th a 30-ft. sonic cone that works as dragon's breath. Weapon expertise and the banner stay, so the katana line is intact, one feat lighter at each of 6th, 12th and 18th.",
+   "online": "1st (Power Attack); strong at 4th (golden armor), 5th (Weapon Specialization) and 6th (sovereign breath).",
+   "round": "Round 1: challenge, and if foes are bunched, breathe the sonic cone first. Round 2+: full attack the challenged foe. Before a dragon or a fire-caster, spend resolve on golden armor.",
+   "tags": [
+    "striker",
+    "archetype"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human (a bonus feat)."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 12, Con 14, Int 10, Wis 10, Cha 14. Increases to Str."
+    },
+    {
+     "what": "Order",
+     "text": "Order of the Warrior."
+    },
+    {
+     "what": "Archetype",
+     "text": "Sovereign Blade: no mount, mounted archer or bonus feats. Alignment must be partly neutral."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Furious Focus, Weapon Focus, Weapon Specialization, Improved Initiative, Improved Critical, Critical Focus, Greater Weapon Focus, Staggering Critical, Iron Will, Greater Weapon Specialization."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Furious Focus (human); dogmatic denial"
+    },
+    {
+     "lvl": 2,
+     "text": "Honor in all things"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (katana); weapon expertise (katana)"
+    },
+    {
+     "lvl": 4,
+     "text": "Golden armor"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Specialization (katana); banner"
+    },
+    {
+     "lvl": 6,
+     "text": "Sovereign breath 1/day"
+    },
+    {
+     "lvl": 7,
+     "text": "Improved Initiative"
+    },
+    {
+     "lvl": 8,
+     "text": "Way of the samurai"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (katana); greater resolve"
+    },
+    {
+     "lvl": 10,
+     "text": "Challenge 4/day"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; honorable stand"
+    },
+    {
+     "lvl": 12,
+     "text": "Sovereign breath 2/day; demanding challenge"
+    },
+    {
+     "lvl": 13,
+     "text": "Greater Weapon Focus (katana)"
+    },
+    {
+     "lvl": 14,
+     "text": "Greater banner"
+    },
+    {
+     "lvl": 15,
+     "text": "Staggering Critical; strike true"
+    },
+    {
+     "lvl": 16,
+     "text": "Challenge 6/day"
+    },
+    {
+     "lvl": 17,
+     "text": "Iron Will; true resolve"
+    },
+    {
+     "lvl": 18,
+     "text": "Sovereign breath 3/day"
+    },
+    {
+     "lvl": 19,
+     "text": "Greater Weapon Specialization (katana)"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 Katana, then +2",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "attack and damage"
+    },
+    {
+     "item": "O-yoroi",
+     "why": "AC, and golden armor"
+    },
+    {
+     "item": "Headband of Deathless Devotion",
+     "why": "resolve, which golden armor spends"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Three fewer feats than any other samurai.",
+    "The breath's caster level is only half your level, so it falls behind as a damage source.",
+    "Golden armor spends the resolve that keeps you alive."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat back; Furious Focus names it (Ask Your GM). Weapon Focus applies to the heavy blades group.",
+   "ask_your_gm": [
+    7,
+    9
+   ],
+   "page": 31,
+   "classes": [
+    [
+     "Samurai",
+     20
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Hit points",
+   "text": "RAW hit points are rolled. The samples show the average rounded down (RAW) and the Gambit HOUSE RULE value (average rounded up after 1st). Confirm which your table uses.",
+   "entries": [],
+   "page": 37
+  },
+  {
+   "n": 2,
+   "title": "Crafting time and discounts",
+   "text": "The level-12 standard ignores crafting time. In a normal campaign crafting takes 1 day per 1,000 gp of price; agree how much downtime you get and whether crafted items cost half price.",
+   "entries": [],
+   "page": 37
+  },
+  {
+   "n": 3,
+   "title": "Order edicts and cavalier orders",
+   "text": "Breaking an edict costs your order's challenge benefit for 24 hours, and what counts as a breach is the GM's call. The class text calls samurai in cavalier orders rare, so agree with your GM before you take one. Ronin write their own edicts, subject to approval.",
+   "entries": [
+    "Order",
+    "Order of the Dragon",
+    "Order of the Lion",
+    "Order of the Cockatrice",
+    "Order of the Flame",
+    "Order of the Star",
+    "Order of the Shield",
+    "Order of the Blue Rose",
+    "Order of the Songbird",
+    "Order of the Eclipse",
+    "The Naginata Ronin",
+    "The Yojimbo",
+    "The Ironbound Sword",
+    "The Glory Seeker (Order of the Flame)",
+    "The Dragon Captain (Order of the Dragon)",
+    "The Mounted Lancer (Order of the Lion)"
+   ],
+   "page": 37
+  },
+  {
+   "n": 4,
+   "title": "Mounts in the campaign",
+   "text": "A Large horse can't follow you through most dungeons, doors and stairs. Ask how much of the campaign is indoors before you build around the mount; most samurai paths here fight on foot.",
+   "entries": [
+    "Mount",
+    "Mammoth Rider",
+    "The Mounted Archer",
+    "The Mounted Lancer (Order of the Lion)"
+   ],
+   "page": 37
+  },
+  {
+   "n": 5,
+   "title": "What counts as defeating your challenge target",
+   "text": "You regain a use of resolve when you defeat your challenge target. The class text says this is usually dropping it to 0 hit points or fewer, but the GM might count a foe that surrenders or flees. Agree on it, since resolve is your lifeline.",
+   "entries": [
+    "Resolve",
+    "The Katana Master"
+   ],
+   "page": 37
+  },
+  {
+   "n": 6,
+   "title": "Uncommon races",
+   "text": "Races from bestiaries, regional books or campaign guides need your GM's approval at many tables.",
+   "entries": [],
+   "page": 37
+  },
+  {
+   "n": 7,
+   "title": "Hidden Far East and setting-bound options",
+   "text": "Most samurai archetypes come from Hidden Far East books (Hidden Elf Isle, Lung Wa, Hidden Island Empire). Outside a Hidden Far East campaign they may need a background reason or GM approval.",
+   "entries": [
+    "Warrior Poet",
+    "Ironbound Sword",
+    "Sovereign Blade",
+    "Ward Speaker",
+    "Hidden Golden Legionnaire",
+    "Hidden Order Knight",
+    "The Sword Saint",
+    "The Yojimbo",
+    "The Warrior Poet",
+    "The Brawling Blademaster",
+    "The Sovereign Blade"
+   ],
+   "page": 37
+  },
+  {
+   "n": 8,
+   "title": "Leadership and followers",
+   "text": "Leadership (from The Boss capstone) is banned or limited at many tables.",
+   "entries": [
+    "The Boss"
+   ],
+   "page": 37
+  },
+  {
+   "n": 9,
+   "title": "Feats under The Elephant in the Room",
+   "text": "EitR removes Power Attack, Combat Expertise, Weapon Finesse and more; feats and class features that name a removed feat need a ruling.",
+   "entries": [
+    "Furious Focus",
+    "Dazing Assault",
+    "Improved Trip",
+    "The Katana Master",
+    "The Naginata Ronin",
+    "The Sword Saint",
+    "The Warrior Poet",
+    "The Brawling Blademaster",
+    "The Ironbound Sword",
+    "The Daisho Duelist",
+    "The Glory Seeker (Order of the Flame)",
+    "The Dragon Captain (Order of the Dragon)",
+    "The Mounted Lancer (Order of the Lion)",
+    "The Sovereign Blade"
+   ],
+   "page": 37
+  },
+  {
+   "n": 10,
+   "title": "Unchained stamina",
+   "text": "Combat Stamina and the stamina tricks are an optional Unchained system. The Gambit uses Unchained (R0004), but confirm that stamina is part of it.",
+   "entries": [
+    "Combat Stamina"
+   ],
+   "page": 37
+  },
+  {
+   "n": 11,
+   "title": "Rules that name the cavalier",
+   "text": "The samurai is the cavalier's alternate class, but some items and prestige classes name only the cavalier (the valiant weapon property, the battle herald's banner). Agree with your GM whether they work for a samurai's challenge and banner.",
+   "entries": [
+    "Battle Herald",
+    "Valiant"
+   ],
+   "page": 37
+  },
+  {
+   "n": 12,
+   "title": "Weapon expertise and the composite longbow",
+   "text": "Weapon expertise lists the longbow. The reference files don't say whether that covers a composite longbow, the bow an archer wants for Strength to damage. Agree with your GM before you build an archer.",
+   "entries": [
+    "The Mounted Archer"
+   ],
+   "page": 37
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 35,
+  "depends_page": 35,
+  "depends_on_eitr": {
+   "Power Attack": "Removed under The Elephant in the Room: Risky Strike gives the same trade to everyone.",
+   "Weapon Focus": "Rating 3 under The Elephant in the Room: Applies to a whole weapon group.",
+   "Furious Focus": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Improved Critical": "Rating 4 under The Elephant in the Room: Applies to a whole weapon group.",
+   "Dazing Assault": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Cleave": "Rating 3 under The Elephant in the Room: Needs only Str 13 and BAB +1.",
+   "Combat Expertise": "Removed under The Elephant in the Room: Defensive Stance gives the same trade to everyone.",
+   "Improved Trip": "Rating 3 under The Elephant in the Room: Its prerequisite Combat Expertise is removed by EitR. ASK YOUR GM.",
+   "Deadly Aim": "Removed under The Elephant in the Room: Risky Strike gives the same trade to everyone.",
+   "Dodge": "Rating 4 under The Elephant in the Room: Now includes Mobility."
+  },
+  "dependent_keys": [
+   "feat:Power Attack",
+   "feat:Weapon Focus",
+   "feat:Furious Focus",
+   "feat:Improved Critical",
+   "feat:Dazing Assault",
+   "feat:Cleave",
+   "feat:Combat Expertise",
+   "feat:Improved Trip",
+   "feat:Deadly Aim",
+   "feat:Dodge"
+  ],
+  "dependent": [
+   "feat:Power Attack",
+   "feat:Weapon Focus",
+   "feat:Furious Focus",
+   "feat:Improved Critical",
+   "feat:Dazing Assault",
+   "feat:Cleave",
+   "feat:Combat Expertise",
+   "feat:Improved Trip",
+   "feat:Deadly Aim",
+   "feat:Dodge",
+   "Build path: The Katana Master",
+   "Build path: The Mounted Archer",
+   "Build path: The Naginata Ronin",
+   "Build path: The Sword Saint",
+   "Build path: The Yojimbo",
+   "Build path: The Warrior Poet",
+   "Build path: The Brawling Blademaster",
+   "Build path: The Ironbound Sword",
+   "Build path: The Daisho Duelist",
+   "Build path: The Glory Seeker (Order of the Flame)",
+   "Build path: The Dragon Captain (Order of the Dragon)",
+   "Build path: The Mounted Lancer (Order of the Lion)",
+   "Build path: The Sovereign Blade"
+  ],
+  "not_dependent": [
+   "Class features and capstones",
+   "Orders",
+   "The mount",
+   "Archetypes",
+   "Races and traits",
+   "Gear"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 35,
+  "depends_page": 35,
+  "depends_on_eitr": {
+   "Power Attack": "Removed under The Elephant in the Room: Risky Strike gives the same trade to everyone.",
+   "Weapon Focus": "Rating 3 under The Elephant in the Room: Applies to a whole weapon group.",
+   "Furious Focus": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Improved Critical": "Rating 4 under The Elephant in the Room: Applies to a whole weapon group.",
+   "Dazing Assault": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Cleave": "Rating 3 under The Elephant in the Room: Needs only Str 13 and BAB +1.",
+   "Combat Expertise": "Removed under The Elephant in the Room: Defensive Stance gives the same trade to everyone.",
+   "Improved Trip": "Rating 3 under The Elephant in the Room: Its prerequisite Combat Expertise is removed by EitR. ASK YOUR GM.",
+   "Deadly Aim": "Removed under The Elephant in the Room: Risky Strike gives the same trade to everyone.",
+   "Dodge": "Rating 4 under The Elephant in the Room: Now includes Mobility."
+  },
+  "dependent_keys": [
+   "feat:Power Attack",
+   "feat:Weapon Focus",
+   "feat:Furious Focus",
+   "feat:Improved Critical",
+   "feat:Dazing Assault",
+   "feat:Cleave",
+   "feat:Combat Expertise",
+   "feat:Improved Trip",
+   "feat:Deadly Aim",
+   "feat:Dodge"
+  ],
+  "dependent": [
+   "feat:Power Attack",
+   "feat:Weapon Focus",
+   "feat:Furious Focus",
+   "feat:Improved Critical",
+   "feat:Dazing Assault",
+   "feat:Cleave",
+   "feat:Combat Expertise",
+   "feat:Improved Trip",
+   "feat:Deadly Aim",
+   "feat:Dodge",
+   "Build path: The Katana Master",
+   "Build path: The Mounted Archer",
+   "Build path: The Naginata Ronin",
+   "Build path: The Sword Saint",
+   "Build path: The Yojimbo",
+   "Build path: The Warrior Poet",
+   "Build path: The Brawling Blademaster",
+   "Build path: The Ironbound Sword",
+   "Build path: The Daisho Duelist",
+   "Build path: The Glory Seeker (Order of the Flame)",
+   "Build path: The Dragon Captain (Order of the Dragon)",
+   "Build path: The Mounted Lancer (Order of the Lion)",
+   "Build path: The Sovereign Blade"
+  ],
+  "not_dependent": [
+   "Class features and capstones",
+   "Orders",
+   "The mount",
+   "Archetypes",
+   "Races and traits",
+   "Gear"
+  ]
+ },
+ "meta": {
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/samurai/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "MathFinder 1e Samurai Guide v1.3.pdf (v1.4 adds the 6th-, 12th- and 18th-level bonus feats to what the Sovereign Blade replaces and notes that the Ward Speaker changes honorable stand; v1.3 makes the Mounted Lancer's bonus feats combat feats and fills its 19th-level feat; v1.2 adds five Build Paths, for thirteen in all; v1.1 added the order of the songbird's 8th- and 15th-level abilities and fills the Warrior Poet's 13th-level feat)"
+ }
+}

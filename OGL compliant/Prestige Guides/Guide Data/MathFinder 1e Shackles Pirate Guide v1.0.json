@@ -1,0 +1,355 @@
+{
+ "guide": "MathFinder 1e Shackles Pirate Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Shackles Pirate Guide (MF1)",
+ "classes": [
+  "Shackles Pirate"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Sneak Attack": {
+   "rating": 3,
+   "note": "+1d6 at 3rd, +2d6 at 6th, +3d6 at 9th; stacks with other sneak attack.",
+   "page": 2,
+   "db": "Sneak Attack (Ex)",
+   "ref": "classes/prestige.md:7552-7643",
+   "source": "MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shackles%20Pirate"
+  },
+  "feature:Shipmind": {
+   "rating": 2,
+   "note": "At 8th, once a day, control and sense your ship with a thought for 1 round per level; your body is helpless meanwhile.",
+   "page": 2,
+   "db": "Shipmind (Su)",
+   "ref": "classes/prestige.md:7552-7643",
+   "source": "MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shackles%20Pirate"
+  },
+  "feature:Fogcraft": {
+   "rating": 2,
+   "note": "At 10th, once a day and only in the Shackles, shape a ship of fog that sails over water or land for 2 to 10 hours.",
+   "page": 2,
+   "db": "Fogcraft (Su)",
+   "ref": "classes/prestige.md:7552-7643",
+   "source": "MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shackles%20Pirate"
+  },
+  "feature:Navigate Maelstrom": {
+   "rating": 2,
+   "note": "At 4th, storms count as one category milder for sailing, and the Eye of Hidden Eye of Storms as mere bad weather.",
+   "page": 2,
+   "db": "Navigate Maelstrom (Su)",
+   "ref": "classes/prestige.md:7552-7643",
+   "source": "MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shackles%20Pirate"
+  },
+  "feature:Grapple Ship": {
+   "rating": 1,
+   "note": "At 7th, a grappling hook and an opposed Strength check stop a ship for a few rounds.",
+   "page": 2,
+   "db": "Grapple Ship (Su)",
+   "ref": "classes/prestige.md:7552-7643",
+   "source": "MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shackles%20Pirate"
+  },
+  "feature:Sodden Stealth": {
+   "rating": 1,
+   "note": "+2 (later +4, +6) on stealth checks in marshes, bogs and swamps.",
+   "page": 2,
+   "db": "Sodden Stealth (Ex)",
+   "ref": "classes/prestige.md:7552-7643",
+   "source": "MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shackles%20Pirate"
+  },
+  "feature:Bogstep": {
+   "rating": 1,
+   "note": "At 2nd, move through bogs with little penalty.",
+   "page": 2,
+   "db": "Bogstep (Ex)",
+   "ref": "classes/prestige.md:7552-7643",
+   "source": "MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shackles%20Pirate"
+  },
+  "feature:Deep Breath": {
+   "rating": 1,
+   "note": "At 2nd, hold your breath for three times your Constitution score in rounds.",
+   "page": 2,
+   "db": "Deep Breath (Ex)",
+   "ref": "classes/prestige.md:7552-7643",
+   "source": "MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shackles%20Pirate"
+  },
+  "feature:Quick Appraise": {
+   "rating": 1,
+   "note": "Appraise an item in 1 round.",
+   "page": 2,
+   "db": "Quick Appraise (Ex)",
+   "ref": "classes/prestige.md:7552-7643",
+   "source": "MathFinder Campaign Setting",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Shackles%20Pirate"
+  },
+  "feeder:Rogue": {
+   "rating": 2,
+   "note": "All four skills fit and sneak attack is ready by 3rd; talents and two sneak attack dice are lost.",
+   "page": 2,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "feeder:Rogue (Unchained)": {
+   "rating": 2,
+   "note": "As rogue; debilitating injury stops rising.",
+   "page": 2,
+   "db": "Rogue (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue%20%28Unchained%29"
+  },
+  "feeder:Slayer": {
+   "rating": 1,
+   "note": "Sneak attack comes at 6th; full BAB and studied target stall; Appraise is cross-class.",
+   "page": 2,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Eye-runner",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Rogue",
+     10
+    ],
+    [
+     "Shackles Pirate",
+     10
+    ]
+   ],
+   "summary": "A human rogue 8 with a rapier who enters at 9th, takes all ten pirate levels for the ship powers, and finishes as a rogue."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Eye-runner",
+   "rating": 1,
+   "pitch": "A human rogue 8 with a rapier who enters at 9th, takes all ten pirate levels for the ship powers, and finishes as a rogue.",
+   "online": "Online at 9th (quick appraise); bogstep at 10th; navigate maelstrom at 12th; grapple ship at 15th; shipmind at 16th; fogcraft at 18th.",
+   "round": "Flank for sneak attack with a rapier; at sea, steer with shipmind and stop a fleeing ship with grapple ship.",
+   "tags": [
+    "skills",
+    "utility"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 18 (16 + 2), Con 14, Int 14, Wis 13, Cha 12."
+    },
+    {
+     "what": "Classes",
+     "text": "Rogue 8, Shackles Pirate 10, rogue 2."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any nonlawful."
+    }
+   ],
+   "multiclass": "Rogue to 8, all ten pirate levels, then rogue.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rogue 1: Weapon Finesse, Toughness (human)."
+    },
+    {
+     "lvl": 2,
+     "text": "Rogue 2: fast stealth (talent)."
+    },
+    {
+     "lvl": 3,
+     "text": "Rogue 3: Weapon Focus (rapier)."
+    },
+    {
+     "lvl": 4,
+     "text": "Rogue 4: trap spotter (talent)."
+    },
+    {
+     "lvl": 5,
+     "text": "Rogue 5: Dodge."
+    },
+    {
+     "lvl": 6,
+     "text": "Rogue 6: surprise attack (talent)."
+    },
+    {
+     "lvl": 7,
+     "text": "Rogue 7: Mobility."
+    },
+    {
+     "lvl": 8,
+     "text": "Rogue 8: ledge walker (talent). 8 ranks each in Appraise, Profession (sailor), Swim and Climb."
+    },
+    {
+     "lvl": 9,
+     "text": "Pirate 1: Combat Reflexes. Quick appraise, sodden stealth."
+    },
+    {
+     "lvl": 11,
+     "text": "Pirate 3: Improved Critical (rapier). Sneak attack +1d6."
+    },
+    {
+     "lvl": 13,
+     "text": "Pirate 5: Spring Attack. Sodden stealth +4."
+    },
+    {
+     "lvl": 15,
+     "text": "Pirate 7: Critical Focus. Grapple ship."
+    },
+    {
+     "lvl": 17,
+     "text": "Pirate 9: Lightning Reflexes. Sneak attack +3d6."
+    },
+    {
+     "lvl": 18,
+     "text": "Pirate 10: fogcraft."
+    },
+    {
+     "lvl": 19,
+     "text": "Rogue 9: Great Fortitude."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 rapier",
+     "why": "Sneak attack and the critical feats."
+    },
+    {
+     "item": "Cloak of the manta ray",
+     "why": "Underwater movement and breathing at sea."
+    },
+    {
+     "item": "Belt of incredible dexterity",
+     "why": "Attack, AC, Reflex and Stealth."
+    }
+   ],
+   "weak_points": [
+    "Sneak attack falls two dice behind a rogue.",
+    "Most features only matter at sea or in swamps.",
+    "Fogcraft works only in the Shackles."
+   ],
+   "eitr": "Under EitR, Weapon Finesse is removed (Dex to hit with light weapons is free), so the 1st-level pick goes elsewhere; Dodge includes Mobility, so the 7th-level pick is free; Spring Attack needs only Dex 13, Dodge and BAB +4; Weapon Focus and Improved Critical cover the light blades group.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Rogue",
+     10
+    ],
+    [
+     "Shackles Pirate",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Converting a 3.5-era class",
+   "text": "The class uses 3.5 skills (Use Rope, Move Silently, Hide, Tumble, Balance, Jump, Spot, Search, Gather Information). Agree a conversion before play; this guide uses Climb for Use Rope, Stealth for Move Silently and Hide, Acrobatics for Tumble, Balance and Jump, Perception for Spot and Search, and Diplomacy for Gather Information.",
+   "entries": [
+    "Eye-runner"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Eye-runner"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Eye-runner"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 9,
+   "qualifies_at": 8,
+   "levels": 10,
+   "routes": {
+    "Rogue 8": 9,
+    "Unchained rogue 8": 9,
+    "Slayer 8": 9
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_shackles_pirate/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

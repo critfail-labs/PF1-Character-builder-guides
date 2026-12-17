@@ -1,0 +1,345 @@
+{
+ "guide": "MathFinder 1e Envoy of Balance Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Envoy of Balance Guide (MF1)",
+ "classes": [
+  "Envoy of Balance"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Endowment": {
+   "rating": 4,
+   "note": "At 2nd, 4th, 6th and 8th, pick one: spiritual equilibrium (envoy levels count as cleric levels for channel energy, choose cure or inflict each time you convert, and Versatile Channeler uses your full level), twinned channeling (heal and harm the same targets with one channel), aligned counter and aligned annulment (counter or dispel an aligned spell with its opposite), planar parity (summons ignore protection from evil and similar wards), or utterly inscrutable (constant mind blank).",
+   "page": 2,
+   "db": "Endowment (Su)",
+   "ref": "classes/prestige.md:2812-2882",
+   "source": "Champions of Balance",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Envoy%20of%20Balance"
+  },
+  "feature:Ethical Paradox": {
+   "rating": 4,
+   "note": "At 5th, spells and effects keyed to alignment or faith (holy word, blasphemy, glyphs, alignment-keyed traps) treat you as the most favorable alignment.",
+   "page": 2,
+   "db": "Ethical Paradox (Su)",
+   "ref": "classes/prestige.md:2812-2882",
+   "source": "Champions of Balance",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Envoy%20of%20Balance"
+  },
+  "feature:Scales of Mortality": {
+   "rating": 3,
+   "note": "At 10th, once a day, a melee touch subjects a living, non-neutral target to power word kill; if it dies, you may true resurrect a dead creature of opposite alignment.",
+   "page": 2,
+   "db": "Scales of Mortality (Su)",
+   "ref": "classes/prestige.md:2812-2882",
+   "source": "Champions of Balance",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Envoy%20of%20Balance"
+  },
+  "feature:Retributive Symmetry": {
+   "rating": 2,
+   "note": "At 7th, once a day as an immediate action, a spell that targets you also hits its caster, as spell turning.",
+   "page": 2,
+   "db": "Retributive Symmetry (Su)",
+   "ref": "classes/prestige.md:2812-2882",
+   "source": "Champions of Balance",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Envoy%20of%20Balance"
+  },
+  "feature:Incisive Spells": {
+   "rating": 2,
+   "note": "+1 (+2 at 9th) on caster level checks against the spell resistance of creatures with an alignment subtype.",
+   "page": 2,
+   "db": "Incisive Spells (Su)",
+   "ref": "classes/prestige.md:2812-2882",
+   "source": "Champions of Balance",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Envoy%20of%20Balance"
+  },
+  "feature:Contravening Armament": {
+   "rating": 1,
+   "note": "At 3rd, your weapons bypass alignment-based DR, or an ally's for 1 minute (1/2 class level times a day). Useful for a melee ally; you rarely swing.",
+   "page": 2,
+   "db": "Contravening Armament (Su)",
+   "ref": "classes/prestige.md:2812-2882",
+   "source": "Champions of Balance",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Envoy%20of%20Balance"
+  },
+  "feeder:Cleric": {
+   "rating": 4,
+   "note": "Enters at 6th with Versatile Channeler; spiritual equilibrium keeps channel energy growing. Needs a neutral god who grants both channels.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  },
+  "feeder:Wizard": {
+   "rating": 3,
+   "note": "Enters at 6th; full casting, mind blank and the anti-alignment defenses. Endowments do less.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Druid": {
+   "rating": 3,
+   "note": "Enters at 6th with Augment Summoning; planar parity helps summons. Wild shape and the companion stall.",
+   "page": 2,
+   "db": "Druid",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid"
+  },
+  "feeder:Sorcerer": {
+   "rating": 2,
+   "note": "Enters at 7th; bloodline powers stall, and the endowments do little.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Twin-channel cleric",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Envoy of Balance",
+     10
+    ]
+   ],
+   "summary": "A human neutral cleric 5 with Versatile Channeler who enters at 6th and keeps both casting and channel energy at full strength."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Twin-channel cleric",
+   "rating": 3,
+   "pitch": "A human neutral cleric 5 with Versatile Channeler who enters at 6th and keeps both casting and channel energy at full strength.",
+   "online": "Online at 6th; spiritual equilibrium at 7th; twinned channeling at 9th; ethical paradox at 10th; mind blank at 13th; scales of mortality at 15th.",
+   "round": "Cast your best spell; when the party is hurt in a fight with undead, a twinned channel heals the living and harms the undead.",
+   "tags": [
+    "casting",
+    "channel energy"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 13, Dex 12, Con 14, Int 12, Wis 18 (16 + 2), Cha 13."
+    },
+    {
+     "what": "Classes",
+     "text": "Cleric 5, Envoy of Balance 10, cleric 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Neutral; a neutral god who grants both channels (or none, if your GM allows it)."
+    }
+   ],
+   "multiclass": "Cleric to 5, all ten envoy levels, then cleric.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Cleric 1: Versatile Channeler, Selective Channeling (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Cleric 3: Extra Channel."
+    },
+    {
+     "lvl": 5,
+     "text": "Cleric 5: Extend Spell. 5 ranks each in Knowledge (planes) and Spellcraft."
+    },
+    {
+     "lvl": 6,
+     "text": "Envoy of Balance 1: incisive spells +1."
+    },
+    {
+     "lvl": 7,
+     "text": "Envoy of Balance 2: Quicken Spell. Endowment: spiritual equilibrium."
+    },
+    {
+     "lvl": 8,
+     "text": "Envoy of Balance 3: contravening armament."
+    },
+    {
+     "lvl": 9,
+     "text": "Envoy of Balance 4: Spell Penetration. Endowment: twinned channeling."
+    },
+    {
+     "lvl": 10,
+     "text": "Envoy of Balance 5: ethical paradox."
+    },
+    {
+     "lvl": 11,
+     "text": "Envoy of Balance 6: Greater Spell Penetration. Endowment: aligned counter."
+    },
+    {
+     "lvl": 12,
+     "text": "Envoy of Balance 7: retributive symmetry."
+    },
+    {
+     "lvl": 13,
+     "text": "Envoy of Balance 8: Persistent Spell. Endowment: utterly inscrutable (Ask Your GM #2)."
+    },
+    {
+     "lvl": 15,
+     "text": "Envoy of Balance 10: Heighten Spell. Scales of mortality."
+    },
+    {
+     "lvl": 17,
+     "text": "Cleric 7: Maximize Spell."
+    },
+    {
+     "lvl": 19,
+     "text": "Cleric 9: Toughness."
+    },
+    {
+     "lvl": 20,
+     "text": "Cleric 10: caster level 20; 9th-level divine spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of inspired wisdom",
+     "why": "Spells and DCs."
+    },
+    {
+     "item": "Metamagic rod of extend",
+     "why": "Longer buffs without higher slots."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves."
+    }
+   ],
+   "weak_points": [
+    "Losing neutrality turns off every class feature.",
+    "Twinned channeling uses an effective cleric level 2 lower for its amounts.",
+    "Scales of mortality does nothing against neutral foes."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Cleric",
+     10
+    ],
+    [
+     "Envoy of Balance",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "A neutral god who grants both channels",
+   "text": "A god-granted caster needs a neutral god who can grant both positive and negative channeling. Agree the god with your GM from your campaign's sources, since this guide does not list gods' alignments. Versatile Channeler also allows a neutral cleric with no god.",
+   "entries": [
+    "Twin-channel cleric"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "\"Must be 8th level\" for utterly inscrutable",
+   "text": "The text says an envoy \"must be 8th level\" to choose utterly inscrutable. The sample build reads that as 8th envoy level, the last endowment, which also meets any character-level reading.",
+   "entries": [
+    "Twin-channel cleric"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Every entry requirement",
+   "Class features",
+   "The sample build"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Cleric 5": 6,
+    "Wizard 5": 6,
+    "Druid 5": 6,
+    "Sorcerer 6": 7
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_envoy_of_balance/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

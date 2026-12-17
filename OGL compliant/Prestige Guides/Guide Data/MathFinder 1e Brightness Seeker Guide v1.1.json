@@ -1,0 +1,383 @@
+{
+ "guide": "MathFinder 1e Brightness Seeker Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Brightness Seeker Guide (MF1)",
+ "classes": [
+  "Brightness Seeker"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 3
+ },
+ "ratings": {
+  "feature:Channel Past Incarnation": {
+   "rating": 4,
+   "note": "At 2nd, once a day after 1 hour of meditation, gain one trait for a day: bite and claws (1d6), blindsense 30 ft, darkvision 60 ft, scent, endure elements, +3 natural armor, a 40 ft swim speed with water breathing, or 40 ft wings.",
+   "page": 2,
+   "db": "Channel Past Incarnation (Su)",
+   "ref": "classes/prestige.md:1207-1276",
+   "source": "Elves of MathFinder World",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brightness%20Seeker"
+  },
+  "feature:Tranquility Aura": {
+   "rating": 4,
+   "note": "At 4th, friendly creatures within 10 ft get +10 resistance on saves against fear.",
+   "page": 2,
+   "db": "Tranquility Aura (Ex)",
+   "ref": "classes/prestige.md:1207-1276",
+   "source": "Elves of MathFinder World",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brightness%20Seeker"
+  },
+  "feature:Discover Omen": {
+   "rating": 3,
+   "note": "Once a day per class level, an hour of meditation and a d20 + class level + Cha check (DC 20) gives a creature an omen: a one-time insight bonus equal to your class level on one roll or against one attack.",
+   "page": 2,
+   "db": "Discover Omen (Su)",
+   "ref": "classes/prestige.md:1207-1276",
+   "source": "Elves of MathFinder World",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brightness%20Seeker"
+  },
+  "feature:Wild Shape": {
+   "rating": 3,
+   "note": "At 3rd, wild shape as a druid once a day, twice at 5th. Uses stack with other wild shape, and class levels stack with druid levels for what you can become.",
+   "page": 2,
+   "db": "Wild Shape (Su)",
+   "ref": "classes/prestige.md:1207-1276",
+   "source": "Elves of MathFinder World",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brightness%20Seeker"
+  },
+  "feature:Rebirth": {
+   "rating": 3,
+   "note": "At 5th, if killed by violence (not a death effect or turned undead), return within a week as an adult animal of your size with a permanent negative level until you level up; a DC 20 Will save each level restores your elf form.",
+   "page": 2,
+   "db": "Rebirth (Su)",
+   "ref": "classes/prestige.md:1207-1276",
+   "source": "Elves of MathFinder World",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brightness%20Seeker"
+  },
+  "feature:Tranquility": {
+   "rating": 2,
+   "note": "At 2nd, +10 resistance on your own saves against fear.",
+   "page": 2,
+   "db": "Tranquility (Ex)",
+   "ref": "classes/prestige.md:1207-1276",
+   "source": "Elves of MathFinder World",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brightness%20Seeker"
+  },
+  "feature:One With Nature": {
+   "rating": 2,
+   "note": "At 4th, commune with nature at will, with its 10 minutes of concentration.",
+   "page": 2,
+   "db": "One With Nature (Sp)",
+   "ref": "classes/prestige.md:1207-1276",
+   "source": "Elves of MathFinder World",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brightness%20Seeker"
+  },
+  "feature:Common Ground": {
+   "rating": 1,
+   "note": "At 3rd, wild empathy using class level + Cha; stacks with other wild empathy levels.",
+   "page": 2,
+   "db": "Common Ground (Ex)",
+   "ref": "classes/prestige.md:1207-1276",
+   "source": "Elves of MathFinder World",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brightness%20Seeker"
+  },
+  "feature:Favored Pilgrim": {
+   "rating": 1,
+   "note": "Elves who believe in the Brightness start one attitude step friendlier.",
+   "page": 2,
+   "db": "Favored Pilgrim (Ex)",
+   "ref": "classes/prestige.md:1207-1276",
+   "source": "Elves of MathFinder World",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Brightness%20Seeker"
+  },
+  "feeder:Druid": {
+   "rating": 3,
+   "note": "Enters at 9th; wild shape forms and uses stack, but five caster levels are lost.",
+   "page": 2,
+   "db": "Druid",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid"
+  },
+  "feeder:Inquisitor": {
+   "rating": 3,
+   "note": "Enters at 9th with all four skills as class skills; judgments and spells stall.",
+   "page": 2,
+   "db": "Inquisitor",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Inquisitor"
+  },
+  "feeder:Ranger": {
+   "rating": 2,
+   "note": "Enters at 9th; the traits and fear aura suit a skirmisher, but BAB and the combat style stall.",
+   "page": 2,
+   "db": "Ranger",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ranger"
+  },
+  "feeder:Hunter": {
+   "rating": 2,
+   "note": "Enters at 9th; skills fit, but its companion and casting stall.",
+   "page": 2,
+   "db": "Hunter",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Hunter"
+  },
+  "feeder:Cleric": {
+   "rating": 1,
+   "note": "Enters at 9th; three cross-class skills and five lost caster levels.",
+   "page": 2,
+   "db": "Cleric",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cleric"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Many-lived druid",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Druid",
+     15
+    ],
+    [
+     "Brightness Seeker",
+     5
+    ]
+   ],
+   "summary": "An elf druid 8 who enters at 9th, wears wings or thick hide from a past life, guards the party from fear, and finishes as a druid."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Many-lived druid",
+   "rating": 2,
+   "pitch": "An elf druid 8 who enters at 9th, wears wings or thick hide from a past life, guards the party from fear, and finishes as a druid.",
+   "online": "Online at 9th (omens); past-life trait at 10th; extra wild shape at 11th; fear aura at 12th; rebirth at 13th.",
+   "round": "Wild shape and fight, or summon and cast; your allies within 10 ft ignore fear.",
+   "tags": [
+    "shapechanging",
+    "support"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Elf (required): +2 Dex, +2 Int, -2 Con."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 14, Dex 14 (12 + 2), Con 12 (14 - 2), Int 12 (10 + 2), Wis 17, Cha 10."
+    },
+    {
+     "what": "Classes",
+     "text": "Druid 8, Brightness Seeker 5, druid 7."
+    },
+    {
+     "what": "Skills",
+     "text": "Perception, Survival and Knowledge (nature) to 4 or more; Knowledge (religion) to 8 by 8th."
+    }
+   ],
+   "multiclass": "Druid to 8, all five seeker levels, then druid.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Druid 1: Iron Will. Nature bond."
+    },
+    {
+     "lvl": 3,
+     "text": "Druid 3: Improved Initiative."
+    },
+    {
+     "lvl": 5,
+     "text": "Druid 5: Natural Spell."
+    },
+    {
+     "lvl": 7,
+     "text": "Druid 7: Spell Focus (conjuration)."
+    },
+    {
+     "lvl": 8,
+     "text": "Druid 8: 4th-level spells; 8 ranks of Knowledge (religion)."
+    },
+    {
+     "lvl": 9,
+     "text": "Brightness Seeker 1: Augment Summoning. Discover omen."
+    },
+    {
+     "lvl": 10,
+     "text": "Brightness Seeker 2: channel past incarnation, tranquility."
+    },
+    {
+     "lvl": 11,
+     "text": "Brightness Seeker 3: Toughness. Wild shape +1/day."
+    },
+    {
+     "lvl": 12,
+     "text": "Brightness Seeker 4: tranquility aura, one with nature."
+    },
+    {
+     "lvl": 13,
+     "text": "Brightness Seeker 5: Combat Casting. Rebirth."
+    },
+    {
+     "lvl": 15,
+     "text": "Druid 10: Superior Summoning."
+    },
+    {
+     "lvl": 17,
+     "text": "Druid 12: Great Fortitude."
+    },
+    {
+     "lvl": 19,
+     "text": "Druid 14: Quicken Spell."
+    },
+    {
+     "lvl": 20,
+     "text": "Druid 15: 8th-level spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of inspired wisdom",
+     "why": "Spell DCs and bonus spells."
+    },
+    {
+     "item": "Amulet of mighty fists",
+     "why": "Enhancement for natural attacks in wild shape."
+    },
+    {
+     "item": "Cloak of resistance",
+     "why": "Saves, since omens and rebirth are slow."
+    }
+   ],
+   "weak_points": [
+    "Five caster levels lost: 8th-level spells at 20th, no 9th.",
+    "Omens and past lives each take an hour of meditation.",
+    "Needs a GM conversion before play."
+   ],
+   "eitr": null,
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Druid",
+     15
+    ],
+    [
+     "Brightness Seeker",
+     5
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Converting a 3.5-era class",
+   "text": "The class uses 3.5 skills. Agree a conversion before play; the usual one is Spot and Listen to Perception, Hide to Stealth, and Concentration dropped from the class skills. Agree too whether the Knowledge ranks can be 4 and 8 either way round, as written.",
+   "entries": [
+    "Many-lived druid"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Wild shape without druid levels",
+   "text": "The class gives wild shape \"as a druid\" and stacks its levels with druid levels for forms. Agree what forms a character with no druid levels gets at 3rd and 5th.",
+   "entries": [
+    "Many-lived druid"
+   ],
+   "page": 4
+  },
+  {
+   "n": 3,
+   "title": "Playing a reborn animal",
+   "text": "Rebirth returns you as an animal common where you died, with its movement and attacks but your ability scores. Agree how an animal PC casts, talks and uses items.",
+   "entries": [],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features",
+   "The sample build's feats"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 9,
+   "qualifies_at": 8,
+   "levels": 5,
+   "routes": {
+    "Druid 8": 9,
+    "Inquisitor 8": 9,
+    "Ranger 8": 9,
+    "Cleric 8": 9
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_brightness_seeker/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

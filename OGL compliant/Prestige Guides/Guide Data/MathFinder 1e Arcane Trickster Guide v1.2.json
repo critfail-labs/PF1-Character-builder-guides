@@ -1,0 +1,392 @@
+{
+ "guide": "MathFinder 1e Arcane Trickster Guide v1.2.pdf",
+ "version": "1.2",
+ "title": "Arcane Trickster Guide (MF1)",
+ "classes": [
+  "Arcane Trickster"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Spells per Day": {
+   "rating": 5,
+   "note": "+1 level of spellcasting at all ten levels: no casting lost at all.",
+   "page": 2,
+   "db": "Spells per Day",
+   "ref": "classes/prestige.md:214-289",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Arcane%20Trickster"
+  },
+  "feature:Sneak Attack": {
+   "rating": 4,
+   "note": "As the rogue ability: +1d6 at 2nd, 4th, 6th, 8th and 10th, stacking with sneak attack from other classes. Ray spells and other attack spells can sneak attack.",
+   "page": 2,
+   "db": "Sneak Attack",
+   "ref": "classes/prestige.md:214-289",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Arcane%20Trickster"
+  },
+  "feature:Tricky Spells": {
+   "rating": 4,
+   "note": "From 5th, cast spells with no verbal or somatic components, as if with Still Spell and Silent Spell, at no level or time cost: 3/day, up to 5/day at 9th. Casting in armor and while bound or silenced.",
+   "page": 2,
+   "db": "Tricky Spells (Su)",
+   "ref": "classes/prestige.md:214-289",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Arcane%20Trickster"
+  },
+  "feature:Invisible Thief": {
+   "rating": 5,
+   "note": "At 9th, become invisible as greater invisibility, as a free action, for rounds a day equal to your arcane trickster level. Foes who cannot see you are flat-footed against you: sneak attack every spell.",
+   "page": 2,
+   "db": "Invisible Thief (Su)",
+   "ref": "classes/prestige.md:214-289",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Arcane%20Trickster"
+  },
+  "feature:Surprise Spells": {
+   "rating": 5,
+   "note": "At 10th, add your sneak attack damage to any damaging spell against flat-footed targets (halved or negated with the spell). Combined with invisible thief, a fireball with sneak attack on every flat-footed foe.",
+   "page": 2,
+   "db": "Surprise Spells",
+   "ref": "classes/prestige.md:214-289",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Arcane%20Trickster"
+  },
+  "feature:Impromptu Sneak Attack": {
+   "rating": 3,
+   "note": "At 3rd, once a day (twice at 7th) declare one attack a sneak attack: the target loses its Dex bonus against it. A ray at 30 ft. or less counts.",
+   "page": 2,
+   "db": "Impromptu Sneak Attack (Ex)",
+   "ref": "classes/prestige.md:214-289",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Arcane%20Trickster"
+  },
+  "feature:Ranged Legerdemain": {
+   "rating": 2,
+   "note": "Disable Device and Sleight of Hand at 30 ft. (DC +5, no taking 10, 5 lb. or less). Disarm traps from a safe distance. Needs a rank in the skill.",
+   "page": 2,
+   "db": "Ranged Legerdemain (Su)",
+   "ref": "classes/prestige.md:214-289",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Arcane%20Trickster"
+  },
+  "feeder:Wizard": {
+   "rating": 5,
+   "note": "2nd-level spells at 3rd, Int for skills and the most ray spells. The standard caster half.",
+   "page": 2,
+   "db": "Wizard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Wizard"
+  },
+  "feeder:Rogue (Unchained)": {
+   "rating": 5,
+   "note": "One level for sneak attack, finesse training and skills; three for +2d6 and a rogue talent.",
+   "page": 2,
+   "db": "Rogue (Unchained)",
+   "source": "PU",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue%20%28Unchained%29"
+  },
+  "feeder:Rogue": {
+   "rating": 4,
+   "note": "As the Unchained rogue, with fewer features at 1st to 3rd.",
+   "page": 2,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "feeder:Arcanist": {
+   "rating": 4,
+   "note": "2nd-level spells at 4th, and exploits (stalled while you are an arcane trickster) that help a blaster.",
+   "page": 2,
+   "db": "Arcanist",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Arcanist"
+  },
+  "feeder:Sorcerer": {
+   "rating": 3,
+   "note": "Spontaneous casting suits a short list of rays and invisibility; enters a level later.",
+   "page": 2,
+   "db": "Sorcerer",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Sorcerer"
+  },
+  "feeder:Ninja": {
+   "rating": 3,
+   "note": "Same timing as the rogue; ki for an extra attack or invisibility.",
+   "page": 2,
+   "db": "Ninja",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ninja"
+  },
+  "feeder:Bard": {
+   "rating": 2,
+   "note": "Mage hand and 2nd-level spells at 4th, but the bard loses performance progress and has the smallest spell list for this.",
+   "page": 2,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Witch": {
+   "rating": 1,
+   "note": "Mage hand is not on the witch list, so a witch needs another source; pick a wizard instead.",
+   "page": 2,
+   "db": "Witch",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Witch"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Invisible ray sniper",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Rogue (Unchained)",
+     1
+    ],
+    [
+     "Wizard",
+     9
+    ],
+    [
+     "Arcane Trickster",
+     10
+    ]
+   ],
+   "summary": "A human rogue 1 / wizard 3 who enters at 5th with Accomplished Sneak Attacker and ends with full 9th-level wizard casting and 7d6 sneak attack on every spell."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Invisible ray sniper",
+   "rating": 4,
+   "pitch": "A human rogue 1 / wizard 3 who enters at 5th with Accomplished Sneak Attacker and ends with full 9th-level wizard casting and 7d6 sneak attack on every spell.",
+   "online": "Enters at 5th; impromptu sneak attack at 7th; tricky spells at 9th; invisible thief and surprise spells at 13th and 14th.",
+   "round": "Before 13th: a ray spell (scorching ray) against a flanked or flat-footed foe, or control spells when sneak attack is off. From 13th: invisible thief as a free action, then a damaging spell that sneak attacks every flat-footed foe in it.",
+   "tags": [
+    "blast",
+    "skills"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and +2 Int."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 16, Con 14, Int 18 (16 + 2), Wis 12, Cha 10."
+    },
+    {
+     "what": "Classes",
+     "text": "Rogue (Unchained) 1, wizard 3, arcane trickster 10, wizard 6. Arcane caster level 19 at 20th."
+    },
+    {
+     "what": "Wizard",
+     "text": "Evocation or a focused school; arcane bond with an amulet or ring."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any nonlawful."
+    }
+   ],
+   "multiclass": "Rogue 1 first, then wizard 3, all ten arcane trickster levels, then wizard to the end.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Rogue 1: Accomplished Sneak Attacker, Point-Blank Shot (human). Finesse training, sneak attack +1d6."
+    },
+    {
+     "lvl": 2,
+     "text": "Wizard 1: Scribe Scroll (bonus)."
+    },
+    {
+     "lvl": 3,
+     "text": "Wizard 2: Precise Shot. Sneak attack +2d6 with the feat."
+    },
+    {
+     "lvl": 4,
+     "text": "Wizard 3: 2nd-level arcane spells: scorching ray, invisibility."
+    },
+    {
+     "lvl": 5,
+     "text": "Arcane trickster 1: Weapon Focus (ray)."
+    },
+    {
+     "lvl": 7,
+     "text": "Arcane trickster 3: Spell Focus (evocation)."
+    },
+    {
+     "lvl": 9,
+     "text": "Arcane trickster 5: Improved Initiative. Tricky spells."
+    },
+    {
+     "lvl": 11,
+     "text": "Arcane trickster 7: Quicken Spell."
+    },
+    {
+     "lvl": 13,
+     "text": "Arcane trickster 9: Greater Spell Focus (evocation). Invisible thief."
+    },
+    {
+     "lvl": 14,
+     "text": "Arcane trickster 10: surprise spells, sneak attack +7d6."
+    },
+    {
+     "lvl": 15,
+     "text": "Wizard 4: Spell Penetration."
+    },
+    {
+     "lvl": 16,
+     "text": "Wizard 5: Empower Spell (bonus)."
+    },
+    {
+     "lvl": 17,
+     "text": "Wizard 6: Greater Spell Penetration."
+    },
+    {
+     "lvl": 19,
+     "text": "Wizard 8: Maximize Spell."
+    },
+    {
+     "lvl": 20,
+     "text": "Wizard 9: caster level 19; 9th-level arcane spells."
+    }
+   ],
+   "items": [
+    {
+     "item": "Metamagic rod (quicken, lesser)",
+     "why": "Two sneak-attacking rays in a round."
+    },
+    {
+     "item": "Headband of vast intelligence",
+     "why": "Save DCs, spells and skill ranks."
+    },
+    {
+     "item": "Ring of invisibility",
+     "why": "Invisibility before invisible thief arrives at 13th."
+    }
+   ],
+   "weak_points": [
+    "d6 hit dice and half BAB: stay at range and invisible.",
+    "Sneak attack needs a flat-footed or flanked target within 30 ft. for ranged attacks, and some creatures are immune to it.",
+    "Accomplished Sneak Attacker caps your dice at half your character level; it never matters after 4th but does at 3rd."
+   ],
+   "eitr": "Weapon Finesse (from finesse training) is removed under EitR and Dex to hit is free with light weapons; it does not affect this build. Precise Shot has no prerequisite and Point-Blank Shot needs it (ASK YOUR GM #1).",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Rogue (Unchained)",
+     1
+    ],
+    [
+     "Wizard",
+     9
+    ],
+    [
+     "Arcane Trickster",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Archery feats with EitR",
+   "text": "Under EitR, Precise Shot has no prerequisite and Point-Blank Shot needs it. Agree the order before you take them, and whether rays count for both.",
+   "entries": [
+    "Invisible ray sniper"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Invisible ray sniper"
+  ],
+  "not_dependent": [
+   "Entry requirements (no feat requirement)",
+   "Sneak attack, tricky spells, invisible thief and surprise spells",
+   "Accomplished Sneak Attacker"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Invisible ray sniper"
+  ],
+  "not_dependent": [
+   "Entry requirements (no feat requirement)",
+   "Sneak attack, tricky spells, invisible thief and surprise spells",
+   "Accomplished Sneak Attacker"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 5,
+   "qualifies_at": 4,
+   "levels": 10,
+   "routes": {
+    "Rogue 1 / Wizard 3 + feat": 5,
+    "Rogue 3 / Wizard 3": 7,
+    "Rogue 3 / Sorcerer 4": 8,
+    "Ninja 3 / Wizard 3": 7
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_arcane_trickster/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.1 (rules review: the sample build now takes its wizard 5 bonus feat at 16th)"
+ }
+}

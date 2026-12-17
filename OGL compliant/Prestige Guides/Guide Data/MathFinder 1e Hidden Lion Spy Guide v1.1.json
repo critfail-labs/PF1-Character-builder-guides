@@ -1,0 +1,433 @@
+{
+ "guide": "MathFinder 1e Hidden Lion Spy Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Hidden Lion Spy Guide (MF1)",
+ "classes": [
+  "Hidden Lion Spy"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 3,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 4,
+  "Ask Your GM": 5
+ },
+ "ratings": {
+  "feature:Bardic Performance": {
+   "rating": 5,
+   "note": "Class levels stack with bard levels for the effects of bardic performance (not for new performances); adds inspiring poise and dirge of misfortune.",
+   "page": 2,
+   "db": "Bardic Performance",
+   "ref": "classes/prestige.md:4632-4710",
+   "source": "Hidden Middle Sea Intrigue, Hidden Old Empire, Echoes of Glory",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lion%20Spy"
+  },
+  "feature:Perfect Surprise": {
+   "rating": 4,
+   "note": "At 4th, a sneak attack at the end of a charge or during Spring Attack can force a Fort save (DC 10 + class level + Int) or fall unconscious for 1 round per class level; once per target per day.",
+   "page": 2,
+   "db": "Perfect Surprise (Ex)",
+   "ref": "classes/prestige.md:4632-4710",
+   "source": "Hidden Middle Sea Intrigue, Hidden Old Empire, Echoes of Glory",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lion%20Spy"
+  },
+  "feature:Sneak Attack": {
+   "rating": 4,
+   "note": "+1d6 at 2nd, 6th and 10th; stacks with other sneak attack.",
+   "page": 2,
+   "db": "Sneak Attack (Ex)",
+   "ref": "classes/prestige.md:4632-4710",
+   "source": "Hidden Middle Sea Intrigue, Hidden Old Empire, Echoes of Glory",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lion%20Spy"
+  },
+  "feature:Unexpected Suggestion": {
+   "rating": 3,
+   "note": "At 3rd, once a day, suggestion on a flat-footed target (DC 10 + half Bluff ranks + Int).",
+   "page": 2,
+   "db": "Unexpected Suggestion (Su)",
+   "ref": "classes/prestige.md:4632-4710",
+   "source": "Hidden Middle Sea Intrigue, Hidden Old Empire, Echoes of Glory",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lion%20Spy"
+  },
+  "feature:Crowd Strike": {
+   "rating": 3,
+   "note": "At 6th, crowd squares count as allies for flanking, and you can snipe with Stealth in melee from inside a crowd.",
+   "page": 2,
+   "db": "Crowd Strike (Ex)",
+   "ref": "classes/prestige.md:4632-4710",
+   "source": "Hidden Middle Sea Intrigue, Hidden Old Empire, Echoes of Glory",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lion%20Spy"
+  },
+  "feature:Cloud the Mind": {
+   "rating": 3,
+   "note": "At 7th, a Bluff check makes observers ignore that they spotted you; SR 10 + class level against divinations.",
+   "page": 2,
+   "db": "Cloud the Mind (Su)",
+   "ref": "classes/prestige.md:4632-4710",
+   "source": "Hidden Middle Sea Intrigue, Hidden Old Empire, Echoes of Glory",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lion%20Spy"
+  },
+  "feature:Silent Soul": {
+   "rating": 3,
+   "note": "At 10th, +10 on Stealth and SR 20 against mind-affecting effects, which you can pretend to obey.",
+   "page": 2,
+   "db": "Silent Soul (Ex)",
+   "ref": "classes/prestige.md:4632-4710",
+   "source": "Hidden Middle Sea Intrigue, Hidden Old Empire, Echoes of Glory",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lion%20Spy"
+  },
+  "feature:Hide in the Crowd": {
+   "rating": 2,
+   "note": "At 3rd, use Stealth with only other creatures as cover.",
+   "page": 2,
+   "db": "Hide in the Crowd (Su)",
+   "ref": "classes/prestige.md:4632-4710",
+   "source": "Hidden Middle Sea Intrigue, Hidden Old Empire, Echoes of Glory",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lion%20Spy"
+  },
+  "feature:Narrow Miss": {
+   "rating": 2,
+   "note": "At 8th, a swift action gives 20% concealment until your next turn; once a day per 2 class levels.",
+   "page": 2,
+   "db": "Narrow Miss (Su)",
+   "ref": "classes/prestige.md:4632-4710",
+   "source": "Hidden Middle Sea Intrigue, Hidden Old Empire, Echoes of Glory",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lion%20Spy"
+  },
+  "feature:Slowing Strike": {
+   "rating": 2,
+   "note": "At 2nd, trade one sneak attack die to cut a target's speed by 5 ft.",
+   "page": 2,
+   "db": "Slowing Strike (Su)",
+   "ref": "classes/prestige.md:4632-4710",
+   "source": "Hidden Middle Sea Intrigue, Hidden Old Empire, Echoes of Glory",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lion%20Spy"
+  },
+  "feature:Move with the Crowd": {
+   "rating": 2,
+   "note": "Crowds are not difficult terrain, and +5 on Acrobatics to move past foes.",
+   "page": 2,
+   "db": "Move with the Crowd (Ex)",
+   "ref": "classes/prestige.md:4632-4710",
+   "source": "Hidden Middle Sea Intrigue, Hidden Old Empire, Echoes of Glory",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lion%20Spy"
+  },
+  "feature:Expeditious Advance": {
+   "rating": 2,
+   "note": "At 4th, +10 ft. land speed in light or no armor.",
+   "page": 2,
+   "db": "Expeditious Advance (Ex)",
+   "ref": "classes/prestige.md:4632-4710",
+   "source": "Hidden Middle Sea Intrigue, Hidden Old Empire, Echoes of Glory",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lion%20Spy"
+  },
+  "feature:Master of Disguise": {
+   "rating": 1,
+   "note": "No penalties to disguise gender, race or age.",
+   "page": 3,
+   "db": "Master of Disguise (Ex)",
+   "ref": "classes/prestige.md:4632-4710",
+   "source": "Hidden Middle Sea Intrigue, Hidden Old Empire, Echoes of Glory",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lion%20Spy"
+  },
+  "feature:Grandmaster of Disguise": {
+   "rating": 1,
+   "note": "At 9th, improvised disguises work like a kit, and +2 on Disguise.",
+   "page": 3,
+   "db": "Grandmaster of Disguise (Ex)",
+   "ref": "classes/prestige.md:4632-4710",
+   "source": "Hidden Middle Sea Intrigue, Hidden Old Empire, Echoes of Glory",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lion%20Spy"
+  },
+  "feature:Secret Step": {
+   "rating": 1,
+   "note": "At 7th, crowds cost half movement, and move with the crowd rises to +10.",
+   "page": 3,
+   "db": "Secret Step (Ex)",
+   "ref": "classes/prestige.md:4632-4710",
+   "source": "Hidden Middle Sea Intrigue, Hidden Old Empire, Echoes of Glory",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Hidden%20Lion%20Spy"
+  },
+  "feeder:Bard": {
+   "rating": 5,
+   "note": "Needed for inspire competence; performance keeps rising through the class.",
+   "page": 3,
+   "db": "Bard",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Bard"
+  },
+  "feeder:Rogue": {
+   "rating": 4,
+   "note": "The quickest sneak attack +2d6; skills and talents fit a spy.",
+   "page": 3,
+   "db": "Rogue",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Rogue"
+  },
+  "feeder:Ninja": {
+   "rating": 3,
+   "note": "Sneak attack +2d6 at 3rd like a rogue; ki adds mobility.",
+   "page": 3,
+   "db": "Ninja",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Ninja"
+  },
+  "feeder:Slayer": {
+   "rating": 2,
+   "note": "Sneak attack +2d6 waits until slayer 6.",
+   "page": 3,
+   "db": "Slayer",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Slayer"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Hidden Old Empire shadow",
+   "level": 20,
+   "summary_only": true,
+   "page": 4,
+   "classes": [
+    [
+     "Bard",
+     7
+    ],
+    [
+     "Rogue",
+     3
+    ],
+    [
+     "Hidden Lion Spy",
+     10
+    ]
+   ],
+   "summary": "A human bard 3 / rogue 3 who enters at 7th, takes all ten Hidden Lion Spy levels for performance and sneak attack, and finishes as a bard."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Hidden Old Empire shadow",
+   "rating": 4,
+   "pitch": "A human bard 3 / rogue 3 who enters at 7th, takes all ten Hidden Lion Spy levels for performance and sneak attack, and finishes as a bard.",
+   "online": "Online at 7th (performance rising); sneak attack 3d6 at 8th; suggestion at 9th; Spring Attack and perfect surprise at 11th; crowd strike at 12th.",
+   "round": "Start inspire courage; Spring Attack from a crowd for sneak attack and perfect surprise; dirge of misfortune on the enemy's key save.",
+   "tags": [
+    "support",
+    "skirmisher"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 16 (14 + 2), Con 14, Int 14, Wis 10, Cha 16."
+    },
+    {
+     "what": "Classes",
+     "text": "Bard 3, rogue 3, Hidden Lion Spy 10, bard 4."
+    },
+    {
+     "what": "Alignment",
+     "text": "Any neutral."
+    }
+   ],
+   "multiclass": "Bard to 3, rogue to 3, all ten Hidden Lion Spy levels, then bard.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Bard 1: Deceitful, Improved Initiative (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Bard 3: Skill Focus (Perform (act)). Inspire competence."
+    },
+    {
+     "lvl": 4,
+     "text": "Rogue 1: sneak attack 1d6."
+    },
+    {
+     "lvl": 5,
+     "text": "Rogue 2: Weapon Finesse. 5 ranks each in Disguise and Stealth."
+    },
+    {
+     "lvl": 6,
+     "text": "Rogue 3: sneak attack 2d6."
+    },
+    {
+     "lvl": 7,
+     "text": "Hidden Lion Spy 1: Dodge. Bardic performance, inspiring poise, move with the crowd."
+    },
+    {
+     "lvl": 8,
+     "text": "Hidden Lion Spy 2: slowing strike, sneak attack 3d6."
+    },
+    {
+     "lvl": 9,
+     "text": "Hidden Lion Spy 3: Mobility. Unexpected suggestion, hide in the crowd."
+    },
+    {
+     "lvl": 10,
+     "text": "Hidden Lion Spy 4: perfect surprise, expeditious advance."
+    },
+    {
+     "lvl": 11,
+     "text": "Hidden Lion Spy 5: Spring Attack. Dirge of misfortune."
+    },
+    {
+     "lvl": 12,
+     "text": "Hidden Lion Spy 6: crowd strike, sneak attack 4d6."
+    },
+    {
+     "lvl": 13,
+     "text": "Hidden Lion Spy 7: Weapon Focus (rapier). Cloud the mind."
+    },
+    {
+     "lvl": 14,
+     "text": "Hidden Lion Spy 8: narrow miss."
+    },
+    {
+     "lvl": 15,
+     "text": "Hidden Lion Spy 9: Combat Reflexes. Grandmaster of disguise."
+    },
+    {
+     "lvl": 16,
+     "text": "Hidden Lion Spy 10: silent soul, sneak attack 5d6."
+    },
+    {
+     "lvl": 17,
+     "text": "Bard 4: Iron Will."
+    },
+    {
+     "lvl": 19,
+     "text": "Bard 6: Lightning Reflexes."
+    }
+   ],
+   "items": [
+    {
+     "item": "Hat of disguise",
+     "why": "Instant disguises."
+    },
+    {
+     "item": "+1 agile rapier",
+     "why": "Dex to damage."
+    },
+    {
+     "item": "Headband of alluring charisma",
+     "why": "Performance, Bluff and Disguise."
+    }
+   ],
+   "weak_points": [
+    "Bard spells stall for ten levels.",
+    "Perfect surprise needs Spring Attack or a charge, and works once a day per target.",
+    "Two classes before entry slow early power."
+   ],
+   "eitr": "Under EitR, Weapon Finesse is removed (the rapier uses Dex to hit anyway) and Mobility merges into Dodge, so the 5th- and 9th-level feats go to other choices; Spring Attack then needs only Dodge.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 4,
+   "classes": [
+    [
+     "Bard",
+     7
+    ],
+    [
+     "Rogue",
+     3
+    ],
+    [
+     "Hidden Lion Spy",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "The Hidden Old Empire affiliation",
+   "text": "Entry needs the Servant of Hidden Old Empire or Sovereign Court affiliation, which the reference files do not define. Agree with your GM how your character joins and what serving Hidden Old Empire means in your campaign.",
+   "entries": [
+    "Hidden Old Empire shadow"
+   ],
+   "page": 5
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 4,
+  "depends_page": 4,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Hidden Old Empire shadow"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 4,
+  "depends_page": 4,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Hidden Old Empire shadow"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 7,
+   "qualifies_at": 6,
+   "levels": 10,
+   "routes": {
+    "Bard 3 / rogue 3": 7,
+    "Bard 3 / ninja 3": 7,
+    "Bard 3 / slayer 6": 10
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_lion_blade/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (fourth rules pass: sample build adds the 14th-level row (narrow miss))"
+ }
+}

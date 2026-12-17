@@ -1,0 +1,347 @@
+{
+ "guide": "MathFinder 1e Scar Seeker Guide v1.1.pdf",
+ "version": "1.1",
+ "title": "Scar Seeker Guide (MF1)",
+ "classes": [
+  "Scar Seeker"
+ ],
+ "covers": [
+  "Entry requirements and the earliest entry",
+  "Routes in from common classes",
+  "Class features rated",
+  "Best base classes",
+  "A sample entry build",
+  "The Elephant in the Room (THIRD-PARTY)"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "At a Glance": 1,
+  "Getting In": 1,
+  "Class Features": 2,
+  "Who Should Take It": 2,
+  "Sample Entry Build": 3,
+  "The Elephant in the Room": 3,
+  "Ask Your GM": 4
+ },
+ "ratings": {
+  "feature:Lay on Hands": {
+   "rating": 5,
+   "note": "At 2nd, lay on hands as a paladin; levels stack with paladin levels.",
+   "page": 2,
+   "db": "Lay on Hands (Su)",
+   "ref": "classes/prestige.md:7390-7456",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Scar%20Seeker"
+  },
+  "feature:Enduring Scar": {
+   "rating": 4,
+   "note": "One scar at 1st and every odd level, used half level + Cha times a day: blood (swift-action vicious weapon), healing (double lay on hands, you take half), martyr, mercy, sacrifice, suffering (DR) or tenacity.",
+   "page": 2,
+   "db": "Enduring Scar (Su)",
+   "ref": "classes/prestige.md:7390-7456",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Scar%20Seeker"
+  },
+  "feature:Smite Evil": {
+   "rating": 4,
+   "note": "At 4th, smite evil once a day (twice at 8th) as a paladin of class level minus 3; stacks with paladin levels.",
+   "page": 2,
+   "db": "Smite Evil (Su)",
+   "ref": "classes/prestige.md:7390-7456",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Scar%20Seeker"
+  },
+  "feature:Painful Purification": {
+   "rating": 3,
+   "note": "Use a scar with no daily uses left by taking 1 damage per Hit Die, healed only by a night's rest.",
+   "page": 2,
+   "db": "Painful Purification (Su)",
+   "ref": "classes/prestige.md:7390-7456",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Scar%20Seeker"
+  },
+  "feature:Sanguine Sacrifice": {
+   "rating": 3,
+   "note": "At 6th, each painful purification gives +1 morale on attacks, skills, ability checks and saves for 1 hour, stacking to one-third class level.",
+   "page": 2,
+   "db": "Sanguine Sacrifice (Su)",
+   "ref": "classes/prestige.md:7390-7456",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Scar%20Seeker"
+  },
+  "feature:True Martyr": {
+   "rating": 2,
+   "note": "At 10th, once a week, take half the damage one effect deals to every ally within 60 ft.; if it kills you, a monadic deva fights for 1 minute.",
+   "page": 2,
+   "db": "True Martyr (Su)",
+   "ref": "classes/prestige.md:7390-7456",
+   "source": "Paths of the Righteous",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Scar%20Seeker"
+  },
+  "feeder:Paladin": {
+   "rating": 5,
+   "note": "Lay on hands and smite evil stack; spells rise at even levels; the mercy scar adds mercies; auras stall.",
+   "page": 2,
+   "db": "Paladin",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Paladin"
+  },
+  "feeder:Fighter": {
+   "rating": 3,
+   "note": "Bonus feats help, but lay on hands and smite start late and low.",
+   "page": 2,
+   "db": "Fighter",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Fighter"
+  },
+  "feeder:Cavalier": {
+   "rating": 3,
+   "note": "Intimidate fits and full BAB continues; mount and challenge stall.",
+   "page": 2,
+   "db": "Cavalier",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Cavalier"
+  },
+  "feeder:Warpriest": {
+   "rating": 2,
+   "note": "All three skills fit and spells rise at even levels, but entry is at 8th and blessings stall.",
+   "page": 2,
+   "db": "Warpriest",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/ClassDisplay.aspx?ItemName=Warpriest"
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: Bleeding saint",
+   "level": 20,
+   "summary_only": true,
+   "page": 3,
+   "classes": [
+    [
+     "Paladin",
+     10
+    ],
+    [
+     "Scar Seeker",
+     10
+    ]
+   ],
+   "summary": "A human paladin 5 with a greatsword who enters at 6th, takes all ten scar seeker levels, and finishes as a paladin."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "Bleeding saint",
+   "rating": 4,
+   "pitch": "A human paladin 5 with a greatsword who enters at 6th, takes all ten scar seeker levels, and finishes as a paladin.",
+   "online": "Online at 6th (blood scar: vicious weapon); lay on hands keeps rising at 7th; mercy scar at 8th; smite stacks from 9th; sanguine sacrifice at 11th; true martyr at 15th.",
+   "round": "Swift action: blood scar for a vicious greatsword; smite the evil leader; lay on hands (doubled with the healing scar) on a falling ally.",
+   "tags": [
+    "melee",
+    "healing"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human: a bonus feat and a skill rank every level."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 10, Con 14, Int 10, Wis 10, Cha 16."
+    },
+    {
+     "what": "Classes",
+     "text": "Paladin 5, Scar Seeker 10, paladin 5."
+    },
+    {
+     "what": "Alignment",
+     "text": "Lawful good, worshipping Hidden Martyr Angel."
+    }
+   ],
+   "multiclass": "Paladin to 5, all ten scar seeker levels, then paladin.",
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Paladin 1: Toughness, Power Attack (human)."
+    },
+    {
+     "lvl": 3,
+     "text": "Paladin 3: Weapon Focus (greatsword)."
+    },
+    {
+     "lvl": 5,
+     "text": "Paladin 5: Extra Lay On Hands. 3 ranks each in Heal, Intimidate and Knowledge (religion)."
+    },
+    {
+     "lvl": 6,
+     "text": "Scar Seeker 1: enduring scar (blood), painful purification."
+    },
+    {
+     "lvl": 7,
+     "text": "Scar Seeker 2: Improved Initiative. Lay on hands."
+    },
+    {
+     "lvl": 8,
+     "text": "Scar Seeker 3: enduring scar (mercy)."
+    },
+    {
+     "lvl": 9,
+     "text": "Scar Seeker 4: Improved Critical (greatsword). Smite evil 1/day."
+    },
+    {
+     "lvl": 10,
+     "text": "Scar Seeker 5: enduring scar (healing)."
+    },
+    {
+     "lvl": 11,
+     "text": "Scar Seeker 6: Critical Focus. Sanguine sacrifice."
+    },
+    {
+     "lvl": 12,
+     "text": "Scar Seeker 7: enduring scar (sacrifice)."
+    },
+    {
+     "lvl": 13,
+     "text": "Scar Seeker 8: Iron Will. Smite evil 2/day."
+    },
+    {
+     "lvl": 14,
+     "text": "Scar Seeker 9: enduring scar (martyr)."
+    },
+    {
+     "lvl": 15,
+     "text": "Scar Seeker 10: Staggering Critical. True martyr."
+    },
+    {
+     "lvl": 17,
+     "text": "Paladin 7: Lightning Reflexes."
+    },
+    {
+     "lvl": 19,
+     "text": "Paladin 9: Extra Lay On Hands."
+    }
+   ],
+   "items": [
+    {
+     "item": "+1 greatsword",
+     "why": "Blood scar makes it vicious."
+    },
+    {
+     "item": "Headband of alluring charisma",
+     "why": "Scar uses, lay on hands and smite."
+    },
+    {
+     "item": "Belt of mighty constitution",
+     "why": "Hit points to pay for painful purification and vicious damage."
+    }
+   ],
+   "weak_points": [
+    "Paladin spells rise at only five of ten levels; auras and divine bond stall.",
+    "Painful purification and the blood scar cost your own hit points.",
+    "True martyr is once a week."
+   ],
+   "eitr": "Under EitR, Power Attack is removed (Risky Strike is a free option), so the 1st-level pick goes elsewhere; Weapon Focus and Improved Critical cover the heavy blades group.",
+   "ask_your_gm": [
+    1,
+    2
+   ],
+   "page": 3,
+   "classes": [
+    [
+     "Paladin",
+     10
+    ],
+    [
+     "Scar Seeker",
+     10
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {},
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Worshipping Hidden Martyr Angel",
+   "text": "Entry needs a good worshipper of Hidden Martyr Angel. This guide does not describe Hidden Martyr Angel; agree with your GM what the faith expects of you.",
+   "entries": [
+    "Bleeding saint"
+   ],
+   "page": 4
+  },
+  {
+   "n": 2,
+   "title": "Smite evil level with paladin levels",
+   "text": "Scar seeker smite evil uses class level minus 3 as paladin level, and its levels stack with other smite evil classes. Agree with your GM whether a paladin 5 / scar seeker 4 smites as paladin 6 (5 + 4 - 3) or as paladin 9; this guide assumes 6.",
+   "entries": [
+    "Bleeding saint"
+   ],
+   "page": 4
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Bleeding saint"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 3,
+  "depends_page": 3,
+  "depends_on_eitr": {},
+  "dependent_keys": [],
+  "dependent": [
+   "Build path: Bleeding saint"
+  ],
+  "not_dependent": [
+   "Entry requirements",
+   "Class features"
+  ]
+ },
+ "meta": {
+  "prestige": {
+   "earliest_entry_level": 6,
+   "qualifies_at": 5,
+   "levels": 10,
+   "routes": {
+    "Paladin 5": 6,
+    "Fighter 5": 6,
+    "Warpriest 7": 8,
+    "Cavalier 5": 6
+   }
+  },
+  "generated": "2026-12-17",
+  "generated_by": "guidegen (shared class guide generator), from classes/prestige_scar_seeker/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": "1.0 (self-check: +1 level of spellcasting at 2nd, 4th, 6th, 8th and 10th, not none)"
+ }
+}
