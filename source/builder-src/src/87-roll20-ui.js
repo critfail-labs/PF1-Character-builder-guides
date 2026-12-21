@@ -40,7 +40,7 @@ function r20OfficialSteps(where) {
    <li>Open the character sheet. On its <b>Configuration</b> tab, click <b>RECALC</b> so Roll20 redoes its own totals.</li></ol>
    ${base}
    <p class="small mut"><b>Heads-up:</b> loading replaces everything on that sheet, including things typed in by hand (the backup lets you undo it). Who controls the character stays. The picture and token stay too, unless the character has a picture on the Story tab: then the helper (v0.3 or newer) puts that picture and its token on. You need to be able to edit the character: your GM sets that under "Can Be Edited &amp; Controlled By". On older Roll20 games, the VTT Enhancement Suite add-on's Overwrite button reads the same file.</p>
-   <p class="small mut">Filled in: abilities, HP, AC, saves, BAB, CMB/CMD, initiative, speed, skills, feats, traits, class features, racial traits, attacks, spells with spells per day, gear, armor and money, and the backstory (Bio &amp; Info tab) when the Story tab has one. Roll20 puts HP, BAB and saves on the first class row.</p>`;
+   <p class="small mut">Filled in: abilities, HP, AC, saves, BAB, CMB/CMD, initiative, speed, skills, feats, traits, class features, racial traits, attacks, spells with spells per day, gear, armor and money, and the backstory (Bio &amp; Info tab) when the Story tab has one. Roll20 puts HP, BAB and saves on the first class row. Every feat, class feature, trait, racial trait, spell, mythic and homebrew pick and piece of gear starts with a <b>Source:</b> line (for example "Level 7 · Cavalier level 6: bonus feat"), so your GM can check each one against the books.</p>`;
 }
 
 function r20CommunitySteps(where, copied) {

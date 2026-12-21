@@ -119,6 +119,7 @@ function fromGuideBuild(b, cls, gi) {
       if (/^race/i.test(slot) && raceSlotFree()) c.feats.race = n;
       else if ((/^(character|\d+(st|nd|rd|th) level)/i.test(slot) || !slot) && lv.lvl % 2 === 1 && !c.feats[key]) c.feats[key] = n;
       else if (slot && !/^(character|race|\d+(st|nd|rd|th) level)/i.test(slot) && takeClassSlot(n, lv.lvl)) { /* class bonus slot */ }
+      else if (!slot && takeClassSlot(n, lv.lvl)) { /* unlabelled feat at a level with a class bonus slot (wizard 5, fighter 2...) */ }
       else if (raceSlotFree() && lv.lvl === 1) c.feats.race = n;
       else c.bonusFeats.push({ n, lvl: lv.lvl, why: slot || 'Bonus feat' });
     }

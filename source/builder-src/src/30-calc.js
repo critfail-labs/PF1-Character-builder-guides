@@ -82,10 +82,10 @@ function featSlots() {
   for (let l = 1; l <= L; l += 2) slots.push({ key: 'c' + l, lvl: l, why: 'Character level ' + l });
   slots.push(...raceFeatSlots(L)); // racial traits: bonus feat slots and granted feats (16-race-feats.js)
   // class bonus feats (wizard bonus feats, rogue talents that grant a feat, finesse training...): { key, lvl, why, fixed? }
-  hookAll('featSlots', (h, n, c) => { for (const sl of h(n, c)) if (sl.lvl && sl.lvl <= L) slots.push(sl); });
+  hookAll('featSlots', (h, n, c) => { for (const sl of h(n, c)) if (sl.lvl && sl.lvl <= L) { if (!sl.cls) sl.cls = c; slots.push(sl); } }); // cls: for the source label (83-sources.js)
   // archetype bonus feats ("At 6th level, she gains Combat Expertise as a bonus feat"), granted without prerequisites
   for (const an of C.archetypes) { const a = ARCH.get(lc(an)); if (!a) continue; const cls = archClassOf(a) || C.cls;
-    archetypeFeats(a).forEach((g, i) => { const lvl = charLevelOf(cls, g.lvl); if (lvl && lvl <= L) slots.push({ key: 'ar' + lc(a.n).replace(/\W+/g, '') + i, lvl, why: `${a.n} ${g.lvl}`, fixed: g.n }); }); }
+    archetypeFeats(a).forEach((g, i) => { const lvl = charLevelOf(cls, g.lvl); if (lvl && lvl <= L) slots.push({ key: 'ar' + lc(a.n).replace(/\W+/g, '') + i, lvl, why: `${a.n} ${g.lvl}`, fixed: g.n, arch: a.n, cls, clsLvl: g.lvl }); }); }
   slots.push(...eitrSlots(L)); // The Elephant in the Room: free feats (71-feat-eitr.js)
   slots.push(...hbFeatSlots(L)); // homebrew feats picked on the Homebrew tab (56-homebrew-packs.js)
   C.bonusFeats.forEach((b, i) => { if ((+b.lvl || 1) <= L) slots.push({ key: 'b' + i, lvl: +b.lvl || 1, why: b.why || (b.bought ? 'Bought (Gambit)' : 'Bonus feat'), bonus: i }); });

@@ -117,14 +117,15 @@ function r20OfficialAttrs(R) {
       spellduration: s.duration, spellsave: s.save, spellsaveflag: s.saves ? '{{save=1}}' : 0, spelldc_mod: s.saves ? s.dc - (K.dcBase + s.lvl) : 0, spelldc: s.dc == null ? '' : s.dc,
       spellresistance: s.sr, spellresistanceflag: /^no/i.test(s.sr) ? '0' : '{{sr=1}}', spelldesc: s.desc, spelldescflag: '{{descflag=[[1]]}}', spellprepared: 0, 'options-flag': 0 }); }
   // feats, class features, racial traits, traits
-  for (const f of chosenFeats()) { const rec = findFeat(f.n) || {};
-    row('feats', { name: f.n, type: /combat/i.test(S(rec.type || rec.t)) ? 'combat' : 'general', prerequisites: S(rec.pre), description: r20FeatText(f.n), 'options-flag': 0 }); }
-  for (const f of r20Features()) row('abilities', { name: f.name, type: f.cls ? r20ClassName(f.cls) : 'Racial', description: f.desc, 'options-flag': 0 });
+  // every description starts with a "Source:" line (83-sources.js) so the GM can see where each one came from
+  for (const f of exportFeats()) { const rec = (f.mythic && mythFeatRec(f.n)) || findFeat(f.n) || {};
+    row('feats', { name: f.n, type: /combat/i.test(S(rec.type || rec.t)) ? 'combat' : f.mythic ? 'misc' : 'general', prerequisites: S(rec.pre), description: featExportText(f), 'options-flag': 0 }); }
+  for (const f of r20Features({ mythic: true })) row('abilities', { name: f.name, type: f.cls ? r20ClassName(f.cls) : 'Racial', description: f.desc, 'options-flag': 0 });
   for (const t of C.traits) row('abilities', { name: t.n, type: 'Trait', description: r20TraitText(t), 'options-flag': 0 });
   // gear, armor and shields, attacks
   const gear = C.gear.filter(g => !g.forComp);
   for (const g of gear) { const r = findItem(g.item) || {};
-    row('gear', { name: g.item, quantity: 1, weight: parseFloat(S(r.wt).replace(/,/g, '')) || 0, cost: S(+g.market || 0), notes: [g.effects, g.note].filter(Boolean).join('; '), 'options-flag': 0 });
+    row('gear', { name: g.item, quantity: 1, weight: parseFloat(S(r.wt).replace(/,/g, '')) || 0, cost: S(+g.market || 0), notes: ['Source: ' + gearSource(g), g.effects, g.note].filter(Boolean).join('; '), 'options-flag': 0 });
     if (r.ac != null && /^(armor-|shield)/.test(r.g || '')) {
       const acv = R.ac.parts.filter(p => p.src === 'Gear: ' + g.item && ['armor', 'shield'].includes(acCol(p))).reduce((t, p) => t + p.v, 0) || parseInt(r.ac) || 0;
       row('acitems', { name: g.item, equipped: g.off ? 0 : 1, type: /shield/.test(r.g) ? 'shield' : (/armor-(light|medium|heavy)/.exec(r.g) || [, 'light'])[1], ac_bonus: acv,

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="pf1-builder" content="Lets the MF1 Roll20 Helper extension offer to send characters to Roll20">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MathFinder 1e Character Builder v0.19</title>
+<title>MathFinder 1e Character Builder v0.21</title>
 <meta name="claude:search" content="An offline MathFinder 1st Edition character builder for 44 classes, with gestalt, a printable character sheet with a breakdown for every number, and guide star ratings, levels 1 to 20, with multiclass and prestige levels such as wizard and arcane trickster. Custom race builder that explains every option, point buy, talents, feats with ratings, spells with guide ratings by level, druid companion and wild shape, attacks with two-weapon fighting and sneak attack, gear and homebrew items. Every number has a breakdown.">
 <style>
 /* ---------- themes ----------
@@ -326,7 +326,7 @@ textarea.story{width:100%;min-height:22em;font:15px/1.5 Georgia,serif;resize:ver
 </head>
 <body>
 <header>
-  <h1>MF1 Character Builder <span class="mut" style="color:#bfb3e0;font-weight:400">v0.19 · <span id="ncls"></span> classes</span></h1>
+  <h1>MF1 Character Builder <span class="mut" style="color:#bfb3e0;font-weight:400">v0.21 · <span id="ncls"></span> classes</span></h1>
   <div class="sum" id="hsum"></div>
   <div class="right noprint">
     <span id="modeSw" class="modesw" role="group" aria-label="Build or play (P)" title="Build the character, or play it at the table (P)"></span>
@@ -344,6 +344,7 @@ textarea.story{width:100%;min-height:22em;font:15px/1.5 Georgia,serif;resize:ver
     <button id="bFrus" title="Note something that annoyed you, to send to your GM (F)">Frustration</button>
     <details id="moreMenu" class="more"><summary title="More: templates, compare, one-page summary, print, copy">More &#9662;</summary><div class="menu">
       <button id="bTpl" title="Pick a sample build on the Start tab">Templates</button>
+      <button id="bCohort" title="Leadership: your cohort's level from your level and Charisma, and a button that makes it">Leadership cohort</button>
       <button id="bCompare" title="Compare with another character side by side (C)">Compare characters</button>
       <button id="bOnePage" title="Everything for the table on one printed page (O)">One-page summary</button>
       <button id="bPrint">Print full sheet</button>

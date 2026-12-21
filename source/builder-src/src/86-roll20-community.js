@@ -65,7 +65,7 @@ function r20CommunityDoc(R) {
   const list = (key, a) => a.length ? { [key]: a } : {};
   const str = R.abil.Str.total, heavy = r20HeavyLoad(str, size);
   const spells = r20AllSpells(R).map(({ K, info }) => r20HLSpell(info, clsNames[K.ci.cls] || r20ClassName(K.ci.cls)));
-  const feats = chosenFeats().map(f => ({ _name: f.n, description: r20FeatText(f.n) }));
+  const feats = exportFeats().map(f => ({ _name: f.n, description: featExportText(f) })); // with Source lines (83-sources.js)
   const ch = {
     _name: C.name || 'Character', _playername: S(C.player), _role: 'pc',
     race: { _name: S(C.race.mode === 'custom' ? C.race.name : C.race.std), _racetext: S(C.race.mode === 'custom' ? C.race.name : C.race.std) },
@@ -89,9 +89,9 @@ function r20CommunityDoc(R) {
     defenses: { armor: gear.filter(isArmor).map(g => ({ _name: g.item, _ac: S(acFrom(g) || parseInt(recOf(g).ac) || 0), _equipped: g.off ? 'no' : 'yes' })), special: [] },
     melee: list('weapon', weapons.filter(w => !w.ranged)), ranged: list('weapon', weapons.filter(w => w.ranged)),
     trackedresources: { trackedresource: [] },
-    magicitems: {}, gear: list('item', gear.map(g => { const r = recOf(g); return { _name: g.item, _quantity: '1', weight: { _value: S(parseFloat(S(r.wt).replace(/,/g, '')) || 0) }, cost: { _value: S(+g.market || 0) }, description: [g.effects, g.note, r20Text(r.text)].filter(Boolean).join('\n') }; })),
+    magicitems: {}, gear: list('item', gear.map(g => { const r = recOf(g); return { _name: g.item, _quantity: '1', weight: { _value: S(parseFloat(S(r.wt).replace(/,/g, '')) || 0) }, cost: { _value: S(+g.market || 0) }, description: ['Source: ' + gearSource(g), g.effects, g.note, r20Text(r.text)].filter(Boolean).join('\n') }; })),
     attack: { _baseattack: its(R.bab), _meleeattack: its(R.bab + R.mod.Str + R.size[0]), _rangedattack: its(R.bab + R.mod.Dex + R.size[0]), special: [] },
-    otherspecials: list('special', r20Features().map(f => Object.assign({ _name: f.name, _shortname: f.name, description: f.desc }, f.cls ? { specsource: clsNames[f.cls] || r20ClassName(f.cls) } : {}))), movement: { speed: { _value: S(R.speed.total) }, special: (R.moves || []).map(x => ({ _name: `${x.mode} ${x.ft} ft.${x.man ? ' (' + x.man + ')' : ''}`, _shortname: `${x.mode} ${x.ft} ft.`, description: '' })) },
+    otherspecials: list('special', r20Features({ mythic: true }).map(f => Object.assign({ _name: f.name, _shortname: f.name, description: f.desc }, f.cls ? { specsource: clsNames[f.cls] || r20ClassName(f.cls) } : {}))), movement: { speed: { _value: S(R.speed.total) }, special: (R.moves || []).map(x => ({ _name: `${x.mode} ${x.ft} ft.${x.man ? ' (' + x.man + ')' : ''}`, _shortname: `${x.mode} ${x.ft} ft.`, description: '' })) },
     defensive: {}, feats: list('feat', feats), traits: list('trait', C.traits.map(t => ({ _name: t.n, description: r20TraitText(t) }))), spelllike: {},
     skills: { skill: allSkillNames().map(n => { const s = R.skill[n]; return { _name: n, _value: sgnS(s.total), _ranks: S(s.r), _attrbonus: sgnS(R.mod[s.a]), _attrname: s.a.toUpperCase(), _classskill: s.cs ? 'yes' : 'no', _armorcheck: ARMOR_CHECK.has(s.a) && R.acp ? 'yes' : 'no', _trainedonly: '', situationalmodifiers: {} }; }) },
     senses: list('special', sheetSenses().map(n => ({ _shortname: n }))),

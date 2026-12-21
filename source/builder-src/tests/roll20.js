@@ -126,7 +126,7 @@ function checkOfficial(doc, want, c) {
       out.push({ label, text: JSON.stringify(r20CommunityDoc(R)), off: JSON.stringify(r20OfficialDoc(R, null)), want: { AC: R.ac.total, Touch: R.touch.total, 'Flat-Footed': R.ff.total, HP_max: C.hpView === 'raw' ? R.hp.raw : R.hp.house,
         Fort: R.save.fort.total, Ref: R.save.ref.total, Will: R.save.will.total, bab: R.bab, cmb: R.cmb.total, cmd: R.cmd.total, init: R.init.total, level: C.level,
         STR: R.abil.Str.total, DEX: R.abil.Dex.total, CHA: R.abil.Cha.total, Perception: R.skill.Perception.total },
-        feats: chosenFeats().length, traits: C.traits.length, spells: R.casterCalc.reduce((t, K) => t + Object.values(withCaster(K, () => spellBook())).flat().filter(Boolean).length, 0),
+        feats: exportFeats().length, traits: C.traits.length, spells: R.casterCalc.reduce((t, K) => t + Object.values(withCaster(K, () => spellBook())).flat().filter(Boolean).length, 0),
         gear: C.gear.filter(g => !g.forComp).length, classes: heldClasses().length, casters: R.casterCalc.length, conc: K ? K.conc.total : null }); };
     for (const cls of CLASSES) for (const L of [1, 12]) { C = blankFor(cls); C.level = L; ensureLevels(); take(`${cls} ${L}`); }
     for (const cls of CLASSES) for (const [gi, g0] of (D.guides[cls] || []).entries()) { const g = fullGuide(g0); if ((g.classes || [])[0] !== cls) continue;

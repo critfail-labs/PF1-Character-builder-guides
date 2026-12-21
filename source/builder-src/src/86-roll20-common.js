@@ -41,27 +41,35 @@ function r20SpellInfo(name, lvl, K) {
 function r20AllSpells(R) {
   const out = [];
   for (const K of R.casterCalc) { const book = withCaster(K, () => spellBook());
-    for (const [lv, names] of Object.entries(book)) for (const n of (names || []).filter(Boolean)) out.push({ K, info: r20SpellInfo(n, +lv, K) }); }
+    for (const [lv, names] of Object.entries(book)) for (const n of (names || []).filter(Boolean)) { const info = r20SpellInfo(n, +lv, K); info.src = spellSource(K, n, +lv); info.desc = srcLine(info.src, info.desc); out.push({ K, info }); } }
   return out;
 }
-/** Class features, class choices, archetypes and racial traits, one per cleaned name: [{ name, desc, cls|null }]. */
-function r20Features() {
+/** Class features, class choices, archetypes, racial traits and homebrew abilities, one per cleaned name, each
+    description starting with its Source line (83-sources.js): [{ name, desc, cls|null, src }].
+    opts.mythic adds the mythic path abilities and general mythic features (the Roll20 sheets have no mythic section;
+    the Foundry export writes its own mythic items). */
+function r20Features(opts) {
   const out = [], seen = new Set();
-  const add = (name, desc, cls) => { const k = lc(r20Clean(name)); if (!k || seen.has(k)) return; seen.add(k); out.push({ name: S(name), desc: S(desc), cls: cls || null }); };
-  for (const f of sheetFeatures()) if (!f.rep) add(r20Cap(f.n), `${f.cls} class feature from level ${f.n0}${f.last !== f.n0 ? ` (improves to class level ${f.last})` : ''}.`, f.cls);
-  for (const p of choicePicks()) add(p.n, `${p.label} (${p.cls} ${p.k}).${p.rec && p.rec.text ? '\n' + r20Text(p.rec.text) : ''}`, p.cls);
-  for (const r of hbAbilityRows()) add(r.e.n, `${r.type} (homebrew). ${r.line}${r.e.text ? '\n' + r20Text(r.e.text) : ''}`, null); // 56-homebrew-packs.js
-  for (const an of C.archetypes) { const a = ARCH.get(lc(an)) || {}; add(an + ' archetype', r20Text(a.text) || 'Archetype.', a.cls || C.cls); }
-  if (C.race.mode === 'custom') for (const t of C.race.traits) add(t.n, r20Text((RB.traits.get(lc(t.n.replace(/\s*\(.*\)$/, ''))) || {}).text), null);
+  const add = (name, src, text, cls) => { const k = lc(r20Clean(name)); if (!k || seen.has(k)) return; seen.add(k); out.push({ name: S(name), desc: srcLine(src, text), cls: cls || null, src }); };
+  for (const f of sheetFeatures()) if (!f.rep) add(r20Cap(f.n), classFeatureSource(f), '', f.cls);
+  for (const p of choicePicks()) add(p.n, choiceSource(p), p.rec && p.rec.text ? r20Text(p.rec.text) : '', p.cls);
+  for (const r of hbAbilityRows()) add(r.e.n, homebrewSource(r), r.line + (r.e.text ? '\n' + r20Text(r.e.text) : ''), null); // 56-homebrew-packs.js
+  for (const an of C.archetypes) { const a = ARCH.get(lc(an)) || {}, cls = a.cls || C.cls; add(an + ' archetype', archetypeSource(cls), r20Text(a.text), cls); }
+  if (C.race.mode === 'custom') for (const t of C.race.traits) add(t.n, raceTraitSource('Racial trait from the race builder'), r20Text((RB.traits.get(lc(t.n.replace(/\s*\(.*\)$/, ''))) || {}).text), null);
   else {
     const r = RACE.get(lc(C.race.std)) || {}, rep = stdReplaced(), recs = raceTraitsOf(r.n);
-    for (const t of (r.traits || []).filter(t => !rep.has(lc(t)))) add(t, r20Text((recs.find(x => x.kind === 'standard' && lc(x.n) === lc(t)) || {}).text), null);
-    for (const a of C.race.alts || []) add(a.n, r20Text((recs.find(x => lc(x.n) === lc(a.n)) || {}).text), null);
+    for (const t of (r.traits || []).filter(t => !rep.has(lc(t)))) add(t, raceTraitSource('Racial trait'), r20Text((recs.find(x => x.kind === 'standard' && lc(x.n) === lc(t)) || {}).text), null);
+    for (const a of C.race.alts || []) add(a.n, raceTraitSource('Alternate racial trait (ASK YOUR GM)'), r20Text((recs.find(x => lc(x.n) === lc(a.n)) || {}).text), null);
+  }
+  const M = opts && opts.mythic ? mythicCalc() : null; // 99-mythic.js
+  if (M) {
+    for (const a of M.abilities) add(a.n, mythicSource('Mythic path ability', a.tier, a.path), r20Text((mythAbilRec(a.n) || {}).text), null);
+    for (const n of M.features) { const g = MYTHIC_FEATURES.find(f => f[1] === n); add(n, mythicSource(g ? 'General mythic feature' : 'Mythic path feature', g ? g[0] : n === ((D.mythic_paths || {})[M.path] || {}).last ? 10 : 1, M.path), g ? g[2] : '', null); }
   }
   return out;
 }
 const r20FeatText = n => r20Text((findFeat(n) || {}).text) || S((C.featDesc || {})[n]);
-const r20TraitText = t => r20Text((TRAIT.get(lc(t.n)) || {}).text) || S(t.effect);
+const r20TraitText = t => srcLine(traitSource(t), r20Text((TRAIT.get(lc(t.n)) || {}).text) || S(t.effect));
 /** Weapon attacks as plain numbers: name, attack bonuses, damage dice and bonus, crit range and multiplier. */
 function r20Attacks(R) {
   return R.attacks.filter(x => x.label && x.its[0] !== 'auto').map(x => {

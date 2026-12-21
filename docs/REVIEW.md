@@ -25,7 +25,7 @@ This folder is a **temporary OGL 1.0a copy** of the character builder (v0.12), i
 ## Still open before publishing
 1. Section 15 is complete for every book used. Three lines (Guide to Darkmoon Vale, AP #64, Realm of the Fellnight Queen) were built from the books' credits and are marked FROM CREDITS.
 2. **Elephant in the Room**: check the license page of your PDF; its Section 15 line is marked "TO CHECK".
-3. "MathFinder" name: kept unless Paizo asks for a change (Justin, 2026-12-17).
+3. "MathFinder" name: kept unless Paizo asks for a change (owner, 2026-12-17).
 4. Archives of Nethys links still use the original names (kept so links work).
 5. Skim `names-kept-to-check.txt` for any setting names that slipped through.
 6. Community fan-guide ratings remain (credited as opinions, not rules text).

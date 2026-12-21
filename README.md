@@ -14,7 +14,7 @@ An offline character builder and a set of class, prestige, mythic and general gu
 
 **Updating:** download the same link again, unzip, drag the new folder over your old one and choose Replace. Your saved characters live in your own characters folder, so they stay. If you use the Roll20 Helper, click the round reload arrow on its card in `chrome://extensions` afterwards.
 
-A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.0.pdf`, is in the folder (and at the top of this page).
+A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.1.pdf`, is in the folder (and at the top of this page).
 
 ## What's in the folder
 

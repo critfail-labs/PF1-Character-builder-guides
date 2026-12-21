@@ -263,6 +263,17 @@ for i, f in enumerate(ft):
     e["cite"] = fcite[i][0] if fcite[i] else None
     feats.append(e)
 D["feats"] = feats
+# Leadership table (Core Rulebook): score -> cohort level and followers of levels 1-6, for the cohort maker
+# (src/77-cohort.js). Rows 1..25: [score, cohort level or 0, followers 1st..6th].
+def _leadership():
+    t = next(ftext[i]["t"] for i, f in enumerate(ft) if f["n"] == "Leadership")
+    num = lambda x: 0 if x.strip() in ("—", "") else int(re.sub(r"\D", "", x))
+    rows = []
+    for m in re.finditer(r"^\| (\d+)(?: or (?:lower|higher))? \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$", t, re.M):
+        rows.append([int(m[1])] + [num(m[k]) for k in range(2, 9)])
+    assert [r[0] for r in rows] == list(range(1, 26)), rows
+    return rows
+D["leadership"] = _leadership()
 # ---------- The Elephant in the Room (THIRD-PARTY house rules used at our table, not official rules) ----------
 # feats: its own version of every feat it keeps, alters or adds (prerequisites rewritten for its feat tree), with text;
 # removed: feat name -> the feat that took it over ("" if none). The page uses these only while EitR is on (71-feat-eitr.js).
@@ -366,6 +377,11 @@ for a in D["archetypes"]:
     if fc: a["counts_feats"] = fc
     ca = counts_as(a["text"] or "")  # archetype features that count as fighter levels (myrmidarch, ...)
     if ca: a["counts_as"] = ca
+# Companion archetypes (Ultimate Wilderness, Animal Archive...): picked on the Companion tab for an animal companion
+# or mount. The page's COMP_ARCH_RULES (src/75-companion-archetypes.js) says what each one changes in the numbers.
+D["comp_archetypes"] = [dict({k: a[k] for k in ("n", "src", "u", "abil", "repl") if k in a}, text=atext[i]["t"])
+                        for i, a in enumerate(ar) if a["cls"] == "companion"]
+assert len(D["comp_archetypes"]) >= 21, len(D["comp_archetypes"])
 
 # ---------- class options: option key -> [{n, src, u, text}] ----------
 co = L("data/class-options.json"); cot = L("text/class-options.json")

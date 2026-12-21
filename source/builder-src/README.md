@@ -1,4 +1,4 @@
-# MF1 Character Builder v0.19 (44 classes): source
+# MF1 Character Builder v0.21 (44 classes): source
 
 One offline HTML page that builds MathFinder 1st Edition characters, with ratings and build paths from the project's class, prestige and mythic guides. This folder makes that page. Three files go with this one:
 
@@ -36,7 +36,7 @@ Two ways to make a new page (from this folder; use `python3 -I`):
 1. **Full build** when the rules data, a guide or `build_data.py` changed:
 
        python3 -I build_data.py <builder-ref folder> data.json <class guide folder> <prestige guide folder>
-       python3 -I assemble.py "MathFinder 1e Character Builder v0.19 (44 classes).html"     # --plain: unpacked page for debugging
+       python3 -I assemble.py "MathFinder 1e Character Builder v0.21 (44 classes).html"     # --plain: unpacked page for debugging
 
    `build_data.py` takes, in each subfolder of each guide folder, the file with the highest ` vX.Y.json` version, so the guide folders must hold one subfolder per guide (rebuild symlinked folders if the guides sit flat, as in `Guide Data/`). Mini guides that aren't class guides (for example the Warpriest Racial Traits guide in `class-guides/output/`) must be left out of the folder you pass. The guide PDFs on the PC must be the same versions the data was built from, or the "guide p.N" links land on the wrong page.
 
@@ -111,11 +111,14 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 74-homebrew-maker.js | homebrew pack maker form (draft in localStorage, Try it now, Save pack file, Edit a pack file) |
 | 74-homebrew-view.js | Homebrew tab and "Playing as" |
 | 74-story.js | Story tab: backstory, character art, token maker |
+| 75-companion-archetypes.js | companion archetypes (`D.comp_archetypes`, `C.comp.arch`; `COMP_ARCH_RULES` says what each one changes), the archetype picker, ratings with the Druid guide as fallback |
 | 75-druid-view.js | Companion tab (druid nature bond, ranger hunter's bond, cleric animal domain), animal companion, wild shape, `companionIn` |
 | 76-breakdowns.js | every number's breakdown (`bdHtml(key)`, key list at the top), shared by the hover tip (`tipShow`) and the click-to-pin panel |
+| 77-cohort.js | Leadership: score, cohort level limit and followers (`D.leadership`), modifiers (`C.lead`, or `C.cohort.lead` on a cohort), Make the cohort (saves the leader, Quick build, link in `C.cohort`), Update from the leader's save, More > Leadership cohort |
 | 78-sheet.js | the character sheet in the Vessa layout (pages 1 to 4), the Sheet toggle (`setSheet`), drawing while open (`drawSheet`), change flashes |
 | 80-theme.js | themes: built-in list, theme files (pf1-theme/1), the header menu, the theme panel, the T key, kept in PREFS |
 | 81-theme-maker.js | theme maker: live preview, quick start from three colours, readability check, save / theme file |
+| 83-sources.js | the "Source:" line every export puts on feats, class features, choices, archetypes, racial traits, traits, spells, gear, homebrew and mythic picks (`featSource`, `exportFeats`, `spellSource`, `gearSource`...); one place for the wording |
 | 85-saves.js | saved characters: characters folder, Save, Open panel, opening bar, drag and drop |
 | 86-roll20-common.js | Roll20 export: shared helpers (also used by the Foundry export) |
 | 86-roll20-community.js | Roll20 Community sheet (Hero Lab import text, `r20CommunityDoc`) |
@@ -206,6 +209,8 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `themes.js` | built-in themes, theme files, theme maker, readability |
 | `story.js` | Story tab, art, token, sheet page 5 |
 | `traits.js`, `race-feats.js` | Traits tab and trait effects; racial traits that grant feats |
+| `sources.js` | every exported row in all three export files starts with a readable Source line (51 characters: hand-filled Cavalier, multiclass, gestalt, mythic, Gambit homebrew, caster guide builds, every class at 12); `--show` prints the labels |
+| `companion-cohort.js` | companion archetypes on the stat block (Warcat of Rull, requirements, clashes, advancement swaps), the picker, Leadership score and cohort limit, Make the cohort |
 | `feat-moves.js`, `feat-extras.js`, `feat-eitr.js`, `tab-clear.js` | Feats tab moves, custom and bought feats, Elephant in the Room feats, Clear this tab |
 
 The Roll20 Helper has its own tests next to it (project files `roll20-helper/<version>/tests/`, `send.js <helper folder> <page>` loads the extension in Chrome against a mock Roll20 game).

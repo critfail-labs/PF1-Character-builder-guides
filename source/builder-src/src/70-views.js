@@ -4,7 +4,9 @@ const TABS_NOW = () => {
   const t = BASE_TABS.filter(x => x[0] !== 'spells' || casterInfo());
   for (const [r] of CRS()) for (const [k, n, after] of (r.tabs || [])) if (!t.some(x => x[0] === k)) t.splice(t.findIndex(x => x[0] === after) + 1, 0, [k, n]);
   if (C.mythic && C.mythic.on && !t.some(x => x[0] === 'mythic')) t.splice(t.findIndex(x => x[0] === 'class') + 1, 0, ['mythic', 'Mythic']); // 99-mythic.js
-  if (compLevel() && !t.some(x => x[0] === 'bond')) t.splice(t.findIndex(x => x[0] === 'class') + 1, 0, ['bond', 'Companion']);
+  // Companion tab: animal companion or mount (75-druid-view.js), and the Leadership cohort (77-cohort.js)
+  const coh = cohortTab();
+  if ((compLevel() || coh) && !t.some(x => x[0] === 'bond')) t.splice(t.findIndex(x => x[0] === 'class') + 1, 0, ['bond', compLevel() ? (coh ? 'Companion & cohort' : 'Companion') : 'Cohort']);
   return t;
 };
 let tab = location.hash.slice(1) || 'start';

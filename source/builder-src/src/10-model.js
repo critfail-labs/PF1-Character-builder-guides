@@ -4,7 +4,7 @@ function blank() {
     schema: 'pf1-builder/1', rev: REV, cls: CLASSES[0], guide: 0, name: 'New character', player: 'Critical Fail Labs', level: 12, alignment: '',
     standard: 'Vessa level-12', gambit: false, eitr: false, hide35: true, hpView: 'both',
     pointBuy: { Str: 10, Dex: 10, Con: 10, Int: 10, Wis: 10, Cha: 10 }, pbBudget: 25, pbMin: 8, pbMax: 18,
-    increases: { 4: 'Cha', 8: 'Cha', 12: 'Cha', 16: 'Cha', 20: 'Cha' }, inherent: {}, bond: 'companion', domain: '', comp: { kind: '', name: '', incs: {}, feats: [], skills: '', tricks: '' }, prepared: {},
+    increases: { 4: 'Cha', 8: 'Cha', 12: 'Cha', 16: 'Cha', 20: 'Cha' }, inherent: {}, bond: 'companion', domain: '', comp: { kind: '', name: '', incs: {}, feats: [], skills: '', tricks: '', arch: [] }, prepared: {},
     race: { mode: 'custom', name: 'Custom race', power: 'monstrous', rpLimit: 25, type: 'Humanoid', subtype: '', size: 'Medium', speed: 'Normal Speed', abilQ: 'Standard', abilMods: { Str: 0, Dex: 0, Con: 0, Int: 0, Wis: 0, Cha: 0 }, lang: 'Standard', special: '', traits: [], std: 'Human', stdChoice: 'Cha', alts: [] },
     archetypes: [], fcb: {}, fcbOther: '', hpRolls: {}, vp: {},
     feats: {}, bonusFeats: [], featDesc: {}, featPrices: '', traits: [], skills: {}, skillAbil: {}, bgRanks: {}, skillList: [],
@@ -20,14 +20,16 @@ function blank() {
     // class choices of classes without a module (66-class-choices.js): { class: { choice id: { class level: name } } }
     choices: {},
     // Story tab (74-story.js): backstory text, picture (data URL) and its size, token crop { x, y, zoom, ring, color }
-    backstory: '', art: '', artW: 0, artH: 0, token: null
+    backstory: '', art: '', artW: 0, artH: 0, token: null,
+    // Leadership (77-cohort.js): lead = the leader's cohort settings; cohort = on a cohort, its link to the leader
+    lead: { manual: false, mLevel: '', mCha: '', rep: {}, align: false, killed: 0, misc: 0 }, cohort: null
   };
 }
 let C = null;
 /* A character from a save file, localStorage or undo, made from a blank one so fields added in later versions get
    their defaults. Records listed in FILLED (objects with fixed fields) are filled field by field too, so a new
    field inside one (race.special in v0.13) isn't left undefined when an older save has the record. */
-const FILLED = ['race', 'comp', 'pointBuy', 'play', 'mythic'];
+const FILLED = ['race', 'comp', 'pointBuy', 'play', 'mythic', 'lead'];
 function fromSaved(j) {
   const b = blank(); const c = Object.assign(b, j);
   for (const k of FILLED) if (j && j[k] && typeof j[k] === 'object' && !Array.isArray(j[k])) c[k] = Object.assign(blank()[k], j[k]);

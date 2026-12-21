@@ -40,6 +40,8 @@ CLASS_RULES.Bard = {
 
 CLASS_RULES.Druid = {
   tabs: [['bond', 'Companion & wild shape', 'class']],
+  // nature bond: an animal companion at the druid's own level (missing before v0.20, so druids got no stat block)
+  companionLevel(n) { return C.bond === 'companion' && !replacedBy('nature bond') ? n : 0; },
   effects(L) { return replacedBy('nature sense') ? [] : [{ t: 'skill:Knowledge (nature)', type: 'untyped', v: 2, src: 'Nature sense' }, { t: 'skill:Survival', type: 'untyped', v: 2, src: 'Nature sense' }]; },
   calc(R, M, L) {
     const ws = /wild shape \((\d+)\/day\)/i.exec(CLS('Druid').prog.slice(0, L).map(r => r[5]).filter(x => /wild shape/i.test(x)).pop() || '');

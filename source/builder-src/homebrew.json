@@ -557,14 +557,14 @@
      "n": "Shotgun Hammer",
      "label": "HOMEBREW",
      "source": "Critical Fail Labs table homebrew (entered verbatim, 21 Dec 2026)",
-     "text": "This one as well, it is a earth shaker hammer for both of them as the base weapon \nIf you make a successful melee attack with the hammer while loaded, you add the shotgun’s damage to the attack roll “1D10” you can only add your damage modifier bonus from ability scores and enchantment bonuses for either the gun or hammer but not both.\n\nVital strike only effects the hammers damage dice not the shotgun part when used this way. \nIt is otherwise functional to a warhammer\n\nMove Action to reload the shotgun weapon.",
+     "text": "This one as well, it is a earth shaker hammer for both of them as the base weapon \nIf you make a successful melee attack with the hammer while loaded, you add the shotgun’s damage to the attack roll “1D8” you can only add your damage modifier bonus from ability scores and enchantment bonuses for either the gun or hammer but not both.\n\nVital strike only effects the hammers damage dice not the shotgun part when used this way. \nIt is otherwise functional to a warhammer\n\nMove Action to reload the shotgun weapon.",
      "price": null,
      "enh_opt": true,
      "features": [
       {
        "lvl": 1,
        "n": "Shotgun Hammer",
-       "text": "This one as well, it is a earth shaker hammer for both of them as the base weapon \nIf you make a successful melee attack with the hammer while loaded, you add the shotgun’s damage to the attack roll “1D10” you can only add your damage modifier bonus from ability scores and enchantment bonuses for either the gun or hammer but not both.\n\nVital strike only effects the hammers damage dice not the shotgun part when used this way. \nIt is otherwise functional to a warhammer\n\nMove Action to reload the shotgun weapon."
+       "text": "This one as well, it is a earth shaker hammer for both of them as the base weapon \nIf you make a successful melee attack with the hammer while loaded, you add the shotgun’s damage to the attack roll “1D8” you can only add your damage modifier bonus from ability scores and enchantment bonuses for either the gun or hammer but not both.\n\nVital strike only effects the hammers damage dice not the shotgun part when used this way. \nIt is otherwise functional to a warhammer\n\nMove Action to reload the shotgun weapon."
       }
      ],
      "attacks": {
@@ -578,9 +578,9 @@
        "note": "unloaded"
       },
       "loaded": {
-       "n": "Shotgun Hammer, loaded (+1d10 shotgun)",
+       "n": "Shotgun Hammer, loaded (+1d8 shotgun)",
        "base": "Earth Breaker",
-       "plus": "1d10",
+       "plus": "1d8",
        "hand": "two",
        "abil": "Str",
        "dmgAbil": "Str",
@@ -605,7 +605,7 @@
        "id": "gun",
        "label": "ASK YOUR GM",
        "title": "The shotgun on its own",
-       "body": "Only the melee rider is given (+1d10 on a hit while loaded). Range, scatter, misfire and ammunition cost for firing the shotgun by itself are not, so the builder shows no ranged row. Gambit house rules treat firearms as simple weapons."
+       "body": "Only the melee rider is given (+1d8 on a hit while loaded, as the Gambit house rules PDF gives it). Range, scatter, misfire and ammunition cost for firing the shotgun by itself are not, so the builder shows no ranged row. Gambit house rules treat firearms as simple weapons."
       },
       {
        "id": "enh",

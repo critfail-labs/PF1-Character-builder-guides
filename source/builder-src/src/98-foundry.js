@@ -159,28 +159,29 @@ function foundryActorDoc(R) {
     item('class', path, { description: { value: `<p>Mythic tier ${MY.tier}. Surge ${esc(S(MY.surge))}; mythic power ${MY.power} per day.</p>` }, subType: 'mythic', tag: 'mythic' + fvTag(path).replace(/^./, x => x.toUpperCase()),
       level: MY.tier, hd: FV_MYTHIC_HP[path] || 0, hp: MY.hp || 0, bab: 'custom', babFormula: '0', skillsPerLevel: 0,
       savingThrows: { fort: { value: 'custom', custom: '0' }, ref: { value: 'custom', custom: '0' }, will: { value: 'custom', custom: '0' } }, classSkills: {}, changes: [] });
-    feature('Mythic Power', 'classFeat', `<p>Uses per day: 3 + 2 × tier (${MY.power}). Surge: ${esc(S(MY.surge))}.</p>`, { associations: { classes: [path] },
+    feature('Mythic Power', 'classFeat', srcHtml(mythicSource('General mythic feature', 1, path)) + `<p>Uses per day: 3 + 2 × tier (${MY.power}). Surge: ${esc(S(MY.surge))}.</p>`, { associations: { classes: [path] },
       uses: { value: MY.power, per: 'day', maxFormula: '3 + 2 * @details.mythicTier', rechargeFormula: '' } });
     for (const f of MY.features || []) {
-      const it = feature(S(f.n || f), 'classFeat', fvHtml(S(f.text || '')), { associations: { classes: [path] }, tags: ['mythic'] });
+      const fn = S(f.n || f), g = MYTHIC_FEATURES.find(x => x[1] === fn);
+      const it = feature(fn, 'classFeat', srcHtml(mythicSource(g ? 'General mythic feature' : 'Mythic path feature', g ? g[0] : fn === ((D.mythic_paths || {})[path] || {}).last ? 10 : 1, path)) + fvHtml(S(f.text || (g ? g[2] : ''))), { associations: { classes: [path] }, tags: ['mythic'] });
       if (/^amazing initiative$/i.test(S(f.n || f))) it.system.changes.push(fvChange('init', 'untyped', '@details.mythicTier', 'Amazing Initiative')); // R.init has it (30-calc.js)
     }
-    for (const a of MY.abilities || []) feature(S(a.n || a), 'classFeat', fvHtml(S(a.text || `${a.path || path} path ability, tier ${a.tier || ''}.`)), { associations: { classes: [path] }, tags: ['mythic'] });
+    for (const a of MY.abilities || []) feature(S(a.n || a), 'classFeat', srcHtml(mythicSource('Mythic path ability', a.tier, a.path || path)) + fvHtml(S(a.text || r20Text((mythAbilRec(S(a.n || a)) || {}).text))), { associations: { classes: [path] }, tags: ['mythic'] });
   }
   // feats (and mythic feats not already chosen)
   const featNames = new Set();
-  for (const f of chosenFeats()) { featNames.add(lc(f.n)); const r = findFeat(f.n) || {};
-    const it = own('Feat: ' + f.n, feature(f.n, 'feat', fvHtml(r20FeatText(f.n)), { tags: r.hb ? ['homebrew'] : [] }));
+  for (const f of exportFeats()) { featNames.add(lc(f.n)); const r = findFeat(f.n) || {}; // with Source lines (83-sources.js)
+    const it = own('Feat: ' + f.n, feature(f.n, 'feat', fvHtml(featExportText(f)), { tags: f.mythic ? ['mythic'] : r.hb ? ['homebrew'] : [] }));
     if (lc(f.n) === 'toughness') it.system.changes.push(fvChange('mhp', 'untypedPerm', 'max(3, @attributes.hd.total)', 'Toughness')); }
-  if (MY) for (const n of MY.feats || []) if (!featNames.has(lc(n))) own('Feat: ' + n, feature(n, 'feat', fvHtml(r20FeatText(n)), { tags: ['mythic'] }));
+  if (MY) for (const n of MY.feats || []) if (!featNames.has(lc(n))) own('Feat: ' + n, feature(n, 'feat', fvHtml(featExportText({ n, mythic: true, src: mythicSource('Mythic feat', '', MY.path) })), { tags: ['mythic'] }));
   // traits
   for (const t of C.traits) { const r = TRAIT.get(lc(t.n)) || {}, cat = lc((/\((\w+)\)/.exec(S(r.cat)) || [, S(r.cat)])[1]);
     own('Trait: ' + t.n, feature(t.n, 'trait', fvHtml(r20TraitText(t)), { traitType: FV_TRAIT_TYPES.includes(cat) ? cat : /drawback/i.test(S(r.cat)) ? 'drawback' : '' })); }
   // homebrew: abilities (soul kinds, boons...) and items
   const hbNames = new Set();
   for (const r of hbAbilityRows()) { hbNames.add(lc(r20Clean(r.e.n)));
-    own('Homebrew: ' + r.e.n, feature(r.e.n, 'misc', `<p><i>${esc(r.type)} (homebrew${r.e.pack && r.e.pack.name ? ', ' + esc(r.e.pack.name) : ''})</i></p><p>${esc(r.line)}</p>` + fvHtml(r20Text(r.e.text)), { tags: ['homebrew'] })); }
-  for (const it of hbOn()) own(hbSrc(it), item('equipment', hbName(it), { description: { value: '<p><i>Homebrew item</i></p>' + fvHtml(r20Text(it.text)) }, subType: 'wondrous', slot: 'slotless',
+    own('Homebrew: ' + r.e.n, feature(r.e.n, 'misc', srcHtml(homebrewSource(r)) + `<p>${esc(r.line)}</p>` + fvHtml(r20Text(r.e.text)), { tags: ['homebrew'] })); }
+  for (const it of hbOn()) own(hbSrc(it), item('equipment', hbName(it), { description: { value: srcHtml('HOMEBREW item' + (it.pack && (it.pack.pack || it.pack.name) ? ' (pack: ' + (it.pack.pack || it.pack.name) + ')' : '')) + fvHtml(r20Text(it.text)) }, subType: 'wondrous', slot: 'slotless',
     equipped: true, carried: true, quantity: 1, identified: true, changes: [], tags: ['homebrew'] }));
   // class features, archetypes, racial traits
   for (const f of r20Features()) { if (hbNames.has(lc(r20Clean(f.name)))) continue;
@@ -189,7 +190,7 @@ function foundryActorDoc(R) {
   // gear: armor and shields, weapons, consumables, wondrous items, the rest as gear
   const armorIt = [];
   for (const g of C.gear.filter(g => !g.forComp)) { const r = findItem(g.item) || {}, grp = S(r.g), price = +g.market || 0, wt = parseFloat(S(r.wt).replace(/,/g, '')) || 0;
-    const base = { description: { value: fvHtml(r20Text(r.text)) + (g.note ? `<p><i>${esc(g.note)}</i></p>` : '') }, quantity: 1, weight: { value: wt }, price, equipped: !g.off, carried: true, identified: true, changes: [] };
+    const base = { description: { value: srcHtml(gearSource(g)) + fvHtml(r20Text(r.text)) + (g.note ? `<p><i>${esc(g.note)}</i></p>` : '') }, quantity: 1, weight: { value: wt }, price, equipped: !g.off, carried: true, identified: true, changes: [] };
     let it;
     const acFx = R.E.filter(e => e.src === 'Gear: ' + g.item && e.t === 'ac' && ['armor', 'shield'].includes(e.type) && e.v != null);
     if ((/^armor-(light|medium|heavy|shield)$/.test(grp) && r.ac != null) || acFx.length) { // armor or shield: by its record, or by the AC it gives ("+2 Large full plate")
@@ -226,7 +227,7 @@ function foundryActorDoc(R) {
   R.casterCalc.slice(0, 2).forEach((K, i) => { books[i ? 'secondary' : 'primary'] = fvBook(K, R); });
   const bookOf = Object.fromEntries(R.casterCalc.slice(0, 2).map((K, i) => [K.ci.cls, i ? 'secondary' : 'primary']));
   for (const K of R.casterCalc.slice(0, 2)) { const b = bookOf[K.ci.cls], book = withCaster(K, () => spellBook());
-    for (const [lv, names] of Object.entries(book)) for (const n of (names || []).filter(Boolean)) { const s = r20SpellInfo(n, +lv, K); item('spell', s.name, fvSpell(s, b, K, n)); } }
+    for (const [lv, names] of Object.entries(book)) for (const n of (names || []).filter(Boolean)) { const s = r20SpellInfo(n, +lv, K); s.desc = srcLine(spellSource(K, n, +lv), s.desc); item('spell', s.name, fvSpell(s, b, K, n)); } }
   // the actor's system data
   const skills = fvSkills(R), senses = fvSenses();
   const moves = Object.fromEntries((R.moves || []).map(m => [m.mode, m.ft]));
@@ -442,7 +443,7 @@ function foundrySteps(where) {
    <li>If the sheet shows a red <b>Migrate</b> button (MathFinder 1e system version 12 or newer), click it once.</li>
    <li>Picture and token: upload the art from the Story tab (and the token made there) on the sheet's picture and in <b>Prototype Token</b>.</li></ol>
    <p class="small mut">Players can import onto characters they own. Making a new character needs the GM, or the "Create new characters" permission.</p>
-   <p class="small mut">Filled in: abilities, classes (gestalt and mythic tiers too), hit points, saves, BAB, AC, CMB/CMD, initiative, skills with class skills, feats, traits, class features, racial traits, homebrew picks, gear with armor and weapons, attacks, spellbooks with spells, money and the backstory. Bonuses are changes on the items they come from, so Foundry stacks them with buffs in play. Where Foundry's rules give a different number, a <b>Builder adjustments</b> feature makes up the difference (listed in its description).</p>`;
+   <p class="small mut">Filled in: abilities, classes (gestalt and mythic tiers too), hit points, saves, BAB, AC, CMB/CMD, initiative, skills with class skills, feats, traits, class features, racial traits, homebrew picks, gear with armor and weapons, attacks, spellbooks with spells, money and the backstory. Bonuses are changes on the items they come from, so Foundry stacks them with buffs in play. Where Foundry's rules give a different number, a <b>Builder adjustments</b> feature makes up the difference (listed in its description). Every feat, class feature, trait, racial trait, spell, mythic and homebrew pick and piece of gear starts with a <b>Source:</b> line (for example "Level 7 · Cavalier level 6: bonus feat"), so your GM can check each one against the books.</p>`;
 }
 /** The Forge / Foundry choice of the Export to VTT button: makes the file, saves it, shows the steps. */
 async function foundryExport() {

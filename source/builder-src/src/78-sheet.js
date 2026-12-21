@@ -162,6 +162,7 @@ function sheetPage3(R) {
   for (const K of R.casterCalc) h += withCaster(K, () => sheetSpells(K));
   if (!R.casterCalc.length) h += shead('Spells') + '<p class="snote">This character casts no spells.</p>';
   const comp = companionSheetCard(R); if (comp) h += shead('Companion') + `<div class="sinset">${comp}</div>`;
+  const coh = cohortSheetLine(R); if (coh) h += shead('Leadership') + `<div class="sinset">${coh}</div>`; // 77-cohort.js
   const cards = hookAll('sheetCards', (f, n) => f(R, n)).join(''); if (cards) h += `<div class="sinset">${cards}</div>`;
   const box = (key, n) => { const used = +(C.used[key] || 0); let s = ''; for (let i = 0; i < n; i++) s += `<span class="box ${i < used ? 'used' : ''}" data-box="${key}" data-i="${i}"></span>`; return s; };
   const tr = hookAll('trackers', (f, n) => f(R, box, n)).join('') + extraTrackers(R, box);
