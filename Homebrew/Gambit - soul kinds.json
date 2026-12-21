@@ -1,0 +1,323 @@
+{
+ "schema": "pf1-homebrew/1",
+ "id": "gambit-soul-kinds",
+ "pack": "Gambit: soul kinds",
+ "requires": "gambit",
+ "source": "Gambit house rules, section 8 (R0038-R0052), text verbatim",
+ "version": "2026-12-21",
+ "types": {
+  "soul-kind": {
+   "n": "Soul kind",
+   "one": true,
+   "dest": "abilities",
+   "about": "Gambit (R0039): your soul-kind determines how you can use your hero points and grants you personal abilities, these do not determine your character's personality or path in life, you can be an engine soul and have no interest in engineering or skill in it so pick what appeals to you freely."
+  }
+ },
+ "entries": [
+  {
+   "id": "soul-engine",
+   "type": "soul-kind",
+   "n": "Engine Soul",
+   "summary": "Speak to machines at will. Hero points: Instant Repair (undo the last damage to an object, no action), Better Finds (find a useful item worth up to 200 gp).",
+   "source": "Gambit house rules R0040 (#soul-kind), verbatim",
+   "text": "Engine Soul\n\nYou have a connection to all things mechanical, to you the world of machines is as natural as the trees and animals of the wild, to you these things are very alive, they breath, they bleed.\nThis is the soul of machines, a creature like any other.\n\nAbility\nYou may speak to machines, allowing you to glean information about the immediate area, purpose of the device, its creator or quickly diagnose an issue with a faulty or broken mechanical device, anything a machine could really tell you. no roll is needed for this and may be done at will\n\nHero points\nInstant Repair: you may spend a hero point to instantly heal the last instance of damage to anything the could be healed with the mending spell, this cost no action to do, this can fix a broken item or destroyed vehicle, this also clears any conditions regardless of when they were inflicted.\nBetter Finds: you can conveniently find the perfect tool for any job just about anywhere, you may spend a hero point and \"conveniently\" find a item worth no more then 200GP, the item also must be something immediately useful to you such as a crowbar to open a door or a alchemist fire to burn something. if the task wouldn't break the item you may keep it on your person as if it were any other item.\n\nTypical magic appearance: machines manifesting to carry out your desired task, steam pipes scalding flesh to the sudden appearance of incomprehensible tools into your hands being fired or injected into your victim",
+   "parts": [
+    {
+     "n": "Ability",
+     "text": "You may speak to machines, allowing you to glean information about the immediate area, purpose of the device, its creator or quickly diagnose an issue with a faulty or broken mechanical device, anything a machine could really tell you. no roll is needed for this and may be done at will"
+    },
+    {
+     "n": "Hero point: Instant Repair",
+     "text": "Instant Repair: you may spend a hero point to instantly heal the last instance of damage to anything the could be healed with the mending spell, this cost no action to do, this can fix a broken item or destroyed vehicle, this also clears any conditions regardless of when they were inflicted."
+    },
+    {
+     "n": "Hero point: Better Finds",
+     "text": "Better Finds: you can conveniently find the perfect tool for any job just about anywhere, you may spend a hero point and \"conveniently\" find a item worth no more then 200GP, the item also must be something immediately useful to you such as a crowbar to open a door or a alchemist fire to burn something. if the task wouldn't break the item you may keep it on your person as if it were any other item."
+    }
+   ]
+  },
+  {
+   "id": "soul-clay",
+   "type": "soul-kind",
+   "n": "Clay Soul",
+   "summary": "Animate one tiny figurine you made, at will. Hero points: Make and Mender (swift action: clear any condition in touch range, regrows limbs), Bend (soften and reshape a non-living object).",
+   "source": "Gambit house rules R0041 (#soul-kind), verbatim",
+   "text": "Clay Soul\n\nYou have a connection to flesh and art, man is said to have been molded by heavenly clay and as such are creatures of creative force creating through birth of spawn, the selective breeding of animals, the molding of simple clay.\nThis is the soul of creation, of meat and art in all its macabre splendor.\n\nAbility\nYou may animate a tiny sized figurine created by you using a material of your choice not requiring any particular degree of quality, only requiring it to have at least 2 legs, two arms, a body, a head and must be able to hold this form. The creature has one hit point with 4 strength and a 2 in every other stat being able to obey simple commands given mentally by its master, it cannot speak or understand any language but can always understand a masters orders, this creature can only exist for 5 minutes without making contact with its creator physically after which it becomes an ordinary figurine. this may be done at will but you can only animate one Figurine at a time This may be done at will\n\nHero points\nMake and Mender: You may spend a hero point to clear any condition or negative effect from a character within touch range, this costs a swift action and can regrow missing limbs, organs or any other malaise the target may suffer from, this does not heal hit points or ability damage.\nBend: You may press against a non living object be it a wall, door or anything else one could imagine and soften it's material allowing you to bend it, the object immediately hardens into its new shape after you take your hand off it the surface in question.\n\nTypical magic appearance: rapid forming of clay, sinew or flesh playing out the mimicry of whatever your desired effect was, from Claymation fire burning your target or Sinew tying itelf around the limbs of a restrained victim of hold person.",
+   "parts": [
+    {
+     "n": "Ability",
+     "text": "You may animate a tiny sized figurine created by you using a material of your choice not requiring any particular degree of quality, only requiring it to have at least 2 legs, two arms, a body, a head and must be able to hold this form. The creature has one hit point with 4 strength and a 2 in every other stat being able to obey simple commands given mentally by its master, it cannot speak or understand any language but can always understand a masters orders, this creature can only exist for 5 minutes without making contact with its creator physically after which it becomes an ordinary figurine. this may be done at will but you can only animate one Figurine at a time This may be done at will"
+    },
+    {
+     "n": "Hero point: Make and Mender",
+     "text": "Make and Mender: You may spend a hero point to clear any condition or negative effect from a character within touch range, this costs a swift action and can regrow missing limbs, organs or any other malaise the target may suffer from, this does not heal hit points or ability damage."
+    },
+    {
+     "n": "Hero point: Bend",
+     "text": "Bend: You may press against a non living object be it a wall, door or anything else one could imagine and soften it's material allowing you to bend it, the object immediately hardens into its new shape after you take your hand off it the surface in question."
+    }
+   ]
+  },
+  {
+   "id": "soul-orthodoxy",
+   "type": "soul-kind",
+   "n": "Orthodoxy/Common Soul",
+   "summary": "Gain a 1st-level ability of any class (no damage or companion), scaling with your Hit Dice. Hero points: Truth Seeker (better Inspiration), Prepared Cheat (+8 luck bonus to a goal up to a week ahead).",
+   "source": "Gambit house rules R0042 (#soul-kind), verbatim",
+   "text": "Orthodoxy/Common Soul\n\nYou... have no special connection to anything at all, in a sense your soul is the aspect of the blunt fundamentals of the world, those of the Orthodoxy Faith consider this something to be proud of and represents the foundations of humanity while others may mock you with such titles as \"the boring soul\" or even \"souless\"\nThis is the soul of fundamentals and basics, the groundwork of all soul types.\n\nAbility\nGain a first level ability of any class of your choice without needing to put a level in said class, if the class ability improves as you gain levels such as the amount of uses perday or its DC, treat your total hit dice as your effective level for that class, this can NOT be an ability that deals damage or gives a companion of any kind\n\nHero points\nTruth Seeker: an improved version of Inspiration, the information you petition can instead be given to in a state similar to Ritual trance, you will be given a prompt just like a ritual where on solving it you may be given far more valuable information depending on how it is solved.\nPrepared Cheat: Same as Bonus but you prepare in some way well in advance of a potential task, allowing you to add a +8 luck bonus to a specified goal up to one week in advance instead of just before a roll, its up to you how you prepare for this future goal.\n\nTypical magic appearance: Raw magic, often black with gold traces taking no specific form or very rudimentary shapes",
+   "parts": [
+    {
+     "n": "Ability",
+     "text": "Gain a first level ability of any class of your choice without needing to put a level in said class, if the class ability improves as you gain levels such as the amount of uses perday or its DC, treat your total hit dice as your effective level for that class, this can NOT be an ability that deals damage or gives a companion of any kind"
+    },
+    {
+     "n": "Hero point: Truth Seeker",
+     "text": "Truth Seeker: an improved version of Inspiration, the information you petition can instead be given to in a state similar to Ritual trance, you will be given a prompt just like a ritual where on solving it you may be given far more valuable information depending on how it is solved."
+    },
+    {
+     "n": "Hero point: Prepared Cheat",
+     "text": "Prepared Cheat: Same as Bonus but you prepare in some way well in advance of a potential task, allowing you to add a +8 luck bonus to a specified goal up to one week in advance instead of just before a roll, its up to you how you prepare for this future goal."
+    }
+   ],
+   "ask": "Which 1st-level class ability did you take?"
+  },
+  {
+   "id": "soul-wild",
+   "type": "soul-kind",
+   "n": "Wild soul",
+   "summary": "+10 ft. movement speed, + your level in feet to high jumps and twice your level to long jumps. Hero points: Wild Friend (tame an animal for a day), Feral (halve travel time outside towns).",
+   "source": "Gambit house rules R0043 (#soul-kind), verbatim",
+   "text": "Wild soul\n\nYou are closer to beast then man, most humanoid can't have this soul type so when with a wild soul is born most are often killed in their crib or experience a life of harsh scrutiny. Those who do survive often become druids, parading with the revelation of nihilistic joy in that the world holds no meaning to beasts and if man can have the soul of one, so too does mankind mean nothing as such there is no shame, no greatness to strive for.\nThis is the soul of animals, Alien to the ideals of man.\n\nAbility\nYour body lets you push yourself further then most men can, your movement speed is increased by 10 and you can add your level to the number of feet you can travel when attempting to high jump, and twice your level for long jumps,\n\nHero points\nWild Friend: You may spend a hero point to instantly tame an animal or magical animal creature, becoming friendly aiding you in combat if need be, the creature remains friendly following your instructions for a day before the effect ends. the creature may decide to remain friendly or turn hostile depending on how it was treated.\nFeral: You may spend a hero point while traveling through non urban locations to half the amount of time to reach your destination as you will the plants and animals to be far more accommodating to your footfalls or craft.\n\nTypical magic appearance: distorted half manifestations of animals or some kind of natural phenomenon carry out your will. From poisonous plants exploding into clouds of toxic gas to maws of predator tearing flesh off a victim in but an instant.",
+   "parts": [
+    {
+     "n": "Ability",
+     "text": "Your body lets you push yourself further then most men can, your movement speed is increased by 10 and you can add your level to the number of feet you can travel when attempting to high jump, and twice your level for long jumps,"
+    },
+    {
+     "n": "Hero point: Wild Friend",
+     "text": "Wild Friend: You may spend a hero point to instantly tame an animal or magical animal creature, becoming friendly aiding you in combat if need be, the creature remains friendly following your instructions for a day before the effect ends. the creature may decide to remain friendly or turn hostile depending on how it was treated."
+    },
+    {
+     "n": "Hero point: Feral",
+     "text": "Feral: You may spend a hero point while traveling through non urban locations to half the amount of time to reach your destination as you will the plants and animals to be far more accommodating to your footfalls or craft."
+    }
+   ],
+   "effects": "speed +10",
+   "readouts": [
+    {
+     "n": "High jump",
+     "v": "+{lvl} ft. (your level)"
+    },
+    {
+     "n": "Long jump",
+     "v": "+{lvl * 2} ft. (twice your level)"
+    }
+   ],
+   "applied": "Speed +10 ft. is added to your land speed. The jump distances are listed here (the builder has no jump numbers)."
+  },
+  {
+   "id": "soul-fire",
+   "type": "soul-kind",
+   "n": "Fire Soul",
+   "summary": "Double damage to walls and doors, ignore hardness of buildings and unattended objects. Hero points: Five Knuckle Discount (free unarmed attack without provoking), Powder Packer (+2d6 and DC +2 on a mundane explosive).",
+   "source": "Gambit house rules R0044 (#soul-kind), verbatim",
+   "text": "Fire Soul\n\nYou have a connection to the primeval force of destruction and fire, originally this was said to be merely mankind's connection to fire but as technology advanced men produced new kinds of flame, gunpowder, explosives and the heat of the forge all for the purpose of murder. This perversion of simple flame has lead many cults of fire soul to suggest humanoids are not creatures of creation at all but of destruction and death, leading to the schism of the commonly accepted \"core souls.\"\nThis is the soul of conflict, that which divides and dominates.\n\nAbility\nYou deal double damage to walls and doors, you also ignore hardness of any building or unattended object.\n\nHero points\nFive Knuckle Discount: you may spend a hero point to make an unarmed attack roll without provoking an attack of opportunity as a free action, if this knocks out or kills the target your hero point is refunded, if the target creature is not downed you cannot use five knuckle discount for the rest of the encounter and the point is still spent.\nPowder packer: You may spend a hero point to increase the damage of a non magical explosive with a gold cost by 2d6 points of damage, raise its DC by 2 and its damage now ignores object hardness\n\nTypical magic appearance: smoldering fire or torrents of gunpowder making up the shape of their spells, blinding foes in a fog of black powder or obviously setting a victim on fire",
+   "parts": [
+    {
+     "n": "Ability",
+     "text": "You deal double damage to walls and doors, you also ignore hardness of any building or unattended object."
+    },
+    {
+     "n": "Hero point: Five Knuckle Discount",
+     "text": "Five Knuckle Discount: you may spend a hero point to make an unarmed attack roll without provoking an attack of opportunity as a free action, if this knocks out or kills the target your hero point is refunded, if the target creature is not downed you cannot use five knuckle discount for the rest of the encounter and the point is still spent."
+    },
+    {
+     "n": "Hero point: Powder packer",
+     "text": "Powder packer: You may spend a hero point to increase the damage of a non magical explosive with a gold cost by 2d6 points of damage, raise its DC by 2 and its damage now ignores object hardness"
+    }
+   ]
+  },
+  {
+   "id": "soul-commerce",
+   "type": "soul-kind",
+   "n": "Commerce Soul",
+   "summary": "Party sells items for 10% more and finds 10% more loot (+5% per extra Commerce soul). Hero points: Bring the Market (an 8-hour buying stall), Power of Coin (turn gold into spell components).",
+   "source": "Gambit house rules R0045 (#soul-kind), verbatim",
+   "text": "Commerce Soul\n\nYou have a connection to the weights of value, all creatures place a degree of worth to every conceivable object be it the value of food that feeds or the glimmering of gems which pleases the eyes, worth has existed far before markets or gold were ever put into the world.\nThis is the soul of exchange, for weal and woe.\n\nAbility\nItems sold by your party are worth 10% more and you find 10% more gems or other sellable goods/gold when looting, if more then one commerce soul is in the party each additional soul only adds an extra 5% so two Commerce souls would only add 15% extra value.\n\nHero points\nBring The Market: With a hero point you conjure an other worldly stall which can buy your items for gold only, there is no limit to how much you can sell. you can also place a magical item into the stall which will randomly turn into another item of equal or 25% less in value. the store vanishes after 8 hours. the stall's max size can be 10x10ft square and can be walked through at half speed as it only partially exists.\nPower of Coin: you may spend a hero point to crush any amount of gold coins turning them instantly into spell components such as diamonds or other materials with a gold cost, the value is a one for one conversion if you crush 100 gold for diamond dust you will gain diamonds/ diamond dust worth 100gp.\n\nTypical magic appearance: Gold dust and gem stones often make up their spells, spilling molten gold over a victim or blinding foes with dazzling prisms of jewels.",
+   "parts": [
+    {
+     "n": "Ability",
+     "text": "Items sold by your party are worth 10% more and you find 10% more gems or other sellable goods/gold when looting, if more then one commerce soul is in the party each additional soul only adds an extra 5% so two Commerce souls would only add 15% extra value."
+    },
+    {
+     "n": "Hero point: Bring The Market",
+     "text": "Bring The Market: With a hero point you conjure an other worldly stall which can buy your items for gold only, there is no limit to how much you can sell. you can also place a magical item into the stall which will randomly turn into another item of equal or 25% less in value. the store vanishes after 8 hours. the stall's max size can be 10x10ft square and can be walked through at half speed as it only partially exists."
+    },
+    {
+     "n": "Hero point: Power of Coin",
+     "text": "Power of Coin: you may spend a hero point to crush any amount of gold coins turning them instantly into spell components such as diamonds or other materials with a gold cost, the value is a one for one conversion if you crush 100 gold for diamond dust you will gain diamonds/ diamond dust worth 100gp."
+    }
+   ],
+   "readouts": [
+    {
+     "n": "Selling and loot",
+     "v": "+10% (each other Commerce soul in the party adds +5%)"
+    }
+   ]
+  },
+  {
+   "id": "soul-electric",
+   "type": "soul-kind",
+   "n": "Electric Soul",
+   "summary": "Slowly recharge electric devices, or short a machine on or off by touch. Hero points: Live Wire (recharge 5 uses of an item), Jumper Cable (steal up to 10 charges, item off for 1 round).",
+   "source": "Gambit house rules R0046 (#soul-kind), verbatim",
+   "text": "Electric Soul\n\nYou have a connection to electricity and invention, the force of conventional powers. with the advent of liquid fuel possibly replacing steam engines the possibly of conventional power replacing Ebon Tide engines for many purposes, electric soul cults believe their way of engineering to be superior and will lead to the ascension of humanoid kind, one without the crutches of old world mysticism, even claiming their machines \"don't have souls\". though how detached from the blood of the world these machines are is impossible to prove but this way of thinking was enough to create an eternal rivalry between engine soul and electric soul inventors who still compete on methods to harvest ash from the Gambit.\nThis is a soul of innovation, to strive above the limits\n\nAbility\nYou can slowly recharge electric devices \"typically taking hours for larger devices like personal ships\" or force a machine to turn off or on by shorting it, you can only do this to large machines if you can directly touch its main engine or exposed electrical panel and is still possible to hurt yourself if placing a hand on exposed machinery or live wires without protection.\n\nHero points\nLive Wire: You may spend a hero point to recharge 5 uses of a single item, any item with limited charges such as a wand is a valid choice for this.\nJumper Cable: You may with a hero point steal charges from an enemies magical/tech item of choice or fully deplete an electrical tech item, you can steal a max of 10 charges from an item and regardless of your choice or how many charges the item has left, the item becomes non functional for 1 round.\n\nTypical magic appearance: Lighting, sparks and wires wielded with creative cruelty, wires to strangle, violent yet precise electric shocks to cause seizures or stop hearts.",
+   "parts": [
+    {
+     "n": "Ability",
+     "text": "You can slowly recharge electric devices \"typically taking hours for larger devices like personal ships\" or force a machine to turn off or on by shorting it, you can only do this to large machines if you can directly touch its main engine or exposed electrical panel and is still possible to hurt yourself if placing a hand on exposed machinery or live wires without protection."
+    },
+    {
+     "n": "Hero point: Live Wire",
+     "text": "Live Wire: You may spend a hero point to recharge 5 uses of a single item, any item with limited charges such as a wand is a valid choice for this."
+    },
+    {
+     "n": "Hero point: Jumper Cable",
+     "text": "Jumper Cable: You may with a hero point steal charges from an enemies magical/tech item of choice or fully deplete an electrical tech item, you can steal a max of 10 charges from an item and regardless of your choice or how many charges the item has left, the item becomes non functional for 1 round."
+    }
+   ]
+  },
+  {
+   "id": "soul-venom",
+   "type": "soul-kind",
+   "n": "Venom Soul",
+   "summary": "No negative effects from narcotics and similar substances that have a benefit. Hero points: Envile (saliva becomes a poison or drug worth up to 200 gp for 1 hour), Blood Gurgle (poison DC +5).",
+   "source": "Gambit house rules R0047 (#soul-kind), verbatim",
+   "text": "Venom Soul\n\nYou have a connection to poison and taint, naturally produced toxins are everywhere which are widely used by prospective killers or drunkards desiring to poison themselves, venom as a soul kind is more natural and common then most would think. Venom Soul cults compare how their toxins flow in the body to how most view Ebon's presence, as a holy, character defining power that gives them strength over the world flowing through their body.\nThis is a soul of corruption, that which can change even the soul.\n\nAbility\nyou do not suffer any negative effects of narcotics or other similar substances that contain a benefit, poisons that strictly only hold negative effects may still hurt you.\n\nHero points\nEnvile: You may spend a hero point to turn you saliva into a toxic substance being any poison, drug, alcohol worth no more then 200 gold. This lasts 1 hour allowing you to poison drinks by spitting in them or coating your weapon as a swift action, you can at most fill 2 doses worth of this poison if you spend your time continually spitting into a container with your normal saliva production \"GM note, can't believe I had to fucking think about saliva mechanics\"\nBlood Gurgle: You may spend a hero point you can increase the DC of a poison by 5 through mixing it with your own blood, the blood comes naturally from your mouth and is the only blood valid for this process and is predictably, a bit gross, can only be done once to a single poison.\n\nTypical magic appearance: Purple sludge or noxious gas forming the shape needed for your spells, enchantments taking the form of mind altering narcotics forced into the victim or obviously, creating a toxic fog choking someone.",
+   "parts": [
+    {
+     "n": "Ability",
+     "text": "you do not suffer any negative effects of narcotics or other similar substances that contain a benefit, poisons that strictly only hold negative effects may still hurt you."
+    },
+    {
+     "n": "Hero point: Envile",
+     "text": "Envile: You may spend a hero point to turn you saliva into a toxic substance being any poison, drug, alcohol worth no more then 200 gold. This lasts 1 hour allowing you to poison drinks by spitting in them or coating your weapon as a swift action, you can at most fill 2 doses worth of this poison if you spend your time continually spitting into a container with your normal saliva production \"GM note, can't believe I had to fucking think about saliva mechanics\""
+    },
+    {
+     "n": "Hero point: Blood Gurgle",
+     "text": "Blood Gurgle: You may spend a hero point you can increase the DC of a poison by 5 through mixing it with your own blood, the blood comes naturally from your mouth and is the only blood valid for this process and is predictably, a bit gross, can only be done once to a single poison."
+    }
+   ]
+  },
+  {
+   "id": "soul-light",
+   "type": "soul-kind",
+   "n": "Light soul",
+   "summary": "Swim through shadows at will. Hero points: Light Bringer (teleport a creature, object or your group within sight in light), Shadow Sink (on another's turn, sink and reappear in darkness within 60 ft., even after spending a hero point this round).",
+   "source": "Gambit house rules R0048 (#soul-kind), verbatim",
+   "text": "Light soul\n\nYou have a connection to light and Cycles, Day and night is core to a creature's life, light cults worship both the sun and moon and their collective influence over them strengthens the suns natural power to restore order to the world every dawn, causing unnatural creatures such as those whose Ebon's rot to burn to ash when exposed to the sun's wrathful gaze. Shadows are considered the blind spots of the world's Ebon so those of this kind have learned they can sink into them, their own secret world of darkness being the soul kind whose power is to cast or banish them.\nThis is a soul of light, that which banishes the shadows just as it makes them.\n\nAbility\nYou may submerge within shadows swimming as one would in water at will, you can only see the sources of light creating the shadows you reside in meaning you have no idea what may be above you when you resurface.\n\nHero points\nLight Bringer: You may spend a hero point to move a creature, medium sized object \"5x5 foot cube\" or yourself at the speed of light, as a free action teleport a creature anywhere in sight within bright or normal illumination, you may also move your entire group this way as long as they are making contact in someway \"holding hands\" an unwilling creature can only be moved horizontally and you only travel with them if you are making physicals contact.\nShadow sink: As a free action you may take on another's turn, you may sink into your own shadow reappearing into another area of dim or darker lighting as a response to imminent danger and always takes effect before any consequence could take place \"before taking a hit from a swing or get crushed by falling rocks not after as an example\" this must be declared before the consequence for failing or getting hit is known. unlike other hero point options this can be used even you already spent a hero point this round. the range of this ability is 60ft from your starting location.",
+   "parts": [
+    {
+     "n": "Ability",
+     "text": "You may submerge within shadows swimming as one would in water at will, you can only see the sources of light creating the shadows you reside in meaning you have no idea what may be above you when you resurface."
+    },
+    {
+     "n": "Hero point: Light Bringer",
+     "text": "Light Bringer: You may spend a hero point to move a creature, medium sized object \"5x5 foot cube\" or yourself at the speed of light, as a free action teleport a creature anywhere in sight within bright or normal illumination, you may also move your entire group this way as long as they are making contact in someway \"holding hands\" an unwilling creature can only be moved horizontally and you only travel with them if you are making physicals contact."
+    },
+    {
+     "n": "Hero point: Shadow sink",
+     "text": "Shadow sink: As a free action you may take on another's turn, you may sink into your own shadow reappearing into another area of dim or darker lighting as a response to imminent danger and always takes effect before any consequence could take place \"before taking a hit from a swing or get crushed by falling rocks not after as an example\" this must be declared before the consequence for failing or getting hit is known. unlike other hero point options this can be used even you already spent a hero point this round. the range of this ability is 60ft from your starting location."
+    }
+   ]
+  },
+  {
+   "id": "soul-life",
+   "type": "soul-kind",
+   "n": "Life Soul",
+   "summary": "Touch a corpse to make an infant-like thing that gathers its belongings or answers yes/no questions. Hero points: Fertile Ground (grow 100 gp of a buried material), Death Denial (drop to 1 hp and land somewhere safe within 100 ft.).",
+   "source": "Gambit house rules R0049 (#soul-kind), verbatim",
+   "text": "Life Soul\n\nYou have a connection to the spark of life, Life is the most dominate aspect of the world but is always made up of every soul kind together so to have a connection to life specifically means you're tethered to the very moment something becomes animate, birthed into the world before their ebon becomes a defined element of it. As such the infant is a holy symbol to life cults since all people in their conception only hold the Life Soul, though to go beyond childhood with this kind is rare. However their shades are strange and elusive often taking this obsession with infancy to deranged extremes, wearing faux skin suits to make themselves look like a fetus or newborn babies, an aesthetic shared by their human counter parts. All life cultists hold an extreme phobia with death being the definitive end to life and seek obsessively to delay their time in this world even turning their back on orthodoxy hoping to create the holy state of being by any means, which is respected by Dawn of Man earning them status as a core part of their faith.\nThis is a soul of conception, the start of a journey.\n\nAbility\nAbility: you may touch a corpse, causing a portion of its flesh to turn into a infant like abomination that will seek out possessions owned by the deceased not currently on the deceased person if left to its own devices, gathering them back at the body if possible, otherwise will answer questions about the deceased with single gurgled words making yes or no questions more desirable.\n\nHero points\nFertile Ground: You may spend a hero point to infuse a 5 foot radius of ground around you with the ability to produce life, anything buried here will grow into a plant that produces more of the material buried here, you can harvest 100 Gold Value worth of the material but this does not create complete products such as coins or devices and only one type of material can be produced this way, any liquid such as blood is turned into fruit that can be juiced\nDeath Denial: when faced with your imminent demise you may spend a hero point to go to 1 hit point and places you in a safe location within 100 feet of you instead however your soul can lash out in unexpected ways as it forces itself to stay inside you, something random happens as you tear at reality decided by the dm.\n\nTypical magic appearance: growing fleshly shapes, often briefly taking the form of creatures with infantile properties, horrifically slim creatures dragging at the feet of your victim or \"growing\" a creature to become your summon.",
+   "parts": [
+    {
+     "n": "Ability",
+     "text": "Ability: you may touch a corpse, causing a portion of its flesh to turn into a infant like abomination that will seek out possessions owned by the deceased not currently on the deceased person if left to its own devices, gathering them back at the body if possible, otherwise will answer questions about the deceased with single gurgled words making yes or no questions more desirable."
+    },
+    {
+     "n": "Hero point: Fertile Ground",
+     "text": "Fertile Ground: You may spend a hero point to infuse a 5 foot radius of ground around you with the ability to produce life, anything buried here will grow into a plant that produces more of the material buried here, you can harvest 100 Gold Value worth of the material but this does not create complete products such as coins or devices and only one type of material can be produced this way, any liquid such as blood is turned into fruit that can be juiced"
+    },
+    {
+     "n": "Hero point: Death Denial",
+     "text": "Death Denial: when faced with your imminent demise you may spend a hero point to go to 1 hit point and places you in a safe location within 100 feet of you instead however your soul can lash out in unexpected ways as it forces itself to stay inside you, something random happens as you tear at reality decided by the dm."
+    }
+   ]
+  },
+  {
+   "id": "soul-probability",
+   "type": "soul-kind",
+   "n": "Probability Soul",
+   "summary": "Natural 20s and 1s cause something unexpected (the GM decides). Hero points: Luck Streak (next 3 chance effects go your way within an hour), Twist of Fate (trigger your ability whatever you roll).",
+   "source": "Gambit house rules R0050 (#soul-kind), verbatim",
+   "text": "Probability Soul\n\nYou have a connection to chance, all things in life could be decided by random acts of chance and many cultures often create otherworldly explanations for the sheer chaos of it all. Your existence can confirm that at least some explanations of an unseen order deciding fate exist and your Kind can manipulate it in ways they themselves may not realize.\nThis is a soul of fate and humanity's desire to wield it.\n\nAbility\nAny time you roll a 20 on a D20 roll something unexpected but beneficial happens which can allow you to succeed on even impossible checks albeit in ways you weren't intending or open different routes of success, rolling a 1 however also does the same but the effect can hinder as much as it helps, what happens is decided by the DM following these rules.\n\nHero points\nLuck Streak: you may spend a hero point to make the next 3 chance depended effects \"mirror image, divination, concealment\" automatically give you your desired outcome within an hour of its use, this does not apply to attack rolls, damage rolls, saving throws or skill checks, only to rolls described above.\nTwist Of Fate: You may spend a hero point before rolling to cause your ability to activate regardless of what you roll, this does not mean you automatically succeed but something unexpected but helpful still happens however if you roll a natural 20 or 1, the effect happens three times as strong creating a massive turn of fate or an ultra disaster.\n\nTypical magic appearance: the most subtle kind in the sense your spells appear as freak accidents be it natural or otherwise but are ultimately still obvious manifestations of magic.",
+   "parts": [
+    {
+     "n": "Ability",
+     "text": "Any time you roll a 20 on a D20 roll something unexpected but beneficial happens which can allow you to succeed on even impossible checks albeit in ways you weren't intending or open different routes of success, rolling a 1 however also does the same but the effect can hinder as much as it helps, what happens is decided by the DM following these rules."
+    },
+    {
+     "n": "Hero point: Luck Streak",
+     "text": "Luck Streak: you may spend a hero point to make the next 3 chance depended effects \"mirror image, divination, concealment\" automatically give you your desired outcome within an hour of its use, this does not apply to attack rolls, damage rolls, saving throws or skill checks, only to rolls described above."
+    },
+    {
+     "n": "Hero point: Twist Of Fate",
+     "text": "Twist Of Fate: You may spend a hero point before rolling to cause your ability to activate regardless of what you roll, this does not mean you automatically succeed but something unexpected but helpful still happens however if you roll a natural 20 or 1, the effect happens three times as strong creating a massive turn of fate or an ultra disaster."
+    }
+   ]
+  },
+  {
+   "id": "soul-innocence",
+   "type": "soul-kind",
+   "n": "Innocence Soul",
+   "summary": "Talk to toys and plushies. Hero points: Friendship into Ebon (a creature is friendly for an hour, childlike), Plushophilia (animate a loyal toy).",
+   "source": "Gambit house rules R0051 (#soul-kind), verbatim",
+   "text": "Innocence Soul\n\nYou have a connection to the longing for physical and mental safety, to regress to safe spaces and escape reality. There are not many soul kinds of this type not from a lack of \"innocence\" but rather their owners being too fearful to travel and their summoner's husks despite being able to mass produce more of themselves, not being as useful as engine kinds but much cheaper and faster as they construct themselves using cloth and plush material rather than metals. Husk's of this kind are known to capture hostile creatures and \"befriend them\" often by mutilating them to the point of rendering them placid, unable to ever leave their side. The most infamous example is being degloved of all of your skin and having it replaced with textile cloth, kept alive but in constant states of infection and writhing agony. it is said that it's better to commit suicide then to allow capture by an innocent Husk.\nThis is a soul of playful ignorance and fear.\n\nAbility\nYou can talk to toys and plushies, they have a surprising amount to say!\n\nHero points\nFriendship into Ebon: With a hero point you can force a creature to be friendly to you for an hour, however this effect is broken instantly if in a threatening or unpleasant situation. during this effect they enter a childlike state of mind. after the effect ends they immediately know what you did and will almost always become hostile.\nPlushophilia: You can with a hero point animate a toy allowing anyone to communicate with the creature, the creature is loyal to you but is effectively a child mentally though it may \"pretend\" to act mature.\n\nTypical magic appearance: Often invoking the imagery of childhood through pastel colors or manifesting as comfort items.",
+   "parts": [
+    {
+     "n": "Ability",
+     "text": "You can talk to toys and plushies, they have a surprising amount to say!"
+    },
+    {
+     "n": "Hero point: Friendship into Ebon",
+     "text": "Friendship into Ebon: With a hero point you can force a creature to be friendly to you for an hour, however this effect is broken instantly if in a threatening or unpleasant situation. during this effect they enter a childlike state of mind. after the effect ends they immediately know what you did and will almost always become hostile."
+    },
+    {
+     "n": "Hero point: Plushophilia",
+     "text": "Plushophilia: You can with a hero point animate a toy allowing anyone to communicate with the creature, the creature is loyal to you but is effectively a child mentally though it may \"pretend\" to act mature."
+    }
+   ]
+  },
+  {
+   "id": "soul-justice",
+   "type": "soul-kind",
+   "n": "Justice (punishment) Kind",
+   "summary": "Know how many times a creature in sight slighted you or a blood relative in the last 3 months. Hero points: Can't Run from the Guillotine (track one who slighted you), Face the Judge (demoralize all who slighted you at +8, frightened 1 round).",
+   "source": "Gambit house rules R0052 (#soul-kind), verbatim",
+   "text": "Justice (punishment) Kind\n\nYou have a connection to Slights and retribution, the karmic values that each crime comes punishment. Justice is a rare kind and distrusted by light cults for being contradictory to the values of orthodox beliefs, after all the sun purges all those rejected by the ebontide, as such \"Justice\" as a soul kind shouldn't exist. For this reason it is often called \"Punishment kind\" instead, fitting as the kind is defined by methods of execution as part of it's casting style.\nThis is the soul of Judgement, the executioner of the social outsider.\n\nAbility\nYou innately know when a creature within clear line of sight has personally slighted you or a blood related relative within the last 3 months, such as stealing from you, talking badly about you behind your back or has committed a crime against you. You do not know the nature or severity of the slight against you but you do know the number to slights they have committed. There is no grace period for when someone is detected by your ability, the moment the slight is committed they are detected.\n\nHero points\nCan't run from the guillotine: With a hero point you can declare a creature that slighted you as a source for your \"Judgement\" you instantly know how many feet/miles away your victim of judgement is and what direction from you they stand \"north, west, south, east.\" this lasts for one day per character level and only one source of judgement may exist at a time.\nFace the Judge: With a hero point you may demoralize every creature that has slighted you within your line of sight, gaining a +8 on the roll. Instead of shaken on success the targets are frightened for one round instead.\n\nTypical magic appearance: Often Invoking the imagery of execution, ropes and heavy blades are common as part of spells cast.",
+   "parts": [
+    {
+     "n": "Ability",
+     "text": "You innately know when a creature within clear line of sight has personally slighted you or a blood related relative within the last 3 months, such as stealing from you, talking badly about you behind your back or has committed a crime against you. You do not know the nature or severity of the slight against you but you do know the number to slights they have committed. There is no grace period for when someone is detected by your ability, the moment the slight is committed they are detected."
+    },
+    {
+     "n": "Hero point: Can't run from the guillotine",
+     "text": "Can't run from the guillotine: With a hero point you can declare a creature that slighted you as a source for your \"Judgement\" you instantly know how many feet/miles away your victim of judgement is and what direction from you they stand \"north, west, south, east.\" this lasts for one day per character level and only one source of judgement may exist at a time."
+    },
+    {
+     "n": "Hero point: Face the Judge",
+     "text": "Face the Judge: With a hero point you may demoralize every creature that has slighted you within your line of sight, gaining a +8 on the roll. Instead of shaken on success the targets are frightened for one round instead."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "pf1-theme/1",
+  "id": "feywild",
+  "name": "Feywild",
+  "by": "Critical Fail Labs",
+  "base": "parchment",
+  "colors": {
+    "page": "#e8f0e4",
+    "pageImage": "radial-gradient(ellipse at 15% 0%,#f9d5ef,transparent 55%),radial-gradient(ellipse at 90% 100%,#c9e8d2,transparent 55%)",
+    "card": "#fffdf8",
+    "cardShade": "#f6f0fa",
+    "text": "#2a2236",
+    "muted": "#6a5f78",
+    "lines": "#e3d9ec",
+    "accent": "#8a3fa8",
+    "accentText": "#ffffff",
+    "link": "#7a2f98",
+    "header": "linear-gradient(180deg,#3a2550,#4c3266)",
+    "headerText": "#fbf4ff",
+    "tabs": "#4c3266",
+    "tabsText": "#e2d2f0",
+    "gold": "#f7c6ec",
+    "button": "#f1e6f7",
+    "buttonText": "#5a2a72",
+    "highlight": "#f3e6fa",
+    "headingFont": "\"Palatino Linotype\",\"Book Antiqua\",Palatino,\"Times New Roman\",serif"
+  }
+}

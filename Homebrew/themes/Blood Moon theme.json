@@ -1,0 +1,27 @@
+{
+  "schema": "pf1-theme/1",
+  "id": "blood-moon",
+  "name": "Blood Moon",
+  "by": "Critical Fail Labs",
+  "base": "night",
+  "colors": {
+    "page": "#160606",
+    "pageImage": "radial-gradient(ellipse at 80% -10%,#b0141455,transparent 55%),radial-gradient(ellipse at 10% 110%,#00000099,transparent 60%)",
+    "card": "#241012",
+    "cardShade": "#2e1517",
+    "text": "#f4e6e0",
+    "muted": "#c49a92",
+    "lines": "#4c2428",
+    "accent": "#c8202a",
+    "accentText": "#ffffff",
+    "link": "#ff8f86",
+    "header": "linear-gradient(180deg,#0c0303,#1e0a0b)",
+    "headerText": "#fbeeea",
+    "tabs": "#1e0a0b",
+    "tabsText": "#d8aaa2",
+    "gold": "#ff6b5e",
+    "button": "#3a1719",
+    "buttonText": "#ffd0c8",
+    "headingFont": "Georgia,\"Palatino Linotype\",\"Book Antiqua\",Palatino,serif"
+  }
+}

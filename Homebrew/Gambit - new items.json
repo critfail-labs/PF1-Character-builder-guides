@@ -1,0 +1,606 @@
+{
+ "schema": "pf1-homebrew/1",
+ "id": "gambit-new-items",
+ "pack": "Gambit: new items",
+ "requires": "gambit",
+ "source": "Gambit house rules, section 11 (#new-items), R0059-R0089",
+ "about": "Left out: R0060 (a note about what the channel is for); R0063 (chat, not an item); R0065 (Shotgun Hammer wording (built in already as \"Shotgun Hammer\")); R0066 (Shotgun Hammer wording (built in already)).",
+ "entries": [
+  {
+   "id": "gambit-head-engine-kind-s-personal-welder",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Head Engine Kind's personal welder",
+   "label": "HOMEBREW",
+   "summary": "Caster tool: welding, or a 15-ft. ranged touch attack for 1d4 + primary caster mod fire (+1 per 4 caster levels); from 4th level the first hit lowers DR or energy resistance; from 8th welds twice as fast.",
+   "source": "Gambit house rules R0059 (#new-items), verbatim",
+   "text": "Head Engine Kind’s personal welder\nCaster tool\nCan be used to preform any task a welder could normally preform as per dm discretion, however it can be used as a weapon in a pinch as-long as the user has at least a caster level of 1, you may make a 15ft ranged touch attack with damage equal to 1d4 +primary caster mod fire damage as per all caster tools its power grows as your caster level raises, every 4 levels the damage increases by 1, at 4th level the uncanny flame becomes able to dismantle even a victims resistances, you reduce the targets damage reduction or energy resistance of your choice equal to the damage this tool is able to deal for the first time that creature is damaged by this tool \"every attack after the first instance of damage functions as normal\" at 8th level you weld and cut at twice the normal speed.",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Head Engine Kind's personal welder",
+     "text": "Head Engine Kind’s personal welder\nCaster tool\nCan be used to preform any task a welder could normally preform as per dm discretion, however it can be used as a weapon in a pinch as-long as the user has at least a caster level of 1, you may make a 15ft ranged touch attack with damage equal to 1d4 +primary caster mod fire damage as per all caster tools its power grows as your caster level raises, every 4 levels the damage increases by 1, at 4th level the uncanny flame becomes able to dismantle even a victims resistances, you reduce the targets damage reduction or energy resistance of your choice equal to the damage this tool is able to deal for the first time that creature is damaged by this tool \"every attack after the first instance of damage functions as normal\" at 8th level you weld and cut at twice the normal speed."
+    }
+   ],
+   "mod_choice": "primary caster mod",
+   "attacks": {
+    "weld": {
+     "n": "Welder (15-ft. ranged touch)",
+     "dice": "1d4 fire",
+     "single": true,
+     "dmgAbil": "item",
+     "abil": "Dex",
+     "mods": [
+      {
+       "src": "Caster tool (+1 per 4 caster levels)",
+       "dmg": "floor(cl / 4)"
+      }
+     ],
+     "note": "ranged touch; needs caster level 1; from 4th: first hit reduces DR or energy resistance by the damage"
+    }
+   }
+  },
+  {
+   "id": "gambit-pepper-pills",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Pepper pills",
+   "label": "HOMEBREW",
+   "summary": "Drug: suppresses fear effects for 1 minute (failed fear saves take effect when it fades); 1d2 Wisdom damage.",
+   "source": "Gambit house rules R0061 (#new-items), verbatim",
+   "text": "pepper pills 50gp each\nwhen ingested, you supress any fear effect currentally effecting you for 1 minute, any fear effect you fail a save against only takes effect when the drug's effect fades. The drug mellows the nerves and relaxes the muscles its namesake comes from its peppered coloration take 1d2 wisdom damage.",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Pepper pills",
+     "text": "pepper pills 50gp each\nwhen ingested, you supress any fear effect currentally effecting you for 1 minute, any fear effect you fail a save against only takes effect when the drug's effect fades. The drug mellows the nerves and relaxes the muscles its namesake comes from its peppered coloration take 1d2 wisdom damage."
+    }
+   ],
+   "price": 50
+  },
+  {
+   "id": "gambit-toxic-grenade",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Toxic Grenade",
+   "label": "HOMEBREW",
+   "summary": "Gas grenade: creatures in the cloud cough and can't speak or breathe; DC 14 (or tool DC) or still unable to speak 1 round after leaving. Gas masks protect.",
+   "source": "Gambit house rules R0061 (#new-items), verbatim",
+   "text": "Toxic Grenade\nA chemical weapon meant to disable casters, creatures who inhale or attempt to speak within the gas cough violently and are unable to speak or breath while within the cloud, the creature must make a DC 14 (or tool save whatever's higher) or be unable to speak 1 round after leaving the toxic cloud, gasmasks protect you from this effect.",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Toxic Grenade",
+     "text": "Toxic Grenade\nA chemical weapon meant to disable casters, creatures who inhale or attempt to speak within the gas cough violently and are unable to speak or breath while within the cloud, the creature must make a DC 14 (or tool save whatever's higher) or be unable to speak 1 round after leaving the toxic cloud, gasmasks protect you from this effect."
+    }
+   ]
+  },
+  {
+   "id": "gambit-foaming-bomb",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Foaming bomb",
+   "label": "HOMEBREW",
+   "summary": "Bomb that spreads 2-ft.-deep foam (difficult terrain) for 3 rounds (5, 10, 15 ft. squares); the foam hardens after 1 hour.",
+   "source": "Gambit house rules R0061 (#new-items), verbatim",
+   "text": "foaming bomb\nLike foaming powder except with the following differences,\na bomb that explodes on impact expanding greenish foam every round, it does not need water to begin expanding. 1 round 5 foot square of difficult terrain of 2 foot deep foam 2 round 10 foot square 3 round 15 foot Square if it does not have space to expand outward it will begin expanding vertically instead raising its height by 2 feet per obstructed square. After 1 hour, the foam hardens to form a buoyant material roughly the density of honeycomb. The cured foam is easy to cut, with hardness 0 and 5 hit points per foot of thickness. The cured foam breaks down over a few days, and even faster if exposed to water. Casting transmute mud to rock on uncured foam converts it into a soft, pumice-like stone (hardness 2, 5 hit points per inch of thickness).",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Foaming bomb",
+     "text": "foaming bomb\nLike foaming powder except with the following differences,\na bomb that explodes on impact expanding greenish foam every round, it does not need water to begin expanding. 1 round 5 foot square of difficult terrain of 2 foot deep foam 2 round 10 foot square 3 round 15 foot Square if it does not have space to expand outward it will begin expanding vertically instead raising its height by 2 feet per obstructed square. After 1 hour, the foam hardens to form a buoyant material roughly the density of honeycomb. The cured foam is easy to cut, with hardness 0 and 5 hit points per foot of thickness. The cured foam breaks down over a few days, and even faster if exposed to water. Casting transmute mud to rock on uncured foam converts it into a soft, pumice-like stone (hardness 2, 5 hit points per inch of thickness)."
+    }
+   ]
+  },
+  {
+   "id": "gambit-venom-kind-gas-mask",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Venom Kind Gas mask",
+   "label": "HOMEBREW",
+   "summary": "Advanced gas mask (not the eyes); drink potions through it. Powered (10 charges): immune to inhaled toxins and diseases; unpowered: +3 resistance on saves against them.",
+   "source": "Gambit house rules R0062 (#new-items), verbatim",
+   "text": "Venom Kind Gas mask, (4500GP)\nA spider themed gas mask covering the lower half of the users face, it has the unique property of allowing the user to ingest potions without raising the mask and functions as an advanced gas mask that doesn't protect the eyes. The mask has ionized filters and scrubbers that purify the air the user breathes in and give the mask an intentionally fearsome look. While the mask has power, the wearer is completely immune to inhaled toxins or diseases. Even when the mask has no power, it grants the wearer a +3 resistance bonus on all saving throws made to resist airborne toxins and diseases. (10 charge)",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Venom Kind Gas mask",
+     "text": "Venom Kind Gas mask, (4500GP)\nA spider themed gas mask covering the lower half of the users face, it has the unique property of allowing the user to ingest potions without raising the mask and functions as an advanced gas mask that doesn't protect the eyes. The mask has ionized filters and scrubbers that purify the air the user breathes in and give the mask an intentionally fearsome look. While the mask has power, the wearer is completely immune to inhaled toxins or diseases. Even when the mask has no power, it grants the wearer a +3 resistance bonus on all saving throws made to resist airborne toxins and diseases. (10 charge)"
+    }
+   ],
+   "price": 4500
+  },
+  {
+   "id": "gambit-derringer",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Derringer",
+   "label": "HOMEBREW",
+   "summary": "Hidden one-shot firearm, 1d4 (1d3 Small) piercing and bludgeoning, 15 ft.; belt property: fire as a swift action from the swift belt slot once per combat.",
+   "source": "Gambit house rules R0064 (#new-items), verbatim",
+   "text": "Derringer: 1d4 (1d3 if small) Piercing and Blunt damage, 15 foot range (100GP) A small firearm meant to be concealed just about anywhere on one's person regardless of dress making it extremely popular in the Oplate Federation, it is the only weapon among firearms with the \"belt\" property allowing it to be fired as a swift action if placed in your swift belt slot. however it only holds a single round and can only be fired this way once per combat, \"or until one is placed into your belt loaded\" though any experienced aristocrat prefer to use their belts for far better items however gunslingers get a real kick from quick drawing these.",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Derringer",
+     "text": "Derringer: 1d4 (1d3 if small) Piercing and Blunt damage, 15 foot range (100GP) A small firearm meant to be concealed just about anywhere on one's person regardless of dress making it extremely popular in the Oplate Federation, it is the only weapon among firearms with the \"belt\" property allowing it to be fired as a swift action if placed in your swift belt slot. however it only holds a single round and can only be fired this way once per combat, \"or until one is placed into your belt loaded\" though any experienced aristocrat prefer to use their belts for far better items however gunslingers get a real kick from quick drawing these."
+    }
+   ],
+   "price": 100,
+   "attacks": {
+    "shot": {
+     "n": "Derringer (15 ft.)",
+     "dice": "1d4 piercing and bludgeoning",
+     "single": true,
+     "dmgAbil": "none",
+     "abil": "Dex",
+     "hand": "one",
+     "note": "holds 1 round; from the belt slot: swift action, once per combat"
+    }
+   }
+  },
+  {
+   "id": "gambit-heroin",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Heroin",
+   "label": "HOMEBREW",
+   "summary": "Drug: fear and pain effects suppressed for 10 minutes; moderate drowsiness, 1d2 Wisdom and 1d2 Intelligence damage.",
+   "source": "Gambit house rules R0067 (#new-items), verbatim",
+   "text": "heroin 50gp\nThe creature has all fear and pain effects are supressed for 10 minutes but suffers from moderate drowsiness and take 1d2 wisdom damage and 1d2 intelligence damage",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Heroin",
+     "text": "heroin 50gp\nThe creature has all fear and pain effects are supressed for 10 minutes but suffers from moderate drowsiness and take 1d2 wisdom damage and 1d2 intelligence damage"
+    }
+   ],
+   "price": 50
+  },
+  {
+   "id": "gambit-chemist-belt",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Chemist Belt",
+   "label": "HOMEBREW",
+   "summary": "Specialty belt: two slots for alchemical items (not potions or class bomb abilities).",
+   "source": "Gambit house rules R0068 (#new-items), verbatim",
+   "text": "Chemist Belt: two slots for alchemical items \"this does not include potions or any class ability that gives bomb like projectiles\"",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Chemist Belt",
+     "text": "Chemist Belt: two slots for alchemical items \"this does not include potions or any class ability that gives bomb like projectiles\""
+    }
+   ],
+   "price": 2500
+  },
+  {
+   "id": "gambit-specialty-belt",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Specialty belt",
+   "label": "HOMEBREW",
+   "summary": "A belt that gives two slots for one item type instead of the usual benefit (2,500 gp unless the item says otherwise).",
+   "source": "Gambit house rules R0069 (#new-items), verbatim",
+   "text": "specialty belts \"2500GP\" unless otherwise specified\nA modified belt that forgos its typical advantages for more specific uses and are much stronger, typically giving two slots instead of one but only for a specific item type.",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Specialty belt",
+     "text": "specialty belts \"2500GP\" unless otherwise specified\nA modified belt that forgos its typical advantages for more specific uses and are much stronger, typically giving two slots instead of one but only for a specific item type."
+    }
+   ],
+   "price": 2500
+  },
+  {
+   "id": "gambit-machine-lubricant",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Machine lubricant",
+   "label": "HOMEBREW",
+   "summary": "A 5-ft. grease puddle: Reflex (tool DC) or fall prone on first entering; half speed avoids it, as grease.",
+   "source": "Gambit house rules R0070 (#new-items), verbatim",
+   "text": "Machine lubricant: 5gp\ncreate a 5foot area puddle of grease where a target entering the area for the first time must make a (DC tool save) reflex save or slip and fall prone. they may move at half speed to avoid this as per the grease spell.",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Machine lubricant",
+     "text": "Machine lubricant: 5gp\ncreate a 5foot area puddle of grease where a target entering the area for the first time must make a (DC tool save) reflex save or slip and fall prone. they may move at half speed to avoid this as per the grease spell."
+    }
+   ],
+   "price": 5
+  },
+  {
+   "id": "gambit-blast-land-mine",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Blast land mine",
+   "label": "HOMEBREW",
+   "summary": "A fuse grenade that explodes when stepped on: tool DC, 2d6 bludgeoning + 1d6 fire.",
+   "source": "Gambit house rules R0071 (#new-items), verbatim",
+   "text": "Blast land mine: 250gp\nsame stats as the fuse grenade except it explodes when stepped on\n(tool DC) 2d6 blunt + 1d6 fire",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Blast land mine",
+     "text": "Blast land mine: 250gp\nsame stats as the fuse grenade except it explodes when stepped on\n(tool DC) 2d6 blunt + 1d6 fire"
+    }
+   ],
+   "price": 250
+  },
+  {
+   "id": "gambit-medical-kit",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Medical kit",
+   "label": "HOMEBREW",
+   "summary": "Heals 1d8 + Wisdom modifier hit points, 10 charges.",
+   "source": "Gambit house rules R0072 (#new-items), verbatim",
+   "text": "\"medical kit “1d8 +wisdom mod hit” 10 charges (500GP)\"",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Medical kit",
+     "text": "\"medical kit “1d8 +wisdom mod hit” 10 charges (500GP)\""
+    }
+   ],
+   "price": 500
+  },
+  {
+   "id": "gambit-oplate-station-gun",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Oplate station gun",
+   "label": "HOMEBREW",
+   "summary": "Mounted machine gun: 2d8 piercing and bludgeoning, 120 ft., x4, 250 rounds, 140 lbs.; automatic, overwhelming fire, partial cover while mounted.",
+   "source": "Gambit house rules R0073 (#new-items), verbatim",
+   "text": "Oplate station gun 10’000 GP\n2d8 P&B\nRange 120ft\ncapacity 250, 140Ibs\nx4 crit\nautomatic, overwhelming fire: as a full round action you gain an additional attack which gains the benefit of the automatic quality. Cover: you gain partial cover while manning this machine gun, you do not gain this benefit while firing unmounted.",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Oplate station gun",
+     "text": "Oplate station gun 10’000 GP\n2d8 P&B\nRange 120ft\ncapacity 250, 140Ibs\nx4 crit\nautomatic, overwhelming fire: as a full round action you gain an additional attack which gains the benefit of the automatic quality. Cover: you gain partial cover while manning this machine gun, you do not gain this benefit while firing unmounted."
+    }
+   ],
+   "price": 10000,
+   "attacks": {
+    "gun": {
+     "n": "Oplate station gun (120 ft.)",
+     "dice": "2d8 piercing and bludgeoning",
+     "single": false,
+     "dmgAbil": "none",
+     "abil": "Dex",
+     "hand": "two",
+     "crit": "x4",
+     "note": "automatic; overwhelming fire: full-round action for one more attack; partial cover while manning it"
+    }
+   }
+  },
+  {
+   "id": "gambit-opium",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Opium",
+   "label": "HOMEBREW",
+   "summary": "Drug: 1d8 temporary hit points (doesn't stack), heavily impaired thinking, 1d4 Wisdom damage.",
+   "source": "Gambit house rules R0074 (#new-items), verbatim",
+   "text": "Opium: granting 1d8 temp hitpoints \"this does not stack\" but heavily impairs the victims mental functions, take 1d4 wisdom damage",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Opium",
+     "text": "Opium: granting 1d8 temp hitpoints \"this does not stack\" but heavily impairs the victims mental functions, take 1d4 wisdom damage"
+    }
+   ]
+  },
+  {
+   "id": "gambit-nevermoor-star",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Nevermoor star",
+   "label": "HOMEBREW",
+   "summary": "Crush it to heal the party to full and regain all spell slots and hero points. Very rare.",
+   "source": "Gambit house rules R0075 (#new-items), verbatim",
+   "text": "Nevermoor star:\nyou can crush the gem to immediately heal your party to full and regain all spell slots, hero points, and spell slots. you probably won't see many if any of these.",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Nevermoor star",
+     "text": "Nevermoor star:\nyou can crush the gem to immediately heal your party to full and regain all spell slots, hero points, and spell slots. you probably won't see many if any of these."
+    }
+   ]
+  },
+  {
+   "id": "gambit-harpoon-gun",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Harpoon gun",
+   "label": "HOMEBREW",
+   "summary": "Ranged 60 ft., 1d10 piercing, x3, plus a 1d4 light melee spike; the harpoon embeds and reels the target 10 ft. closer once per turn (free action).",
+   "source": "Gambit house rules R0076 (#new-items), verbatim",
+   "text": "Harpoon gun (750GP)\n60ft\n1d10 P 20 Crit x3\nit also has a spike that is a light melee attack dealing 1d4 P\nTargets normal AC, creatures struck by the harpoon suffer getting the harpoon imbeded in their body, once per turn as a free action the wielder of the harpoon gun may force the creature to move 10ft toward them as the mechanism reels them in. the harpoon may be removed with a standard action. Harponeer talent: Creatures struck by the harpoon are considered entangled while the harpoon is imbeded in it's target.",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Harpoon gun",
+     "text": "Harpoon gun (750GP)\n60ft\n1d10 P 20 Crit x3\nit also has a spike that is a light melee attack dealing 1d4 P\nTargets normal AC, creatures struck by the harpoon suffer getting the harpoon imbeded in their body, once per turn as a free action the wielder of the harpoon gun may force the creature to move 10ft toward them as the mechanism reels them in. the harpoon may be removed with a standard action. Harponeer talent: Creatures struck by the harpoon are considered entangled while the harpoon is imbeded in it's target."
+    }
+   ],
+   "price": 750,
+   "attacks": {
+    "harpoon": {
+     "n": "Harpoon gun (60 ft.)",
+     "dice": "1d10 piercing",
+     "single": true,
+     "dmgAbil": "none",
+     "abil": "Dex",
+     "hand": "two",
+     "crit": "x3",
+     "note": "targets normal AC; embeds: free action once per turn to pull 10 ft.; standard action to remove"
+    },
+    "spike": {
+     "n": "Harpoon gun spike (light melee)",
+     "dice": "1d4 piercing",
+     "single": false,
+     "dmgAbil": "Str",
+     "abil": "Str",
+     "hand": "one"
+    }
+   }
+  },
+  {
+   "id": "gambit-pocket-air-canister-gun",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Pocket air canister gun",
+   "label": "HOMEBREW",
+   "summary": "Pocket tool: Reflex (tool DC) or the target is blown back 5 ft. per 5 it failed by (at least 5 ft.) and knocked prone.",
+   "source": "Gambit house rules R0077 (#new-items), verbatim",
+   "text": "Pocket air canister gun. (pocket tool)\nUnleash a blast of air knocking back a creature. on a failed REFLEX save (Tool DC), the target is launched directly away from you 5ft per 5 they fail the DC \"minimum of 5ft back\" and knock them prone.",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Pocket air canister gun",
+     "text": "Pocket air canister gun. (pocket tool)\nUnleash a blast of air knocking back a creature. on a failed REFLEX save (Tool DC), the target is launched directly away from you 5ft per 5 they fail the DC \"minimum of 5ft back\" and knock them prone."
+    }
+   ]
+  },
+  {
+   "id": "gambit-death-head-trap-jars",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Death head trap jars",
+   "label": "HOMEBREW",
+   "summary": "Four fragile contact bombs: Reflex (tool DC) 2d6 piercing + 1d6 fire; poisoned needles, Fortitude or 1d4 Str and 1d2 Con damage.",
+   "source": "Gambit house rules R0078 (#new-items), verbatim",
+   "text": "Death head trap jars 4:\nFragile contact bombs made by the alien minds of the masterminds\nreflex tool save 2d6 Pierce, 1d6 fire\nthe needles these launch are coated in a vile toxin\nfortitude save 1d4 STR and 1d2 con",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Death head trap jars",
+     "text": "Death head trap jars 4:\nFragile contact bombs made by the alien minds of the masterminds\nreflex tool save 2d6 Pierce, 1d6 fire\nthe needles these launch are coated in a vile toxin\nfortitude save 1d4 STR and 1d2 con"
+    }
+   ]
+  },
+  {
+   "id": "gambit-implosion-bomb",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Implosion bomb",
+   "label": "HOMEBREW",
+   "summary": "Crafted (100 metal scrap, 100 Nevermoor scrap): 30 ft. range, 20-ft. radius, 3d6 force, pushes 30 ft. away, Reflex (tool DC) or prone; or a land mine (10 ft., launches 20 ft. up).",
+   "source": "Gambit house rules R0079 (#new-items), verbatim",
+   "text": "Implosion bomb: 100 metal scrap, 100 Nevermoor scrap Tightly packed Nevermoor haphazardly crammed into a small sphere that would implode on the slightest impact. 30Ft range, 20ft radius, 3d6 force damage and all creatures within the radius are forced 30ft directly away from the blast and on a failed reflex save (tool DC) knocked prone alternatively it may be turned into a land mine which only has a radius of 10ft and knocks creatures 20ft straight up.",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Implosion bomb",
+     "text": "Implosion bomb: 100 metal scrap, 100 Nevermoor scrap Tightly packed Nevermoor haphazardly crammed into a small sphere that would implode on the slightest impact. 30Ft range, 20ft radius, 3d6 force damage and all creatures within the radius are forced 30ft directly away from the blast and on a failed reflex save (tool DC) knocked prone alternatively it may be turned into a land mine which only has a radius of 10ft and knocks creatures 20ft straight up."
+    }
+   ]
+  },
+  {
+   "id": "gambit-perpetual-motion-crank",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Perpetual motion crank",
+   "label": "HOMEBREW",
+   "summary": "Crafted (250 Nevermoor scrap, 1,000 electronic scrap): a 5-charge battery that regains 1 charge every 10 minutes.",
+   "source": "Gambit house rules R0080 (#new-items), verbatim",
+   "text": "perpetual motion crank:\n250 Nevermoor scrap, 1000 electronic scrap.\nA battery pack that recharges itself with a self turning crank, this process is slow but is effectually free tech power. Every 10 minutes this capacity 5/5 battery regains one spent charge. Despite the exciting idea of the perpetual motion its not as efficient science fiction promised it’d be.",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Perpetual motion crank",
+     "text": "perpetual motion crank:\n250 Nevermoor scrap, 1000 electronic scrap.\nA battery pack that recharges itself with a self turning crank, this process is slow but is effectually free tech power. Every 10 minutes this capacity 5/5 battery regains one spent charge. Despite the exciting idea of the perpetual motion its not as efficient science fiction promised it’d be."
+    }
+   ]
+  },
+  {
+   "id": "gambit-gravity-gun",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Gravity gun",
+   "label": "HOMEBREW",
+   "summary": "Crafted, restricted: lift an object up to 135 lbs. within 30 ft. (swift), launch it 60 ft. (standard, 1d6 per 10 lbs.); launch creatures 60 ft. (damage only if they hit a wall).",
+   "source": "Gambit house rules R0081 (#new-items), verbatim",
+   "text": "Gravity gun: (R)\n500 exotic nevermoor scrap, 2500 metal scrap, 3000 electronic scrap.\nA two handed, bulky tool that can manipulate gravity, as a swift action you may lift one object weighing 135 IBs or less within 30ft. the object is suspended directly in front of you and does not weigh you down at all, allow you to move freely with the suspended item moving with you. you may launch a suspended item as a standard action reaching 60ft dealing 1d6 damage per 10 IBs the objects weighs. You may also launch creatures though you cannot suspend them, make a ranged attack where on hit the creature is launched backward 60ft. this only deals damage if the creature hits a wall taking 1d6 damage per ten ft of remaining movement (a creature launched 20ft into a wall takes 4d6 damage as the remaining movement would have been 40ft)",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Gravity gun",
+     "text": "Gravity gun: (R)\n500 exotic nevermoor scrap, 2500 metal scrap, 3000 electronic scrap.\nA two handed, bulky tool that can manipulate gravity, as a swift action you may lift one object weighing 135 IBs or less within 30ft. the object is suspended directly in front of you and does not weigh you down at all, allow you to move freely with the suspended item moving with you. you may launch a suspended item as a standard action reaching 60ft dealing 1d6 damage per 10 IBs the objects weighs. You may also launch creatures though you cannot suspend them, make a ranged attack where on hit the creature is launched backward 60ft. this only deals damage if the creature hits a wall taking 1d6 damage per ten ft of remaining movement (a creature launched 20ft into a wall takes 4d6 damage as the remaining movement would have been 40ft)"
+    }
+   ]
+  },
+  {
+   "id": "gambit-nav-grenade-pouch",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Nav Grenade pouch",
+   "label": "HOMEBREW",
+   "summary": "Crafted, restricted: 3 self-charging anti-gravity grenades (3/hour), 30 ft. range, 10-ft. sphere for 1 round: free straight-line movement, airborne creatures Reflex (tool DC) or stuck.",
+   "source": "Gambit house rules R0082 (#new-items), verbatim",
+   "text": "Nav Grenade pouch: (R)\n500 Exotic Nevermoor scrap, 1000 Metal scrap, 500 electronic scrap.\n30ft range, 10ft radius sphere that lingers for 1 round\n3/3 Hourly charge\nThis pouch contains 3 grenades are self charging spheres that generate a field of anti gravity. moving through spaces within this sphere do not cost movement but you can only move in a straight line within the effect. creatures who are mid air within the effect have to make a reflex save \"TOOL DC\" or become stuck in the air as they are unable to move themselves without a surface to push off of. This does not effect them in any other way. Projectiles also treat the area as an extension of their natural range including throwables, bolts and arrows.",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Nav Grenade pouch",
+     "text": "Nav Grenade pouch: (R)\n500 Exotic Nevermoor scrap, 1000 Metal scrap, 500 electronic scrap.\n30ft range, 10ft radius sphere that lingers for 1 round\n3/3 Hourly charge\nThis pouch contains 3 grenades are self charging spheres that generate a field of anti gravity. moving through spaces within this sphere do not cost movement but you can only move in a straight line within the effect. creatures who are mid air within the effect have to make a reflex save \"TOOL DC\" or become stuck in the air as they are unable to move themselves without a surface to push off of. This does not effect them in any other way. Projectiles also treat the area as an extension of their natural range including throwables, bolts and arrows."
+    }
+   ]
+  },
+  {
+   "id": "gambit-splatter-gun",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Splatter gun",
+   "label": "HOMEBREW",
+   "summary": "A shotgun that can only use the scatter option.",
+   "source": "Gambit house rules R0083 (#new-items), verbatim",
+   "text": "splatter gun\nIdentical to a shotgun except it can only do the scatter option",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Splatter gun",
+     "text": "splatter gun\nIdentical to a shotgun except it can only do the scatter option"
+    }
+   ]
+  },
+  {
+   "id": "gambit-pocket-darts",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Pocket darts",
+   "label": "HOMEBREW",
+   "summary": "Belt tool, 5 darts, 20 ft., 1 + Dex modifier damage; each can hold a dose of poison (1 minute to load, standard action with poison training).",
+   "source": "Gambit house rules R0084 (#new-items), verbatim",
+   "text": "pocket darts 5/5\n(belt tool)\n20ft range\n1 +dex mod damage\nIdentical to pocket daggers except they can deliver a dose of poison inserted in each dart ahead of time. it takes a minute to carefully insert a dose without hurting yourself, poison training allows you to insert doses with just a standard action.",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Pocket darts",
+     "text": "pocket darts 5/5\n(belt tool)\n20ft range\n1 +dex mod damage\nIdentical to pocket daggers except they can deliver a dose of poison inserted in each dart ahead of time. it takes a minute to carefully insert a dose without hurting yourself, poison training allows you to insert doses with just a standard action."
+    }
+   ],
+   "attacks": {
+    "dart": {
+     "n": "Pocket dart (20 ft.)",
+     "dice": "1",
+     "single": true,
+     "dmgAbil": "Dex",
+     "abil": "Dex",
+     "hand": "one",
+     "note": "5 darts; can carry a dose of poison each"
+    }
+   }
+  },
+  {
+   "id": "gambit-combat-pouch",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Combat pouch",
+   "label": "HOMEBREW",
+   "summary": "Two pocket slots, for pocket tools only.",
+   "source": "Gambit house rules R0085 (#new-items), verbatim",
+   "text": "combat pouch: 2500GP\nhas two pocket slots but can only be used for pocket tools",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Combat pouch",
+     "text": "combat pouch: 2500GP\nhas two pocket slots but can only be used for pocket tools"
+    }
+   ],
+   "price": 2500
+  },
+  {
+   "id": "gambit-plague-bomber-kit",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Plague bomber kit",
+   "label": "HOMEBREW",
+   "summary": "Three bombs, 1d6 bludgeoning + 1d6 fire, each can hold a dose of poison.",
+   "source": "Gambit house rules R0086 (#new-items), verbatim",
+   "text": "plague bomber kit: 6000gp\ncontains 3 bombs dealing 1d6 blunt and 1d6 fire and can contain a dose of poison per bomb",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Plague bomber kit",
+     "text": "plague bomber kit: 6000gp\ncontains 3 bombs dealing 1d6 blunt and 1d6 fire and can contain a dose of poison per bomb"
+    }
+   ],
+   "price": 6000
+  },
+  {
+   "id": "gambit-bomber-gloves",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Bomber gloves",
+   "label": "HOMEBREW",
+   "summary": "Hands slot: grenades get +20 ft. range and +1d6 fire damage; fuse grenades explode at once.",
+   "source": "Gambit house rules R0087 (#new-items), verbatim",
+   "text": "bomber gloves 6000GP (hands slot)\nAny grenades thrown have their range increased by 20ft and deal an additional 1d6 fire damage, fuse grenades explode instantly rather then taking a round",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Bomber gloves",
+     "text": "bomber gloves 6000GP (hands slot)\nAny grenades thrown have their range increased by 20ft and deal an additional 1d6 fire damage, fuse grenades explode instantly rather then taking a round"
+    }
+   ],
+   "price": 6000
+  },
+  {
+   "id": "gambit-kobold-stitching",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Kobold Stitching",
+   "label": "HOMEBREW",
+   "summary": "Body slot: use one pocket slot item as a free action once per round, even on another creature's turn.",
+   "source": "Gambit house rules R0088 (#new-items), verbatim",
+   "text": "Kobold Stitching “body” 12’000gp\nThe wearer can activate one pocket slot item as a free action once per round, this free action can be taken at any point even during another creature’s action.",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Kobold Stitching",
+     "text": "Kobold Stitching “body” 12’000gp\nThe wearer can activate one pocket slot item as a free action once per round, this free action can be taken at any point even during another creature’s action."
+    }
+   ],
+   "price": 12000
+  },
+  {
+   "id": "gambit-prototype-machine-gun",
+   "type": "item",
+   "requires": "gambit",
+   "n": "Prototype machine gun",
+   "label": "HOMEBREW",
+   "summary": "1d8 bludgeoning and piercing, 30 ft., x2, 30 rounds, misfire 4; automatic: one attack roll (at -2) against each creature in a line.",
+   "source": "Gambit house rules R0089 (#new-items), verbatim",
+   "text": "Prototype machine gun (???GP)\n30ft range, crit 20 x2\n1d8 B&P\n30 rounds. Misfire 4\nAutomatic: an automatic weapon attacks all creatures in a line, it makes a separate attack roll against each creature in the line. Each creature in the line can only be attacked with one bullet from each burst. Each attack roll takes a –2 penalty to account for recoil, and its attack damage cannot be modified by precision damage or damage-increasing feats such as Vital Strike. Effects that grant concealment, such as fog or smoke, or the blur, invisibility, or mirror image spells, do not foil an automatic weapon’s line attack. If any of the attack rolls threaten a critical hit, confirm the critical for that attack roll alone.",
+   "features": [
+    {
+     "lvl": 1,
+     "n": "Prototype machine gun",
+     "text": "Prototype machine gun (???GP)\n30ft range, crit 20 x2\n1d8 B&P\n30 rounds. Misfire 4\nAutomatic: an automatic weapon attacks all creatures in a line, it makes a separate attack roll against each creature in the line. Each creature in the line can only be attacked with one bullet from each burst. Each attack roll takes a –2 penalty to account for recoil, and its attack damage cannot be modified by precision damage or damage-increasing feats such as Vital Strike. Effects that grant concealment, such as fog or smoke, or the blur, invisibility, or mirror image spells, do not foil an automatic weapon’s line attack. If any of the attack rolls threaten a critical hit, confirm the critical for that attack roll alone."
+    }
+   ],
+   "attacks": {
+    "burst": {
+     "n": "Prototype machine gun (30-ft. line)",
+     "dice": "1d8 bludgeoning and piercing",
+     "single": true,
+     "dmgAbil": "none",
+     "abil": "Dex",
+     "hand": "two",
+     "mods": [
+      {
+       "src": "Automatic recoil",
+       "atk": "-2"
+      }
+     ],
+     "note": "automatic: a separate attack against each creature in the line; no precision damage or Vital Strike; misfire 4"
+    }
+   }
+  }
+ ]
+}

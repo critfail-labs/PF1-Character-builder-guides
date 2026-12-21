@@ -1,0 +1,99 @@
+HOMEBREW PACKS FOR THE MF1 CHARACTER BUILDER (v0.18 and later)
+===============================================================
+
+What this folder is
+-------------------
+Put homebrew "packs" here: one .json file per pack. On the builder's Homebrew tab, click
+"Choose homebrew folder" once and pick this folder. After that the builder reads every
+.json pack in it (subfolders too) each time it opens, and again when you come back to the
+builder's browser tab. A new file = new homebrew, no new builder needed.
+(Chrome or Edge. In other browsers use "Add a pack file..." on the Homebrew tab.)
+
+Theme files (the builder's colour themes) can go in this folder too, for example in a
+"themes" subfolder: they load by themselves the same way. See themes\HOW TO MAKE A THEME.txt.
+
+Chrome asks for your OK to read the folder again after a restart. The first click on the page
+shows that prompt; click "Allow".
+
+The three Gambit files here (homebrew items, soul kinds, new items) are copies of the packs already built
+into the builder. You don't need
+them for the builder to work. Edit a copy here and your edited version replaces the built-in one
+(same "id").
+
+The easy way: the pack maker (v0.19 and later)
+----------------------------------------------
+You don't have to write any of the text below by hand. At the bottom of the builder's Homebrew
+tab, open "Make your own homebrew": give the pack a name, pick a type (boon, feat, trait, item,
+soul kind...), fill in the name, summary, rules text and any numbers it changes, and press
+"Add to pack". Repeat for each entry. Then:
+  - "Try it now" puts the pack on the Homebrew tab straight away (in this browser).
+  - "Save pack file" writes the pack into this folder (the browser asks once if it may write
+    here), or downloads it if no folder is linked. Send that file to your players.
+  - "Edit a pack file..." opens a pack (yours or one of these) back in the form.
+The rest of this file explains the pack format, for anyone who wants to write packs by hand.
+
+The smallest pack
+-----------------
+{
+  "schema": "pf1-homebrew/1",
+  "id": "my-boons",
+  "pack": "My table's boons",
+  "entries": [
+    { "id": "boon-grit", "type": "boon", "n": "Boon of Grit",
+      "summary": "+1 on Fortitude saves.",
+      "text": "The full boon text, word for word.",
+      "effects": "fort +1" }
+  ]
+}
+
+Pack fields
+-----------
+  schema      always "pf1-homebrew/1"
+  id          a short unique name for the pack (a pack with the same id replaces another)
+  pack        the name shown on the Homebrew tab
+  requires    optional: "gambit" = only shown with the Gambit house rules on (Start tab)
+  character   optional: "Vessa" or ["Vessa", "Brannoc"] = only for these characters
+  limits      optional: { "boon": 2 } = warn when more than 2 boons from this pack are picked
+  types       optional: new kinds of entry, e.g.
+              { "curse": { "n": "Curses", "dest": "abilities", "one": false, "about": "text" } }
+  entries     the list of homebrew entries
+
+Entry fields
+------------
+  id          short unique name (letters, numbers, dashes). Keep it the same forever: saved
+              characters remember their picks by id.
+  type        where it goes (see below)
+  n           the name
+  summary     one or two lines shown on the Homebrew tab and the character sheet
+  text        the full text (shown with the "text" link)
+  character   optional: only for these characters (like the pack field)
+  requires    optional: like the pack field
+  effects     numbers it changes, separated by ";" -- examples:
+                 "fort +1"   "will +2"   "saves resistance +1"   "AC dodge +1"   "init +2"
+                 "speed +10"   "Str enhancement +2"   "skill:Stealth +2"   "skill:Bluff trait +1"
+  parts       optional list shown under the entry: [ { "n": "Ability", "text": "..." }, ... ]
+  readouts    optional lines worked out for the character: [ { "n": "High jump", "v": "+{lvl} ft." } ]
+              ({lvl} = character level, {cl} = caster level; + - * / work, e.g. {lvl * 2})
+  ask         optional question with a box the player fills in, e.g. "Which class ability?"
+  lvl         feats only: the character level the feat comes at (default 1)
+  pre         feats only: prerequisites, as text
+  cat         traits only: the trait category (default "Homebrew")
+
+Types and where they go
+-----------------------
+  soul-kind   pick one; character sheet (Special abilities)        [built-in Gambit pack]
+  boon        pick any; character sheet (Special abilities)
+  feat        Feats tab, as a granted feat (and it can be typed into any feat slot)
+  trait       Traits tab, as one of your traits (counts toward your trait allowance)
+  item        Gear & wealth tab (Homebrew items) and the Attacks table. Items use the bigger
+              item format of the built-in Gambit items: copy "Gambit - homebrew items.json"
+              as a starting point.
+  spell       character sheet (Special abilities)
+  ability     anything else; character sheet (Special abilities)
+  A type the builder doesn't know goes with "Other abilities" unless the pack declares it
+  under "types".
+
+Problems
+--------
+If a file has a mistake (missing comma, unknown effect, entry without a name), the Homebrew
+tab lists it under "Pack problems" with the file name. The rest of the pack still loads.

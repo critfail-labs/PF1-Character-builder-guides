@@ -1,0 +1,56 @@
+Critical Fail Labs - MF1 Roll20 Helper (v0.2)
+=============================================
+
+What it does
+Puts a character from the MathFinder Character Builder onto your Roll20 character sheet
+(the official sheet Roll20 offers for this game), and saves a backup of the old sheet first,
+every time. It also backs up any Roll20 character you can edit, whenever you like.
+It is a small add-on for Chrome or Edge. It sends nothing anywhere outside your
+browser, and only works on characters Roll20 already lets you edit.
+
+Backup files are named after the sheet, then "Archived", then the time (24-hour)
+and date, for example:   Vessa Archived 0635 21 DEC 2026.json
+
+Install it (one time, about a minute)
+1. Keep this "Roll20 Helper" folder somewhere it can stay (don't delete it later,
+   or the add-on stops working).
+2. In Chrome, type  chrome://extensions  in the address bar and press Enter.
+   (In Edge, type  edge://extensions  instead.)
+3. Turn on "Developer mode" (a switch at the top right; in Edge it's on the left).
+4. Click "Load unpacked" and pick this "Roll20 Helper" folder (the one with
+   manifest.json inside), then click Select Folder.
+5. On the helper's card in that list, click "Details" and turn on
+   "Allow access to file URLs". This lets the builder (a file on your computer)
+   talk to Roll20.
+6. Reload any open Roll20 tab and the builder page.
+Already had v0.1 loaded? Replace the files in its folder with these, click the
+round "reload" arrow on its card, then do steps 5 and 6.
+Chrome may show a note about developer-mode add-ons when it starts. That's normal
+for add-ons loaded this way; click the X to close it.
+
+Send a character to Roll20 (the easy way)
+1. Open your Roll20 game in one tab and wait for the map to show.
+2. In the builder (another tab), click the Roll20 button.
+3. Pick the Roll20 sheet to replace from the list.
+4. The first time only, pick where old sheets are saved. Easiest: click
+   'Use "Archived" inside <your characters folder>'. The builder remembers it.
+5. Click "Back up and replace". The old sheet is saved first, then replaced.
+6. In Roll20, open the character sheet. On its Configuration tab, click RECALC.
+"Back up only" saves the sheet without changing anything.
+
+From inside Roll20
+Click "MF1 Helper" at the bottom left (or the helper's icon in Chrome's toolbar).
+- "Back up" saves that character right now. The first time, it asks which folder
+  to use; after that it always goes there.
+- "Load builder file" loads a file made by the builder's Roll20 button (or a
+  backup, to undo). It backs up the old sheet first.
+
+Good to know
+- Loading replaces what's on that sheet. The picture, token and who controls
+  the character stay. With "Keep that sheet's macros, buffs and other extras"
+  ticked (the default), those stay too. To undo, load the backup file.
+- Don't see your character in the list? Your GM needs to let you edit it
+  (Edit character > "Can Be Edited & Controlled By").
+- Remove the old "VTT Enhancement Suite" add-on if you still have it.
+
+Found a problem? Tell the person who sent you this folder.

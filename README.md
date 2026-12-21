@@ -1,19 +1,43 @@
-# MathFinder Character Builder and guides (draft)
+# MathFinder Character Builder (unofficial)
 
-An unofficial, free fan project by Critical Fail Labs. Everything is in the **[OGL compliant](OGL%20compliant/)** folder.
+An offline character builder and a set of class, prestige, mythic and general guides for the 1st-edition fantasy roleplaying rules released under the Open Game License, made by Critical Fail Labs.
 
-**This is a draft.** It is shared to get feedback, and it will change.
+**Unofficial fan project.** It is not published, endorsed or specifically approved by Paizo Inc. It uses no Paizo trademarks or logos and does not claim compatibility with them.
 
-## How to use
-1. Click **Code → Download ZIP** and unzip it.
-2. Open the `OGL compliant` folder.
-3. Open `MathFinder 1e Character Builder v0.12 (44 classes).html` in Chrome or Edge. It works offline.
-4. The guides (PDFs) are in the Class, Prestige, Mythic and General Guides folders next to it. The builder links to them.
+## Download
 
-## License
-Game rules text is Open Game Content under the Open Game License 1.0a. See `OGL compliant/OGL.txt`, or the License button in the builder.
+**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/releases/latest/download/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest release).
 
-This is an unofficial fan project. It is not published, endorsed or specifically approved by Paizo Inc. Setting names have been swapped for stand-ins such as "Hidden Coin God".
+1. Unzip it. You get one folder, `MathFinder Character Builder`.
+2. Open `MathFinder Character Builder.html` in Chrome or Edge (Firefox and Safari work too, without the folder features). It works offline.
+3. Keep the folder together: the builder's guide links open the PDFs next to it.
 
-## Feedback
-Please open an issue on this page, or tell us where you found the problem.
+**Updating:** download the same link again, unzip, drag the new folder over your old one and choose Replace. Your saved characters live in your own characters folder, so they stay. If you use the Roll20 Helper, click the round reload arrow on its card in `chrome://extensions` afterwards.
+
+## What's in the folder
+
+- `MathFinder Character Builder.html`: the builder. Every number has a breakdown, the character sheet fills in as you build, and the Start tab has guide build paths, Quick build, Gestalt and Mythic switches, and Plain mode (no guide ratings or suggestions).
+- `Class Guides`, `Prestige Guides`, `Mythic Guides`, `General Guides`: the guides as PDFs, with the data the builder reads in each `Guide Data` folder.
+- `Roll20 Helper`: a small Chrome/Edge add-on (load unpacked in developer mode; steps in its READ ME FIRST) that sends a builder character to a Roll20 sheet, backing the old sheet up first. Also downloadable on its own as [`Roll20 Helper.zip`](Roll20%20Helper.zip).
+- `Homebrew`: example homebrew packs and colour themes, with HOW TO files for making your own. Link the folder on the builder's Homebrew tab and it reads every pack and theme in it each time it opens. The Homebrew tab also has a form that writes pack files for you.
+- `OGL.txt`: the Open Game License 1.0a, the Open Game Content declaration and the Section 15 copyright notices. The same text is in the builder (License button) and at the end of every guide PDF.
+
+**Virtual tabletops:** the builder's Export to VTT menu writes a Roll20 character (with the Roll20 Helper) or a Forge / Foundry VTT actor file for the 1st-edition system (import it on Foundry's Actors tab: right-click, Import Data).
+
+**Feedback:** click Frustration in the builder (or press F) whenever something annoys you, then Export my notes and send the file to whoever shared the builder with you, or open an issue here.
+
+## Open Game Content
+
+All game rules text and game data are Open Game Content under the Open Game License 1.0a. The builder's program code and page design, and the ratings, advice, build paths and layout of the guides, are not Open Game Content.
+
+Setting names (deities, places, peoples, organizations and characters) are Product Identity of their owner and are not used here: they have been replaced with stand-ins such as "Hidden Coin God" or "Hidden Name 12". Official FAQ answers are not reproduced; the builder links to Archives of Nethys instead.
+
+## Third-party material
+
+- The Elephant in the Room (Mathew and Michael Iantorno) feat-tax house rules are optional, off by default and labelled THIRD-PARTY.
+- Community ratings in some guides are short opinions credited to their fan-guide authors.
+- tiny-inflate 1.0.3 (MIT) unpacks the builder's packed data.
+
+## Source
+
+`source/` holds the builder source (its `README.md` explains building and testing, `CHANGELOG.md` what each version added) and the guide generator. `docs/` lists what was renamed or removed for the OGL edition.

@@ -1,0 +1,70 @@
+THEMES FOR THE MF1 CHARACTER BUILDER (v0.19 and later)
+======================================================
+
+The easy way: make it in the builder
+------------------------------------
+1. Open the theme menu at the top right and pick "More themes, make your own...".
+2. Click "Make a theme".
+3. Quick start: pick three colours (Page, Cards, Accent) and click "Fill in the rest".
+   The whole page changes as you go, so you see the result right away.
+4. Change any single colour you like under "Main colours" (more under the fold-outs).
+   A green line says the text is easy to read; a yellow box says which text is hard to read.
+5. Click "Save theme" (kept in this browser) or "Save and make a theme file" (also saves
+   a "<name> theme.json" file to your downloads, to keep or send to a friend).
+
+Every theme in the panel has "copy" (start a new theme from it) and "save file".
+Your own themes also have "edit" and "remove".
+
+Getting a theme from someone
+----------------------------
+Any of these works:
+  - drag the theme file onto the builder page;
+  - theme menu > "More themes, make your own..." > "Load theme file...";
+  - put the file in your homebrew folder (Homebrew tab > Choose homebrew folder). Theme files
+    there load by themselves every time the builder opens, on every browser that reads that
+    folder. Take the file out of the folder and the theme goes away.
+The theme switches on and stays in the theme menu under "Your themes".
+The character sheet always stays white paper, whatever the theme.
+
+What a theme file looks like
+----------------------------
+{
+  "schema": "pf1-theme/1",
+  "id": "blood-moon",
+  "name": "Blood Moon",
+  "by": "who made it (optional)",
+  "base": "night",
+  "colors": {
+    "page": "#160606",
+    "card": "#241012",
+    "text": "#f4e6e0",
+    "accent": "#c8202a"
+  }
+}
+
+  schema   always "pf1-theme/1"
+  id       short name, letters/numbers/dashes. A file with the same id replaces the older one.
+  name     shown in the theme menu
+  base     a built-in theme that fills every colour you leave out:
+           tavern, night, arcane, parchment, classic, forest, dungeon, infernal, frost
+  dark     optional, true or false: dark scroll bars and drop-down lists (default: the base's)
+  colors   the colours you want to change (any you leave out come from the base)
+
+Colour names
+------------
+Main:    page, card, text, muted, lines, accent, accentText, link, header, headerText,
+         tabs, tabsText, gold (open tab underline, top bar totals), button, buttonText,
+         headingFont
+Page:    pageImage (a CSS gradient or "none"), stars, starsSize
+Cards:   cardShade, soft, softLines, highlight, shadow
+Boxes:   input, inputLines, headerButton, headerButtonLines, buttonLines
+Messages: good, goodBox, bad, badBox, warn, warnBox, faq
+Ratings: rating5, rating4, rating3, rating2, rating1, starOff
+
+A colour can be "#rrggbb", "#rgb", "rgb(…)", a colour name like "darkred", or a CSS gradient
+such as "linear-gradient(180deg,#0c0303,#1e0a0b)". Pictures from files or the web (url(...))
+are not allowed, so a theme can never load anything; such values are left out and the builder
+says which.
+
+Tip: the quickest way to get a full file to edit by hand is "save file" next to a built-in
+theme in the panel: it writes out every colour of that theme.
