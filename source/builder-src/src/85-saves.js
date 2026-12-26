@@ -94,20 +94,19 @@ function showStartBar(c) {
     <div class="acts"><button class="btn pri" data-act="sbKeep">Keep going with this character <kbd>Enter</kbd></button>
     <button class="btn" data-act="sbBlank">Start a new character <kbd>N</kbd></button>
     <button class="btn" data-act="sbOpen">Open a saved character… <kbd>O</kbd></button></div></div>`;
-  el.hidden = false; setTimeout(() => el.querySelector('button')?.focus({ preventScroll: true }), 0);
+  popupShow(el); setTimeout(() => el.querySelector('button')?.focus({ preventScroll: true }), 0); // 69-popups.js
 }
-document.addEventListener('click', e => { if (e.target.id === 'startBar') hideStartBar(); });
 document.addEventListener('keydown', e => {
   const el = document.getElementById('startBar'); if (!el || el.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key.toLowerCase(); const act = k === 'n' ? 'sbBlank' : k === 'o' ? 'sbOpen' : null;
   if (act) { e.preventDefault(); e.stopImmediatePropagation(); el.querySelector(`[data-act="${act}"]`).click(); }
 }, true);
-function hideStartBar() { const el = document.getElementById('startBar'); if (el) el.hidden = true; }
+function hideStartBar() { popupClose('startBar'); }
 document.addEventListener('click', async e => {
   const t = e.target.closest('[data-act]'); if (!t || !/^(slot|sb)/.test(t.dataset.act)) return;
   e.preventDefault(); const a = t.dataset.act;
   if (a === 'sbKeep') hideStartBar();
-  else if (a === 'sbBlank') { hideStartBar(); confirmReplace(); C = blankFor(C.cls); tab = 'start'; render(); }
+  else if (a === 'sbBlank') { hideStartBar(); newCharacter(C.cls); render(); }
   else if (a === 'sbOpen') { hideStartBar(); openPanel(true); }
   else if (a === 'slotFolder') { if (await chooseFolder()) openPanel(); }
   else if (a === 'slotAllow') openPanel(true);
@@ -118,7 +117,6 @@ document.addEventListener('input', e => { if (e.target.id === 'slotq') filterRow
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 's' || e.key === 'S')) { e.preventDefault(); saveChar(); }
   else if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'o' || e.key === 'O')) { e.preventDefault(); openPanel(true); }
-  else if (e.key === 'Escape' && !document.getElementById('startBar')?.hidden) hideStartBar();
 });
 // A character file (or class guide JSON) dropped anywhere on the page opens it.
 addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });

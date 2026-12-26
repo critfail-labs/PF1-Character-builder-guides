@@ -6,7 +6,7 @@ An offline character builder and a set of class, prestige, mythic and general gu
 
 ## Download
 
-**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/raw/main/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest version).
+**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/raw/main/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest version). Now: **v0.48.1**, December 2026.
 
 1. Unzip it. You get one folder, `MathFinder Character Builder`.
 2. Open `MathFinder Character Builder.html` in Chrome or Edge (Firefox and Safari work too, without the folder features). It works offline.
@@ -16,11 +16,22 @@ An offline character builder and a set of class, prestige, mythic and general gu
 
 A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.1.pdf`, is in the folder (and at the top of this page).
 
+## New since v0.21
+
+- **Tested builds.** Pick a play style or a class on the Start tab and choose from builds that were tested at levels 5 to 20. 813 of them have a short guide of their own: why each pick, how it plays level by level, and the math.
+- **What you pick counts.** Archetypes, domains, bloodlines, class options, feats, traits and magic items now change the numbers on the sheet. So do companions, familiars, eidolons and wild shape.
+- **Roll20 live link.** Link a character to its Roll20 sheet: a change on one side shows on the other, and you can roll from the builder's sheet. Replace your old Roll20 Helper folder with the new one.
+- **At the table.** Conditions, buffs, rage and attack options change the numbers while they are on, uses per day are counted, and the sheet writes a summary and tactics.
+- **More to choose from.** Gear kits, race points for any standard race, technology level, optional rules, NPC classes, extra powers, and a switch for third-party material (Legendary Samurai, Street Magician).
+- Characters saved in an older version open in this one. Some numbers may change because more rules count now.
+
+The full list is in [`source/builder-src/CHANGELOG.md`](source/builder-src/CHANGELOG.md).
+
 ## What's in the folder
 
 - `MathFinder Character Builder.html`: the builder. Every number has a breakdown, the character sheet fills in as you build, and the Start tab has guide build paths, Quick build, Gestalt and Mythic switches, and Plain mode (no guide ratings or suggestions).
 - `Class Guides`, `Prestige Guides`, `Mythic Guides`, `General Guides`: the guides as PDFs, with the data the builder reads in each `Guide Data` folder.
-- `Roll20 Helper`: a small Chrome/Edge add-on (load unpacked in developer mode; steps in its READ ME FIRST) that sends a builder character to a Roll20 sheet, backing the old sheet up first. Also downloadable on its own as [`Roll20 Helper.zip`](Roll20%20Helper.zip).
+- `Roll20 Helper`: a small Chrome/Edge add-on (load unpacked in developer mode; steps in its READ ME FIRST) that links a builder character to a Roll20 sheet, live both ways, or sends one over, with a backup of the old sheet first. Also downloadable on its own as [`Roll20 Helper.zip`](Roll20%20Helper.zip).
 - `Homebrew`: example homebrew packs and colour themes, with HOW TO files for making your own. Link the folder on the builder's Homebrew tab and it reads every pack and theme in it each time it opens. The Homebrew tab also has a form that writes pack files for you.
 - `OGL.txt`: the Open Game License 1.0a, the Open Game Content declaration and the Section 15 copyright notices. The same text is in the builder (License button) and at the end of every guide PDF.
 
@@ -32,11 +43,12 @@ A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.1.p
 
 All game rules text and game data are Open Game Content under the Open Game License 1.0a. The builder's program code and page design, and the ratings, advice, build paths and layout of the guides, are not Open Game Content.
 
-Setting names (deities, places, peoples, organizations and characters) are Product Identity of their owner and are not used here: they have been replaced with stand-ins such as "Hidden Coin God" or "Hidden Name 12". Official FAQ answers are not reproduced; the builder links to Archives of Nethys instead.
+Setting names (deities, places, peoples, organizations and characters) are Product Identity of their owner and are not used here: they have been replaced with stand-ins such as "Hidden Coin God" or "Hidden Name 12"; in the builder most gods are listed by alignment, domains and favored weapon. Official FAQ answers are not reproduced; the builder links to Archives of Nethys instead.
 
 ## Third-party material
 
 - The Elephant in the Room (Mathew and Michael Iantorno) feat-tax house rules are optional, off by default and labelled THIRD-PARTY.
+- The Legendary Samurai (Legendary Samurai © 2018, Legendary Games) and the Street Magician (Rogue Glory, © 2013, Drop Dead Studios) are used under the Open Game License, off by default and labelled THIRD-PARTY. Their notices are in Section 15 of `OGL.txt`.
 - Community ratings in some guides are short opinions credited to their fan-guide authors.
 - tiny-inflate 1.0.3 (MIT) unpacks the builder's packed data.
 

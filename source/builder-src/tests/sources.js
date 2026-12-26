@@ -1,5 +1,5 @@
 // Source-label check (83-sources.js): every feat, class feature, choice, archetype, racial trait, trait, spell,
-// homebrew pick, mythic pick and gear row in the three exports (Roll20 Community sheet, Roll20 official sheet, Foundry)
+// homebrew pick, mythic pick and gear row in the three exports (Roll20 Community, Roll20 official sheet, Foundry)
 // starts with a readable "Source:" line, with no "undefined", "null" or "NaN" in it.
 // Usage: node sources.js "<page.html>" [--show]   (--show prints the labels of a few sample characters)
 const path = require('path');
@@ -53,6 +53,8 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
     const soul = hbVisible().find(e => e.type === 'soul-kind'); if (soul) hbToggle(soul.id, true); for (const it of HB.slice(0, 2)) hbState(it).on = true;
     C.bonusFeats.push({ n: 'Alertness', lvl: 3, why: 'Ring of the GM' }, { n: 'Endurance', lvl: 5, why: '', bought: true }); take('homebrew Fighter 6 (Gambit)');
     for (const cls of CLASSES) { C = blankFor(cls); C.level = 12; ensureLevels(); take(`${cls} 12`); }
+    // racial favored class bonuses that change a number (v0.35)
+    for (const cls of ['Barbarian', 'Bard', 'Brawler', 'Inquisitor', 'Ranger', 'Rogue', 'Cavalier', 'Vigilante', 'Gunslinger', 'Monk', 'Investigator', 'Druid']) { C = blankFor(cls); C.level = 12; C.gambit = true; ensureLevels(); const o = fcbOptions(cls).find(o => fcbEffect(o.text, 12)) || fcbOptions(cls)[0]; toggleFcb(o.key); take(`favored class bonus ${cls}: ${o.race}`); }
     return out;
   });
   let bad = 0, shownBuild = 0;

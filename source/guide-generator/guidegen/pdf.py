@@ -332,9 +332,9 @@ def rating_cell(r, big=True):
     return [Paragraph(str(r), RNUM), Paragraph(RLABEL[r].upper(), RLAB)]
 
 
-def entry_name(ctx, e, extra=''):
+def entry_name(ctx, e, extra='', st=None):
     h = e.hit or {}
-    nm = escape(e.name)
+    nm = escape(e.opts.get('show') or e.name)   # show=: a shorter label where the heading already says it (racial traits under their race)
     url = h.get('url')
     t = f'<a name="{e.anchor}"/><onDraw name="cg_rec" label="{e.anchor}"/><font face="SS-B">' + \
         (f'<a href="{escape(url)}" color="{LINK}">{nm}</a>' if url else nm) + '</font>'
@@ -349,7 +349,7 @@ def entry_name(ctx, e, extra=''):
     if bits: t += f'<br/><font size="6.8" color="{GREY_HEX}">{" · ".join(bits)}</font>'
     if e.opts.get('community'):
         t += f'<br/><font size="6.6" color="#8a8e98">{escape(e.opts["community"])}</font>'
-    return Paragraph(t, TC)
+    return Paragraph(t, st or TC)
 
 
 def entry_note(ctx, e, st=TC):
@@ -376,6 +376,22 @@ def rated_table(ctx, block, foot=None):
     tail = add_foot(data, st, foot)
     keep_ends(st, len(data), tail=tail)
     t = Table(data, colWidths=[0.62 * inch, 2.05 * inch, FW - 2.67 * inch], repeatRows=1, splitByRow=1)
+    t.setStyle(TableStyle(st))
+    return t
+
+
+def rated_table_compact(ctx, block, foot=None):
+    """A dense rated table (small type, narrow rating cell) for long lists such as every racial trait of a race."""
+    data = [[Paragraph('', TH), Paragraph('Option · source', TH), Paragraph('Why', TH)]]
+    st = base_style()
+    for i, e in enumerate(block.entries, start=1):
+        data.append([rating_cell(e.rating, big=False), entry_name(ctx, e, block.extra, TCS), entry_note(ctx, e, TCS)])
+        st += [('BACKGROUND', (0, i), (0, i), RC[e.rating]), ('VALIGN', (0, i), (0, i), 'MIDDLE')]
+        if i % 2 == 0: st.append(('BACKGROUND', (1, i), (-1, i), ROWALT))
+    st += [('TOPPADDING', (0, 0), (-1, -1), 1.6), ('BOTTOMPADDING', (0, 0), (-1, -1), 2)]
+    tail = add_foot(data, st, foot)
+    keep_ends(st, len(data), tail=tail)
+    t = Table(data, colWidths=[0.3 * inch, 2.05 * inch, FW - 2.35 * inch], repeatRows=1, splitByRow=1)
     t.setStyle(TableStyle(st))
     return t
 
@@ -906,7 +922,7 @@ def story(ctx):
                            foot=foot if b is foot_of else None)
                 st += (titled_table(escape(b.title), H3, t) if b.title else [t]) + [Spacer(1, 6)]
             elif isinstance(b, Rated):
-                t = rated_table(ctx, b, foot=foot if b is foot_of else None)
+                t = (rated_table_compact if b.columns == 'compact' else rated_table)(ctx, b, foot=foot if b is foot_of else None)
                 st += (titled_table(escape(b.title), H3, t) if b.title else [t]) + [Spacer(1, 7)]
             elif isinstance(b, SpellLevel):
                 if b.level > 0 or True: st += [CondPageBreak(1.4 * inch)]

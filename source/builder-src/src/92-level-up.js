@@ -8,40 +8,57 @@ const LU = { open: false, lvl: 0 };
 // Character wealth by level (Core Rulebook table 12-4; 1st level: an average starting purse). Quick build sets it; level up
 // moves it along only when the budget still equals the table value for the old level (a typed-in budget stays).
 const WBL = [0, 150, 1000, 3000, 6000, 10500, 16000, 23500, 33000, 46000, 62000, 82000, 108000, 140000, 185000, 240000, 315000, 410000, 530000, 685000, 880000];
+/** The gold a new character of this class starts with: the class's average starting wealth at 1st level (from its text), then wealth by level. */
+function usualWealth(cls, lv) {
+  const m = lv > 1 ? null : /Starting Wealth[^\n]*?average ([\d,]+)/i.exec((D.classes[cls] || {}).text || '');
+  return m ? +m[1].replace(/,/g, '') : Math.floor(WBL[Math.max(1, lv)] / (lv > 1 && optOn('abp') ? 2 : 1)); // automatic bonus progression halves it (38-optional-rules.js)
+}
+/** Whose starting money a 1st-level character has: the class of its first level (a wizard who began as a fighter starts with a fighter's purse). */
+const purseClass = (cls, lv) => lv === 1 && C && C.classLevels && C.classLevels[0] || cls;
+/** Does the budget still say the usual gold for this level (or 150 gp, what every 1st-level character got before v0.28)? */
+const wealthIsUsual = (cls, lv) => [usualWealth(cls, lv), usualWealth(purseClass(cls, lv), lv), WBL[lv]].includes(+C.wealth);
 
 function levelUp() {
   if (C.level >= 20) { showRule('<h3>Level 20</h3><p>This character is already 20th level, the highest the builder goes.</p>'); return; }
   confirmReplace();
-  const prev = C.classLevels[C.level - 1] || C.cls; if (+C.wealth === WBL[C.level]) C.wealth = WBL[C.level + 1]; C.level += 1;
+  const prev = C.classLevels[C.level - 1] || C.cls; if (wealthIsUsual(C.cls, C.level)) C.wealth = usualWealth(C.cls, C.level + 1); C.level += 1; if (heroOn()) heroSet(heroHeld() + heroGain()); // 57-hero-points.js
   if (!C.classLevels[C.level - 1]) C.classLevels[C.level - 1] = prev;
   if (!C.fcb[C.level]) C.fcb[C.level] = 'hp';
-  ensureLevels(); LU.open = true; LU.lvl = C.level; render();
+  ensureLevels(); LU.open = LU.fresh = true; LU.lvl = C.level; render();
 }
 function luHtml(R) {
-  const L = LU.lvl; if (L !== C.level) return `<h3>Level up</h3><p>The character is now level ${C.level}. <button class="btn pri" data-lu="again">Level up to ${Math.min(20, C.level + 1)}</button></p>`;
-  const cls = C.classLevels[L - 1]; const n = levelsIn(cls, L); const row = progRow(cls, n) || [];
-  const held = [...new Set(C.classLevels.slice(0, L - 1))]; const others = CLASSES.filter(c => !held.includes(c));
+  const L = LU.lvl;
+  const sides = SIDES().map(s => { const [cls, n] = classLevelAt(L, s); return { s, cls, n, row: progRow(cls, n) || [] }; }), gst = sides.length > 1; // two with gestalt
+  const classPick = s => { const held = [...new Set(Array.from({ length: L - 1 }, (_, i) => clsAt(i + 1, s)))], rest = Object.keys(D.classes).filter(c => !held.includes(c)), pre = c => CLS(c).kind === 'prestige';
+    return sel(`${s ? 'classLevels2' : 'classLevels'}.${L - 1}`, [...held, ...rest.filter(c => !pre(c)), ...rest.filter(pre)].map(c => [c, c + (pre(c) ? ' (prestige)' : held.includes(c) ? '' : ' (new class)') + techClassName(c)])); };
   const go = (t, label, extra = '') => `<button class="btn small" data-lu="go" data-t="${t}" ${extra}>${label}</button>`;
   const line = (done, title, body) => `<div class="lu-line ${done ? 'done' : ''}"><span class="lu-mark">${done ? '✓' : '•'}</span><div><b>${title}</b> ${body}</div></div>`;
   let h = `<div id="luPanel"><h3>Level ${L}: what's new</h3><p class="small mut">Only the things this level brings. Each line jumps to where you fill it in. Undo replace (top bar) takes the level back off.</p>`;
-  h += line(true, 'Class', `${sel(`classLevels.${L - 1}`, [...held, ...others].map(c => [c, c + (held.includes(c) ? '' : ' (new class)')]))} → ${esc(cls)} ${n}`);
-  const hd = CLS(cls).hd;
-  h += line(true, 'Hit points', `d${hd} (average ${Math.floor(hd / 2) + 1})${cls === favored() ? ' · favored class bonus ' + sel(`fcb.${L}`, [['hp', '+1 hp'], ['skill', '+1 skill rank'], ['other', 'Other (racial option)']]) : ''}`);
+  for (const x of sides) h += line(true, gst ? (x.s ? 'Gestalt class' : 'Class') : 'Class', `${classPick(x.s)} → ${esc(x.cls)} ${x.n}${CLS(x.cls).kind === 'prestige' && x.n === 1 ? prestigeCheck(x.cls, L - 1) : ''}`);
+  const hd = hdAt(L);
+  h += line(true, 'Hit points', `d${hd} (average ${Math.floor(hd / 2) + 1})${sides.some(x => isFavored(x.cls)) ? ' · favored class bonus ' + fcbSelect(L) : ''}`);
   if (L % 4 === 0) h += line(true, 'Ability increase', `+1 to ${sel(`increases.${L}`, ABIL)}`);
   const slots = featSlots().filter(s => s.lvl === L && !s.fixed);
   for (const s of slots) { const v = C.feats[s.key]; h += line(!!v, 'Feat', `<span class="small mut">${esc(s.why)}</span> ${v ? esc(v) + ' ' : ''}<button class="btn small ${v ? '' : 'pri'}" data-lu="feat" data-k="${esc(s.key)}">${v ? 'Change' : 'Pick a feat'}</button>`); }
   for (const s of featSlots().filter(s => s.lvl === L && s.fixed)) h += line(true, 'Feat granted', `${esc(s.fixed)} <span class="small mut">${esc(s.why)}</span>`);
-  for (const [c, k] of heldClasses(L)) if (c === cls) for (const s of choiceSlots(c, k).filter(x => x.k === k)) { const v = choiceVal(s); h += line(!!v, esc(s.sp.label.replace(/\s*\(.*\)$/, '')), `${v ? esc(v) + ' ' : ''}${go('class', v ? 'Change' : 'Choose', 'data-f="' + esc(`[data-p="${s.path}"]`) + '"')}`); }
-  const left = R.ranksAvail.total - R.ranksUsed;
-  h += line(left === 0, 'Skill ranks', `${CLS(cls).skp} + Int this level · ${left > 0 ? left + ' left to spend' : left < 0 ? -left + ' too many' : 'all spent'} ${left ? go('skills', 'Spend') : ''}`);
+  for (const [c, k] of pickClasses(L)) if (c === VMC || sides.some(x => x.cls === c)) for (const row of nestSlots(choiceSlots(c, k)).filter(x => x.s.k === k)) { const s = row.s, v = choiceVal(s); h += line(!!v, subLabel(row, esc(pickLabel(s.sp)), true), `${v ? esc(v) + ' ' : ''}${go('class', v ? 'Change' : 'Choose', 'data-f="' + esc(`[data-p="${s.path}"]`) + '"')}`); }
+  const left = ranksLeftText(R);
+  h += line(!left, 'Skill ranks', `${skpAt(L)} + Int${bgOn() ? ' and 2 background' : ''} this level · ${left || 'all spent'} ${left ? go('skills', 'Spend') : ''}`);
   const sp = openSpellLevels(R); if (casterInfo()) h += line(!sp.length, 'Spells', `${sp.length ? sp.map(o => `${o.cls}${nth(o.s)} ${o.have}/${o.of}`).join(', ') + ' ' + go('spells', 'Choose') : 'all chosen'}`);
-  const feats = String(row[5] || '').split(/,\s*/).filter(x => x && !/^—$/.test(x));
-  if (feats.length) h += line(true, 'New class features', esc(feats.join(', ')));
-  const todo = slots.some(s => !C.feats[s.key]) || left !== 0 || sp.length;
+  for (const x of sides) { // what an archetype takes away is left out, what it gives is in
+    const own = String(x.row[5] || '').split(/,\s*/).filter(f => f && !/^—$/.test(f) && !replacedBy(f)), arch = archFeatures().filter(f => f.cls === x.cls && f.n0 === x.n).map(f => `${f.n} (${f.arch})`);
+    if (own.length + arch.length) h += line(true, `New ${gst ? lc(x.cls) : 'class'} features`, esc([...own, ...arch].join(', '))); }
+  const todo = slots.some(s => !C.feats[s.key]) || left || sp.length;
   h += `<div class="row" style="margin-top:8px"><button class="btn ${todo ? '' : 'pri'}" data-lu="save">Save</button><button class="btn" data-act="r20">Send to Roll20</button>${L < 20 ? `<button class="btn" data-lu="again">Level up again</button>` : ''}<button class="btn" data-lu="close">Close</button></div></div>`;
   return h;
 }
-function luShow(R) { if (!LU.open) return; const r = document.getElementById('rule'); const keep = r.querySelector('#luPanel') || !r.classList.contains('on'); if (!keep && LU.shown) { LU.open = false; return; } showRule(luHtml(R)); LU.shown = true; }
+/** Shows the panel after Level up and keeps it current while it stays on screen. Closed, replaced by a rule or left
+    behind by an undo, it stays gone until the next Level up. */
+function luShow(R) {
+  if (!LU.open) return; const r = document.getElementById('rule'), shown = r.classList.contains('on') && r.querySelector('#luPanel');
+  if (!LU.fresh && (!shown || C.level !== LU.lvl)) { LU.open = false; if (shown) r.classList.remove('on'); return; }
+  LU.fresh = false; showRule(luHtml(R));
+}
 AFTER_RENDER.push(luShow);
 
 document.addEventListener('click', e => {

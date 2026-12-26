@@ -15,6 +15,7 @@ Rated rows are written one per line:
            community=...    a community guide's rating, shown in grey
            for=...          who it is for
            ref=no           a guide-only entry with no reference record (roles, tactics)
+           show=Label       the label printed in the rated table when it differs from the (unique) entry name
            any other key is kept in the .json as is
 
 Lines starting with # are comments. Inline text markup: **bold**, *italic*, [[Name]] links to the
@@ -152,7 +153,7 @@ class Rated(Block):
     kind: str
     entries: list
     title: str = ''
-    columns: str = 'std'         # std | compact (two-column dense list)
+    columns: str = 'std'         # std | compact (dense table in small type, for long lists)
     extra: str = ''              # name of an opts key shown under the name (e.g. 'replaces')
 
 
@@ -288,6 +289,7 @@ class Guide:
     compact: bool = False        # True: a short guide (prestige classes): no cover or Contents page, a title block on page 1, slim chapter banners
     noun: str = 'tome'           # what the document calls itself in shared text ('guide' for the general guides)
     has_samples: bool = True     # False: the tome has no Sample Builds chapter, so shared text leaves out its sample-build lines
+    third_party: dict = field(default_factory=dict)   # the credits of a class from another publisher (guidegen/thirdparty.py): book, publisher, url, section15
     chapters: list = field(default_factory=list)
     ask: list = field(default_factory=list)
     faqs: list = field(default_factory=list)          # [(title, text, entries)]

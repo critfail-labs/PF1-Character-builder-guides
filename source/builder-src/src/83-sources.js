@@ -34,37 +34,42 @@ function featSlotSource(s) {
 /** "Level 7 · Cavalier level 6: bonus feat" for a chosen feat ({ lvl, slot }, chosenFeats in 30-calc.js). */
 const featSource = f => `Level ${f.lvl} · ${featSlotSource(f.slot)}`;
 
-/** Feats as every exporter writes them: chosen feats, then mythic feats ({ n, lvl, src, mythic }). */
+/** Feats as every exporter writes them: chosen feats by the level they came at, then mythic feats ({ n, lvl, src, mythic }). */
 function exportFeats() {
-  const out = chosenFeats().map(f => ({ n: f.n, lvl: f.lvl, src: featSource(f), mythic: false })), have = new Set(out.map(f => lc(f.n)));
+  const out = chosenFeats().map(f => ({ n: f.n, lvl: f.lvl, src: featSource(f), mythic: false })).sort((a, b) => a.lvl - b.lvl), have = new Set(out.map(f => lc(f.n)));
   const t = mythicTier(); // 99-mythic.js
   if (t) for (const [k, n] of Object.entries(C.mythic.feats || {})) if (n && +k <= t && !have.has(lc(n))) { have.add(lc(n)); out.push({ n, lvl: C.level, src: mythicSource('Mythic feat', k, C.mythic.path), mythic: true }); }
   return out;
 }
 /** A feat's rules text with its Source line on top (mythic feats read the mythic feat list). */
-const featExportText = f => srcLine(f.src, f.mythic ? r20Text((mythFeatRec(f.n) || {}).text) || r20FeatText(f.n) : r20FeatText(f.n));
+const featExportText = (f, uses) => srcLine(f.src, (uses ? usesLine(uses) + '\n' : '') + (f.mythic ? r20Text((mythFeatRec(f.n) || {}).text) || r20FeatText(f.n) : r20FeatText(f.n))); // uses: 85-vtt-extras.js
 
 /** Class feature from the class table: "Level 3 · Cavalier level 3 class feature (improves at Cavalier level 9)". */
 function classFeatureSource(f) {
+  if (f.cls === VMC) return `Level ${f.l} · ${vmcClass()} feature from variant multiclassing (optional rule, ASK YOUR GM)`; // 66-variant-multiclass.js
+  if (f.cls === SOUL_CLASS) return borrowedSource(); // 57-soul-orthodoxy.js
+  if (f.cls === OBEY) return `${obeyClass() ? obeyClass().cls : obeyFeat()}: ${/^Obedience to/.test(f.n) ? 'daily obedience' : `divine boon ${f.n0} of your god`}`; // 66-obedience.js
   const at = charLevelOf(f.cls, f.n0) || f.l || f.n0;
-  return `Level ${at} · ${f.cls} level ${f.n0} class feature${f.last !== f.n0 ? ` (improves up to ${f.cls} level ${f.last})` : ''}${gestaltNote(f.cls)}`;
+  return `Level ${at} · ${f.cls} level ${f.n0} ${f.arch ? f.arch + ' archetype' : 'class'} feature${f.last !== f.n0 ? ` (improves up to ${f.cls} level ${f.last})` : ''}${gestaltNote(f.cls)}`;
 }
 /** Class choice (order, domain, talent...): "Level 2 · Rogue level 2 choice: Rogue talent". */
-const choiceSource = p => `Level ${charLevelOf(p.cls, p.k) || p.k} · ${p.cls} level ${p.k} choice: ${p.label}${gestaltNote(p.cls)}`;
+const choiceSource = p => p.cls === VMC ? `Level ${p.k} · ${vmcClass()} choice from variant multiclassing (optional rule, ASK YOUR GM): ${p.label}`
+  : `${p.k ? `Level ${charLevelOf(p.cls, p.k) || p.k} · ${p.cls} level ${p.k}` : p.cls} choice: ${p.label}${gestaltNote(p.cls)}`;
 const archetypeSource = cls => `Level 1 · ${cls} archetype (changes the class features it replaces)${gestaltNote(cls)}`;
 const raceTraitSource = kind => `Level 1 · ${kind} (${raceNameOf()})`;
 function traitSource(t) {
   const r = TRAIT.get(lc(t.n)) || {}, raw = S(r.cat || t.cat), cat = ((/\(([^)]+)\)/.exec(raw) || [, raw])[1]).replace(/\s*traits?$/i, '');
   return /drawback/i.test(cat) ? `Level 1 · Drawback (${C.gambit ? 'Gambit HOUSE RULE R0008' : 'optional rule, ASK YOUR GM'})` : `Level 1 · ${cat ? cat + ' trait' : 'Character trait'} (character trait)`;
 }
-const homebrewSource = r => `HOMEBREW pack: ${S((r.e.pack || {}).pack || (r.e.pack || {}).name || 'homebrew')} (${r.type})`;
+const homebrewSource = r => r.e.type === 'power' ? POWER_SOURCE : `HOMEBREW pack: ${S((r.e.pack || {}).pack || (r.e.pack || {}).name || 'homebrew')} (${r.type})`;
 
 /** Spell: "Cleric spell level 2 (caster level 5)", plus domain or bloodline when the spell is one of those. */
 function spellSource(K, name, lvl) {
-  const cls = K.ci.cls, base = lc(S(name).replace(/\s*\(.*\)$/, ''));
+  const cls = K.ci.cls, plain = n => lc(spellParts(n).base), base = plain(name);
   let why = '';
-  if (K.bonusKnown && lc(S(K.bonusKnown[lvl])) === base) why = ', bloodline spell';
-  else if (K.domainSlots) for (const d of activeDomains()) if (d && lc(S(domainSpellsOf(d)[lvl])) === base) { why = `, ${d.n.replace(/ Domain$/, '')} domain spell`; break; }
+  if (K.bonusKnown && plain(K.bonusKnown[lvl]) === base) why = `, ${lc(bonusSpellLabel(cls))} spell`;
+  else if (((K.archKnown || {})[lvl] || []).some(n => plain(n) === base)) why = ', known for free';
+  else for (const [d, sp] of slotSpells(K)) if (plain(sp[lvl]) === base) { why = `, ${d.n.replace(/ (Domain|Spirit)$/, '')} ${K.slotLabel === 'spirit magic' ? 'spirit' : 'domain'} spell`; break; }
   return `${cls} spell level ${lvl}${why} (caster level ${K.cl})${gestaltNote(cls)}`;
 }
 const mythicSource = (what, tier, path) => `Mythic tier ${tier || 1} · ${what} (${S(path) || 'mythic path'})`;

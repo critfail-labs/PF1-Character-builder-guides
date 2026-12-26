@@ -3,6 +3,8 @@
    text when the trait is taken); skill is the skill picked for a "choose one skill" trait.
    What a trait does to skills comes from build_data.py (D.traits records): cs = class skills it grants, pick = skills
    to choose one from ([] = any), pickCs = the picked skill becomes a class skill, pickBonus = trait bonus on it,
+   pickN = how many skills are chosen (kept in skill, skill2, skill3),
+   opt (a chosen trait's own field) is the benefit picked where the trait offers several (73-trait-options.js).
    swap = { to, skill }: the skill (or the picked one when skill is null) uses another ability ("Int|Wis" = the better).
    The calc reads traitClassSkills(), traitAutoEffects() and traitAbilSwap(); the rules checks are in traitAllowance()
    and traitIssues(). Gambit house rule R0008: 2 traits, a third with a drawback (no GM call needed). */
@@ -23,15 +25,19 @@ function traitBody(text) {
 const raceNameNow = () => C.race.mode === 'custom' ? '' : (C.race.std || '');
 const skillMatches = (want, n) => !!want && (want === n || (skillBase(n) === want && !/\(/.test(want)));
 
+const PICK_FIELDS = ['skill', 'skill2', 'skill3'];
+/** The skills picked for a chosen trait. */
+const traitPicked = (t, tr) => PICK_FIELDS.slice(0, tr.pickN || 1).map(f => t[f]).filter(Boolean);
+
 /* ---- what traits do to the numbers ---- */
 function traitClassSkills() {
   const s = new Set();
-  for (const t of C.traits) { const tr = traitRec(t); if (!tr) continue; for (const k of tr.cs || []) s.add(k); if (tr.pickCs && t.skill) s.add(t.skill); }
+  for (const t of C.traits) { const tr = traitAsChosen(t); if (!tr) continue; for (const k of tr.cs || []) s.add(k); if (tr.pickCs) for (const k of traitPicked(t, tr)) s.add(k); }
   return s;
 }
 function traitAutoEffects() {
   const out = [];
-  for (const t of C.traits) { const tr = traitRec(t); if (tr && tr.pickBonus && t.skill) out.push({ t: 'skill:' + t.skill, type: 'trait', v: tr.pickBonus, src: `Trait: ${tr.n} (${t.skill})` }); }
+  for (const t of C.traits) { const tr = traitAsChosen(t); if (tr && tr.pickBonus) for (const k of new Set(traitPicked(t, tr))) out.push({ t: 'skill:' + k, type: 'trait', v: tr.pickBonus, src: `Trait: ${tr.n} (${k})` }); }
   return out;
 }
 // The ability a trait makes skill n use: { a, src } or null. With "Int|Wis" the better modifier wins.
@@ -56,17 +62,18 @@ function traitAllowance() {
 }
 // Problems with one chosen trait (index i): [{ lvl: 'bad'|'warn'|'mut', msg }]
 function traitIssues(i) {
-  const t = C.traits[i], tr = traitRec(t), out = []; if (!tr) return [{ lvl: 'warn', msg: 'Not in the reference files: put what it does in the effect box.' }];
+  const t = C.traits[i], tr = traitAsChosen(t), out = []; if (!tr) return [{ lvl: 'warn', msg: 'Not in the reference files: put what it does in the effect box.' }];
   if (!isDrawback(tr)) {
     const first = C.traits.findIndex(x => { const r = traitRec(x); return r && !isDrawback(r) && r.cat === tr.cat; });
     if (first !== i) out.push({ lvl: 'bad', msg: `Second ${tr.cat} trait: you can take only one trait from each category.` });
   } else if (C.traits.findIndex(x => isDrawback(traitRec(x))) !== i) out.push({ lvl: 'warn', msg: 'Only one drawback gives an extra trait.' });
   if (C.traits.findIndex(x => lc(x.n) === lc(t.n)) !== i) out.push({ lvl: 'bad', msg: 'Taken twice.' });
   if (tr.cat === 'Race' && tr.req) { const r = raceNameNow(); out.push(r && !lc(tr.req).includes(lc(r)) ? { lvl: 'bad', msg: `For ${tr.req} characters (you are ${r}).` } : { lvl: 'mut', msg: `For ${tr.req} characters.` }); }
-  if (tr.cat === 'Religion' && tr.req) out.push(C.deity && !lc(tr.req).includes(lc(C.deity)) ? { lvl: 'warn', msg: `You must worship ${tr.req} (your deity is ${C.deity}).` } : { lvl: 'mut', msg: `You must worship ${tr.req}.` });
+  if (tr.cat === 'Religion' && tr.req) out.push(C.deity && !worshipsOneOf(tr.req) ? { lvl: 'warn', msg: `You must worship ${tr.req} (your deity: ${C.deity}).` } : { lvl: 'mut', msg: `You must worship ${tr.req}.` });
   if (tr.cat === 'Region' && tr.req) out.push({ lvl: 'mut', msg: `You must come from ${tr.req}.` });
   if (tr.cat === 'Campaign') out.push({ lvl: 'warn', msg: 'Campaign trait: only if your GM runs that adventure (ASK YOUR GM).' });
-  if (tr.pick && !t.skill) out.push({ lvl: 'warn', msg: 'Choose the skill below.' });
+  if (traitOptions(traitRec(t)) && !chosenOption(traitRec(t), t.opt)) out.push({ lvl: 'warn', msg: 'Choose its benefit.' });
+  if (tr.pick && traitPicked(t, tr).length < (tr.pickN || 1)) out.push({ lvl: 'warn', msg: tr.pickN ? 'Choose the skills below.' : 'Choose the skill below.' });
   return out;
 }
 // For the step list and the tab: counts and problems
@@ -79,8 +86,9 @@ function traitSummary() {
 /* ---- taking a trait ---- */
 function takeTrait(n) {
   const tr = TRAIT.get(lc(n)); if (!tr || C.traits.some(t => lc(t.n) === lc(tr.n))) return;
-  const t = { n: tr.n, effect: deriveEffect(traitBody(tr.text)) };
-  if (tr.pick && tr.pick.length === 1 && !/^(Craft|Perform|Profession)$/.test(tr.pick[0])) t.skill = tr.pick[0];
+  const t = { n: tr.n, effect: traitFx(tr, '') };
+  if (traitOptions(tr)) t.opt = '';
+  else if (tr.pick && tr.pick.length === 1 && !/^(Craft|Perform|Profession|Knowledge)$/.test(tr.pick[0])) t.skill = tr.pick[0];
   C.traits.push(t);
 }
 // What a trait does to skills, in words (browser rows and chosen list)
@@ -97,7 +105,7 @@ function traitSkillNote(tr, picked) {
 function tbList() {
   const words = lc(TB.q).split(/\s+/).filter(Boolean); const f = TRAIT_FILTERS.find(x => x[0] === TB.cat) || TRAIT_FILTERS[0];
   const inCat = f[2] || (c => c === f[0]);
-  let list = D.traits.filter(t => inCat(t.cat) && !(C.hide35 && (t.tags || []).includes('3.5e')));
+  let list = D.traits.filter(t => inCat(t.cat) && techFits(t) && !(C.hide35 && (t.tags || []).includes('3.5e')));
   if (words.length) list = list.filter(t => { const r = rating('trait', t.n); const hay = lc(t.n + ' ' + t.cat + ' ' + (t.req || '') + ' ' + ((r && r.note) || '') + ' ' + traitBody(t.text)); return words.every(w => hay.includes(w)); });
   const info = new Map(list.map(t => [t, rankInfo('trait', t.n)]));
   return list.sort((a, b) => info.get(a).score - info.get(b).score || a.n.localeCompare(b.n)).map(t => ({ t, x: info.get(t) }));
@@ -141,24 +149,26 @@ function traitRulesCard(S) {
   <p class="small">Allowed: <b>${S.of}</b> (${S.al.parts.map(p => `${esc(p.src)} ${sgn(p.v)}`).join(', ')}). Chosen: <b class="${S.over ? 'bad' : S.n === S.of ? 'ok' : 'warn'}">${S.n}</b>${C.traits.length > S.n ? ` + ${C.traits.length - S.n} drawback` : ''}.</p></div>`;
 }
 /* The skill a "choose one skill" trait applies to (Wisdom in the Flesh: Stealth...): a drop-down of the trait's skills.
-   A generic Craft / Perform / Profession in the list offers the ones the character has (add more on the Skills tab);
-   a trait that names no list offers every skill. */
+   A generic Craft / Perform / Profession in the list offers its usual kinds and the ones the character has (other kinds:
+   Skills tab); a trait that names no list offers every skill. now: what is chosen, always offered. */
+function skillPickOptions(list, now = []) {
+  const have = [...allSkillNames(), ...Object.values(SKILL_KINDS).flat()];
+  return [...new Set([...(list && list.length ? list.flatMap(s => /^(Craft|Perform|Profession|Knowledge)$/.test(s) ? have.filter(n => skillBase(n) === s) : [s]) : have), ...now.filter(Boolean)])].sort();
+}
 function traitPickSelect(t, tr, i) {
-  const have = allSkillNames();
-  const opts = tr.pick.length ? [...new Set(tr.pick.flatMap(s => /^(Craft|Perform|Profession)$/.test(s) ? have.filter(n => skillBase(n) === s).concat(have.some(n => skillBase(n) === s) ? [] : [s]) : [s]))] : have;
-  return sel(`traits.${i}.skill`, [['', 'choose a skill…'], ...opts.sort()], `style="max-width:220px" class="${t.skill ? '' : 'warn'}"`);
+  return PICK_FIELDS.slice(0, tr.pickN || 1).map(f => sel(`traits.${i}.${f}`, [['', 'choose a skill…'], ...skillPickOptions(tr.pick, [t[f]]).filter(k => k === t[f] || !traitPicked(t, tr).includes(k))], `style="max-width:220px" class="${t[f] ? '' : 'warn'}"`)).join(' ');
 }
 function chosenTraitsCard() {
   const rows = C.traits.map((t, i) => {
-    const tr = traitRec(t); const iss = traitIssues(i);
-    const pick = tr && tr.pick ? `<div class="small">Skill: ${traitPickSelect(t, tr, i)}</div>` : '';
-    const sk = tr ? traitSkillNote(tr, t.skill || '') : '';
-    return `<tr><td>${sq(rating('trait', t.n))}${tr ? ruleLink('trait', tr.n) : esc(t.n)} ${tagPills(tr)}<div class="small mut">${esc(tr ? tr.cat : 'custom')}</div></td>
-      <td class="small">${tr ? esc(briefText(traitBody(tr.text), 600)) : ''}${sk ? `<div><b>Builder applies:</b> ${esc(sk)}</div>` : ''}${pick}${iss.map(x => `<div class="${x.lvl}">${x.lvl === 'bad' ? '✗ ' : x.lvl === 'warn' ? '? ' : ''}${esc(x.msg)}</div>`).join('')}</td>
+    const tr = traitAsChosen(t); const iss = traitIssues(i);
+    const pick = tr && tr.pick ? `<div class="small">${tr.pickN ? 'Skills' : 'Skill'}: ${traitPickSelect(t, tr, i)}</div>` : '';
+    const sk = tr ? traitSkillNote(tr, traitPicked(t, tr).join(' and ')) : '';
+    return `<tr><td>${sq(rating('trait', t.n))}${tr ? abilityFold(tr.n, traitBody(tr.text), ` <span class="small mut">${esc(tr.cat)}</span> ${tagPills(tr)}`, tr) : `<b>${esc(t.n)}</b> <span class="small mut">custom</span>`}</td>
+      <td class="small">${sk ? `<div><b>Builder applies:</b> ${esc(sk)}</div>` : ''}${traitOptionSelect(t, i)}${pick}${iss.map(x => `<div class="${x.lvl}">${x.lvl === 'bad' ? '✗ ' : x.lvl === 'warn' ? '? ' : ''}${esc(x.msg)}</div>`).join('')}</td>
       <td>${inp(`traits.${i}.effect`, 'text', 'style="width:190px" placeholder="e.g. init trait +2"')}</td><td><button class="btn x" data-del="traits" data-i="${i}" title="Remove this trait">×</button></td></tr>`;
   }).join('');
-  return `<div class="card"><h2>Your traits</h2>${rows ? `<table><tr><th>Trait</th><th>What it does</th><th>Effect used in numbers</th><th></th></tr>${rows}</table>` : '<p class="mut small">No traits yet: take them from the list below.</p>'}
-   <p class="hint">The effect box is filled from the rules text when the bonus is plain (e.g. "init trait +2", "skill:Stealth trait +1"); change it for anything situational. Class skills, the picked skill's bonus and ability swaps are applied for you.</p>
+  return `<div class="card"><h2>Your traits</h2>${rows ? `<table><tr><th>Trait</th><th>Applied for you</th><th>Effect used in numbers</th><th></th></tr>${rows}</table>` : '<p class="mut small">No traits yet: take them from the list below.</p>'}
+   <p class="hint">The effect box is filled from the rules text when the bonus is plain (e.g. "init trait +2", "skill:Stealth trait +1"); one that counts only sometimes ends in its condition ("saves trait +2 vs poison") and is listed under the saves on the sheet. Change it as you like. Class skills, the picked skill's bonus and ability swaps are applied for you.</p>
    </div>`;
 }
 VIEWS.traits = () => { const S = traitSummary(); return traitRulesCard(S) + chosenTraitsCard() + traitBrowser(); };

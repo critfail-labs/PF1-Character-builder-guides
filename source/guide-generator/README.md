@@ -64,6 +64,10 @@ It writes `<file_stem> v<version>.pdf`, the matching `.json`, and `build-report.
   feats use class level as BAB and fighter level (warpriest); mark those picks `(B)` in the level table.
   `feat_ability_floor={'Int': 13}` when a class meets an ability prerequisite of combat feats anyway (brawler's cunning).
 - `chapter.rated(..., sort=True)` orders rows by rating, highest first (stable).
+- `chapter.rated(..., columns='compact')` prints a dense table in small type for long lists (the racial traits mini guide).
+- Row option `show=Label` prints a shorter label in the rated table while the entry name (and .json key) stays unique, e.g.
+  entry "Darkvision (Ifrit)" shown as "Darkvision" under the Ifrit heading.
+- `chapters.ratings_and_labels(..., faq=False)` leaves out the OFFICIAL FAQ label for a guide with no FAQs chapter.
 - `chapter.rated(..., extra='key')` shows that row option under the entry name (archetypes: `replaces`; blessings: `deities`).
 - `community_sources=[(label, json path)]` and `community_note` (one sentence, starting "Grey community ratings are from ...").
   A hand-written `community=` on a row wins over the json. Leave both empty when there is no community guide.
@@ -141,6 +145,13 @@ Run on every build, after the names resolve. Any failure stops the build with an
   a divine one, else a psychic one).
 - Name matching skips a name followed by another capitalised word ("Snare Trap" is not the spell Snare), so write
   class features in lower case or in full.
+
+## Classes from other publishers
+
+`builder-ref` holds only the official rules. For a class from another publisher, `build(ref)` starts with
+`product = thirdparty.add(ref, '<name>')`, which merges `data/third-party/<name>.json` into the reference data in memory, and passes
+`third_party=product` to `Guide`. The shared chapters then say what is third-party and Sources prints the copyright notice. The JSON is a
+copy of the builder's `source/third-party/<name>.json` (the master): copy it here again when it changes. Example: `legendary_samurai`.
 
 ## Rendering checks
 

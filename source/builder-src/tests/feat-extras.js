@@ -8,7 +8,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button'));
   await page.evaluate(() => { C = blankFor('Warpriest'); C.level = 7; C.wealth = 23500; ensureLevels(); C.gambit = true; tab = 'feats'; render(); });
   // type a custom feat in c1
-  await page.fill('tr[data-fslot="c1"] input[list="featList"]', 'Ship Gunner'); await page.keyboard.press('Tab');
+  await page.fill('tr[data-fslot="c1"] input[data-fo-box]', 'Ship Gunner'); await page.keyboard.press('Tab');
   await page.fill('input[data-p="featDesc.Ship Gunner"]', '+1 attack with ship weapons'); await page.keyboard.press('Tab');
   console.log('desc', await page.evaluate(() => JSON.stringify(C.featDesc)));
   await page.click('tr[data-fslot="c1"] a[data-feat="Ship Gunner"]');

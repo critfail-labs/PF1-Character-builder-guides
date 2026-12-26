@@ -21,19 +21,15 @@ function powerTable() {
   return out;
 }
 
-// Size effects parsed from the Size Quality text ("+2 size bonus to Strength", "–4 size penalty on Stealth checks")
+// Size effects: the skill modifiers of every size (Core Rulebook: Stealth is twice Fly; forms reach sizes the race builder
+// doesn't have), and the race builder's ability changes, read from its Size Quality text ("+2 size bonus to Strength")
+const FLY_SIZE = { Fine: 8, Diminutive: 6, Tiny: 4, Small: 2, Large: -2, Huge: -4, Gargantuan: -6, Colossal: -8 };
 function sizeEffectsFor(size, withAbilities) {
-  const sz = RB.sizes.find(x => x.n === size); if (!sz) return [];
-  const txt = rbOptText(RB.sizeText, size); const out = [];
-  for (const m of txt.matchAll(/([+–-])(\d+) size (?:bonus|penalty) (?:to|on) (Strength|Dexterity|Stealth)/g)) {
-    const v = (m[1] === '+' ? 1 : -1) * +m[2];
-    if (m[3] === 'Stealth') out.push(`skill:Stealth size ${sgn(v)}`);
-    else if (withAbilities) out.push(`${ABIL_FULL[lc(m[3])]} size ${sgn(v)}`);
-  }
-  const fly = FLY_SIZE[size]; if (fly) out.push(`skill:Fly size ${sgn(fly)}`); // Fly skill size modifier (Core Rulebook)
+  const out = [], fly = FLY_SIZE[size];
+  if (withAbilities && RB.sizes.some(x => x.n === size)) for (const m of rbOptText(RB.sizeText, size).matchAll(/([+–-])(\d+) size (?:bonus|penalty) (?:to|on) (Strength|Dexterity)/g)) out.push(`${ABIL_FULL[lc(m[3])]} size ${sgn((m[1] === '+' ? 1 : -1) * +m[2])}`);
+  if (fly) out.push(`skill:Stealth size ${sgn(2 * fly)}`, `skill:Fly size ${sgn(fly)}`);
   return out;
 }
-const FLY_SIZE = { Fine: 8, Diminutive: 6, Tiny: 4, Small: 2, Large: -2, Huge: -4, Gargantuan: -6, Colossal: -8 };
 
 // Type: the bullet list of features, and the senses traits the type grants
 function typeInfo(name) {
@@ -132,7 +128,7 @@ const RB_REPEAT = {
 };
 const repeatRule = n => RB_REPEAT[n] || { max: 1 };
 // Lowest level the spell has on any class list (the race builder doesn't name a list); null if not found
-const slaLevel = name => { const sp = SPELL.get(lc(String(name || '').trim())); if (!sp || !sp.lv) return null; const v = Object.values(sp.lv).map(Number); return v.length ? Math.min(...v) : null; };
+const slaLevel = name => { const sp = spellNamed(name); if (!sp || !sp.lv) return null; const v = Object.values(sp.lv).map(Number); return v.length ? Math.min(...v) : null; };
 // RP for the k-th pick (from 1) of trait n; t is the taken entry (spell picks read its level)
 function rbPickCost(n, k, t) {
   const d = RB.traits.get(lc(n)); const rule = repeatRule(n); const base = d ? (d.rp ?? 0) : (+(t && t.rp) || 0);
@@ -142,13 +138,13 @@ function rbPickCost(n, k, t) {
 }
 // Fly maneuverability from the number of Flight picks: clumsy, then one step better per extra pick
 const FLY_MAN = ['clumsy', 'poor', 'average', 'good', 'perfect'];
-const flyManeuver = () => { const n = C.race.mode === 'custom' ? C.race.traits.filter(t => t.n === 'Flight').length : 0; return n ? FLY_MAN[Math.min(n, 5) - 1] : ''; };
+const flyManeuver = ft => { if (FORM) return FORM.man; const n = builtTraits().filter(t => t.n === 'Flight').length, fly = raceSpeeds().fly, from = fly ? FLY_MAN.indexOf(fly.man) + 1 : 0; return n ? FLY_MAN[Math.min(from + n, 5) - 1] : fly && fly.ft === ft ? fly.man : ''; }; // not when a faster fly speed from elsewhere counts
 // Effect of the k-th pick of a trait: later picks of some traits add something other than the first pick's effect
 function rbPickEffect(d, k) {
   if (k > 1 && d.n === 'Flight') return 'speed:fly +10';
   if (k > 1 && d.n === 'Burrow') return 'speed:burrow =30';
   if (k > 1 && d.n === 'Quadruped') return ''; // more legs: +4 CMD against trip attempts only (not a number on the sheet)
-  return deriveEffect(d.text);
+  return raceTraitFx(d); // 21-read-bonuses.js
 }
 
 function rbAuto(n) { for (const [re, f] of RB_AUTO) { const m = re.exec(n); if (m) return f(m); } return raceFeatAuto(n); }

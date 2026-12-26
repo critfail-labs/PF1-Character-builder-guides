@@ -104,6 +104,16 @@ class Ref:
         except (IndexError, FileNotFoundError):
             return {}
 
+    def extend(self, cat, rows):
+        """Add records that builder-ref doesn't hold (see thirdparty.py). rows: [(record, rules text)]."""
+        recs = self.core['classes'] if cat == 'classes' else self.records(cat)
+        texts = self._load(f'text/{cat}.json')
+        texts += [{} for _ in range(len(recs) - len(texts))]     # record number and text number stay the same
+        for rec, text in rows:
+            if cat != 'classes': rec = {**rec, '_i': len(recs)}
+            recs.append(rec); texts.append({'t': text})
+        self._index.pop(cat, None)
+
     def _hit(self, cat, r):
         return Hit(name=r['n'], url=self.url(r), books=self.books(r), cite=self.cite(cat, r['_i']),
                    tags=r.get('tags', []), cat=cat, idx=r['_i'], rec=r)

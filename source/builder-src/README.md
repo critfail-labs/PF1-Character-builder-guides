@@ -1,14 +1,14 @@
-# MF1 Character Builder v0.21 (44 classes): source
+# MF1 Character Builder v0.48.1 (50 classes): source
 
 One offline HTML page that builds MathFinder 1st Edition characters, with ratings and build paths from the project's class, prestige and mythic guides. This folder makes that page. Three files go with this one:
 
 - **CHANGELOG.md**: what each version added, newest first (file names, data fields, save-format changes).
-- **RELEASE.md**: the release checklist (tests, PC copy, archive, Give to Friends, zip, GitHub edition).
+- **RELEASE.md**: the release checklist (tests, PC copy, archive, Give to Friends, zip; GitHub only when the owner asks).
 - `tests/`: the release checks (see Tests below).
 
 ## What the builder covers
 
-All 44 base classes the guides cover (the 40 class guides, counting the Unchained versions as their own classes). Classes with a class module (Bard, Brawler, Cleric, Druid, Fighter, Ranger, Rogue, Unchained Rogue, Sorcerer, Warpriest, Wizard) get their special choices and numbers; every other class uses the general class rules plus the class choices card (`66-class-choices.js`). The 119 prestige class guides add their classes as level options and their build paths as quick starts. Gestalt and Mythic are switches on the Start tab.
+45 base classes, all covered by the 41 class guides, and the 5 NPC classes (the Unchained versions count as their own classes; the Legendary Samurai is third-party). Classes with a class module (Bard, Brawler, Cleric, Druid, Fighter, Ranger, Rogue, Unchained Rogue, Sorcerer, Warpriest, Wizard) get their special choices and numbers; every other class uses the general class rules plus the class choices card (`66-class-choices.js`). The 119 prestige class guides add their classes as level options and their build paths as quick starts. Gestalt and Mythic are switches on the Start tab.
 
 Around the build itself: saved characters in a folder the player picks, a character sheet with a breakdown behind every number, Level up, Quick build, Play mode, Compare, a one-page summary, search over everything, frustration notes, homebrew packs and theme files read from a folder, a Story tab with art and token, and exports to Roll20 (through the Roll20 Helper add-on) and to Forge / Foundry VTT.
 
@@ -26,6 +26,7 @@ The page is built from:
 
 - `template.html`: page shell, CSS (one block of CSS variables per built-in theme) and the boot script.
 - `data.json`: rules data from builder-ref plus the newest version of every guide JSON. Made by `build_data.py`. About 18 MB; **not kept** in project files or on the PC, so rebuild or recover it (below).
+- `third-party/*.json`: classes and archetypes of other publishers with their options and feats, read by `third_party.py` (the format is at its top) while `build_data.py` runs. Everything in them is labelled THIRD-PARTY and credited with its Section 15 line. A class with rules of its own gets a module in `src/`, like `61-legendary-samurai.js`.
 - `vendor/*.js`: third-party code, unchanged except for a wrapper (tiny-inflate 1.0.3, MIT). Joined first.
 - `src/*.js`: the app, joined in file-name order by `assemble.py` (which also adds `"use strict"`). Only `.js` files are joined; don't leave stray copies such as `x.js.bak2.js` in `src/`.
 - `homebrew.json`: the built-in homebrew packs (`{ packs: [...] }`), a block of its own.
@@ -36,7 +37,7 @@ Two ways to make a new page (from this folder; use `python3 -I`):
 1. **Full build** when the rules data, a guide or `build_data.py` changed:
 
        python3 -I build_data.py <builder-ref folder> data.json <class guide folder> <prestige guide folder>
-       python3 -I assemble.py "MathFinder 1e Character Builder v0.21 (44 classes).html"     # --plain: unpacked page for debugging
+       python3 -I assemble.py "MathFinder 1e Character Builder v0.48.1 (50 classes).html"     # --plain: unpacked page for debugging
 
    `build_data.py` takes, in each subfolder of each guide folder, the file with the highest ` vX.Y.json` version, so the guide folders must hold one subfolder per guide (rebuild symlinked folders if the guides sit flat, as in `Guide Data/`). Mini guides that aren't class guides (for example the Warpriest Racial Traits guide in `class-guides/output/`) must be left out of the folder you pass. The guide PDFs on the PC must be the same versions the data was built from, or the "guide p.N" links land on the wrong page.
 
@@ -46,7 +47,7 @@ Two ways to make a new page (from this folder; use `python3 -I`):
 
    It swaps in the new app code, template head and end, and built-in packs, and keeps the old page's packed data, byte for byte. It refuses pages older than v0.19 (different packing); for those, recover `data.json` first (`tools/recover_data_json_v018.py`, in project files `character-builder/v0.18-slim/`) and use `assemble.py`.
 
-Check after either build: splicing the source into its own page must give a byte-identical file, and the page should be about 7.5 MB. The version is `BUILDER_VERSION` in `src/00-core.js` plus the two strings in `template.html` (the `<title>` and the header `<h1>`); change all three together.
+Check after either build: splicing the source into its own page must give a byte-identical file, and the page should be about 9.3 MB. The version is `BUILDER_VERSION` in `src/00-core.js` plus the two strings in `template.html` (the `<title>` and the header `<h1>`); change all three together.
 
 ### How the page stays fast
 
@@ -67,6 +68,10 @@ Check after either build: splicing the source into its own page must give a byte
 - prestige classes: which levels add a level of existing casting;
 - extra table columns (Brawler unarmed damage, Warpriest sacred weapon damage) and their Small/Large tables;
 - class option lists (rogue talents, schools, bloodlines, blessings, domains, combat styles, weapon groups...).
+- official options missing from the rules data, in `paizo-extra/` (gods, technology, archetypes; made by the importers in `tools/`, which the build doesn't need);
+- god names and their stand-ins: `paizo-extra/god-names.json`, `unnamed.py` (last step). Run `python3 -I tools/unname_source.py` after any change that brings a name into `src/`;
+- option lists of their own: `paladin_oaths.py`, `variant_multiclass.py`, `drakes.py`, `deities.py`;
+- plain bonuses in racial traits, skill feats and magic items (`flat_bonuses.py`), class skills of classes, archetypes and choices (`class_skills.py`), speeds and class skills of racial traits (`race_moves.py`), what an archetype takes away and gives, picks at single levels included (`archetype_features.py`), bonus spells of mysteries, bloodlines, patrons, disciplines and spirits (`bonus_spells.py`), wild shape forms and familiars from the creature list (`forms.py`, `familiars.py`). Each has its list of reviewed exceptions at the top.
 
 The guide JSON is the source of every rating. Guide links open `<guide folder>/<guide file>.pdf` next to the page, so the PDFs in Character Builder must be the same versions the data was built from. Ratings keep `rating`, `note`, `page`, `min_level` and the Elephant in the Room (`eitr`) overlay.
 
@@ -81,59 +86,175 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 00-core.js | helpers, `withCaster` (show a second caster's spells through the same views), unpacking (`unpackBlock`, `installLazy`, `fullGuide`), guide links (`guidePdf`, `gLink`), data indexes, guide ratings (`useClass`, `addRatings`: with gestalt the second guide's ratings are merged, higher wins; `RLIST`; `sq`: the rating stars), Elephant in the Room overlay (`RAT_E`, `EITR`) |
 | 10-model.js | the character object (`blank`, `blankFor`), save and load |
 | 12-classes.js | gestalt sides (`gestaltOn`, `SIDES`, `clsAt(l, side)`, `classesAt`, `sideClasses`, `hdAt`, `skpAt`), multiclass levels, casting classes and caster levels (`casterInfos`, one per gestalt side; `casterInfo` is the first), `genericRules` for classes with no module (with `CLASS_FEAT_PICKS`), class hooks across held classes (`hookAll`), shared parsing helpers (`namesIn`, `choiceText`, `powersIn`, weapon groups), proficiencies (`profList`, `profFeatHeld`, `proficientWith`), prestige requirement check |
+| 13-archetype-fixes.js | what an archetype takes away where its text is worded so that `build_data.py` misses it |
+| 13-prof-archetypes.js | weapon and armor proficiencies archetypes take away or swap (`ARCH_PROF`), armor worn without proficiency (`armorProfIssues`) |
+| 13-proficiency.js | weapon and armor proficiency from classes, archetypes, races, traits, feats and house rules: who gives what (`profSources`), added up (`profHeld`), asked about one weapon (`weaponProf`) or the armor (`armorHeld`) |
+| 14-archetype-spells.js | spells archetypes add, take away, swap or let the player pick (`ARCH_SPELLS`, a reviewed table; a row with `by` belongs to a prestige class and adds to the class it advances, `advancedCaster`), what they cast spontaneously (`SPONTANEOUS`), and the class-choice rows for those picks |
+| 14-casting-archetypes.js | archetypes and bloodlines that change spellcasting (`CASTING`: casting ability, slots, spells known, list; `castingOf(cls)`), classes whose spells known follow their own rule (`KNOWN_RULES`: an occultist's by implement school), diminished spellcasting, archetypes that lose or gain a whole casting table |
 | 15-race-rules.js | race builder rules read from the ARG text |
 | 16-race-feats.js | feats granted by racial traits (`RACE_FEATS`, `RACE_FEATS_NONE`): fixed rows and limited slots |
+| 17-technology-data.js | which feats, traits, spells, archetypes, items and options need which technology (`TECH_DATA`), by name |
+| 17-technology.js | the campaign's technology level: kinds, levels and presets, what fits (`techFits`, `techState`), gun prices and proficiency (`priceOf`, `profOf`), Rulings items (`techIssues`) and the section on the Start tab (`techCard`) |
+| 18-class-skills.js | class skills: the class's list, what archetypes and class choices add, drop or replace (`classSkillsOf`, `inClassSkills`) |
+| 19-race-body.js | what a race's body gives: swim, climb, burrow and fly speeds with the skills they help, racial class skills, races without Constitution (`raceSpeeds`, `moveSkillEffects`, `noConstitution`) |
+| 19-race-points.js, 19-race-points-data.js | a standard race opened up in race points (`C.race.points`, `builtTraits()`, `raceQ()`); what each race's traits cost (`RACE_RP`, `RACE_RP_MATCHED`) |
+| 19-race-picks.js | racial traits where the player picks the skill (`RACE_PICKS`, `C.race.picks`) |
+| 19-race-senses.js | what the race sees, alternate traits included |
+| 19-renamed.js | saves with an old option or god name are converted by fingerprint |
 | 20-effects.js | the effect mini-language (`target type +N`) and effects derived from rules text |
+| 21-read-bonuses.js | reads plain bonuses out of trait and racial trait text (`readBonuses`) |
+| 21-trait-rows.js | traits and racial traits whose text needs a row of its own |
 | 25-ratings.js | build focus (`focusPath`, `focusInfo`: names a guide build path mentions, `ROLE_TAGS`: path roles to spell role tags) and the one list order every list uses (`rankInfo`, `rankCmp`, `fitTag`, `starLabel`, `rankKey`) |
 | 30-calc.js | every derived number, with breakdowns; feat slots (incl. archetype bonus feats) and feat prerequisite check (`checkFeat`, `classReq` with `counts_as`) |
+| 31-speed.js | land speed (`raceSpeeds` gives an alternate trait's): armor slowdown, fast movement, and what lifts either (`FAST_MOVE`, `FULL_SPEED`, `landSpeed`) |
+| 32-class-bonuses.js | AC, saves, CMB, damage reduction and trapfinding from class features (`CLASS_AC`, `CLASS_SAVES`, `CLASS_EFFECTS`, `maneuverTraining`) and Shield Focus |
+| 33-archetype-bonuses.js | an archetype's hit die, skill ranks, base attack and saves (`ARCH_FRAME`), its always-on bonuses (`ARCH_BONUS`), ability scores it uses in place of or on top of the usual one (`ARCH_ABIL`, `ARCH_SWAP`), bonus feats its text doesn't name in the usual words (`ARCH_GIVES`). Must load after 32-class-bonuses.js |
+| 33-archetype-feats.js | bonus feats an archetype gives as a choice (`ARCH_FEAT_PICKS`) |
+| 33-archetype-feats2.js | more bonus feats archetypes give (rows for `ARCH_FEAT_PICKS`) |
+| 33-class-attacks.js | class features on the Attacks table: swashbuckler weapon training and its archetype versions (`WEAPON_BONUS`), shifter claws, alchemist and Master Chymist bombs, kinetic blast rows, amulet of mighty fists |
+| 33-natural-attacks.js | natural attacks by source, and their rows on the Attacks table |
+| 34-favored-class.js | the favored class, its hp and skill bonuses, and the races' options (`fcbOptions`, `fcbPicks`, `fcbEffect`): Use button, sheet and export rows |
+| 34-feat-bonuses.js | feat bonuses that need finished ability scores or the weapons in hand (`featBonuses`) |
+| 34-feat-rules.js | what feats do to the numbers (`FEAT_FX_BY_NAME`), feats with a choice (`FEAT_PICKS`), class skills from feats |
+| 34-feat-sometimes.js | feat bonuses that count only sometimes |
+| 34-granted-powers.js | domain, bloodline and school powers that are always on (`POWER_FX`, `optionPowers`, `defenseList`) |
+| 34-kineticist.js | elements, simple and composite blasts, which wild talents a pick may take (`kinElements`, `knownBlasts`, `talentFits`), what the character has already (`kinHas`), what an archetype bars (`KIN_BARRED`), elements chosen again (`elementAgain`) |
+| 34-weapon-abilities.js | keen, agile, impact, flaming and the like on the Attacks table |
+| 35-bloodlines.js | a sorcerer's bloodlines with crossblooded and archetypes (`bloodlines`, `bloodPowers`, `bloodSpells`) |
+| 35-class-bonus-feats.js | which feats a class's bonus feats may be |
+| 35-prereq-checks.js | prerequisites that are not numbers: race, deity, class features, spells, sentences |
+| 35-prestige-choices.js | prestige class picks that change the numbers (`PRESTIGE_CHOICES`): secrets, domains, terrain mastery, field training... |
+| 35-prestige-feats.js | bonus feats of prestige classes (`PRESTIGE_FEATS`) |
+| 35-prestige-picks.js | prestige class picks read from the class text (`TEXT_PICKS`) |
+| 35-prestige.js | what prestige classes add: plain bonuses (`PRESTIGE_EFFECTS`), ability scores (`ABILITY_BOOSTS`), aligned classes (`ALIGNED`: Evangelist...) |
+| 36-archetype-bonds.js | companions, mounts, bonds and domains an archetype limits, changes or gives up (`BOND_RULES`, `DOMAIN_RULES`), and which class levels count for them |
+| 36-archetype-features.js | the features an archetype gives, by class level, and the text of each (`archFeatures`, `archFeatureText`) |
+| 36-armor-abilities.js | armor and shield abilities that change a number |
+| 36-gear-kinds.js | weapon, armor, worn or in the pack (`gearKind`, `gearWorn`; also in saves), metal armor for druids and shifters |
+| 36-gear-levels.js | magic items that make a class feature stronger (`GEAR_LEVELS`, `GEAR_USES`) |
+| 36-gear-options.js | magic items with a choice (the drop-down on a gear row) |
+| 36-gear-rows.js | what magic items do where the reader misses it (`GEAR_ROWS`) |
+| 36-gear-special.js | artifacts, cursed items, implants, tattoos |
+| 36-gear-technology.js | effects of Technology Guide items |
+| 37-wild-shape.js | wild shape rules: who has it and which forms (`wildSource`, `wildForms`), the whole character in a form (`inForm`), the best form (`wildChoice`), `wildShapeCalc()` for the virtual table |
+| 38-class-fx.js | class and archetype features as rows (`CLASS_FX`): always on, or a state such as rage (`classStates`) |
+| 38-optional-rules.js | optional official rules (`C.opt`), age, height and weight |
+| 38-other-class-fx.js | more `CLASS_FX` rows: hybrid, occult, unchained and prestige classes |
+| 38-table-effects.js | conditions, attack options and class states on the Play screen (`tableCalc`) |
+| 39-archetype-fx.js, -more, -rest | what core, base and alternate class archetypes do to defenses, senses, speeds, skills and Play switches (`CLASS_FX_MORE`; loads after 38-other-class-fx.js) |
+| 39-borrowed-features.js | features an archetype borrows from another class |
+| 39-bloodrager-bloodlines.js | what bloodrager bloodline powers change while raging |
+| 39-hybrid-occult.js | smaller bonuses of hybrid, occult and vigilante archetypes |
 | 40-open-items.js | Rulings tab items |
 | 41-gambit-check.js | Gambit house-rule warnings: choices that break an adopted rule show as CHECK items naming the rule |
 | 50-templates.js | loading guide sample builds (`fromGuideBuild`), quick start from guide build paths, including prestige guides' paths (`fromBuildPath`, `pathFeats`, `fillWeaponChoice`), gear effect guesses, class switching |
+| 51-ready-builds.js, 51-ready-data.js | ready-made builds that are in no guide: the loader and the data |
+| 52-plan-race.js | a race of 25 race points made for a plan (`givePlanRace`, `PLAN_RACES`); a plan that needs its own race keeps it |
+| 52-play-styles.js, 52-play-style-data.js | the Start tab's Play style card; the data is written by the play style simulator |
+| 53-workshop.js, 53-workshop-data.js | plans that are in no guide (written short, tested like the others) and tuned copies of guide plans |
 | 55-homebrew.js | homebrew items |
 | 56-homebrew-packs.js | homebrew pack format (`pf1-homebrew/1`, described at the top), loading order, the homebrew folder, `HB_TYPES`/`HB_DEST` |
+| 57-custom-powers.js | extra powers a player adds (`C.powers`): what one can hold, its effects, uses, cost, switch, powers files (`pf1-powers/1`) |
+| 57-hero-points.js | hero points: what is held (`C.hero`), gaining, `HERO_USES`, effects that run for a while, bonuses waiting for the next d20 |
+| 57-soul-kinds.js | what each soul kind does: `SOUL_USES`, `SOUL_FX`, `SOUL_ROLL`, `SOUL_TOOLS`; item charges, jumps, selling with a Commerce Soul |
+| 57-soul-orthodoxy.js | the Orthodoxy Soul's 1st-level class ability at character level |
 | 60-class-rules.js | `CLASS_RULES` hook list (top comment), Bard and Druid |
+| 17-third-party.js | the third-party switch of the campaign settings: what it hides, what stays, the credits on the Rulings tab |
+| 66-street-magician.js | the third-party Street Magician (rogue archetype): its choices, daily uses and talents |
+| 61-legendary-samurai.js | the third-party Legendary Samurai: its own rules and choices |
 | 62-rogue-arcane.js | Rogue and Unchained Rogue, Wizard, Arcane Trickster |
 | 63-martial.js | Fighter (weapon and armor training, advanced training), Brawler (martial flexibility, maneuver training, unarmed strike and flurry), Ranger (combat style, favored enemies and terrains, hunter's bond) |
 | 64-divine-arcane.js | Cleric (domains, channel energy), Warpriest (blessings, sacred weapon and armor, fervor), Sorcerer (bloodlines, wildblooded) |
 | 65-ui-kit.js | type-to-search picker with live preview, shared picker configs (`PICK`), `datalist()`: long option lists kept outside the view and rebuilt only when their contents change |
+| 66-choice-lists.js | option lists read from another choice's text: revelations of the mystery, focus powers of the implement schools, spirit hexes (`optionsInText`), inquisitor domains, eidolon forms |
 | 66-class-choices.js | class choices for every class held (`CLASS_CHOICES`: table feature, what it picks from), Class tab card, to-dos, checks and versatile performance substitutions (`vpApply`), added to every class by `hookAll` (`CHOICE_HOOKS`) |
-| 67-eidolon.js | summoner eidolon evolutions (pool, max attacks, costs), medium spirit and taboo rows |
+| 66-deities.js | the 20 core deities: suggestions, favored weapon, checks |
+| 66-module-picks.js | picks made in a class's own card, for the sheet, search and exports |
+| 66-more-choices.js | choices the class tables don't name (vows, dares, masterpieces, traps...) |
+| 66-nested-choices.js | which choice belongs to which (`under`), and the order that puts it right below it |
+| 66-obedience.js | obediences and boons of the gods |
+| 66-option-effects.js | what picked class options change (`OPTION_RULES`) |
+| 66-options-archetype.js | options only an archetype has (`ARCH_OPTIONS`) |
+| 66-options-archetype2.js | more picks only an archetype has |
+| 66-variant-multiclass.js | variant multiclassing (`C.vmc`) |
+| 67-cybertech.js | implantation limit and slots |
+| 67-eidolon.js | summoner eidolon evolutions (pool, max attacks, costs), eidolon and phantom feats (`C.petFeats`), medium spirit and taboo rows |
 | 67-item-maker.js | item maker on the Gear tab: magic weapons, armor and shields (`armsQuote`, `MATERIALS`) and potions, scrolls and wands (`consumableQuote`, `potionProblems`, `minCasterLevel`) |
+| 67-kits-data.js | gear kits: themes per class (`CLASS_KITS`: stars, blurb, items), styles per level, travel kits, standard magic items. A new kit is one entry here; the item codes are explained at the top |
+| 67-kits.js | gear kits card on the Gear tab: turns themes into priced, weighed lists, adds, swaps and removes them (`kitItem`, `classKits`, `kitAdd`); amounts per item (`kitNow`, `kitSetAmount`); rows added by a kit carry `kit` |
+| 68-item-text.js | the description of a weapon, armor or shield behind every item link: `readArms` reads "+1 reliable pistol" into base item, plus, material and abilities, `armsHtml` writes it up, `itemHtml` is what a click shows |
 | 68-steps.js | guided steps: per-tab to-do lists (`STEP_TODO`, class hook `todo`), "How to decide" advice (`STEP_ADVICE`: the followed build path's plan, then the guide's top-rated options with Use buttons), the step card, tab badges and the Start overview |
 | 69-misc-bonuses.js | miscellaneous bonuses card and the effect each row adds (`bonusEffect`) |
-| 70-views.js | tabs: Start (class buttons, guide builds and build paths with a filter, prestige paths that start from the class, other guides, Elephant in the Room card), Abilities, Class, Skills, Feats, Spells, Gear, Rulings; `statBox` for class modules' sheet boxes |
+| 69-popups.js | pop-up windows (welcome, search, compare, one-page summary, build guides): `popupHtml` makes and opens one, `popupClose` closes it; a click beside it and Esc close it |
+| 69-spell-alignment.js | spells a divine caster can't cast because of its alignment or its deity's (`spellBarred`) |
+| 70-views.js | tabs: Start (campaign settings first, `campaignCard`; class buttons, guide builds and build paths with a filter, prestige paths that start from the class, other guides, Elephant in the Room card), Abilities, Class, Skills, Feats, Spells, Gear, Rulings; `statBox` for class modules' sheet boxes |
 | 71-feat-custom.js | custom feats (`C.featDesc`), where a bonus slot came from, bought feats (Gambit) |
-| 71-feat-eitr.js | feats under The Elephant in the Room (THIRD-PARTY; `D.eitr`, `findFeat`, free combat options) |
+| 71-feat-eitr.js | feats under The Elephant in the Room (THIRD-PARTY; `D.eitr`, `findFeat`, free combat options, weapon groups `weaponFeatFits`, `offHandAttacks`) |
+| 71-feat-box.js | the feat box of a slot: the list of matching feats while typing (`featOptions`), what the feat does in the rules panel |
 | 71-feat-moves.js | drag a feat by its name or handle, Alt+↑/↓, clear a slot |
+| 71-feat-refit.js | fits a guide's feat plan to The Elephant in the Room (`eitrRefit`), used by Quick build, Quick start and the Feats tab |
 | 71-tab-clear.js | "Clear this tab" (`TAB_CLEAR`: which fields each tab owns) |
 | 72-race-view.js | Race tab |
+| 73-trait-options.js | traits with a choice of benefits (`C.traits[i].opt`) |
 | 73-traits.js | Traits tab: trait rules, chosen traits, trait browser, skill effects |
 | 74-homebrew-maker.js | homebrew pack maker form (draft in localStorage, Try it now, Save pack file, Edit a pack file) |
 | 74-homebrew-view.js | Homebrew tab and "Playing as" |
+| 74-custom-powers-view.js | extra powers: the card with the form (SoulKind and Homebrew tabs), their part of the sheet and Play, making and loading powers files |
+| 74-soul-view.js | SoulKind tab (choosing only), hero point card on Play and its part of the sheet (spending) |
 | 74-story.js | Story tab: backstory, character art, token maker |
 | 75-companion-archetypes.js | companion archetypes (`D.comp_archetypes`, `C.comp.arch`; `COMP_ARCH_RULES` says what each one changes), the archetype picker, ratings with the Druid guide as fallback |
+| 75-companion-attacks.js | companion attacks read from the animal's text (`attackList`), primary or secondary, companion feats on attacks (`companionAttacks`), mount size (`mountFits`) |
+| 75-companion-pack.js | several animal companions that share the druid level (`C.comp.pack`, `R.pack`): numbers, card, sheet; `asPackAnimal` runs any companion code with one of them |
+| 75-companion-master.js | what the master's features give a companion, mount or familiar |
+| 75-drake.js | drake companions |
 | 75-druid-view.js | Companion tab (druid nature bond, ranger hunter's bond, cleric animal domain), animal companion, wild shape, `companionIn` |
+| 75-familiar-archetypes.js | familiar archetypes (`FAM_ARCH_RULES`) |
+| 75-familiar-calc.js | familiars: where one comes from (`familiarSources`), its numbers (`R.familiar`), the master's bonus (`familiarEffects`) |
+| 75-familiar-view.js | the familiar's card, sheet block, steps, checks and Quick build's choice |
+| 75-pet-calc.js | eidolon and phantom stat blocks (`R.pets`, `PET_TABLE`) |
+| 75-pet-view.js | the eidolon and phantom cards, their steps and warnings |
+| 75-wild-shape-view.js | the wild shape card (Companion or Class tab) and the block on the sheet |
 | 76-breakdowns.js | every number's breakdown (`bdHtml(key)`, key list at the top), shared by the hover tip (`tipShow`) and the click-to-pin panel |
 | 77-cohort.js | Leadership: score, cohort level limit and followers (`D.leadership`), modifiers (`C.lead`, or `C.cohort.lead` on a cohort), Make the cohort (saves the leader, Quick build, link in `C.cohort`), Update from the leader's save, More > Leadership cohort |
+| 77-proficiency-view.js | Weapon, armor and shield proficiencies on page 1 of the sheet and on the one-page summary (`profLines()`), read from `profSources()` in 13-proficiency.js |
 | 78-sheet.js | the character sheet in the Vessa layout (pages 1 to 4), the Sheet toggle (`setSheet`), drawing while open (`drawSheet`), change flashes |
+| 79-tactics-data.js | the advice lines: `CLASS_PLAY` per class feature, `FEAT_PLAY` per feat, `SPELL_PLAY` what a spell is for. New advice is one entry here |
+| 79-tactics.js | the 30-second summary and tactics on sheet page 4, written from the character (`tacticsOf`: `fightStyle`, `spellUses`, `playLines`, `actionMenu`, `weakSpots`); the player's own text wins (`summaryText`, `tacticsText`, `tacticsExport`) |
 | 80-theme.js | themes: built-in list, theme files (pf1-theme/1), the header menu, the theme panel, the T key, kept in PREFS |
 | 81-theme-maker.js | theme maker: live preview, quick start from three colours, readability check, save / theme file |
+| 81-uses-text.js | uses per day read from rules text (`usesIn`) |
+| 82-resources.js | everything counted during a day (`resourcesOf`, `resourceBoxes`) |
+| 82-item-uses.js | the daily powers of magic items, read from their rules text (`itemUses`), as rows of `resourcesOf` |
 | 83-sources.js | the "Source:" line every export puts on feats, class features, choices, archetypes, racial traits, traits, spells, gear, homebrew and mythic picks (`featSource`, `exportFeats`, `spellSource`, `gearSource`...); one place for the wording |
+| 84-feature-text.js | the rules text of a class-table feature, for exports (`featureText`) |
+| 86-safe-start.js | start-up: opens the kept character; one that can't be opened is set aside with a message, never lost |
 | 85-saves.js | saved characters: characters folder, Save, Open panel, opening bar, drag and drop |
+| 85-vtt-extras.js | what every VTT export adds: uses, creature blocks, ranges |
 | 86-roll20-common.js | Roll20 export: shared helpers (also used by the Foundry export) |
-| 86-roll20-community.js | Roll20 Community sheet (Hero Lab import text, `r20CommunityDoc`) |
-| 86-roll20-official.js | Roll20 Roll20's official sheet (VTTES schema 3 file, `r20OfficialDoc`) |
+| 86-roll20-community.js | Roll20 Community sheet sheet (Hero Lab import text, `r20CommunityDoc`) |
+| 86-roll20-official.js | Roll20 "Roll20 official sheet" sheet (VTTES schema 3 file, `r20OfficialDoc`) |
 | 87-roll20-ui.js | Roll20 panel, file writing, base export |
 | 88-roll20-send.js | send straight to a Roll20 sheet through the Roll20 Helper, backup first |
 | 89-homebrew-start.js | homebrew packs at start-up (after 85-saves.js, which owns the folder handles) |
 | 90-events.js | clicks, edits, keyboard ("/" jumps to the filter, "[" and "]" go to the previous and next step, S opens and closes the sheet), import and export, start-up |
 | 91-frustrations.js | frustration notes, export, "Players' notes" view |
 | 92-level-up.js | Level up panel (L) |
-| 93-quick-build.js | Quick build (Q) |
+| 92-plan-weapon.js | the weapon a build path names, and the class kit with that weapon, second weapon, shield, armor, belt and headband (`planWeapons`, `planKit`, `planShieldItem`, `planHead`) |
+| 92-quick-animals.js | the companion, mount or pack a plan names, else the best rated one (`quickAnimal`, `quickPack`) |
+| 92-quick-fill.js | finishes what a build plan leaves open (`planRepair`, `quickFeats`, `quickSpells`, `quickUpgrades`, `fillButton`) |
+| 92-quick-picks.js | fills open class choices (`quickPicks`: plan, then stars, then `QUICK_FIRST`, only legal options), pet evolutions and feats, alignment |
+| 93-quick-build.js | Quick build (Q): name, plan, skill ranks, class choices, alignment and a gear kit (`qbBuild`, `qbSpendSkills`, `qbKit`) |
+| 38-buffs-data.js, 38-buffs.js | the list of buffs, debuffs and conditions; what the active ones change |
+| 86-roll20-buffs.js | active buffs as fields and Buffs rows of a linked Roll20 sheet |
+| 94-buffs.js | buff search and the Buffs card (B) |
 | 94-play.js | Build/Play mode, trackers, dice roller (P) |
 | 95-compare.js | compare two characters (C) |
+| 53-legacy.js, 53-legacy-data.js | builds that left the lists, behind a button; the data is written by `tools/legacy_builds.js` after every new cut |
+| 53-build-ranks.js | the graph button of a listed build: its rank at each of `RANK_LEVELS` as a line graph (`rankBtn`, `rankBox`, `rankGraph`); the numbers come with the lists |
+| 53-build-guides.js | the two or three page guide of one build ("Guide" beside it): layout, race costs, number table, print; texts from build-guides.json |
 | 96-one-page.js | one-page table summary (O) |
 | 97-search.js | search everything (Ctrl+K) |
+| 98-foundry-creatures.js | companions as Foundry actors of their own |
 | 98-foundry.js | Forge / Foundry VTT export (MF1 system 11.x actor file, `foundryActorDoc`, `foundryExport`) |
 | 99-mythic.js | Mythic switch and Mythic tab (`C.mythic`, `R.mythic`) |
 | zz-boot.js | start-up; sorts last so every module is defined before the first render |
@@ -202,19 +323,63 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 
 | Suite | Checks |
 |---|---|
-| `run.js` (`--quick` for fewer levels) | load time and errors; every class blank at levels 1, 4, 12, 20, as gestalt and multiclass pairs, every tab with the sheet open; full sample builds vs the guides' numbers; every build path by quick start, with feats flagged |
-| `roll20.js` | both Roll20 files for 112 characters, against the importer and the official sheet's own formulas |
-| `foundry.js` | the Foundry actor file for 117 characters (gestalt, mythic, homebrew included) |
+| `run.js` (`--quick` for fewer levels; `--part=1/4` ... `--part=4/4` side by side to split it, then add up the counts) | load time and errors; every class blank at levels 1, 4, 12, 20, as gestalt and multiclass pairs, every tab with the sheet open; full sample builds vs the guides' numbers; every build path by quick start, with feats flagged |
+| `roll20.js` | both Roll20 files for 124 characters, against the importer and the official sheet's own formulas |
+| `foundry.js` | the Foundry actor file for 129 characters (gestalt, mythic, homebrew, favored class bonuses included) |
 | `homebrew.js`, `homebrew-packs.js`, `homebrew-maker.js` | homebrew items, packs and the homebrew folder, the pack maker |
+| `custom-powers.js` | extra powers: the form, sheet, Play, buffs, hero points, exports, save and open, powers files for several players |
+| `loaded-files.js` (`--part=1/4` ... `--part=4/4` side by side) | markup in every field of a save, a pack and a powers file shows as text, and pack formulas never run as code |
 | `themes.js` | built-in themes, theme files, theme maker, readability |
 | `story.js` | Story tab, art, token, sheet page 5 |
+| `race-points.js` | race points on every standard race: printed totals, on and off without a change, taking away and adding |
 | `traits.js`, `race-feats.js` | Traits tab and trait effects; racial traits that grant feats |
-| `sources.js` | every exported row in all three export files starts with a readable Source line (51 characters: hand-filled Cavalier, multiclass, gestalt, mythic, Gambit homebrew, caster guide builds, every class at 12); `--show` prints the labels |
-| `companion-cohort.js` | companion archetypes on the stat block (Warcat of Rull, requirements, clashes, advancement swaps), the picker, Leadership score and cohort limit, Make the cohort |
+| `gold-chart.js` | the gold by level chart beside the budget: hover, keyboard, tap, table values, class starting gold, automatic bonus progression, phone width |
+| `kits.js` | every gear kit at every level: priced, within wealth, body slots, proficiency; then amounts (plus, minus, typing, touch), add, swap, remove, undo, Plain mode, search, phone width |
+| `item-text.js` | weapon and armor descriptions: every base item, special ability, kit item and sample build weapon has its text and is read back into the right parts; the links on the Gear tab and in the item maker; phone width |
+| `class-picks.js` | class choices at levels 1, 7, 12 and 20 for every class: nothing left open, nothing illegal for its level, alignment; revelations, focus powers, kineticist, favored enemies, spells known, pets |
+| `rules-audit.js` | the rules checks behind CB39 to CB87, the gaps closed in v0.30 and v0.31 and the Elephant in the Room feats: racial, feat, armor and item bonuses, class features and skills, casting archetypes, prestige classes, three casters, companions, mounts |
+| `table-issues.js` | the problems the table simulations logged: speed, feature text, weapon feats, phone width, class order, repeated feats, class AC and saves, Shield Focus, holy symbol, weapon proficiency, caster level, bombs, damage reduction, worn or in the pack, metal armor |
+| `archetypes.js` | the Goliath Druid by hand (spell, wild shape, companion, domains), samples of every kind of archetype change, and every row of the archetype tables: archetype, spells, domains, companions, skills and feats exist and apply once |
+| `background-skills.js` | background skills: ranks typed in one box, who pays, saves up to v0.47, rule on and off, Quick build, sheet, level-up panel, phone width |
+| `familiar.js` | familiars against numbers worked out by hand, every class and archetype that gives one, improved familiars, the familiar adept, quick build |
+| `pets.js` | eidolon and phantom stat blocks against numbers worked out by hand, archetypes, quick build |
+| `wild-shape.js` | the character in animal, elemental, plant and vermin forms, uses a day, every archetype and shifter aspect, the card and the sheet |
+| `sources.js` | every exported row in all three export files starts with a readable Source line (63 characters: hand-filled Cavalier, multiclass, gestalt, mythic, Gambit homebrew, caster guide builds, every class at 12); `--show` prints the labels |
+| `companion-cohort.js` | companion archetypes on the stat block (Warcat of Hidden Lightning God, requirements, clashes, advancement swaps), the picker, Leadership score and cohort limit, Make the cohort |
+| `technology.js` | technology level: the section, presets, what every list leaves out, the five gun levels, gun prices, gun training in place of gunsmith, Rulings items, metals, kits and Quick build in every preset, phone width |
+| `proficiencies.js` | proficiencies on the sheet and the one-page summary: classes, archetypes, races, traits, feats, Gambit and technology level guns, agreement with the attack rows for every class, phone width |
+| `tactics.js` | automatic summary and tactics: every guide build path at three levels and every archetype without broken text, text follows choices, own text kept, older saves, Plain mode, exports |
+| `campaign.js` | campaign settings: first on the Start tab, kept by every way to start a character or load a preset, sample builds fitted to the Elephant in the Room, phone width |
+| `favored-class.js` | the favored class follows the main class, one picked on purpose stays, older saves with a leftover Bard; racial bonuses: Use button, house rule list, single levels, totals, sheet, exports (`--show` prints the options that change a number) |
+| `build-ranks.js` | rank graphs: every listed build has one with its own numbers, mouse and keyboard, contrast in every theme, on a phone |
+| `nested-choices.js` | choices that belong to another one stand indented below it (card, sheet, level-up panel); no row lost or doubled for any archetype |
+| `popups.js` | pop-up windows: a click beside each closes it, a click or text selection in it doesn't, Esc, focus; the guide's title box, level bar and cover at six window sizes |
+| `build-guides.js` | build guides: every guide opens, no empty number or broken text, parts cover 1 to 20, race costs add up, keyboard and print; nothing is unpacked before a guide is opened |
+| `play-styles.js` (third argument `0/3`, `1/3`, `2/3` to split it) | the 31 play styles: every listed build exists, is strong (top quarter) or a fun pick with its reason, and builds in one click; ready-made builds at every level; the weapon a plan names |
+| `quick-plans.js` | Quick build makes plans as written: shields, named gear, natural attacks, animals and packs, class picks; kits of two builds don't mix |
+| `safe-start.js` | every class and ready-made build opens as the first character of a page (no rule may need an earlier calculation), and one that fails is kept (v0.48.1) |
+| `build-faults.js` | the faults found while writing the build guides (v0.48): prestige entry, feats and ranks that stay when the level goes up, uses a day, eidolon points |
+| `disguise.js` | The Disguise build Rodger at six levels and the rules it leans on: seance boon, luck, kits, No Name, requirements, archetypes of two classes |
+| `legacy-builds.js` (third argument as `play-styles.js`) | builds that left the lists: found, on no list twice, no guide plan lost, shown and hidden by the button, each builds at 5 and 20 |
+| `class-builds.js` (third argument as `play-styles.js`) | the suggested builds of each class: found, strong and fun in balance, legal and within wealth at five levels, corrected guide plans, old saves keep a plan that is no longer suggested |
+| `class-exceptions.js` | feat requirements met another way, picks and features an archetype gives or takes, picks from "Extra ..." feats, rage and pool switches, flurry rows, companion's amulet |
+| `attack-rows.js` | what feats and class states do to an attack row (Manyshot, Dragon Style, bane, furious, fast bombs, bigger weapons), armor proficiency in mithral, the Gambit check and Elephant in the Room feats |
+| `spell-names.js` | the spell lookup, however a name is written; every spell of every list opens from the Spells tab, the sheet and Play and is whole in the exports; spells given by bloodlines, domains, mysteries, patrons and archetypes; old saves |
+| `ability-folds.js` | Class & levels for every class, school, bloodline and domain: nothing cut off, every ability opens onto its text and stays open, class features link to their rules |
+| `third-party.js` | the third-party switch: what it hides and shows, old saves; the Street Magician at every level for both rogues |
+| `narrow-screen.js` | every tab for seven characters at 400 pixels: nothing wider than the screen or squeezed; search lists of feat slots that take only certain feats; Elephant in the Room and third-party labels |
+| `quick-fill.js` | Quick build leaves nothing illegal or open for every class, the fill buttons, level-up panel, hit point methods, class switching, calculation speed |
+| `buffs.js`, `buffs-roll20.js` | every buff's effects, stacking, switching off, search and keyboard, hit points; the layer for a Roll20 sheet against the sheet's own sums, every class |
+| `core-classes.js`, `other-classes.js`, `other-class-states.js` | class powers, options, bonus feats and Play switches of core and base classes; of hybrid, occult, unchained, vigilante and prestige classes and every archetype |
+| `missing-options.js` | familiar archetypes, oaths, vows, masterpieces, NPC classes, optional rules, variant multiclassing, drakes, deities, left-out items |
+| `feats-races-gear.js` | feat, trait, racial and item bonuses, picks inside them, Play switches, prerequisites |
+| `natural-attacks.js`, `shifter-forms.js`, `companion-master.js`, `hybrid-occult.js`, `bloodrager-bloodlines.js` | natural attacks by source; rare shifter shapes; what a master's features give a companion; hybrid and occult archetypes |
+| `occult-rules.js` | occult class rules: kineticist talents by element, element chosen again and the Extra Wild Talent limits; occultist spells by school; psychic amplifications; shaman hexes and spirits of the Unsworn Shaman; Vox and Veiled Illusionist spells |
+| `resources.js`, `exports.js` | uses per day against numbers worked out by hand; that they, creatures, ranges and picks reach the export files |
 | `feat-moves.js`, `feat-extras.js`, `feat-eitr.js`, `tab-clear.js` | Feats tab moves, custom and bought feats, Elephant in the Room feats, Clear this tab |
 
 The Roll20 Helper has its own tests next to it (project files `roll20-helper/<version>/tests/`, `send.js <helper folder> <page>` loads the extension in Chrome against a mock Roll20 game).
 
-**Numbers to compare between versions** (run.js): 0 page errors; every tab renders for every class; the full sample builds match their guides except Brannoc at 20th level (CMB 31 vs 30: the pale green ioun stone's competence bonus counts on CMB by RAW); clean build paths 518 of 656 in v0.19 (477 from v0.10 to v0.18; the v0.19 prerequisite fixes raised it). The flagged paths left are mostly the guides' own errors, listed in project files `character-builder/notes/prereq-misreads/v0.19/`. A change in any of these numbers is either a fix to note in CHANGELOG.md or a bug.
+**Numbers to compare between versions** (run.js): 0 page errors; every tab renders for every class; the full sample builds match their guides except Brannoc at 20th level (CMB 31 vs 30: the pale green ioun stone's competence bonus counts on CMB by RAW); clean build paths 522 of 656 in v0.19 (477 from v0.10 to v0.18; the v0.19 prerequisite fixes raised it). The flagged paths left are mostly the guides' own errors, listed in project files `character-builder/notes/prereq-misreads/v0.19/`. A change in any of these numbers is either a fix to note in CHANGELOG.md or a bug.
 
 The MathFinder (OGL) edition fails `race-feats.js` on one scrubbed trait id; that is a test-data name, not a builder fault.

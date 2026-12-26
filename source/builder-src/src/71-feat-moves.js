@@ -25,8 +25,7 @@ function clearFeatSlot(k) { const s = slotByKey(k); if (!movableSlot(s)) return 
 const featDragHandle = s => movableSlot(s) ? `<span class="fdrag" data-fdrag="${esc(s.key)}" title="Drag onto another slot to move this feat there (the two swap). Keyboard: Alt+↑ / Alt+↓ in the feat box.">⠿</span>` : '';
 const featClearBtn = (s, n) => movableSlot(s) && n ? `<button class="btn fclr" data-act="clrFeat" data-k="${esc(s.key)}" title="Empty this slot">clear</button>` : '';
 // a movable slot's filled feat box is also a drag source (class fmove: grab cursor until it has the focus)
-const featBoxAttrs = (s, n) => movableSlot(s) && n ? ' class="fmove" title="Drag to another slot to move this feat, or click to edit it"' : '';
-const refocusFeat = k => { const el = document.querySelector(`tr[data-fslot="${CSS.escape(k)}"] input[list="featList"]`); if (el) el.focus(); };
+const featBoxAttrs = (s, n) => movableSlot(s) && n ? ' class="fmove" title="Drag to another slot to move this feat, or click to read what it does and to change it"' : '';
 
 /* Dragging, with pointer events (HTML5 drag and drop can't start from a text box). A press on a handle, or on a
    filled feat box that doesn't have the focus, arms a drag; moving 5 px starts it (a ghost with the feat's name
@@ -74,7 +73,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && FD.from) f
 // Alt+↑ / Alt+↓ in a feat box: swap with the nearest movable slot above or below, keeping the focus on the feat
 document.addEventListener('keydown', e => {
   if (!e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
-  const row = e.target.closest && e.target.closest('tr[data-fslot]'); if (!row || e.target.getAttribute('list') !== 'featList') return;
+  const row = e.target.closest && e.target.closest('tr[data-fslot]'); if (!row || !isFeatBox(e.target)) return;
   e.preventDefault();
   const S = featSlots().filter(movableSlot); const i = S.findIndex(s => s.key === row.dataset.fslot); const j = i + (e.key === 'ArrowUp' ? -1 : 1);
   if (i < 0 || !S[j]) return;

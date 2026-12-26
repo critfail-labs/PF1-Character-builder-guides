@@ -12,6 +12,8 @@ How the data is packed (default), to keep the file small and the page fast to op
     into <script id="data">, <script id="homebrew"> and <script id="app">, unpacked once at start-up by the boot script
     at the end of template.html.
   - Compressed bytes are stored as "b7" text, 7 bits per character (pack_lib.py; decoder unpackText in template.html).
+  - Build guides (build-guides.json) are packed apart, after the homebrew packs, so splice.py can replace them too
+    (build_guides in pack_lib.py).
   --plain stores data.json, homebrew and the app as they are (no compression, guides inline): bigger and slower, but
   readable for debugging.
 """
@@ -24,6 +26,10 @@ d = open(os.path.join(here, 'data.json'), encoding='utf-8').read()
 hb = open(os.path.join(here, 'homebrew.json'), encoding='utf-8').read()
 a, nparts = P.app_code(here)
 plain = '--plain' in sys.argv
+import re, unnamed  # no god of the setting may be named in the page; merged work that still does goes through tools/unname_source.py
+_named = [f"{what}: {', '.join(n)}" for what, n in [("template.html", unnamed.left(t)), ("src", unnamed.left(re.sub(r"(?m)^\s*(//|/?\*).*$", "", a))), ("homebrew.json", unnamed.left(hb)),
+          ("data.json", unnamed.left(re.sub(r'"(?:u|guide)":(?:"[^"]*"|\[[^\]]*\])', "", d)))] if n]
+if _named: sys.exit("Names of gods are left (run tools/unname_source.py, then build_data.py):\n" + "\n".join(_named))
 guides = ''
 
 def chunked(items, add):
@@ -55,7 +61,7 @@ else:
     # Big text fields, packed by group: each record keeps its index in its block; the page installs a getter that
     # unpacks the block the first time the field is read (installLazy in 00-core.js). Groups that share a block number
     # their texts on from each other.
-    LAZY = [('archetypes', 'text', 'cls'), ('classes', 'text', 'n'), ('class_opts', 'text', 'grp'), ('items', 'text', 'g'), ('racial_traits', 'text', 'race'), ('traits', 'text', 'cat'), ('mythic_abilities', 'text', 'path'), ('mythic_feats', 'text', 'kind'), ('mythic_spells', 'text', 'kind')]
+    LAZY = [('archetypes', 'text', 'cls'), ('classes', 'text', 'n'), ('class_opts', 'text', 'grp'), ('items', 'text', 'g'), ('equipment', 'text', 'g'), ('feats', 'text', 'tg'), ('racial_traits', 'text', 'race'), ('traits', 'text', 'cat'), ('deities', 'text', 'align'), ('mythic_abilities', 'text', 'path'), ('mythic_feats', 'text', 'kind'), ('mythic_spells', 'text', 'kind')]
     D['lazy'] = []
     for path, field, by in LAZY:
         recs = list(D[path].values()) if isinstance(D[path], dict) else D[path]
@@ -75,6 +81,6 @@ else:
     d, dtype = P.gz_b7(json.dumps(D, ensure_ascii=False, separators=(',', ':'))), P.GZ_TYPE
     hb, hbtype = P.gz_b7(hb), P.GZ_TYPE
     a, atype = P.gz_b7(a), P.GZ_TYPE
-out = P.fill(t, {'DATA_TYPE': dtype, 'DATA': d, 'GUIDES': guides, 'HOMEBREW_TYPE': hbtype, 'HOMEBREW': hb, 'APP_TYPE': atype, 'APP': a})
+out = P.fill(t, {'DATA_TYPE': dtype, 'DATA': d, 'GUIDES': guides, 'HOMEBREW_TYPE': hbtype, 'HOMEBREW': hb, 'BUILDGUIDES': P.build_guides(here), 'APP_TYPE': atype, 'APP': a})
 open(next(x for x in sys.argv[1:] if not x.startswith('--')), 'w', encoding='utf-8', newline='\n').write(out)
 print(len(out.encode('utf-8')), 'bytes;', nparts, 'source files;', guides.count('<script'), 'packed blocks')

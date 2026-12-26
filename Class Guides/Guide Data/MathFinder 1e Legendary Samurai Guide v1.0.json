@@ -1,0 +1,4760 @@
+{
+ "guide": "MathFinder 1e Legendary Samurai Guide v1.0.pdf",
+ "version": "1.0",
+ "title": "Legendary Samurai Guide (MF1)",
+ "classes": [
+  "Legendary Samurai"
+ ],
+ "covers": [
+  "Every class feature",
+  "The spirit economy",
+  "All 22 iaijutsu techniques",
+  "Kiai arts",
+  "Social talents",
+  "All 10 archetypes",
+  "All 16 alternate features",
+  "Feats by role",
+  "Feat plans to 20th",
+  "Multiclassing and prestige classes",
+  "Thirteen Build Paths",
+  "The Elephant in the Room (THIRD-PARTY)",
+  "Gambit house rules"
+ ],
+ "rating_scale": {
+  "max": 5,
+  "labels": {
+   "5": "Essential",
+   "4": "Great",
+   "3": "Good",
+   "2": "Situational",
+   "1": "Weak"
+  }
+ },
+ "sections": {
+  "How to Use This Tome": 3,
+  "The Legendary Samurai at a Glance": 4,
+  "Ability Scores, Races and Traits": 6,
+  "Class Features": 8,
+  "Spirit and Your Turn": 10,
+  "Iaijutsu Techniques": 11,
+  "Kiai Arts": 13,
+  "Social Talents (Warrior's Grace)": 14,
+  "Archetypes": 15,
+  "Alternate Features": 16,
+  "Feats": 18,
+  "Multiclassing and Prestige Classes": 21,
+  "Gear and Magic Items": 22,
+  "Build Paths": 24,
+  "Official FAQs Every Legendary Samurai Needs": 38,
+  "Traps and Common Misreadings": 39,
+  "Gambit House Rules for a Legendary Samurai": 40,
+  "The Elephant in the Room": 41,
+  "Ask Your GM": 43,
+  "Sources and Method": 45,
+  "Index": 46
+ },
+ "ratings": {
+  "role:Mobile striker": {
+   "rating": 5,
+   "note": "One heavy blow every round, even after moving: Vital Strike, challenge and a two-handed swing on an attack action.",
+   "page": 4
+  },
+  "role:Debuffer": {
+   "rating": 5,
+   "note": "Fear, trips, stuns and negative levels as riders on hits you were making anyway.",
+   "page": 4
+  },
+  "role:Party face": {
+   "rating": 4,
+   "note": "Good Charisma, social class skills, and vigilante social talents.",
+   "page": 4
+  },
+  "role:Leader": {
+   "rating": 4,
+   "note": "Follow My Lead adds half your level to every ally's damage. The banner helps against fear and charm.",
+   "page": 4
+  },
+  "role:Bodyguard": {
+   "rating": 3,
+   "note": "The Yojimbo archetype does it well. The plain class only a little.",
+   "page": 4
+  },
+  "role:Archer": {
+   "rating": 3,
+   "note": "Needs the Yumi Sniper archetype, or the short reach of Ranged Cut.",
+   "page": 4
+  },
+  "race:Human": {
+   "rating": 5,
+   "note": "A flexible +2 and a bonus feat: a second technique at 1st level.",
+   "page": 6,
+   "db": "Human",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Human",
+   "abilities": "+2 any"
+  },
+  "race:Nagaji": {
+   "rating": 5,
+   "note": "Strength and Charisma: exactly your two scores.",
+   "page": 6,
+   "db": "Nagaji",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Nagaji",
+   "abilities": "+2 Str, +2 Cha, –2 Int"
+  },
+  "race:Suli": {
+   "rating": 5,
+   "note": "Strength and Charisma.",
+   "page": 6,
+   "db": "Suli",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Suli",
+   "abilities": "+2 Str, +2 Cha, –2 Int"
+  },
+  "race:Half-Orc": {
+   "rating": 4,
+   "note": "A flexible +2.",
+   "page": 6,
+   "db": "Half-Orc",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Half-Orc",
+   "abilities": "+2 any"
+  },
+  "race:Half-Elf": {
+   "rating": 4,
+   "note": "A flexible +2.",
+   "page": 6,
+   "db": "Half-Elf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Half-Elf",
+   "abilities": "+2 any"
+  },
+  "race:Aasimar": {
+   "rating": 4,
+   "note": "Charisma, and a better Will save.",
+   "page": 6,
+   "db": "Aasimar",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Aasimar",
+   "abilities": "+2 Wis, +2 Cha"
+  },
+  "race:Ganzi": {
+   "rating": 4,
+   "note": "Constitution and Charisma.",
+   "page": 6,
+   "db": "Ganzi",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Ganzi",
+   "abilities": "+2 Con, +2 Cha, –2 Int"
+  },
+  "race:Oread": {
+   "rating": 4,
+   "note": "With Wizened Samurai: Strength and Wisdom, and the Charisma penalty barely matters.",
+   "page": 7,
+   "db": "Oread",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Oread",
+   "abilities": "+2 Str, +2 Wis, –2 Cha"
+  },
+  "race:Kitsune": {
+   "rating": 4,
+   "note": "For Samurai's Finesse or a bow.",
+   "page": 7,
+   "db": "Kitsune",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Kitsune",
+   "abilities": "+2 Dex, +2 Cha, –2 Str"
+  },
+  "race:Halfling": {
+   "rating": 4,
+   "note": "For Samurai's Finesse. Small, so smaller weapon dice for Vital Strike.",
+   "page": 7,
+   "db": "Halfling",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Halfling",
+   "abilities": "+2 Dex, +2 Cha, –2 Str"
+  },
+  "race:Dwarf": {
+   "rating": 3,
+   "note": "With Wizened Samurai: tough, with a high Will save.",
+   "page": 7,
+   "db": "Dwarf",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Dwarf",
+   "abilities": "+2 Con, +2 Wis, –2 Cha"
+  },
+  "race:Drow": {
+   "rating": 3,
+   "note": "Dexterity and Charisma for finesse or a bow.",
+   "page": 7,
+   "db": "Drow",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Drow",
+   "abilities": "+2 Dex, +2 Cha, –2 Con"
+  },
+  "race:Ifrit": {
+   "rating": 3,
+   "note": "Dexterity and Charisma for finesse or a bow.",
+   "page": 7,
+   "db": "Ifrit",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Ifrit",
+   "abilities": "+2 Dex, +2 Cha, –2 Wis"
+  },
+  "race:Fetchling": {
+   "rating": 3,
+   "note": "Dexterity and Charisma for finesse or a bow.",
+   "page": 7,
+   "db": "Fetchling",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Fetchling",
+   "abilities": "+2 Dex, +2 Cha, –2 Wis"
+  },
+  "race:Tengu": {
+   "rating": 3,
+   "note": "With Wizened Samurai and Samurai's Finesse.",
+   "page": 7,
+   "db": "Tengu",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Tengu",
+   "abilities": "+2 Dex, +2 Wis, –2 Con"
+  },
+  "race:Samsaran": {
+   "rating": 2,
+   "note": "With Wizened or Scholarly Samurai, but the Con penalty hurts in melee.",
+   "page": 7,
+   "db": "Samsaran",
+   "aon": "https://www.aonprd.com/RacesDisplay.aspx?ItemName=Samsaran",
+   "abilities": "+2 Int, +2 Wis, –2 Con"
+  },
+  "trait:Reactionary": {
+   "rating": 4,
+   "note": "+2 initiative. Strike before the foe acts.",
+   "page": 7,
+   "db": "Reactionary",
+   "ref": "traits/basic-combat.md:1466-1481",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Reactionary"
+  },
+  "trait:Omen": {
+   "rating": 4,
+   "note": "+1 Intimidate, and once a day demoralize a foe as a swift action.",
+   "page": 7,
+   "db": "Omen",
+   "ref": "traits/basic-faith.md:1001-1014",
+   "source": "UCam",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Omen"
+  },
+  "trait:Deft Dodger": {
+   "rating": 4,
+   "note": "+1 Reflex, your weak save.",
+   "page": 7,
+   "db": "Deft Dodger",
+   "ref": "traits/basic-combat.md:542-555",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Deft%20Dodger"
+  },
+  "trait:Anatomist": {
+   "rating": 3,
+   "note": "+1 to confirm critical hits: good with an 18 to 20 blade.",
+   "page": 7,
+   "db": "Anatomist",
+   "ref": "traits/basic-combat.md:71-86",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Anatomist"
+  },
+  "trait:Bully": {
+   "rating": 3,
+   "note": "+1 Intimidate.",
+   "page": 7,
+   "db": "Bully",
+   "ref": "traits/basic-social.md:276-291",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Bully"
+  },
+  "trait:Ancestral Weapon": {
+   "rating": 3,
+   "note": "Raises Legacy Weapon's damage bonus from +1 to +3. A regional trait.",
+   "page": 7,
+   "db": "Ancestral Weapon",
+   "ref": "traits/region-a-h.md:279-288",
+   "source": "People of the River",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Ancestral%20Weapon"
+  },
+  "trait:Heirloom Weapon": {
+   "rating": 3,
+   "note": "With Legacy Weapon, +1 trait bonus on attacks with it.",
+   "page": 7,
+   "db": "Heirloom Weapon",
+   "ref": "traits/equipment.md:45-53",
+   "source": "Adventurer's Armory",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Heirloom%20Weapon"
+  },
+  "trait:Armor Expert": {
+   "rating": 3,
+   "note": "–1 armor check penalty.",
+   "page": 7,
+   "db": "Armor Expert",
+   "ref": "traits/basic-combat.md:102-121",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Armor%20Expert"
+  },
+  "trait:Indomitable Faith": {
+   "rating": 2,
+   "note": "+1 Will. The save is already good.",
+   "page": 7,
+   "db": "Indomitable Faith",
+   "ref": "traits/basic-faith.md:762-780",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Indomitable%20Faith"
+  },
+  "trait:Killer": {
+   "rating": 2,
+   "note": "Extra damage equal to your weapon's critical multiplier on a confirmed critical hit.",
+   "page": 7,
+   "db": "Killer",
+   "ref": "traits/basic-combat.md:1127-1147",
+   "source": "UCam, Second Darkness Player's Guide, APG",
+   "aon": "https://www.aonprd.com/TraitDisplay.aspx?ItemName=Killer"
+  },
+  "feature:Iaijutsu strike": {
+   "rating": 5,
+   "note": "An attack action with a sheathed one-handed slashing weapon. Damage counts as if in two hands. Spend 1 spirit to roll the attack twice. Not possible on a charge or during a full attack. Save DC for techniques: 10 + 1/2 level + Cha.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "ask_your_gm": [
+    6
+   ]
+  },
+  "feature:Iaijutsu techniques": {
+   "rating": 5,
+   "note": "One at 1st, 5th, 9th, 13th and 17th. Add one to each strike, as often as you like. See chapter 5.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "feature:Spirit": {
+   "rating": 5,
+   "note": "Your fuel. The most you can hold is your Cha modifier. See chapter 4.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "ask_your_gm": [
+    5
+   ]
+  },
+  "feature:Challenge": {
+   "rating": 5,
+   "note": "A swift action and 1 spirit: add your level to melee damage against one foe until the fight ends. You take –2 AC against everyone else. While it is in your reach, the foe takes –2 AC against your allies. No daily limit.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "feature:Advanced blade": {
+   "rating": 5,
+   "note": "Vital Strike at 6th, Improved Vital Strike at 11th and Greater Vital Strike at 16th, free. All work with an iaijutsu strike.",
+   "page": 8,
+   "min_level": 6,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "ask_your_gm": [
+    7
+   ]
+  },
+  "feature:Iaijutsu mastery": {
+   "rating": 5,
+   "note": "Put a slash and a cut on the same strike, such as fear on everyone around you. –2 DC if more than one creature must save.",
+   "page": 8,
+   "min_level": 10,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "feature:Sheath control": {
+   "rating": 4,
+   "note": "Quick Draw free. Sheathe as a free action after an attack, even outside your turn. A sheathed weapon still threatens.",
+   "page": 8,
+   "min_level": 1,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "feature:Resolve": {
+   "rating": 4,
+   "note": "1 spirit each: roll a Fort or Will save twice (immediate, decide before you roll), stay up below 0 hit points (immediate), or remove fatigued, shaken or sickened (standard). Worse conditions from 8th.",
+   "page": 8,
+   "min_level": 2,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "feature:Blazing initiative": {
+   "rating": 4,
+   "note": "2 spirit when you roll initiative, 3 from 12th.",
+   "page": 8,
+   "min_level": 3,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "feature:Kiai arts": {
+   "rating": 4,
+   "note": "Shouts at 3rd, 7th, 11th, 15th and 19th. You learn every one of that level. See chapter 6.",
+   "page": 8,
+   "min_level": 3,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "feature:Opportune slash": {
+   "rating": 4,
+   "note": "Once a round, an attack of opportunity can be an iaijutsu strike, technique included.",
+   "page": 8,
+   "min_level": 8,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "ask_your_gm": [
+    7
+   ]
+  },
+  "feature:Greater resolve": {
+   "rating": 4,
+   "note": "1 spirit as an immediate action turns a confirmed critical hit on you into a normal hit.",
+   "page": 8,
+   "min_level": 9,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "feature:Spirit charge": {
+   "rating": 4,
+   "note": "Spend a move action before your attack action, and a damaging iaijutsu strike gives 2 spirit instead of 1. A swift action from 14th.",
+   "page": 8,
+   "min_level": 7,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "feature:True resolve": {
+   "rating": 4,
+   "note": "With 2 or more spirit, spend it all to survive a killing blow, stable at –1 hit points.",
+   "page": 8,
+   "min_level": 17,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "feature:Last stand": {
+   "rating": 4,
+   "note": "1 spirit as a move action, then 1 each turn: minimum damage from everything, no death effects, and you stay on your feet below 0. Costs 1 negative level until you rest.",
+   "page": 8,
+   "min_level": 20,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "feature:Sheathe block": {
+   "rating": 3,
+   "note": "After an iaijutsu strike, use a free hand to hold the sheath for a +2 shield bonus to AC against melee until your next turn, +1 at 8th and every four levels.",
+   "page": 9,
+   "min_level": 4,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "feature:Warrior's grace": {
+   "rating": 3,
+   "note": "A social talent at 2nd and every four levels. See chapter 7.",
+   "page": 9,
+   "min_level": 2,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "ask_your_gm": [
+    4
+   ]
+  },
+  "feature:Banner": {
+   "rating": 3,
+   "note": "Allies within 60 ft. get +2 on saves against fear and +1 on charge attacks. +1 at 9th and every five levels.",
+   "page": 9,
+   "min_level": 4,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "feature:Greater banner": {
+   "rating": 3,
+   "note": "+2 on saves against charm and compulsion. Wave the banner (swift) to give allies within 60 ft. a new save against one effect, once a day for each ally.",
+   "page": 9,
+   "min_level": 10,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "feature:Samurai's renown": {
+   "rating": 3,
+   "note": "A community that knows you: the renown social talent, great renown at 8th, incredible renown at 14th, a metropolis at 20th.",
+   "page": 9,
+   "min_level": 3,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "feature:Dragon defense": {
+   "rating": 2,
+   "note": "Free action: until you are hurt or your next turn, the next attack targets your touch AC and you take –10 on Reflex saves. In return the damage gives 2 spirit and a free demoralize. Fun, and dangerous.",
+   "page": 9,
+   "min_level": 5,
+   "db": "Legendary Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "technique:Nightmare Slash": {
+   "rating": 5,
+   "note": "Will or shaken for Cha rounds. From 8th also frightened for 1 round, from 14th cowering, then frightened. No use against foes immune to fear.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Nightmare Slash (Ex)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "save": "Will"
+  },
+  "technique:Utility Slash": {
+   "rating": 5,
+   "note": "No save: a free trip, disarm, sunder, reposition or bull rush with no attack of opportunity. From 8th it counts as the Greater feat, so a tripped foe provokes from your whole party.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Utility Slash (Ex)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "save": "none (CMD)"
+  },
+  "technique:Hindering Slash": {
+   "rating": 5,
+   "note": "Reflex or staggered 1 round, stunned from 12th, paralyzed then staggered from 18th. Takes a foe's turn away.",
+   "page": 11,
+   "min_level": 6,
+   "db": "Hindering Slash (Ex)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "ask_your_gm": [
+    8
+   ],
+   "save": "Reflex"
+  },
+  "technique:Soul Slash": {
+   "rating": 5,
+   "note": "Reflex or 2 negative levels, 3 from 16th. Stacks with every hit.",
+   "page": 11,
+   "min_level": 9,
+   "db": "Soul Slash (Su)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "save": "Reflex"
+  },
+  "technique:Death Slash": {
+   "rating": 5,
+   "note": "Reflex or die. A death effect, so some foes are immune.",
+   "page": 11,
+   "min_level": 17,
+   "db": "Death Slash (Ex)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "save": "Reflex"
+  },
+  "technique:Bloody Slash": {
+   "rating": 4,
+   "note": "No save: bleed equal to 1/2 level + Cha. Best early in a long fight.",
+   "page": 11,
+   "min_level": 5,
+   "db": "Bloody Slash (Ex)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "save": "none"
+  },
+  "technique:Crippling Slash": {
+   "rating": 4,
+   "note": "Reflex or 1d4 Str or Dex damage, 1d6 from 12th, 1d8 from 18th. It adds up.",
+   "page": 11,
+   "min_level": 5,
+   "db": "Crippling Slash (Ex)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "save": "Reflex"
+  },
+  "technique:Armor-rending Slash": {
+   "rating": 4,
+   "note": "Reflex or –2 AC for Cha rounds, –4 from 6th, –6 from 12th. Sets up full attacks for everyone.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Armor-rending Slash (Ex)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "save": "Reflex"
+  },
+  "technique:Forceful Slash": {
+   "rating": 4,
+   "note": "A free bull rush with no attack of opportunity. From 8th a pushed foe also falls prone, from 16th staggered.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Forceful Slash (Ex)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "save": "none (CMD)"
+  },
+  "technique:Lethargy Slash": {
+   "rating": 4,
+   "note": "Fortitude or fatigued for Cha rounds, exhausted from 8th, staggered too from 14th. Aim it at casters, not brutes.",
+   "page": 11,
+   "min_level": 1,
+   "db": "Lethargy Slash (Ex)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "ask_your_gm": [
+    8
+   ],
+   "save": "Fortitude"
+  },
+  "technique:Dispelling Slash": {
+   "rating": 4,
+   "note": "A targeted dispel magic on each hit, greater from 14th. Once per creature per 24 hours.",
+   "page": 11,
+   "min_level": 9,
+   "db": "Dispelling Slash (Su)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "save": "none"
+  },
+  "technique:Limb-cutting Slash": {
+   "rating": 4,
+   "note": "Reflex or lose a limb: no flying, no casting with that arm, 1 Con bleed.",
+   "page": 11,
+   "min_level": 15,
+   "db": "Limb-cutting Slash (Su)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "save": "Reflex"
+  },
+  "technique:Hidden Slash": {
+   "rating": 3,
+   "note": "The foe may not notice it was cut, and you delay the damage for Cha minutes (hours from 12th, days from 18th). An assassin's story piece.",
+   "page": 12,
+   "min_level": 5,
+   "db": "Hidden Slash (Ex)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "save": "Perception"
+  },
+  "technique:Dimensional Slash": {
+   "rating": 3,
+   "note": "Reflex or teleported up to 30 ft., 60 ft. from 17th. Moves a foe to your allies or away from them.",
+   "page": 12,
+   "min_level": 13,
+   "db": "Dimensional Slash (Su)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "save": "Reflex"
+  },
+  "technique:Vacuum Slash": {
+   "rating": 2,
+   "note": "Pull a creature your size or smaller 5 ft. before you strike (Reflex), farther from 10th. Stepping closer usually does the same.",
+   "page": 12,
+   "min_level": 5,
+   "db": "Vacuum Slash (Ex)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "save": "Reflex"
+  },
+  "technique:Ranged Cut": {
+   "rating": 5,
+   "note": "Strike at 30 ft., 60 ft. from 6th, 120 ft. from 12th, with your melee attack and damage. Weapon dice one size smaller. The answer to flying and faraway foes.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Ranged Cut (Ex)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "save": "none"
+  },
+  "technique:Tornado Cut": {
+   "rating": 4,
+   "note": "One attack roll against everyone adjacent, 10 ft. from 10th. Leave out Cha squares for allies.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Tornado Cut (Ex)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "ask_your_gm": [
+    7
+   ],
+   "save": "none"
+  },
+  "technique:Flowing River Cut": {
+   "rating": 4,
+   "note": "Full round: move your speed without provoking and strike along the way. From 8th move twice your speed and strike two foes, from 16th any number.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Flowing River Cut (Ex)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "ask_your_gm": [
+    7
+   ],
+   "save": "none"
+  },
+  "technique:Long Cut": {
+   "rating": 4,
+   "note": "A 30-ft. line, 60 ft. from 11th: Reflex for half instead of an attack roll. Dice one size smaller.",
+   "page": 12,
+   "min_level": 5,
+   "db": "Long Cut (Ex)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "ask_your_gm": [
+    7
+   ],
+   "save": "Reflex half"
+  },
+  "technique:Explosive Cut": {
+   "rating": 4,
+   "note": "A 10-ft. burst within 60 ft., 20 ft. from 16th: Reflex for half. Dice one size smaller. With a slash from 10th it weakens a whole group.",
+   "page": 12,
+   "min_level": 9,
+   "db": "Explosive Cut (Su)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "ask_your_gm": [
+    7
+   ],
+   "save": "Reflex half"
+  },
+  "technique:Lunging Cut": {
+   "rating": 3,
+   "note": "+5 ft. reach on the strike, 10 ft. from 10th. Doesn't stack with Lunge. Ranged Cut reaches farther.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Lunging Cut (Ex)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "save": "none"
+  },
+  "technique:Bullet Slash": {
+   "rating": 4,
+   "note": "Gunblade Duelist only: fire the sword cane pistol as a free action with the strike. From 10th it rides along with another slash.",
+   "page": 12,
+   "min_level": 1,
+   "db": "Bullet Slash (Ex)",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "ask_your_gm": [
+    12
+   ],
+   "save": "none"
+  },
+  "kiai:Follow My Lead": {
+   "rating": 5,
+   "note": "1 spirit, free, when you hit: allies within 60 ft. add 1/2 your level to damage against that foe for Cha rounds. The more they attack, the better.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Follow My Lead",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "kiai:Soul-Rending Shout": {
+   "rating": 5,
+   "note": "Standard, 1 spirit: demoralize every enemy within 60 ft., even those immune to fear. 1 more spirit makes them frightened. A move action for 2 spirit.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Soul-Rending Shout",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "kiai:To Your Last Breath": {
+   "rating": 4,
+   "note": "Swift, 1 spirit: temporary hit points equal to level + Cha for Cha rounds. With 2 spirit, 1/2 level more each turn.",
+   "page": 13,
+   "min_level": 7,
+   "db": "To Your Last Breath",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "kiai:Ghost Blade": {
+   "rating": 4,
+   "note": "Free, 1 spirit: your weapon is ghost touch and you ignore blur, invisibility and other miss chances of your challenge target. 2 spirit: against everyone.",
+   "page": 13,
+   "min_level": 7,
+   "db": "Ghost Blade",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "kiai:Spirit Charge": {
+   "rating": 4,
+   "note": "Full round, 1 spirit: pass 60 ft. through anything and cut everyone you go by, each with its own slash. A standard action for 2 spirit.",
+   "page": 13,
+   "min_level": 11,
+   "db": "Spirit Charge",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "kiai:Rebuke Sorcery": {
+   "rating": 4,
+   "note": "Immediate, 2 spirit: you and allies within 60 ft. add your Cha to saves against spells for 1 round a level. Use it before the first spell.",
+   "page": 13,
+   "min_level": 15,
+   "db": "Rebuke Sorcery",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "kiai:Yojimbo's Presence": {
+   "rating": 4,
+   "note": "Move, 2 spirit: swap places with any ally within 60 ft. who is attacked, and strike the attacker first.",
+   "page": 13,
+   "min_level": 15,
+   "db": "Yojimbo's Presence",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "kiai:Shogun's Demand": {
+   "rating": 4,
+   "note": "Standard, 3 spirit: for 1 minute no flying, no teleporting, no illusions and no leaving a 60-ft. field.",
+   "page": 13,
+   "min_level": 19,
+   "db": "Shogun's Demand",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "kiai:Duty's Call, Compulsion": {
+   "rating": 4,
+   "note": "Duty's Call works on compulsions, such as dominate person. This one saves lives.",
+   "page": 13,
+   "min_level": 11,
+   "db": "Duty's Call, Compulsion",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "kiai:Regroup": {
+   "rating": 3,
+   "note": "Standard, 1 spirit: freedom of movement for you, and allies may move 60 ft. toward you. 2 spirit teleports them. Gets a party out of trouble.",
+   "page": 13,
+   "min_level": 11,
+   "db": "Regroup",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "kiai:Duty's Call": {
+   "rating": 3,
+   "note": "Standard, 1 spirit: touch an ally under a fear effect for a new save with your Cha as a bonus.",
+   "page": 13,
+   "min_level": 3,
+   "db": "Duty's Call",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "kiai:Duty's Call, Charm": {
+   "rating": 3,
+   "note": "Duty's Call works on charms.",
+   "page": 13,
+   "min_level": 7,
+   "db": "Duty's Call, Charm",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "kiai:Duty's Call, Possession": {
+   "rating": 3,
+   "note": "Duty's Call works on possession.",
+   "page": 13,
+   "min_level": 15,
+   "db": "Duty's Call, Possession",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "kiai:Duty's Call, Mind": {
+   "rating": 3,
+   "note": "Duty's Call works on any mind-affecting effect.",
+   "page": 13,
+   "min_level": 19,
+   "db": "Duty's Call, Mind",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/"
+  },
+  "social:Social Grace": {
+   "rating": 4,
+   "note": "+4 on one Int, Wis or Cha skill, such as Intimidate or Diplomacy (not Perception or Use Magic Device). It counts whenever you are in your social identity, which for you is always. Another skill at 5th and every four levels.",
+   "page": 14,
+   "min_level": 2,
+   "db": "Social Grace (Ex)",
+   "ref": "classes/vigilante-talents.md:997-1003",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/VigilanteTalents.aspx"
+  },
+  "social:Gossip Collector": {
+   "rating": 3,
+   "note": "Gather information in 1d4 × 10 minutes where you are known.",
+   "page": 14,
+   "min_level": 2,
+   "db": "Gossip Collector (Ex)",
+   "ref": "classes/vigilante-talents.md:387-393",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/VigilanteTalents.aspx"
+  },
+  "social:Loyal Aid": {
+   "rating": 3,
+   "note": "In your area of renown, +1/2 level on Diplomacy to gather information, and allies who spread false trails for you.",
+   "page": 14,
+   "min_level": 6,
+   "db": "Loyal Aid (Ex)",
+   "ref": "classes/vigilante-talents.md:587-597",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/VigilanteTalents.aspx"
+  },
+  "social:Celebrity Discount": {
+   "rating": 3,
+   "note": "10% off items of 500 gp or less in your area of renown. The limit rises to 2,000 gp with great renown and 8,000 gp with incredible renown.",
+   "page": 14,
+   "min_level": 6,
+   "db": "Celebrity Discount (Ex)",
+   "ref": "classes/vigilante-talents.md:147-153",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/VigilanteTalents.aspx"
+  },
+  "social:Safe House": {
+   "rating": 3,
+   "note": "A hidden refuge in your area of renown, up to 10 ft. a side per level.",
+   "page": 14,
+   "min_level": 2,
+   "db": "Safe House (Ex)",
+   "ref": "classes/vigilante-talents.md:877-883",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/VigilanteTalents.aspx"
+  },
+  "social:Well-Known Expert": {
+   "rating": 3,
+   "note": "Take 10 to aid another on Appraise, Craft and Knowledge checks, and +1/2 level on Bluff to seem an expert.",
+   "page": 14,
+   "min_level": 2,
+   "db": "Well-Known Expert (Ex)",
+   "ref": "classes/vigilante-talents.md:1275-1285",
+   "source": "Spymaster's Handbook",
+   "aon": "https://www.aonprd.com/VigilanteTalents.aspx"
+  },
+  "social:Feign Innocence": {
+   "rating": 2,
+   "note": "The effect of an innocence spell in your area of renown.",
+   "page": 14,
+   "min_level": 6,
+   "db": "Feign Innocence (Ex)",
+   "ref": "classes/vigilante-talents.md:347-353",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/VigilanteTalents.aspx"
+  },
+  "social:Celebrity Perks": {
+   "rating": 2,
+   "note": "Free meals, lodging and small gifts in your area of renown.",
+   "page": 14,
+   "min_level": 6,
+   "db": "Celebrity Perks (Ex)",
+   "ref": "classes/vigilante-talents.md:157-163",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/VigilanteTalents.aspx"
+  },
+  "social:Triumphant Return": {
+   "rating": 2,
+   "note": "Three days in place of a week to win back renown somewhere you had it. The gate to Instant Recognition.",
+   "page": 14,
+   "min_level": 6,
+   "db": "Triumphant Return (Ex)",
+   "ref": "classes/vigilante-talents.md:1165-1171",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/VigilanteTalents.aspx"
+  },
+  "social:Instant Recognition": {
+   "rating": 2,
+   "note": "Four hours to move your renown to a new community. Needs incredible renown and Triumphant Return.",
+   "page": 14,
+   "min_level": 14,
+   "db": "Instant Recognition (Ex)",
+   "ref": "classes/vigilante-talents.md:517-523",
+   "source": "UI",
+   "aon": "https://www.aonprd.com/VigilanteTalents.aspx"
+  },
+  "archetype:Ancestral Inheritor": {
+   "rating": 5,
+   "note": "A biped eidolon at your full level that uses your weapon proficiencies. It can share your resolve, and from 4th you give it evolutions on the fly. No extra natural attacks.",
+   "page": 15,
+   "db": "Ancestral Inheritor",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/archetypes/ancestral-inheritor-legendary-samurai-archetype/",
+   "replaces": "challenge, kiai arts, banner, greater banner. changes resolve"
+  },
+  "archetype:Ronin": {
+   "rating": 4,
+   "note": "No challenge, but you may trade it for any feature that replaces challenge, such as Weapon Training. Improved and Greater Dirty Trick free (2nd, 6th), rogue talents, uncanny dodge (4th, 10th).",
+   "page": 15,
+   "db": "Ronin",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/archetypes/ronin-legendary-samurai-archetype/",
+   "replaces": "determined (resolve), banner, greater banner. changes renown, warrior's grace"
+  },
+  "archetype:Yojimbo": {
+   "rating": 4,
+   "note": "Name a bonded ally with your challenge: it gains your Cha as dodge AC against the foe, and you share resolve with it. Temporary hit points at 4th, DR/adamantine at 9th, take a blow for it at 5th. Challenge damage is halved.",
+   "page": 15,
+   "db": "Yojimbo",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/archetypes/yojimbo-legendary-samurai-archetype/",
+   "replaces": "banner, greater banner, dragon defense. changes challenge, resolve, greater resolve"
+  },
+  "archetype:Oni Warrior": {
+   "rating": 4,
+   "note": "A barbarian's rage at full level and one rage power. Strike with any bludgeoning melee weapon and no sheath. Gore attacks from 6th. No cuts.",
+   "page": 15,
+   "db": "Oni Warrior",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/archetypes/oni-warrior-legendary-samurai-archetype/",
+   "replaces": "challenge, sheath control, sheathe block, advanced blade, iaijutsu mastery, last stand. changes weapon proficiencies, iaijutsu strike and technique"
+  },
+  "archetype:Master Striker": {
+   "rating": 4,
+   "note": "Strike with your fists: a monk's unarmed damage, no sheath, and your Cha to AC in light or no armor. Take Improved Unarmed Strike yourself.",
+   "page": 15,
+   "db": "Master Striker",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/archetypes/master-striker-legendary-samurai-archetype/",
+   "ask_your_gm": [
+    13
+   ],
+   "replaces": "sheath control, sheathe block. changes proficiencies, iaijutsu strike"
+  },
+  "archetype:Yumi Sniper": {
+   "rating": 4,
+   "note": "Strike with a bow. Precise Shot free. From 10th, two arrows with Rapid Shot, both carrying the slash. No cuts. Challenge is melee only, so swap it for Studied Target.",
+   "page": 15,
+   "db": "Yumi Sniper",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/archetypes/yumi-sniper-legendary-samurai-archetype/",
+   "replaces": "sheath control, iaijutsu mastery. changes weapon proficiencies, iaijutsu strike and technique"
+  },
+  "archetype:Soul Blade": {
+   "rating": 4,
+   "note": "A spirit weapon that grows to +5 and pays for itself. It stores spirit between fights and gains some on critical hits. No challenge and no free Vital Strike.",
+   "page": 15,
+   "db": "Soul Blade",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/archetypes/soul-blade-legendary-samurai-archetype/",
+   "ask_your_gm": [
+    11
+   ],
+   "replaces": "challenge, advanced blade, last stand"
+  },
+  "archetype:Steed Lord": {
+   "rating": 3,
+   "note": "A cavalier's mount at your full level. It moves, you strike. Weaker indoors.",
+   "page": 15,
+   "db": "Steed Lord",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/archetypes/steed-lord-legendary-samurai-archetype/",
+   "ask_your_gm": [
+    14
+   ],
+   "replaces": "unstoppable (resolve), all duty's call kiai arts"
+  },
+  "archetype:Gunblade Duelist": {
+   "rating": 3,
+   "note": "A free sword cane pistol: cut and shoot in one strike. No resolve and no cuts.",
+   "page": 15,
+   "db": "Gunblade Duelist",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/archetypes/gunblade-duelist-legendary-samurai-archetype/",
+   "ask_your_gm": [
+    12
+   ],
+   "replaces": "resolve, greater resolve, iaijutsu mastery. changes weapon proficiencies, sheath control, iaijutsu technique"
+  },
+  "archetype:Samurai Spherelord": {
+   "rating": null,
+   "note": "Spheres of Power spellcasting in place of challenge, techniques and kiai arts. Not rated: the reference files don't hold the Spheres rules.",
+   "page": 15,
+   "db": "Samurai Spherelord",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/archetypes/samurai-spherelord-legendary-samurai-archetype/",
+   "ask_your_gm": [
+    17
+   ],
+   "replaces": "challenge, iaijutsu technique, kiai arts. changes proficiencies"
+  },
+  "archetype:Alternate feature: Studied Target": {
+   "rating": 4,
+   "note": "+1 on attacks, damage and your save DCs against one foe, rising to +5 against five foes. A move action, swift from 7th. Works with a bow, and with the Yumi Sniper.",
+   "page": 16,
+   "db": "Alternate feature: Studied Target",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "show": "Studied Target",
+   "replaces": "challenge"
+  },
+  "archetype:Alternate feature: Weapon Training": {
+   "rating": 4,
+   "note": "Weapon Focus at 1st, Weapon Specialization at 2nd, then +1 attack and damage from 5th, up to +4. Always on, against everyone.",
+   "page": 16,
+   "db": "Alternate feature: Weapon Training",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "show": "Weapon Training",
+   "replaces": "challenge"
+  },
+  "archetype:Alternate feature: Shifter Aspects": {
+   "rating": 4,
+   "note": "Permanent animal aspects: Bull, Bear or Tiger add +2 to Str, Con or Dex, +4 at 8th and +6 at 15th. That saves a belt.",
+   "page": 16,
+   "db": "Alternate feature: Shifter Aspects",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "ask_your_gm": [
+    10
+   ],
+   "show": "Shifter Aspects",
+   "replaces": "warrior's grace"
+  },
+  "archetype:Alternate feature: Rogue Talents": {
+   "rating": 4,
+   "note": "A rogue talent at 2nd and every four levels, advanced ones from 10th. The advanced talent \"feat\" can even buy Extra Iaijutsu Technique.",
+   "page": 16,
+   "db": "Alternate feature: Rogue Talents",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "show": "Rogue Talents",
+   "replaces": "warrior's grace"
+  },
+  "archetype:Alternate feature: AC Bonus": {
+   "rating": 4,
+   "note": "Cha to AC with no armor, +1 at 4th and every four levels. Works on touch attacks and when flat-footed.",
+   "page": 16,
+   "db": "Alternate feature: AC Bonus",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "show": "AC Bonus",
+   "replaces": "armor proficiencies"
+  },
+  "archetype:Alternate feature: Samurai's Finesse": {
+   "rating": 4,
+   "note": "Weapon Finesse free with every one-handed slashing or piercing weapon you know, plus spears and the naginata. The strike loses its two-handed damage.",
+   "page": 16,
+   "db": "Alternate feature: Samurai's Finesse",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Weapon Finesse is removed from the feat list, and a katana is not a light or agile weapon, so this feature is still what lets you use Dex. ASK YOUR GM.",
+    "page": 41
+   },
+   "show": "Samurai's Finesse",
+   "replaces": "nothing. changes iaijutsu strike"
+  },
+  "archetype:Alternate feature: Skirmisher's Strike": {
+   "rating": 4,
+   "note": "Move 10 ft., then strike with any slashing or piercing melee weapon, two-handed ones too. No sheath needed.",
+   "page": 16,
+   "db": "Alternate feature: Skirmisher's Strike",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "show": "Skirmisher's Strike",
+   "replaces": "nothing. changes iaijutsu strike"
+  },
+  "archetype:Alternate feature: Bonus Feats": {
+   "rating": 3,
+   "note": "A combat feat at 3rd, 7th, 11th, 15th and 19th, as a fighter of your level. You lose every kiai art.",
+   "page": 16,
+   "db": "Alternate feature: Bonus Feats",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "show": "Bonus Feats",
+   "replaces": "kiai arts"
+  },
+  "archetype:Alternate feature: Spellcasting": {
+   "rating": 3,
+   "note": "Ranger or bloodrager spells from 4th, with Cha. Few and late, but useful wands open up.",
+   "page": 16,
+   "db": "Alternate feature: Spellcasting",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "show": "Spellcasting",
+   "replaces": "kiai arts"
+  },
+  "archetype:Alternate feature: Elemental Focus": {
+   "rating": 3,
+   "note": "A kineticist's utility talents, paid for with spirit in place of burn.",
+   "page": 16,
+   "db": "Alternate feature: Elemental Focus",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "show": "Elemental Focus",
+   "replaces": "kiai arts"
+  },
+  "archetype:Alternate feature: Favored Enemy": {
+   "rating": 2,
+   "note": "+2 on attacks and damage against chosen creature types, more later. Only as good as your guess about the campaign.",
+   "page": 16,
+   "db": "Alternate feature: Favored Enemy",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "show": "Favored Enemy",
+   "replaces": "challenge"
+  },
+  "archetype:Alternate feature: Sneak Attack": {
+   "rating": 2,
+   "note": "+1d6, up to +5d6, in place of every technique. You give up what makes the class.",
+   "page": 16,
+   "db": "Alternate feature: Sneak Attack",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "show": "Sneak Attack",
+   "replaces": "iaijutsu technique"
+  },
+  "archetype:Alternate feature: Bardic Performance": {
+   "rating": 2,
+   "note": "Performances without inspire courage and the other good ones.",
+   "page": 16,
+   "db": "Alternate feature: Bardic Performance",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "show": "Bardic Performance",
+   "replaces": "warrior's grace"
+  },
+  "archetype:Alternate feature: Armor Proficiencies": {
+   "rating": 2,
+   "note": "All shields, tower shields included, but no heavy armor.",
+   "page": 17,
+   "db": "Alternate feature: Armor Proficiencies",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "show": "Armor Proficiencies",
+   "replaces": "nothing. changes armor proficiencies"
+  },
+  "archetype:Alternate feature: Weapon Proficiencies": {
+   "rating": 2,
+   "note": "Three exotic weapons of your choice, but you lose martial weapons.",
+   "page": 17,
+   "db": "Alternate feature: Weapon Proficiencies",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "show": "Weapon Proficiencies",
+   "replaces": "nothing. changes weapon proficiencies"
+  },
+  "archetype:Alternate feature: Combat Training": {
+   "rating": null,
+   "note": "Spheres of Might combat talents in place of iaijutsu. Not rated: the reference files don't hold the Spheres rules.",
+   "page": 17,
+   "db": "Alternate feature: Combat Training",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/classes/alternate-classes/3rd-party-alternate-classes/3rd-party-alternate-classes-legendary-games/legendary-samurai/",
+   "ask_your_gm": [
+    17
+   ],
+   "show": "Combat Training",
+   "replaces": "iaijutsu strike, iaijutsu technique"
+  },
+  "feat:Extra Iaijutsu Technique": {
+   "rating": 5,
+   "note": "One more technique. Repeatable, and the best use of a spare slot all game.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Extra Iaijutsu Technique",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/feats/3rd-party-feats/legendary-games/extra-iaijutsu-technique-combat/"
+  },
+  "feat:Iaijutsu Expert": {
+   "rating": 5,
+   "note": "+2 DC on one technique and +1 on all the others.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Iaijutsu Expert",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/feats/3rd-party-feats/legendary-games/iaijutsu-expert-combat/"
+  },
+  "feat:Wizened Samurai": {
+   "rating": 4,
+   "note": "Wisdom in place of Charisma for all class abilities, and +2 on one Wis skill. Only before or at 1st level. Pairs with dwarves and oreads.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Wizened Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/feats/3rd-party-feats/legendary-games/wizened-samurai/"
+  },
+  "feat:Scholarly Samurai": {
+   "rating": 3,
+   "note": "The same with Intelligence, for more skills. Only before or at 1st level.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Scholarly Samurai",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/feats/3rd-party-feats/legendary-games/scholarly-samurai/"
+  },
+  "feat:Legacy Weapon": {
+   "rating": 3,
+   "note": "A masterwork weapon worth up to 500 gp, +1 damage with it, and it can be enhanced as if you had Craft Magic Arms and Armor. 1st level only.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Legacy Weapon",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/feats/3rd-party-feats/legendary-games/legacy-weapon/"
+  },
+  "feat:Blind Warrior": {
+   "rating": 1,
+   "note": "You are permanently blind in return for blindsense and a short blindsight. A roleplaying choice.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Blind Warrior",
+   "source": "Legendary Samurai (Legendary Games, 2018)",
+   "aon": "https://www.d20pfsrd.com/feats/3rd-party-feats/legendary-games/blind-warrior-combat/"
+  },
+  "feat:Power Attack": {
+   "rating": 5,
+   "note": "–1 attack for +2 damage, rising every 4 BAB, +50% in two hands.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Power Attack",
+   "ref": "feats/feats-p.md:2136-2173",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Power%20Attack",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Risky Strike gives the same trade to everyone.",
+    "page": 41
+   }
+  },
+  "feat:Weapon Focus": {
+   "rating": 4,
+   "note": "+1 attack with one weapon, and the gate to Dazzling Display and Slashing Grace.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Weapon Focus",
+   "ref": "feats/feats-w.md:433-460",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Focus",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Applies to a whole weapon group.",
+    "page": 41
+   }
+  },
+  "feat:Improved Critical": {
+   "rating": 4,
+   "note": "Double the threat range: a katana threatens on 15 to 20.",
+   "page": 18,
+   "min_level": 8,
+   "db": "Improved Critical",
+   "ref": "feats/feats-i.md:592-619",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Critical",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Applies to a whole weapon group.",
+    "page": 41
+   }
+  },
+  "feat:Devastating Strike": {
+   "rating": 4,
+   "note": "+2 damage for each extra Vital Strike die roll, +6 at most, and a critical hit multiplies it.",
+   "page": 18,
+   "min_level": 9,
+   "db": "Devastating Strike",
+   "ref": "feats/feats-d.md:1648-1662",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Devastating%20Strike"
+  },
+  "feat:Critical Focus": {
+   "rating": 4,
+   "note": "+4 to confirm critical hits; the gate to the critical feats.",
+   "page": 18,
+   "min_level": 9,
+   "db": "Critical Focus",
+   "ref": "feats/feats-c.md:3911-3934",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Critical%20Focus"
+  },
+  "feat:Furious Focus": {
+   "rating": 4,
+   "note": "No Power Attack penalty on your first attack each turn, but the weapon must really be in both hands. For the Skirmisher and the Oni Warrior.",
+   "page": 18,
+   "min_level": 1,
+   "db": "Furious Focus",
+   "ref": "feats/feats-f.md:3003-3026",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Furious%20Focus",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+    "page": 41
+   },
+   "ask_your_gm": [
+    18
+   ]
+  },
+  "feat:Staggering Critical": {
+   "rating": 3,
+   "note": "Critical hits stagger (Fortitude halves the time).",
+   "page": 18,
+   "min_level": 13,
+   "db": "Staggering Critical",
+   "ref": "feats/feats-s.md:5748-5764",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Staggering%20Critical"
+  },
+  "feat:Blinding Critical": {
+   "rating": 3,
+   "note": "Critical hits blind (Fortitude for dazzled).",
+   "page": 18,
+   "min_level": 15,
+   "db": "Blinding Critical",
+   "ref": "feats/feats-b.md:1378-1394",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Blinding%20Critical"
+  },
+  "feat:Improved Devastating Strike": {
+   "rating": 3,
+   "note": "The Devastating Strike bonus also helps confirm critical hits.",
+   "page": 18,
+   "min_level": 13,
+   "db": "Improved Devastating Strike",
+   "ref": "feats/feats-i.md:668-682",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Devastating%20Strike"
+  },
+  "feat:Staggering Blow": {
+   "rating": 3,
+   "note": "–2 on a Vital Strike attack to stagger the foe (Fortitude, Str-based). Once it recovers, that foe is immune for 24 hours.",
+   "page": 19,
+   "min_level": 8,
+   "db": "Staggering Blow",
+   "ref": "feats/feats-s.md:5735-5744",
+   "source": "Monster Codex",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Staggering%20Blow",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+    "page": 41
+   },
+   "ask_your_gm": [
+    18
+   ]
+  },
+  "feat:Death or Glory": {
+   "rating": 3,
+   "note": "One attack as a full-round action at +4 or more on attack, damage and confirmation against Large or larger foes, and it works with Vital Strike. The foe gets an attack back.",
+   "page": 19,
+   "min_level": 6,
+   "db": "Death or Glory",
+   "ref": "feats/feats-d.md:688-704",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Death%20or%20Glory",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+    "page": 41
+   },
+   "ask_your_gm": [
+    18
+   ]
+  },
+  "feat:Slashing Grace": {
+   "rating": 3,
+   "note": "Dex to damage with one light or one-handed slashing weapon. For Alternate feature: Samurai's Finesse. Your other hand must be free, so no sheathe block.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Slashing Grace",
+   "ref": "feats/feats-s.md:3430-3451",
+   "source": "ACG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Slashing%20Grace",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "Its prerequisite Weapon Finesse is removed by EitR. ASK YOUR GM.",
+    "page": 41
+   }
+  },
+  "feat:Furious Finish": {
+   "rating": 2,
+   "note": "Maximum Vital Strike dice while raging, but the rage ends. Oni Warrior only.",
+   "page": 19,
+   "min_level": 6,
+   "db": "Furious Finish",
+   "ref": "feats/feats-f.md:2990-2999",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Furious%20Finish"
+  },
+  "feat:Painful Blow": {
+   "rating": 2,
+   "note": "Twice a day a Vital Strike hit forces concentration checks.",
+   "page": 19,
+   "min_level": 6,
+   "db": "Painful Blow",
+   "ref": "feats/feats-p.md:137-146",
+   "source": "Arcane Anthology",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Painful%20Blow"
+  },
+  "feat:Intimidating Prowess": {
+   "rating": 4,
+   "note": "Add Str to Intimidate as well as Cha.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Intimidating Prowess",
+   "ref": "feats/feats-i.md:3152-3173",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Intimidating%20Prowess"
+  },
+  "feat:Cornugon Smash": {
+   "rating": 4,
+   "note": "A free demoralize whenever a Power Attack does damage. Intimidate 6 ranks.",
+   "page": 19,
+   "min_level": 6,
+   "db": "Cornugon Smash",
+   "ref": "feats/feats-c.md:2993-3002",
+   "source": "Hidden Devil Empire, Empire of Devils",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Cornugon%20Smash",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "It names Power Attack. ASK YOUR GM.",
+    "page": 41
+   },
+   "ask_your_gm": [
+    18
+   ]
+  },
+  "feat:Hurtful": {
+   "rating": 4,
+   "note": "After you demoralize a foe in reach, one more melee attack as a swift action.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Hurtful",
+   "ref": "feats/feats-h.md:1296-1305",
+   "source": "Monster Codex",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Hurtful",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "It names Power Attack. ASK YOUR GM.",
+    "page": 41
+   },
+   "ask_your_gm": [
+    18
+   ]
+  },
+  "feat:Shatter Defenses": {
+   "rating": 4,
+   "note": "Shaken or frightened foes you hit are flat-footed to you. Follows Nightmare Slash perfectly.",
+   "page": 19,
+   "min_level": 6,
+   "db": "Shatter Defenses",
+   "ref": "feats/feats-s.md:2138-2161",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Shatter%20Defenses"
+  },
+  "feat:Dazzling Display": {
+   "rating": 3,
+   "note": "Frighten everyone within 30 ft. as a full-round action. Soul-Rending Shout does it better, so take this only for Shatter Defenses.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Dazzling Display",
+   "ref": "feats/feats-d.md:351-374",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dazzling%20Display"
+  },
+  "feat:Dreadful Carnage": {
+   "rating": 3,
+   "note": "Drop a foe and demoralize every enemy within 30 ft. BAB +11.",
+   "page": 19,
+   "min_level": 11,
+   "db": "Dreadful Carnage",
+   "ref": "feats/feats-d.md:3907-3930",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Dreadful%20Carnage",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+    "page": 41
+   },
+   "ask_your_gm": [
+    18
+   ]
+  },
+  "feat:Gory Finish": {
+   "rating": 3,
+   "note": "Drop a foe with an attack action, then demoralize those nearby as a swift action.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Gory Finish",
+   "ref": "feats/feats-g.md:736-750",
+   "source": "UCom",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Gory%20Finish"
+  },
+  "feat:Combat Reflexes": {
+   "rating": 3,
+   "note": "More attacks of opportunity. Only one a round can be an iaijutsu strike.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Combat Reflexes",
+   "ref": "feats/feats-c.md:2176-2201",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Combat%20Reflexes"
+  },
+  "feat:Improved Initiative": {
+   "rating": 3,
+   "note": "+4 initiative.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Improved Initiative",
+   "ref": "feats/feats-i.md:1179-1200",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Initiative"
+  },
+  "feat:Lightning Reflexes": {
+   "rating": 3,
+   "note": "+2 Reflex, your weak save.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Lightning Reflexes",
+   "ref": "feats/feats-l.md:812-828",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lightning%20Reflexes"
+  },
+  "feat:Iron Will": {
+   "rating": 2,
+   "note": "+2 Will. The save is already good.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Iron Will",
+   "ref": "feats/feats-i.md:3311-3327",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Iron%20Will"
+  },
+  "feat:Lunge": {
+   "rating": 2,
+   "note": "+5 ft. reach on your turn, –2 AC. Doesn't stack with Lunging Cut.",
+   "page": 19,
+   "min_level": 6,
+   "db": "Lunge",
+   "ref": "feats/feats-l.md:1389-1412",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Lunge"
+  },
+  "feat:Improved Unarmed Strike": {
+   "rating": 5,
+   "note": "Fists as armed, lethal attacks. The Master Striker must take it at 1st, because the archetype doesn't grant it.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Improved Unarmed Strike",
+   "ref": "feats/feats-i.md:2103-2126",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Unarmed%20Strike",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Replaced by Unarmed Combatant (Dex 13), which the Master Striker takes in its place.",
+    "page": 41
+   },
+   "for": "Master Striker"
+  },
+  "feat:Extra Rage Power": {
+   "rating": 4,
+   "note": "One more rage power.",
+   "page": 19,
+   "min_level": 1,
+   "db": "Extra Rage Power",
+   "ref": "feats/feats-e.md:3531-3542",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Rage%20Power",
+   "for": "Oni Warrior"
+  },
+  "feat:Raging Vitality": {
+   "rating": 3,
+   "note": "+2 more Con while raging, and rage survives unconsciousness. Con 15.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Raging Vitality",
+   "ref": "feats/feats-r.md:205-214",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Raging%20Vitality",
+   "for": "Oni Warrior"
+  },
+  "feat:Extra Rage": {
+   "rating": 3,
+   "note": "6 more rounds of rage a day.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Extra Rage",
+   "ref": "feats/feats-e.md:3516-3527",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Rage",
+   "for": "Oni Warrior"
+  },
+  "feat:Point-Blank Shot": {
+   "rating": 4,
+   "note": "+1 attack and damage within 30 ft.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Point-Blank Shot",
+   "ref": "feats/feats-p.md:1813-1841",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Point-Blank%20Shot",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Now needs Precise Shot, which the Yumi Sniper has free.",
+    "page": 41
+   },
+   "for": "Yumi Sniper, Gunblade Duelist"
+  },
+  "feat:Deadly Aim": {
+   "rating": 4,
+   "note": "–1 attack for +2 ranged damage, rising with BAB.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Deadly Aim",
+   "ref": "feats/feats-d.md:436-459",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Deadly%20Aim",
+   "eitr": {
+    "rating": null,
+    "removed": true,
+    "note": "Risky Strike gives the same trade to everyone.",
+    "page": 41
+   },
+   "for": "Yumi Sniper"
+  },
+  "feat:Improved Precise Shot": {
+   "rating": 4,
+   "note": "Ignore cover and concealment short of total. Dex 19.",
+   "page": 20,
+   "min_level": 11,
+   "db": "Improved Precise Shot",
+   "ref": "feats/feats-i.md:1536-1552",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Precise%20Shot",
+   "for": "Yumi Sniper"
+  },
+  "feat:Precise Shot": {
+   "rating": 3,
+   "note": "Shoot into melee without the –4. Free for the Yumi Sniper.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Precise Shot",
+   "ref": "feats/feats-p.md:2324-2338",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Precise%20Shot",
+   "eitr": {
+    "rating": 4,
+    "removed": false,
+    "note": "No longer needs Point-Blank Shot.",
+    "page": 41
+   },
+   "for": "Gunblade Duelist"
+  },
+  "feat:Extra Evolution": {
+   "rating": 4,
+   "note": "+1 evolution point for the guardian, once at 1st and again at 5th, 10th, 15th and 20th.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Extra Evolution",
+   "ref": "feats/feats-e.md:3168-3179",
+   "source": "UM",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Extra%20Evolution",
+   "for": "Ancestral Inheritor"
+  },
+  "feat:Resilient Eidolon": {
+   "rating": 2,
+   "note": "The guardian stays a while after you fall.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Resilient Eidolon",
+   "ref": "feats/feats-r.md:1294-1305",
+   "source": "UM",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Resilient%20Eidolon",
+   "for": "Ancestral Inheritor"
+  },
+  "feat:Mounted Combat": {
+   "rating": 4,
+   "note": "A Ride check negates one hit on your mount each round.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Mounted Combat",
+   "ref": "feats/feats-m.md:2414-2437",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Mounted%20Combat",
+   "for": "Steed Lord"
+  },
+  "feat:Indomitable Mount": {
+   "rating": 3,
+   "note": "A Ride check in place of one mount saving throw a round.",
+   "page": 20,
+   "min_level": 5,
+   "db": "Indomitable Mount",
+   "ref": "feats/feats-i.md:2409-2418",
+   "source": "Cities of MathFinder World",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Indomitable%20Mount",
+   "for": "Steed Lord"
+  },
+  "feat:Bodyguard": {
+   "rating": 3,
+   "note": "Use an attack of opportunity to aid an adjacent ally's AC.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Bodyguard",
+   "ref": "feats/feats-b.md:2050-2073",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Bodyguard",
+   "for": "Yojimbo"
+  },
+  "feat:Weapon Specialization": {
+   "rating": 3,
+   "note": "+2 damage with your weapon. Needs fighter levels, which this class doesn't count: get it through Alternate feature: Weapon Training or Alternate feature: Bonus Feats.",
+   "page": 20,
+   "min_level": 1,
+   "db": "Weapon Specialization",
+   "ref": "feats/feats-w.md:526-561",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/FeatDisplay.aspx?ItemName=Weapon%20Specialization",
+   "eitr": {
+    "rating": 3,
+    "removed": false,
+    "note": "Applies to a whole weapon group.",
+    "page": 41
+   },
+   "for": "Weapon Training, Bonus Feats"
+  },
+  "multiclass:Fighter 1 to 2": {
+   "rating": 3,
+   "note": "One or two bonus combat feats. Costs a step on every class ability.",
+   "page": 21
+  },
+  "multiclass:Paladin 2": {
+   "rating": 3,
+   "note": "Charisma to all saves at 2nd, on a class that already wants Charisma. Fixes your Reflex save. Lawful good only.",
+   "page": 21
+  },
+  "multiclass:Barbarian 1": {
+   "rating": 2,
+   "note": "Rage and fast movement. The Oni Warrior gets rage at full level without leaving the class.",
+   "page": 21
+  },
+  "multiclass:Swashbuckler 1": {
+   "rating": 2,
+   "note": "Finesse and panache with Charisma, but its deeds want a piercing weapon. Slashing Grace makes the chosen blade count.",
+   "page": 21
+  },
+  "multiclass:Samurai or cavalier": {
+   "rating": 1,
+   "note": "Their challenge and this class's challenge are separate features with separate levels. Don't mix them.",
+   "page": 21
+  },
+  "prestige:Stalwart Defender": {
+   "rating": 3,
+   "note": "d12, full BAB. A defensive stance for a Yojimbo. Needs BAB +7, Dodge, Endurance and Toughness. You stand still, which wastes a mobile striker.",
+   "page": 21,
+   "db": "Stalwart Defender",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Stalwart%20Defender"
+  },
+  "prestige:Duelist": {
+   "rating": 2,
+   "note": "Needs Weapon Finesse, Dodge and Mobility. For an unarmored finesse build with Slashing Grace, but techniques stop growing.",
+   "page": 21,
+   "db": "Duelist",
+   "source": "CRB",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Duelist"
+  },
+  "prestige:Battle Herald": {
+   "rating": 2,
+   "note": "Needs BAB +4, a challenge, inspire courage and social skills, so a bard or skald level too. A second leader's kit that slows the first.",
+   "page": 21,
+   "db": "Battle Herald",
+   "source": "APG",
+   "aon": "https://www.aonprd.com/PrestigeClassesDisplay.aspx?ItemName=Battle%20Herald"
+  },
+  "item:Katana": {
+   "rating": 5,
+   "note": "1d8, 18 to 20 ×2. The most critical hits: 15 to 20 with Improved Critical. 50 gp.",
+   "page": 22,
+   "db": "Katana",
+   "ref": "equipment/weapons-exotic.md:1469-1484",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Katana"
+  },
+  "item:Falcata": {
+   "rating": 5,
+   "note": "1d8, 19 to 20 ×3. The biggest critical hits. 18 gp.",
+   "page": 22,
+   "db": "Falcata",
+   "ref": "equipment/weapons-exotic.md:835-853",
+   "source": "UE, MathFinder Campaign Setting, Adventurer's Armory",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Falcata"
+  },
+  "item:Bastard sword": {
+   "rating": 4,
+   "note": "1d10, 19 to 20 ×2. A little more from Vital Strike.",
+   "page": 22,
+   "db": "Bastard sword",
+   "ref": "equipment/weapons-exotic.md:124-151",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Bastard%20sword"
+  },
+  "item:Split-blade sword": {
+   "rating": 4,
+   "note": "2d6 ×2: the most Vital Strike damage of any one-handed slashing blade, but –2 on attacks if your Dex is under 15. 200 gp.",
+   "page": 22,
+   "db": "Split-blade sword",
+   "ref": "equipment/weapons-exotic.md:2498-2513",
+   "source": "Martial Arts Handbook",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Split-blade%20sword"
+  },
+  "item:Rhoka sword": {
+   "rating": 3,
+   "note": "1d8, 18 to 20 ×2. A katana by another name.",
+   "page": 22,
+   "db": "Rhoka sword",
+   "ref": "equipment/weapons-exotic.md:2075-2093",
+   "source": "UE, Into the Hidden Underworld, Adventurer's Armory",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Rhoka%20sword"
+  },
+  "item:Dwarven waraxe": {
+   "rating": 3,
+   "note": "1d10 ×3.",
+   "page": 22,
+   "db": "Dwarven waraxe",
+   "ref": "equipment/weapons-exotic.md:699-714",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Dwarven%20waraxe"
+  },
+  "item:Nodachi": {
+   "rating": 4,
+   "note": "1d10, 18 to 20 ×2, two-handed. Skirmisher's Strike only.",
+   "page": 22,
+   "db": "Nodachi",
+   "ref": "equipment/weapons-martial.md:1255-1270",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Nodachi",
+   "for": "Skirmisher"
+  },
+  "item:Naginata": {
+   "rating": 3,
+   "note": "1d8 ×4 with reach, two-handed. Skirmisher's Strike, or Samurai's Finesse.",
+   "page": 22,
+   "db": "Naginata",
+   "ref": "equipment/weapons-martial.md:1217-1232",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Naginata",
+   "for": "Skirmisher"
+  },
+  "item:Earth breaker": {
+   "rating": 4,
+   "note": "2d6 ×3, two-handed bludgeoning.",
+   "page": 22,
+   "db": "Earth breaker",
+   "ref": "equipment/weapons-martial.md:391-409",
+   "source": "UE, Rise of the Hidden Sin-Wizards Player's Guide, Curse of the Hidden Crimson Throne Player's Guide",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Earth%20breaker",
+   "for": "Oni Warrior"
+  },
+  "item:Tetsubo": {
+   "rating": 4,
+   "note": "1d10 ×4, two-handed bludgeoning. Critical Smash can make it 19 to 20 ×2.",
+   "page": 22,
+   "db": "Tetsubo",
+   "ref": "equipment/weapons-exotic.md:2634-2649",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Tetsubo",
+   "for": "Oni Warrior"
+  },
+  "item:Composite longbow": {
+   "rating": 4,
+   "note": "For the bow strike, with a Strength rating to match yours.",
+   "page": 22,
+   "db": "Composite longbow",
+   "ref": "equipment/weapons-martial.md:270-287",
+   "source": "Ranged Tactics Toolbox, CRB, UE",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Composite%20longbow",
+   "for": "Yumi Sniper"
+  },
+  "item:Sword cane pistol": {
+   "rating": 3,
+   "note": "The Gunblade Duelist starts with one, a 775 gp value.",
+   "page": 22,
+   "db": "Sword cane pistol",
+   "ref": "equipment/weapons-firearm.md:1652-1667",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Sword%20cane%20pistol",
+   "ask_your_gm": [
+    12
+   ],
+   "for": "Gunblade Duelist"
+  },
+  "item:Belt of Giant Strength": {
+   "rating": 5,
+   "note": "+2 to +6 Str, times one and a half on your strike. 4,000 to 36,000 gp.",
+   "page": 22,
+   "db": "Belt of Giant Strength",
+   "ref": "magic-items/wondrous-belts.md:175-197",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Belt%20of%20Giant%20Strength2"
+  },
+  "item:Headband of Alluring Charisma": {
+   "rating": 5,
+   "note": "+2 to +6 Cha: DCs, spirit cap and durations. 4,000 to 36,000 gp.",
+   "page": 22,
+   "db": "Headband of Alluring Charisma",
+   "ref": "magic-items/wondrous-headband.md:216-238",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Headband%20of%20Alluring%20Charisma2"
+  },
+  "item:Cloak of Resistance": {
+   "rating": 5,
+   "note": "+1 to +5 on all saves. Reflex needs it.",
+   "page": 22,
+   "db": "Cloak of Resistance",
+   "ref": "magic-items/wondrous-shoulders.md:683-705",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Cloak%20of%20Resistance1"
+  },
+  "item:Scabbard of Vigor": {
+   "rating": 4,
+   "note": "Once a day, draw the blade with +4 for a round, down to +1 for ten rounds. You draw it every round anyway. 1,800 gp.",
+   "page": 23,
+   "db": "Scabbard of Vigor",
+   "ref": "magic-items/wondrous-other-n-s.md:3912-3937",
+   "source": "UE, APG",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Scabbard%20of%20Vigor"
+  },
+  "item:Champion's Banner": {
+   "rating": 4,
+   "note": "Any character with challenge counts as four levels higher for it: +4 damage. You must carry it on a pole or staff, so plan a hand for it. 8,000 gp.",
+   "page": 23,
+   "db": "Champion's Banner",
+   "ref": "magic-items/wondrous-other-a-c.md:3956-3972",
+   "source": "Knights of the Hidden Middle Sea",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Champion%27s%20Banner"
+  },
+  "item:Belt of Physical Might": {
+   "rating": 4,
+   "note": "Str and Con, or Str and Dex, together. 10,000 to 90,000 gp.",
+   "page": 23,
+   "db": "Belt of Physical Might",
+   "ref": "magic-items/wondrous-belts.md:324-347",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Belt%20of%20Physical%20Might2"
+  },
+  "item:Scabbard of Keen Edges": {
+   "rating": 4,
+   "note": "Keen edge three times a day. Skip it if you take Improved Critical, since they don't stack. 16,000 gp.",
+   "page": 23,
+   "db": "Scabbard of Keen Edges",
+   "ref": "magic-items/wondrous-other-n-s.md:3765-3789",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Scabbard%20of%20Keen%20Edges"
+  },
+  "item:Scabbard of the Efreet": {
+   "rating": 4,
+   "note": "Any blade drawn from it is flaming for 5 rounds, and three times a day flaming burst. 41,000 gp.",
+   "page": 23,
+   "db": "Scabbard of the Efreet",
+   "ref": "magic-items/wondrous-other-n-s.md:3854-3870",
+   "source": "Hidden Middle Sea Combat",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Scabbard%20of%20the%20Efreet"
+  },
+  "item:Tunic of Deadly Might": {
+   "rating": 2,
+   "note": "Twice a day a critical hit on your challenge target is also thundering. Its text names the samurai. 6,000 gp.",
+   "page": 23,
+   "db": "Tunic of Deadly Might",
+   "ref": "magic-items/wondrous-chest.md:1061-1081",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Tunic%20of%20Deadly%20Might",
+   "ask_your_gm": [
+    16
+   ]
+  },
+  "item:Circlet of Persuasion": {
+   "rating": 3,
+   "note": "+3 on Charisma-based checks, Intimidate included. Head slot, so it goes with a headband. 4,500 gp.",
+   "page": 23,
+   "db": "Circlet of Persuasion",
+   "ref": "magic-items/wondrous-head.md:512-529",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Circlet%20of%20Persuasion"
+  },
+  "item:Scabbard of Stanching": {
+   "rating": 3,
+   "note": "Stops your bleeding. 5,000 gp.",
+   "page": 23,
+   "db": "Scabbard of Stanching",
+   "ref": "magic-items/wondrous-other-n-s.md:3831-3850",
+   "source": "UE, APG",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Scabbard%20of%20Stanching"
+  },
+  "item:Gloves of Dueling": {
+   "rating": 3,
+   "note": "+2 to weapon training's bonus. Only with Alternate feature: Weapon Training. 15,000 gp.",
+   "page": 23,
+   "db": "Gloves of Dueling",
+   "ref": "magic-items/wondrous-hands.md:850-873",
+   "source": "UE, APG",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Gloves%20of%20Dueling",
+   "for": "Weapon Training"
+  },
+  "item:Ring of Protection": {
+   "rating": 3,
+   "note": "+1 to +5 deflection AC.",
+   "page": 23,
+   "db": "Ring of Protection",
+   "ref": "magic-items/rings.md:1806-1825",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Protection1"
+  },
+  "item:Amulet of Natural Armor": {
+   "rating": 3,
+   "note": "+1 to +5 natural armor.",
+   "page": 23,
+   "db": "Amulet of Natural Armor",
+   "ref": "magic-items/wondrous-neck.md:429-455",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Amulet%20of%20Natural%20Armor1"
+  },
+  "item:Amulet of Mighty Fists": {
+   "rating": 4,
+   "note": "Enhancement for fists.",
+   "page": 23,
+   "db": "Amulet of Mighty Fists",
+   "ref": "magic-items/wondrous-neck.md:375-425",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Amulet%20of%20Mighty%20Fists1",
+   "for": "Master Striker"
+  },
+  "item:Bracers of Armor": {
+   "rating": 4,
+   "note": "Armor bonus with no armor, so Cha to AC keeps working.",
+   "page": 23,
+   "db": "Bracers of Armor",
+   "ref": "magic-items/wondrous-wrist.md:393-441",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Bracers%20of%20Armor1",
+   "for": "AC Bonus"
+  },
+  "item:Headband of Deathless Devotion": {
+   "rating": 2,
+   "note": "Its resolve bonus names the samurai and counts daily uses you don't have. The Charisma headband is better. 6,400 gp.",
+   "page": 23,
+   "db": "Headband of Deathless Devotion",
+   "ref": "magic-items/wondrous-headband.md:315-339",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Headband%20of%20Deathless%20Devotion",
+   "ask_your_gm": [
+    16
+   ]
+  },
+  "item:O-yoroi": {
+   "rating": 4,
+   "note": "Heavy, +8 armor, max Dex +2. 1,700 gp.",
+   "page": 23,
+   "db": "O-yoroi",
+   "ref": "equipment/armor-heavy.md:226-240",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentArmorDisplay.aspx?ItemName=O-yoroi"
+  },
+  "item:Full plate": {
+   "rating": 4,
+   "note": "Heavy, +9 armor, max Dex +1. 1,500 gp.",
+   "page": 23,
+   "db": "Full plate",
+   "ref": "equipment/armor-heavy.md:82-96",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/EquipmentArmorDisplay.aspx?ItemName=Full%20plate"
+  },
+  "item:Tatami-do": {
+   "rating": 3,
+   "note": "Heavy, +7 armor, max Dex +3. 1,000 gp.",
+   "page": 23,
+   "db": "Tatami-do",
+   "ref": "equipment/armor-heavy.md:283-297",
+   "source": "UE, UCom",
+   "aon": "https://www.aonprd.com/EquipmentArmorDisplay.aspx?ItemName=Tatami-do"
+  },
+  "item:Celestial Armor": {
+   "rating": 3,
+   "note": "Light enough for a finesse build with heavy-armor protection. 22,400 gp.",
+   "page": 23,
+   "db": "Celestial Armor",
+   "ref": "magic-items/armor-and-shields-a-l.md:1248-1262",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicArmorDisplay.aspx?ItemName=Celestial%20Armor"
+  },
+  "item:Fortification": {
+   "rating": 4,
+   "note": "Armor that may turn critical hits into normal ones.",
+   "page": 23,
+   "db": "Fortification",
+   "ref": "magic-items/armor-and-shields-a-l.md:2724-2741",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicArmorDisplay.aspx?ItemName=Fortification%20%28light%29"
+  },
+  "item:Impact": {
+   "rating": 4,
+   "note": "A +2 weapon property: damage dice one size larger, which Vital Strike rolls again and again.",
+   "page": 23,
+   "db": "Impact",
+   "ref": "magic-items/weapons-f-o.md:1977-1998",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Impact"
+  },
+  "item:Cruel": {
+   "rating": 4,
+   "note": "A +1 property: hits on a shaken foe also sicken it. Made for Nightmare Slash.",
+   "page": 23,
+   "db": "Cruel",
+   "ref": "magic-items/weapons-a-e.md:2122-2136",
+   "source": "UE, ARG",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Cruel"
+  },
+  "item:Keen": {
+   "rating": 3,
+   "note": "A +1 property that doubles the threat range. Doesn't stack with Improved Critical.",
+   "page": 23,
+   "db": "Keen",
+   "ref": "magic-items/weapons-f-o.md:2367-2381",
+   "source": "UE, CRB",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Keen"
+  },
+  "item:Furious": {
+   "rating": 3,
+   "note": "A +1 property that is +2 better while you rage.",
+   "page": 23,
+   "db": "Furious",
+   "ref": "magic-items/weapons-f-o.md:696-710",
+   "source": "UE, APG",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Furious",
+   "for": "Oni Warrior"
+  },
+  "item:Valiant": {
+   "rating": 2,
+   "note": "A +1 property against your challenge target. Its text names the cavalier.",
+   "page": 23,
+   "db": "Valiant",
+   "ref": "magic-items/weapons-u-z.md:153-167",
+   "source": "UE",
+   "aon": "https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Valiant",
+   "ask_your_gm": [
+    16
+   ]
+  }
+ },
+ "builds": [
+  {
+   "name": "Build path 1: The Iaijutsu Master",
+   "level": 20,
+   "summary_only": true,
+   "page": 25,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ],
+   "summary": "The class as written, and the best place to start. A katana leaves its sheath once a round, hits as if in two hands, and leaves the foe shaken, stunned or drained. You need no archetype and give nothing up."
+  },
+  {
+   "name": "Build path 2: The Daimyo",
+   "level": 20,
+   "summary_only": true,
+   "page": 26,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ],
+   "summary": "A commander whose shout breaks armies. High Charisma, a big Intimidate bonus and Soul-Rending Shout shake everyone within 60 ft., undead included. Follow My Lead then turns your hit into everyone's damage."
+  },
+  {
+   "name": "Build path 3: The Unarmored Duelist",
+   "level": 20,
+   "summary_only": true,
+   "page": 27,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ],
+   "summary": "A swordfighter in plain clothes. Samurai's Finesse lets Dexterity guide a katana, Slashing Grace adds it to damage, and AC Bonus adds Charisma to AC, touch AC included. You have the best Reflex save and initiative of these paths."
+  },
+  {
+   "name": "Build path 4: The Bodyguard",
+   "level": 20,
+   "summary_only": true,
+   "page": 28,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ],
+   "summary": "The Yojimbo stands beside one ally and makes sure nothing reaches it. Your Charisma goes to its AC, you can take its blows, and your spirit pays for its saving throws."
+  },
+  {
+   "name": "Build path 5: The Oni Warrior",
+   "level": 20,
+   "summary_only": true,
+   "page": 29,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ],
+   "summary": "A raging giant of a warrior with an earth breaker or a tetsubo. Rage replaces challenge, no sheath is needed, and slashes ride on hammer blows. From 6th a gore attack comes along with every strike."
+  },
+  {
+   "name": "Build path 6: The Yumi Sniper",
+   "level": 20,
+   "summary_only": true,
+   "page": 30,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ],
+   "summary": "One arrow, one technique. The archetype puts slashes on a bow shot, so you trip, shake and stun from across the field. Studied Target replaces the challenge you couldn't use and raises your DCs as well."
+  },
+  {
+   "name": "Build path 7: The Master Striker",
+   "level": 20,
+   "summary_only": true,
+   "page": 31,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ],
+   "summary": "A martial artist whose fist is the sword. Monk's unarmed damage grows to 2d10, Vital Strike multiplies it, and Charisma adds to AC. Cuts still work, so you can punch a foe across the room."
+  },
+  {
+   "name": "Build path 8: The Ancestral Inheritor",
+   "level": 20,
+   "summary_only": true,
+   "page": 32,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ],
+   "summary": "You and the spirit of an ancestor, side by side. The guardian is an eidolon at your full level that uses your weapons, so the party gains a second front-line fighter and you always have a flanking partner."
+  },
+  {
+   "name": "Build path 9: The Ronin",
+   "level": 20,
+   "summary_only": true,
+   "page": 33,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ],
+   "summary": "A masterless blade who fights to win. The Ronin can't use challenge, so it trades it for Weapon Training: a bonus that is always on and costs no spirit. Dirty Trick, rogue talents and uncanny dodge fill in the rest."
+  },
+  {
+   "name": "Build path 10: The Steed Lord",
+   "level": 20,
+   "summary_only": true,
+   "page": 34,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ],
+   "summary": "Horse and rider as one. The mount spends its move, you spend your attack action, and the iaijutsu strike lands at full strength. The horse grows tougher at each step."
+  },
+  {
+   "name": "Build path 11: The Soul Blade",
+   "level": 20,
+   "summary_only": true,
+   "page": 35,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ],
+   "summary": "An ancestor lives in your sword. The spirit weapon grows from +1 at 3rd to +5 at 17th while it stores spirit, can't be broken, and comes when called. The gold you save goes into everything else."
+  },
+  {
+   "name": "Build path 12: The Gunblade Duelist",
+   "level": 20,
+   "summary_only": true,
+   "page": 36,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ],
+   "summary": "A gentleman's cane with a blade at one end and a bullet at the other. Every strike can also fire the pistol as a free action, without provoking, and reloading is free when you sheathe. Samurai's Finesse lets Dexterity serve both halves."
+  },
+  {
+   "name": "Build path 13: The Skirmisher",
+   "level": 20,
+   "summary_only": true,
+   "page": 37,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ],
+   "summary": "A nodachi, both hands, and never standing still. Skirmisher's Strike lets any slashing or piercing melee weapon deliver techniques after you move 10 ft., so you get bigger dice, Furious Focus and a true two-handed swing."
+  }
+ ],
+ "build_paths": [
+  {
+   "n": 1,
+   "name": "The Iaijutsu Master",
+   "rating": 5,
+   "pitch": "The class as written, and the best place to start. A katana leaves its sheath once a round, hits as if in two hands, and leaves the foe shaken, stunned or drained. You need no archetype and give nothing up.",
+   "online": "1st (two techniques); strong at 6th (Vital Strike), 7th (Hindering Slash) and 10th (slash and cut together).",
+   "round": "Round 1: challenge (swift), move and strike with Nightmare Slash. Round 2+: Hindering Slash or Soul Slash, rolling twice for 1 spirit when you need the hit. When the foe is stunned, full attack in two hands. Keep 1 spirit for a bad save.",
+   "tags": [
+    "striker",
+    "debuff",
+    "default"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human for a second technique at 1st, or Nagaji or Suli for the scores."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 12, Con 14, Int 10, Wis 8, Cha 16. Increases to Str."
+    },
+    {
+     "what": "Techniques",
+     "text": "Nightmare Slash, Ranged Cut, Utility Slash, Hindering Slash, Soul Slash, Tornado Cut, Dispelling Slash, Death Slash."
+    },
+    {
+     "what": "Social talents",
+     "text": "Social Grace (Intimidate), Loyal Aid, Safe House, Celebrity Discount, Gossip Collector."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Extra Iaijutsu Technique, Weapon Focus, Iaijutsu Expert, Improved Critical, Devastating Strike, Critical Focus, Staggering Critical, Lightning Reflexes."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Extra Iaijutsu Technique (Ranged Cut) (human); Nightmare Slash (technique)"
+    },
+    {
+     "lvl": 2,
+     "text": "Social Grace (talent)"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (katana)"
+    },
+    {
+     "lvl": 5,
+     "text": "Iaijutsu Expert (Nightmare Slash); Utility Slash (technique)"
+    },
+    {
+     "lvl": 6,
+     "text": "Loyal Aid (talent); Vital Strike (free)"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Iaijutsu Technique (Hindering Slash)"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (katana); Soul Slash (technique)"
+    },
+    {
+     "lvl": 10,
+     "text": "Safe House (talent), iaijutsu mastery"
+    },
+    {
+     "lvl": 11,
+     "text": "Devastating Strike; Improved Vital Strike (free)"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; Tornado Cut (technique)"
+    },
+    {
+     "lvl": 14,
+     "text": "Celebrity Discount (talent)"
+    },
+    {
+     "lvl": 15,
+     "text": "Staggering Critical"
+    },
+    {
+     "lvl": 16,
+     "text": "Greater Vital Strike (free)"
+    },
+    {
+     "lvl": 17,
+     "text": "Extra Iaijutsu Technique (Dispelling Slash); Death Slash (technique)"
+    },
+    {
+     "lvl": 18,
+     "text": "Gossip Collector (talent)"
+    },
+    {
+     "lvl": 19,
+     "text": "Lightning Reflexes"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "Katana, then +1 and up",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "DCs and spirit"
+    },
+    {
+     "item": "O-yoroi",
+     "why": "AC"
+    },
+    {
+     "item": "Scabbard of Vigor",
+     "why": "a cheap boost once a day"
+    }
+   ],
+   "weak_points": [
+    "A weak Reflex save, and resolve can't reroll it.",
+    "Mindless foes and undead shrug off fear: use Utility or Hindering Slash.",
+    "One swing a round: a bad roll is a lost turn, so spend spirit on it."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free): take another Extra Iaijutsu Technique at 1st. Weapon Focus and Improved Critical cover the heavy blades group.",
+   "ask_your_gm": [
+    1,
+    6
+   ],
+   "page": 25,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "name": "The Daimyo",
+   "rating": 5,
+   "pitch": "A commander whose shout breaks armies. High Charisma, a big Intimidate bonus and Soul-Rending Shout shake everyone within 60 ft., undead included. Follow My Lead then turns your hit into everyone's damage.",
+   "online": "3rd (Soul-Rending Shout and Follow My Lead); strong at 7th (Shatter Defenses) and 10th (greater banner).",
+   "round": "Round 1: Soul-Rending Shout, for 2 spirit as a move action if you can, then strike. Round 2+: hit the main target and call Follow My Lead. Shaken foes you hit are flat-footed to you.",
+   "tags": [
+    "leader",
+    "fear",
+    "face"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human, Nagaji or Suli."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 16, Dex 10, Con 14, Int 10, Wis 10, Cha 18 (16 + 2). Increases to Cha, or to Str if you miss often."
+    },
+    {
+     "what": "Favored class",
+     "text": "+1/2 on Intimidate checks to demoralize."
+    },
+    {
+     "what": "Techniques",
+     "text": "Nightmare Slash, Tornado Cut, Soul Slash, Hindering Slash, Dispelling Slash, Death Slash."
+    },
+    {
+     "what": "Social talents",
+     "text": "Social Grace (Intimidate), Loyal Aid, Celebrity Discount, Safe House, Gossip Collector."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Intimidating Prowess, Weapon Focus, Dazzling Display, Shatter Defenses, Cornugon Smash, Iaijutsu Expert, Improved Critical, Devastating Strike."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Intimidating Prowess (human); Nightmare Slash (technique)"
+    },
+    {
+     "lvl": 2,
+     "text": "Social Grace (talent)"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (katana)"
+    },
+    {
+     "lvl": 5,
+     "text": "Dazzling Display; Tornado Cut (technique)"
+    },
+    {
+     "lvl": 6,
+     "text": "Loyal Aid (talent); Vital Strike (free)"
+    },
+    {
+     "lvl": 7,
+     "text": "Shatter Defenses"
+    },
+    {
+     "lvl": 9,
+     "text": "Cornugon Smash; Soul Slash (technique)"
+    },
+    {
+     "lvl": 10,
+     "text": "Celebrity Discount (talent), iaijutsu mastery"
+    },
+    {
+     "lvl": 11,
+     "text": "Iaijutsu Expert (Nightmare Slash); Improved Vital Strike (free)"
+    },
+    {
+     "lvl": 13,
+     "text": "Extra Iaijutsu Technique (Hindering Slash); Dispelling Slash (technique)"
+    },
+    {
+     "lvl": 14,
+     "text": "Safe House (talent)"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Critical (katana)"
+    },
+    {
+     "lvl": 16,
+     "text": "Greater Vital Strike (free)"
+    },
+    {
+     "lvl": 17,
+     "text": "Devastating Strike; Death Slash (technique)"
+    },
+    {
+     "lvl": 18,
+     "text": "Gossip Collector (talent)"
+    },
+    {
+     "lvl": 19,
+     "text": "Improved Initiative"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "everything you do"
+    },
+    {
+     "item": "Circlet of Persuasion",
+     "why": "Intimidate and Diplomacy"
+    },
+    {
+     "item": "Cruel blade",
+     "why": "shaken foes you hit are sickened too"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "attack and Intimidate"
+    },
+    {
+     "item": "O-yoroi",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "Hits less often than the Iaijutsu Master.",
+    "The shout spends spirit fast in the first rounds.",
+    "Nightmare Slash and fear effects that aren't the shout still fail on foes immune to fear."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat. Cornugon Smash names Power Attack: agree that Risky Strike counts (Ask Your GM).",
+   "ask_your_gm": [
+    1,
+    18
+   ],
+   "page": 26,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "name": "The Unarmored Duelist",
+   "rating": 4,
+   "pitch": "A swordfighter in plain clothes. Samurai's Finesse lets Dexterity guide a katana, Slashing Grace adds it to damage, and AC Bonus adds Charisma to AC, touch AC included. You have the best Reflex save and initiative of these paths.",
+   "online": "1st (Dex to attack and damage, Cha to AC); strong at 7th and 10th.",
+   "round": "Round 1: you act early. Challenge, move and strike. Round 2+: strike and step away with Flowing River Cut when the foe is dangerous.",
+   "tags": [
+    "finesse",
+    "striker"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human for the feat, or Kitsune or Halfling for the scores."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 8, Dex 18 (16 + 2), Con 14, Int 10, Wis 12, Cha 16. Increases to Dex."
+    },
+    {
+     "what": "Alternate features",
+     "text": "Alternate feature: Samurai's Finesse and Alternate feature: AC Bonus."
+    },
+    {
+     "what": "Techniques",
+     "text": "Nightmare Slash, Flowing River Cut, Hindering Slash, Soul Slash, Ranged Cut, Dispelling Slash, Death Slash."
+    },
+    {
+     "what": "Social talents",
+     "text": "Social Grace, Gossip Collector, Celebrity Discount, Safe House, Loyal Aid."
+    },
+    {
+     "what": "Feats",
+     "text": "Weapon Focus, Slashing Grace, Improved Initiative, Iaijutsu Expert, Extra Iaijutsu Technique, Improved Critical, Devastating Strike, Critical Focus."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Finesse (bonus), Weapon Focus (katana), Slashing Grace (katana) (human); Nightmare Slash (technique)"
+    },
+    {
+     "lvl": 2,
+     "text": "Social Grace (talent)"
+    },
+    {
+     "lvl": 3,
+     "text": "Improved Initiative"
+    },
+    {
+     "lvl": 5,
+     "text": "Iaijutsu Expert (Nightmare Slash); Flowing River Cut (technique)"
+    },
+    {
+     "lvl": 6,
+     "text": "Gossip Collector (talent); Vital Strike (free)"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Iaijutsu Technique (Hindering Slash)"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (katana); Soul Slash (technique)"
+    },
+    {
+     "lvl": 10,
+     "text": "Celebrity Discount (talent), iaijutsu mastery"
+    },
+    {
+     "lvl": 11,
+     "text": "Devastating Strike; Improved Vital Strike (free)"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; Ranged Cut (technique)"
+    },
+    {
+     "lvl": 14,
+     "text": "Safe House (talent)"
+    },
+    {
+     "lvl": 15,
+     "text": "Extra Iaijutsu Technique (Dispelling Slash)"
+    },
+    {
+     "lvl": 16,
+     "text": "Greater Vital Strike (free)"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical; Death Slash (technique)"
+    },
+    {
+     "lvl": 18,
+     "text": "Loyal Aid (talent)"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack, damage and AC"
+    },
+    {
+     "item": "Bracers of Armor",
+     "why": "AC without wearing armor"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "AC, DCs and spirit"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "No Power Attack and no two-handed bonus: less damage a hit than the Iaijutsu Master.",
+    "Slashing Grace needs the other hand free, so you don't use sheathe block.",
+    "AC is low until you can afford bracers and a ring."
+   ],
+   "eitr": "Samurai's Finesse grants Weapon Finesse, which EitR removes: agree that the feature still lets you use Dex with a katana, and that Slashing Grace works with it (Ask Your GM).",
+   "ask_your_gm": [
+    1,
+    18
+   ],
+   "page": 27,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "name": "The Bodyguard",
+   "rating": 4,
+   "pitch": "The Yojimbo stands beside one ally and makes sure nothing reaches it. Your Charisma goes to its AC, you can take its blows, and your spirit pays for its saving throws.",
+   "online": "1st (bonded challenge); strong at 4th (temporary hit points), 5th (switch places) and 9th (DR/adamantine).",
+   "round": "Round 1: challenge the biggest threat to your ally, stay adjacent and strike with Utility Slash to trip. Between turns: Bodyguard for its AC, then swap places if a blow would land.",
+   "tags": [
+    "tank",
+    "protector"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Ganzi."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 12, Con 14, Int 10, Wis 8, Cha 16. Increases to Str."
+    },
+    {
+     "what": "Archetype",
+     "text": "Yojimbo."
+    },
+    {
+     "what": "Techniques",
+     "text": "Utility Slash, Nightmare Slash, Hindering Slash, Tornado Cut, Soul Slash, Death Slash."
+    },
+    {
+     "what": "Social talents",
+     "text": "Social Grace (Sense Motive), Safe House, Loyal Aid, Gossip Collector, Celebrity Discount."
+    },
+    {
+     "what": "Feats",
+     "text": "Combat Reflexes, Bodyguard, Power Attack, Weapon Focus, Toughness, Improved Critical, Extra Iaijutsu Technique, Iaijutsu Expert."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Combat Reflexes, Bodyguard (human); Utility Slash (technique)"
+    },
+    {
+     "lvl": 2,
+     "text": "Social Grace (talent)"
+    },
+    {
+     "lvl": 3,
+     "text": "Power Attack"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Focus (katana); Nightmare Slash (technique)"
+    },
+    {
+     "lvl": 6,
+     "text": "Safe House (talent); Vital Strike (free)"
+    },
+    {
+     "lvl": 7,
+     "text": "Toughness"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (katana); Hindering Slash (technique)"
+    },
+    {
+     "lvl": 10,
+     "text": "Loyal Aid (talent), iaijutsu mastery"
+    },
+    {
+     "lvl": 11,
+     "text": "Extra Iaijutsu Technique (Tornado Cut); Improved Vital Strike (free)"
+    },
+    {
+     "lvl": 13,
+     "text": "Iaijutsu Expert (Hindering Slash); Soul Slash (technique)"
+    },
+    {
+     "lvl": 14,
+     "text": "Gossip Collector (talent)"
+    },
+    {
+     "lvl": 15,
+     "text": "Devastating Strike"
+    },
+    {
+     "lvl": 16,
+     "text": "Greater Vital Strike (free)"
+    },
+    {
+     "lvl": 17,
+     "text": "Critical Focus; Death Slash (technique)"
+    },
+    {
+     "lvl": 18,
+     "text": "Celebrity Discount (talent)"
+    },
+    {
+     "lvl": 19,
+     "text": "Lightning Reflexes"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "Full plate or O-yoroi",
+     "why": "AC"
+    },
+    {
+     "item": "Belt of Physical Might (Str and Con)",
+     "why": "damage and hit points"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "your ally's AC"
+    },
+    {
+     "item": "Fortification",
+     "why": "fewer critical hits"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "Only half challenge damage.",
+    "An ally who runs off alone gets little from you.",
+    "Your immediate action is in demand: swap, resolve or greater resolve, one a round."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat at 3rd: take Extra Iaijutsu Technique.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 28,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "name": "The Oni Warrior",
+   "rating": 4,
+   "pitch": "A raging giant of a warrior with an earth breaker or a tetsubo. Rage replaces challenge, no sheath is needed, and slashes ride on hammer blows. From 6th a gore attack comes along with every strike.",
+   "online": "1st (rage and a slash); strong at 6th (free gore attack) and 7th.",
+   "round": "Round 1: rage (free), move and smash with Utility Slash. Round 2+: strike and gore. Full attack a foe that is prone.",
+   "tags": [
+    "striker",
+    "rage"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Half-Orc or Human."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 19 (17 + 2), Dex 11, Con 14, Int 8, Wis 8, Cha 16. Increases to Str."
+    },
+    {
+     "what": "Archetype",
+     "text": "Oni Warrior."
+    },
+    {
+     "what": "Techniques",
+     "text": "Utility Slash, Forceful Slash, Hindering Slash, Soul Slash, Armor-rending Slash, Death Slash."
+    },
+    {
+     "what": "Social talents",
+     "text": "Gossip Collector, Social Grace (Intimidate), Loyal Aid, Safe House, Celebrity Discount."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Furious Focus, Extra Rage Power, Extra Iaijutsu Technique, Vital Strike and its line, Devastating Strike, Improved Critical."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack; Intimidating Glare (power); Utility Slash (technique)"
+    },
+    {
+     "lvl": 2,
+     "text": "Social Grace (talent)"
+    },
+    {
+     "lvl": 3,
+     "text": "Furious Focus"
+    },
+    {
+     "lvl": 5,
+     "text": "Extra Rage Power (Reckless Abandon); Forceful Slash (technique)"
+    },
+    {
+     "lvl": 6,
+     "text": "Loyal Aid (talent), oni transformation"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Iaijutsu Technique (Hindering Slash)"
+    },
+    {
+     "lvl": 9,
+     "text": "Vital Strike; Soul Slash (technique)"
+    },
+    {
+     "lvl": 10,
+     "text": "Safe House (talent), greater rage"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Vital Strike"
+    },
+    {
+     "lvl": 13,
+     "text": "Devastating Strike; Armor-rending Slash (technique)"
+    },
+    {
+     "lvl": 14,
+     "text": "Gossip Collector (talent)"
+    },
+    {
+     "lvl": 15,
+     "text": "Improved Critical (earth breaker)"
+    },
+    {
+     "lvl": 17,
+     "text": "Greater Vital Strike; Death Slash (technique)"
+    },
+    {
+     "lvl": 18,
+     "text": "Celebrity Discount (talent)"
+    },
+    {
+     "lvl": 19,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 20,
+     "text": "Mighty rage"
+    }
+   ],
+   "items": [
+    {
+     "item": "Earth breaker or Tetsubo",
+     "why": "2d6 dice, or a ×4 critical hit"
+    },
+    {
+     "item": "Furious",
+     "why": "better while raging"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Impact",
+     "why": "bigger dice for Vital Strike"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "No cuts: flying foes are a problem.",
+    "No challenge, no free Vital Strike and no iaijutsu mastery.",
+    "Rage rounds run out, and rage lowers AC by 2."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat. Furious Focus names it (Ask Your GM).",
+   "ask_your_gm": [
+    1,
+    18
+   ],
+   "page": 29,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "name": "The Yumi Sniper",
+   "rating": 4,
+   "pitch": "One arrow, one technique. The archetype puts slashes on a bow shot, so you trip, shake and stun from across the field. Studied Target replaces the challenge you couldn't use and raises your DCs as well.",
+   "online": "1st; strong at 5th (Utility Slash trips at range), 7th (swift Studied Target) and 10th (two arrows, both with the slash).",
+   "round": "Round 1: study the target (move, swift from 7th) and shoot with a slash. Round 2+: keep shooting. From 10th, strike with Rapid Shot. Full attack a foe that can't reach you.",
+   "tags": [
+    "ranged",
+    "debuff"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human, or Kitsune, Ifrit or Fetchling for the scores."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 12, Dex 18 (16 + 2), Con 14, Int 10, Wis 8, Cha 16. Increases to Dex."
+    },
+    {
+     "what": "Archetype",
+     "text": "Yumi Sniper, with Alternate feature: Studied Target in place of challenge."
+    },
+    {
+     "what": "Techniques",
+     "text": "Nightmare Slash, Utility Slash, Hindering Slash, Soul Slash, Armor-rending Slash, Dispelling Slash, Death Slash."
+    },
+    {
+     "what": "Social talents",
+     "text": "Social Grace, Gossip Collector, Loyal Aid, Celebrity Discount, Safe House."
+    },
+    {
+     "what": "Feats",
+     "text": "Precise Shot free, Point-Blank Shot, Deadly Aim, Iaijutsu Expert, Weapon Focus, Extra Iaijutsu Technique, Improved Critical, Improved Precise Shot, Devastating Strike."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Precise Shot (bonus), Point-Blank Shot, Deadly Aim (human); Nightmare Slash (technique)"
+    },
+    {
+     "lvl": 2,
+     "text": "Social Grace (talent)"
+    },
+    {
+     "lvl": 3,
+     "text": "Iaijutsu Expert (Nightmare Slash)"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Focus (composite longbow); Utility Slash (technique)"
+    },
+    {
+     "lvl": 6,
+     "text": "Gossip Collector (talent); Vital Strike (free)"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Iaijutsu Technique (Hindering Slash)"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (composite longbow); Soul Slash (technique)"
+    },
+    {
+     "lvl": 10,
+     "text": "Loyal Aid (talent), Rapid Shot (bonus)"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Precise Shot; Improved Vital Strike (free)"
+    },
+    {
+     "lvl": 13,
+     "text": "Devastating Strike; Armor-rending Slash (technique)"
+    },
+    {
+     "lvl": 14,
+     "text": "Celebrity Discount (talent)"
+    },
+    {
+     "lvl": 15,
+     "text": "Extra Iaijutsu Technique (Dispelling Slash)"
+    },
+    {
+     "lvl": 16,
+     "text": "Greater Vital Strike (free)"
+    },
+    {
+     "lvl": 17,
+     "text": "Critical Focus; Death Slash (technique)"
+    },
+    {
+     "lvl": 18,
+     "text": "Safe House (talent)"
+    },
+    {
+     "lvl": 19,
+     "text": "Lightning Reflexes"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "Composite longbow at your Strength",
+     "why": "damage"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attack and AC"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "DCs and spirit"
+    },
+    {
+     "item": "Bracers of Falcon's Aim",
+     "why": "accuracy"
+    },
+    {
+     "item": "Celestial Armor",
+     "why": "AC and flight"
+    }
+   ],
+   "weak_points": [
+    "Shooting next to a foe provokes attacks.",
+    "Utility Slash uses your combat maneuver bonus, and your Strength is modest.",
+    "Lower damage than a full-attack archer: you win with techniques."
+   ],
+   "eitr": "Deadly Aim is removed (Risky Strike is free), so you gain a feat. Point-Blank Shot now needs Precise Shot, which you have. Weapon Focus covers the bows group.",
+   "ask_your_gm": [
+    1,
+    7
+   ],
+   "page": 30,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "name": "The Master Striker",
+   "rating": 4,
+   "pitch": "A martial artist whose fist is the sword. Monk's unarmed damage grows to 2d10, Vital Strike multiplies it, and Charisma adds to AC. Cuts still work, so you can punch a foe across the room.",
+   "online": "1st; strong at 6th (Vital Strike), 8th (1d10 fists) and 12th (2d6).",
+   "round": "Round 1: challenge, move and strike. Round 2+: strike with whichever slash fits, or Ranged Cut at a flyer. You are never disarmed.",
+   "tags": [
+    "unarmed",
+    "striker"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human, Nagaji or Suli."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 13, Con 14, Int 9, Wis 8, Cha 16. Increases to Str."
+    },
+    {
+     "what": "Archetype",
+     "text": "Master Striker."
+    },
+    {
+     "what": "Techniques",
+     "text": "Nightmare Slash, Ranged Cut, Hindering Slash, Soul Slash, Tornado Cut, Utility Slash, Death Slash."
+    },
+    {
+     "what": "Social talents",
+     "text": "Social Grace (Intimidate), Gossip Collector, Safe House, Loyal Aid, Celebrity Discount."
+    },
+    {
+     "what": "Feats",
+     "text": "Improved Unarmed Strike, Power Attack, Weapon Focus, Iaijutsu Expert, Extra Iaijutsu Technique, Improved Critical, Devastating Strike, Critical Focus."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Improved Unarmed Strike, Power Attack (human); Nightmare Slash (technique)"
+    },
+    {
+     "lvl": 2,
+     "text": "Social Grace (talent)"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (unarmed strike)"
+    },
+    {
+     "lvl": 5,
+     "text": "Iaijutsu Expert (Nightmare Slash); Ranged Cut (technique)"
+    },
+    {
+     "lvl": 6,
+     "text": "Gossip Collector (talent); Vital Strike (free)"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Iaijutsu Technique (Hindering Slash)"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (unarmed strike); Soul Slash (technique)"
+    },
+    {
+     "lvl": 10,
+     "text": "Safe House (talent), iaijutsu mastery"
+    },
+    {
+     "lvl": 11,
+     "text": "Devastating Strike; Improved Vital Strike (free)"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; Tornado Cut (technique)"
+    },
+    {
+     "lvl": 14,
+     "text": "Loyal Aid (talent)"
+    },
+    {
+     "lvl": 15,
+     "text": "Extra Iaijutsu Technique (Utility Slash)"
+    },
+    {
+     "lvl": 16,
+     "text": "Greater Vital Strike (free)"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical; Death Slash (technique)"
+    },
+    {
+     "lvl": 18,
+     "text": "Celebrity Discount (talent)"
+    },
+    {
+     "lvl": 19,
+     "text": "Lightning Reflexes"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "Amulet of Mighty Fists",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "AC, DCs and spirit"
+    },
+    {
+     "item": "Celestial Armor",
+     "why": "light armor that keeps the AC bonus"
+    },
+    {
+     "item": "Ring of Protection",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "The amulet costs more than a magic sword and takes the slot of a natural armor amulet.",
+    "Light armor only.",
+    "The archetype doesn't give Improved Unarmed Strike: never skip it."
+   ],
+   "eitr": "Take Unarmed Combatant (Dex 13) in place of Improved Unarmed Strike; the scores allow for it. Power Attack is removed (Risky Strike is free), so you gain a feat.",
+   "ask_your_gm": [
+    1,
+    13
+   ],
+   "page": 31,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "name": "The Ancestral Inheritor",
+   "rating": 5,
+   "pitch": "You and the spirit of an ancestor, side by side. The guardian is an eidolon at your full level that uses your weapons, so the party gains a second front-line fighter and you always have a flanking partner.",
+   "online": "1st (the guardian fights with you); strong at 4th (evolutions on the fly), 8th (a Large guardian) and 10th.",
+   "round": "Round 1: strike, and send the guardian to flank with a full attack when it can. Round 2+: spend spirit on its attack rolls, its saves or lesser evolution surge.",
+   "tags": [
+    "pet",
+    "striker"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Elf."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 12, Con 14, Int 10, Wis 8, Cha 16. Increases to Str."
+    },
+    {
+     "what": "Archetype",
+     "text": "Ancestral Inheritor."
+    },
+    {
+     "what": "Guardian",
+     "text": "Biped with a greatsword or a naginata. Spend evolution points on ability increase (Str), improved natural armor, and large at 8th, which gives a biped 10-ft. reach. No evolution that adds a natural attack."
+    },
+    {
+     "what": "Techniques",
+     "text": "Utility Slash, Nightmare Slash, Hindering Slash, Soul Slash, Tornado Cut, Death Slash."
+    },
+    {
+     "what": "Social talents",
+     "text": "Social Grace, Loyal Aid, Safe House, Celebrity Discount, Gossip Collector."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Extra Evolution, Weapon Focus, Extra Iaijutsu Technique, Improved Critical, Iaijutsu Expert, Devastating Strike."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Extra Evolution (human); Utility Slash (technique)"
+    },
+    {
+     "lvl": 2,
+     "text": "Social Grace (talent)"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (katana)"
+    },
+    {
+     "lvl": 5,
+     "text": "Extra Evolution; Nightmare Slash (technique)"
+    },
+    {
+     "lvl": 6,
+     "text": "Loyal Aid (talent); Vital Strike (free)"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Iaijutsu Technique (Hindering Slash)"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (katana); Soul Slash (technique)"
+    },
+    {
+     "lvl": 10,
+     "text": "Safe House (talent), iaijutsu mastery"
+    },
+    {
+     "lvl": 11,
+     "text": "Extra Evolution; Improved Vital Strike (free)"
+    },
+    {
+     "lvl": 13,
+     "text": "Iaijutsu Expert (Hindering Slash); Tornado Cut (technique)"
+    },
+    {
+     "lvl": 14,
+     "text": "Celebrity Discount (talent)"
+    },
+    {
+     "lvl": 15,
+     "text": "Extra Evolution"
+    },
+    {
+     "lvl": 16,
+     "text": "Greater Vital Strike (free)"
+    },
+    {
+     "lvl": 17,
+     "text": "Devastating Strike; Death Slash (technique)"
+    },
+    {
+     "lvl": 18,
+     "text": "Gossip Collector (talent)"
+    },
+    {
+     "lvl": 19,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "A magic weapon for each of you",
+     "why": "two fighters, two blades"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "damage"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "DCs and spirit"
+    },
+    {
+     "item": "O-yoroi",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "No challenge and no kiai arts: you hit less hard than other paths.",
+    "Gold is split between two fighters.",
+    "Two sets of attacks to run: have the guardian's numbers ready, or your turns drag."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free) for you and for the guardian, so you each gain a feat.",
+   "ask_your_gm": [
+    1
+   ],
+   "page": 32,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "name": "The Ronin",
+   "rating": 4,
+   "pitch": "A masterless blade who fights to win. The Ronin can't use challenge, so it trades it for Weapon Training: a bonus that is always on and costs no spirit. Dirty Trick, rogue talents and uncanny dodge fill in the rest.",
+   "online": "1st (Weapon Focus free); strong at 2nd (Weapon Specialization free) and 6th (Greater Dirty Trick).",
+   "round": "Round 1: move and strike. Spirit goes to rolling twice and to saves, since nothing needs a challenge. Round 2+: full attack, or blind a dangerous foe with a dirty trick.",
+   "tags": [
+    "striker",
+    "skills"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human or Half-Orc."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 12, Con 14, Int 10, Wis 8, Cha 16. Increases to Str."
+    },
+    {
+     "what": "Archetype",
+     "text": "Ronin, with Alternate feature: Weapon Training in place of challenge."
+    },
+    {
+     "what": "Techniques",
+     "text": "Utility Slash, Nightmare Slash, Hindering Slash, Soul Slash, Ranged Cut, Tornado Cut, Dispelling Slash, Death Slash."
+    },
+    {
+     "what": "Rogue talents",
+     "text": "Combat Trick at 2nd for a combat feat, Trap Spotter or Resiliency at 6th, then the advanced talents Opportunist, Slippery Mind and \"feat\"."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Extra Iaijutsu Technique, Iaijutsu Expert, Combat Reflexes, Improved Initiative, Improved Critical, Critical Focus, Staggering Critical."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Focus (katana) (bonus), Power Attack, Extra Iaijutsu Technique (Nightmare Slash) (human); Utility Slash (technique)"
+    },
+    {
+     "lvl": 2,
+     "text": "Weapon Specialization (katana) (bonus), Improved Dirty Trick (bonus), Combat Trick: Combat Reflexes (free with the talent)"
+    },
+    {
+     "lvl": 3,
+     "text": "Iaijutsu Expert (Nightmare Slash)"
+    },
+    {
+     "lvl": 5,
+     "text": "Improved Initiative; Ranged Cut (technique)"
+    },
+    {
+     "lvl": 6,
+     "text": "Greater Dirty Trick (bonus), Trap Spotter (talent); Vital Strike (free)"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Iaijutsu Technique (Hindering Slash)"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (katana); Soul Slash (technique)"
+    },
+    {
+     "lvl": 10,
+     "text": "Opportunist (talent), iaijutsu mastery"
+    },
+    {
+     "lvl": 11,
+     "text": "Critical Focus; Improved Vital Strike (free)"
+    },
+    {
+     "lvl": 13,
+     "text": "Staggering Critical; Tornado Cut (technique)"
+    },
+    {
+     "lvl": 14,
+     "text": "Slippery Mind (talent)"
+    },
+    {
+     "lvl": 15,
+     "text": "Extra Iaijutsu Technique (Dispelling Slash)"
+    },
+    {
+     "lvl": 16,
+     "text": "Greater Vital Strike (free)"
+    },
+    {
+     "lvl": 17,
+     "text": "Devastating Strike; Death Slash (technique)"
+    },
+    {
+     "lvl": 18,
+     "text": "Resiliency (talent)"
+    },
+    {
+     "lvl": 19,
+     "text": "Lightning Reflexes"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "Katana or Falcata",
+     "why": "choose it at 1st, all your bonuses follow it"
+    },
+    {
+     "item": "Gloves of Dueling",
+     "why": "+2 to weapon training"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "DCs and spirit"
+    },
+    {
+     "item": "O-yoroi",
+     "why": "AC"
+    }
+   ],
+   "weak_points": [
+    "No banner, and no way to shake off conditions with resolve.",
+    "All your bonuses sit on one kind of blade.",
+    "Your renown is tied to both of your identities, so trouble finds you."
+   ],
+   "eitr": "Weapon Training's free Weapon Focus and Weapon Specialization cover the heavy blades group. Improved Dirty Trick is folded into Deft Maneuvers: agree what the Ronin gets at 2nd (Ask Your GM). Power Attack is removed (Risky Strike is free), so you gain a feat.",
+   "ask_your_gm": [
+    1,
+    18
+   ],
+   "page": 33,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "name": "The Steed Lord",
+   "rating": 3,
+   "pitch": "Horse and rider as one. The mount spends its move, you spend your attack action, and the iaijutsu strike lands at full strength. The horse grows tougher at each step.",
+   "online": "1st (mount); strong at 7th (spirit charge with your free move action) and 11th (DR 5/— for the horse).",
+   "round": "Round 1: challenge, let the horse carry you in, and strike. From 7th, use your own move action for spirit charge. Round 2+: ride past and strike again.",
+   "tags": [
+    "mounted",
+    "striker"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human, or Halfling on a Medium mount for indoor play."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 12, Con 14, Int 10, Wis 8, Cha 16. Increases to Str."
+    },
+    {
+     "what": "Archetype",
+     "text": "Steed Lord, with a horse."
+    },
+    {
+     "what": "Techniques",
+     "text": "Lunging Cut, Nightmare Slash, Utility Slash, Hindering Slash, Soul Slash, Tornado Cut, Death Slash."
+    },
+    {
+     "what": "Social talents",
+     "text": "Social Grace, Loyal Aid, Safe House, Celebrity Discount, Gossip Collector."
+    },
+    {
+     "what": "Feats",
+     "text": "Mounted Combat, Power Attack, Extra Iaijutsu Technique, Weapon Focus, Improved Critical, Indomitable Mount, Devastating Strike."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Mounted Combat, Power Attack (human); Nightmare Slash (technique)"
+    },
+    {
+     "lvl": 2,
+     "text": "Social Grace (talent)"
+    },
+    {
+     "lvl": 3,
+     "text": "Extra Iaijutsu Technique (Lunging Cut)"
+    },
+    {
+     "lvl": 5,
+     "text": "Weapon Focus (katana); Utility Slash (technique)"
+    },
+    {
+     "lvl": 6,
+     "text": "Loyal Aid (talent); Vital Strike (free)"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Iaijutsu Technique (Hindering Slash)"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (katana); Soul Slash (technique)"
+    },
+    {
+     "lvl": 10,
+     "text": "Safe House (talent), iaijutsu mastery"
+    },
+    {
+     "lvl": 11,
+     "text": "Indomitable Mount; Improved Vital Strike (free)"
+    },
+    {
+     "lvl": 13,
+     "text": "Devastating Strike; Tornado Cut (technique)"
+    },
+    {
+     "lvl": 14,
+     "text": "Celebrity Discount (talent)"
+    },
+    {
+     "lvl": 15,
+     "text": "Iaijutsu Expert (Soul Slash)"
+    },
+    {
+     "lvl": 16,
+     "text": "Greater Vital Strike (free)"
+    },
+    {
+     "lvl": 17,
+     "text": "Critical Focus; Death Slash (technique)"
+    },
+    {
+     "lvl": 18,
+     "text": "Gossip Collector (talent)"
+    },
+    {
+     "lvl": 19,
+     "text": "Lightning Reflexes"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "Katana",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Barding, then magic barding",
+     "why": "the horse's AC"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "DCs and spirit"
+    },
+    {
+     "item": "Champion's Banner",
+     "why": "+4 challenge damage"
+    }
+   ],
+   "weak_points": [
+    "Indoors you are an ordinary samurai without unstoppable.",
+    "You can't strike on a mounted charge: it isn't an attack action.",
+    "Leave the horse out of Tornado Cut's area."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat. Mounted feats don't change.",
+   "ask_your_gm": [
+    1,
+    14
+   ],
+   "page": 34,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "name": "The Soul Blade",
+   "rating": 4,
+   "pitch": "An ancestor lives in your sword. The spirit weapon grows from +1 at 3rd to +5 at 17th while it stores spirit, can't be broken, and comes when called. The gold you save goes into everything else.",
+   "online": "3rd (stored spirit and a free +1); strong at 5th (+2 and kiai resonance), 9th and 13th (spirit from critical hits).",
+   "round": "Before the fight: keep 1 spirit in the sword, so you start ahead. Round 1: spend 1 spirit for the sword's attack and damage bonus, move and strike. Round 2+: use a kiai art, and the next hit adds your Cha to damage.",
+   "tags": [
+    "striker",
+    "magic weapon"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human, Nagaji or Suli."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 12, Con 14, Int 10, Wis 8, Cha 16. Increases to Str."
+    },
+    {
+     "what": "Archetype",
+     "text": "Soul Blade, with a Katana as the spirit weapon for its critical range."
+    },
+    {
+     "what": "Techniques",
+     "text": "Nightmare Slash, Ranged Cut, Utility Slash, Hindering Slash, Soul Slash, Armor-rending Slash, Death Slash."
+    },
+    {
+     "what": "Social talents",
+     "text": "Social Grace, Gossip Collector, Loyal Aid, Safe House, Celebrity Discount."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Extra Iaijutsu Technique, Weapon Focus, Vital Strike and its line, Improved Critical, Critical Focus, Iaijutsu Expert."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Extra Iaijutsu Technique (Ranged Cut) (human); Nightmare Slash (technique)"
+    },
+    {
+     "lvl": 2,
+     "text": "Social Grace (talent)"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (katana)"
+    },
+    {
+     "lvl": 5,
+     "text": "Extra Iaijutsu Technique (Armor-rending Slash); Utility Slash (technique)"
+    },
+    {
+     "lvl": 6,
+     "text": "Gossip Collector (talent)"
+    },
+    {
+     "lvl": 7,
+     "text": "Vital Strike"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (katana); Hindering Slash (technique)"
+    },
+    {
+     "lvl": 10,
+     "text": "Loyal Aid (talent), iaijutsu mastery"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Vital Strike"
+    },
+    {
+     "lvl": 13,
+     "text": "Critical Focus; Soul Slash (technique)"
+    },
+    {
+     "lvl": 14,
+     "text": "Safe House (talent)"
+    },
+    {
+     "lvl": 15,
+     "text": "Iaijutsu Expert (Soul Slash)"
+    },
+    {
+     "lvl": 17,
+     "text": "Greater Vital Strike; Death Slash (technique)"
+    },
+    {
+     "lvl": 18,
+     "text": "Celebrity Discount (talent)"
+    },
+    {
+     "lvl": 19,
+     "text": "Devastating Strike"
+    },
+    {
+     "lvl": 20,
+     "text": "Form of the spirit"
+    }
+   ],
+   "items": [
+    {
+     "item": "The spirit weapon",
+     "why": "free, and you can add special abilities to it from 3rd"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "DCs, spirit and kiai resonance"
+    },
+    {
+     "item": "O-yoroi",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "No challenge damage, and you pay feats for Vital Strike.",
+    "The sword has a mind and an ego: don't cross it.",
+    "The enhancement bonus needs a spirit in the sword, so don't spend the last one."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat.",
+   "ask_your_gm": [
+    1,
+    11
+   ],
+   "page": 35,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "name": "The Gunblade Duelist",
+   "rating": 3,
+   "pitch": "A gentleman's cane with a blade at one end and a bullet at the other. Every strike can also fire the pistol as a free action, without provoking, and reloading is free when you sheathe. Samurai's Finesse lets Dexterity serve both halves.",
+   "online": "1st (cut and shot together); strong at 10th (the slash can ride on the bullet).",
+   "round": "Round 1: challenge, move and strike with Bullet Slash. Sheathe to reload (you need 1 spirit). Round 2+: from 10th add a second slash and choose whether the blade or the bullet carries it.",
+   "tags": [
+    "firearm",
+    "finesse"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human, or Kitsune, Ifrit or Fetchling for the scores."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 10, Dex 18 (16 + 2), Con 14, Int 10, Wis 10, Cha 16. Increases to Dex."
+    },
+    {
+     "what": "Archetype",
+     "text": "Gunblade Duelist, with Alternate feature: Samurai's Finesse."
+    },
+    {
+     "what": "Techniques",
+     "text": "Bullet Slash, Nightmare Slash, Hindering Slash, Soul Slash, Bloody Slash, Dispelling Slash, Death Slash."
+    },
+    {
+     "what": "Social talents",
+     "text": "Social Grace (Bluff), Gossip Collector, Loyal Aid, Celebrity Discount, Safe House."
+    },
+    {
+     "what": "Feats",
+     "text": "Point-Blank Shot, Extra Iaijutsu Technique, Precise Shot, Iaijutsu Expert, Deadly Aim, Improved Initiative, Devastating Strike."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Weapon Finesse (bonus), Point-Blank Shot, Extra Iaijutsu Technique (Nightmare Slash) (human); Bullet Slash (technique)"
+    },
+    {
+     "lvl": 2,
+     "text": "Social Grace (talent)"
+    },
+    {
+     "lvl": 3,
+     "text": "Precise Shot"
+    },
+    {
+     "lvl": 5,
+     "text": "Iaijutsu Expert (Nightmare Slash); Bloody Slash (technique)"
+    },
+    {
+     "lvl": 6,
+     "text": "Gossip Collector (talent); Vital Strike (free)"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Iaijutsu Technique (Hindering Slash)"
+    },
+    {
+     "lvl": 9,
+     "text": "Deadly Aim; Soul Slash (technique)"
+    },
+    {
+     "lvl": 10,
+     "text": "Loyal Aid (talent), gun fusion"
+    },
+    {
+     "lvl": 11,
+     "text": "Improved Initiative; Improved Vital Strike (free)"
+    },
+    {
+     "lvl": 13,
+     "text": "Devastating Strike; Dispelling Slash (technique)"
+    },
+    {
+     "lvl": 14,
+     "text": "Celebrity Discount (talent)"
+    },
+    {
+     "lvl": 15,
+     "text": "Weapon Focus (sword cane pistol)"
+    },
+    {
+     "lvl": 16,
+     "text": "Greater Vital Strike (free)"
+    },
+    {
+     "lvl": 17,
+     "text": "Lightning Reflexes; Death Slash (technique)"
+    },
+    {
+     "lvl": 18,
+     "text": "Safe House (talent)"
+    },
+    {
+     "lvl": 19,
+     "text": "Iron Will"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "Sword cane pistol",
+     "why": "free at 1st, worth 775 gp"
+    },
+    {
+     "item": "Belt of Incredible Dexterity",
+     "why": "attacks with both halves and AC"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "DCs and spirit"
+    },
+    {
+     "item": "Celestial Armor",
+     "why": "AC"
+    },
+    {
+     "item": "Cloak of Resistance",
+     "why": "saves"
+    }
+   ],
+   "weak_points": [
+    "The blade is only 1d6, with no way to add Dex to its damage.",
+    "No resolve and no greater resolve: you are the most fragile path.",
+    "Early firearms can misfire until 6th lowers the chance."
+   ],
+   "eitr": "Deadly Aim is removed (Risky Strike is free), so you gain a feat. Precise Shot comes first and Point-Blank Shot needs it, so swap the 1st- and 3rd-level feats. Samurai's Finesse needs the same ruling as for the Unarmored Duelist (Ask Your GM).",
+   "ask_your_gm": [
+    1,
+    12,
+    18
+   ],
+   "page": 36,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "name": "The Skirmisher",
+   "rating": 4,
+   "pitch": "A nodachi, both hands, and never standing still. Skirmisher's Strike lets any slashing or piercing melee weapon deliver techniques after you move 10 ft., so you get bigger dice, Furious Focus and a true two-handed swing.",
+   "online": "1st (nodachi and Furious Focus); strong at 6th (Vital Strike) and 9th (15 to 20 critical range).",
+   "round": "Every round: move 10 ft. or more, then strike. Pick your spot so you leave the last foe's reach safely. From 14th, spirit charge is a swift action and fits in too.",
+   "tags": [
+    "striker",
+    "two-handed"
+   ],
+   "build": [
+    {
+     "what": "Race",
+     "text": "Human, Half-Orc, Nagaji or Suli."
+    },
+    {
+     "what": "Scores",
+     "text": "Str 18 (16 + 2), Dex 12, Con 14, Int 10, Wis 8, Cha 16. Increases to Str."
+    },
+    {
+     "what": "Alternate feature",
+     "text": "Alternate feature: Skirmisher's Strike."
+    },
+    {
+     "what": "Techniques",
+     "text": "Nightmare Slash, Utility Slash, Hindering Slash, Soul Slash, Tornado Cut, Death Slash."
+    },
+    {
+     "what": "Social talents",
+     "text": "Social Grace (Intimidate), Loyal Aid, Safe House, Celebrity Discount, Gossip Collector."
+    },
+    {
+     "what": "Feats",
+     "text": "Power Attack, Furious Focus, Weapon Focus, Iaijutsu Expert, Extra Iaijutsu Technique, Improved Critical, Devastating Strike, Cornugon Smash, Critical Focus, Staggering Critical."
+    }
+   ],
+   "multiclass": null,
+   "levels": [
+    {
+     "lvl": 1,
+     "text": "Power Attack, Furious Focus (human); Nightmare Slash (technique)"
+    },
+    {
+     "lvl": 2,
+     "text": "Social Grace (talent)"
+    },
+    {
+     "lvl": 3,
+     "text": "Weapon Focus (nodachi)"
+    },
+    {
+     "lvl": 5,
+     "text": "Iaijutsu Expert (Nightmare Slash); Utility Slash (technique)"
+    },
+    {
+     "lvl": 6,
+     "text": "Loyal Aid (talent); Vital Strike (free)"
+    },
+    {
+     "lvl": 7,
+     "text": "Extra Iaijutsu Technique (Hindering Slash)"
+    },
+    {
+     "lvl": 9,
+     "text": "Improved Critical (nodachi); Soul Slash (technique)"
+    },
+    {
+     "lvl": 10,
+     "text": "Safe House (talent), iaijutsu mastery"
+    },
+    {
+     "lvl": 11,
+     "text": "Devastating Strike; Improved Vital Strike (free)"
+    },
+    {
+     "lvl": 13,
+     "text": "Cornugon Smash; Tornado Cut (technique)"
+    },
+    {
+     "lvl": 14,
+     "text": "Celebrity Discount (talent)"
+    },
+    {
+     "lvl": 15,
+     "text": "Critical Focus"
+    },
+    {
+     "lvl": 16,
+     "text": "Greater Vital Strike (free)"
+    },
+    {
+     "lvl": 17,
+     "text": "Staggering Critical; Death Slash (technique)"
+    },
+    {
+     "lvl": 18,
+     "text": "Gossip Collector (talent)"
+    },
+    {
+     "lvl": 19,
+     "text": "Lightning Reflexes"
+    },
+    {
+     "lvl": 20,
+     "text": "Last stand"
+    }
+   ],
+   "items": [
+    {
+     "item": "Nodachi",
+     "why": "1d10, 18 to 20"
+    },
+    {
+     "item": "Belt of Giant Strength",
+     "why": "attack and damage"
+    },
+    {
+     "item": "Impact",
+     "why": "bigger dice for Vital Strike"
+    },
+    {
+     "item": "Headband of Alluring Charisma",
+     "why": "DCs and spirit"
+    },
+    {
+     "item": "Celestial Armor or O-yoroi",
+     "why": "speed or AC"
+    }
+   ],
+   "weak_points": [
+    "No technique on a round when you can't move 10 ft.: grapples, webs and tight corners hurt.",
+    "Moving out of reach can provoke.",
+    "No sheathe block, since both hands are full."
+   ],
+   "eitr": "Power Attack is removed (Risky Strike is free), so you gain a feat. Furious Focus and Cornugon Smash name it (Ask Your GM). Savage Charge, new in EitR, adds Vital Strike to a charge but not a technique.",
+   "ask_your_gm": [
+    1,
+    18
+   ],
+   "page": 37,
+   "classes": [
+    [
+     "Legendary Samurai",
+     20
+    ]
+   ]
+  }
+ ],
+ "feat_plans": {
+  "Iaijutsu master": {
+   "1": "Power Attack · Extra Iaijutsu Technique (human)",
+   "3": "Weapon Focus (katana)",
+   "5": "Iaijutsu Expert",
+   "6 free": "Vital Strike",
+   "7": "Extra Iaijutsu Technique",
+   "9": "Improved Critical (katana)",
+   "11": "Devastating Strike",
+   "11 free": "Improved Vital Strike",
+   "13": "Critical Focus",
+   "15": "Staggering Critical",
+   "16 free": "Greater Vital Strike",
+   "17": "Extra Iaijutsu Technique",
+   "19": "Lightning Reflexes"
+  },
+  "Daimyo": {
+   "1": "Power Attack · Intimidating Prowess (human)",
+   "3": "Weapon Focus (katana)",
+   "5": "Dazzling Display",
+   "6 free": "Vital Strike",
+   "7": "Shatter Defenses",
+   "9": "Cornugon Smash",
+   "11": "Iaijutsu Expert",
+   "11 free": "Improved Vital Strike",
+   "13": "Extra Iaijutsu Technique",
+   "15": "Improved Critical (katana)",
+   "16 free": "Greater Vital Strike",
+   "17": "Devastating Strike",
+   "19": "Improved Initiative"
+  },
+  "Skirmisher (nodachi)": {
+   "1": "Power Attack · Furious Focus (human)",
+   "3": "Weapon Focus (nodachi)",
+   "5": "Iaijutsu Expert",
+   "6 free": "Vital Strike",
+   "7": "Extra Iaijutsu Technique",
+   "9": "Improved Critical (nodachi)",
+   "11": "Devastating Strike",
+   "11 free": "Improved Vital Strike",
+   "13": "Cornugon Smash",
+   "15": "Critical Focus",
+   "16 free": "Greater Vital Strike",
+   "17": "Staggering Critical",
+   "19": "Lightning Reflexes"
+  }
+ },
+ "ask_your_gm": [
+  {
+   "n": 1,
+   "title": "Third-party class",
+   "text": "The Legendary Samurai is not an official class. Ask before you build one, and agree which of its optional rules (alternate features, archetypes, its own feats) are open to you.",
+   "entries": [
+    "The Iaijutsu Master",
+    "The Daimyo",
+    "The Unarmored Duelist",
+    "The Bodyguard",
+    "The Oni Warrior",
+    "The Yumi Sniper",
+    "The Master Striker",
+    "The Ancestral Inheritor",
+    "The Ronin",
+    "The Steed Lord",
+    "The Soul Blade",
+    "The Gunblade Duelist",
+    "The Skirmisher"
+   ],
+   "page": 43
+  },
+  {
+   "n": 2,
+   "title": "Hit points",
+   "text": "RAW hit points are rolled. The samples show the average rounded down (RAW) and the Gambit HOUSE RULE value (average rounded up after 1st). Confirm which your table uses.",
+   "entries": [],
+   "page": 43
+  },
+  {
+   "n": 3,
+   "title": "Crafting time and discounts",
+   "text": "The level-12 standard ignores crafting time. In a normal campaign crafting takes 1 day per 1,000 gp of price; agree how much downtime you get and whether crafted items cost half price.",
+   "entries": [],
+   "page": 43
+  },
+  {
+   "n": 4,
+   "title": "Warrior's grace levels",
+   "text": "The text gives a social talent at 2nd level and every four levels after (2, 6, 10, 14, 18). The class table lists 2, 6, 12, 18 and 20. This tome and the character builder follow the text.",
+   "entries": [
+    "Warrior's grace"
+   ],
+   "page": 43
+  },
+  {
+   "n": 5,
+   "title": "The challenge-only spirit and your cap",
+   "text": "You gain 1 extra spirit at initiative that can only pay for a challenge. The text doesn't say if it counts against your maximum. This tome keeps it apart from the cap.",
+   "entries": [
+    "Spirit"
+   ],
+   "page": 43
+  },
+  {
+   "n": 6,
+   "title": "Power Attack on an iaijutsu strike",
+   "text": "The strike is treated as if the weapon were wielded in two hands for how much damage it deals. This tome reads that as 1.5 × Str and Power Attack's two-handed bonus. A GM may allow only the Strength part.",
+   "entries": [
+    "Iaijutsu strike",
+    "The Iaijutsu Master"
+   ],
+   "page": 43
+  },
+  {
+   "n": 7,
+   "title": "Vital Strike and iaijutsu",
+   "text": "An iaijutsu strike is an attack action, so Vital Strike applies. It is less clear for an area cut (Tornado, Long and Explosive Cut) and for strikes that aren't your attack action: Flowing River Cut (a full-round action), Opportune Slash (an attack of opportunity) and the second arrow of Split Shot. A strict reading gives those no Vital Strike dice.",
+   "entries": [
+    "Advanced blade",
+    "Opportune slash",
+    "Tornado Cut",
+    "Flowing River Cut",
+    "Long Cut",
+    "Explosive Cut",
+    "The Yumi Sniper"
+   ],
+   "page": 43
+  },
+  {
+   "n": 8,
+   "title": "\"Round\" printed for \"level\"",
+   "text": "Hindering Slash says \"at 12th round\" and Lethargy Slash \"at 14th round\". Both sit in a list of class levels, so this tome reads them as 12th and 14th level.",
+   "entries": [
+    "Hindering Slash",
+    "Lethargy Slash"
+   ],
+   "page": 43
+  },
+  {
+   "n": 9,
+   "title": "Social talents",
+   "text": "The class list names five talents whose text isn't in the reference files: Friend of a Friend, Gauge Talent, Gist of It, Keep 'Em Talking and Show Off. They are not rated here.",
+   "entries": [],
+   "page": 43
+  },
+  {
+   "n": 10,
+   "title": "Shifter Aspects",
+   "text": "The feature makes an aspect permanent but doesn't say whether that is the minor form, the major form or both, or which shifter level to use. This tome assumes the minor form at your class level.",
+   "entries": [
+    "Alternate feature: Shifter Aspects"
+   ],
+   "page": 43
+  },
+  {
+   "n": 11,
+   "title": "Soul Blade's Bonded Mastery",
+   "text": "The published text of this 19th-level power stops in the middle of a sentence. Agree on an effect before 19th.",
+   "entries": [
+    "Soul Blade",
+    "The Soul Blade"
+   ],
+   "page": 43
+  },
+  {
+   "n": 12,
+   "title": "Sword cane pistol",
+   "text": "An iaijutsu strike needs a one-handed slashing weapon, but this weapon's blade is piercing. The Gunblade Duelist is built around it, so assume it works, and confirm.",
+   "entries": [
+    "Bullet Slash",
+    "Gunblade Duelist",
+    "Sword cane pistol",
+    "The Gunblade Duelist"
+   ],
+   "page": 44
+  },
+  {
+   "n": 13,
+   "title": "Two-handed damage with a fist",
+   "text": "A Master Striker uses an unarmed strike in place of the blade. Confirm that it keeps the \"as if in two hands\" damage.",
+   "entries": [
+    "Master Striker",
+    "The Master Striker"
+   ],
+   "page": 44
+  },
+  {
+   "n": 14,
+   "title": "Mounts in the campaign",
+   "text": "A Large horse can't follow you through most dungeons. Ask how much of the campaign is indoors before you play a Steed Lord.",
+   "entries": [
+    "Steed Lord",
+    "The Steed Lord"
+   ],
+   "page": 44
+  },
+  {
+   "n": 15,
+   "title": "Uncommon races",
+   "text": "Races from bestiaries, regional books or campaign guides need your GM's approval at many tables.",
+   "entries": [],
+   "page": 44
+  },
+  {
+   "n": 16,
+   "title": "Items that name another class",
+   "text": "Valiant names the cavalier and the Headband of Deathless Devotion names the samurai. Agree whether they work with this class's challenge and resolve.",
+   "entries": [
+    "Tunic of Deadly Might",
+    "Headband of Deathless Devotion",
+    "Valiant"
+   ],
+   "page": 44
+  },
+  {
+   "n": 17,
+   "title": "Spheres of Power and Spheres of Might",
+   "text": "The Samurai Spherelord and the Combat Training feature use a third system. The reference files don't hold its rules, so they are listed here without a rating.",
+   "entries": [
+    "Samurai Spherelord",
+    "Alternate feature: Combat Training"
+   ],
+   "page": 44
+  },
+  {
+   "n": 18,
+   "title": "Feats under The Elephant in the Room",
+   "text": "EitR removes Power Attack, Weapon Finesse, Combat Expertise and more. Feats and class features that name a removed feat need a ruling.",
+   "entries": [
+    "Furious Focus",
+    "Staggering Blow",
+    "Death or Glory",
+    "Cornugon Smash",
+    "Hurtful",
+    "Dreadful Carnage",
+    "The Daimyo",
+    "The Unarmored Duelist",
+    "The Oni Warrior",
+    "The Ronin",
+    "The Gunblade Duelist",
+    "The Skirmisher"
+   ],
+   "page": 44
+  }
+ ],
+ "eitr": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 41,
+  "depends_page": 41,
+  "depends_on_eitr": {
+   "Alternate feature: Samurai's Finesse": "Rating 4 under The Elephant in the Room: Weapon Finesse is removed from the feat list, and a katana is not a light or agile weapon, so this feature is still what lets you use Dex. ASK YOUR GM.",
+   "Power Attack": "Removed under The Elephant in the Room: Risky Strike gives the same trade to everyone.",
+   "Weapon Focus": "Rating 4 under The Elephant in the Room: Applies to a whole weapon group.",
+   "Improved Critical": "Rating 4 under The Elephant in the Room: Applies to a whole weapon group.",
+   "Furious Focus": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Staggering Blow": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Death or Glory": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Slashing Grace": "Rating 4 under The Elephant in the Room: Its prerequisite Weapon Finesse is removed by EitR. ASK YOUR GM.",
+   "Cornugon Smash": "Rating 4 under The Elephant in the Room: It names Power Attack. ASK YOUR GM.",
+   "Hurtful": "Rating 4 under The Elephant in the Room: It names Power Attack. ASK YOUR GM.",
+   "Dreadful Carnage": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Improved Unarmed Strike": "Removed under The Elephant in the Room: Replaced by Unarmed Combatant (Dex 13), which the Master Striker takes in its place.",
+   "Point-Blank Shot": "Rating 3 under The Elephant in the Room: Now needs Precise Shot, which the Yumi Sniper has free.",
+   "Deadly Aim": "Removed under The Elephant in the Room: Risky Strike gives the same trade to everyone.",
+   "Precise Shot": "Rating 4 under The Elephant in the Room: No longer needs Point-Blank Shot.",
+   "Weapon Specialization": "Rating 3 under The Elephant in the Room: Applies to a whole weapon group."
+  },
+  "dependent_keys": [
+   "archetype:Alternate feature: Samurai's Finesse",
+   "feat:Power Attack",
+   "feat:Weapon Focus",
+   "feat:Improved Critical",
+   "feat:Furious Focus",
+   "feat:Staggering Blow",
+   "feat:Death or Glory",
+   "feat:Slashing Grace",
+   "feat:Cornugon Smash",
+   "feat:Hurtful",
+   "feat:Dreadful Carnage",
+   "feat:Improved Unarmed Strike",
+   "feat:Point-Blank Shot",
+   "feat:Deadly Aim",
+   "feat:Precise Shot",
+   "feat:Weapon Specialization"
+  ],
+  "dependent": [
+   "archetype:Alternate feature: Samurai's Finesse",
+   "feat:Power Attack",
+   "feat:Weapon Focus",
+   "feat:Improved Critical",
+   "feat:Furious Focus",
+   "feat:Staggering Blow",
+   "feat:Death or Glory",
+   "feat:Slashing Grace",
+   "feat:Cornugon Smash",
+   "feat:Hurtful",
+   "feat:Dreadful Carnage",
+   "feat:Improved Unarmed Strike",
+   "feat:Point-Blank Shot",
+   "feat:Deadly Aim",
+   "feat:Precise Shot",
+   "feat:Weapon Specialization",
+   "Build path: The Iaijutsu Master",
+   "Build path: The Daimyo",
+   "Build path: The Unarmored Duelist",
+   "Build path: The Bodyguard",
+   "Build path: The Oni Warrior",
+   "Build path: The Yumi Sniper",
+   "Build path: The Master Striker",
+   "Build path: The Ancestral Inheritor",
+   "Build path: The Ronin",
+   "Build path: The Steed Lord",
+   "Build path: The Soul Blade",
+   "Build path: The Gunblade Duelist",
+   "Build path: The Skirmisher"
+  ],
+  "not_dependent": [
+   "Class features and the spirit economy",
+   "Iaijutsu techniques and kiai arts",
+   "Social talents",
+   "Races and traits",
+   "Gear",
+   "Vital Strike and its line"
+  ]
+ },
+ "elephant_in_the_room": {
+  "label": "THIRD-PARTY",
+  "source": "The Elephant in the Room: Feat Taxes in MathFinder (Mammoth Island, 2021)",
+  "page": 41,
+  "depends_page": 41,
+  "depends_on_eitr": {
+   "Alternate feature: Samurai's Finesse": "Rating 4 under The Elephant in the Room: Weapon Finesse is removed from the feat list, and a katana is not a light or agile weapon, so this feature is still what lets you use Dex. ASK YOUR GM.",
+   "Power Attack": "Removed under The Elephant in the Room: Risky Strike gives the same trade to everyone.",
+   "Weapon Focus": "Rating 4 under The Elephant in the Room: Applies to a whole weapon group.",
+   "Improved Critical": "Rating 4 under The Elephant in the Room: Applies to a whole weapon group.",
+   "Furious Focus": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Staggering Blow": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Death or Glory": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Slashing Grace": "Rating 4 under The Elephant in the Room: Its prerequisite Weapon Finesse is removed by EitR. ASK YOUR GM.",
+   "Cornugon Smash": "Rating 4 under The Elephant in the Room: It names Power Attack. ASK YOUR GM.",
+   "Hurtful": "Rating 4 under The Elephant in the Room: It names Power Attack. ASK YOUR GM.",
+   "Dreadful Carnage": "Rating 3 under The Elephant in the Room: Its prerequisite Power Attack is removed by EitR. ASK YOUR GM.",
+   "Improved Unarmed Strike": "Removed under The Elephant in the Room: Replaced by Unarmed Combatant (Dex 13), which the Master Striker takes in its place.",
+   "Point-Blank Shot": "Rating 3 under The Elephant in the Room: Now needs Precise Shot, which the Yumi Sniper has free.",
+   "Deadly Aim": "Removed under The Elephant in the Room: Risky Strike gives the same trade to everyone.",
+   "Precise Shot": "Rating 4 under The Elephant in the Room: No longer needs Point-Blank Shot.",
+   "Weapon Specialization": "Rating 3 under The Elephant in the Room: Applies to a whole weapon group."
+  },
+  "dependent_keys": [
+   "archetype:Alternate feature: Samurai's Finesse",
+   "feat:Power Attack",
+   "feat:Weapon Focus",
+   "feat:Improved Critical",
+   "feat:Furious Focus",
+   "feat:Staggering Blow",
+   "feat:Death or Glory",
+   "feat:Slashing Grace",
+   "feat:Cornugon Smash",
+   "feat:Hurtful",
+   "feat:Dreadful Carnage",
+   "feat:Improved Unarmed Strike",
+   "feat:Point-Blank Shot",
+   "feat:Deadly Aim",
+   "feat:Precise Shot",
+   "feat:Weapon Specialization"
+  ],
+  "dependent": [
+   "archetype:Alternate feature: Samurai's Finesse",
+   "feat:Power Attack",
+   "feat:Weapon Focus",
+   "feat:Improved Critical",
+   "feat:Furious Focus",
+   "feat:Staggering Blow",
+   "feat:Death or Glory",
+   "feat:Slashing Grace",
+   "feat:Cornugon Smash",
+   "feat:Hurtful",
+   "feat:Dreadful Carnage",
+   "feat:Improved Unarmed Strike",
+   "feat:Point-Blank Shot",
+   "feat:Deadly Aim",
+   "feat:Precise Shot",
+   "feat:Weapon Specialization",
+   "Build path: The Iaijutsu Master",
+   "Build path: The Daimyo",
+   "Build path: The Unarmored Duelist",
+   "Build path: The Bodyguard",
+   "Build path: The Oni Warrior",
+   "Build path: The Yumi Sniper",
+   "Build path: The Master Striker",
+   "Build path: The Ancestral Inheritor",
+   "Build path: The Ronin",
+   "Build path: The Steed Lord",
+   "Build path: The Soul Blade",
+   "Build path: The Gunblade Duelist",
+   "Build path: The Skirmisher"
+  ],
+  "not_dependent": [
+   "Class features and the spirit economy",
+   "Iaijutsu techniques and kiai arts",
+   "Social talents",
+   "Races and traits",
+   "Gear",
+   "Vital Strike and its line"
+  ]
+ },
+ "meta": {
+  "generated": "2026-12-26",
+  "generated_by": "guidegen (shared class guide generator), from classes/legendary_samurai/",
+  "names_checked_against": "builder-ref (data/*.json, built from the MF1 reference Markdown masters)",
+  "db_field": "\"db\" is the exact reference-data entry name; \"ref\" is file:lines in the Markdown masters; \"aon\" is the Archives of Nethys link",
+  "page_field": "\"page\" is the PDF page, for file.pdf#page=N",
+  "eitr_field": "\"eitr\" on a rating: {rating (null if removed), removed, note, page}; present only when EitR changes the option",
+  "labels": "THIRD-PARTY marks The Elephant in the Room content; HOUSE RULE and ASK YOUR GM mark build rulings",
+  "build_paths": "New in v2: build_paths lists every Build Path concept; each also appears in builds with summary_only true",
+  "tags_field": "\"tags\" on a rating: the Build Path roles it serves (ctrl, buff, snipe ...)",
+  "privacy": "No RPGBOT text or ratings.",
+  "previous_version": ""
+ }
+}

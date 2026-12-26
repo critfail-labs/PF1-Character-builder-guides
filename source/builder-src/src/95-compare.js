@@ -14,11 +14,11 @@ function calcFor(c) {
 function cmpFacts(c) {
   const R = calcFor(c); const f = {};
   withChar(c, () => {
-    f['Class'] = classSummary(); f['Level'] = c.level; f['Race'] = c.race.mode === 'custom' ? c.race.name + ' (custom)' : c.race.std;
-    f['Hit points'] = c.hpView === 'raw' ? R.hp.raw : R.hp.house; f['AC'] = R.ac.total; f['Touch AC'] = R.touch.total; f['Flat-footed AC'] = R.ff.total;
+    f['Class'] = classSummary(); f['Level'] = c.level; f['Race'] = c.race.mode === 'custom' ? c.race.name + ' (custom)' : c.race.std + (pointsOn() && pointsChanged() ? ' (changed with race points)' : '');
+    f['Hit points'] = R.hp.main; f['AC'] = R.ac.total; f['Touch AC'] = R.touch.total; f['Flat-footed AC'] = R.ff.total;
     f['Fortitude'] = sgn(R.save.fort.total); f['Reflex'] = sgn(R.save.ref.total); f['Will'] = sgn(R.save.will.total); f['Initiative'] = sgn(R.init.total);
     f['BAB'] = sgn(R.bab); f['CMB'] = sgn(R.cmb.total); f['CMD'] = R.cmd.total;
-    for (const a of ABIL) f[a] = (R.abil[a] && R.abil[a].total) ?? R.abil[a];
+    for (const a of ABIL) f[a] = abilText(R.abil[a]);
     (R.attacks || []).filter(a => a.label).slice(0, 4).forEach(a => { f['Attack: ' + a.label] = a.its.map(sgn).join('/') + ' · ' + a.dmg; });
     for (const K of R.casterCalc || []) f['Caster level (' + K.ci.cls + ')'] = K.cl;
     for (const n of allSkillNames()) if (R.skill[n] && R.skill[n].r > 0) f['Skill: ' + n] = sgn(R.skill[n].total);
@@ -46,13 +46,12 @@ function cmpHtml() {
   return h;
 }
 function cmpShow() {
-  let el = document.getElementById('cmpBox'); if (!el) { el = document.createElement('div'); el.id = 'cmpBox'; el.className = 'noprint'; el.setAttribute('role', 'dialog'); document.body.appendChild(el); }
-  el.innerHTML = cmpHtml(); el.classList.toggle('hide-same', !!CMP.hideSame); el.hidden = false;
+  popupHtml('cmpBox', 'Compare characters', cmpHtml()).classList.toggle('hide-same', !!CMP.hideSame);
 }
 function cmpTake(j, from) { try { CMP.other = fromSaved(j); CMP.from = from; } catch (e) { CMP.other = null; } cmpShow(); }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-cmp]'); if (!b || b.tagName === 'INPUT') return; const a = b.dataset.cmp;
-  if (a === 'close') document.getElementById('cmpBox').hidden = true;
+  if (a === 'close') popupClose('cmpBox');
   else if (a === 'prev') cmpTake(JSON.parse(PREV), 'before the last change');
   else if (a === 'folder') {
     const dir = await slotDir(true); const el = document.getElementById('cmpList');
@@ -67,7 +66,6 @@ document.addEventListener('change', e => {
   f.text().then(t => { try { const j = JSON.parse(t); if (j.schema !== 'pf1-builder/1') throw 0; cmpTake(j, f.name); } catch (err) { document.getElementById('cmpList').innerHTML = '<p class="small">That file is not a saved character.</p>'; } });
 });
 document.addEventListener('keydown', e => {
-  const box = document.getElementById('cmpBox'); if (e.key === 'Escape' && box && !box.hidden) { box.hidden = true; return; }
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === 'c' || e.key === 'C') { e.preventDefault(); cmpShow(); }
 });

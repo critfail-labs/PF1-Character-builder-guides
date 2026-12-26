@@ -110,6 +110,29 @@ function checkOfficial(doc, want, c) {
     if (/^repeating_feats_.*_type$/.test(k) && !['general', 'combat', 'misc'].includes(g(k))) p.push('feat type ' + g(k));
     if (/_ability$/.test(k) && g(k) && !ABILS.includes(g(k)) && !/^caster/.test(k) || /^caster\d_ability$/.test(k) && !ABILS.includes(g(k))) p.push(k + ' ' + g(k));
     if (k.startsWith('repeating_') && !/^repeating_[^_]+_-[a-z0-9-]+_[^_].*$/.test(k)) p.push('bad row attribute ' + k); }
+  // attacks: the sheet's own sum (calc_attacks) must give the builder's bonuses and damage; an ability is named where one counts
+  const atk = [...rows('attacks')].map(id => f => g(`repeating_attacks_${id}_${f}`)), steps = []; for (let x = want.bab; !steps.length || x > 0; x -= 5) steps.push(x);
+  const am = k => k === '0' || k === undefined ? 0 : n(k + '_mod');
+  c.attacks.forEach((w, i) => { const r = atk[i]; if (!r) { p.push('no attack row ' + w.name); return; }
+    if (r('atkname') !== w.name) p.push(`attack ${i + 1} is ${r('atkname')}, not ${w.name}`);
+    const its = (r('atktype') === 'bab_max' ? [want.bab] : steps).map(b => b + am(r('atktype2')) + parseInt(r('atkmod')));
+    if (its.join('/') !== w.its.join('/') && !String(r('notes')).includes('Attack bonuses: ' + w.its.map(v => (v < 0 ? '' : '+') + v).join('/'))) p.push(`${w.name} attack sheet ${its.join('/')} builder ${w.its.join('/')}`);
+    eq(w.name + ' first attack', its[0], w.its[0]); eq(w.name + ' damage', am(r('dmgattr')) + parseInt(r('dmgmod')), w.plus);
+    if (!ABILS.includes(r('atktype2'))) p.push(`${w.name} has no attack ability`);
+    if (r('dmgattr') !== '0' && !ABILS.includes(r('dmgattr').replace(/_(half|oneandahalf)$/, ''))) p.push(`${w.name} damage ability ${r('dmgattr')}`); });
+  // order: row ids sort the way Roll20's own order attribute lists them, and the rows stand in the promised order
+  const inOrder = sec => { const o = (g(`_reporder_repeating_${sec}`) || '').split(',').filter(Boolean); if (o.join() !== [...rows(sec)].sort().join() || o.some(id => id.length !== 20)) p.push('row order of ' + sec); return o; };
+  for (const sec of new Set(Object.keys(V).map(k => (/^repeating_([^_]+)_/.exec(k) || [])[1]).filter(Boolean))) inOrder(sec);
+  const abil9 = inOrder('abilities').map(id => ({ n: g(`repeating_abilities_${id}_name`), t: g(`repeating_abilities_${id}_type`), l: +(/^Source:.*? level (\d+)/.exec(g(`repeating_abilities_${id}_description`)) || [, 0])[1] }));
+  const place = x => /^Racial/.test(x.t) ? 0 : x.t === 'Trait' ? 1 : c.held.includes(x.t) ? 2 + c.held.indexOf(x.t) : 50;
+  abil9.forEach((x, i) => { const y = abil9[i - 1]; if (!y) return; if (place(y) > place(x)) p.push(`${x.n} stands after ${y.n}`);
+    else if (place(x) === place(y) && place(x) > 1 && place(x) < 50 && x.l && y.l > x.l) p.push(`${x.n} (level ${x.l}) stands after ${y.n} (level ${y.l})`); });
+  const fl = inOrder('feats').map(id => +(/^Source: Level (\d+)/.exec(g(`repeating_feats_${id}_description`)) || [, 0])[1]).filter(Boolean); if (fl.some((v, i) => v < fl[i - 1])) p.push('feats not by level');
+  // uses per day: each one is under Spell-Like with its number, and that tab shows
+  const like = inOrder('spell-like').map(id => f => (V[`repeating_spell-like_${id}_${f}`] || {}));
+  eq('uses per day', like.map(r => +r('perday').max).sort().join(), [...c.daily].sort().join());
+  for (const r of like) if (!r('spellname').current || r('timesperday').current !== 'per-day' || r('perday_qty').current !== r('perday').max || !r('spelldesc').current) p.push('spell-like row ' + r('spellname').current);
+  if (like.length && (g('caster_flag') !== '1' || g('caster1_flag') !== '1')) p.push('Spells tab hidden');
   if (c.conc != null) { eq('concentration', n('caster1_level') + n('caster1_ability_mod') + n('caster1_concentration_misc') + n('caster1_concentration_bonus'), c.conc); }
   return p;
 }
@@ -126,14 +149,22 @@ function checkOfficial(doc, want, c) {
       out.push({ label, text: JSON.stringify(r20CommunityDoc(R)), off: JSON.stringify(r20OfficialDoc(R, null)), want: { AC: R.ac.total, Touch: R.touch.total, 'Flat-Footed': R.ff.total, HP_max: C.hpView === 'raw' ? R.hp.raw : R.hp.house,
         Fort: R.save.fort.total, Ref: R.save.ref.total, Will: R.save.will.total, bab: R.bab, cmb: R.cmb.total, cmd: R.cmd.total, init: R.init.total, level: C.level,
         STR: R.abil.Str.total, DEX: R.abil.Dex.total, CHA: R.abil.Cha.total, Perception: R.skill.Perception.total },
-        feats: exportFeats().length, traits: C.traits.length, spells: R.casterCalc.reduce((t, K) => t + Object.values(withCaster(K, () => spellBook())).flat().filter(Boolean).length, 0),
-        gear: C.gear.filter(g => !g.forComp).length, classes: heldClasses().length, casters: R.casterCalc.length, conc: K ? K.conc.total : null }); };
+        feats: exportFeats().length, traits: C.traits.length, spells: R.casterCalc.reduce((t, K) => t + Object.values(bookWithBonus(K)).flat().filter(Boolean).length, 0),
+        attacks: r20Attacks(R).map(a => ({ name: a.name, its: a.its, plus: a.plus })), gear: C.gear.filter(g => !g.forComp).length, held: heldClasses().map(([c]) => r20ClassName(c)), daily: resourcesOf(R).filter(r => r.day !== false).map(r => r.v), classes: heldClasses().length, casters: R.casterCalc.length, conc: K ? K.conc.total : null }); };
     for (const cls of CLASSES) for (const L of [1, 12]) { C = blankFor(cls); C.level = L; ensureLevels(); take(`${cls} ${L}`); }
     for (const cls of CLASSES) for (const [gi, g0] of (D.guides[cls] || []).entries()) { const g = fullGuide(g0); if ((g.classes || [])[0] !== cls) continue;
       (g.builds || []).forEach((b, i) => { if (b.summary_only) return; try { C = loadTemplate(cls, gi, i); take(`build ${b.name}`); } catch (e) { out.push({ label: `build ${b.name}`, err: e.message }); } }); }
     for (const [a, b] of [['Wizard', 'Rogue (Unchained)'], ['Fighter', 'Cleric'], ['Bard', 'Sorcerer'], ['Ranger', 'Druid'], ['Monk (Unchained)', 'Wizard']]) {
       C = blankFor(a); C.level = 12; C.classLevels = [...Array(6).fill(a), ...Array(14).fill(b)]; ensureLevels(); take(`multiclass ${a}/${b}`);
       C = blankFor(a); C.level = 12; C.gestalt = true; C.cls2 = b; ensureLevels(); take(`gestalt ${a}//${b}`); }
+    // background skills on (Artistry and Lore without a kind) and a pack of the same animal
+    C = blankFor('Bard'); C.level = 12; C.opt = { bg: true }; ensureLevels(); if (!allSkillNames().includes('Lore')) throw new Error('background skills are not on'); take('background skills');
+    C = blankFor('Druid'); C.archetypes = ['Pack Lord']; C.level = 12; ensureLevels(); C.comp = { kind: 'Wolf', name: '', incs: {}, feats: [], arch: [], levels: 4, pack: [1, 2].map(() => ({ kind: 'Wolf', name: '', levels: 4, incs: {}, feats: [], arch: [] })) }; take('pack of wolves'); if (creatureBlocks(R).filter(b => b.title === 'Animal companion: Wolf').length < 2) throw new Error('no pack');
+    // street magician (v0.48): its magic, the uses of each and the magic pool go along
+    for (const cls of ['Rogue', 'Rogue (Unchained)']) { C = blankFor(cls); C.thirdParty = true; C.pointBuy.Int = 16; C.archetypes = ['Street Magician']; C.level = 12; ensureLevels(); quickPicks(); take('street magician ' + cls); const t = out[out.length - 1];
+      for (const n of ['Street Magician', ...choiceSlots(cls, 12).filter(s => s.sp.id === 'smMagic').map(choiceVal), resourcesOf(R).find(r => r.key === 'smPool').n]) for (const k of ['text', 'off']) if (!t[k].toLowerCase().includes(n.toLowerCase())) throw new Error(`street magician: ${n} is not in the ${k === 'off' ? 'Roll20' : 'community'} file`); }
+    // racial favored class bonuses that change a number (v0.35)
+    for (const cls of ['Barbarian', 'Bard', 'Brawler', 'Inquisitor', 'Ranger', 'Rogue', 'Cavalier', 'Vigilante', 'Gunslinger', 'Monk', 'Investigator', 'Druid']) { C = blankFor(cls); C.level = 12; C.gambit = true; ensureLevels(); const o = fcbOptions(cls).find(o => fcbEffect(o.text, 12)) || fcbOptions(cls)[0]; toggleFcb(o.key); C.gambit = false; take(`favored class bonus ${cls}: ${o.race}`); }
     return out;
   });
   let bad = 0, offBad = 0; const sizes = [], offSizes = [];

@@ -1,5 +1,7 @@
 # MathFinder copy: what to review
 
+**v0.48.1 (2026-12-26).** Made with `make_public.py`: the rules data is built with the original names, then names are replaced in the data and the source with the same rules. New: 352 more names replaced (`name-replacements.csv`), Section 15 lines for the Legendary Samurai and Rogue Glory, and the Legendary Samurai guide. The same 92 entries are left out, so tests that look for them (Jungle Lord, Sword-Devil, Warlord, radium weapons and the like) fail here on purpose. The other guides' PDFs are unchanged since v0.21. What follows describes the first copy (v0.12).
+
 Updated 2026-12-17: now on GitHub in the `OGL compliant` folder (draft). The original Pathfinder-named files were removed from the repo's current files.
 
 This folder is a **temporary OGL 1.0a copy** of the character builder (v0.12), its reference data and all 170 guides. Nothing on GitHub or the PC has been changed. The originals in project files are untouched.

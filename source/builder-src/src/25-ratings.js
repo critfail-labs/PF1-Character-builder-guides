@@ -12,7 +12,7 @@ function focusRef() {
 }
 function focusPath() {
   const f = focusRef(); if (!f) return null;
-  const g = fullGuide(D.guide_list.find(x => x.guide === f.guide)); const bp = g && (g.build_paths || []).find(b => b.n === f.path);
+  const g = fullGuide(D.guide_list.find(x => x.guide === f.guide)); const bp = g && ((g.build_paths || []).find(b => b.n === f.path) || workshopByKey(f.path));
   return bp ? { g, bp, auto: !!f.auto } : null;
 }
 // Build path tags (melee, control, healer...) -> the role tags guides put on spell ratings (ctrl, heal, buff...)
@@ -36,6 +36,8 @@ function focusInfo() {
   for (const x of RLIST) look(x.n);
   // a name inside a longer name ("Resistance" in "Cloak of Resistance") does not count there
   for (const h of hits) if (!hits.some(o => o !== h && o[0] <= h[0] && o[1] >= h[1] && o[1] - o[0] > h[1] - h[0])) FOCUS.names.add(h[2]);
+  // spells in the plan's spell rows, however they are written ("greater invisibility" is Invisibility, Greater)
+  for (const x of bp.build || []) if (/spell|extract|formula/i.test(x.what)) for (const s of x.text.split(/[,.;:()]|\b(?:and|then|or)\b/)) { const sp = s.trim().length > 3 && spellNamed(s); if (sp) FOCUS.names.add(lc(sp.n)); }
   return FOCUS;
 }
 const baseName = n => lc(String(n).replace(/\s*\(.*\)\s*$/, ''));
@@ -62,7 +64,7 @@ function starLabel(kind, name, rest) {
   return [n ? '★'.repeat(n) + '☆'.repeat(5 - n) : '', x.named ? 'BUILD' : x.role ? 'role' : '', rest || ''].filter(Boolean).join(' · ');
 }
 // Key that changes when the order of a rated list can change (class, guide, gestalt, EitR, focus)
-const rankKey = () => [USED, C.eitr, C.hide35, focusInfo().key, HBP.gen].join('|'); // HBP.gen: homebrew feats and traits changed
+const rankKey = () => [USED, C.eitr, C.hide35, focusInfo().key, HBP.gen, techKey()].join('|'); // HBP.gen: homebrew feats and traits changed
 // The build-focus picker on the Start tab: the build paths of the class guide(s)
 function focusSelect() {
   const f = focusRef(); const cur = f && !f.auto ? f.guide + '|' + f.path : C.focus && C.focus.off ? 'off' : '';

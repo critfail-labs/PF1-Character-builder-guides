@@ -25,14 +25,14 @@
      them out (armor training and mithral included). Weapons go to the inventory; each row of the Attacks table becomes
      an attack item (Combat tab) whose extra bonus is what Foundry doesn't add itself (Weapon Focus, masterwork,
      two-weapon penalties), so the to-hit and damage match.
-   - Spells: the first two casters as the primary and secondary spellbooks (class, ability, prepared or spontaneous,
+   - Spells: the casters (up to three) as the primary, secondary and tertiary spellbooks (class, ability, prepared or spontaneous,
      caster level and spell level offsets for prestige classes), each spell as a spell item.
    - Homebrew: picked items as gear, soul kinds, boons and other abilities as features, with their effects as changes.
    - Last, fvTotals() works out what Foundry will show (its rules for abilities, BAB, saves, AC, CMB/CMD, initiative,
      hit points and skills) and any difference from the builder's number goes on one "Builder adjustments" feature as
      an untyped change named after the number, so the sheet opens with the builder's numbers. The test
      (tests/foundry.js) lists those adjustments; most characters need none.
-   Left to Foundry: encumbrance from carried weight, armor's effect on speed, size modifiers (Stealth, Fly, AC,
+   Left to Foundry: encumbrance from carried weight, slowing in medium and heavy armor (changeFlags say who isn't slowed), size modifiers (Stealth, Fly, AC,
    CMB/CMD: the builder's "Size:" effects are skipped), spells per day (Foundry's tables), domain slots. Pictures aren't carried (Foundry needs an uploaded
    file, not a picture inside the character file). */
 const FV_VERSION = { system: '11.11', core: '13.351' };
@@ -60,6 +60,7 @@ const FV_SUBSKILL = new Set(['art', 'crf', 'lor', 'prf', 'pro']);
 // builder bonus types -> Foundry's (pf1.config.bonusTypes); armor, shield and natural go to their own AC targets
 const FV_TYPES = { enhancement: 'enh', resistance: 'resist', deflection: 'deflection', dodge: 'dodge', morale: 'morale', luck: 'luck', sacred: 'sacred', insight: 'insight',
   profane: 'profane', trait: 'trait', racial: 'racial', size: 'size', competence: 'competence', circumstance: 'circumstance', alchemical: 'alchemical', inherent: 'inherent', haste: 'haste', untyped: 'untyped' };
+const FV_MOVE_SKILL = { climb: 'clm', swim: 'swm' }; // skills Foundry adds +8 racial to when the actor has that speed
 const FV_STACKING = new Set(['untyped', 'untypedPerm', 'dodge', 'racial', 'circumstance']); // pf1.config.stackingBonusTypes
 const FV_SCHOOL = { abjuration: 'abj', conjuration: 'con', divination: 'div', enchantment: 'enc', evocation: 'evo', illusion: 'ill', necromancy: 'nec', transmutation: 'trs', universal: 'uni' };
 const FV_TRAIT_TYPES = ['combat', 'magic', 'faith', 'social', 'campaign', 'cosmic', 'equipment', 'exemplar', 'faction', 'family', 'mount', 'race', 'region', 'religion', 'drawback'];
@@ -91,8 +92,9 @@ function fvTargets(e, subKeys) {
   if (FV_ABIL[t]) return [{ target: FV_ABIL[t], type: ty }];
   if (t === 'ac') {
     if (e.type === 'armor') return [{ target: 'aac', type: 'base' }];
-    if (e.type === 'shield') return [{ target: 'sac', type: 'base' }];
+    if (e.type === 'shield') return [{ target: 'sac', type: /^Feat: /.test(e.src) ? 'untyped' : 'base' }]; // Shield Focus adds to the shield
     if (e.type === 'natural') return [{ target: 'nac', type: /^Gear: /.test(e.src) ? 'enh' : 'base' }];
+    if (ty === 'untyped' && e.v > 0) return [{ target: 'ac', type: ty }, { target: 'cmd', type: ty }]; // monk Wisdom: Foundry doesn't carry untyped AC to CMD
     return [{ target: 'ac', type: ty }];
   }
   const simple = { fort: 'fort', ref: 'ref', will: 'will', saves: 'allSavingThrows', init: 'init', cmb: 'cmb', cmd: 'cmd', attack: 'attack', damage: 'damage', speed: 'landSpeed',
@@ -133,7 +135,7 @@ function foundryActorDoc(R) {
   const sizeName = sizeNameNow(), custom = C.race.mode === 'custom', rec = custom ? null : RACE.get(lc(C.race.std)) || {};
   const raceName = custom ? C.race.name || 'Custom race' : C.race.std, landBase = (R.speed.parts.find(p => p.type === 'base') || {}).v || 30;
   const raceIt = own('Race: ' + raceName, item('race', raceName, { description: { value: fvHtml(custom ? C.race.special : '') }, size: FV_SIZE[sizeName] || 'med',
-    speeds: { land: landBase }, creatureTypes: [lc(custom ? C.race.type || 'humanoid' : (rec.type || 'humanoid')).replace(/\s+/g, '')], creatureSubtypes: custom && C.race.subtype ? [S(C.race.subtype).replace(/\s*subtype$/i, '')] : [],
+    speeds: { land: landBase }, creatureTypes: [lc(raceQ('type') || (custom ? '' : rec.type) || 'humanoid').replace(/\s+/g, '')], creatureSubtypes: raceQ('subtype') ? [S(raceQ('subtype')).replace(/\s*subtype$/i, '')] : [],
     changes: raceCh }));
   // classes
   const sides = gestaltOn() ? [0, 1].map(s => sideClasses(s)) : null;
@@ -141,17 +143,18 @@ function foundryActorDoc(R) {
   const bs = baseAt(), win = {}; // gestalt: the side whose total counts for each number
   if (bs.sides) for (const k of ['bab', 'fort', 'ref', 'will']) win[k] = bs.sides[0][k] >= bs.sides[1][k] ? 0 : 1;
   const hpBy = fvClassHp(R), clsItems = {}, cskills = new Set();
-  for (const [c, n] of held) { const cl = CLS(c) || {}, kind = cl.kind === 'prestige' ? 'prestige' : 'base', fav = c === favored() && kind === 'base';
+  for (const [c, n] of held) { const cl = CLS(c) || {}, kind = cl.kind === 'prestige' ? 'prestige' : 'base', fav = isFavored(c) && kind === 'base';
     const prog = col => { const p = fvProgression(c, n, col, kind), k = ['', 'bab', 'fort', 'ref', 'will'][col];
       if (bs.sides && win[k] !== sideOf(c)) return { type: 'custom', value: 0, gestalt: true }; return p; };
     const bab = prog(1), sv = { fort: prog(2), ref: prog(3), will: prog(4) };
-    const ck = {}; for (const s of fvClassSkills(cl.cskills)) { ck[s] = true; cskills.add(s); }
+    const ck = {}; for (const s of fvClassSkills(classSkillsOf(c, n))) { ck[s] = true; cskills.add(s); }
     const gNote = bs.sides ? `<p><b>Gestalt</b> (${sideOf(c) ? 'second' : 'first'} side). Foundry adds every class, so this class carries 0 for ${['bab', 'fort', 'ref', 'will'].filter(k => win[k] !== sideOf(c)).map(k => ({ bab: 'BAB', fort: 'Fortitude', ref: 'Reflex', will: 'Will' })[k]).join(', ') || 'nothing'}: the other side's number is the better one.</p>` : '';
+    const cp = classProf(c), prof = { simple: cp.simple, martial: cp.martial, armor: [...cp.armor] };
     clsItems[c] = item('class', c, { description: { value: gNote + fvHtml(r20Text(cl.text).split('\n\n').slice(0, 2).join('\n\n')) }, subType: kind, tag: fvTag(c), level: n,
-      hd: cl.hd || 8, hp: hpBy[c] || 0, bab: bab.type, babFormula: bab.type === 'custom' ? String(bab.value) : '', skillsPerLevel: cl.skp || 2,
+      hd: classHd(c) || 8, hp: hpBy[c] || 0, bab: bab.type, babFormula: bab.type === 'custom' ? String(bab.value) : '', skillsPerLevel: classSkp(c) || 2,
       savingThrows: Object.fromEntries(Object.entries(sv).map(([s, p]) => [s, p.type === 'custom' ? { value: 'custom', custom: String(p.value) } : { value: p.type }])),
-      fc: { hp: { value: fav ? fcbCount('hp', L) : 0 }, skill: { value: fav ? fcbCount('skill', L) : 0 }, alt: { value: 0, notes: '' } }, classSkills: ck, changes: [],
-      links: { classAssociations: [] }, armorProf: fvArmorProf(cl.prof), weaponProf: fvWeaponProf(cl.prof) }); }
+      fc: { hp: { value: fav ? fcbCount('hp', L, c) : 0 }, skill: { value: fav ? fcbCount('skill', L, c) : 0 }, alt: { value: fav ? fcbAltCount(c) : 0, notes: '' } }, classSkills: ck, changes: [],
+      links: { classAssociations: [] }, armorProf: fvArmorProf(prof), weaponProf: fvWeaponProf(prof) }); }
   // mythic path (R.mythic from the Mythic tab)
   const MY = R.mythic && R.mythic.tier ? R.mythic : null;
   if (MY) {
@@ -168,38 +171,43 @@ function foundryActorDoc(R) {
     }
     for (const a of MY.abilities || []) feature(S(a.n || a), 'classFeat', srcHtml(mythicSource('Mythic path ability', a.tier, a.path || path)) + fvHtml(S(a.text || r20Text((mythAbilRec(S(a.n || a)) || {}).text))), { associations: { classes: [path] }, tags: ['mythic'] });
   }
+  // uses per day: a counter on the item they belong to (85-vtt-extras.js)
+  const uses = exportUses(R), counter = u => u ? { uses: { value: u.left ?? u.v, per: u.day === false ? 'charges' : 'day', maxFormula: String(u.v), rechargeFormula: '' } } : {};
   // feats (and mythic feats not already chosen)
   const featNames = new Set();
-  for (const f of exportFeats()) { featNames.add(lc(f.n)); const r = findFeat(f.n) || {}; // with Source lines (83-sources.js)
-    const it = own('Feat: ' + f.n, feature(f.n, 'feat', fvHtml(featExportText(f)), { tags: f.mythic ? ['mythic'] : r.hb ? ['homebrew'] : [] }));
+  for (const f of exportFeats()) { featNames.add(lc(f.n)); const r = findFeat(f.n) || {}, u = uses.take('feat', f.n); // with Source lines (83-sources.js)
+    const it = own('Feat: ' + f.n, feature(f.n, 'feat', fvHtml(featExportText(f, u)), { tags: f.mythic ? ['mythic'] : r.hb ? ['homebrew'] : [], ...counter(u) }));
     if (lc(f.n) === 'toughness') it.system.changes.push(fvChange('mhp', 'untypedPerm', 'max(3, @attributes.hd.total)', 'Toughness')); }
   if (MY) for (const n of MY.feats || []) if (!featNames.has(lc(n))) own('Feat: ' + n, feature(n, 'feat', fvHtml(featExportText({ n, mythic: true, src: mythicSource('Mythic feat', '', MY.path) })), { tags: ['mythic'] }));
   // traits
-  for (const t of C.traits) { const r = TRAIT.get(lc(t.n)) || {}, cat = lc((/\((\w+)\)/.exec(S(r.cat)) || [, S(r.cat)])[1]);
-    own('Trait: ' + t.n, feature(t.n, 'trait', fvHtml(r20TraitText(t)), { traitType: FV_TRAIT_TYPES.includes(cat) ? cat : /drawback/i.test(S(r.cat)) ? 'drawback' : '' })); }
+  for (const t of C.traits) { const u = uses.take('trait', t.n), r = TRAIT.get(lc(t.n)) || {}, cat = lc((/\((\w+)\)/.exec(S(r.cat)) || [, S(r.cat)])[1]);
+    own('Trait: ' + t.n, feature(t.n, 'trait', fvHtml(r20TraitText(t, u)), { ...counter(u), traitType: FV_TRAIT_TYPES.includes(cat) ? cat : /drawback/i.test(S(r.cat)) ? 'drawback' : '' })); }
   // homebrew: abilities (soul kinds, boons...) and items
   const hbNames = new Set();
   for (const r of hbAbilityRows()) { hbNames.add(lc(r20Clean(r.e.n)));
-    own('Homebrew: ' + r.e.n, feature(r.e.n, 'misc', srcHtml(homebrewSource(r)) + `<p>${esc(r.line)}</p>` + fvHtml(r20Text(r.e.text)), { tags: ['homebrew'] })); }
+    own('Homebrew: ' + r.e.n, feature(r.e.n, 'misc', srcHtml(homebrewSource(r)) + `<p>${esc(r.line)}</p>` + fvHtml(r20Text(r.e.text)), { tags: ['homebrew'], ...(r.e.type === 'power' ? counter(uses.take('power', r.e.n)) : {}) })); }
   for (const it of hbOn()) own(hbSrc(it), item('equipment', hbName(it), { description: { value: srcHtml('HOMEBREW item' + (it.pack && (it.pack.pack || it.pack.name) ? ' (pack: ' + (it.pack.pack || it.pack.name) + ')' : '')) + fvHtml(r20Text(it.text)) }, subType: 'wondrous', slot: 'slotless',
     equipped: true, carried: true, quantity: 1, identified: true, changes: [], tags: ['homebrew'] }));
   // class features, archetypes, racial traits
-  for (const f of r20Features()) { if (hbNames.has(lc(r20Clean(f.name)))) continue;
-    if (f.cls) own(f.name, feature(f.name, 'classFeat', fvHtml(f.desc), { associations: { classes: [r20ClassName(f.cls)] } }));
-    else own('Race: ' + f.name, feature(f.name, 'racial', fvHtml(f.desc))); }
+  for (const f of r20Features({ uses })) { if (hbNames.has(lc(r20Clean(f.name)))) continue;
+    if (f.cls) own(f.name, feature(f.name, 'classFeat', fvHtml(f.desc), { associations: { classes: [r20ClassName(f.cls)] }, ...counter(f.uses) }));
+    else own('Race: ' + f.name, feature(f.name, f.kind === 'general' ? 'misc' : 'racial', fvHtml(f.desc), counter(f.uses))); }
+  for (const b of creatureBlocks(R)) feature(b.title, 'misc', fvHtml(srcLine(b.src, b.text)), { tags: [lc(b.kind)] });
+  const DF = exportDefenses(R);
+  if (DF.other.length) feature('Bonuses that count only sometimes', 'misc', fvHtml(sometimesText(DF)));
   // gear: armor and shields, weapons, consumables, wondrous items, the rest as gear
   const armorIt = [];
-  for (const g of C.gear.filter(g => !g.forComp)) { const r = findItem(g.item) || {}, grp = S(r.g), price = +g.market || 0, wt = parseFloat(S(r.wt).replace(/,/g, '')) || 0;
-    const base = { description: { value: srcHtml(gearSource(g)) + fvHtml(r20Text(r.text)) + (g.note ? `<p><i>${esc(g.note)}</i></p>` : '') }, quantity: 1, weight: { value: wt }, price, equipped: !g.off, carried: true, identified: true, changes: [] };
+  for (const g of C.gear.filter(g => !g.forComp)) { const r = findItem(g.item) || {}, grp = S(r.g), price = +g.market || 0, wt = gearWeight(g);
+    const base = { description: { value: srcHtml(gearSource(g)) + fvHtml(r20Text(r.text)) + (g.note ? `<p><i>${esc(g.note)}</i></p>` : '') }, ...counter(uses.items(S(g.item).trim())[0]), quantity: 1, weight: { value: wt }, price, equipped: gearWorn(g) || (!g.off && !!String(g.effects || '').trim()), /* a tool that gives a bonus counts from the pack; Foundry only counts equipped items */ carried: true, identified: true, changes: [] };
     let it;
     const acFx = R.E.filter(e => e.src === 'Gear: ' + g.item && e.t === 'ac' && ['armor', 'shield'].includes(e.type) && e.v != null);
     if ((/^armor-(light|medium|heavy|shield)$/.test(grp) && r.ac != null) || acFx.length) { // armor or shield: by its record, or by the AC it gives ("+2 Large full plate")
       const sh = grp ? grp === 'armor-shield' : acFx.some(e => e.type === 'shield'), acv = acFx.reduce((t, e) => t + e.v, 0) || parseInt(r.ac) || 0;
-      const weight = /^armor-(light|medium|heavy)$/.test(grp) ? grp.slice(6) : /full plate|half-plate|banded|splint|stoneplate|fortress plate/i.test(g.item) ? 'heavy' : /breastplate|chainmail|scale|hide|armored coat|kikko|mountain pattern/i.test(g.item) ? 'medium' : 'light';
+      const weight = armorTypeOf(g) || (/^armor-(light|medium|heavy)$/.test(grp) ? grp.slice(6) : /full plate|half-plate|banded|splint|stoneplate|fortress plate/i.test(g.item) ? 'heavy' : /breastplate|chainmail|scale|hide|armored coat|kikko|mountain pattern/i.test(g.item) ? 'medium' : 'light');
       it = item('equipment', g.item, Object.assign(base, { subType: sh ? 'shield' : 'armor', equipmentSubtype: sh ? (/tower/i.test(g.item) ? 'towerShield' : /light|buckler/i.test(g.item) ? 'lightShield' : 'heavyShield') : weight + 'Armor',
         slot: sh ? 'shield' : 'armor', armor: { value: acv, dex: r.maxdex == null || r.maxdex === '' ? null : parseInt(r.maxdex), acp: Math.abs(parseInt(r.acp) || 0), enh: 0 }, spellFailure: parseInt(r.asf) || 0 }));
       armorIt.push(it); }
-    else if (/^weapons-/.test(grp)) it = item('weapon', g.item, Object.assign(base, { subType: { 'weapons-simple': 'simple', 'weapons-martial': 'martial', 'weapons-exotic': 'exotic', 'weapons-firearm': 'exotic', 'weapons-ammo': 'misc' }[grp] || 'misc',
+    else if (/^weapons-/.test(grp)) it = item('weapon', g.item, Object.assign(base, { subType: { 'weapons-simple': 'simple', 'weapons-martial': 'martial', 'weapons-exotic': 'exotic', 'weapons-firearm': 'exotic', 'weapons-heavy': 'exotic', 'weapons-ammo': 'misc' }[grp] || 'misc',
       weaponSubtype: /two-handed/i.test(S(r.cat)) ? '2h' : /light/i.test(S(r.cat)) ? 'light' : /ranged/i.test(S(r.cat)) ? 'ranged' : '1h', baseTypes: [S(r.n || g.item)], actions: [] }));
     else if (/^(potion|oil|scroll|wand|staff)\b/i.test(g.item)) it = item('consumable', g.item, Object.assign(base, { subType: lc((/^(potion|scroll|wand|staff)/i.exec(g.item) || [, 'potion'])[1]) }));
     else if (/^(wondrous|ring|rod|weapon-|armor-mod|special)/.test(grp) || r.slot) it = item('equipment', g.item, Object.assign(base, { subType: 'wondrous', slot: FV_SLOT[lc(S(r.slot))] || 'slotless' }));
@@ -212,8 +220,9 @@ function foundryActorDoc(R) {
   if (main) { main.system.armor.acp = Math.abs(R.acp || 0); main.system.armor.dex = R.maxdex == null ? null : R.maxdex; main.system.spellFailure = R.asf || 0; }
   // bonuses: each effect as a change on the item it comes from
   const other = feature('Bonuses from class features and other sources', 'misc', '<p>Bonuses the builder applies that come from class features, misc bonuses and other rules.</p>', { tags: ['builder'] });
-  const racialSeen = {};
+  const racialSeen = Object.fromEntries((R.moves || []).filter(m => FV_MOVE_SKILL[m.mode]).map(m => ['skill.' + FV_MOVE_SKILL[m.mode], 8])); // Foundry's own +8 (moveSkillEffects, 19-race-body.js)
   for (const e of R.E) { if (e.v == null || e.bad) continue;
+    if (e.src.startsWith('Flies with ')) continue; // Foundry counts maneuverability itself
     if (/^Size: /.test(e.src) && !FV_ABIL[e.t]) continue; // Foundry applies size to AC, attacks, CMB/CMD and Stealth itself
     if (/^Gear: /.test(e.src) && e.t === 'ac' && ['armor', 'shield'].includes(e.type) && armorIt.some(i => 'Gear: ' + i.name === e.src)) continue; // the armor item's own AC
     for (const tg of fvTargets(e)) {
@@ -224,36 +233,37 @@ function foundryActorDoc(R) {
   for (const a of fvAttacks(R)) item('attack', a.name, a.system);
   // spells
   const books = {};
-  R.casterCalc.slice(0, 2).forEach((K, i) => { books[i ? 'secondary' : 'primary'] = fvBook(K, R); });
-  const bookOf = Object.fromEntries(R.casterCalc.slice(0, 2).map((K, i) => [K.ci.cls, i ? 'secondary' : 'primary']));
-  for (const K of R.casterCalc.slice(0, 2)) { const b = bookOf[K.ci.cls], book = withCaster(K, () => spellBook());
+  const BOOKS = ['primary', 'secondary', 'tertiary'];
+  R.casterCalc.forEach((K, i) => { books[BOOKS[i]] = fvBook(K, R); });
+  const bookOf = Object.fromEntries(R.casterCalc.map((K, i) => [K.ci.cls, BOOKS[i]]));
+  for (const K of R.casterCalc) { const b = bookOf[K.ci.cls], book = bookWithBonus(K);
     for (const [lv, names] of Object.entries(book)) for (const n of (names || []).filter(Boolean)) { const s = r20SpellInfo(n, +lv, K); s.desc = srcLine(spellSource(K, n, +lv), s.desc); item('spell', s.name, fvSpell(s, b, K, n)); } }
   // the actor's system data
-  const skills = fvSkills(R), senses = fvSenses();
+  const skills = fvSkills(R), senses = fvSenses(R.E);
   const moves = Object.fromEntries((R.moves || []).map(m => [m.mode, m.ft]));
   const story = S(C.backstory).trim();
   const system = {
     abilities,
     attributes: { hpAbility: 'con', cmbAbility: 'str', naturalAC: 0, ac: { normal: { ability: 'dex' }, touch: { ability: 'dex' }, flatFooted: {} }, cmd: { strAbility: 'str', dexAbility: 'dex' },
-      sr: { formula: '' }, clCheck: false, saveNotes: '', acNotes: '', cmdNotes: '', srNotes: '', attack: { meleeAbility: 'str', rangedAbility: 'dex' }, energyDrain: 0, quadruped: false,
+      sr: { formula: DF.sr ? String(DF.sr) : '' }, clCheck: false, saveNotes: DF.saves.map(c => c.txt).join('\n'), acNotes: DF.miss.join('\n'), cmdNotes: '', srNotes: '', attack: { meleeAbility: 'str', rangedAbility: 'dex' }, energyDrain: 0, quadruped: false,
       savingThrows: { fort: { base: 0, ability: 'con' }, ref: { base: 0, ability: 'dex' }, will: { base: 0, ability: 'wis' } },
       hp: { temp: 0, nonlethal: 0, offset: 0 }, wounds: { offset: 0 }, vigor: { temp: 0, offset: 0 }, init: { value: 0, ability: 'dex' },
       speed: { land: { base: landBase }, climb: { base: moves.climb || 0 }, swim: { base: moves.swim || 0 }, burrow: { base: moves.burrow || 0 }, fly: { base: moves.fly || 0, maneuverability: lc(S((R.moves || []).find(m => m.mode === 'fly') ? (R.moves.find(m => m.mode === 'fly').man || 'average') : 'average')) } },
       spells: { spellbooks: books } },
-    details: { deity: S(C.deity), alignment: FV_ALIGN[C.alignment] || 'tn', xp: { value: 0 }, biography: { value: (story ? '<h3>Backstory</h3>' + fvHtml(story) : '') + [C.notes, C.summary && 'Summary: ' + C.summary, C.tactics && 'Tactics: ' + C.tactics].filter(Boolean).map(t => fvHtml(t)).join('') },
+    details: { ...Object.fromEntries(['age', 'gender', 'height', 'weight'].map(k => [k, S(looks()[k])])), deity: S(C.deity), alignment: FV_ALIGN[C.alignment] || 'tn', xp: { value: 0 }, biography: { value: (story ? '<h3>Backstory</h3>' + fvHtml(story) : '') + [C.notes, ...tacticsExport(R)].filter(Boolean).map(t => fvHtml(t)).join('') },
       notes: { value: '' }, bonusFeatFormula: '', bonusSkillRankFormula: '', carryCapacity: { bonus: { user: 0 }, multiplier: { base: 1, user: 0 } } },
     skills,
-    traits: { size: FV_SIZE[sizeName] || 'med', senses, armorProf: [...new Set(Object.values(clsItems).flatMap(i => i.system.armorProf))], weaponProf: [...new Set(Object.values(clsItems).flatMap(i => i.system.weaponProf))], languages: [], dr: { value: [], custom: '' }, eres: { value: [], custom: '' } },
+    traits: { size: FV_SIZE[sizeName] || 'med', senses, armorProf: [...new Set(Object.values(clsItems).flatMap(i => i.system.armorProf))], weaponProf: [...new Set(Object.values(clsItems).flatMap(i => i.system.weaponProf))], languages: [], dr: { value: [], custom: DF.dr.join('; ') }, eres: { value: [], custom: DF.resist.join('; ') }, ...fvImmune(DF.immune) },
     currency: { pp: 0, gp: Math.max(0, Math.floor(R.wealth.left)), sp: 0, cp: 0 }, altCurrency: { pp: 0, gp: 0, sp: 0, cp: 0 },
   };
   for (const i of Object.values(clsItems)) { delete i.system.armorProf; delete i.system.weaponProf; }
   const doc = { name: C.name || 'Character', type: 'character', img: 'icons/svg/mystery-man.svg', system, items, effects: [], folder: null, flags: { pf1builder: { exported: new Date().toISOString(), level: L, gestalt: !!bs.sides } },
     prototypeToken: { name: C.name || 'Character', actorLink: true, disposition: 1 }, _stats: { systemId: 'pf1', systemVersion: FV_VERSION.system, coreVersion: FV_VERSION.core } };
   // class skills Foundry doesn't get from the class items (traits, class choices) and the differences from the builder's numbers
-  const adj = feature('Builder adjustments', 'misc', '', { tags: ['builder'], classSkills: {} });
+  const adj = feature('Builder adjustments', 'misc', '', { tags: ['builder'], classSkills: {}, changeFlags: { mediumArmorFullSpeed: R.speed.free.medium, heavyArmorFullSpeed: R.speed.free.heavy } }); // armor training, dwarves: Foundry slows for armor itself
   for (const n of allSkillNames()) { const s = R.skill[n], k = fvSkillKey(n); if (s && s.cs && k && !cskills.has(k.key)) { adj.system.classSkills[k.key] = true; cskills.add(k.key); } }
-  fvReconcile(doc, R, adj);
-  if (!adj.system.changes.length && !Object.keys(adj.system.classSkills).length) items.splice(items.indexOf(adj), 1);
+  fvReconcile(doc, fvWant(R), adj);
+  if (!adj.system.changes.length && !Object.keys(adj.system.classSkills).length && !R.speed.free.medium && !R.speed.free.heavy) items.splice(items.indexOf(adj), 1);
   return doc;
 }
 const FV_IMG = { class: 'systems/pf1/icons/skills/yellow_37.jpg', race: 'systems/pf1/icons/races/human.jpg', feat: 'systems/pf1/icons/feats/athletic.jpg', spell: 'systems/pf1/icons/misc/magic-swirl.png',
@@ -270,22 +280,24 @@ function fvOwner(bySrc, src) {
 /** Class skill names -> Foundry keys ("Knowledge (all)", "Craft" and so on). */
 function fvClassSkills(list) {
   const out = new Set();
-  for (const n of list || []) { if (/^Knowledge \(all\)$/i.test(n)) FV_KNOW.forEach(k => out.add(k)); else { const k = fvSkillKey(n) || (FV_SKILL[S(n).replace(/\s*\(.*\)$/, '')] ? { key: FV_SKILL[S(n).replace(/\s*\(.*\)$/, '')] } : null); if (k) out.add(k.key); } }
+  for (const n of list || []) { if (/^Knowledge( \(all\))?$/i.test(n)) FV_KNOW.forEach(k => out.add(k)); else { const k = fvSkillKey(n) || (FV_SKILL[S(n).replace(/\s*\(.*\)$/, '')] ? { key: FV_SKILL[S(n).replace(/\s*\(.*\)$/, '')] } : null); if (k) out.add(k.key); } }
   return [...out];
 }
 const fvArmorProf = p => !p ? [] : [...new Set((p.armor || []).map(a => /light/i.test(a) ? 'lgt' : /medium/i.test(a) ? 'med' : /heavy/i.test(a) ? 'hvy' : /tower/i.test(a) ? 'twr' : /shield|buckler/i.test(a) ? 'shl' : '').filter(Boolean))];
 const fvWeaponProf = p => !p ? [] : [...(p.simple ? ['sim'] : []), ...(p.martial ? ['mar'] : [])];
-/** Hit points from hit dice per class (the builder's way: maximum at 1st level, then the average, rounded down or up). */
+/** Hit points from hit dice per class (maximum at 1st level, then the way picked on the Class tab). */
 function fvClassHp(R) {
-  const out = {}, up = C.hpView !== 'raw';
-  for (let l = 1; l <= C.level; l++) { const d = hdAt(l), c = classesAt(l).find(x => CLS(x).hd === d) || classesAt(l)[0];
-    out[c] = (out[c] || 0) + (l === 1 ? d : up ? Math.ceil((d + 1) / 2) : Math.floor((d + 1) / 2)); }
+  const out = {};
+  for (let l = 1; l <= C.level; l++) { const d = hdAt(l), c = classesAt(l).find(x => classHd(x) === d) || classesAt(l)[0]; out[c] = (out[c] || 0) + R.hp.gain[l - 1]; }
   return out;
 }
-function fvSenses() {
+/** Immunities: energy types and conditions by Foundry's own keys, anything else as written. */
+const FV_ENERGY = new Set(['fire', 'cold', 'electric', 'acid', 'sonic', 'force', 'negative', 'positive']), FV_COND = { poison: 'poison', disease: 'disease', bleed: 'bleed', blindness: 'blind', confusion: 'confuse', daze: 'daze', dazzled: 'dazzle', deafness: 'deaf', 'death effects': 'deathEffects', 'energy drain': 'energyDrain', exhausted: 'exhausted', exhaustion: 'exhausted', fatigue: 'fatigue', fatigued: 'fatigue', fear: 'fear', 'mind-affecting': 'mindAffecting', paralysis: 'paralyze', petrification: 'petrify', sickened: 'sicken', sleep: 'sleep', stun: 'stun' };
+const fvImmune = list => { const e = t => t === 'electricity' ? 'electric' : t; return { di: list.map(e).filter(t => FV_ENERGY.has(t)), ci: list.filter(t => !FV_ENERGY.has(e(t))).map(t => FV_COND[t] || t) }; };
+function fvSenses(E) {
   const s = { dv: { value: 0 }, ts: { value: 0 }, bs: { value: 0 }, bse: { value: 0 }, ll: { enabled: false, multiplier: { dim: 2, bright: 2 } }, ls: { value: 0 }, sid: false, tr: { value: 0 }, si: false, sc: { value: 0 }, custom: '' };
   const rest = [];
-  for (const t of sheetSenses()) { const ft = +((/(\d+)\s*f/.exec(t) || [, 0])[1]);
+  for (const t of sheetSenses(E)) { const ft = +((/(\d+)\s*f/.exec(t) || [, 0])[1]);
     if (/darkvision/i.test(t)) s.dv.value = Math.max(s.dv.value, ft || 60); else if (/low-light/i.test(t)) s.ll.enabled = true;
     else if (/tremorsense/i.test(t)) s.tr.value = ft; else if (/blindsense/i.test(t)) s.bse.value = ft; else if (/blindsight/i.test(t)) s.bs.value = ft; else if (/scent/i.test(t)) s.sc.value = ft || 30; else rest.push(t); }
   s.custom = rest.join('; ');
@@ -308,12 +320,14 @@ function fvBook(K, R) {
   const fx = t => stack(R.E.filter(e => e.t === t && e.v != null).map(e => ({ type: e.type, v: e.v }))); // these are changes on their items already
   const lvOff = (K.ci.lv || held) - held, clOff = K.cl - (held + lvOff) - fx('cl');
   const concOff = K.conc ? K.conc.total - K.cl - m - fx('concentration') : 0, dcOff = K.dcBase - 10 - m - fx('spelldc');
+  // archetypes with fewer spells per day (14-casting-archetypes.js): the difference from the class's own table
+  const own = CLS(K.ci.cls), changed = castingRows(K.ci.cls).some(r => r.slots), fewer = l => { const a = changed && K.spd[l], b = ((own.spd || {})[K.ci.lv] || [])[l - own.spd_from]; return a && typeof a.base === 'number' && a.base !== b ? String(a.base - b) : ''; };
   return { name: r20ClassName(K.ci.cls), inUse: true, class: tag, ability: FV_ABIL[K.ca] || 'int', casterType, spellPreparationMode: lc(K.ci.cls) === 'arcanist' ? 'hybrid' : SB.spont ? 'spontaneous' : 'prepared',
     psychic: FV_OCCULT.has(lc(SB.list)), arcaneSpellFailure: K.ci.kind === 'arcane' && !/^(bard|skald|bloodrager|magus|hunter)$/i.test(K.ci.cls), hasCantrips: has0,
     autoSpellLevelCalculation: true, autoSpellLevels: true, cl: { formula: clOff ? String(clOff) : '', autoSpellLevelCalculationFormula: lvOff ? String(lvOff) : '' },
     concentrationFormula: concOff ? String(concOff) : '', concentrationNotes: '', clNotes: '', baseDCFormula: '10 + @sl + @ablMod' + (dcOff ? (dcOff > 0 ? ' + ' : ' - ') + Math.abs(dcOff) : ''),
     spellPoints: { useSystem: false, value: 0, maxFormula: '', restoreFormula: '' }, castPerDayAllOffsetFormula: '', preparedAllOffsetFormula: '', spellSlotAbilityBonusFormula: '', domainSlotValue: 1,
-    spells: Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(l => ['spell' + l, { castPerDayOffsetFormula: '', preparedOffsetFormula: '' }])) };
+    spells: Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(l => ['spell' + l, { castPerDayOffsetFormula: fewer(l), preparedOffsetFormula: '' }])) };
 }
 /** One spell as a Foundry spell item. */
 function fvSpell(s, book, K, raw) {
@@ -333,22 +347,22 @@ function fvSpell(s, book, K, raw) {
 function fvAttacks(R) {
   const atkFx = stat([], t => t === 'attack', R.E).total, dmgFx = stat([], t => t === 'damage', R.E).total;
   return R.attacks.filter(x => x.label && x.its[0] !== 'auto').map(x => {
-    const a = x.a || {}, w = x.w || {}, abil = a.abil === 'Dex' ? 'dex' : 'str', enh = (x.parts.find(p => p.src === 'Enhancement') || {}).v || 0;
-    const auto = new Set(['BAB', 'Size', 'Enhancement', 'Effects', a.abil || 'Str']);
-    const extra = x.parts.filter(p => !auto.has(p.src)).reduce((t, p) => t + p.v, 0);
+    const a = x.a || {}, w = x.w || {}, abil = lc(x.abil), enh = (x.parts.find(p => p.src === 'Enhancement') || {}).v || 0;
+    const auto = new Set(['BAB', 'Size', 'Enhancement', 'Effects', x.abil]);
+    const extra = x.parts.filter(p => !auto.has(p.src)).reduce((t, p) => t + p.v, 0) + (a.its ? x.its[0] - x.parts.reduce((t, p) => t + p.v, 0) : 0); // a flurry starts above or below the usual bonus
     const d0 = x.dmgParts[0] || { v: 0 }, dmA = /^Dex/.test(d0.src) ? 'dex' : /^none/.test(d0.src) ? '' : 'str';
-    const mult = a.mult ? a.mult : a.hand === 'off' || a.hand === 'nat2' ? 0.5 : a.hand === 'two' ? 1.5 : 1;
+    const mult = a.mult ? a.mult : x.mult || 1;
     const dmgExtra = x.dmgParts.slice(1).filter(p => !['Enhancement', 'Effects'].includes(p.src)).reduce((t, p) => t + p.v, 0);
     const dice = /^(\d+d\d+(?:\s*\+\s*\d+d\d+)?)/.exec(S(x.dmg).trim()), cr = /(?:(\d+)-20)?\s*\/?\s*x(\d+)/.exec(S(x.crit)) || [];
-    const ranged = /ranged/i.test(S(w.cat)) || /\d+\s*ft/.test(S(w.range)), nat = /^nat/.test(a.hand || '') || !!a.natural;
+    const reach = attackRange(x), ranged = reach.ranged, nat = /^nat/.test(a.hand || '') || !!a.natural;
     const its = x.its.filter(v => typeof v === 'number'), std = its.every((v, i) => v === its[0] - 5 * i) && its.length === Math.max(1, Math.ceil(R.bab / 5) || 1);
     const types = S(w.type).split(/\s*(?:or|and|\/|,)\s*/).map(t => FV_DMG[t.trim().toUpperCase()]).filter(Boolean);
-    const action = { _id: fvId(), name: 'Attack', actionType: ranged ? 'rwak' : 'mwak', activation: { type: 'attack', cost: 1 }, range: { units: ranged ? 'ft' : 'melee', value: ranged ? S((/(\d+)/.exec(S(w.range)) || [, ''])[1]) : '' },
+    const action = { _id: fvId(), name: 'Attack', actionType: ranged ? 'rwak' : 'mwak', activation: { type: 'attack', cost: 1 }, range: { units: ranged ? 'ft' : 'melee', value: ranged && reach.ft ? S(reach.ft) : '' },
       ability: { attack: abil, damage: dmA, damageMult: mult, critRange: cr[1] ? +cr[1] : 20, critMult: cr[2] ? +cr[2] : 2 }, attackBonus: extra ? String(extra) : '',
       damage: { parts: [{ formula: (dice ? dice[1].replace(/\s+/g, '') : '0') + (dmgExtra ? (dmgExtra > 0 ? ' + ' : ' - ') + Math.abs(dmgExtra) : ''), types: types.length ? types : [] }], critParts: [], nonCritParts: [] },
       extraAttacks: std ? { type: 'standard', manual: [] } : { type: 'custom', manual: its.slice(1).map((v, i) => ({ _id: fvId(), name: `Attack ${i + 2}`, formula: String(v - its[0]) })) },
       held: a.hand === 'two' ? '2h' : a.hand === 'off' ? 'oh' : '1h', naturalAttack: { primary: a.hand !== 'nat2' }, notes: { effect: [], footer: [] } };
-    return { name: x.label, system: { description: { value: `<p>Builder: ${esc(x.its.map(sgnS).join('/'))} to hit, ${esc(x.dmg)} damage, ${esc(x.crit)}.${x.prof === false ? ' Not proficient.' : ''}${S(x.a && x.a.note) ? ' ' + esc(x.a.note) : ''}</p>` },
+    return { name: x.label, system: { description: { value: `<p>Builder: ${esc(x.its.map(sgnS).join('/'))} to hit, ${esc(x.dmg)} damage, ${esc(x.crit)}.${x.prof === false ? ' Not proficient.' : ''}${optionLines(x).map(t => ' ' + esc(t) + '.').join('')}${S(x.a && x.a.note) ? ' ' + esc(x.a.note) : ''}</p>` },
       subType: nat ? 'natural' : 'weapon', enh: enh || null, masterwork: false, actions: [action], baseTypes: w.n ? [w.n] : [], changes: [], showInQuickbar: true } };
   });
 }
@@ -374,7 +388,7 @@ function fvTotals(doc) {
   const ch = []; for (const i of its) if (live(i)) for (const c of i.system.changes || []) ch.push({ target: c.target, type: c.type, v: fvEval(c.formula, V) });
   const of = (...targets) => ch.filter(c => targets.includes(c.target));
   const T = { abil: {}, mod: {}, skill: {} };
-  for (const [a, d] of Object.entries(sys.abilities)) { T.abil[a] = d.value + fvStack(of(a)); T.mod[a] = Math.floor((T.abil[a] - 10) / 2); }
+  for (const [a, d] of Object.entries(sys.abilities)) { T.abil[a] = d.value + fvStack(of(a)); T.mod[a] = d.value == null ? 0 : Math.floor((T.abil[a] - 10) / 2); } // null: no such ability score (a mindless vermin's Int)
   const lvlOf = i => i.system.level || 0, sub = i => i.system.subType === 'prestige' ? 'prestige' : 'base';
   T.bab = cls.reduce((t, i) => t + (i.system.bab === 'custom' ? +i.system.babFormula || 0 : FV_BAB[i.system.bab] ? FV_BAB[i.system.bab](lvlOf(i)) : 0), 0) + fvStack(of('bab'));
   for (const [s, a] of [['fort', 'con'], ['ref', 'dex'], ['will', 'wis']]) T[s] = cls.reduce((t, i) => { const d = i.system.savingThrows[s] || {}; return t + (d.value === 'custom' ? +d.custom || 0 : (FV_SAVE[sub(i)][d.value] || (() => 0))(lvlOf(i))); }, 0) + T.mod[a] + fvStack(of(s, 'allSavingThrows'));
@@ -391,10 +405,14 @@ function fvTotals(doc) {
   T.cmb = T.bab + T.mod.str + FV_SIZE_SPECIAL[si] + fvStack(of('attack')) + fvStack(of('cmb')); // prepareCMB: attack bonuses count too
   T.cmd = 10 + T.bab + T.mod.str + T.mod.dex + FV_SIZE_SPECIAL[si] + fvStack([...of('cmd'), ...acAll.filter(c => c.type === 'dodge' || c.type === 'haste' || FF_TYPES.has(c.type) || c.v < 0)]);
   T.init = T.mod.dex + fvStack(of('init'));
+  const flag = f => its.some(i => (i.system.changeFlags || {})[f]), body = slot('armor').map(i => i.system.equipmentSubtype);
+  T.speed = sys.attributes.speed.land.base + fvStack(of('landSpeed'));
+  if ((body.includes('heavyArmor') && !flag('heavyArmorFullSpeed')) || (body.includes('mediumArmor') && !flag('mediumArmorFullSpeed'))) T.speed = armorSpeed(T.speed);
   T.hp = cls.reduce((t, i) => t + (i.system.hp || 0) + (i.system.subType === 'base' ? (i.system.fc && i.system.fc.hp ? i.system.fc.hp.value : 0) : 0), 0) + T.mod.con * V.hd + fvStack(of('mhp'));
   const cs = new Set(); for (const i of its) for (const [k, on] of Object.entries(i.system.classSkills || {})) if (on) cs.add(k);
   const acp = ['armor', 'shield'].reduce((t, k) => t + Math.max(0, ...slot(k).map(i => i.system.armor.acp || 0)), 0);
-  const skillTot = (k, d, extraTargets) => d.rank + T.mod[d.ability] + (cs.has(k) && d.rank > 0 ? 3 : 0) - (d.acp ? acp : 0) + (k === 'ste' ? FV_SIZE_STEALTH[si] : k === 'fly' ? FV_SIZE_FLY[si] : 0) + fvStack(of('skills', 'skill.' + k, ...extraTargets));
+  const spd = sys.attributes.speed, moveBonus = k => Object.entries(FV_MOVE_SKILL).some(([m, s]) => s === k && spd[m].base > 0) ? 8 : k === 'fly' && spd.fly.base > 0 ? MAN_FLY[spd.fly.maneuverability] || 0 : 0;
+  const skillTot = (k, d, extraTargets) => moveBonus(k) + d.rank + T.mod[d.ability] + (cs.has(k) && d.rank > 0 ? 3 : 0) - (d.acp ? acp : 0) + (k === 'ste' ? FV_SIZE_STEALTH[si] : k === 'fly' ? FV_SIZE_FLY[si] : 0) + fvStack(of('skills', 'skill.' + k, ...extraTargets));
   for (const [k, d] of Object.entries(sys.skills)) { T.skill[k] = skillTot(k, d, ['skill.~' + k]); // "~": this skill only, not its subskills
     for (const [sk, sd] of Object.entries(d.subSkills || {})) T.skill[k + '.' + sk] = skillTot(k, Object.assign({ acp: d.acp }, sd), [`skill.${k}.${sk}`]); }
   return T;
@@ -403,15 +421,15 @@ function fvTotals(doc) {
 function fvWant(R) {
   const W = { abil: {}, skill: {} }; for (const a of ABIL) W.abil[FV_ABIL[a]] = R.abil[a].total;
   Object.assign(W, { bab: R.bab, fort: R.save.fort.total, ref: R.save.ref.total, will: R.save.will.total, ac: R.ac.total, touch: R.touch.total, ff: R.ff.total, cmb: R.cmb.total, cmd: R.cmd.total,
-    init: R.init.total, hp: C.hpView === 'raw' ? R.hp.raw : R.hp.house });
+    init: R.init.total, speed: R.speed.total, hp: R.hp.main });
   for (const n of allSkillNames()) { const s = R.skill[n], k = fvSkillKey(n); if (s && k) W.skill[fvSkillPath(k.key, k.sub)] = s.total; }
   return W;
 }
 const FV_LABEL = { bab: 'BAB', fort: 'Fortitude', ref: 'Reflex', will: 'Will', ac: 'AC', touch: 'touch AC', ff: 'flat-footed AC', cmb: 'CMB', cmd: 'CMD', init: 'initiative', hp: 'hit points' };
-/** Adds untyped changes to `adj` until fvTotals gives the builder's numbers. Abilities first (they move everything else),
+/** Adds untyped changes to `adj` until fvTotals gives the builder's numbers W (fvWant). Abilities first (they move everything else),
     then BAB, then the rest; AC, touch and flat-footed each get their own target so one can move without the others. */
-function fvReconcile(doc, R, adj) {
-  const W = fvWant(R), notes = [], add = (target, v, what) => { adj.system.changes.push(fvChange(target, 'untyped', v, 'Builder: ' + what)); notes.push(`${what} ${sgnS(v)}`); };
+function fvReconcile(doc, W, adj) {
+  const notes = [], add = (target, v, what) => { adj.system.changes.push(fvChange(target, 'untyped', v, 'Builder: ' + what)); notes.push(`${what} ${sgnS(v)}`); };
   let T = fvTotals(doc);
   for (const a of Object.keys(W.abil)) if (T.abil[a] !== W.abil[a]) add(a, W.abil[a] - T.abil[a], a.toUpperCase());
   T = fvTotals(doc); if (T.bab !== W.bab) add('bab', W.bab - T.bab, 'BAB');
@@ -422,6 +440,8 @@ function fvReconcile(doc, R, adj) {
   T = fvTotals(doc); if (T.ff !== W.ff) add('ffac', W.ff - T.ff, 'flat-footed AC');
   T = fvTotals(doc);
   for (const k of ['fort', 'ref', 'will', 'cmb', 'cmd', 'init']) if (T[k] !== W[k]) add(k, W[k] - T[k], FV_LABEL[k]);
+  if (T.speed !== W.speed) { // armor slows after the change is added, so look for the change that lands on the number
+    for (let v = 5; v <= 60; v += 5) { const d = W.speed > T.speed ? v : -v, c = fvChange('landSpeed', 'untyped', d, 'Builder: speed'); adj.system.changes.push(c); if (fvTotals(doc).speed === W.speed) { notes.push(`speed ${sgnS(d)}`); break; } adj.system.changes.pop(); } }
   if (T.hp !== W.hp) add('mhp', W.hp - T.hp, 'hit points');
   T = fvTotals(doc);
   for (const [k, v] of Object.entries(W.skill)) if (T.skill[k] != null && T.skill[k] !== v) { const [key, sub] = k.split('.'); add(sub ? `skill.${key}.${sub}` : `skill.~${key}`, v - T.skill[k], 'skill ' + k); }
@@ -433,7 +453,7 @@ function fvReconcile(doc, R, adj) {
 
 /* ---- the file and the steps ---- */
 const foundryFileName = c => charFileName(c).replace(/\.json$/, '') + ' (Foundry).json';
-function foundrySteps(where) {
+function foundrySteps(where, pets = []) {
   const file = esc(foundryFileName(C));
   return `<h3>Forge / Foundry file ready</h3><p>${where}</p>
    <ol class="small">
@@ -441,15 +461,16 @@ function foundrySteps(where) {
    <li>Updating a character already in the game: right-click it and choose <b>Import Data</b>. New character: click <b>Create Actor</b>, pick <b>Character</b>, give it any name, then right-click it and choose <b>Import Data</b>.</li>
    <li>Click <b>Choose File</b>, pick <b>${file}</b>, then <b>Import</b> and confirm. The sheet is replaced; who owns the character stays.</li>
    <li>If the sheet shows a red <b>Migrate</b> button (MathFinder 1e system version 12 or newer), click it once.</li>
-   <li>Picture and token: upload the art from the Story tab (and the token made there) on the sheet's picture and in <b>Prototype Token</b>.</li></ol>
+   <li>Picture and token: upload the art from the Story tab (and the token made there) on the sheet's picture and in <b>Prototype Token</b>.</li>${pets.length ? `<li>${pets.map(p => esc(p.name)).join(' and ')}: ${pets.length > 1 ? 'each has a file of its own' : 'has a file of its own'} (${pets.map(p => `<b>${esc(creatureFileName(p))}</b>`).join(', ')}). Create an actor of the type <b>NPC</b> and import that file into it the same way.</li>` : ''}</ol>
    <p class="small mut">Players can import onto characters they own. Making a new character needs the GM, or the "Create new characters" permission.</p>
-   <p class="small mut">Filled in: abilities, classes (gestalt and mythic tiers too), hit points, saves, BAB, AC, CMB/CMD, initiative, skills with class skills, feats, traits, class features, racial traits, homebrew picks, gear with armor and weapons, attacks, spellbooks with spells, money and the backstory. Bonuses are changes on the items they come from, so Foundry stacks them with buffs in play. Where Foundry's rules give a different number, a <b>Builder adjustments</b> feature makes up the difference (listed in its description). Every feat, class feature, trait, racial trait, spell, mythic and homebrew pick and piece of gear starts with a <b>Source:</b> line (for example "Level 7 · Cavalier level 6: bonus feat"), so your GM can check each one against the books.</p>`;
+   <p class="small mut">Filled in: uses per day, companions and familiars, abilities, classes (gestalt and mythic tiers too), hit points, saves, BAB, AC, CMB/CMD, initiative, skills with class skills, feats, traits, class features, racial traits, homebrew picks, gear with armor and weapons, attacks, spellbooks with spells, money and the backstory. Bonuses are changes on the items they come from, so Foundry stacks them with buffs in play. Where Foundry's rules give a different number, a <b>Builder adjustments</b> feature makes up the difference (listed in its description). Every feat, class feature, trait, racial trait, spell, mythic and homebrew pick and piece of gear starts with a <b>Source:</b> line (for example "Level 7 · Cavalier level 6: bonus feat"), so your GM can check each one against the books.</p>`;
 }
 /** The Forge / Foundry choice of the Export to VTT button: makes the file, saves it, shows the steps. */
 async function foundryExport() {
   let text;
   try { text = JSON.stringify(foundryActorDoc(R), null, 1); }
   catch (e) { showRule(`<h3>Could not make the Foundry file</h3><p>${esc(e.message)}</p>`); return; }
-  const where = await r20WriteOut(foundryFileName(C), text, 'application/json');
-  showRule(foundrySteps(where));
+  let where = await r20WriteOut(foundryFileName(C), text, 'application/json');
+  const pets = foundryCreatureDocs(R); for (const p of pets) where += '<br>' + await r20WriteOut(creatureFileName(p), JSON.stringify(p.doc, null, 1), 'application/json'); // 98-foundry-creatures.js
+  showRule(foundrySteps(where, pets));
 }

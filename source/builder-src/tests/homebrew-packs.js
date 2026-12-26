@@ -21,17 +21,18 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
     ok('Gambit off: soul kinds hidden, button offered', !hbVisible().length && /Turn on Gambit house rules/.test(view()));
     document.querySelector('[data-act="hbGambit"]').click();
     ok('Gambit on: 45 entries (3 items, 13 soul kinds, 29 new items)', hbVisible().length === 45, hbVisible().length);
-    ok('step: pick a soul kind (not done)', stepTodos(R, openItems(R)).homebrew.some(t => /soul kind/.test(t.t) && !t.done));
+    tab = 'soulkind'; render(); // the soul kinds' own tab (more in soul-kinds.js)
+    ok('step: pick a soul kind (not done)', stepTodos(R, openItems(R)).soulkind.some(t => /soul kind/.test(t.t) && !t.done));
     const sp0 = R.speed.total;
     click('[data-hb="soul-wild"]');
     ok('Wild soul: speed +10', R.speed.total === sp0 + 10, `${sp0} -> ${R.speed.total}`);
     ok('Wild soul: jump readouts at level 6', /High jump\+6 ft/.test(view()) && /Long jump\+12 ft/.test(view()));
-    ok('sheet row', /Wild soul/.test(sheetHtml(R)) && /Soul kind \(homebrew\)/.test(sheetHtml(R)));
+    ok('sheet row', /Wild soul/.test(sheetHtml(R)) && /Soul kind: Wild soul/.test(sheetHtml(R)));
     ok('Roll20 feature', r20Features().some(f => f.name === 'Wild soul'));
     click('[data-hb="soul-engine"]');
     ok('pick-one: Engine replaces Wild', hbPicked().map(e => e.id).join() === 'soul-engine' && R.speed.total === sp0);
-    ok('step done', stepTodos(R, openItems(R)).homebrew.every(t => t.done));
-    click('[data-hbnone="soul-kind"]'); ok('None clears it', !hbPicked().length);
+    ok('step done', stepTodos(R, openItems(R)).soulkind.every(t => t.done));
+    click('[data-hbnone="soul-kind"]'); ok('None clears it', !hbPicked().length); tab = 'homebrew'; render();
     // a pack file: boon, feat, trait, a character-only entry, a bad effect and a limit
     const pack = { schema: 'pf1-homebrew/1', id: 'test-pack', pack: 'Test boons', limits: { boon: 1 }, entries: [
       { id: 'boon-tough', type: 'boon', n: 'Boon of Grit', summary: '+1 Fortitude', effects: 'fort +1' },
@@ -66,7 +67,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
     // search filter
     const q = document.getElementById('hbq'); q.value = 'shadows'; q.dispatchEvent(new Event('input', { bubbles: true }));
     const shown = [...document.querySelectorAll('.hbrow[data-q]')].filter(r => !r.hidden).map(r => r.textContent.trim().split('\n')[0]);
-    ok('search "shadows" finds Light soul', shown.length >= 1 && shown.some(s => /Light soul/.test(s)), shown.join(' / '));
+    ok('search "shadows" finds a homebrew item', shown.length >= 1 && shown.some(s => /Midnight Gun/.test(s)), shown.join(' / '));
     HBV.q = '';
     // save and open again
     const j = JSON.parse(exportText()); const c2 = fromSaved(j);

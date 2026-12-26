@@ -1,4 +1,4 @@
-/* MF1 Roll20 Helper: bridge on the MathFinder Character Builder page (a file on your computer). It tells the builder this
+/* MF1 Roll20 Helper: bridge on the MF1 Character Builder page (a file on your computer). It tells the builder this
    helper is installed and passes the builder's Roll20 requests (list characters, back one up, load a file) to bg.js.
    It only answers pages that are the builder (they carry <meta name="pf1-builder">). */
 (() => {
@@ -14,4 +14,6 @@
       });
     } catch (err) { answer({ ok: false, code: 'reload', error: 'The MF1 Roll20 Helper was updated or turned off. Reload this page (F5).' }); }
   });
+  // a linked Roll20 sheet changed, or another builder wrote to it (link.js)
+  chrome.storage.onChanged.addListener((ch, area) => { if (area !== 'local') return; for (const [k, c] of Object.entries(ch)) if (k.startsWith('linkEv:') && c.newValue) window.postMessage({ pf1h: 'linkEvent', id: k.slice(7), rev: c.newValue.rev }, '*'); });
 })();

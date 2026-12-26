@@ -2,6 +2,503 @@
 
 Newest first. Developer notes written when each version was made: file names, data fields and save-format changes. For how to build, test and release the current version, see README.md and RELEASE.md.
 
+## v0.48.1 (the page opened empty)
+Same rules data and REV 48.
+- **Fault**: with a composite bow on the kept character, v0.48 stopped at start-up and left an empty page. `featWeaponMods()` read the Strength modifier from the global `R`, the result of the calculation before, and at start-up there is none. It now gets the modifiers of the calculation it is part of. **Rule**: code that runs inside `calc()` never reads the global `R`. `archetypeSneak()` had the same weakness.
+- **Safe start** (`86-safe-start.js`, `readSaved()`, `SAVING`): a kept character that can't be opened is set aside (`pf1-builder-held`), the sample opens, and a window offers to save it as a file or try again. Before, one that could not be read was written over without a word. If nothing opens at all, template.html shows the error in place of an empty page.
+- New test `safe-start.js`: each character is calculated with `R` empty, as at start-up, and again, and both results must be the same.
+
+## v0.48 (a guide for every build, live Roll20 link, race points, Street Magician)
+Data REBUILT (the text of every feat, the Street Magician); splice later versions from this page. REV 48. New tests `build-faults.js`, `third-party.js`, `custom-powers.js`, `loaded-files.js`, `feat-box.js`, `race-points.js`, `background-skills.js`, `buffs.js`, `buffs-roll20.js`.
+
+### A guide for every build
+- `build-guides.json` holds all 813 guides, checked against the characters Quick build makes at 5, 8, 12, 16 and 20. Legacy builds have none.
+
+### Extra powers: what a ritual, the GM or the story gives
+- **Form** (`74-custom-powers-view.js`): "Extra powers" on the SoulKind and Homebrew tabs. Name, text, uses per day (plus an ability modifier or the level), hero point cost, bonuses picked from lists, always on or only while switched on. Each one can be changed and removed later.
+- **Data and rules** (`57-custom-powers.js`): `C.powers`, a list, saved with the character. A save without it gets an empty one; no new `rev` needed.
+- **Shown** on page 1 of the sheet, in Hit points & conditions, the one-page summary, the buff search (switched ones), Roll20 (abilities, and Spell-Like with the counter or the cost) and Foundry. They go through the same lists as everything else: `hbAbilityRows()`, `resourcesOf()`, `soulUses()`, `homebrewEffects()`.
+- **Powers file** (`pf1-powers/1`): one or several characters, with their powers and the homebrew they use (soul kind, boons, items). A player loads it or drops it on the page and picks a character. A power with the same id is replaced, all others stay.
+
+### Files from other people
+- **Formulas of homebrew packs** (`hbRead()`, `55-homebrew.js`) are read and worked out, no longer turned into code. A quote after a backslash could get code past the old check.
+- **Saves** (`tidySaved()`, `10-model.js`): a text where a number belongs gives way to the default, and a picture has to be a picture. Field names, the picture and hero point buttons are escaped where they are drawn.
+- **Page**: `script-src-attr 'none'` in template.html, so an `onerror="..."` that got into the page still can't run. Don't use `onclick="..."` attributes.
+
+### Third-party material: a campaign setting, and the Street Magician
+- **Switch** (`17-third-party.js`): `C.thirdParty`, off by default, kept by new characters and presets like the other campaign settings. While it is off, classes, archetypes, feats and special materials of other publishers are in no list, class button, play style or search result. Lists ask `techFits()`, which asks `bookFits()`; class lists ask `classOffered()`. The Elephant in the Room keeps its own switch.
+- **What a character uses stays** (`thirdPartyUsed()`), with the rest of the same book. A save from before v0.48 that uses some gets the switch turned on (REV 48). The Rulings tab credits each book in use (`thirdPartyIssues()`, in place of the Legendary Samurai's own entry).
+- **Street Magician** (rogue archetype, Rogue Glory, Drop Dead Studios; both rogues): `third-party/rogue-glory.json`, rules in `66-street-magician.js`: rogue magic with uses, caster level and DC of each spell, magic pool, six talents of its own and the choices they ask for. A third-party book may now bring archetypes without a class (`third_party.py`).
+- An archetype's own version of a rogue talent goes before the common one (`talentRec()`). The rogue talent Familiar gives a familiar (rogue level - 4).
+- Not modelled: Improved Magic and Ambush Spell are text; the guile pool of the Glory Rogue isn't in the builder, so the magic pool is always shown.
+
+### Feat slots
+New `71-feat-box.js` and test `feat-box.js`; replaces the browser's own suggestion lists (`featList`, `featSlotList`).
+- **Click a feat to read it**: clicking or tabbing to a filled feat box shows the feat in the rules panel. On windows of 800 px and less the panel would cover the box, so there the "rule" link still opens it.
+- **List while typing**: feats whose name fits, with stars, whether you qualify and a line of text; the marked one shows in the panel. An empty box lists the best feats the slot can take. A slot limited to certain feats lists only those; typing also finds the ones you don't qualify for yet, marked ✗.
+- **Every feat has its rules text** (2,757 had only a link to Archives of Nethys): `build_data.py` keeps all of it, `assemble.py` packs it in blocks that unpack on first use (`feats` in `LAZY`, by `tg`). The page grows by 0.7 MB and opens as fast as before. Data REBUILT: splice from a page made with it. Because the text is there, uses per day, exports and "can be taken more than once" are now right for these feats too.
+- `slotByKey(key)` finds the slot of a row (`data-fbox`).
+
+### Race points on a standard race
+New test `race-points.js`.
+- **Race tab**: "Enable race points" with the number to spend, on every standard race. The race builder opens below with the race's own traits priced: take them away, put them back, add race builder traits, or pick other racial qualities. "Back to the normal ..." switches it off and keeps the changes for next time.
+- **Data** `C.race.points` (`19-race-points.js`): only what was changed. `C.race.mode` stays `standard`, so feats, favored class bonuses, race traits and archetypes still see the race. Unchanged, no number on the character differs. A save without it needs nothing.
+- **Prices** (`19-race-points-data.js`): `RACE_RP`, the 35 races with a breakdown printed in the Advanced Race Guide (the test adds each up to the printed total); `RACE_RP_MATCHED`, the 41 without one: a price only where the race builder sells the same trait, else "no listed price" and a box for the GM's. Alternate traits keep the points of what they replace.
+- **One way to read a built race**: `builtTraits()`, `raceQ('size')`, `raceSizeName()`, `builtLand()` work for custom races and for race points. Use them instead of `C.race.traits` or `C.race.size`; `stdReplaced()` has the traits taken away.
+
+### Soul kinds, hero points and items with uses per day
+- **SoulKind tab** (`74-soul-view.js`): only for choosing and reading. Hero points are spent on the character sheet and in Hit points & conditions (Play), with the same buttons (`heroUseRow()`, `heroAnyone()`, `soulTools()`). What a soul kind asks to choose is in `SOUL_PICKS` and stays on the tab.
+- **Spell-Like list**: `soulLikes()` (`57-soul-kinds.js`) lists the soul kind's abilities, at will or with their hero point cost, on page 3 of the sheet and under Spells, Spell-Like on Roll20 (`r20SoulRow()`). They have no count of their own: the hero points are the count.
+- **Items** (new `82-item-uses.js`): every power a magic item has so many times a day is read from its rules text and is a row of `resourcesOf()`, so the sheet, Play, the one-page summary, Roll20 and Foundry show it. Wands, scrolls, potions and staves stay out (charges). Hero points can't Recall an item's use.
+- **Rolls made in Roll20** (`r.sent`, set before `heroOnRoll()`): the result isn't known here, so Luck of Heroes, Probability and the messages say what to look for and never act on a die nobody saw. +4 and Reroll also work for a roll made with real dice.
+- Tests: `soul-kinds.js` spends on the sheet and on Play; `resources.js` has the items.
+
+### Background skills: one box for ranks
+New test `background-skills.js`.
+- **Skills tab**: the second box ("Bg ranks") is gone. A skill's ranks are typed in one place, and ranks in a background skill are paid from the background ranks first, from the normal ones after that (`rankUse()`, `ranksLeftText()`, `30-calc.js`). The step list, the level-up panel and the sheet count both kinds.
+- **Save format**: `C.skills` holds all ranks. Ranks an older save has in `C.bgRanks` move there as soon as the rule is on (`foldBgRanks()`, `38-optional-rules.js`, called by `ensureLevels()`); while it is off they stay put and don't count, as before. `bgRanks` stays in the model, empty. No new `rev` needed.
+- **Quick build and "fill in"** (`92-quick-skills.js`) spend the background ranks too, so a built character has more skills than before with the rule on, never fewer.
+- **Roll20**: `skills_ranks_total` is the sum of both kinds.
+
+### Builds that keep to the rules at every level
+- **Quick build's skills** (`92-quick-skills.js`): the ranks a prestige class or a planned feat asks for come first (`featRanks()`), and a rank bought at one level is still there at the next. "Perform (any)" in a requirement is met by any kind of Perform (`ANY_PERFORM`, `30-calc.js`).
+- **Quick build's feats** (`92-quick-fill.js`): a feat no longer changes with the character's level. `takeEarlier()` takes a feat of the plan in the earlier slot its picks name; `settleNarrowSlots()` gives bonus slots with a short list their feats first, always with all 20 levels in sight.
+- **Plans** (`54-plan-picks-data.js`, PLAN_FIXES in `53-class-builds-data.js`, `53-workshop-data.js`): about 120 builds got corrected feats, spells, talents or ranks. The list is in `v0.48-work/build-faults/changed-builds.md`.
+- **Skills a build lives on** (`92-quick-skills.js`): after the skills a plan names under `sk` come those its feats and tricks of all 20 levels roll (`ROLLED_SKILLS`: Ride, Stealth, Bluff, Intimidate); `sk` keeps the order it is written in.
+- **Last faults of the guide writers** (about 50 builds, `v0.48-work/last-faults/`): a slayer's Ranger Combat Style again only from 6th and 10th (`styleAgainAt`), one domain for a Divine Scourge, a Stargazer's hexes at 1st and 9th, spells and slots of Jinyiwei and Eldritch Font, light armor for a Blood Conduit, a medium Champion's own weapon, Firebrand's dragon pistol, a warpriest's holy book for weapon feats.
+- **Quick picks** (`92-quick-picks.js`): a storm druid's second domain, a sylvan sorcerer's wildblooded bloodline, no familiar for an unlettered arcanist, no masterpiece before its ranks.
+- **Repeated feats**: 18 builds that took a feat twice without being allowed to (`v0.48-work/feat-twice/`).
+
+- **Bows** (`67-kits.js` `ratedBow`, `kitBowName`; `92-quick-fill.js`): an upgraded composite bow keeps its Strength rating, and an archer with a Strength penalty buys a plain bow (a composite one costs 2 on attacks, `34-feat-rules.js`).
+- **Masterpieces** no longer open bonus feats (`66-more-choices.js`, `byFeat`); the Genie Binder's mastery raises caster level (`35-prestige-picks.js`).
+
+### Sheet: numbers
+- **Uses a day** (`82-resources.js`, `81-uses-text.js`): Mad Dog's rage, inspiring command, tactician with battle herald levels, Mastermind, Storyteller, Chosen One, Arcane Bomber, "plus one additional time per day at Nth level" in texts; the feats that add uses (Extended Bane, Expanded Phrenic Pool, Extra Arcane Pool, Practiced Tactician...).
+- **Archetype bonuses** (`33-archetype-bonuses.js`, `38-class-fx.js`, `39-borrowed-features.js`): battle herald levels stack with a bard's inspire courage, a possessed shaman's shared skills, no armor check penalty for a cavalier on the mount, the Enigma's sneak attack, a Knight of the Sepulcher at 20.
+- **Casting** (`14-casting-archetypes.js`): `slotsOf` and `more` in CASTING rows; Ley Line Guardian, Scarred Witch Doctor, Sleuth (no extracts), a medium's caster spirits.
+- **Skills** (`30-calc.js`, `18-class-skills.js`): `extraRanks()`, class skills from jack-of-all-trades. Two untyped bonuses from the same ability count once (`stackKey`). The Luckstone counts on initiative (`36-gear-rows.js`).
+- **Overwhelming Soul** and force blasts (`34-kineticist.js`); evangelist's channel dice, Exalted of the Society (`64-divine-arcane.js`); three discoveries at alchemist 20 (`num` as a function in `66-class-choices.js`).
+
+### Start tab: the picked class filters the play styles
+- `52-play-styles.js`: with a class picked, only the styles that have a build with that class show (multiclass builds count), with the number of those builds. Clicking the class again, or "Show every class", unpicks it (`PREFS.styleCls`) and changes nothing on the character. Search box over styles, build names, classes, archetypes and descriptions (`styleFits()`); a search that only finds legacy builds shows their styles.
+
+### Gear kits
+- `67-kits.js`, `92-plan-weapon.js`: the headband of 8th level stays at 12th; composite bows are bought with a Strength rating; Boro Bead, Pearl of Power or Runestone by how the class casts; no *keen* beside Improved Critical, no *agile* where Dexterity already counts. `noCreature()`: no items for a phantom the archetype gave up; `sameJob()` (`54-plan-picks.js`): when a planned item is the creature's.
+
+### Sheet: companions, schools, links
+- **Eidolons** (`75-pet-calc.js`): each Extra Evolution feat adds its point; a protean eidolon has its subtype's own grab (on the bite).
+- **Focused arcane schools** (`34-granted-powers.js`): a power without a level of its own comes when the one it replaces would have (In Accordance with the Prophecy: 8th).
+- **Build guides** (`53-guide-links.js`): "Hit Dice" no longer links to dice as an item.
+
+### Live link with a Roll20 sheet
+New files `88-roll20-read.js` (sheet -> character) and `89-roll20-link.js` (the link); needs the Roll20 Helper v0.6, which carries a copy of the finished page as `builder.html`. Tests: helper tests `live.js`, `port.js`, `file.js`, `cover.js`, `sheetchat.js`.
+- **Link to Roll20** (header): reads the whole sheet first, saves a backup, then writes only differences. Rows and values the builder doesn't know are never touched. The rules are at the top of `89-roll20-link.js`.
+- `C.r20` = `{ id, name, rev, at }` on a linked character. The state of a link is kept by the helper in the browser, never on the sheet.
+- `template.html`: when the helper shows the page over a sheet (`MF1_EMBED`), `localStorage` is a stand-in filled by the helper.
+- The export's `class` text names every class, not only the first three.
+- **Rolling from the sheet inside Roll20** (`89-sheet-chat.js`, new; helper test `sheetchat.js`): only in the copy laid over a Roll20 sheet (`EMBEDDED`). `sheetChat(el)` marks every number and entry after `drawSheet`; the messages use the fields of the official sheet's roll template, the helper adds the sheet's own roll settings. A linked sheet opens as the character sheet.
+- **Ways around inside Roll20** (`89-roll20-views.js`, new): a strip at the top of every screen of the copy inside Roll20 (Character sheet, Builder, Hit points & conditions). It replaces the Build/Play switch and the floating Sheet button there; `uncoverTabs()` takes the sheet away when a tab is asked for.
+- **Hit points & conditions fits a Roll20 window**: small, in one to three columns (`.plcol`, 94-play.js) and without the builder's header; the link's button moved into the strip (`body.embedded` rules in template.html). The Play screen elsewhere looks as before.
+- **Levels are kept**: a file made for Roll20 carries the builder's own character beside the values (`pf1_build`); the helper keeps it in the browser, never on the sheet, and linking uses it. Sheets already on Roll20 are read by the level in each entry's "Source:" line.
+- **Coins don't weigh on an exported sheet** (`encumbrance_coins_flag` 0): unspent gold overloaded weak characters and lowered 12 numbers. For older sheets the Link window says which box to untick.
+- **Buffs on the real sheet** (`89-roll20-layer.js`, new; helper test `layer.js`): what is on lies over the character's own values on the linked sheet. The helper lifts it off before it hands the sheet to the builder (`lifted`, link.js), so the link still only compares the character's own values. What was underneath is in the link's state (`L`), in the extension's storage. Ending a buff, a link or loading a file takes the layer off.
+- `hp_base` follows the current hit points, or Roll20 heals a wounded character at its next recalculation.
+
+### Buffs and debuffs
+- **Buff search** (`94-buffs.js`; key B): a Buffs card at the top of the character sheet and on the Play screen. Type to find a spell, class ability of an ally, table situation, harmful effect or condition; Enter adds it; click to end it. `38-buffs-data.js` is the list (one row each: name, group, effect text, note, extras), `38-buffs.js` reads it. Anything not on the list can be typed as an effect ("+2 morale to hit").
+- **At the table**: `tableCalc(R)` includes buffs, stacked by bonus type with what the character has. `atTable(f)` runs a view with those numbers. Exports, saves and comparisons with a guide keep the character's own numbers.
+- **Hit points**: `C.play.hp` is kept against the character's own maximum; `hpNow(T)` and `hpMax(T)` are what shows. `playState()` now always returns the same object.
+- **Roll20** (`86-roll20-buffs.js`): `r20BuffLayer(values)` gives the fields and rows of the sheet's own Buffs section that differ while buffs are on. It only works them out; the live link writes them and puts the old values back.
+- Save: `C.play.buffs` and `C.play.quick`, both optional; older saves open as before.
+- Tests: `buffs.js`, `buffs-roll20.js`.
+
+## v0.47 (new lists of tested builds with rank graphs)
+Data as v0.46: splice.py is enough. Save `rev` is 47 (hero points, see below).
+
+### Lists of tested builds
+- **Legacy builds** (`53-legacy.js`, `53-legacy-data.js`, new; test `legacy-builds.js`): builds that were on a list in an earlier version, and all other plans of a class guide, stand behind a "Show legacy builds" button at the end of the class list and the play style list. `classPlans(cls, list)` and `styleBuilds(id, legacy)` read both kinds. After a new cut run `tools/legacy_builds.js`; `tools/check_plans.js --legacy` checks them. The Start tab's card has the id `classBuilds`.
+- **Lists** (`52-play-style-data.js`, `53-class-builds-data.js`): every candidate was made and ranked again at levels 5, 8, 12, 16 and 20 together, after a check against the virtual table's fights (`v0.47-work/lists/NOTE.md`). The class lists now also draw on our own play style builds.
+- **Ranks for each level**: `PLAY_STYLE_BUILDS` rows are `[from, name, score, ranks, more]`, `CLASS_BUILDS` rows have `score` and `ranks`; `RANK_LEVELS` (`52-play-styles.js`) says for which levels. `styleBuilds()` and `classPlans()` hand them on.
+- Spy and infiltrator lists Rodger and The Ninth Face (asked for by name: `asked_for` in the simulator's leave_out.json keeps them there).
+- **Picks to 20th level** for the builds that are new on a list (`54-plan-picks-data.js`).
+- **Rank graph** (`53-build-ranks.js`, new; test `build-ranks.js`): a graph button on every listed build shows or hides a line graph of its `ranks`. Drawn in place, no `render()`; not saved with the character.
+
+### Choices that belong to another choice
+Layout only; what is saved doesn't change. New file `66-nested-choices.js`, new test `nested-choices.js`.
+- **A pick that comes from another pick stands indented right below it** (slayer talent "Ranger Combat Style" and its style, a kineticist's element and its blast, a medium's spirit and its taboo...), on the class choices card, the sheet, the level-up panel and in the order of the exports. The row of such a pick in `CLASS_CHOICES` says where it belongs with `under`; `SUB_PICKS` rows get it by themselves. A new choice that depends on another one needs `under` too.
+- A choice made on another card (a sorcerer's bloodline, a wizard's school) is named behind the rows it opens: "Dragon type (from Draconic Bloodline)".
+- A talent taken again shows the one-time pick it goes by: "Ranger combat style: Archery (chosen at level 2)".
+- `choicePicks()` rows have `depth`.
+
+### Pop-up windows and the guide page
+Code and layout only. New file `69-popups.js`, new test `popups.js`.
+- **One way to open and close pop-ups** (`69-popups.js`): welcome panel, search, compare, one-page summary and build guides. A click on the dimmed part beside one closes it, Esc closes the top one, the focus goes back. Selecting text and letting go beside it doesn't close it. The five files no longer have code of their own for this.
+- **Guide page** (`template.html`): its title box and level bar no longer take the look of the page's top bar and tabs; those rules now say `body>header` and `body>nav`. The page behind is covered to the window's edge, the guide is as wide as its text, its buttons stay in reach while scrolling.
+
+### Roll20 exports
+- **Community sheet sheet** (`86-roll20-community.js`): "Artistry" and "Lore" get a kind in brackets, a pack's second same animal a number. Without them that sheet's importer stopped part-way.
+- `87-roll20-ui.js`: the steps say what to do when an old v0.1 helper is still installed. When the page can't see the helper it says so and what to switch on, by browser (`r20NoHelper`). `roll20.js` has a case for each fault.
+- **No backup** (`88-roll20-send.js`): the backup before a direct send can be turned off in the send window (`PREFS.r20NoBackup`). On by default.
+- **Official sheet** (`86-roll20-official.js`, `86-roll20-common.js`): attacks name the ability for the attack roll and for damage; racial traits show their race points; racial traits, character traits, each class by level, feats and spells stand in order (row ids count up, `_reporder_repeating_<section>`); everything with uses per day is also a row under Spells, Spell-Like (`r20LimitedRow`) with the sheet's own counter. `r20Features` entries have `kind` in place of `general`.
+
+### Gold by level
+- **Gold by level** (Gear & wealth tab, beside the budget): hover, Tab to it or tap for the recommended gold at every level, with the character's own level marked. Breakdown key `wbl` in `76-breakdowns.js`, from `usualWealth()`. New test: `gold-chart.js`.
+
+### Soul kinds and hero points
+Code only (homebrew.json and data.json unchanged). Save `rev` is 47: `used.hero` (boxes ticked) becomes `hero.pts` (points held). New field in a save: `hero`; `gear[].charges`; `homebrew['soul-orthodoxy'].ability` and `.sub`; `play.stable`. New test: `soul-kinds.js`.
+- **Hero points** (`57-hero-points.js`): tracker on page 1 of the sheet, the Play screen, the SoulKind tab and the one-page summary, with the Hero points option or the Gambit house rules. A new character has 1 point, holds 3 at most, gains 1 a level (Hero's Fortune, Blood of Heroes, Luck of Heroes and the Heroic racial trait count); "New day" no longer refills them. Every use has a button: +8 on the next d20 roll, +4 on the last, reroll (also in the roll log), recall, cheat death... Roll20 and Foundry get the points held.
+- **SoulKind tab** (`74-soul-view.js`): shown with the Gambit house rules. Soul kinds left the Homebrew tab and the "Special abilities" list; the sheet has a section for the one held.
+- **The thirteen soul kinds** (`57-soul-kinds.js`): `SOUL_USES` (hero point uses), `SOUL_FX`, `SOUL_ROLL`, `SOUL_TOOLS`, by entry id. A part named "Hero point: X" in any pack's soul kind gets a button by itself.
+- **Orthodoxy Soul** (`57-soul-orthodoxy.js`): a 1st-level class ability at character level (`SOUL_CHOICES`, `SOUL_BARRED`, `SOUL_ASK`, `SOUL_ABILITY`): numbers, Play switches, uses a day, granted feats, sheet and exports, under the class name `SOUL_CLASS`.
+- **Play**: a full attack is rolled first attack first; an attack option can multiply the finished damage (`times`, `rowTimes`).
+
+### Rodger, the Disguise build, and what he showed missing
+Our own plan "Rodger" (`53-workshop-data.js`, picks in `54-plan-picks-data.js`) for Spy and infiltrator, and "The Ninth Face", a sharper version with nine classes. No change to saves except the pick `choices.Medium.boon`. New test: `disguise.js`.
+- **Point buy of a plan**: a WORKSHOP row may carry `buy` (`53-workshop.js`), for a plan whose scores Quick build would not guess.
+- **Conditional and flat bonuses**: No Name (`34-feat-sometimes.js`), Low Templar's flag of convenience (`35-prestige.js`, `38-other-class-fx.js`), a medium's Trickster seance boon as a pick (`66-option-effects.js`, SUB_PICKS; `says` names the source of its bonus), disguise, healer's and climber's kits and the alchemist's lab (`GEAR_FX`, `50-templates.js`).
+- **Fate's Favored** raises every luck bonus by 1 (`raiseLuck`, `21-trait-rows.js`).
+- **Requirements** (`35-prereq-checks.js`): grit and panache count as each other; "no levels in a class that has X" looks at the class table.
+- **Archetypes of different classes** are never reported as a conflict (`archConflicts`, `30-calc.js`).
+
+## v0.46 (Quick build makes the plans as written)
+Code only, except new entries in `54-plan-picks-data.js`. New fields in a save: `comp.pack`, `comp.levels` (packs of companions). New files: `75-companion-pack.js`, `92-quick-animals.js`. New test: `quick-plans.js`.
+- **Gear a plan names** (`92-plan-weapon.js`): shields (light, heavy, tower, buckler; from the weapon, gear or pitch text, else from shield feats), a second enchanted gun or side blade, a weapon that changes by level ("until 5th, then ..."), gauntlets, no weapon for natural attackers (amulet of mighty fists and a Strength belt instead), bracers for bare-handed monks of two classes, full plate for a plan that takes the feat, the headband the plan names, else that of the score it raises, no armor for a synthesist. Metal cartridges for advanced guns (`67-kits.js`).
+- **Kit cache** (`67-kits.js`, `planKit`): the key holds everything a plan changes. Before, a build could get armor meant for the build made before it.
+- **Named gear** (`54-plan-picks.js`, `clearPlaceFor`): a phantom or eidolon shares its master's item slots, so a named amulet takes the place of the pet's; it goes to the pet when it is the same kind.
+- **Animals** (`92-quick-animals.js`, `75-companion-pack.js`): planned companions and mounts, and packs that share the druid level, each with its own numbers on the Companion tab, the sheet and in the exports.
+- **Class powers**: Esoteric Knight's infusions and utility talents (`34-kineticist.js`), focus powers and schools of Psychometrist, Battle Host, Sha'ir, Secret Broker and Necroccultist (`66-choice-lists.js`, `66-options-archetype2.js`), a medium's usual spirit from the plan and Spirit Focus; archetypes that trade the spirit bonus have none (`66-option-effects.js`); Energy Font counts as channel energy, Armor Focus as armor training (`35-prereq-checks.js`); a brawler's flurry has rows for close and monk weapons (`63-martial.js`).
+- **Picks** (`92-quick-picks.js`, `92-quick-fill.js`): eidolon evolutions a plan names that open at a level or size, Skill Focus and Improved Critical with the skill or weapon carried, trait skills in brackets.
+
+### Occult class rules
+From `v0.45-work/class-builds/group-5/builder-bugs-v046.md`, faults 7 to 23. Code only. New test: `occult-rules.js`.
+- **Kineticist** (`34-kineticist.js`): a talent an archetype gives counts for requirements; Kinetic Chirurgeon takes no infusions and Elemental Ascetic no Expanded Defense (`KIN_BARRED`); the pick for an element chosen again has its own slot; Extra Wild Talent takes a talent four levels lower; the element of 7th can only come again at 15th if it is the primary one. `kinHas` moved here from `92-quick-picks.js`.
+- **Occultist** (`14-casting-archetypes.js`): spells known follow the implement schools (`KNOWN_RULES`, `spellSchools`), panoplies teach none, and a school with no room left is not offered (`schoolOpen`).
+- **Psychic**: Amnesiac's spells known; major amplifications from 11th, not from Extra Amplification.
+- **Shaman** (`66-class-choices.js`, `66-choice-lists.js`): Extra Hex stays with the character's own spirit; Unsworn Shaman's minor spirit hexes, several wandering spirits and spirit magic from 2nd level.
+- **Mesmerist**: Vox spells; masterful tricks from 12th. **Veiled Illusionist**: its veil illusions, on the list of the class it advances (`by` rows in `ARCH_SPELLS`).
+- **Archetypes** (`archReplaces`): a feature an archetype alters under a longer name is not counted as replaced (Vox, Tome Eater, Unsworn Shaman, Soul Warden).
+- **Quick build**: no armor for the Elemental Ascetic, an esoteric diadem for void and wood kineticists, occultist spells only from known schools.
+- **Plans name their picks to 20th level** (`54-plan-picks.js`, data in `54-plan-picks-data.js`, written by `tools/plan_picks.py`; `tools/check_plans.js` shows what a plan leaves open): 829 plans, 81 shared spell lists.
+- **Domains**: inquisitors, Divine Hunters and others who take a domain at a low level were offered 119 of 216; now all (`optionLevel` in `66-class-choices.js`).
+- **Unsanctioned Knowledge** gives its four spells as picks on the Class tab (`14-archetype-spells.js`).
+- Rogue talents of two classes: none twice. A plan's changes to its kit never reach another plan's kit (`kitDone`). Weapon Specialization needs the focus on that weapon. "Skill Focus (Knowledge [arcana])" in a plan keeps its skill.
+- `tools/fix_workshop.js` replaces plans of our own by corrected versions.
+
+### Faults found by the plans to 20th level
+- **Weapons** (`92-plan-weapon.js`, `92-quick-picks.js`): bare hands and claws are recognised without a Weapon entry; an inquisitor's, cleric's or warpriest's god favors the plan's own weapon when only a god can teach it; a warpriest's focus weapon is the one its entry names.
+- **Class picks**: hexes for Divine Scourge and Hexenhammer, a Preacher's extra determination, the rogue talent of a nature fang's or sanctified slayer's Rogue Talent (`addSubPick`), Point-Blank Master for archery rangers from 6th level (`STYLE_LATER`). A dual-cursed oracle's two more revelations had two rows: one now (rev 46 moves the old picks), in class level order (`byClassLevel`). Extra Revelation and the like take the pick in their brackets first, when the entry does not name it (`extraNamed`).
+- **Bare hands** (`33-class-attacks.js`, `UNARMED_AS_MONK`): Iron-Ring Striker, Esoteric, Brawling Blademaster, Brute and Hidden Perfection God Paladin deal a monk's unarmed damage; a plan's fist rows follow the amulet of mighty fists worn.
+- **Archetypes**: Courtly Hunter and Sixth Wing Bulwark lose the feats their texts trade away. A silver champion's drake gets the mount power for free once it is big enough.
+- **Spells** (`30-calc.js`, `14-archetype-spells.js`): Expanded Arcana raises the limit of spells known (`expandedArcana`) and Quick build picks the spell; hunters know every summon nature's ally for free.
+- **Skills**: Versatile Comedy lets Perform (comedy) stand in for Bluff and Intimidate (`stands` in `OPTION_RULES`).
+- **Gear**: characters healed by negative energy get inflict wands and potions (`healedByNegative`).
+
+## v0.45 (tested builds and guides for them, rules fixes)
+Save `rev` is 45: spells saved as "Summon Monster 5 (Summon Monster V)" become "Summon Monster V"; numbers changed too. Data REBUILT (levels of a few class options), splice later versions from this page. The builds and the build guides come from `v0.45-work/` in the project files (simulator, lists, texts); data files here are written by its tools, not by hand. More build guides follow in v0.46: only `build-guides.json` changes.
+
+### Play styles and class builds, strong and fun
+In numbers: 31 styles with 770 rows, class lists for all 41 normal classes with 399 builds, and 106 builds with their own guide. The others follow once the builds have been played in the table simulator. Builds the builder doesn't make as planned yet are on no list (`leave-out.json`, `leave_out.json` in the project files).
+New files: `53-workshop.js`, `53-workshop-data.js`, `53-class-builds.js`, `53-class-builds-data.js` (the suggested builds of each class; `PLAN_FIXES` corrects guide plans), `53-build-guides.js`, `53-guide-links.js`, `build-guides.json` (a guide of two or three pages for a build, printed by `buildGuidePrint`). Tests: `play-styles.js`, `class-builds.js`, `build-guides.js`.
+- **Play styles** (`52-play-styles.js`): 31 styles (new: Spy and infiltrator). Each list is half strong builds (the top quarter of those tried) and half fun ones (unusual, from the rest, with a line on what makes them fun). Rows are `[from, name, score, more]`, `more` = `{ fun, w, sharp, race }`. The support styles are scored by how much better a party of four does because of the build, the talkers and spies by their skills.
+- **Workshop** (`53-workshop.js`): `WORKSHOP` holds plans that are in no guide, written short; `workshopPlan()` turns one into a guide's build path, so Quick build, the ratings and the steps treat it like any other. `C.template.path` is then `workshop:<name>`. `tunedPlan()` makes a copy of a guide's plan with another weapon or sharper scores. The guides stay as written.
+- **Reading a plan** (`50-templates.js`, `92-quick-picks.js`, `92-quick-fill.js`, `92-plan-weapon.js`): class features written in lower case aren't read as feats; the first mention of a score wins; default increases go to the highest score; archetypes from Class and Specialization entries; talents that can be taken again; short names (Owl, Bat); picks in the plan's order; a second round of picks after the feats (Extra Hex and the like); alignment before the picks; light armor for Dexterity plans, none of metal for druids and shifters; a feat without a slot goes to the next slot it fits or is reported.
+- **Companions** get their feats and ability increases from Quick build (`quickCompanion`).
+- **Speed**: druid domain rules and held feats are read once per build (`36-archetype-bonds.js`, `68-steps.js`); a druid with a domain builds in under a second instead of ten.
+- **Rapid Shot** (`38-table-effects.js`) adds no shot to an off-hand row.
+
+### Attack rows and checks
+From the play style check (`v0.45-work/checks/simulator-findings-1.md`). Code only. New test: `attack-rows.js`.
+- **Attack options** (`38-table-effects.js`): Manyshot and Dragon Style / Dragon Ferocity are switches on the Play screen and lines on the sheet; Power Attack and the like work on a flurry. An option or state can also give `plus` (extra dice) and `note` (a line for the row); `STATE_ROW` (`38-class-fx.js`) has them for bane (2d6, 4d6 from 12th) and precise strike (only light and one-handed piercing weapons; says what a critical hit doesn't multiply).
+- **Fast bombs**: a bomb for each attack; Rapid Shot and Point-Blank Shot count for bombs (`thrown`), Deadly Aim doesn't.
+- **Furious** weapons count while a rage is on. **Weapon size**: weapons grow with demonic bulk and titanic rage, and a Large character's weapons have Large dice (`weaponDice`, was the Small dice).
+- **Mithral** no longer hides that you aren't proficient with the armor (`armorTypeOf(g, asMade)`); elven chain stays light in all ways.
+- **Gambit check**: the Elephant in the Room's own versions of feats aren't called banned third-party content.
+
+### Archetypes, requirements and picks
+From the checkers of the class builds (`v0.45-work/class-builds/`, `v0.45-work/checks/`). Code only. New test: `class-exceptions.js`.
+- **Requirements met another way** (new `35-prereq-exceptions.js`, asked by `checkFeat` and `classReq`): tables for abilities (Brawler's Cunning, swashbuckler finesse, Dual Expertise...), feats a class counts as having, class levels and attack bonus that count as others (Skirnir, Kensai, legendary champion, a shifter's druid level) and options that waive a feat's requirements. "Character level 7th" was read as caster level; core and unchained monk levels both count; Weapon Focus and Improved Critical say when you aren't proficient; a feature an archetype gives later (sky druid's wild shape) isn't held before.
+- **"Extra Hex" and twelve feats like it** add their pick (`EXTRA_PICKS`, `extraPickSlots`, key `3_x1`); rogue talents have `rogueTalentSlots`. `featsStored(name)` (was the Legendary Samurai's own) reads feats without building the slots.
+- **Archetypes**: urban rages carry everything that counts while raging (`sharedRage`), Hidden Slaver Tribes Demon Dancer's totems (`GIVEN_OPTIONS`), Greensting Slayer, Eldritch Scion, Eldritch Scoundrel (`ARCH_SNEAK`), Mutation Warrior's mutagen (`BREWERS`), Arcane Bomber's bombs, Id Rager's psychic magic, witches without a patron, Hoaxer's major hexes, Battle Scion's prowess, aspects of Weretouched and Feyform Shifter (`OWN_ASPECTS`), wizards without a school (`schoolGone`, `schoolPowersGone`), Mysterious Avenger's whip.
+- **Flurry of blows** has a row for each monk weapon (thrown weapons for a Far Strike Monk); shuriken are found under their own name.
+- **Class levels in an option's own text** ("must be at least 8th level to select this lore") are read for prestige classes; Hidden Viking Guard dedications and True Mutagen have theirs. A crossblooded rager can't pick one bloodline twice.
+- **Sneak attack from an archetype** counts for feat requirements (`archetypeSneak`); Cult Leader has its dice; Chosen One has no divine bond; Knight of the Sepulcher loses one smite good, not all; Disenchanter's bonus feats grow at 6th and 12th; Reformation inquisition uses Wisdom.
+- **Smaller ones**: the starred bonus feats of a bloodrager's bloodline count his levels as fighter levels (`markedByBloodline`); a skald's versatile performance has the five kinds its text names; the six grand discoveries need alchemist level 20.
+- **From the VTT's issue list**: a mindchemist has no mutagen (CB93); mutagens of a Mutation Warrior and a Mutagenic Mauler and cognatogens have a row under uses per day (CB94, `BREW_DOSE`); an unchained rogue's Major Magic is once a day for every two levels (CB95); True Mutagen picked too early says so.
+- **Speed**: options are looked up in an index (`optFind`), a bloodline's text is read once (`readBloodline`), the firearms are listed once: crossblooded sorcerers and trench fighters build in about a second instead of two and a half.
+- **Eidolon subtypes** are those within one alignment step of the summoner. **An amulet of mighty fists** marked for a companion, eidolon, phantom or familiar counts (`companionGearFx`).
+
+### Spells, abilities and lists you can open; phones
+From the owner's own checks on the phone. Code only. New tests: `spell-names.js`, `ability-folds.js`, `narrow-screen.js`.
+- **One lookup for spell names** (`spellParts`, `spellNamed`, `normSpellName` in `00-core.js`, `spellLink` in `70-views.js`): the whole name is tried first, brackets count as a tag ("(quickened)") only after that. 29 spells with brackets in their own name (all Summon Monster and Summon Nature's Ally, Burning Arc (Hidden Sultanate)...) showed "not found" on the Spells tab and lost their data on the sheet, in tactics and in the exports. The summoning spells now have their plain name.
+- **Spells in domain and bloodline texts** (`textSpell`, `64-divine-arcane.js`): footnote stars, book initials, notes in brackets and misprints no longer hide the spell (about 45); domains that only change another one take its spells.
+- **Class & levels tab**: abilities stand there by name with their short facts, and open their whole text in place (`abilityFold`, `65-ui-kit.js`), also the chosen traits; class features in the level table open their rules (`featureLink`). Nothing on the tab is cut off with "…" any more.
+- **Feat slots that take only certain feats** have a search list of their own: what the slot may take at its level (`fillSlotList`).
+- **Elephant in the Room** labels: only feats it changes or adds carry its name; feats it reprints unchanged were marked THIRD-PARTY.
+- **Phones** (`stackTables` in `70-views.js`, `max-width:600px` in the template): every table with a heading row stands as one block per row with its headings; class `slide` keeps a table whole.
+- **A plan's spells** are found in any word order ("greater invisibility") and come first in Quick build.
+
+## v0.44 (play styles, tested builds, archetypes that lost too much)
+Save `rev` is 44 (no conversion; numbers changed). Data as v0.43, but splice later versions from this page. New tests: `play-styles.js`, `occult-picks.js`. `tools/unname_source.py` leaves the file names of guide PDFs alone.
+- **Archetypes and stepped features** (`30-calc.js`): an archetype that takes one step of a growing feature ("trap sense +3") takes only that step (`archReplaces(an, f, step)`, `stepHeld`); danger sense goes with trap sense for unchained classes; "spirit magic" no longer strikes out "spirit". Sixteen archetypes gave up a feature too few, four a pick too many (`13-archetype-fixes.js`).
+- **Occult options**: psychic disciplines and amplifications, all 16 shaman spirits at each step, arcanist exploits (`66-option-effects.js`).
+- **Play style** card on the Start tab (`52-play-styles.js`, data in `52-play-style-data.js`): 30 styles instead of classes; each lists the builds of every class in the top quarter at that style's own simulated test (305 entries, 252 different builds of 624 tried). "Build it" is Quick build with that plan (`qbBuildPlan`). The data is written by `style_sim.py` and `mkstyles.py` (project files, `character-builder/v0.44-work/arcane-snipers/sim/`), not by hand. Hidden in Plain mode.
+- **A race made for the plan** (`52-plan-race.js`): the play style builds come with a custom race of exactly 25 race points around the plan's best score, one recipe each for fighting, magic, tanks, stealth and skills; also in Quick build's list of races. A plan that needs its race keeps it.
+- **Ready-made builds** (`51-ready-builds.js`, `51-ready-data.js`): Quiet Contract (slayer), Longcast (magus), Gunmage (wizard), Two-Book Marksman (cleric), Skyghost (unchained rogue), at every level; on the Start tab, in Quick build's plans and under Play style. They turn on the Gambit house rules and the Elephant in the Room, and say so.
+- **Gambit gestalt** (owner's rule): with both switches on, every level gives its favored class bonus, prestige levels too (`everyLevelFavored`, `favoredClasses`). Gestalt is no longer flagged as against the Gambit rules.
+- **Quick build buys the plan's weapon** (`92-plan-weapon.js`): 159 build paths named a weapon their class's kits don't have and got another one (the paladin with a pistol plan got a greatsword).
+- **Speed**: the animals an archetype allows are worked out with one level count, not one for each animal: a mounted barbarian builds in 0.6 seconds instead of 8. `weaponOf` no longer loops on a name with unmatched brackets.
+- Tests: new `play-styles.js`; `favored-class.js` has the gestalt rule. No save-format or data change.
+
+## v0.43 (the check, second pass)
+What the v0.42 check had left as text only. Every suite passes; `run.js`: 0 errors, 546 of 669 paths clean, as v0.42. Save `rev` is 43 (conversion: items, traits and racial traits that still hold an older version's reading are read again; what the player typed stays). Data REBUILT, splice later versions from this page. New tests: `natural-attacks.js`, `shifter-forms.js`, `companion-master.js`, `hybrid-occult.js`, `bloodrager-bloodlines.js`.
+- **Natural attacks** from races, feats, bloodlines, rage powers, discoveries, hexes and archetypes are on the Attacks table (`33-natural-attacks.js`, one table per source). Dragon disciple levels count for the draconic bloodline.
+- **Shapes** of the rare shifter archetypes (`37-wild-shape.js`); states that change size change CMB and CMD the right way (`growFx`).
+- **Companions, mounts and familiars** get what their master's features give them (`75-companion-master.js`). 130 class and race pairs had no favored class bonus to pick.
+- **Core and base classes**: 42 archetypes no longer keep picks they trade away, about 90 missing archetype picks (`66-options-archetype2.js`), features borrowed from another class (`39-borrowed-features.js`), oracle curses by level, about 45 rage powers and 50 revelations (`66-option-effects.js`).
+- **Hybrid, occult and vigilante archetypes**: the missing smaller bonuses of about 70 (`39-hybrid-occult.js`), the powers of all 24 bloodrager bloodlines (`39-bloodrager-bloodlines.js`), about 20 kineticist talents. Enlightened Bloodrager and Prowler at World's End could not pick a bloodline. The effects reader dropped conditions that don't start with "vs" or "when" (about 20 archetypes lost skill bonuses).
+- **Feats and items**: 496 feats with a bonus that counts only sometimes list it under "Only sometimes" (`34-feat-sometimes.js`); about 100 artifacts, cursed items, implants and tattoos (`36-gear-special.js`).
+- **Traits and races**: about 210 traits and 45 racial traits (`21-trait-rows.js`), senses (`19-race-senses.js`), alternate traits with their own ability modifiers.
+- **Gods without names, everywhere** (owner's rule): 456 names are replaced in all rules data, option names, guide texts and the source. `paizo-extra/god-names.json` holds the names and stand-ins, `unnamed.py` replaces them in the data (last step of `build_data.py`), `tools/unname_source.py` in the source: **run it after every change that brings a name in**. `assemble.py` stops when one is left. Older saves are converted by fingerprint (`19-renamed.js`); what the player typed stays. The guide PDFs are not changed.
+- **Gods**: 447 entries with obediences and boons (`paizo-extra/deities.json`, `66-obedience.js`).
+- **Technology Guide** gear, 263 items with cybertech rules (`67-cybertech.js`, `36-gear-technology.js`), at the "high" technology level only.
+- **More options**: five archetypes only the unchained summoner has, anointings, psi-tech amplifications.
+- **Speed**: `charLevelOf()` counts levels once.
+
+## v0.42 (the whole builder checked)
+Asked for by the owner: make sure every system works, every character creation option is in, and find what is missing or changes nothing. Six areas were checked against the rules text. Save `rev` is 42 (conversion: traits, alternate racial traits and magic items whose effect is still what an older version read are read again; what the player typed stays). Data REBUILT, splice later versions from this page. `run.js`: 0 errors, 546 of 669 paths clean (v0.41: 543; more prerequisites are decided now, so a path can also lose its clean mark). New tests: `quick-fill.js` (178), `core-classes.js` (5,346), `other-classes.js` (2,260), `other-class-states.js` (3,650), `missing-options.js` (1,173), `feats-races-gear.js` (141), `resources.js` (113), `exports.js` (1,394).
+- **Class powers count**: domain, bloodline and school powers that are always on (`34-granted-powers.js`, `35-bloodlines.js`), class immunities, damage reduction and talents (`38-class-fx.js`), about 170 class options that were text only (`66-option-effects.js`), prestige class feats and picks (`35-prestige-feats.js`, `35-prestige-picks.js`), options only an archetype has (`66-options-archetype.js`, `33-archetype-feats.js`, `13-archetype-fixes.js`), what a class's bonus feats may be (`35-class-bonus-feats.js`). Focused arcane schools can be chosen.
+- **Archetypes of the core, base and alternate classes**, each compared with its text: about 450 rows of defenses, senses, speeds, skills and Play switches (`39-archetype-*.js`), bonus feats some 75 archetypes give (`33-archetype-feats2.js`), the training twelve fighter archetypes should keep, combat styles of ranger archetypes.
+- **New options**: familiar archetypes, drake companions, paladin oaths, bardic masterpieces, monk vows, dares and deeds, traps, second curses, Hidden Order Knight orders, the five NPC classes, the gods of the core pantheon (`66-deities.js`), about 900 items (artifacts, cursed items, vehicles, mounts, food).
+- **Gods without names** (owner's rule): every place where a god is chosen lists it by alignment, domains and favored weapon, never by its name. Quick build picks one that grants the chosen domains (`quickDeity`). The "Faithful" combat styles go by their first feats, the mythic abilities and domain variants filed under a god by alignment and weapon or by domain, and the lists of associated gods are gone from the domain texts. A name typed by hand stays. Official names of feats, spells, items, traits and prestige classes, and rules text, still contain such names. A save that holds a renamed style, variant or mythic ability shows the old text; pick it again.
+- **Optional official rules** (`38-optional-rules.js`, `66-variant-multiclass.js`), off by default: variant multiclassing, fractional bonuses, automatic bonus progression, background skills, hero points, stamina, wound thresholds, wounds and vigor. Age, height and weight.
+- **Feats, traits, races, gear**: about 120 more feat bonuses and drop-downs for feats with a choice (`34-feat-rules.js`), traits read better and traits with a choice of benefits (`21-read-bonuses.js`, `73-trait-options.js`), about 380 magic items (`36-gear-rows.js`), items with a choice (`36-gear-options.js`), items that raise a class feature (`36-gear-levels.js`), armor and weapon abilities (`36-armor-abilities.js`, `34-weapon-abilities.js`). Prerequisites such as race, deity, class features and spells are decided instead of "check" (`35-prereq-checks.js`).
+- **Play mode**: conditions, attack options and class states (rage, smite, studied target, mutagen...) change the numbers while ticked and never touch the character (`38-table-effects.js`, `38-other-class-fx.js`).
+- **Per-day uses**: one list (`82-resources.js`, `81-uses-text.js`) feeds the sheet, Play, the one-page summary and the exports. The class-module hook `trackers(R, box)` is gone; `resources(R, n)` returns rows.
+- **Exports**: uses, companions, familiars, eidolons, wild shape, defenses, situational bonuses, proficiencies, weapon ranges and class picks reach Roll20 and Foundry (`85-vtt-extras.js`, `98-foundry-creatures.js`, `66-module-picks.js`).
+- **Quick build** (`92-quick-fill.js`) finishes the character: repairs plan feats that aren't legal here, fills open feats, traits, spells and skill ranks, spends the gold left after the kit, buys ability scores for a class without a guide. It starts in the class that was picked when a plan for it exists. It takes a kit whose weapon the character can use (`qbKitChoice`), and a god that favors it. "Fill the rest for me" on the step cards does the same for one tab.
+- **Level up** panel handles gestalt, prestige classes and features an archetype changes, and no longer re-opens after it was closed.
+- **Hit points**: a method drop-down (average, rolled, maximum); typed rolls used to change nothing. `R.hp.main` is the number every view and export uses.
+- **Fixed on the way**: switching class wiped mythic, skill abilities and leadership; the companion's skills and tricks were never shown; a casting score too low for a spell level is a CHECK.
+- **Speed**: `coptKey`, `tkey`, `companionList` and `namedOptions` are worked out once; `tests/quick-fill.js` fails when a calculation takes over 45 ms.
+- **For the VTT**: it must stop adding keen, agile, adaptive, impact, close weapon mastery, gunslinger initiative and always-on domain or bloodline bonuses itself, or they count twice.
+- **Not covered**: Wildborn's feat instead of a rage power, Sword-Devil's second style, Consigliere's teamwork feats, archetype natural attacks as attack rows, legendary gifts, consolidated and grouped skills, scaling items, Spheres of Power; gods outside the core pantheon can be typed, nothing is checked for them.
+
+## v0.41 (Legendary Samurai guide)
+Asked for by the owner: "Please write the guide." The Legendary Samurai has a class guide (v1.0, 218 ratings, 13 build paths), so its ratings, build paths and Quick build work like any other class's. Tests: `tests/legendary-samurai.js` (595) now builds all 13 paths by Quick build and checks archetypes, techniques, open picks and legality.
+- **Build paths can name alternate class features**: `fromBuildPath()` reads an "Alternate feature(s)" entry like the Archetype entry, and the colon in a name such as "Alternate feature: Weapon Training" no longer ends the list.
+- **Techniques at their own level**: `lsPlannedTechnique()` (the `plan` hook of the `tech` choice, `61-legendary-samurai.js`) takes the technique that level's line of the followed path names.
+- **Gear kits**: the class's kits are matched to the guide's paths (`p`); new kits Nodachi reaver and Bare hands. Quick build used to buy armor for the unarmored path.
+- Data REBUILT with the new guide file, so splice later versions from this page. No rules numbers changed: save `rev` stays 40.
+
+## v0.40 (legendary samurai)
+Asked for by the owner: "Add legendary samurai to the character builder." The Legendary Samurai of Legendary Games (2018, third-party, Open Game License), next to the official samurai. New `third_party.py`, `third-party/legendary-samurai.json`, `61-legendary-samurai.js`. Test: new `tests/legendary-samurai.js` (529).
+- **What is in it**: the class, 22 iaijutsu techniques, 14 kiai arts, 10 archetypes, 6 feats, the six favored class bonuses open to any race, and the book's 16 alternate class features as archetypes named "Alternate feature: ...". Its text is on the class, technique, archetype and feat windows. No class guide yet, so no ratings or build paths.
+- **Third-party classes in general**: a class from another publisher is one JSON file in `third-party/` (format: top of `third_party.py`), plus a module when it has rules of its own. `D.third_party` holds the credits (Section 15).
+- **Engine, usable by any class**: `at` of a class choice may be a function and list a level twice; `given` names options the class has by itself; `exact` archetypes (typed in, not read from text) and `stacks` (archetypes the text lets combine); `CLASS_FITS` (weapons a class names by kind); `UNARMED_AS_MONK`; `PET_ARCH.of/as` (an archetype that copies another class's eidolon, `petLike()`); favored class bonuses for every race (`fcb` of a class record, key `race:<class>:Any race`); casting rows whose ability is a function, and a spell-less class that casts like a ranger keeps the ranger's caster level.
+- **Gambit**: rule R0002 (no third-party content) now names third-party classes as well.
+- **Reading of the rules**: the class table puts warrior's grace at 2, 6, 12, 18 and 20, the rules text at 2, 6, 10, 14 and 18. The builder follows the text and says so under ASK YOUR GM.
+- **Not covered**: Samurai Spherelord and Combat Training need Spheres of Power and Spheres of Might (text only). Five allowed social talents (Friend of a Friend, Gauge Talent, Gist of It, Keep 'Em Talking, Show Off) can be picked, but their text isn't in the reference files. Bonuses that depend on the moment (challenge, sheathe block, banner, spirit weapon strike) are shown, not added in.
+- Data REBUILT (`build_data.py`), so splice later versions from this page. **Save `rev` is 40**, no conversion.
+
+## v0.39 (summary and tactics from the choices)
+Asked for by the owner: the 30-second summary and tactics on the sheet stayed the sample bard's text whatever was built. New modules `79-tactics.js` and `79-tactics-data.js`. Tests: new `tests/tactics.js` (31).
+- **Automatic text** on sheet page 4: role, before a fight, first round, every round after, what to keep in reserve, what to watch out for, skills, and the followed guide build path in the guide's words. Made from classes, archetypes, feats, chosen spells (with DCs), class picks, attacks, companion, saves, AC and hit points each time the sheet is drawn, offline, in under 1 ms.
+- **The player's own text wins.** `C.summary` and `C.tactics` now hold only what the player wrote; empty means automatic. "Write my own" starts from the automatic text, "Back to the automatic text" returns to it (Undo replace brings the text back).
+- **Cause of the old behavior**: sample builds and build paths stored the guide's text in those two fields, and `switchClass()` kept it. They no longer do. **Save `rev` is 39** with a conversion that drops a text that matches a guide's word for word (`isGuideText`); anything else counts as the player's.
+- **Plain mode** writes nothing automatically. The Roll20 and Foundry exports carry the text and say when the builder wrote it.
+- **Known**: the advice is general. An archetype that changes a feature without replacing it keeps the feature's usual line; archetype, prestige and picked abilities are listed by name and action, not explained. Homebrew and mythic abilities are not in the text.
+- Code only, spliced from the v0.38 page.
+
+## v0.38 (proficiencies on the sheet)
+Asked for by the owner: the sheet didn't say what a character is proficient with, firearms under the Gambit house rules included. New module `77-proficiency-view.js`. Tests: new `tests/proficiencies.js` (43).
+- **Proficiencies** is a section of its own on page 1 of the sheet, under the attacks: weapons, armor, shields. Only what goes beyond "all simple (and martial) weapons" is named one by one. Hover or Tab to an entry to see who gives it. The one-page summary has the same as one line.
+- **Gambit house rules**: everyone is proficient with all firearms (the owner's reading of R0002), marked HOUSE RULE. v0.37 made guns simple weapons, which left wizards, druids, monks and others without "all simple weapons" at -4.
+- **Technology level**: with commonplace guns or guns everywhere, "firearms" is listed for those whose simple or martial proficiency covers them.
+- `profSources()` (13-proficiency.js) lists who gives what; `profHeld()` adds it up for the attack rows, the feat checks and the sheet, so they can't disagree. A new source of proficiency goes there.
+- **Fixed on the way**: magus armor at 7th and 13th level and skyseeker heavy armor were never counted; proficiency from traits (Hidden Plateau Clans Tattoo, Hidden Frontier Tattoo, Hidden Dead God Sword Training) and the rogue talent Firearm Training counts; a built race's Swordtrained and the weapons typed for Weapon Familiarity count.
+- **Not covered**: Heirloom Weapon and Regional Recluse (the builder doesn't ask which benefit was taken) and the Hidden Viking Guard's Clothed in Civilization. A deity's favored weapon is shown as "the favored weapon of ..." because the data has no list of them.
+- Code only, spliced from the v0.37 page. **Save `rev` is 38**, no conversion.
+
+## v0.37 (technology level)
+Asked for by the owner: pick the campaign's level of technology, as a whole and for each kind of thing, in its own section of the campaign settings. New modules `17-technology.js` and `17-technology-data.js`. Test: new `tests/technology.js`.
+- **The section**: folded under Campaign settings on the Start tab, with a one-line summary. One button sets the whole campaign (No limit, Stone Age, Bronze Age, Medieval, MathFinder World, Age of gunpowder, Early 1900s, Science fantasy; these mixes are the builder's own shorthand, not rules), then each line can be changed: guns, modern weapons, explosives, siege weapons, clockwork, science fiction, metalworking. Like the other campaign settings it is kept by New blank, presets, Quick build and a class change.
+- **Default is no limit**, so older characters open unchanged. Saved in `C.tech` (`{}`, only the lines that are set). Save `rev` is 37 (35 and older before it) without a conversion: with a gun level set, proficiency, prices and a gunslinger's gun training differ from older versions.
+- **What it does**: gear, feats, traits, spells, archetypes, class options, races, kits, guide advice and Quick build leave out what the campaign doesn't have; the search marks it. "Rare" keeps it in the lists with a mark. Nothing is taken off a character: what doesn't fit is a CHECK on the Rulings tab, what is rare is ASK YOUR GM.
+- **Gun levels** follow "Firearms in Your Campaign" (Ultimate Combat pg. 135): commonplace guns are martial weapons and early guns and their ammunition cost 25%; guns everywhere are simple weapons at 10%, and gunslingers get gun training at 1st level instead of gunsmith. Prices on the gear list follow the setting unless they were typed in by hand. With the Gambit house rules on, their firearms rule sets price and proficiency; the gun level still decides which guns exist.
+- **Magic guns** too: "+1 reliable pistol", typed or made in the item maker, is read by `readArms`, so its base price, its special abilities and its plus follow the setting.
+- **Metals** follow the primitive materials (Ultimate Equipment pg. 52-53).
+- **To add an item, feat or option that needs technology**: put its name in `TECH_DATA`. The test fails when a name there doesn't exist.
+- Not covered: homebrew firearms are always offered; a familiar's and an animal companion's lists are not filtered.
+
+## v0.36 (what a weapon or armor does)
+Asked for by the owner: a click on "+1 reliable pistol" in a gear kit showed "Pistol" and "Full text isn't bundled". New module `68-item-text.js`. Tests: new `tests/item-text.js` (47).
+- **Weapons, armor and shields** are described in full wherever an item link is clicked (gear kits, gear list, item maker, sample builds, names typed by hand): numbers with the plus and the material worked in, what the plus does, each special ability's rule text (and the ability it builds on: flaming burst shows flaming too), the material, the base item. `readArms()` reads the name; a word it doesn't know is named as such.
+- **"What it does"** is on every gear row the builder can say something about, rows from the item maker included. Potions, scrolls and wands show their spell; "Belt of physical might +2 (Dex, Con)" and "lesser rod of extend metamagic" are found. The "?" mark is left for names nothing is known about. The reference price of a magic weapon is that of the whole item, not of the plain one.
+- **Equipment text** (weapons, armor, gear, poisons, special materials: 2,190 entries) is packed into the page, by group and unpacked on first use (`LAZY`). The page grows by 0.5 MB. `KIT_TEXT` (kit contents, copied by hand) is gone. The Foundry export gets the text as well.
+- **Fixed on the way**: ability names shared by armor and weapons (Ghost Touch, Defiant, Advancing, Spell Storing, Glamered, Impervious, Benevolent) always gave the armor's price and text. `qItem(name, mode)` takes the right one: a ghost touch weapon is +1, not +3. The Spiritualist kit "Ghost hunter" therefore has a +1 ghost touch mace at level 8 and a +3 one at level 12. A saved character that already has that kit keeps its old mace; the kit card counts it as left out.
+- **Known**: about 80 abilities whose slot the source gives as "none" (Agile, Answering, Vampiric...) have a description and a price but are still not offered in the item maker's list, because they need rules for which weapon or armor they fit (`abilitiesOf`).
+- **data.json rebuilt** (equipment `text`). **Save `rev` stays 35**; splice later versions from this page.
+
+## v0.35 (favored class: right default, racial bonuses by one click)
+Asked for by the owner: a gunslinger's favored class said Bard, and the list of racial favored class bonuses could only be read, not picked. New module `34-favored-class.js` (the favored class code moved there from 30-calc.js and 72-race-view.js). Tests: new `tests/favored-class.js`.
+- **Cause**: the sample bard the builder opens with stored "Bard" as its favored class, and `switchClass()` kept it. The new class then got no favored class bonus on any level.
+- **Fix**: `C.favored` is `''` for "the main class"; sample builds no longer store their own main class there, and `switchClass()` clears it when it names the old or the new main class. Another class picked on purpose stays.
+- **Class tab**: a favored class without levels is pointed out, with a button that goes back to the main class.
+- **Save `rev` is 35**, with a conversion: a leftover "Bard" on a character without Bard levels goes back to the main class, so its hit points or skill ranks go up by the bonus it missed. Any other favored class without levels is kept and pointed out.
+- **Racial options**: a Use button on each (the character's own races; every race with Gambit, with a filter). It fills every level of the class, levels still to come too; a second click puts +1 hp back. The level table and the level up panel offer the same options for single levels. Saved in `C.fcb[level]` as `race:<class>:<race>` (`#2` for a race's second option); `hp`, `skill` and `other` are unchanged. Older versions don't know these picks and give no bonus for them.
+- **On the sheet and in the Roll20 and Foundry exports** with the total so far ("6 × 1/4 = 1"). The typed "other" bonus is there too; it was on neither before.
+- **In the numbers** when the text always applies: whole skills, concentration, performance rounds, brawler speed, spells known (the limit goes up). Everything that depends on a situation, a class pool (grit, ki...) or a part of a feat or talent is text with its total. Changing the main class takes the old class's options off; another race's option without Gambit is a CHECK.
+- Unchained classes use the original class's options; half-elves and half-orcs also have those of their parent races.
+- **Known**: the reference files lack some options of the Advanced Player's Guide (human bard, oracle, sorcerer...); type those in.
+- Code only, spliced from the v0.34 page. Tests: `favored-class.js` 50; every other suite passes, run.js 0 errors and 530 of 656 paths clean (same as v0.34); 12 more characters in the three export suites.
+- **Known, older than this version**: with Gambit on, the Roll20 community sheet file has Artistry and Lore without a kind, which its importer expects.
+
+## v0.34 (campaign settings first)
+Asked for by the owner: the rules switches sat under the long preset list. Tests: new `tests/campaign.js` (15).
+- **Campaign settings** (Gambit house rules, The Elephant in the Room, 3.5e material, Plain mode, standard, wealth) are the first card on the Start tab, full width, above the steps (`campaignCard()` in 70-views.js, placed by `render()`).
+- **The settings stay on** when a character is started or a preset is loaded. Before, New, New blank, the welcome panel and Load set them back to their defaults. All blank starts now go through `newCharacter()` (50-templates.js); Load uses `keepHouseRules`.
+- **Load** with The Elephant in the Room on fits the sample build's feats to it (`eitrRefit`), as Quick start already did.
+- Code only, spliced from the v0.33 page. **Save `rev` stays 33**; no rules number changed.
+- **Known**: the hint under the class buttons says New blank starts at the chosen level, but it starts at level 12 (older than this version).
+
+## v0.33 (archetypes change the character)
+Asked for after a Goliath Druid showed none of its archetype's changes outside the text. Tests: new `tests/archetypes.js` (1,510 checks). New modules `14-archetype-spells.js`, `33-archetype-bonuses.js`, `36-archetype-bonds.js`. Every archetype in the builder was read for the kinds of change below; each change is a row in a table, not code for one archetype.
+- **Goliath Druid**: *enlarge person* on the druid list (herself only, and cast in place of any prepared spell); wild shape into dinosaurs and megafauna only, Large giants from 6th level (alter self with +4 Str, -2 Dex, +1 natural armor), giant form I at 12th, giant form II and Huge giants at 14th, no elementals or plants; dinosaur or megafauna companions only; six domains.
+- **Wild shape** of the other archetypes that limit, delay or widen it (`WILD_ARCH`, 37-wild-shape.js); `D.forms` now holds 581 forms.
+- **Companions, mounts, bonds, domains** (`BOND_RULES`, `DOMAIN_RULES`): the lists show only what the archetype allows, with the level it counts. A pick from an older save that is no longer allowed is kept and marked CHECK.
+- **Spells** (`ARCH_SPELLS`): added, taken away, moved to another level, known for free, or picked by the player on the Class tab. **Spellcasting** (`CASTING`: `none`, `table`, `zero`, `max`): archetypes that give it up (Skirmisher, Temple Champion...) or gain it (Eldritch Scoundrel, Warlock, Child of Hidden Moon Goddess and Hidden Wizard God...). `SPONTANEOUS`: what druid and cleric archetypes cast in place of a prepared spell.
+- **Numbers** (`ARCH_FRAME`, `ARCH_BONUS`, `ARCH_ABIL`, `ARCH_SWAP`): hit die, skill ranks, base attack, saves, skill, save, initiative and AC bonuses that are always on. `classHd`, `classSkp`, `classBase` replace direct reads of a class's `hd`, `skp` and table.
+- **Bonus feats** (`ARCH_GIVES`): about 80 archetypes whose text the reader in 30-calc.js didn't catch.
+- **Fixed on the way**: subdomains now include the spells of their domain; the Ironskin Monk's natural armor was missing; "How to decide" no longer names a companion, domain or blessing the archetype forbids (`adviceBarred`); "functions as the alter self spell" is no longer read as something an archetype modifies.
+- **Not modelled, text only**: bonuses that hold only in a terrain, in a rage, against certain foes or while a point is spent; creatures added to summoning lists; wild shape of the Fungal Pilgrim, Season Keeper, Elementalist, Fiendflesh, Oozemorph, Rageshaper and Swarm Shifter; extra spirits of the Name-Keeper and True Silvered Throne; the Mongrel Mage's daily bloodline; the Sworn of the Eldest's extra slot. The Sha'ir offers all wizard spells, because elemental schools aren't in the data.
+- **data.json rebuilt. Save `rev` is 33**; no conversion. Numbers of a saved character with an archetype can change when it is opened.
+
+## v0.32 (familiars)
+CB89 of the table project's issues list. Tests: new `tests/familiar.js` (175). New modules `75-familiar-calc.js`, `75-familiar-view.js`; new reader `familiars.py` (`D.familiars`: 185 animals and improved familiars with their printed numbers and the master's bonus).
+- **Familiars**: the animal, a name and where it is, a stat block on the Class tab and the sheet (`R.familiar`), and what it gives its master (cat +3 Stealth, rat +2 Fortitude, Alertness within arm's reach...) in the character's numbers. A bonus that depends on the situation (hawk: sight in bright light) is told in the text only. The animal stays where the class already asked for it (`arcaneBond`, a witch's or shaman's choice); every other source uses `C.fam.kind`.
+- **Where one comes from** (`familiarSources()`): wizard, witch, shaman, arcane and serpentine bloodline, the magus, arcanist and alchemist picks, 26 archetypes (`FAM_ARCH`), three prestige classes, Familiar Bond. Levels stack. Improved familiars are checked for the feat, caster level and alignment.
+- **Quick build** picks the animal the plan names, else the best one; wizard archetypes that must have a familiar no longer get an amulet.
+- **"Doesn't gain" in archetypes**: `lost()` and `picks_lost()` read "doesn't gain Scribe Scroll at 1st level" and "doesn't gain mercies at 6th, 12th, and 18th levels" too. The familiar adept no longer has Scribe Scroll or bonus feats at 5th and 10th level, and names one more opposition school; the clocksmith, spirit binder and others that replace Scribe Scroll no longer have it. The same reading corrected 10 more archetypes (silver champion, corpse hunter, summit sentinel, tidal hunter...).
+- **Not modelled**: familiar archetypes (school familiar, emissary...), the eyebiter's eyeball, templates of celestial or fiendish familiars (named in a note), a familiar's numbers in the Roll20 and Foundry exports. Its master's bonus is in them.
+- **data.json rebuilt. Save `rev` is 32**; no conversion, new field `fam` { kind, name, where, effects }. A character saved with a familiar gets its bonus when opened.
+
+## v0.31 (opposed spells, picks an archetype takes away)
+CB87 of the table project's issues list, and a fault found while checking its CB88 (default mercies, which was the table's own). Tests: `tests/rules-audit.js`. New module `69-spell-alignment.js`.
+- **Spells opposed to the alignment (CB87)**: clerics, druids, hunters, inquisitors and warpriests (and the Zealot) can't cast a spell with an alignment descriptor opposed to their own alignment or their deity's. `spellBarred(spell, class)` says why, or ''. Such spells are left out of the suggestions, stand last in the guide's ratings without an Add button, are marked on the spell list and make a CHECK item. The Infiltrator may cast them; the Appeaser no good or evil ones. Deity alignments are known for the twenty core deities.
+- **Picks an archetype takes away**: "replaces the mercies gained at 3rd, 9th and 15th levels" took no pick away, and "replaces mercy" left all six. `picks_lost()` in `archetype_features.py` reads it from the text (`less`: { pick: 0 for all, or the class levels }) for mercies, discoveries, rage powers, hexes, talents, bonus feats, favored enemies and the like. `takenAt()` and `rowFeatures()` leave those picks out everywhere. The other way round, one replaced bonus feat, style feat or favored enemy no longer takes all of them away.
+- A witch no longer has a second hex row at 10th and 18th level: "major hex" and "grand hex" are kinds of hex, not extra picks.
+- On a phone the guide's spell ratings put the note under the spell, so the Add button is in view.
+- **data.json rebuilt. Save `rev` is 31**; no conversion. A pick an older save holds at a level its archetype takes away is kept in the file but no longer counts.
+
+## v0.30 (the known gaps)
+What earlier versions listed as "known" or "not modelled". Tests: `tests/rules-audit.js` (208), new `tests/pets.js` (254) and `tests/wild-shape.js` (251). New modules `13-prof-archetypes.js`, `19-race-picks.js`, `35-prestige-choices.js`, `37-wild-shape.js`, `75-pet-calc.js`, `75-pet-view.js`, `75-wild-shape-view.js`; new reader `forms.py`.
+- **Eidolon and phantom** have a full stat block on the Class tab and the sheet (`R.pets`): base form or emotional focus, subtype, evolutions, size, ability increases, feats, skills, gear marked for them, and the archetypes that change them.
+- **Wild shape**: the druid's, the shifter's (all 30 aspects) and a few archetypes'. `inForm(form)` runs `calc()` once more with the form's size, ability scores, natural armor, speeds and attacks, so gear, feats and class features count as always; `calc()` itself never does. The card opens on the strongest of the forms the guide rates best (`C.wildForm` keeps a pick). Armor and shield bonuses drop out unless the item is wild. `wildShapeCalc()` gives the virtual table `{ form, R }`. Shaman archetypes now have the right uses a day.
+- **Zen Archer**: flurry with the bow, Wisdom to attack from 3rd level, the bonus feats. **Dexterity to damage** for the Bolt Ace (with its higher critical multiplier), Techslinger and Trench Fighter.
+- **Hidden Name 90 Spirit Channeler** picks the casting ability; the **Wyrm Witch** and **Bonded Witch** get their bonus spells.
+- **Proficiency**: about 120 archetypes lose or swap weapon and armor proficiencies (`ARCH_PROF`). Armor worn without proficiency is an open item.
+- **Prestige picks** that always count are added (`PRESTIGE_CHOICES`: Loremaster secrets, Horizon Walker, Divine Scion, Field Agent and nine more); a bonus with a condition is told in the text only.
+- **Racial traits where you pick the skill** (`RACE_PICKS`, 21 traits) have a drop-down and count; Quick build picks for you. The race builder's Skill Training was printed on the end of Skill Bonus in the source and never offered; it is its own trait now.
+- **The Elephant in the Room**: `eitrRefit()` also repairs prerequisites. v0.29 named five plans that kept a feat they didn't qualify for; a check of all 592 plans found 55, and none is left. Fourteen plans get a feat added or dropped for it (`out.added`, `out.dropped`). Gorgon's Fist, Medusa's Wrath and Leadership read their house-rule versions (curly apostrophes).
+- **Size**: Stealth and Fly take the size modifier for every size, also those the race builder doesn't have (`sizeEffectsFor`).
+- **Not modelled**: wild shape of the Elementalist and Dragonblood shifter, Draconic Druid and Naga Aspirant, ooze and giant forms, a shifter's minor forms (the card says so). Eidolon, phantom, animal companion and wild shape numbers are not in the Roll20 and Foundry exports.
+- **data.json rebuilt. Save `rev` is 30**; no conversion, new fields `race.picks`, `pet`, `wildForm`.
+
+## v0.29 (The Elephant in the Room: a plan's feats)
+Tests: `tests/rules-audit.js` (182). New module `71-feat-refit.js`.
+- **Guide plans follow the house rules**: with The Elephant in the Room on, Quick build and Quick start lay the plan out as written, then `eitrRefit()` turns removed feats into the ones that took them over, frees slots spent on free, merged or class-given feats, and moves the plan's next legal feats up into them. Slots the plan itself leaves open stay open. The Feats tab has "Adjust my feats" for characters made before.
+- **A new plan keeps the house rules that are on** (`keepHouseRules`); Quick build has a tick for The Elephant in the Room (`QB.eitr`, null = as the character on screen).
+- **A feat the class already gives is flagged** (`featGivenBy`, from `grants_feats`), Unarmed Combatant for a brawler or monk included.
+- `hasFeature` reads table entries with a note in brackets, "Brawler's flurry (Two-Weapon Fighting)".
+- Known: five plans (two Stunning Master, Medusa Stunner, Staff Magus, Vigilante Brute) build on a merged feat whose new prerequisites they don't meet; the Feats tab flags it.
+- Code-only build (splice.py from v0.28). No save format change, save `rev` stays 28.
+
+## v0.28 (racial speeds, constructs, Quick build, Elephant in the Room feats)
+CB74 to CB84 of the table project's issues list, and six findings about The Elephant in the Room. Tests: `tests/rules-audit.js` (171), `tests/kits.js` (37). New modules `19-race-body.js`, `36-archetype-features.js`; new readers for build_data.py `race_moves.py`, `archetype_features.py`.
+- **Speeds of a race (CB74)**: swim, climb, burrow and fly speeds of every standard race, with maneuverability; an alternate trait's speed takes the place of the standard one, land speed included. With such a speed +8 racial on Swim or Climb, for custom races too. A race that flies has Fly as a class skill and the bonus or penalty for its maneuverability. Racial traits give their class skills; traits where the player picks the skill stay notes. The Foundry export leaves out what Foundry adds by itself (`FV_MOVE_SKILL`).
+- **No Constitution (CB75)**: wyrwoods and custom constructs count as Constitution 10 and get bonus hit points for their size; custom undead use Charisma for hit points and Fortitude. `R.abil.Con.none` names the type, the sheet shows a dash, the exports carry 10. The alternate trait Living Machine gives a wyrwood its Constitution back.
+- **Quick build (CB76 to CB81)**: ranks go to the skills a class feature runs on first (Craft (alchemy), Perform for versatile performance); buys the gear kit that fits the plan (`QB.kit`, `kitBuy`); fits a phone; asks for a name; starting gold by class at 1st level (`usualWealth`), which also follows a change of class or level until the budget is typed over. New fighter kit "Spear and shield": the shield wall plan holds a longsword with its shield until phalanx fighting at 3rd level.
+- **Gear kits**: the first plus or minus after "Add to gear" no longer moves the list.
+- **The Elephant in the Room**: its versions of the skill feats give their bonus; Greater Two-Weapon Fighting gives the second and third off-hand attack; Agile Combatant puts Dexterity into CMB; Weapon Focus, Weapon Specialization, their greater versions, Improved Critical and the unchained rogue's finesse training count for a weapon group (a named weapon stands for its group; the Feats tab asks which); Unarmed Combatant deals 1d6, and a monk or brawler has it. The unchained rogue gets Deft Maneuvers.
+- **Archetypes (CB82, CB83)**: about 150 archetypes kept a feature their text takes away, because the list of replaced features missed "alters X and replaces Y" and "does not gain X" and cut names short ("bond" for hunter's bond). `lost()` in `archetype_features.py` reads the text and corrects the list (`repl`). An archetype's own features (`gives`: name and class level) are listed by level on the sheet, in the search and in every export, each with its own text; one that changes a class feature shares its line. The Archaeologist and the Busker have luck or stunt rounds (4 + Charisma modifier) instead of performance rounds. Beast Masters and Horse Lords keep an animal companion, at full ranger level from 12th. Two archetypes that replace different steps of one feature (poison resistance +2 and +4) no longer count as overlapping: the Chirurgeon and the Wasteland Blightbreaker are a legal pair.
+- **Ranger (CB84)**: the feature list names the favored enemies and terrains with their bonuses, and the hunter's bond (`featureNote` in a class module).
+- "Variant Aasimar/Tiefling Abilities" no longer adds the whole table; type the ability that applies.
+- **data.json rebuilt. Save `rev` is 28**: fills blank effects of alternate traits, blanks the variant ability tables. RELEASE.md: GitHub only when the owner asks.
+
+## v0.27 (amounts in gear kits)
+- **Minus, amount and plus on every item of a gear kit** (`67-kits.js`, "amounts"). The kit's price and weight follow; an item at 0 stays listed but is left out by Add to gear. Before a kit is added the chosen amounts are kept per character for the session (`KT.amounts`); once it is on the gear list the gear rows are the only record, and plus and minus change them (and the weapon's attack row) at once. Taking a kit off keeps its amounts; "Reset amounts" brings back the usual ones.
+- `domSync(el, html)` (`65-ui-kit.js`) updates part of the page in place, so focus, the phone keyboard and a press in progress are not interrupted.
+- The off-hand weapon of a kit is marked `hand: 'off'` on its gear row (optional; older saves are matched by order). No save format change, save `rev` stays 26; code-only build (splice.py from v0.26). Test: `tests/kits.js`.
+
+## v0.26 (a rules check of the whole builder)
+CB39 to CB73 of the table project's issues list (CB71 to CB73 were mostly right since v0.25). Test: new `tests/rules-audit.js`. New modules: `14-casting-archetypes.js`, `18-class-skills.js`, `34-feat-bonuses.js`, `35-prestige.js`, `75-companion-attacks.js`; new readers for build_data.py: `flat_bonuses.py`, `class_skills.py`, `bonus_spells.py`.
+- **Races (CB40, CB41, CB65, CB68, CB69)**: plain racial bonuses count without typing them in; "Skilled" gives ranks only where its text says so; missing ability modifiers and slow speeds; Dexterity for CMB when Tiny or smaller; Multitalented has a second favored class (`favored2`, else the next base class taken; `isFavored`).
+- **Feats (CB42, CB56, CB67, CB70)**: skill feats, Agile Maneuvers, Defensive Combat Training, Two-Weapon Defense and more; Tactician and Throw Anything slots; Multiattack.
+- **Gear (CB44, CB45, CB46)**: mithral and darkwood check penalties, named armor, magic items with a plain bonus, Gloves of Dueling. Bonuses with a condition stay notes.
+- **Class features (CB39, CB43, CB47 to CB50)**: deeds by name and level; monk unarmed strike and flurry rows (the brawler shares them); shifter Defensive Instinct; inquisitor, skald, mesmerist and occultist bonuses; gun training.
+- **Class skills and bonus spells (CB51, CB54, CB55)**: from choices, archetypes and prestige classes (`cs`, `sp`, `cskills` in the data).
+- **Spellcasting (CB52, CB53, CB58, CB60, CB61)**: diminished spellcasting, changed casting abilities, Hidden Mantis Order Assassin and Prophet of Hidden Prophet of Wealth spells, psychic casters are no longer arcane, up to three casting classes (`spells3`, `prepared3`, `extraKnown3`).
+- **Prestige classes (CB57, CB59)**: always-on bonuses, Dragon Disciple ability scores, aligned classes. **Tomes (CB66)** give skill ranks and count for feats.
+- **Companions (CB62, CB63, CB64)**: every attack line is read; secondary attacks by the animal's text, else by kind; attacks an advancement does not repeat are kept; Improved Natural Armor, Weapon Focus, Improved Natural Attack and Multiattack; deflection and dodge in CMD. Rows have `kind`, `secondary`, `ranged` and `note`.
+- **Quick build (CB71, CB72)**: neutral characters of an evil or good deity channel its energy; mounts must be a size larger than the rider, and the Companion tab says when one is too small.
+- **Not modelled**: the Zen Archer's bow flurry, the Hidden Name 90 Spirit Channeler's choice of ability, Dexterity to damage of the Trench Fighter, Techslinger and Bolt Ace, prestige bonuses that need a choice or a condition, bonus spells of the Bonded and Wyrm Witch.
+- **data.json rebuilt. Save `rev` is 26**: fills blank effects of gear and alternate traits, repairs mithral and darkwood penalties, and moves spells between prepared and known for archetypes that change it.
+
+## v0.25 (class numbers, option lists and what Quick build picks)
+CB20 and CB22 to CB38 of the table project's issues list. Tests: `tests/table-issues.js` (numbers), new `tests/class-picks.js` (choices).
+- **Bombs (CB20)**: alchemist and Master Chymist levels add up; a Bomb row on the Attacks table (`alchemistBombs`).
+- **Damage reduction (CB22) and investigator trapfinding (CB23)**: `CLASS_EFFECTS` in `32-class-bonuses.js`; also the barbarian's and bloodrager's own damage reduction.
+- **Spells known (CB24, CB25)**: `known_table` in build_data.py. The bloodrager's table starts at spell level 1. The occultist casts from spells known (one per implement school and level, knacks included); older saves are moved from prepared to known by a migration.
+- **Companion hooves (CB26)**: "2 hooves* (1d6)" is read; secondary attacks take -5 (-2 with Multiattack) and half Strength.
+- **Pet feats and evolutions (CB27)**: new saved field `petFeats` ({ class: [names] }) with a card on the Class tab; Quick build spends the evolution pool.
+- **Levels of options (CB28)**: `min` is read from the sentence that asks for a level (`asks_level`), not the first level a text mentions; lists the rules split by level (major and grand hexes, advanced talents, greater exploits, mercies) are in `LATE`. Vigilante social talents are marked `social`.
+- **Not in the builder (CB29)**: Quick build adds no gear, so the bard's shield and bow came from the table's own gear.
+- **Lists from another choice (CB30, CB32)**: `66-choice-lists.js`. **Kineticist (CB33)**: `34-kineticist.js`. **Headings (CB36)** are left out of the option lists.
+- **Quick picks (CB28, CB30 to CB35)**: `92-quick-picks.js`, used by Quick build and by "Fill the open choices for me" on the Class tab: plan, then stars, then a short list of usual picks. Favored enemies, Handle Animal for classes with an animal, and an alignment the class allows. An evil cleric channels negative energy.
+- **Worn or in the pack (CB37)**: `36-gear-kinds.js`; the Gear tab has a section for each, saves carry `worn` per gear row (written on export, ignored when read), Foundry gets `equipped` from it. Spellbooks and armor no longer stand under Weapons.
+- **Metal armor (CB38)**: shifters get the druid's warning. The builder's own shifter and druid kits have none.
+- Phone: class choices show one pick per block with its text underneath. "How to decide" headings are in plain words.
+- **data.json rebuilt**: `options`, `class_opts`, the bloodrager's and the occultist's `known`. **Save `rev` is 25.**
+
+## v0.24 (three more problems the table simulations found)
+CB17 to CB19 of the table project's issues list. Test: `tests/table-issues.js`.
+- **Caster level (CB17)**: `cl_off` (class level - 3) is read from the class text in build_data.py, not guessed from when spells start. Paladin, antipaladin and ranger have the line; the bloodrager and the medium don't, so theirs is the full class level. A class has no caster level before its first spells. **data.json rebuilt**; only those two `cl_off` changed.
+- **Swashbuckler Weapon Training (CB18)**: table `WEAPON_BONUS` in the new `33-class-attacks.js`: +1 attack and damage from 5th, one more every 4 levels, and Improved Critical, with light and one-handed piercing melee weapons. Also Slashing Grace weapons, the dervish's scimitar and the hidden name 94's falcata; the Inspired Blade, Flying Blade and Mysterious Avenger versions; the Hidden Name 153 Corsair's monk weapons.
+- **Shifter claws (CB19)**: rows on the Attacks table (`shifterClaws`): two claws with size, damage and critical by level, and shifter's fury from 6th. Counts Weapon Finesse, Weapon Focus, Improved Critical and Improved Natural Attack (claw) and an amulet of mighty fists. Slams for the Leafshifter and Rageshaper; none for archetypes that replace the claws. Wild shape forms are not calculated.
+- Improved Critical now also works on class attack rows (brawler unarmed strike).
+- **Save `rev` is 24**, no step needed. Save format unchanged.
+
+## v0.23 (more problems the table simulations found)
+CB11 to CB16 of the table project's issues list. Test: `tests/table-issues.js`.
+- **Charisma on saves (CB11)**: `CLASS_SAVES` in `32-class-bonuses.js` (was `32-class-ac.js`): Divine Grace, Unholy Resilience and the mesmerist's Towering Ego (Will only), from class level 2, unless an archetype replaces them.
+- **Maneuver Training (CB12)**: `maneuverTraining(bs)`: monk level instead of its base attack bonus for CMB from monk level 3. Not the unchained monk, and not archetypes that replace it.
+- **Shield check penalty (CB13)**: was already right in v0.22 (armor and shield add up); now has a test.
+- **Double Slice (CB14)**: full Strength bonus on off-hand damage.
+- **Weapon proficiency (CB15)**: new module `13-proficiency.js`. Single weapons are read from the rules text of classes, archetypes and racial traits (`profFromText`, cached), and weapon proficiency feats count. Before, the investigator, monk, samurai and spiritualist lists were empty, and firearms, monk weapons, the brawler's close weapons, weapon familiarity and proficiency feats were ignored, so those attacks showed "not proficient (-4)". When it can't be told (a deity's favored weapon, custom-race training) there is no penalty and no warning. Weapons an archetype takes away are not handled. Replaces `PROFS` / `profOk` in `00-core.js`; `prof.list` from build_data.py is no longer read.
+- **Prestige classes that name the class they advance (CB16)**: Winter Witch, Technomancer, Master Chymist and Inheritor's Crusader added no spellcasting, because their tables say "+1 level of witch class", "of alchemist" and so on. `adv_entry` in build_data.py reads those too; a named class is stored as `class:witch` or `class:cleric|paladin` in `adv`, and only that class advances. **data.json must be rebuilt** (not spliced) for this version; nothing else in it changed.
+- **Which casting class a prestige level goes to** (`addPrestige`, `advTargets` in 12-classes.js): the first one it fits. Before, only the character's first casting class could gain, so Cleric 3 / Wizard 3 / an arcane prestige class gained nothing. Mystic Theurge ("both") now advances its arcane and its divine class.
+- **Tests**: `run.js --part=i/n` splits the long run, so four copies side by side take under 3 minutes.
+- **Scaled Fist**: Charisma, not Wisdom, to AC and CMD.
+- **Save `rev` is 23** though no save needs a step, so other tools can tell which rules the numbers include. Save format unchanged (`pf1-builder/1`).
+
+## v0.22 (problems the table simulations found)
+Ten problems logged by the table project's simulations (CB1 to CB10 in its issues list), all present in v0.21. Test: `tests/table-issues.js`.
+- **Armor slows speed (CB1), fast movement speeds it up (CB2)**: `31-speed.js`, called by calc(). `landSpeed(R, E)` adds the speed effects and then applies the medium/heavy armor slowdown (`armorSpeed`: 30 to 20, 20 to 15), unless the race is never slowed (dwarf), or a class feature lifts it (`FULL_SPEED`: armor training and the archetypes that change it). `FAST_MOVE` holds each class's fast movement with the armor it works in, and what archetypes do to it. `armorWorn()` (12-classes.js) now reads the armor behind magic and special-material names ("+2 spiked full plate", mithral, Celestial Armor). A carried load does not slow the character; the sheet doesn't track it.
+- **Class features carry their rules text (CB3)**: `84-feature-text.js`, `featureText(cls, name)` finds a class-table feature's text in the class's rules. Roll20 exports use it. `sheetFeatures` no longer splits a feature at a comma inside brackets.
+- **Weapon feats without a weapon (CB4)**: "Weapon Focus" with no weapon named counts for the main weapon (first attack row), and the Feats tab, the steps and Rulings ask which one, with a button per weapon the character has (`weaponFeatBox`, `featWeapon`).
+- **Phones and narrow windows (CB5)**: under 1200 px the header wraps and scrolls away, the tabs are one sideways strip (`keepTabInView`), and Sheet sits in the bottom right corner; under 600 px wide tables slide on their own. No tab is wider than the window from 360 px up.
+- **Class order of build paths (CB6)**: `pathClassOrder` reads shortened class names ("Crusader 1") and class names later in a line, and fills the levels between from the class levels given. No path starts with a prestige class; about 50 multiclass and prestige paths now follow their written order. Build paths clean: 522 of 656 (was 518).
+- **The same feat twice (CB7)**: counts once unless its text says the effects stack, and is flagged on Feats and Rulings (`countedFeats`, `repeatedFeats`).
+- **Class features that raise AC (CB8)**: `32-class-ac.js` (`32-class-bonuses.js` since v0.23), table `CLASS_AC`: monk Wisdom and level bonus to AC and CMD (also Sacred Fist, Elemental Ascetic, Warlord, Jungle Lord, Sword-Devil), gunslinger and swashbuckler nimble, canny defense (Duelist, Kensai, Hidden Name 103 Dancer), Hidden Perfection God Paladin, Water Dancer, Stalwart Defender, Student of Perfection. Only the brawler's had been counted. Lost in armor or with a shield as each feature says; the same ability bonus counts once.
+- **Shield Focus and Greater Shield Focus (CB9)**: +1 each to the shield in use, nothing without one. Shields written with the word "shield" ("+1 heavy steel shield") now get their AC; before, only the table's own names ("Heavy steel") did. A shield's check penalty and spell failure add to the armor's.
+- **Not armor (CB10)**: "Holy symbol, wooden" was read as wooden armor (+3 AC, check penalty, spell failure). `armorEffect` now looks names up in `ARMOR_RECS` and leaves other known items and words after a comma alone.
+- **Older saves**: `REV` 22 clears the armor numbers saved on wooden holy symbols and fills in shields saved without AC.
+- **Foundry**: speed is reconciled like the other totals, and full speed in armor uses MF1's own flags.
+- **Gear kits** (`67-kits.js`, data in `67-kits-data.js`): a card on the Gear tab with ready-made lists. *For your class*: 3 to 5 themes for each of the 44 classes, each at levels 1, 4, 8 and 12, with stars against the other themes of that class and a line on what it is for; the build path being followed comes first. *Travel and supplies*: 14 kits, a month of travel among them, with what you carry and what is packed on the animal. *Standard magic items* at levels 4, 8, 12 and 16. Prices, weights and effects are looked up, not stored. Class kits fit the class's average starting gold or the wealth-by-level table (`WBL`).
+- A kit's items are ordinary gear rows with `kit` (which kit), `on: 'mount'` (packed on an animal) and the item maker's `made`; its weapons add attack rows with `kit`. A class kit replaces the class kit before it; items already owned are skipped and a better grade is kept. Plain mode shows only the supply lists, without stars or advice.
+- **Sizes and quantities** (`00-core.js`): `findItem` also finds one size or grade of an item with several prices ("Tent (small)", `variantItem`); `gearWeight(row)` multiplies by "×N" in the name and is used by all three exports. Test: `tests/kits.js`.
+- No save format change (`pf1-builder/1`): the new row fields are optional.
+
 ## v0.21 (where each exported thing came from)
 - **Source labels on every export** (`83-sources.js`): Roll20 (Community sheet and Roll20 official sheet) and Forge / Foundry put a first line `Source: ...` in the description of each feat, class feature, class choice, archetype, racial trait, trait, spell, piece of gear, homebrew pick and mythic pick. Asked for so a GM who doesn't trust the tool can check each line against the books. Wording, one function per kind: `featSource` ("Level 7 · Cavalier level 6: bonus feat", "Level 1 · General feat (every odd level)", "Level 1 · Racial trait: Bonus Feat (Human)", "Level 5 · Bought with gold (Gambit HOUSE RULE: buying feats)", "HOMEBREW pack: ...", "Elephant in the Room (THIRD-PARTY rule): free feat ..."), `classFeatureSource`, `choiceSource`, `archetypeSource`, `raceTraitSource`, `traitSource`, `spellSource` (class, spell level, caster level, domain or bloodline spell), `gearSource` (bought / crafted / found, gp paid), `homebrewSource`, `mythicSource`. Gestalt: a class only on the second side adds "(gestalt, second class)".
 - Feat slots carry `cls` (set in featSlots for class hooks) and archetype slots `arch`, `cls`, `clsLvl`, so the label can name the class and class level. `slot.why` (shown in the builder) is unchanged.

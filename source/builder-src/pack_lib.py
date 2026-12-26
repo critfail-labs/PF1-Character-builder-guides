@@ -63,6 +63,28 @@ def app_code(src_dir: str) -> str:
 def script(id_, type_, body):
     return f'<script id="{id_}" type="{type_}">{body}</script>'
 
+GUIDE_CHUNK = 256 * 1024  # raw bytes of build guides per block
+
+def build_guides(src_dir: str) -> str:
+    """build-guides.json (made by build-guides/compile.py; may be missing) as blocks <script id="pack-bgN"> of about
+    GUIDE_CHUNK bytes, before them their index: { size: [bytes of each block], at: { key: [block, place] } }. The page
+    unpacks a block when one of its guides is opened (53-build-guides.js)."""
+    import json, os, unnamed
+    path = os.path.join(src_dir, 'build-guides.json')
+    if not os.path.exists(path): return ''
+    raw = open(path, encoding='utf-8').read(); named = unnamed.left(raw)
+    if named: raise SystemExit('Names of gods are left in build-guides.json: ' + ', '.join(named))
+    blocks, cur, size, at = [], [], 0, {}
+    for g in json.loads(raw):
+        r = json.dumps(g, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+        if cur and size + len(r) > GUIDE_CHUNK: blocks.append(cur); cur, size = [], 0
+        if g['key'] in at: raise SystemExit('Two build guides for ' + g['key'])
+        at[g['key']] = [len(blocks), len(cur)]; cur.append(r); size += len(r)
+    if cur: blocks.append(cur)
+    blocks = [b'[' + b','.join(b) + b']' for b in blocks]
+    index = json.dumps({'size': [len(b) for b in blocks], 'at': at}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    return '\n'.join([script('buildguides', 'application/json', index)] + [script(f'pack-bg{i}', PACK_TYPE, b7(deflate_raw(b))) for i, b in enumerate(blocks)])
+
 def fill(template: str, values: dict) -> str:
     """Put each value in place of its placeholder (/*__NAME__*/ or <!--__NAME__-->), in one pass over the template, so
     text that is put in is never searched again."""

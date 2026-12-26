@@ -19,7 +19,7 @@ def _clean(s, guide=None):
         obj = (getattr(guide, '_names', None) or {}).get(target.lower())
         if target.startswith('ch:') and obj is not None: return f'chapter {obj.num}' if obj.num else obj.title
         if target.startswith('bp:') and obj is not None: return f'Build Path {obj.num}'
-        return target.split(':', 1)[-1]
+        return target.split(':', 1)[1] if re.match(r'[a-z-]+:', target) else target   # [[kind:Name]] shows Name, as in the PDF
     s = re.sub(r'\{\{rating:(\d)\}\}', lambda m: f'{m.group(1)} · {RATING_LABELS[int(m.group(1))]}', s or '')
     s = re.sub(r'\{\{label:(\w+)\}\}', lambda m: LABEL_WORDS.get(m.group(1), m.group(1)), s)
     s = re.sub(r'\[\[([^\]|]+?)(?:\|([^\]]+))?\]\]', link, s)

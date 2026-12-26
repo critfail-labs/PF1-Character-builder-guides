@@ -72,7 +72,7 @@ def resolve(guide, ref, lookup_extra=None):
             txt = ('replaces ' + ', '.join(rp)) if rp else ''
             if md: txt += ('; ' if txt else '') + 'changes ' + ', '.join(md)
             if txt: e.opts['replaces'] = txt
-        if 'third-party' in h['tags'] and not e.eitr:
+        if 'third-party' in h['tags'] and not e.eitr and not guide.third_party:
             P.warn(f'{e.key} is tagged third-party in the reference data')
     # spell levels and the rest of each list
     if guide.spell_list:

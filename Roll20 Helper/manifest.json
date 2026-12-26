@@ -2,28 +2,72 @@
   "manifest_version": 3,
   "name": "MF1 Builder Roll20 Helper",
   "short_name": "MF1 Roll20 Helper",
-  "version": "0.2.0",
-  "description": "Critical Fail Labs. Send a MathFinder Character Builder character to a Roll20 sheet you pick, with a backup of the old sheet first.",
+  "version": "0.6.4",
+  "description": "Critical Fail Labs. Link an MF1 Character Builder character to a Roll20 sheet, live both ways, or send one over, with a backup of the old sheet first.",
   "author": "Critical Fail Labs",
-  "host_permissions": ["https://app.roll20.net/*"],
-  "background": { "service_worker": "bg.js" },
-  "action": { "default_title": "MF1 Roll20 Helper (on a Roll20 game: opens the helper panel)" },
+  "host_permissions": [
+    "https://app.roll20.net/*"
+  ],
+  "background": {
+    "service_worker": "bg.js"
+  },
+  "action": {
+    "default_title": "MF1 Roll20 Helper (on a Roll20 game: opens the helper panel)"
+  },
   "content_scripts": [
     {
-      "matches": ["https://app.roll20.net/editor/*", "https://app.roll20.net/editor"],
-      "js": ["helper.js"],
+      "matches": [
+        "https://app.roll20.net/editor/*",
+        "https://app.roll20.net/editor"
+      ],
+      "js": [
+        "helper.js",
+        "link.js"
+      ],
       "world": "MAIN",
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://app.roll20.net/editor/*", "https://app.roll20.net/editor"],
-      "js": ["bridge-roll20.js"],
+      "matches": [
+        "https://app.roll20.net/editor/*",
+        "https://app.roll20.net/editor"
+      ],
+      "js": [
+        "bridge-roll20.js"
+      ],
       "run_at": "document_idle"
     },
     {
-      "matches": ["file:///*Character*Builder*.html", "file:///*Character*Builder*.htm"],
-      "js": ["bridge-builder.js"],
+      "matches": [
+        "file:///*Character*Builder*.html",
+        "file:///*Character*Builder*.htm"
+      ],
+      "js": [
+        "bridge-builder.js"
+      ],
       "run_at": "document_end"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "sandbox": {
+    "pages": [
+      "builder.html"
+    ]
+  },
+  "content_security_policy": {
+    "sandbox": "sandbox allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads; script-src 'self' 'unsafe-inline' 'unsafe-eval'; child-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "builder.html"
+      ],
+      "matches": [
+        "https://app.roll20.net/*"
+      ]
     }
   ]
 }

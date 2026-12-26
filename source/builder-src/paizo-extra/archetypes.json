@@ -1,0 +1,153 @@
+{
+"archetypes": [
+{
+"n": "Construct Caller",
+"cls": "summoner (unchained)",
+"abil": [
+"Construct Eidolon (Ex)",
+"Planar Tinkering (Ex)"
+],
+"repl": [
+"summon monster i",
+"summon monster ii",
+"summon monster iii",
+"summon monster iv",
+"summon monster v",
+"summon monster vi",
+"summon monster vii",
+"summon monster viii",
+"summon monster ix"
+],
+"mod": [
+"eidolon"
+],
+"u": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Summoner%20(Unchained)%20Construct%20Caller",
+"book": "Construct Handbook",
+"exact": 1,
+"text": "Source Construct Handbook pg. 10\nConstruct callers use their mechanical and planar understandings to work planar energies as a tinkerer works parts. They use this understanding to hand-craft unique, constructed eidolons.\n\nConstruct Eidolon (Ex): A construct caller must select the inevitable subtype for her eidolon. A construct eidolon functions as an inevitable eidolon except as noted here. A construct eidolon can be of any alignment. It has no Constitution score and gains bonus hit points appropriate for a construct of its size. At 12th level, the construct eidolon gains DR 5/adamantine instead of DR 5/chaotic.\n\nThis alters eidolon.\n\nPlanar Tinkering (Ex): At 3rd level, a construct caller learns to better shape planar energy to improve her eidolon. The number of points in her eidolon’s evolution pool increases by 1. The number of points in the eidolon’s evolution pool increases by an additional 1 at 7th level and every 4 levels thereafter, for a total of 5 additional points at 19th level.\n\nThis replaces summon monster I."
+},
+{
+"n": "Devil Binder",
+"cls": "summoner (unchained)",
+"abil": [
+"Infernal Binding (Ex)",
+"Infernal Arcana (Sp)",
+"Infernal Affinity (Ex, Su, or Sp)",
+"Smite Chaos (Su)"
+],
+"repl": [
+"summon monster i",
+"summon monster ii",
+"summon monster iii",
+"summon monster iv",
+"summon monster v",
+"summon monster vi",
+"summon monster vii",
+"summon monster viii",
+"summon monster ix",
+"bond senses",
+"shield ally",
+"maker's call",
+"transposition",
+"greater shield ally",
+"merge forms",
+"twin eidolon"
+],
+"mod": [
+"alignment",
+"eidolon"
+],
+"u": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Summoner%20(Unchained)%20Devil%20Binder",
+"book": "Adventurer's Guide",
+"exact": 1,
+"text": "Source Adventurer's Guide pg. 94\nWhile many assume Hidden Order Knights are worshipers or agents of devilkind—or, at best, duped puppets of the infernal realm—most Hidden Order Knights see Hell and its native devils as a challenge to be conquered. If one can dominate these beings of pure (albeit cruel) law, then the power of that law is theirs by right. While the Test undertaken by those who seek to become full Hidden Order Knights is one method by which this power is earned, the devil binder takes this philosophy a step further, forcing a devil into service.\n\nUnlike those of most summoners, a devil binder’s eidolon does not willingly serve its master due to a similar philosophical bent. While some devil binders (especially those who do serve Hell) seek more amicable relationships with these infernal servants, others treat their eidolons as mere tools, remorselessly ordering the devils into battle. The nature of the summoner’s magical bond is irrevocably altered by their style of invocation. A devil binder borrows extraplanar quintessence from her eidolon, gaining strange abilities for herself and evolving her eidolon’s magical powers.\n\nAlignment: The infernal bargains and rituals a devil binder pursues leave an indelible stain upon her soul. A devil binder must be lawful evil or lawful neutral in alignment.\n\nInfernal Binding (Ex): A devil binder must select an eidolon of the devil subtype. The devil binder’s eidolon never increases its maximum number of attacks, and its base attack bonus is equal to half its Hit Dice. At 4th level and every 4 levels thereafter, the eidolon’s Charisma score increases by 2.\n\nThis alters the summoner’s eidolon.\n\nInfernal Arcana (Sp): At 1st level and every 2 levels thereafter, the devil binder’s eidolon gains the following spell-like abilities: protection from chaos (1st), scorching ray (3rd), suggestion (5th), charm monster (7th), dominate person (9th), planar binding (devils only) (11th), greater teleport (13th), power word stun (15th), meteor swarm (17th). Each of these spell-like abilities is usable once per day, and the eidolon’s caster level is equal to the devil binder’s summoner level. When the eidolon casts planar binding this way, the devil binder is considered to be the spell’s caster instead. At 19th level, the devil binder’s eidolon can use each of its infernal arcana spell-like abilities three times per day.\n\nThis replaces the summon monster I summoner class feature.\n\nInfernal Affinity (Ex, Su, or Sp): A devil binder wrenches Hell’s power from her eidolon. This grants the devil binder the bloodline powers of the infernal sorcerer bloodline (gained at the following levels): corrupting touch (4th), infernal resistances (8th), hellfire (12th), on dark wings (16th), and power of the Pit (20th). The devil binder treats her summoner level as her sorcerer level for the purpose of determining their effects.\n\nThis replaces bond senses, shield ally, transposition, greater shield ally, merge forms, and twin eidolon.\n\nSmite Chaos (Su): At 6th level, the summoner’s eidolon gains the ability to smite chaos as a Hidden Order Knight (see page 90) of its Hit Dice. This ability can be used once per day and an additional time for every 4 levels beyond 6th.\n\nThis ability replaces maker’s call and the eidolon’s devotion ability."
+},
+{
+"n": "Devil Impostor",
+"cls": "summoner (unchained)",
+"abil": [
+"Skills",
+"Bond Alignment (Su)",
+"Deceptive Eidolon",
+"Fiendish Summons (Sp)",
+"Devil’s Flesh (Ex)",
+"Devil’s Tongue (Ex)",
+"Fiendish Appearance (Su)"
+],
+"repl": [
+"bond senses",
+"shield ally",
+"greater shield ally",
+"transposition"
+],
+"mod": [
+"class skills",
+"eidolon",
+"summon monster"
+],
+"u": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Summoner%20(Unchained)%20Devil%20Impostor",
+"book": "Agents of Evil",
+"exact": 1,
+"text": "Source Agents of Evil pg. 17\nSome summoners can’t abide the cruelty of devils, or simply can’t outwit them, but must appear to do so to get by in Hidden Devil Empire, the Outer Planes, or similar areas of infernal influence. Rather than risk binding true devils, they reshape their eidolons into deceptive forms.\n\nSkills: A devil impostor adds Bluff and Intimidate to her list of class skills. This alters the unchained summoner’s class skills.\n\nBond Alignment (Su): At 2nd level, a devil impostor and her eidolon both radiate alignment auras of lawful evil for the purpose of divination spells that reveal auras (such as detect evil), as long as they remain within 1,000 feet of one another. This does not affect other abilities that depend on alignment (such as smite evil). The devil impostor can suppress this effect for 1 minute as a standard action. This ability replaces bond senses.\n\nDeceptive Eidolon: A devil impostor’s eidolon always resembles a specific type of devil of the same size (caster’s choice), and radiates the aura of a lawful evil outsider under magical effects such as detect evil, regardless of its actual alignment. The eidolon still uses its actual alignment when resolving all other alignment-dependent abilities, effects, and spells. The eidolon can have any subtype, though its appearance always remains that of a devil, and it can select only evolutions available to its true subtype. This modifies the normal eidolon rules.\n\nFiendish Summons (Sp): A devil impostor must apply the fiendish template to any creatures summoned via her summon monster spell-like ability regardless of her alignment. This alters the unchained summoner’s summon monster ability.\n\nDevil’s Flesh (Ex): At 4th level, a devil impostor’s eidolon adopts several fiendish traits. The devil impostor’s eidolon gains the skilled (Bluff ) and resistance (fire) evolutions (or immunity [fire] if it already has resistance to fire). The eidolon can select additional evolutions available to the devil subtype. This ability replaces shield ally.\n\nDevil’s Tongue (Ex): At 12th level, the devil impostor’s eidolon can apply its master’s skill ranks and proficiency bonuses when attempting Bluff, Diplomacy, and Intimidate skill checks. This ability replaces greater shield ally.\n\nFiendish Appearance (Su): At 8th level, a devil impostor can use her maker’s call ability to immediately dismiss her eidolon and take on its appearance. This functions as a modified alter self spell, transforming the devil impostor into a replica of her eidolon. She gains a single natural attack possessed by her eidolon, and if her eidolon is smaller than Small or larger than Medium, she assumes the form of a Small- or Medium-sized version of her eidolon, respectively. The transformation lasts for 10 minutes × her unchained summoner level or until the eidolon is resummoned. This ability replaces transposition."
+},
+{
+"n": "Fey Caller",
+"cls": "summoner (unchained)",
+"abil": [
+"Class Skills",
+"Nature’s Call",
+"Fey Eidolon"
+],
+"repl": [],
+"mod": [
+"class skills",
+"eidolon",
+"summon monster"
+],
+"u": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Summoner%20(Unchained)%20Fey%20Caller",
+"book": "Ultimate Intrigue",
+"exact": 1,
+"text": "Source Ultimate Intrigue pg. 71\nThe strange creatures known as fey hail from a variety of places, including the natural world and their own domains on other planes. Fey callers are summoners whose voices reach out into those strange faerie realms and call forth the fey who dwell there. The touch of the fey makes the fey caller different from those summoners who call other outsiders to their sides as eidolons.\n\nClass Skills: A fey caller adds Bluff, Diplomacy, Disguise, Knowledge (nature), Knowledge (planes), and Survival to his list of class skills, instead of all Knowledge skills.\n\nThis alters the unchained summoner’s class skills.\n\nNature’s Call: Instead of summoning creatures from the summon monster list, the fey caller’s summoning spell-like ability summons creatures from the list for the summon nature’s ally spell of the same level. It still follows the other rules and restrictions for the summoner’s summon monster spell-like ability.\n\nThis ability alters the summoner’s summon monster spell-like ability.\n\nFey Eidolon: A fey caller's eidolon is still an outsider, and its base statistics don't change, but it also counts as a fey. A fey caller's eidolon has the below subtype instead of one of the subtypes from MathFinder Unchained."
+},
+{
+"n": "Soulbound Summoner",
+"cls": "summoner (unchained)",
+"abil": [
+"Pactbond Curse (Ex)",
+"Soulbound Life Link (Su)",
+"Weakened Summoning",
+"Soulbound Evolution"
+],
+"repl": [
+"summon monster i",
+"summon monster ii",
+"summon monster iii",
+"summon monster iv",
+"summon monster v",
+"summon monster vi",
+"summon monster vii",
+"summon monster viii",
+"summon monster ix",
+"gate"
+],
+"mod": [
+"eidolon",
+"life link"
+],
+"u": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Summoner%20(Unchained)%20Soulbound%20Summoner",
+"book": "MathFinder #144: Midwives to Death",
+"exact": 1,
+"text": "Source MathFinder #144: Midwives to Death pg. 83\nNot everyone who becomes a summoner is an intentional dabbler in the arcane arts. Soulbound summoners, as a rule, never set out to bind their soul to a dangerous and enigmatic power. Rather, they have found themselves unintentional masters of eidolons through incredible circumstances. Most common are those who forged their pacts with an outsider out of a mutual desire for self-preservation. Other soulbound summoners never contacted a true outsider at all, instead manifesting an eidolon from their minds in response to mental or magical trauma. The events that create such a summoner result in the eidolon fusing entirely to the summoner’s psyche. These accidental summoners lack the practiced skill at reaching across planes that most summoners have, but their intense bond with their eidolon grants both summoner and outsider unusual power.\n\nPactbond Curse (Ex): A soulbound summoner’s metaphysical connection with his eidolon has profound effects on both of them. The eidolon’s alignment always matches that of the soulbound summoner, regardless of its subtype. In addition, at 1st level, the summoner must choose an oracle curse, using his summoner level as his oracle level for determining the curse’s effects. Once this choice is made, it cannot be changed. A summoner that gains spells for his list of spells known as a result of his curse must be able to cast spells of the appropriate level in order to cast the learned spell.\n\nThe glowing rune that the soulbound summoner shares with his eidolon always appears on a place symbolic of his pactbond curse. For example, a summoner who chooses the clouded vision curse might have his summoner’s rune manifest on one of his eyes, while a summoner who chooses the tongues curse might have his summoner’s rune appear on his lips. A soulbound summoner’s eidolon is summoned from his own psyche rather than a different plane, so spells such as banishment and dismissal do not work when cast on the eidolon.\n\nThis alters the eidolon class feature.\n\nSoulbound Life Link (Su): The essence of a soulbound summoner’s eidolon resides within the summoner’s mind and soul instead of a home plane, and he can use this connection to restore his eidolon with his own vitality. The summoner can use his life link ability to sacrifice any number of his hit points without using an action. Each hit point sacrificed in this way heals the eidolon for 1 point of damage. The soulbound summoner can use this ability even after the eidolon has been killed and sent back to its summoner’s mind; if the eidolon is healed enough that its hit point total is above 0, it can be summoned again as normal.\n\nThis alters life link.\n\nWeakened Summoning: A soulbound summoner’s eidolon is usually the result of unintended magic, trauma, or a singular pact, instead of rigorous arcane study. Soulbound summoners do not gain the ability to cast the summon monster or gate spells as a spell-like ability.\n\nSoulbound Evolution: A soulbound summoner’s eidolon gains power from its unusually strong bond with its summoner. At 3rd level, and again at 5th, 7th, and 9th level, the eidolon adds 1 point to its evolution pool. At 11th level, and again at 15th, 17th, and 19th level, the eidolon adds 2 points to its evolution pool. At 7th level, the eidolon can select evolutions even if it does not meet the subtype requirements for that evolution.\n\nAt 13th level, the eidolon can draw from its summoner’s power to cast spells. The spell must be a spell that the summoner knows, and the summoner must expend two spell slots of the same spell level or higher to allow the eidolon to cast the spell. Expending spell slots in this way does not take an action. The eidolon uses the summoner’s caster level, feats, and casting statistics for all spellcasting purposes. The eidolon must be able to meet all other requirements for casting the spell, such as being able to speak for spells requiring verbal components and providing any material components or focuses for spells that require them. The eidolon must be able to move its body to cast spells with somatic components, but it does not need to have the limbs (arms) evolution."
+}
+],
+"options": [
+{
+"n": "Fey",
+"grp": "eidolon-unchained-subtypes",
+"u": "https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Summoner%20(Unchained)%20Fey%20Caller",
+"book": "Ultimate Intrigue",
+"holds": true,
+"text": "Source Ultimate Intrigue pg. 71\nFey eidolons are whimsical and mysterious creatures, prone to flights of fancy, odd compulsions, and alien humor. While some creatures from the faerie realms have truly unusual shapes, the ones close enough to the human mind to serve as eidolons tend to look like idealized humanoids with unusual features that set them apart, such as pointed ears or gossamer wings. Fey eidolons usually choose to bond with mortals for their own mysterious reasons that vary as much as their disparate temperaments; occasionally, their need may be immediate, such as when a dryad whose tree is dying decides to bond with a summoner instead and become something new. On the other hand, a redcap just looking for bloodshed might connect with an equally sadistic summoner. Whatever their reasons, they tend to have strong bonds of loyalty to their summoners entangled with equally strong emotional attachments, even evil fey eidolons.\n\nAlignment: Any. Fey eidolons don't have alignment subtypes.\n\nBase Form: Biped (limbs [arms], limbs [legs]).\n\nBase Evolutions: Starting at 1st level, fey eidolons gain Acrobatics, Diplomacy, Disguise, Escape Artist, Knowledge (nature), Perform, Sleight of Hand, and Use Magic Device as class skills instead of those gained by most eidolons. They also gain the low-light vision evolution, the skilled evolution (selecting one class skill), and the ability to use either dancing lights, detect magic, ghost sound, or prestidigitation at will as a spell-like ability. Once the summoner selects this and any other spell-like abilities for his fey eidolon, the selection cannot be changed.\n\nAt 4th level, fey eidolons gain woodland stride (as the druid ability).\n\nAt 8th level, fey eidolons gain the ability to use either charm person, entangle, grease, silent image, obscuring mist, or vanish as a spell-like ability three times per day, and they can select an additional spell-like ability from the 1st-level list.\n\nAt 12th level, fey eidolons gain DR 5/ cold iron. They also grow gossamer wings, gaining the flight evolution.\n\nAt 16th level, fey eidolons gain the ability to use either blindness/deafness, detect thoughts, glitterdust, hideous laughter, invisibility (self only), minor image, mirror image, or tongues as a spell-like ability three times per day. They also can select an additional spell-like ability from the 1stlevel list or the 8th-level list.\n\nAt 20th level, fey eidolons increase their DR to DR 10/cold iron. They gain the ability to use either mass suggestion, mislead, programmed image, or veil as a spell-like ability once per day. They also can select an additional spell-like ability from the 1st-level list, the 8th-level list, or the 16th-level list."
+}
+]
+}

@@ -1,5 +1,5 @@
 /* ---------- Homebrew tab ----------
-   Pick homebrew from the loaded packs (56-homebrew-packs.js): soul kind, boons, items, feats, traits and anything a
+   Pick homebrew from the loaded packs (56-homebrew-packs.js): boons, items, feats, traits and anything a
    pack adds. Each pick goes where its type says (HB_DEST). "Playing as" (kept in this browser) decides which
    character-specific homebrew is shown. Search and the type buttons filter without re-rendering. */
 const HBV = { q: '', type: '' };
@@ -43,9 +43,11 @@ function hbEntryRow(e, R, showPack) {
 }
 VIEWS.homebrew = (R) => {
   hbSync();
-  const vis = hbVisible(), locked = HBP.entries.filter(e => hbForMe(e) && !hbAvailE(e)), others = HBP.entries.filter(e => !hbForMe(e));
+  const vis = hbVisible().filter(e => e.type !== 'soul-kind'), soul = soulKinds(), // soul kinds have a tab of their own (74-soul-view.js)
+    locked = HBP.entries.filter(e => hbForMe(e) && !hbAvailE(e)), others = HBP.entries.filter(e => !hbForMe(e));
   let h = `<div class="card"><h2>Homebrew <span class="pill p-house">HOMEBREW</span></h2>
-    <div class="row">${hbPlayingAs()}</div>${hbFolderLine()}</div>`;
+    <div class="row">${hbPlayingAs()}</div>${hbFolderLine()}${soul.length ? `<p class="small">The ${soul.length} soul kinds are on the <a href="#" data-tab="soulkind">SoulKind tab</a>.</p>` : ''}</div>`;
+  h += powersCard(); // 74-custom-powers-view.js
   const issues = hbPickIssues();
   if (issues.length) h += `<div class="card">${issues.map(i => `<div class="issue bad">${esc(i)}</div>`).join('')}</div>`;
   if (locked.length) { const sw = [...new Set(locked.map(hbNeeds))];
@@ -104,11 +106,11 @@ document.addEventListener('click', async e => {
 });
 
 // Clear this tab (71-tab-clear.js): every homebrew pick, homebrew traits too
-TAB_CLEAR.homebrew = { what: 'homebrew picks (soul kind, boons, items, homebrew feats and traits); the packs and the folder stay', keys: ['homebrew'],
-  after: c => { c.traits = c.traits.filter(t => !(TRAIT.get(lc(t.n)) || {}).hb); } };
-// Step list: a pick-one type (soul kind) to choose, and pick problems
+TAB_CLEAR.homebrew = { what: 'homebrew picks (boons, items, homebrew feats and traits); the soul kind, the packs and the folder stay', keys: [],
+  after: c => { for (const k of Object.keys(c.homebrew || {})) if ((HBP.byId.get(k) || {}).type !== 'soul-kind') delete c.homebrew[k]; c.traits = c.traits.filter(t => !(TRAIT.get(lc(t.n)) || {}).hb); } };
+// Step list: a pick-one type to choose, and pick problems (the soul kind's step is on its own tab)
 STEP_TODO.homebrew = () => {
-  const vis = hbVisible(), out = [];
+  const vis = hbVisible().filter(e => e.type !== 'soul-kind'), out = [];
   for (const k of new Set(vis.map(e => e.type))) { const t = hbType(k); if (t.one) out.push({ t: `Pick a ${t.n.toLowerCase()}`, done: vis.some(e => e.type === k && hbIsOn(e)) }); }
   if (hbPickIssues().length) out.push({ t: 'Homebrew picks within the limits', done: false });
   return out;

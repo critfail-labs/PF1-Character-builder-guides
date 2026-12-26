@@ -61,6 +61,7 @@ function hbParse(text, file, from) {
   const problems = [];
   j.entries.forEach((e, i) => {
     if (!e || typeof e !== 'object' || !e.n) { problems.push({ file, msg: `Entry ${i + 1} has no name ("n"), so it was left out.` }); return; }
+    if (/^(__proto__|constructor|prototype)$/.test(e.id)) { problems.push({ file, msg: `Entry ${i + 1} has an id that can't be used, so it was left out.` }); return; }
     const x = Object.assign({}, e, { id: String(e.id || hbSlug(e.n)), type: String(e.type || 'ability'), pack });
     if (x.type === 'item' && !(x.features && x.text)) { problems.push({ file, msg: `${x.n}: an item needs "text" and "features" (see the item format), so it was left out.` }); return; }
     if (!HB_TYPES[x.type] && !(j.types || {})[x.type]) problems.push({ file, msg: `${x.n}: type "${x.type}" is not one the builder knows; it is shown with Other abilities.`, warn: true });
@@ -141,11 +142,11 @@ function hbFeatSlots(L) {
 const hbReadouts = e => { const V = hbEVars(); return (e.readouts || []).filter(r => hbSafe(() => hbWhen(r.when, V), false)).map(r => [r.n, hbSafe(() => hbFill(r.v, V), r.v)]); };
 /** Picked entries for the sheet and Roll20: [{ e, type, line }] (not items, feats or traits: those have their own places). */
 function hbAbilityRows() {
-  return hbPicked().filter(e => hbType(e.type).dest === 'abilities').map(e => {
+  return [...hbPicked().filter(e => hbType(e.type).dest === 'abilities').map(e => {
     const ans = ((C.homebrew || {})[e.id] || {}).ask;
     const line = [e.summary || briefText(e.text || '', 140), ...hbReadouts(e).map(([n, v]) => `${n} ${v}`), e.ask && ans ? `${e.ask} ${ans}` : ''].filter(Boolean).join(' ');
     return { e, type: hbType(e.type).one ? hbType(e.type).n : hbType(e.type).n.replace(/s$/, ''), line };
-  });
+  }), ...powerRows()]; // and the character's extra powers (57-custom-powers.js)
 }
 
 /* ---- picking ---- */

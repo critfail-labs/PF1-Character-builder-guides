@@ -15,20 +15,32 @@ const hbAvail = it => !it.requires || !!C[it.requires];
 const hbOn = () => HB.filter(it => hbAvail(it) && (C.homebrew || {})[it.id] && C.homebrew[it.id].on);
 const hbName = it => it.n.split(':')[0];
 
-/* Formulas: numbers, + - * / %, comparisons, && || ! ?:, "strings", floor/ceil/min/max and the item's variables.
-   Anything else is refused, so homebrew.json can't run arbitrary code. Compiled once per formula. */
-const HB_FN = { floor: Math.floor, ceil: Math.ceil, min: Math.min, max: Math.max };
+/* Formulas: numbers, + - * / %, comparisons, && || ! ?:, "strings", floor/ceil/min/max and the item's variables (an unknown one
+   is 0). They are read and worked out here, never run as code, because packs and powers files come from other people.
+   Read once per formula: hbRead() turns the text into a function of the variables. */
+const HB_FN = new Map([['floor', Math.floor], ['ceil', Math.ceil], ['min', Math.min], ['max', Math.max]]);
 const HB_CACHE = new Map();
-function hbExpr(src, vars) {
-  let f = HB_CACHE.get(src);
-  if (!f) {
-    const strs = []; const body = String(src).replace(/"[^"]*"/g, s => (strs.push(s), `\u0001${strs.length - 1}\u0001`));
-    if (!/^[\w\s+\-*/%().,<>=!&|?:\u0001]*$/.test(body)) throw new Error('homebrew formula refused: ' + src);
-    const js = body.replace(/([A-Za-z_]\w*)(\s*\()?/g, (_, id, call) => call && HB_FN[id] ? `F.${id}(` : `(V.${id} ?? 0)` + (call || '')).replace(/\u0001(\d+)\u0001/g, (_, i) => strs[+i]);
-    f = new Function('V', 'F', `return (${js});`); HB_CACHE.set(src, f);
-  }
-  return f(vars, HB_FN);
+const HB_OPS = [{ '||': (a, b) => V => a(V) || b(V) }, { '&&': (a, b) => V => a(V) && b(V) }, // weakest first
+  { '===': (a, b) => V => a(V) === b(V), '!==': (a, b) => V => a(V) !== b(V), '==': (a, b) => V => a(V) == b(V), '!=': (a, b) => V => a(V) != b(V) },
+  { '<=': (a, b) => V => a(V) <= b(V), '>=': (a, b) => V => a(V) >= b(V), '<': (a, b) => V => a(V) < b(V), '>': (a, b) => V => a(V) > b(V) },
+  { '+': (a, b) => V => a(V) + b(V), '-': (a, b) => V => a(V) - b(V) }, { '*': (a, b) => V => a(V) * b(V), '/': (a, b) => V => a(V) / b(V), '%': (a, b) => V => a(V) % b(V) }];
+function hbRead(src) {
+  const T = [], text = String(src), re = /\s*(?:(\d+(?:\.\d+)?|\.\d+)|([A-Za-z_]\w*)|"([^"]*)"|(===|!==|==|!=|<=|>=|&&|\|\||[-+*\/%<>!?:(),]))/y; let at = 0;
+  const refuse = () => { throw new Error('homebrew formula refused: ' + src); };
+  while (text.slice(at).trim()) { re.lastIndex = at; const m = re.exec(text); if (!m) refuse(); at = re.lastIndex; T.push(m[1] != null ? { v: +m[1] } : m[2] ? { id: m[2] } : m[3] != null ? { v: m[3] } : { op: m[4] }); }
+  if (T.length > 500) refuse();
+  let i = 0; const is = op => T[i] && T[i].op === op, eat = op => is(op) ? (i++, true) : false, need = op => { if (!eat(op)) refuse(); };
+  const choice = () => { const q = level(0); if (!eat('?')) return q; const a = choice(); need(':'); const b = choice(); return V => q(V) ? a(V) : b(V); };
+  const level = n => { if (n === HB_OPS.length) return unary(); let a = level(n + 1); while (T[i] && T[i].op && Object.hasOwn(HB_OPS[n], T[i].op)) { const f = HB_OPS[n][T[i++].op]; a = f(a, level(n + 1)); } return a; };
+  const unary = () => { if (eat('-')) { const a = unary(); return V => -a(V); } if (eat('+')) { const a = unary(); return V => +a(V); } if (eat('!')) { const a = unary(); return V => !a(V); } return value(); };
+  const value = () => {
+    if (eat('(')) { const a = choice(); need(')'); return a; } const t = T[i++]; if (!t || t.op) refuse();
+    if (!t.id) return () => t.v; if (!eat('(')) return V => Object.hasOwn(V, t.id) ? V[t.id] ?? 0 : 0;
+    const f = HB_FN.get(t.id), args = []; if (!f) refuse(); if (!eat(')')) { do args.push(choice()); while (eat(',')); need(')'); } return V => f(...args.map(a => a(V)));
+  };
+  const f = choice(); if (i < T.length) refuse(); return f;
 }
+function hbExpr(src, vars) { let f = HB_CACHE.get(src); if (!f) HB_CACHE.set(src, f = hbRead(src)); return f(vars); }
 const hbWhen = (w, V) => w == null || !!hbExpr(w, V);
 const hbFill = (s, V) => String(s ?? '').replace(/\{([^{}]+)\}/g, (_, e) => hbExpr(e, V));
 
@@ -60,7 +72,9 @@ const hbSrc = it => 'Homebrew: ' + hbName(it) + (hbStyle(it) ? ' (' + hbStyle(it
 function homebrewEffects() {
   const E = [];
   for (const it of hbOn()) { const V = hbVars(it); for (const e of it.effects || []) if (hbWhen(e.when, V)) E.push(...parseEffects(e.fx, hbSrc(it) + (e.src ? ', ' + e.src : ''))); }
+  E.push(...soulEffects(), ...borrowedEffects()); // soul kinds (57-soul-kinds.js, 57-soul-orthodoxy.js)
   E.push(...hbEntryEffects()); // soul kinds, boons and other picked homebrew (56-homebrew-packs.js)
+  E.push(...powerEffects()); // extra powers (57-custom-powers.js)
   return E;
 }
 function homebrewAttacks(M) {

@@ -1,8 +1,8 @@
 // ---------- Roll20 export: the button, the panel and the file ----------
 // Two Roll20 character sheets are supported (the panel remembers the last one in PREFS.r20sheet):
-//   official  - Roll20's Roll20's official sheet. Writes "<name> (Roll20).json", a VTTES-format character file that
+//   official  - Roll20's "Roll20 official sheet" sheet. Writes "<name> (Roll20).json", a VTTES-format character file that
 //               the MF1 Roll20 Helper extension (or VTT Enhancement Suite's Overwrite) loads (r20OfficialDoc).
-//   community - the Community sheet. Writes "<name> (Roll20).txt" + clipboard for its HeroLab import box
+//   community - the "Community sheet" sheet. Writes "<name> (Roll20).txt" + clipboard for its HeroLab import box
 //               (r20CommunityDoc in 86-roll20-community.js).
 // A backup of the player's Roll20 character (from the helper or VTTES; picked in the panel, or dropped on the page)
 // becomes the base of the official file, so macros, buffs and attributes the builder doesn't know about are kept.
@@ -28,13 +28,28 @@ async function r20WriteOut(file, text, type) {
 
 const r20SheetSwitch = sheet => `<p class="small">Sheet: <b>${R20_SHEETS[sheet].name}</b> · <a href="#" data-act="r20sheet" data-sheet="${sheet === 'official' ? 'community' : 'official'}">my game uses ${R20_SHEETS[sheet === 'official' ? 'community' : 'official'].name} instead</a></p>`;
 
+/** Why this page can't send straight to Roll20, and what to switch on. The helper marks the page when it can run here
+    (bridge-builder.js); a browser runs it on a file on this computer only with "Allow access to file URLs" on. */
+function r20NoHelper() {
+  const ua = navigator.userAgent, name = decodeURIComponent(location.pathname.split('/').pop());
+  if (/Android|iPhone|iPad/.test(ua)) return '';
+  const say = t => `<div class="issue" id="r20NoHelper"><b>This page can't see the MF1 Roll20 Helper, so it made a file instead of sending straight to your sheet.</b> ${t}</div>`;
+  if (/Firefox/.test(ua)) return say('The helper works in Chrome, Edge and Opera, not in Firefox.');
+  if (location.protocol !== 'file:') return say('The helper only works with the builder opened as a file from your computer, not from a web address.');
+  if (!/Character.*Builder.*\.html?$/.test(decodeURIComponent(location.pathname))) return say(`The helper knows the builder by its file name, which must contain "Character Builder". This one is called "${esc(name)}".`);
+  const ext = (/OPR\//.test(ua) ? 'opera' : /Edg\//.test(ua) ? 'edge' : 'chrome') + '://extensions';
+  return say(`<b>Just added, updated or switched on the helper?</b> Reload this page (F5) and click Roll20 again; your character stays. If that doesn't do it:<ol class="small"><li>Open <b>${ext}</b> in the address bar and find the <b>MF1 Builder Roll20 Helper</b> card. No card? The <a href="${R20_HELPER_README}" target="_blank" rel="noopener">Roll20 Helper</a> folder next to this page has the steps to add it (about a minute).</li>
+    <li>The card must be switched on and say 0.2 or newer. Older? Replace the files in its folder with the ones next to this page and click the card's reload arrow.</li>
+    <li>Click <b>Details</b> and turn on <b>Allow access to file URLs</b>. It is off until you turn it on.</li>
+    <li>Reload this page and the Roll20 tab (F5), then click Roll20 again.</li></ol>`);
+}
+
 function r20OfficialSteps(where) {
   const file = esc(roll20FileName(C, 'official'));
   const base = R20.base ? `<p class="small">Built on your Roll20 backup <b>${esc(R20.baseFile)}</b>, so that sheet's macros, buffs and other extras stay.${R20.base.name && R20.base.name !== C.name ? ` <b>Careful:</b> that backup is for "${esc(R20.base.name)}", not "${esc(C.name || 'this character')}".` : ''} · <a href="#" data-act="r20nobase">don't use it</a></p>`
     : `<p class="small">Want to keep the macros and buffs already on that Roll20 sheet? Click <b>Back up</b> in the helper first, then <label class="btn">give me that backup…<input type="file" data-act-file="r20base" accept=".json,application/json" hidden></label> (or drop it on this page).</p>`;
-  return `<h3>Roll20 file ready</h3><p>${where}</p>${r20SheetSwitch('official')}
-   <ol class="small">
-   <li><b>One time only:</b> add the <b>MF1 Roll20 Helper</b> to Chrome or Edge. It's in the <a href="${R20_HELPER_README}" target="_blank" rel="noopener">Roll20 Helper</a> folder next to this page; its READ ME has the steps (about a minute). With it on (and its "Allow access to file URLs" switch on), this Roll20 button lists the sheets in your open game and sends the character straight there, with a backup first.</li>
+  return `<h3>Roll20 file ready</h3><p>${where}</p>${r20HelperHere() ? '' : r20NoHelper()}${r20SheetSwitch('official')}
+   <p><b>To load the file by hand:</b></p><ol class="small">
    <li>Open your Roll20 game and click <b>MF1 Helper</b> at the bottom left.</li>
    <li>Next to your character, click <b>Load builder file</b> and pick <b>${file}</b>. The helper saves a backup of the old sheet to Downloads first.</li>
    <li>Open the character sheet. On its <b>Configuration</b> tab, click <b>RECALC</b> so Roll20 redoes its own totals.</li></ol>

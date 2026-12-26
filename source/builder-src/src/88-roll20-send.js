@@ -6,10 +6,13 @@
 //      archive folder as "<sheet> Archived <HHMM> <DD MON YYYY>.json" (24-hour local time); only
 //      when that file is written does it build the file (on that backup, so macros, buffs and extras stay, unless
 //      unticked) and ask the helper to load it onto the sheet (load).
+//   The tick "Save a backup of the old sheet first" (PREFS.r20NoBackup, on by default) skips only writing that file: the
+//   sheet is still read, because the kept macros come from it and the helper loads the old values that way.
 //   "Back up only" does step 3 without loading. The archive folder is picked once and remembered in this browser
 //   (IndexedDB key 'archDir', next to the characters folder 'dir'); one click makes "Archived" inside the characters folder.
 // Messages go page -> bridge-builder.js (the helper's script on this page) -> the helper's background -> the Roll20 tab.
 const R2S = { games: [], pick: null, keep: true, q: '' };
+const R20_HOST = window.MF1_EMBED ? window.parent : window; // inside Roll20 (89-roll20-link.js) the game page around it answers
 const r20HelperHere = () => !!document.documentElement.dataset.pf1Roll20Helper;
 
 /** One request to the helper. Resolves with its data, rejects with an Error (err.code 'no-tab' / 'reload' when known). */
@@ -18,13 +21,13 @@ function r20Ask(cmd, data, tab, ms = 120000) {
     const id = 'q' + Math.random().toString(36).slice(2) + Date.now();
     const done = (fn, v) => { window.removeEventListener('message', on); clearTimeout(t); fn(v); };
     const on = e => {
-      const m = e.data; if (e.source !== window || !m || m.pf1h !== 'res' || m.id !== id) return;
+      const m = e.data; if (e.source !== R20_HOST || !m || m.pf1h !== 'res' || m.id !== id) return;
       if (m.ok) return done(ok, m.data);
       const err = new Error(m.error || 'The Roll20 Helper could not do that.'); err.code = m.code; done(no, err);
     };
     const t = setTimeout(() => done(no, new Error('The Roll20 Helper did not answer. Reload this page and your Roll20 tab, then try again.')), ms);
     window.addEventListener('message', on);
-    window.postMessage({ pf1h: 'req', id, cmd, tab, data }, '*');
+    R20_HOST.postMessage({ pf1h: 'req', id, cmd, tab, data }, window.MF1_EMBED ? 'https://app.roll20.net' : '*');
   });
 }
 
@@ -109,39 +112,40 @@ async function r2sList() {
   const f = document.getElementById('r2sq'); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
 }
 async function r2sConfirm() {
-  const p = R2S.pick, other = C.name && lc(p.name) !== lc(C.name);
+  const p = R2S.pick, other = C.name && lc(p.name) !== lc(C.name), save = !PREFS.r20NoBackup;
   showRule(`<h3>Replace "${esc(p.name)}"?</h3>
     <p>Everything on the Roll20 sheet <b>${esc(p.name)}</b> is replaced with <b>${esc(C.name || 'this character')}</b> from the builder. Who controls it stays.${C.art ? ' Your Story tab picture and token go on too.' : ' The picture and token stay.'}</p>
     ${other ? `<div class="issue bad"><b>Careful:</b> that sheet is called "${esc(p.name)}", not "${esc(C.name)}". Make sure it's the right one.</div>` : ''}
-    <p class="small">First, a backup of the sheet as it is now is saved as <b>${esc(archivedFileName(p.name))}</b>. To undo, load that file with the helper's <b>Load builder file</b>.</p>
-    ${await archiveLine()}
+    <p class="small"><label><input type="checkbox" id="r2sOld" ${save ? 'checked' : ''}> Save a backup of the old sheet first</label></p>
+    ${save ? `<p class="small">It is saved as <b>${esc(archivedFileName(p.name))}</b>. To undo, load that file with the helper's <b>Load builder file</b>.</p>
+    ${await archiveLine()}` : '<div class="issue bad"><b>No backup:</b> the old sheet can\'t be brought back.</div>'}
     <p class="small"><label><input type="checkbox" id="r2sKeep" ${R2S.keep ? 'checked' : ''}> Keep that sheet's macros, buffs and other extras (the builder replaces only what it fills in)</label></p>
-    <p><button class="btn pri" data-act="r2sGo" id="r2sGo">Back up and replace</button> <button class="btn" data-act="r2sBackup">Back up only</button> <button class="btn" data-act="r2sList">Back</button></p>`);
+    <p><button class="btn pri" data-act="r2sGo" id="r2sGo">${save ? 'Back up and replace' : 'Replace without a backup'}</button> <button class="btn" data-act="r2sBackup">Back up only</button> <button class="btn" data-act="r2sList">Back</button></p>`);
   document.getElementById('r2sGo')?.focus();
 }
 
-/** Backs up the picked sheet; then, if load, puts this character on it. */
-async function r2sRun(load) {
+/** Backs up the picked sheet (unless save is off); then, if load, puts this character on it. */
+async function r2sRun(load, save = true) {
   const p = R2S.pick;
   // Ask for the folder first, while this click still lets the browser show its prompt.
-  let dir = await archiveDir(true);
-  if (!dir && FOLDER_OK && !(await IDB.get('archDir'))) dir = await chooseArchive();
+  let dir = save ? await archiveDir(true) : null;
+  if (save && !dir && FOLDER_OK && !(await IDB.get('archDir'))) dir = await chooseArchive();
   r2sBusy(`Getting the current sheet of <b>${esc(p.name)}</b> from Roll20…`);
-  let bk, where;
+  let bk, where = '';
   try { bk = await r20Ask('backup', { id: p.id }, p.tab); }
-  catch (e) { return showRule(`<h3>Could not back up ${esc(p.name)}</h3><div class="issue">${esc(e.message)}</div><p class="small">Nothing was changed.</p><p><button class="btn" data-act="r2sList">Back</button></p>`); }
-  try { where = await writeArchive(dir, archivedFileName(p.name), bk.snapshot); }
+  catch (e) { return showRule(`<h3>Could not ${save ? 'back up' : 'read'} ${esc(p.name)}</h3><div class="issue">${esc(e.message)}</div><p class="small">Nothing was changed.</p><p><button class="btn" data-act="r2sList">Back</button></p>`); }
+  if (save) try { where = await writeArchive(dir, archivedFileName(p.name), bk.snapshot); }
   catch (e) { return showRule(`<h3>Could not save the backup</h3><div class="issue">${esc(e.message)}</div><p class="small">Nothing was changed on Roll20.</p><p><button class="btn" data-act="r2sArch">Pick another folder…</button> <button class="btn" data-act="r2sList">Back</button></p>`); }
   if (!load) return showRule(`<h3>Backed up ${esc(p.name)}</h3><p>Saved ${where} (${bk.snapshot.character.attribs.length} values). Nothing on Roll20 changed.</p><p><button class="btn" data-act="r2sList">Back to the sheet list</button></p>`);
-  r2sBusy(`Backup saved: ${where}.<br>Replacing the sheet of <b>${esc(p.name)}</b>…`);
+  r2sBusy(`${where ? `Backup saved: ${where}.<br>` : ''}Replacing the sheet of <b>${esc(p.name)}</b>…`);
   let doc, r;
   try { doc = await storyAddArt(r20OfficialDoc(R, R2S.keep ? bk.snapshot : null)); } // + picture and token (74-story.js)
-  catch (e) { return showRule(`<h3>Could not make the Roll20 sheet</h3><div class="issue">${esc(e.message)}</div><p class="small">Nothing was changed on Roll20. Backup: ${where}.</p>`); }
+  catch (e) { return showRule(`<h3>Could not make the Roll20 sheet</h3><div class="issue">${esc(e.message)}</div><p class="small">Nothing was changed on Roll20.${where ? ` Backup: ${where}.` : ''}</p>`); }
   try { r = await r20Ask('load', { id: p.id, doc }, p.tab, 180000); }
-  catch (e) { return showRule(`<h3>Something went wrong</h3><div class="issue">${esc(e.message)}</div><p class="small">Your backup is ${where}. To put the old sheet back, use the helper's <b>Load builder file</b> with it.</p><p><button class="btn" data-act="r2sList">Back</button></p>`); }
+  catch (e) { return showRule(`<h3>Something went wrong</h3><div class="issue">${esc(e.message)}</div><p class="small">${where ? `Your backup is ${where}. To put the old sheet back, use the helper's <b>Load builder file</b> with it.` : 'No backup was saved. Reload the Roll20 tab (F5) and send again.'}</p><p><button class="btn" data-act="r2sList">Back</button></p>`); }
   showRule(`<h3>${r.missing ? 'Almost done' : 'Sent to Roll20 ✓'}</h3>
     ${r.missing ? `<div class="issue bad">${r.missing} of ${r.written} values did not save. Reload the Roll20 tab (F5), then send again.</div>` : `<p>${r.written} values written to <b>${esc(p.name)}</b>.</p>`}
-    ${await storyArtNote(r)}<p class="small">Backup of the old sheet: ${where}.</p>
+    ${await storyArtNote(r)}<p class="small">${where ? `Backup of the old sheet: ${where}.` : 'No backup of the old sheet was saved.'}</p>
     <ol class="small"><li>In Roll20, close the character sheet if it's open, then open it again.</li><li>On its <b>Configuration</b> tab, click <b>RECALC</b> so Roll20 redoes its own totals.</li></ol>
     <p><button class="btn" data-act="r2sList">Send to another sheet</button></p>`);
 }
@@ -153,8 +157,10 @@ document.addEventListener('click', async e => {
   if (act === 'r2sList') return R2S.games.length ? r2sList() : r20SendStart();
   if (act === 'r2sPick') { const g = R2S.games.find(g => g.tab === +t.dataset.tab); R2S.pick = { ...(g.characters.find(c => c.id === t.dataset.id)), tab: g.tab, game: g.game }; return r2sConfirm(); }
   if (act === 'r2sArch' || act === 'r2sArchChars') { const d = act === 'r2sArch' ? await chooseArchive() : await archiveInChars(); if (!d) return; return R2S.pick && document.getElementById('r2sGo') ? r2sConfirm() : r2sList(); }
-  if (act === 'r2sGo' || act === 'r2sBackup') { R2S.keep = document.getElementById('r2sKeep')?.checked !== false; return r2sRun(act === 'r2sGo'); }
+  if (act === 'r2sGo' || act === 'r2sBackup') { R2S.keep = document.getElementById('r2sKeep')?.checked !== false; return act === 'r2sGo' ? r2sRun(true, !PREFS.r20NoBackup) : r2sRun(false); }
 });
+document.addEventListener('change', e => { if (e.target.id !== 'r2sOld') return;
+  R2S.keep = document.getElementById('r2sKeep')?.checked !== false; PREFS.r20NoBackup = !e.target.checked; savePrefs(); r2sConfirm(); });
 document.addEventListener('input', e => { if (e.target.id !== 'r2sq') return; R2S.q = e.target.value; r2sList(); });
 document.addEventListener('keydown', e => {
   if (e.target.id !== 'r2sq' || e.key !== 'Enter') return; e.preventDefault();

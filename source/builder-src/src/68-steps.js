@@ -37,17 +37,21 @@ const STEP_TODO = {
     { t: 'Set an alignment', done: !!C.alignment, focus: '[data-p="alignment"]' },
   ]; },
   race(R) {
-    const r = C.race; if (r.mode === 'standard') return [{ t: 'Choose a race', done: !!r.std, focus: '[data-p="race.std"]' }];
+    const r = C.race, open = racePicksOpen(), skills = racePicks().some(p => p.sp.n) ? [{ t: 'Choose what your racial traits help', done: !open.length, focus: open.length ? `[data-p^="race.picks.${open[0].n}"]` : '' }] : [];
+    if (r.mode === 'standard') return [{ t: 'Choose a race', done: !!r.std, focus: '[data-p="race.std"]' }, ...skills, ...(pointsOn() ? [{ t: `Stay within ${raceLimit()} RP (now ${rpTotal().tot})`, done: rpTotal().tot <= raceLimit() }] : [])];
     const rp = rpTotal().tot, lim = +r.rpLimit || 25;
-    return [{ t: 'Choose a standard race, or build a custom one', done: r.traits.length > 0 || rp > 0 }, { t: `Stay within ${lim} RP (now ${rp})`, done: rp <= lim }];
+    return [{ t: 'Choose a standard race, or build a custom one', done: r.traits.length > 0 || rp > 0 }, ...skills, { t: `Stay within ${lim} RP (now ${rp})`, done: rp <= lim }];
   },
   abil(R) { const sp = pbSpent(C.pointBuy); return [{ t: `Spend the point buy (${sp} of ${C.pbBudget})`, done: sp === C.pbBudget }]; },
-  skills(R) { const left = R.ranksAvail.total - R.ranksUsed; return [{ t: left >= 0 ? `Spend skill ranks (${left} left)` : `${-left} skill ranks too many`, done: left === 0 }]; },
+  skills(R) { const left = ranksLeftText(R); return [{ t: `Spend skill ranks (${left || '0 left'})`, done: !left }]; },
   feats(R, O) {
     const open = openFeatSlots(); const bad = O.filter(o => o.bad && /^feat:/.test(o.id)).length;
     return [
       { t: open.length ? `Fill ${open.length} feat slot${open.length > 1 ? 's' : ''} (first at level ${open[0].lvl})` : 'Fill the feat slots', done: !open.length },
       { t: bad ? `${bad} feat${bad > 1 ? 's' : ''} with prerequisites not met` : 'Feat prerequisites met', done: !bad },
+      ...repeatedFeats().map(l => ({ t: `${l[0].n} is taken ${l.length} times: swap one for another feat`, done: false })),
+      ...bareWeaponFeats().map(f => ({ t: `Choose the weapon for ${f.n}`, done: false, focus: '[data-wfeat]' })),
+      ...featPicksOpen().map(f => ({ t: `Make the choice for ${f.n.replace(/\s*\(.*\)$/, '')} (${featPickSpec(f.n).what})`, done: false, focus: '[data-fpick]' })),
     ];
   },
   traits() {
@@ -75,7 +79,7 @@ function stepTodos(R, O) {
 // the guide build path this character was started from, if any
 function followedPath() {
   const t = C.template; if (!t || t.path == null) return null;
-  const g = fullGuide(D.guide_list.find(x => x.guide === t.guide)); return g ? (g.build_paths || []).find(b => b.n === t.path) || null : null;
+  const g = fullGuide(D.guide_list.find(x => x.guide === t.guide)); return g ? (g.build_paths || []).find(b => b.n === t.path) || workshopByKey(t.path) : null;
 }
 const pathSays = (re) => { const bp = followedPath(); if (!bp) return ''; const txt = (bp.build || []).filter(x => re.test(x.what)).map(x => `<b>${esc(x.what)}:</b> ${esc(x.text)}`).join('<br>'); return txt ? `<p class="small"><span class="pill p-check">YOUR BUILD PATH</span> ${esc(bp.name)}<br>${txt}</p>` : ''; };
 // the guide's best-rated options of some kinds: [{ kind, n, r }]
@@ -84,20 +88,20 @@ function topRated(kinds, { n = 5, skip = () => false } = {}) {
   const out = []; if (plainMode()) return out;
   for (const x of RLIST) {
     if (!kinds.includes(x.kind)) continue;
-    const r = rating(x.kind, x.n); if (!r || !r.rating || r.removed || skip(x.n, x.kind)) continue;
+    const r = rating(x.kind, x.n); if (!r || !r.rating || r.removed || skip(x.n, x.kind) || adviceBarred(x.kind, x.n)) continue;
     out.push({ kind: x.kind, n: x.n, r });
   }
   const sc = new Map(out.map(x => [x, rankInfo(x.kind, x.n).score]));
   return out.sort((a, b) => sc.get(a) - sc.get(b) || a.n.localeCompare(b.n)).slice(0, n);
 }
-const ratedList = (list, btn) => list.length ? `<ul class="small tight">${list.map(x => `<li>${sq(x.r)} <b>${esc(x.n)}</b> ${fitTag(x.kind, x.n)}${x.r.note ? ': ' + esc(briefText(x.r.note, 160)) : ''} ${btn ? btn(x) : ''}</li>`).join('')}</ul>` : '';
+const ratedList = (list, btn) => list.length ? `<ul class="small tight">${list.map(x => `<li>${sq(x.r)} ${abilityFold(x.n, x.r.note, ' ' + fitTag(x.kind, x.n))} ${btn ? btn(x) : ''}</li>`).join('')}</ul>` : '';
 const useBtn = (act, attrs) => `<button class="btn use" data-act="${act}" ${Object.entries(attrs).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ')}>Use</button>`;
 
 // best-rated feats the character qualifies for at a slot, not already taken
 function featSuggestions(slot, n = 5) {
   // feats whose every prerequisite the builder can confirm come first; ones with a "?" check come after
-  const sure = [], maybe = []; let tried = 0;
-  for (const x of topRated(['feat'], { n: 80, skip: nm => hasFeat(nm) })) {
+  const sure = [], maybe = [], held = new Set(chosenFeats().flatMap(f => [lc(f.n), lc(f.n.replace(/\s*\(.*\)$/, ''))])); let tried = 0; // read once: hasFeat goes through every slot again
+  for (const x of topRated(['feat'], { n: 80, skip: nm => held.has(lc(nm)) })) {
     const f = findFeat(x.n); if (!f || ++tried > 60) continue;
     const c = checkFeat(f.n, slot.lvl, slot); if (!c.bad.length) (c.check.length ? maybe : sure).push(x); if (sure.length >= n) break;
   }
@@ -108,7 +112,7 @@ function featSuggestions(slot, n = 5) {
 const buyable = n => { const f = findItem(n); return f && lc(f.n) === lc(n) && !/quality/.test(f.slot || '') && !/special material/i.test(f.cat || '') ? f : null; };
 
 const STEP_ADVICE = {
-  start() { return `<p class="small">Fastest: pick a class, then <b>Quick start</b> a guide build path below. It fills race, scores, archetype, traits, class choices and feats, and every later step shows that path's plan. Or press <b>New blank</b> and go through the steps.</p>`; },
+  start() { return `<p class="small">Fastest: tick the rules your table uses at the top, pick a class, then <b>Quick start</b> a guide build path below. It fills race, scores, archetype, traits, class choices and feats, and every later step shows that path's plan. Or press <b>New blank</b> and go through the steps.</p>`; },
   race() {
     return pathSays(/^race/i) + `<p class="small">Look for a +2 to your key ability (${keyAbil(C.cls)}) and a bonus that matches your role. The guide rates:</p>`
       + ratedList(topRated(['race']), x => D.races.some(r => r.n === x.n) ? useBtn('useRace', { n: x.n }) : '');
@@ -119,10 +123,13 @@ const STEP_ADVICE = {
   },
   class() {
     const kinds = [...new Set(RLIST.map(x => x.kind))].filter(k => !['race', 'trait', 'feat', 'spell', 'item', 'role', 'archetype', 'feature', 'prestige', 'multiclass', 'capstone', 'masterpiece', 'variant', 'trap', 'tactic', 'companion', 'companion-feat', 'companion-archetype', 'trick', 'form', 'familiar', 'familiar-archetype', 'bond', 'perform', 'performance'].includes(k));
-    const KN = { domain: 'Domains', blessing: 'Blessings', bloodline: 'Bloodlines', wildblooded: 'Wildblooded', school: 'Schools', style: 'Combat styles', talent: 'Talents', discovery: 'Discoveries', edge: "Rogue's edge", awt: 'Advanced weapon training', aat: 'Advanced armor training', enemy: 'Favored enemies', terrain: 'Favored terrains', maneuver: 'Maneuver training', versatile: 'Versatile performance' };
+    const KN = { domain: 'Domains', blessing: 'Blessings', bloodline: 'Bloodlines', wildblooded: 'Wildblooded', school: 'Schools', style: 'Combat styles', talent: 'Talents', discovery: 'Discoveries', edge: "Rogue's edge", awt: 'Advanced weapon training', aat: 'Advanced armor training', enemy: 'Favored enemies', terrain: 'Favored terrains', maneuver: 'Maneuver training', versatile: 'Versatile performance',
+      amp: 'Phrenic amplifications', 'arcane-pick': 'Arcane spells', 'divine-pick': 'Divine spells', 'dazzling-feint': 'Dazzling feints', dipin: 'Dips into this class', dpower: 'Discipline powers', psitech: 'Psi-tech discoveries', cspell: 'Spells', efeat: 'Eidolon feats', 'eidolon-feature': 'Eidolon features', evolution: 'Evolutions', uevolution: 'Evolutions (unchained)', uform: 'Base forms (unchained)', subtype: 'Eidolon subtypes', uarchetype: 'Archetypes (unchained)',
+      injection: 'Injections', kipower: 'Ki powers', strike: 'Style strikes', 'phantom-feat': 'Phantom feats', 'phantom-feature': 'Phantom features', power: 'Powers', ragepower: 'Rage powers', rtalent: 'Rogue talents', stare: 'Bold stares', ammo: 'Ammunition', mercy: 'Mercies', mystery: 'Mysteries', cruelty: 'Cruelties', hex: 'Hexes', 'shaman-hex': 'Shaman hexes', 'spirit-hex': 'Spirit hexes', anointing: 'Anointings', focus: 'Focus' };
+    const kindName = k => KN[k] || k[0].toUpperCase() + k.slice(1).replace(/-/g, ' ') + (/s$/.test(k) ? '' : 's');
     let h = pathSays(/archetype|deity|domain|bless|school|bloodline|style|training|enem|terrain|talent|edge|performance/i);
     h += `<p class="small"><b>Archetype</b> (optional; core is fine):</p>` + ratedList(topRated(['archetype'], { n: 4, skip: n => C.archetypes.includes(n) || !ARCH.get(lc(n)) }));
-    for (const k of kinds) { const l = topRated([k], { n: 3 }); if (l.length) h += `<p class="small"><b>${esc(KN[k] || k)}</b></p>` + ratedList(l); }
+    for (const k of kinds) { const l = topRated([k], { n: 3 }); if (l.length) h += `<p class="small"><b>${esc(kindName(k))}</b></p>` + ratedList(l); }
     return h;
   },
   bond() { return pathSays(/bond|companion/i) + `<p class="small">The guide rates these companions:</p>` + ratedList(topRated(['companion'], { n: 5 })); },
@@ -155,7 +162,7 @@ function stepCard(R, O, todos) {
   const items = todos[tab] || []; const left = items.filter(x => !x.done).length;
   const prev = T[i - 1], next = T[i + 1];
   let h = `<div class="card steps"><div class="row"><b>Step ${i + 1} of ${T.length}: ${esc(T[i][1])}</b> <span class="${left ? 'warn' : 'ok'}">${left ? left + ' to do' : '✓ done'}</span>
-    <span style="margin-left:auto"></span>${prev ? `<button class="btn" data-tab="${prev[0]}" title="Previous step ( [ )">← ${esc(prev[1])}</button>` : ''}${next ? `<button class="btn ${left ? '' : 'pri'}" data-tab="${next[0]}" title="Next step ( ] )">Next: ${esc(next[1])} →</button>` : ''}</div>`;
+    <span style="margin-left:auto"></span>${fillButton(tab, left)}${prev ? `<button class="btn" data-tab="${prev[0]}" title="Previous step ( [ )">← ${esc(prev[1])}</button>` : ''}${next ? `<button class="btn ${left ? '' : 'pri'}" data-tab="${next[0]}" title="Next step ( ] )">Next: ${esc(next[1])} →</button>` : ''}</div>`;
   if (tab === 'start') h += overview(todos);
   else if (items.length) h += `<ul class="todo">${items.map(x => `<li class="${x.done ? 'done' : ''}">${x.done ? '✓' : '○'} ${x.focus && !x.done ? `<a href="#" data-focus="${esc(x.focus)}">${esc(x.t)}</a>` : esc(x.t)}</li>`).join('')}</ul>`;
   const adv = STEP_ADVICE[tab] && !plainMode() ? STEP_ADVICE[tab](R, items) : '';

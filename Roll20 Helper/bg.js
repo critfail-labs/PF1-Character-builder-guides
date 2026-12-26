@@ -9,7 +9,10 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   if (!msg || msg.to !== 'bg') return;
   (async () => {
     if (msg.cmd === 'ping') return { ok: true, data: { version: chrome.runtime.getManifest().version } };
-    const tabs = await chrome.tabs.query({ url: ROLL20 });
+    // the Roll20 panel asks whether the builder (a file on this computer) can reach the helper, and opens the page with that switch
+    if (msg.cmd === 'link') return { ok: true, data: { files: await chrome.extension.isAllowedFileSchemeAccess() } };
+    if (msg.cmd === 'settings') { await chrome.tabs.create({ url: 'chrome://extensions/?id=' + chrome.runtime.id }); return { ok: true }; }
+    const tabs = (await chrome.tabs.query({ url: ROLL20 })).filter(t => !/\/editor\/(character|popout)/.test(t.url || '')); // popped-out sheets have no game data
     if (!tabs.length) return { ok: false, code: 'no-tab', error: 'No Roll20 game is open. Open your game in another tab, wait for it to load, then try again.' };
     if (msg.cmd === 'list') {
       const games = await Promise.all(tabs.map(async t => Object.assign({ tab: t.id }, await toTab(t.id, 'list'))));

@@ -72,10 +72,10 @@ document.addEventListener('click', e => {
   if (r) showRule(`<h3>${esc(r.n)} <span class="small mut">${a.dataset.myab ? esc(r.path + (r.type ? ' (' + r.type + ')' : '') + ', tier ' + (r.tier || 1)) : 'mythic feat'}</span></h3>${r.pre ? `<p><b>Prerequisites:</b> ${esc(r.pre)}</p>` : ''}<pre>${esc(r.text || '')}</pre>`);
 });
 
-// Per-day trackers that don't belong to a class: Gambit hero points and mythic power (sheet, Play screen, one-page)
-function extraTrackers(R, box) {
-  return (C.gambit ? `<p class="small"><b>Hero points</b> <span class="pill p-house">HOUSE RULE</span> ${box('hero', 3)}</p>` : '') +
-    (R.mythic ? `<p class="small"><b>Mythic power</b> (${R.mythic.power}/day, surge +${R.mythic.surge}) ${box('mythic', R.mythic.power)}</p>` : '');
+// Per-day resources that don't belong to a class: Gambit hero points and mythic power (82-resources.js)
+function extraResources(R) {
+  return [...optionalResources(R), ...borrowedUses(R), ...powerResourceRows(R), ...(heroOn() ? [{ key: 'hero', n: 'Hero points', v: heroMax(), left: heroHeld(), unit: 'points', house: C.gambit, day: false, own: true, note: `${heroHeld()} now; +${heroGain()} at each new level` }] : []), // 57-hero-points.js, 57-soul-orthodoxy.js
+    ...(R.mythic ? [{ key: 'mythic', n: 'Mythic power', v: R.mythic.power, unit: 'times', note: `surge +${R.mythic.surge}` }] : [])];
 }
 
 // step list: open mythic picks (path, a path ability per tier, feats at odd tiers, ability at even tiers)

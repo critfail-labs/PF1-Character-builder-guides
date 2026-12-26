@@ -12,7 +12,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   const drag = async (fromSel, toSel) => { const a = await page.locator(fromSel).boundingBox(), b = await page.locator(toSel).boundingBox();
     const sx = a.x + Math.min(20, a.width / 2); await page.mouse.move(sx, a.y + a.height / 2); await page.mouse.down(); await page.mouse.move(sx + 10, a.y + a.height / 2 + 10, { steps: 3 });
     await page.mouse.move(b.x + 40, b.y + b.height / 2, { steps: 8 }); await page.mouse.up(); };
-  const box = k => `tr[data-fslot="${k}"] input[list="featList"]`;
+  const box = k => `tr[data-fslot="${k}"] input[data-fo-box]`;
   console.log('start', await st());
   await drag(box('c1'), box('c3')); console.log('drag name c1->c3 (swap)', await st());
   await drag(box('c3'), `tr[data-fslot="c7"] td:nth-child(4)`); console.log('drag name c3->c7 (empty)', await st());

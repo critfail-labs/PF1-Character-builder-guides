@@ -46,7 +46,7 @@ function checkDoc(doc) {
     for (const a of s.actions || []) { if (!/^[A-Za-z0-9]{16}$/.test(a._id)) p.push('action id ' + it.name);
       for (const d of a.damage?.parts || []) if (typeof d.formula !== 'string' || !Array.isArray(d.types)) p.push('damage part ' + it.name);
       if (a.attackBonus && !/^-?\d+$/.test(a.attackBonus)) p.push('attack bonus ' + a.attackBonus); }
-    if (it.type === 'spell') { if (!['primary', 'secondary'].includes(s.spellbook)) p.push('spellbook ' + it.name); if (!Number.isInteger(s.level)) p.push('spell level ' + it.name);
+    if (it.type === 'spell') { if (!['primary', 'secondary', 'tertiary'].includes(s.spellbook)) p.push('spellbook ' + it.name); if (!Number.isInteger(s.level)) p.push('spell level ' + it.name);
       if (!['abj', 'con', 'div', 'enc', 'evo', 'ill', 'nec', 'trs', 'uni', ''].includes(s.school)) p.push('school ' + s.school); }
     if (it.type === 'equipment' && ['armor', 'shield'].includes(s.subType) && !Number.isInteger(s.armor?.value)) p.push('armor value ' + it.name);
   }
@@ -76,7 +76,7 @@ function checkDoc(doc) {
         const cls = doc.items.filter(i => i.type === 'class' && i.system.subType !== 'mythic');
         out.push({ label, doc: JSON.stringify(doc), miss, adj: adj ? adj.system.changes.map(c => c.flavor.replace(/^Builder: /, '') + ' ' + c.formula) : [],
           want: { feats: chosenFeats().length, traits: C.traits.length, classes: heldClasses().length, gear: C.gear.filter(g => !g.forComp).length, attacks: R.attacks.filter(x => x.label && x.its[0] !== 'auto').length,
-            spells: R.casterCalc.slice(0, 2).reduce((t, K) => t + Object.values(withCaster(K, () => spellBook())).flat().filter(Boolean).length, 0), level: C.level, gestalt: gestaltOn(), mythic: R.mythic ? R.mythic.tier : 0,
+            spells: R.casterCalc.slice(0, 2).reduce((t, K) => t + Object.values(bookWithBonus(K)).flat().filter(Boolean).length, 0), level: C.level, gestalt: gestaltOn(), mythic: R.mythic ? R.mythic.tier : 0,
             hb: hbAbilityRows().length + hbOn().length, babFromClasses: cls.reduce((t, i) => t + (i.system.bab === 'custom' ? +i.system.babFormula : ({ high: n => n, med: n => Math.floor(n * .75), low: n => Math.floor(n / 2) })[i.system.bab](i.system.level)), 0), bab: R.bab } });
       } catch (e) { out.push({ label, err: e.stack }); } };
     for (const cls of CLASSES) for (const L of [1, 12]) { C = blankFor(cls); C.level = L; ensureLevels(); take(`${cls} ${L}`); }
@@ -95,6 +95,11 @@ function checkDoc(doc) {
     const soul = hbVisible().find(e => e.type === 'soul-kind'); if (soul) hbToggle(soul.id, true);
     for (const it of HB.slice(0, 2)) hbState(it).on = true;
     take('homebrew Fighter 6 (Gambit soul kind + items)');
+    // street magician (v0.48): its magic and the magic pool go along
+    for (const cls of ['Rogue', 'Rogue (Unchained)']) { C = blankFor(cls); C.thirdParty = true; C.pointBuy.Int = 16; C.archetypes = ['Street Magician']; C.level = 12; ensureLevels(); quickPicks(); take('street magician ' + cls); const t = out[out.length - 1];
+      for (const n of ['Street Magician', 'Magic pool', ...choiceSlots(cls, 12).filter(s => s.sp.id === 'smMagic').map(choiceVal)]) if (!t.err && !t.doc.toLowerCase().includes(n.toLowerCase())) t.miss.push(n + ' is not in the file'); }
+    // racial favored class bonuses that change a number (v0.35)
+    for (const cls of ['Barbarian', 'Bard', 'Brawler', 'Inquisitor', 'Ranger', 'Rogue', 'Cavalier', 'Vigilante', 'Gunslinger', 'Monk', 'Investigator', 'Druid']) { C = blankFor(cls); C.level = 12; C.gambit = true; ensureLevels(); const o = fcbOptions(cls).find(o => fcbEffect(o.text, 12)) || fcbOptions(cls)[0]; toggleFcb(o.key); take(`favored class bonus ${cls}: ${o.race}`); }
     return out;
   });
   let bad = 0, adjN = 0; const sizes = [], adjCount = {};

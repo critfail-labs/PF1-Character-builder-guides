@@ -36,6 +36,9 @@ const RACE_FEATS = {
   "Shaman's Apprentice": { fixed: 'Endurance' },
   'Unstoppable': { fixed: 'Toughness' },
   'Fey-Quickened': { fixed: 'Run' },
+  'Shadowhunter': [{ race: 'Human', fixed: 'Iron Will' }],
+  'Skilled': [{ race: 'Half-Orc', ranks: 1 }, { race: 'Kitsune', ranks: 1 }], // alternate traits; a standard Skilled is read in raceFeatures (30-calc.js)
+  'Round Ears': { ranks: 1 },
   'Human-Raised': [{ race: 'Elf', ...SKILL_FOCUS }, { race: 'Half-Orc', ranks: 1 }],
   'Overwhelming Magic': { allow: ['Spell Focus'], txt: 'Spell Focus: name the school' },
   'Illustrious Urbanite': { allow: ['Spell Focus'], txt: 'Spell Focus (conjuration, illusion or transmutation)' },
@@ -47,7 +50,7 @@ const RACE_FEATS = {
   'Adoptive Parentage': { allow: ['Skill Focus', 'Weapon Focus'], txt: 'Skill Focus or Weapon Focus, only if the adopted race has no weapon familiarity (else leave it empty)' },
 };
 // Traits whose text mentions a feat without granting one (they only use a feat's effect or ease its prerequisites)
-const RACE_FEATS_NONE = ['Crystalline Form', 'Heroic', 'Scion of Humanity', 'Dirty Trickster', 'Crossbow Training', 'Shadowhunter',
+const RACE_FEATS_NONE = ['Crystalline Form', 'Heroic', 'Scion of Humanity', 'Dirty Trickster', 'Crossbow Training',
   'Bound to MathFinder World', 'War-Leader', 'Dragon Scholar', 'Powerful Presence', 'Draconic Heritage', 'Spellcaster Sneak', 'Claw Attack',
   'Mostly Human', 'Pass for Human', 'Scion of Shadows', 'Oread Gem Magic', 'Drow Heritage', 'Military Tradition', 'Halfling Jinx', 'Social Ties'];
 
@@ -59,13 +62,15 @@ function raceFeatGrant(name, race) {
   if (!Array.isArray(g)) return g;
   return g.find(x => x.race && lc(x.race) === lc(race || '')) || g.find(x => !x.race) || null;
 }
+/** The effect an alternate racial trait starts with: its flat bonuses (build_data.py), else what its wording gives. */
+const altEffect = (r, before43) => raceTraitFx(r, before43); // 21-read-bonuses.js
 // Racial traits the character has now, in order: [{ n, race }]
 function heldRaceTraits() {
   const r = C.race;
   if (r.mode === 'custom') return (r.traits || []).map(t => ({ n: t.n, race: '' }));
   const s = RACE.get(lc(r.std)); if (!s) return [];
   const rep = stdReplaced();
-  return [...(s.traits || []).filter(n => !rep.has(lc(n))), ...(r.alts || []).map(a => a.n)].map(n => ({ n, race: s.n }));
+  return [...(s.traits || []).filter(n => !rep.has(lc(n))), ...(r.alts || []).map(a => a.n)].map(n => ({ n, race: s.n })).concat(builtTraits().map(t => ({ n: t.n, race: '' })));
 }
 // Feats from racial traits as they stand: [{ trait, grant }] (a need the character doesn't meet leaves the grant out)
 function raceFeatGrants() {

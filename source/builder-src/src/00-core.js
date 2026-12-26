@@ -1,5 +1,5 @@
 /* The builder's version: shown in saves, frustration notes and the header (template.html says it too). */
-const BUILDER_VERSION = 'v0.21';
+const BUILDER_VERSION = 'v0.48.1';
 const D = window.__DATA || JSON.parse(document.getElementById('data').textContent); delete window.__DATA;
 /* Packed blocks (assemble.py): raw DEFLATE stored as b7 text (unpackText, template.html) in <script id="pack-N">, each a
    JSON array. Unpacked once, synchronously, when first needed (a few ms each), then removed from the page and kept here. */
@@ -32,6 +32,7 @@ function fullGuide(g) {
   if (!g) return g;
   if (g.z != null) { const b = unpackBlock(g.z, g.zlen); Object.assign(g, b[g.zi]); b[g.zi] = null; delete g.z; delete g.zi; delete g.zlen; } // packed by assemble.py
   if (g.src) { Object.assign(g, JSON.parse(g.src)); delete g.src; }
+  if (!g.fixed && g.build_paths) { g.fixed = true; fixPlans(g); } // 53-class-builds.js
   return g;
 }
 let G = null, GUIDE_PDF = '';
@@ -40,7 +41,7 @@ const guidePdf = g => g && g.guide ? (g.folder || 'Class Guides') + '/' + g.guid
 const ABIL = ['Str','Dex','Con','Int','Wis','Cha'];
 const PHYS = ['Str','Dex','Con'], MENT = ['Int','Wis','Cha'];
 const ABIL_FULL = {strength:'Str',dexterity:'Dex',constitution:'Con',intelligence:'Int',wisdom:'Wis',charisma:'Cha'};
-const SIZES = {Fine:[8,-8],Diminutive:[4,-4],Tiny:[2,-2],Small:[1,-1],Medium:[0,0],Large:[-1,1],Huge:[-2,2]}; // [AC/attack, CMB/CMD]
+const SIZES = {Fine:[8,-8],Diminutive:[4,-4],Tiny:[2,-2],Small:[1,-1],Medium:[0,0],Large:[-1,1],Huge:[-2,2],Gargantuan:[-4,4],Colossal:[-8,8]}; // [AC/attack, CMB/CMD]
 const STACKING = new Set(['dodge','untyped','circumstance']);
 let B = null;
 let SB = null; // the spellcasting class being shown: the first caster (set by calc), or the one withCaster() sets
@@ -52,6 +53,14 @@ function withCaster(K, fn) {
   try { return fn(); } finally { [R, SB, SK] = keep; }
 }
 const spellBook = () => { const k = SB && SB.spont ? SK.spells : SK.prepared; return C[k] = C[k] || {}; }; // { spell level: [names] }
+// Spells known with the bonus spells of a bloodline, mystery or discipline added, for the sheet and the exports. Prepared casters: as prepared.
+function bookWithBonus(K) {
+  const book = C[K.SB.spont ? K.store.spells : K.store.prepared] || {}; if (!K.SB.spont) return book;
+  const base = n => lc(spellParts(n).base), out = Object.assign({}, book);
+  for (const [s, n] of Object.entries(K.bonusKnown || {})) if (!(out[s] || []).some(x => base(x || '') === base(n))) out[s] = [...(out[s] || []), n];
+  for (const [s, l] of Object.entries(K.archKnown || {})) for (const n of l) if (!(out[s] || []).some(x => base(x || '') === base(n))) out[s] = [...(out[s] || []), n]; // from archetypes
+  return out;
+}
 const spellBookKey = () => SB && SB.spont ? SK.spells : SK.prepared;
 const STORE = 'pf1-builder-v2', OLD_STORE = 'pf1-builder-bard-v1';
 const CLASSES = Object.keys(D.classes).filter(c => D.classes[c].pick).sort(); // main classes (others: multiclass or prestige levels)
@@ -61,6 +70,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const sgn = n => (n >= 0 ? '+' : '') + n;
 const mod = s => Math.floor((s - 10) / 2);
 const lc = s => String(s || '').toLowerCase().trim();
+const cap = s => s[0].toUpperCase() + s.slice(1);
 /** Hands the browser a file to download (the user's Downloads folder). */
 function downloadFile(file, text, type = 'application/json') {
   const a = document.createElement('a'); a.href = URL.createObjectURL(text instanceof Blob ? text : new Blob([text], { type })); a.download = file;
@@ -77,13 +87,19 @@ function url(rec) {
   return D.url_prefix[u[0]] + u[1];
 }
 function books(src) { if (src == null) return ''; return [].concat(src).map(i => D.books[i]).filter(Boolean).join(', '); }
-function tagPills(rec) {
+/* With The Elephant in the Room on, feats come from its book, unchanged ones too (status "kept"). Only what it changes or
+   adds carries its label; a plain official feat has none. */
+const EITR_PILL = '<span class="pill p-3p" title="Third-party rules (switch on the Start tab): they change this feat, add it or give it for free">ELEPHANT IN THE ROOM</span>';
+/** The labels of a record. noted: the Elephant in the Room label already stands beside it. */
+function tagPills(rec, noted) {
   const t = (rec && rec.tags) || []; let h = '';
   if (t.includes('3.5e-reprint')) h += '<span class="pill p-35">[3.5e-era, reprinted]</span>';
   else if (t.includes('3.5e')) h += '<span class="pill p-35">[3.5e-era]</span>';
-  if (t.includes('third-party')) h += '<span class="pill p-3p">THIRD-PARTY</span>';
+  if (rec && rec.status) h += rec.status === 'kept' || noted ? '' : EITR_PILL;
+  else if (t.includes('third-party')) h += '<span class="pill p-3p">THIRD-PARTY</span>';
   if (rec && rec.faq) h += '<span class="pill p-faq">FAQ</span>';
   if (rec && rec.hb) h += '<span class="pill p-house">HOMEBREW</span>';
+  h += techPill(rec); // rare or missing at the campaign's technology level
   return h;
 }
 const PILL = {HOMEBREW:'p-house',RAW:'p-raw',FAQ:'p-faq','HOUSE RULE':'p-house','ASK YOUR GM':'p-ask','THIRD-PARTY':'p-3p','CHECK':'p-check','GM RULING':'p-gm'};
@@ -91,24 +107,73 @@ const pill = l => `<span class="pill ${PILL[l.split(' (')[0]] || 'p-check'}">${e
 
 /* ---------- indexes ---------- */
 const byName = arr => { const m = new Map(); arr.forEach(x => { const k = lc(x.n); if (!m.has(k)) m.set(k, x); }); return m; };
+/* The reference files write some spells twice in one name: "Summon Monster 1 (Summon Monster I)". Here they have the name
+   the rules use, "Summon Monster I"; the written one still finds them (guides, characters saved before v0.45). */
+const SPELL_WRITTEN = []; // [name in the files, spell]
+for (const s of D.spells) { const m = /^(Summon .+) \d \((\1 [IVX]+)\)$/.exec(s.n); if (m) { SPELL_WRITTEN.push([s.n, s]); s.n = m[2]; } }
 const FEAT = byName(D.feats), SPELL = byName(D.spells), TRAIT = byName(D.traits);
+for (const [n, s] of SPELL_WRITTEN) SPELL.set(lc(n), s);
+/** What a spell on a character or in a guide is: { sp, base, tag }. "Fireball (quickened)" is Fireball with the tag
+    " (quickened)", but brackets can belong to the name ("Burning Arc (Hidden Sultanate)"), so the whole name is looked up first.
+    "greater shout" is "Shout, Greater". sp is undefined for a spell the reference files don't have. Every place that
+    needs the spell behind a name uses this or spellNamed(). */
+function spellParts(name) {
+  const full = String(name || '').replace(/’/g, "'").trim(), find = n => { const m = /^(lesser|greater|mass|communal|improved|major|minor|supreme) (.+)$/i.exec(n); return SPELL.get(lc(n)) || (m && SPELL.get(lc(m[2] + ', ' + m[1]))) || undefined; };
+  let base = full; for (;;) {
+    const sp = find(base); if (sp) return { sp, base: sp.n, tag: full.slice(base.length) };
+    const m = /\s*\([^()]*\)$/.exec(base); if (!m || !m.index) return { sp: undefined, base, tag: full.slice(base.length) };
+    base = base.slice(0, m.index);
+  }
+}
+/** The spell a rule, a guide or a character names, however it writes it (undefined: not in the reference files). */
+const spellNamed = n => spellParts(n).sp;
+/** The same name as the reference files write it, with its tag. */
+const normSpellName = n => { const p = spellParts(n); return (p.sp ? p.base : p.base.replace(/\b\w/g, ch => ch.toUpperCase())) + p.tag; };
 /* Archetypes by name. 17 names belong to two or three classes (Sniper: rogue and slayer; Infiltrator: inquisitor,
    investigator and ranger...), and the character stores only names, so get() returns the one for a class the character
    has (archFits, 12-classes.js), else the first. */
 const ARCH = (() => { const all = new Map(); for (const a of D.archetypes) { const k = lc(a.n); if (!all.has(k)) all.set(k, []); all.get(k).push(a); }
   return { all, get(k) { const l = all.get(lc(k)); if (!l) return undefined; if (l.length === 1 || !C) return l[0]; const held = archClasses(); return l.find(a => archFits(a, held)) || l[0]; } }; })();
 const ITEM = byName(D.items), EQUIP = byName(D.equipment), RACE = byName(D.races);
+for (const e of D.equipment) { const m = /^(.+) \(\d+\)$/.exec(e.n); if (m && e.dmg && /^weapons/.test(e.g || '') && !EQUIP.has(lc(m[1]))) EQUIP.set(lc(m[1]), e); } // sold by the handful: "Shuriken (5)"
 const WEAPON_NAMES = () => D.equipment.filter(e => /^weapons/.test(e.g || '')).map(e => e.n);
 // FEAT_E: The Elephant in the Room's own feat versions, used while it is on (71-feat-eitr.js)
 const FEAT_E = byName((D.eitr && D.eitr.feats) || []);
 function findFeat(n) { if (!n) return null; if (C && C.eitr) { const e = FEAT_E.get(lc(n)) || FEAT_E.get(lc(n.replace(/\s*\(.*\)\s*$/, ''))); if (e) return e; } let f = FEAT.get(lc(n)); if (f) return f; const b = n.replace(/\s*\(.*\)\s*$/, ''); return FEAT.get(lc(b)) || null; }
-function featParam(n) { const m = /\(([^)]*)\)\s*$/.exec(n || ''); return m ? m[1] : ''; }
+/** The choice in a feat's name, brackets inside it included: "Skill Focus (Perform (sing))" -> "Perform (sing)". */
+function featParam(n) { const m = /\(((?:[^()]|\([^()]*\))*)\)\s*$/.exec(n || ''); return m ? m[1] : ''; }
 function findItem(n) {
-  if (!n) return null; const k = lc(n); const hit = ITEM.get(k) || EQUIP.get(k); if (hit) return hit;
+  if (!n) return null; const k = lc(n); const hit = ITEM.get(k) || EQUIP.get(k); if (hit) return hit.gp == null && variantItem(k) || hit;
   const b = k.replace(/\s*×\s*\d+$/, '').replace(/\s*\((off hand|main hand|[^)]*charges)\)$/, '').trim();
   const ioun = /^(.+?) ioun stone$/.exec(b); // "pale green prism ioun stone" is listed as "Pale Green Prism (Normal) Ioun Stone"
-  return ITEM.get(b) || ITEM.get(b.replace(/\s*\+\d+$/, '')) || (ioun && ITEM.get(ioun[1] + ' (normal) ioun stone')) || EQUIP.get(b.replace(/^\+\d\s+/, '').replace(/^(masterwork|mithral|darkwood|cold iron|adamantine)\s+/, '')) || null;
+  return ITEM.get(b) || ITEM.get(b.replace(/\s*\+\d+$/, '')) || (ioun && ITEM.get(ioun[1] + ' (normal) ioun stone')) || EQUIP.get(b.replace(/^\+\d\s+/, '').replace(/^(masterwork|mithral|darkwood|cold iron|adamantine)\s+/, '')) || variantItem(b) || null;
 }
+/* Items sold in several sizes or grades under one entry: "Tent (small)", "Pearl of Power (1st)", "Rod of Metamagic,
+   Extend (lesser)". The entry lists them in one price line, "10 gp (small), 15 gp (medium)"; variantItem gives the
+   entry with that size's own price and weight. Indexed on first use. */
+let VARIANTS = null;
+const variantParts = s => { const out = {}; for (const m of String(s || '').matchAll(/([^()]*?)\s*\(\s*([^()]+?)\s*\)(?:,\s*|$)/g)) out[lc(m[2])] = m[1].trim(); return out; };
+const coins = s => { const m = /^([\d,.]+)\s*(gp|sp|cp)/.exec(s || ''); return m ? +m[1].replace(/,/g, '') * { gp: 1, sp: 0.1, cp: 0.01 }[m[2]] : null; };
+function variantItem(name) {
+  const m = /^(.+?)\s*\(([^()]+)\)$/.exec(lc(name)); if (!m) return null;
+  if (!VARIANTS) { VARIANTS = new Map(); for (const x of [...D.items, ...D.equipment]) if (x.gp == null && /\)/.test(x.price || x.cost || '')) { const k = lc(x.n.replace(/\s*\([^()]*\)$/, '')); if (!VARIANTS.has(k)) VARIANTS.set(k, x); } }
+  const rec = VARIANTS.get(m[1]); if (!rec) return null;
+  if (!rec.variants) Object.defineProperty(rec, 'variants', { value: {} }); if (rec.variants[m[2]]) return rec.variants[m[2]];
+  const price = coins(variantParts(rec.price || rec.cost)[m[2]]); if (price == null) return null;
+  const label = new RegExp('\\(\\s*(' + m[2].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\s*\\)', 'i').exec(rec.price || rec.cost)[1];
+  return rec.variants[m[2]] = Object.create(rec, { n: { value: rec.n.replace(/\s*\([^()]*\)$/, '') + ` (${label})`, enumerable: true }, gp: { value: price, enumerable: true }, wt: { value: variantParts(rec.wt)[m[2]] ?? rec.wt, enumerable: true } });
+}
+/* Weights. "33-1/2 lbs." -> 33.5. Magic items keep theirs in the rules text ("Weight 5 lbs."); a magic weapon or armor
+   weighs what its base item does, half in mithral or darkwood. gearWeight: one gear row, times its "×N"; use this,
+   not findItem(...).wt, wherever a row's weight is needed. */
+const pounds = s => { const m = /(\d[\d,]*(?:\.\d+)?)?(?:\s*[-–\s]\s*)?(?:(\d+)\/(\d+))?\s*lbs?\b/i.exec(String(s || '')); if (!m) return 0; const t = /^\s*(\d+)\/(\d+)\s*lb/.exec(String(s)); return t ? t[1] / t[2] : (m[1] ? +m[1].replace(/,/g, '') : 0) + (m[2] ? m[2] / m[3] : 0); };
+function itemWeight(rec, name) {
+  if (!rec) return 0;
+  const w = rec.wt != null ? pounds(rec.wt) : ITEM.get(lc(rec.n)) === rec || rec.slot ? pounds((/^(?:Slot|Aura|Price)[^\n]*?\bWeight\s+([^\n;]+)/m.exec(rec.text || '') || [])[1]) : 0;
+  return /^(armor-|weapons-)/.test(rec.g || '') && !/weapons-(a|f|p|u)-/.test(rec.g) && /\b(mithral|darkwood)\b/i.test(name || '') ? w / 2 : w;
+}
+const gearQty = g => +((/×\s*(\d+)\s*$/.exec(String(g.item || '')) || [])[1] || 1);
+const gearWeight = g => (g.made && !g.made.base ? 0 : itemWeight(findItem((g.made && g.made.base) || g.item), g.item)) * gearQty(g);
 
 /* guide ratings */
 // Guides name rating kinds differently across versions; the builder looks them up under one name.
@@ -142,7 +207,7 @@ function addRatings(g) {
     if (!RAT.has(kind + ':' + lc(name))) RLIST.push({ kind, n: name });
     put(kind + ':' + lc(name));
     // "db" is the reference-data name; for class features it is the class name, so it is not an alias there
-    if (v.db && !D.classes[v.db] && kind !== 'feature') for (const d of String(v.db).split(/;\s*/)) { put(kind + ':' + lc(d)); put(kind + ':' + lc(d.replace(/ Racial Traits$| \((Combat|Monster|General|Ex|Su|Sp)\)$/, ''))); }
+    if (v.db && !D.classes[v.db] && kind !== 'feature') for (const d of String(v.db).split(/;\s*/)) { put(kind + ':' + lc(kind === 'spell' ? normSpellName(d) : d)); put(kind + ':' + lc(d.replace(/ Racial Traits$| \((Combat|Monster|General|Ex|Su|Sp)\)$/, ''))); }
   }
 }
 const EMPTY_GUIDE = { guide: '', title: 'No guide', version: '', ratings: {}, rating_scale: { labels: {} }, builds: [], sections: {} };
@@ -199,26 +264,21 @@ const PERFORM_TYPES = { act: 'Perform (act)', comedy: 'Perform (comedy)', dance:
 const vpSkills = perf => VP[lc(perf).replace(/^perform \(|\)$/g, '')] || [];
 
 /* skills */
+// The kinds of Craft, Perform and Profession the Core Rulebook names; players can type others on the Skills tab
+const kindsNamed = (skill, kinds) => kinds.split(', ').map(k => `${skill} (${k})`);
+const SKILL_KINDS = {
+  Craft: kindsNamed('Craft', 'alchemy, armor, baskets, books, bows, calligraphy, carpentry, cloth, clothing, glass, jewelry, leather, locks, paintings, pottery, sculptures, ships, shoes, stonemasonry, traps, weapons'),
+  Perform: Object.values(PERFORM_TYPES),
+  Profession: kindsNamed('Profession', 'architect, baker, barrister, brewer, butcher, clerk, cook, courtesan, driver, engineer, farmer, fisherman, gambler, gardener, herbalist, innkeeper, librarian, merchant, midwife, miller, miner, porter, sailor, scribe, shepherd, soldier, stable master, tanner, trapper, woodcutter'),
+};
 const SKILL = new Map(D.skills.map(s => [s.n, s]));
 const BG = new Set(D.background_skills);
 function skillBase(n) { const b = n.replace(/\s*\(.*\)$/, ''); return SKILL.has(n) ? n : b; }
 function skillAbil(n) { const s = SKILL.get(n) || SKILL.get(skillBase(n)); return s ? s.a : 'Int'; }
-// Class skills: the union of every class taken.
-function classSkillList() { const s = new Set(); for (const [c] of heldClasses()) for (const k of CLS(c).cskills || []) s.add(k); for (const l of hookAll('classSkills', (h, n) => h(n))) for (const k of l) s.add(k); for (const k of traitClassSkills()) s.add(k); return s; }
-function isClassSkill(n) {
-  const cs = classSkillList(); const b = skillBase(n);
-  if (cs.has(n) || cs.has(b)) return true;
-  if (b === 'Knowledge' || n.startsWith('Knowledge')) return cs.has('Knowledge (all)') || cs.has('Knowledge (all skills taken individually)');
-  if (n === 'Lore') return true; // Unchained: Lore is always a class skill (background skills only)
-  if (n.startsWith('Artistry')) return cs.has('Craft') || cs.has('Perform');
-  return false;
-}
 function isBgSkill(n) { return BG.has(n) || BG.has(skillBase(n)); }
 const ARMOR_CHECK = new Set(['Str', 'Dex']);
 
 /* weapon proficiencies per class: { simple, martial, list }, read from the class text by build_data.py */
-const PROFS = {}; for (const [cn, c] of Object.entries(D.classes)) PROFS[cn] = c.prof || { simple: false, martial: false, list: [], armor: [] };
-const profOk = name => profList().list.some(x => lc(name).startsWith(x.replace(/s$/, '')));
 /* The Elephant in the Room notes: guides store them in two shapes (bard: elephant_in_the_room.depends_on_eitr,
    druid complete: eitr.dependent_keys). EITR() gives one view: { source, page, note(name, kind) }. */
 function EITR() {

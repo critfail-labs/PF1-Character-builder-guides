@@ -191,7 +191,7 @@ const artExt = u => (/^data:image\/(\w+)/.exec(u || '') || [, 'png'])[1].replace
 /* ----- the tab ----- */
 VIEWS.story = () => {
   const tk = tokenOf(), words = (String(C.backstory || '').match(/\S+/g) || []).length;
-  const art = C.art ? `<div class="artbox"><img src="${C.art}" alt="Character art"></div>
+  const art = C.art ? `<div class="artbox"><img src="${esc(C.art)}" alt="Character art"></div>
     <div class="row"><label class="btn">Change picture…<input type="file" id="storyArt" accept="image/*" hidden></label><button class="btn" data-act="artSave">Save the picture as a file</button><button class="btn" data-act="artDel">Remove picture</button></div>`
     : `<div class="artbox empty" id="artDrop"><p><b>Drop a picture here</b>, paste one (Ctrl+V), or</p><label class="btn pri">Choose a picture…<input type="file" id="storyArt" accept="image/*" hidden></label><p class="small mut">JPG, PNG, WebP or GIF. It's shrunk to ${ART_MAX} px and saved inside the character file.</p></div>`;
   const tok = C.art ? `<div class="card"><h2>Token</h2>

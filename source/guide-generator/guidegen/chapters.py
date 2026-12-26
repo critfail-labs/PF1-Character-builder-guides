@@ -49,9 +49,9 @@ def progression_table(ref, cls, casting=True):
     return Table(['Lvl', 'BAB', 'Fort', 'Ref', 'Will', 'Special'], rows, [0.05, 0.12, 0.06, 0.06, 0.06, 0.65])
 
 
-def ratings_and_labels(c, noun, doc='tome'):
+def ratings_and_labels(c, noun, doc='tome', faq=True):
     """The rating scale and label key tables. noun: who the ratings are for, plural ('wizards', 'mythic champions').
-    doc: what the document calls itself ('tome', or 'guide' for the general guides)."""
+    doc: what the document calls itself ('tome', or 'guide' for the general guides). faq=False for a guide with no official FAQs chapter."""
     c.table(['Rating', 'What it means'], [
         ['{{rating:5}}', 'Build-defining. Plan around it.'],
         ['{{rating:4}}', f'Excellent for most {noun} who can use it.'],
@@ -64,7 +64,7 @@ def ratings_and_labels(c, noun, doc='tome'):
          '**The Elephant in the Room** (Mammoth Island, 2021) is a third-party feat overhaul. It is **off by default**: every main rating '
          'assumes official rules only. A teal line under an entry gives its rating with EitR on. '
          '[[ch:the-elephant-in-the-room|The Elephant in the Room chapter]] lists everything in this ' + doc + ' that depends on it.'],
-        ['{{label:faq}}', f'An official FAQ answer changes or clarifies the entry. [[ch:faqs|The official FAQs chapter]] summarizes the ones {noun} need.'],
+        *([['{{label:faq}}', f'An official FAQ answer changes or clarifies the entry. [[ch:faqs|The official FAQs chapter]] summarizes the ones {noun} need.']] if faq else []),
         ['{{label:house}}', 'A Gambit table rule ([[ch:gambit]]). Shown beside the rules-as-written number, never in place of it.'],
         ['{{label:ask}}', 'Tables disagree or the rules are unclear. Each one is numbered and explained in [[ch:ask-your-gm]].'],
         ['[3.5e-era, reprinted]', 'D&D 3.5-era material that MathFinder reprinted (shown in grey under the name).'],
@@ -78,19 +78,26 @@ def how_to_use(g, intro, lvl_note, extra_assumptions=()):
     c.p(intro, 'lead')
     c.callout('tip', 'Quick start',
               f'New to the {cls}? Read the {g.cls} at a Glance ([[ch:glance]]), pick a Build Path from the table there, and follow its level table. '
-              'Every name in that table links to its rating, and every rating links to its rules on Archives of Nethys.')
+              'Every name in that table links to its rating, and every rating links to its rules' + (' online.' if g.third_party else ' on Archives of Nethys.'))
     ratings_and_labels(c, g.cls_plural, g.noun)
     c.callout('note', 'Standard assumptions',
               '**Ability scores:** 25-point buy (the level-12 standard), every score 8 to 18 before race. Other arrays are in [[ch:abilities]].',
               ('**Race:** official races, or a custom race of 25 RP for the sample builds.' if g.has_samples else '**Race:** official races.'),
               '**Wealth:** 108,000 gp at 12th level and 880,000 gp at 20th (the wealth-by-level figures this project uses; the table itself is not in the reference files).',
-              '**Sources:** official material only for every main rating. Third-party material appears only in teal, labelled THIRD-PARTY.',
+              _source_note(g),
               f'**Lvl** {lvl_note}',
               (f'{g.community_note} They sit under the entry name in small type. They are opinions, not rules; the squares are this {g.noun}\'s own ratings.'
                if g.community_note else f'**Ratings** are this {g.noun}\'s own; no community ratings appear.'),
               *extra_assumptions,
               'Rules text comes from the reference files. The Index gives the file and lines of every rated entry so you can check it.')
     return c
+
+
+def _source_note(g):
+    if g.third_party:
+        return (f'**Sources:** the {g.cls.lower()}, its options and its own feats are THIRD-PARTY material from {g.third_party["book"]}. Everything '
+                'else behind a main rating is official material. The Elephant in the Room is a separate third-party option and appears only in teal.')
+    return '**Sources:** official material only for every main rating. Third-party material appears only in teal, labelled THIRD-PARTY.'
 
 
 def path_list_intro(g, c):
@@ -148,6 +155,9 @@ def gambit(g, rows):
     c.callout('house', 'House rules (Gambit only)',
               'These come from the Gambit home rules (Discord). They apply only to Gambit characters, never to the main ratings.')
     common = [r if g.has_samples or 'sample builds' not in r[1] else [r[0], 'Add it to your own hit point total.'] for r in GAMBIT_COMMON]
+    if g.third_party:     # the class itself needs the GM's yes
+        common = [[r[0], f'The {g.cls.lower()} is third-party material, so ask before you play one. EitR is the exception (it is listed as in use).']
+                  if r[0].startswith('Third-party') else r for r in common]
     c.table(['House rule', f'What it means for {article(g.cls)} {g.cls.lower()}'], common + list(rows), [0.36, 0.64], small=False)
     return c
 
@@ -179,6 +189,8 @@ def sources(g, community, ideas):
     c.bullets([
         '**Rules text** comes from the reference files (builder-ref, generated from the Markdown masters in Reference files). Every rated name was checked '
         'against it by the build; the Index gives each entry\'s file and lines.',
+        *([f'**The class** is from {g.third_party["book"]}, used under the Open Game License. Its rules text is from {g.third_party["url"]}. '
+           f'Copyright notice: {g.third_party["section15"]}.'] if g.third_party else []),
         f'**Ratings** are this {g.noun}\'s own. {community} No RPGBOT text or ratings appear anywhere.',
         f'**Build Paths** were checked against the reference files for every feat, spell, item and archetype they name. {ideas}',
         '**The Elephant in the Room** content comes from the EitR PDF in Reference files and is labelled THIRD-PARTY wherever it appears.',

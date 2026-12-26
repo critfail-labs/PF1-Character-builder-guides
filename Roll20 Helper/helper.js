@@ -2,16 +2,19 @@
    Runs inside the Roll20 game page (app.roll20.net/editor) and adds a small "MF1 Helper" button at the bottom left.
    Its panel lists the characters you can edit and offers, for each one:
      - Back up: save the character to a .json file (same format as the VTT Enhancement Suite export).
-     - Load builder file: replace the character's sheet with a file from the MathFinder Character Builder's Roll20 button
-       (any VTTES schema 2/3 character file works). A backup is saved first, every time.
+     - Load builder file: replace the character's sheet with a file from the MF1 Character Builder's Roll20 button
+       (any VTTES schema 2/3 character file works). A backup is saved first, unless the tick for it is off.
    Why this exists: the VTT Enhancement Suite add-on stopped starting on Roll20's newer engine (Jumpgate), because it
    waits for a "d20" object that page no longer has. The character data it needs (window.Campaign and its Backbone
    collections) is still there, so this helper uses only that.
-   v0.2: the MathFinder Character Builder's Roll20 button can talk to this helper (through bridge-builder.js, bg.js and
+   v0.2: the MF1 Character Builder's Roll20 button can talk to this helper (through bridge-builder.js, bg.js and
    bridge-roll20.js): it asks for the list of characters, a backup of one, and to load a file onto one. The builder
    writes the backup into the player's chosen archive folder before it asks to load anything. Backups made from this
    panel go into a folder picked here once (remembered by this browser for app.roll20.net), else to Downloads.
    Backup files are named "<sheet name> Archived <HHMM> <DD MON YYYY>.json" (24-hour local time).
+   v0.3: a builder file with a picture and token (Story tab) puts them on the character through Roll20's own picture
+   box (putArt), so Roll20 uploads them to the player's art library.
+   v0.5: live link with the builder and the builder shown over the sheet (link.js).
    What it never does: it sends nothing anywhere outside this browser, and leaves a character's permissions
    (who controls it, who sees it), tags and token alone. It only touches characters Roll20 lets you edit. */
 (() => {
@@ -19,7 +22,8 @@
   if (window.__pf1Roll20Helper) return;
   window.__pf1Roll20Helper = true;
 
-  const VERSION = '0.2.0';
+  const VERSION = '0.6.4';
+  const POPPED = /^\/editor\/(character|popout)/.test(location.pathname); // a sheet in a browser window of its own, without the game
   const $ = (tag, props = {}, kids = []) => { const e = Object.assign(document.createElement(tag), props); for (const k of [].concat(kids)) e.append(k); return e; };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const campaign = () => window.Campaign;
@@ -52,11 +56,11 @@
     await new Promise(ok => { if (typeof pc._getLatestBlob !== 'function') return ok(); const t = setTimeout(ok, 3000); try { pc._getLatestBlob('bio', () => { clearTimeout(t); ok(); }); } catch (e) { clearTimeout(t); ok(); } });
   }
   function snapshot(pc) {
-    const blobs = pc._blobcache || {};
+    const blobs = pc._blobcache || {}, plain = window.MF1Roll20Helper.link.plain, own = plain && plain(pc); // own: its values without buffs that are on now (link.js), or null
     return { schema_version: 3, type: 'character', character: {
       oldId: pc.id || '', name: pc.get('name') || '', avatar: pc.get('avatar') || '', bio: blobs.bio || '', gmnotes: blobs.gmnotes || '', defaulttoken: blobs.defaulttoken || '',
       tags: pc.get('tags') || '', controlledby: pc.get('controlledby') || '', inplayerjournals: pc.get('inplayerjournals') || '',
-      attribs: pc.attribs.models.map(a => ({ name: a.get('name'), current: a.get('current') ?? '', max: a.get('max') ?? '', id: a.get('id') || a.id })),
+      attribs: pc.attribs.models.filter(a => !own || own[a.get('name')]).map(a => { const p = own && own[a.get('name')]; return { name: a.get('name'), current: p ? p[0] : a.get('current') ?? '', max: p ? p[1] : a.get('max') ?? '', id: a.get('id') || a.id }; }),
       abilities: pc.abilities.models.map(a => ({ name: a.get('name'), description: a.get('description') ?? '', istokenaction: !!a.get('istokenaction'), action: a.get('action') ?? '', order: a.get('order') ?? -1 })) } };
   }
   const safeName = n => String(n).replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim();
@@ -124,6 +128,7 @@
   async function overwrite(pc, ch, say) {
     let data = ch;
     if (ch.oldId) { const s = JSON.stringify(ch).split(ch.oldId).join(pc.id); data = JSON.parse(s); }
+    if (window.MF1Roll20Helper.link.forget) await window.MF1Roll20Helper.link.forget(pc);
     say('Removing the old sheet values…');
     for (const coll of [pc.attribs, pc.abilities]) { let guard = coll.length + 5; while (coll.length && guard-- > 0) coll.models[coll.length - 1].destroy(); }
     const save = { name: data.name || pc.get('name') }; if (data.avatar) save.avatar = data.avatar;
@@ -138,12 +143,66 @@
       await sleep(1500);
       const have = new Set(pc.attribs.models.map(a => a.get('name')));
       const missing = data.attribs.filter(a => !have.has(a.name));
-      if (!missing.length) return { written: data.attribs.length, missing: 0 };
+      if (!missing.length) return { written: data.attribs.length, missing: 0, art: await putArt(pc, data.pf1_art, say) };
       say(`Roll20 dropped ${missing.length} values; writing them again…`); put(missing);
     }
     const have = new Set(pc.attribs.models.map(a => a.get('name')));
-    return { written: data.attribs.length, missing: data.attribs.filter(a => !have.has(a.name)).length };
+    return { written: data.attribs.length, missing: data.attribs.filter(a => !have.has(a.name)).length, art: await putArt(pc, data.pf1_art, say) };
   }
+
+  /** A builder file also carries the builder's own character (pf1_build). It goes into this browser's storage, not on the
+      sheet, so that linking later knows at which level everything was taken (link.js). */
+  async function keepBuild(pc, ch) {
+    const keep = window.MF1Roll20Helper.link.remember, save = ch.pf1_build; if (!keep) return;
+    if (save && !save.art && ch.pf1_art) save.art = ch.pf1_art.portrait;
+    try { await keep(pc, save || null); } catch (e) { console.warn('[MF1 Helper] could not remember the character', e); }
+  }
+
+  // ---------- picture and token (v0.3) ----------
+  /* A builder file can carry character.pf1_art = { portrait, token, portraitFile, tokenFile } (data URLs). Roll20
+     only shows pictures that are in its own art library, so they can't just be written into the character: the
+     helper hands each file to Roll20's own picture drop box in the character's Edit window, the same as dragging a
+     file from the desktop, and Roll20 uploads it. The token goes up first (its library address becomes the default
+     token's picture), then the portrait (it stays as the character's picture). If Roll20 doesn't take a file within
+     a few seconds, nothing else changes and the result says why, so the builder can show the drag-it-yourself steps. */
+  const ART_WAIT = 12000;
+  const thumbOf = u => String(u).replace(/\/(max|med|original)\.(png|jpe?g|webp|gif)/i, '/thumb.$2');
+  /** The character's picture drop box, opening its Edit window if needed. null when it can't be found. */
+  async function avatarZone(pc) {
+    const find = () => { const roots = [pc.editview && pc.editview.el, ...document.querySelectorAll(`[data-characterid="${pc.id}"]`)].filter(Boolean);
+      for (const r of roots) { const z = r.querySelector && r.querySelector('.avatar.dropbox, .avatar .dropbox, .avatar, [data-avatar-drop]'); if (z && z.isConnected) return z; } return null; }; // only a box that is on screen
+    let z = find(); if (z) return z;
+    try { if (pc.editview && typeof pc.editview.showDialog === 'function') pc.editview.showDialog(); else if (pc.view && typeof pc.view.showDialog === 'function') pc.view.showDialog(); } catch (e) { console.warn('[MF1 Helper] could not open the Edit window', e); }
+    for (let i = 0; i < 20 && !(z = find()); i++) await sleep(250);
+    return z;
+  }
+  /** Drops one picture file on Roll20's drop box and waits for the character's picture to change. Returns the new address or ''. */
+  async function dropPicture(pc, zone, dataUrl, name) {
+    const before = pc.get('avatar') || '';
+    const blob = await (await fetch(dataUrl)).blob(), file = new File([blob], name || 'picture.png', { type: blob.type || 'image/png' });
+    const dt = new DataTransfer(); dt.items.add(file);
+    for (const type of ['dragenter', 'dragover', 'drop']) zone.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: dt }));
+    for (let t = 0; t < ART_WAIT; t += 300) { await sleep(300); const a = pc.get('avatar') || ''; if (a && a !== before && !/^data:|^blob:/.test(a)) return a; }
+    return '';
+  }
+  /** Puts the file's portrait and token on pc. Returns { portrait: bool, token: bool, reason }. */
+  async function putArt(pc, art, say) {
+    const out = { portrait: false, token: false, reason: '' };
+    if (!art || !(art.portrait || art.token)) return out;
+    say('Putting the picture and token on the character…');
+    const zone = await avatarZone(pc);
+    if (!zone) { out.reason = 'Roll20 did not show the picture box of the character\'s Edit window.'; return out; }
+    if (art.token) {
+      const u = await dropPicture(pc, zone, art.token, art.tokenFile || 'token.png');
+      if (u) { const tok = { imgsrc: thumbOf(u), represents: pc.id, name: pc.get('name') || '', showname: true, width: 70, height: 70, layer: 'objects' };
+        try { if (typeof pc.updateBlobs === 'function') pc.updateBlobs({ defaulttoken: JSON.stringify(tok) }); pc.save({ defaulttoken: Date.now() }); out.token = true; } catch (e) { console.warn('[MF1 Helper] default token', e); } }
+      else out.reason = 'Roll20 did not take the token picture.';
+    }
+    if (art.portrait) { const u = await dropPicture(pc, zone, art.portrait, art.portraitFile || 'portrait.png'); out.portrait = !!u; if (!u) out.reason = 'Roll20 did not take the picture.'; }
+    return out;
+  }
+  const artNote = a => !a || (!a.portrait && !a.token && !a.reason) ? '' : a.portrait && (a.token || !a.reason) ? '\nPicture' + (a.token ? ' and token added. If the token looks wrong on the map, set it again under Edit > Default Token.' : ' added.')
+    : `\nPicture and token: ${a.reason} Open the character's Edit window and drag the portrait file (saved by the builder) onto the picture box.`;
 
   // ---------- panel ----------
   const css = `#pf1h-btn{position:fixed;left:8px;bottom:8px;z-index:2147483000;background:#7a2e1f;color:#fff;border:0;border-radius:6px;padding:6px 10px;font:600 12px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 6px #0006}
@@ -153,6 +212,8 @@
 #pf1h-panel button.go{background:#7a2e1f;color:#fff}#pf1h-panel .msg{margin-top:8px;padding:6px;background:#f3ead9;border-radius:4px;white-space:pre-wrap}#pf1h-panel .small{font-size:11px;color:#666}
 #pf1h-panel input[type=search]{width:100%;box-sizing:border-box;margin:4px 0;padding:4px}`;
   let panel, msgBox, filter = '';
+  let saveOld = true;      // back up before replacing (the tick in the panel; this browser remembers it)
+  let builderLink = null;  // may the helper run on the builder page, a file on this computer? null = not known yet
   const say = t => { if (msgBox) msgBox.textContent = t; };
 
   function renderPanel() {
@@ -160,10 +221,15 @@
     const chars = editableCharacters().filter(pc => !filter || String(pc.get('name')).toLowerCase().includes(filter));
     panel.replaceChildren(
       $('h3', { textContent: 'MF1 Builder Roll20 Helper' }),
-      $('div', { className: 'small', textContent: `Characters you can edit (${chars.length}). "Load builder file" replaces that character's sheet; a backup file is saved first.` }),
+      $('div', { className: 'small', textContent: `Characters you can edit (${chars.length}). "Load builder file" replaces that character's sheet.` }),
+      $('label', { className: 'small' }, [Object.assign($('input', { type: 'checkbox', id: 'pf1h-keep', checked: saveOld }), { onchange: e => { saveOld = e.target.checked; store.set('saveOld', saveOld); renderPanel(); } }),
+        saveOld ? ' Save a backup of the old sheet first' : ' Save a backup of the old sheet first (off: a replaced sheet can\'t be brought back)']),
+      builderLink === false ? $('div', { className: 'msg' }, [$('b', { textContent: 'The builder can\'t reach this helper yet. ' }), 'Turn on "Allow access to file URLs" for it, then reload the builder page and this one (F5). ',
+        Object.assign($('button', { textContent: 'Open that setting' }), { onclick: () => window.postMessage({ pf1h: 'ext', cmd: 'settings' }, '*') })]) : '',
       Object.assign($('input', { type: 'search', placeholder: 'Filter by name', value: filter }), { oninput: e => { filter = e.target.value.toLowerCase(); renderPanel(); const f = panel.querySelector('input[type=search]'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }),
       ...chars.map(pc => $('div', { className: 'row' }, [
         $('span', { className: 'nm', textContent: pc.get('name') || '(no name)', title: pc.get('name') || '' }),
+        window.__pf1Roll20Link ? Object.assign($('button', { textContent: window.MF1Roll20Helper.link.linked(pc.id) ? 'Open' : 'Link', title: window.MF1Roll20Helper.link.linked(pc.id) ? 'Open the builder for this linked sheet' : 'Show this sheet in the builder and keep both in step' }), { onclick: () => window.MF1Roll20Helper.link.open(pc) }) : '',
         Object.assign($('button', { textContent: 'Back up' }), { onclick: () => backUp(pc) }),
         Object.assign($('button', { className: 'go', textContent: 'Load builder file' }), { onclick: () => pickAndLoad(pc) })])),
       chars.length ? '' : $('div', { className: 'msg', textContent: campaign() ? 'No characters you can edit here. Ask your GM to give you control of your character (Edit character > "Can Be Edited & Controlled By").' : 'Waiting for the game to finish loading…' }),
@@ -179,41 +245,42 @@
   }
 
   async function pickAndLoad(pc) {
+    const keepOld = saveOld; // what the tick said when the button was clicked
     // Ask for the backup folder now, while the click still counts (the browser only shows its prompt after a click).
-    const first = FOLDER_OK && !(await store.get('archive'));
-    const dir = await folderForBackup();
+    const first = keepOld && FOLDER_OK && !(await store.get('archive'));
+    const dir = keepOld ? await folderForBackup() : null;
     if (first && dir) { say(`Backups will go to your "${dir.name}" folder. Now click "Load builder file" again to pick the file.`); return; }
     const inp = $('input', { type: 'file', accept: '.json,application/json' });
     inp.onchange = async () => {
       const f = inp.files[0]; if (!f) return;
       let ch; try { ch = readCharacterFile(await f.text()); } catch (e) { say(e.message); return; }
       const name = pc.get('name') || 'this character';
-      if (!window.confirm(`Replace the sheet of "${name}" with "${f.name}" (${ch.name || 'no name'})?\n\nEverything on that sheet is replaced. A backup of it is saved ${folderName ? `to your "${folderName}" folder` : 'to your Downloads folder'} first.`)) { say('Cancelled. Nothing changed.'); return; }
+      if (!window.confirm(`Replace the sheet of "${name}" with "${f.name}" (${ch.name || 'no name'})?\n\nEverything on that sheet is replaced. ${keepOld ? `A backup of it is saved ${folderName ? `to your "${folderName}" folder` : 'to your Downloads folder'} first.` : 'NO backup is saved: the old sheet can\'t be brought back.'}`)) { say('Cancelled. Nothing changed.'); return; }
       try {
         say(`Loading ${name}…`); await hydrateAll(pc);
-        const snap = snapshot(pc);
-        let where; try { where = await saveBackup(archivedName(name), snap, dir); } catch (e) { say('Could not save the backup, so nothing was changed: ' + e.message); return; }
-        say(`Backup saved to ${where}. Replacing the sheet…`);
-        const r = await overwrite(pc, ch, say);
+        let where = '';
+        if (keepOld) { try { where = await saveBackup(archivedName(name), snapshot(pc), dir); } catch (e) { say('Could not save the backup, so nothing was changed: ' + e.message); return; } }
+        say(`${where ? `Backup saved to ${where}. ` : ''}Replacing the sheet…`);
+        const r = await overwrite(pc, ch, say); await keepBuild(pc, ch);
         say(r.missing
-          ? `Done, but ${r.missing} of ${r.written} values did not save. Close the sheet, reload Roll20 (F5) and load the file again. Your backup is in ${where.replace(/ as .*/, '')}.`
-          : `Done: ${r.written} values written to "${ch.name || name}".\nClose the character sheet and open it again. On its Configuration tab, click RECALC.`);
+          ? `Done, but ${r.missing} of ${r.written} values did not save. Close the sheet, reload Roll20 (F5) and load the file again.${where ? ` Your backup is in ${where.replace(/ as .*/, '')}.` : ''}`
+          : `Done: ${r.written} values written to "${ch.name || name}".${artNote(r.art)}\nClose the character sheet and open it again. On its Configuration tab, click RECALC.`);
         renderPanel();
-      } catch (e) { console.error(e); say('Something went wrong: ' + e.message + '\nYour backup was saved first; load it the same way to put the old sheet back.'); }
+      } catch (e) { console.error(e); say('Something went wrong: ' + e.message + (keepOld ? '\nIf a backup was saved, load it the same way to put the old sheet back.' : '\nReload Roll20 (F5) and load the file again.')); }
     };
     inp.click();
   }
 
-  // ---------- requests from the MathFinder Character Builder (relayed by bridge-roll20.js) ----------
+  // ---------- requests from the MF1 Character Builder (relayed by bridge-roll20.js) ----------
   const gameName = () => String(document.title || '').replace(/\s*\|\s*Roll20.*$/i, '').trim() || 'Roll20 game';
   const findPc = id => { const pc = editableCharacters().find(p => p.id === id); if (!pc) throw new Error('That character is gone or you can no longer edit it. Click Try again for a fresh list.'); return pc; };
   async function waitForGame() { for (let i = 0; i < 60 && !(campaign() && campaign().characters); i++) await sleep(500); if (!(campaign() && campaign().characters)) throw new Error('The Roll20 game is still loading. Wait for it, then try again.'); }
   const COMMANDS = {
-    async list() { await waitForGame(); return { game: gameName(), gm: isGM(), version: VERSION, characters: editableCharacters().map(pc => ({ id: pc.id, name: pc.get('name') || '(no name)' })) }; },
+    async list() { await waitForGame(); return { game: gameName(), gm: isGM(), version: VERSION, link: true, characters: editableCharacters().map(pc => ({ id: pc.id, name: pc.get('name') || '(no name)' })) }; },
     async backup({ id }) { await waitForGame(); const pc = findPc(id); await hydrateAll(pc); const snap = snapshot(pc); return { snapshot: snap, file: archivedName(pc.get('name')) }; },
     async load({ id, doc }) {
       await waitForGame(); const pc = findPc(id), ch = readCharacterFile(JSON.stringify(doc));
-      const r = await overwrite(pc, ch, t => say(t)); renderPanel(); return r;
+      const r = await overwrite(pc, ch, t => say(t)); await keepBuild(pc, ch); renderPanel(); return r;
     }
   };
   window.addEventListener('message', async e => {
@@ -223,7 +290,9 @@
   });
   window.addEventListener('message', e => { if (e.source === window && e.data && e.data.pf1h === 'toggle') togglePanel(); });
 
-  function togglePanel() { if (!document.getElementById('pf1h-btn')) return; if (panel) { panel.remove(); panel = null; return; } panel = $('div', { id: 'pf1h-panel' }); document.body.append(panel); backupFolder(false).then(() => renderPanel()); }
+  function togglePanel() { if (!document.getElementById('pf1h-btn')) return; if (panel) { panel.remove(); panel = null; return; } panel = $('div', { id: 'pf1h-panel' }); document.body.append(panel); window.postMessage({ pf1h: 'ext', cmd: 'link' }, '*');
+    Promise.all([backupFolder(false), store.get('saveOld')]).then(([, v]) => { saveOld = v !== false; renderPanel(); }); }
+  window.addEventListener('message', e => { if (e.source === window && e.data && e.data.pf1h === 'link') { builderLink = e.data.files; renderPanel(); } });
 
   function start() {
     document.head.append($('style', { textContent: css }));
@@ -232,6 +301,6 @@
     document.body.append(btn);
   }
   // Wait for Roll20's game data before adding the button (up to 3 minutes).
-  (async () => { for (let i = 0; i < 360 && !(campaign() && campaign().characters); i++) await sleep(500); start(); })();
-  window.PF1Roll20Helper = { version: VERSION, readCharacterFile, editableCharacters, archivedName };
+  if (!POPPED) (async () => { for (let i = 0; i < 360 && !(campaign() && campaign().characters); i++) await sleep(500); start(); })();
+  window.MF1Roll20Helper = { version: VERSION, readCharacterFile, editableCharacters, archivedName, putArt, link: { findPc, hydrateAll, snapshot, waitForGame, $, sleep, POPPED } }; // link: for link.js
 })();

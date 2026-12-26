@@ -12,9 +12,9 @@ function datalist(id, key, build) {
   if (el.dataset.key !== key) { el.innerHTML = build(); el.dataset.key = key; }
   return '';
 }
-const weaponDatalist = () => datalist('weaponList', 'all', () => WEAPON_NAMES().map(w => `<option value="${esc(lc(w))}">`).join(''));
+const weaponDatalist = () => datalist('weaponList', techKey(), () => D.equipment.filter(e => /^weapons/.test(e.g || '') && techFits(e)).map(e => e.n).map(w => `<option value="${esc(lc(w))}">`).join(''));
 // a picker's option list changes with its length, its ends, the class and guide (ratings) and the EitR and 3.5e switches
-const pickKey = o => [o.length, o[0] && o[0].v, o.length && o[o.length - 1].v, o.length && o[o.length - 1].label, rankKey()].join('|');
+const pickKey = o => [o.length, o[0] && o[0].v, o.length && o[o.length - 1].v, o.length && o[o.length - 1].label, C.alignment, C.deity, rankKey()].join('|');
 const PICKERS = {};
 let PICK_FOCUS = null;
 function picker(id, cfg) {
@@ -52,6 +52,19 @@ function fxSummary(fx) {
   return parseEffects(fx, '').map(e => e.bad ? `<span class="warn">${esc(e.bad)}</span>` : `${esc(e.t.replace(/^skill:/, ''))} ${e.set != null ? '= ' + e.set : sgn(e.v) + (e.type && e.type !== 'untyped' ? ' (' + esc(e.type) + ')' : '')}`).join(', ');
 }
 
+/* Abilities on the Class & levels tab stand there by name, with the short facts beside it ("13/day"); a click or tap opens
+   the whole rules text under the name, another closes it. Which ones are open is remembered while the page is. */
+const ABIL_OPEN = new Set();
+const ruleBody = t => String(t || '').replace(/^Source:? [^\n]*\n+/, '').trim();
+/** The name of an ability that opens its rules text in place. facts: HTML shown beside the name; rec: its record, for the link. */
+function abilityFold(name, text, facts = '', rec = null) {
+  const body = ruleBody(text), key = lc(name); if (!body) return `<b>${esc(name)}</b>${facts}`;
+  return `<details class="abil" data-abil="${esc(key)}"${ABIL_OPEN.has(key) ? ' open' : ''}><summary><b>${esc(name)}</b>${facts}</summary><div class="abiltext">${esc(body)}${rec && url(rec) ? `\n<a href="${esc(url(rec))}" target="_blank" rel="noopener">Archives of Nethys ↗</a>` : ''}</div></details>`;
+}
+document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.abil; if (k != null) ABIL_OPEN[e.target.open ? 'add' : 'delete'](k); }, true);
+/** The whole rules text in a picker's preview; a long one scrolls. */
+const pkText = t => `<div class="pktext">${esc(ruleBody(t))}</div>`;
+
 // Description part of a rules text: drop the "Source" line and spell stat lines.
 function briefText(t, n = 320) {
   let s = String(t || '').replace(/^Source [^\n]*\n/, '');
@@ -65,14 +78,15 @@ const pkCard = (title, meta, body) => `<div class="card" style="margin:6px 0"><b
 // Picker configs shared by several tabs. Each returns a picker() config; the caller passes the add() action.
 const PICK = {
   spell(s, list, add) {
-    const sb = SB; // this picker's caster (the second one of a gestalt character is shown through withCaster)
-    const opts = listSpells(s).filter(x => sb.spont ? !list.includes(x.n) : true).sort(rankCmp('spell'));
+    const sb = SB, cls = R.ci && R.ci.cls; // this picker's caster (the second one of a gestalt character is shown through withCaster)
+    const opts = listSpells(s).filter(x => sb.spont ? !list.includes(x.n) : true).filter(x => !spellBarred(x, cls)).sort(rankCmp('spell')), extra = x => (sb.added || {})[lc(x.n)] != null; // extra: put on the list by an archetype, shown first
+    opts.sort((a, b) => extra(b) - extra(a)); // a barred spell can still be typed; its preview says why
     return {
       placeholder: `Add level ${s} ${sb.list} spell…`, width: 260,
-      opts: opts.map(x => ({ v: x.n, label: starLabel('spell', x.n, x.sch || '') })),
-      find: v => { const sp = SPELL.get(lc(v)); return sp && spellLv(sp, sb) === s ? sp : null; },
-      preview: sp => pkCard(esc(sp.n), `${esc(sp.sch || '')} · ${esc(sp.ct || '')} · ${esc(sp.rng || '')}${sp.dur ? ' · ' + esc(sp.dur) : ''}${sp.save ? ' · ' + esc(sp.save) : ''}`,
-        ratingLine(rating('spell', sp.n), 'spell', sp.n) + (sp.text ? `<p>${esc(briefText(sp.text))}</p>` : `<p class="mut">Full text isn't bundled for this spell. ${url(sp) ? `<a href="${esc(url(sp))}" target="_blank">Archives of Nethys ↗</a>` : ''}</p>`)),
+      opts: opts.map(x => ({ v: x.n, label: starLabel('spell', x.n, (extra(x) ? 'archetype · ' : '') + (x.sch || '')) })),
+      find: v => { const sp = spellNamed(v); return sp && spellLv(sp, sb) === s ? sp : null; },
+      preview: sp => pkCard(esc(sp.n) + techPill(sp), `${esc(sp.sch || '')} · ${esc(sp.ct || '')} · ${esc(sp.rng || '')}${sp.dur ? ' · ' + esc(sp.dur) : ''}${sp.save ? ' · ' + esc(sp.save) : ''}`,
+        (spellBarred(sp, cls) ? `<div class="bad">You can't cast this: ${esc(spellBarred(sp, cls))}.</div>` : '') + ratingLine(rating('spell', sp.n), 'spell', sp.n) + (sp.text ? pkText(sp.text) : `<p class="mut">Full text isn't bundled for this spell. ${url(sp) ? `<a href="${esc(url(sp))}" target="_blank">Archives of Nethys ↗</a>` : ''}</p>`)),
       add: sp => add(sp.n),
     };
   },
@@ -80,23 +94,35 @@ const PICK = {
     // archetypes of every class the character has (both sides of a gestalt character, multiclass levels too),
     // or of one class (only = its archetype key) for the per-class sections on the Class tab
     const held = only ? new Set([only]) : archClasses(C.level); const ok = a => archFits(a, held);
-    const mine = D.archetypes.filter(a => ok(a) && !(C.hide35 && (a.tags || []).includes('3.5e')) && !C.archetypes.includes(a.n)).sort(rankCmp('archetype'));
+    const mine = D.archetypes.filter(a => ok(a) && techFits(a) && !(C.hide35 && (a.tags || []).includes('3.5e')) && !C.archetypes.includes(a.n)).sort(rankCmp('archetype'));
     return {
       placeholder: held.size > 1 ? 'Search archetypes of your classes…' : `Search ${archKey(C.cls)} archetypes…`, width: 260,
       opts: mine.map(a => ({ v: a.n, label: starLabel('archetype', a.n, (held.size > 1 && a.cls ? a.cls + ' · ' : '') + (archBorrowed(a) ? 'original-class archetype · ' : '') + 'replaces ' + (a.repl || []).slice(0, 3).join(', ')) })),
       find: v => { const a = ARCH.get(lc(v)); return a && ok(a) ? a : null; },
       preview: a => { const conf = archConflicts([...C.archetypes, a.n]).filter(c => c.a === a.n || c.b === a.n);
-        return pkCard(esc(a.n), books(a.src), ratingLine(rating('archetype', a.n), 'archetype', a.n) + `<div><b>Gains:</b> ${esc((a.abil || []).join(', '))}</div><div><b>Replaces:</b> ${esc((a.repl || []).join(', ') || 'not parsed')}</div>` + conf.map(c => `<div class="${c.hard.length ? 'bad' : 'warn'}">${c.hard.length ? '✗ Conflicts with' : '? May overlap'} ${esc(c.a === a.n ? c.b : c.a)}${c.hard.length ? ': ' + c.hard.map(esc).join(', ') : ''}</div>`).join('') + `<p>${esc(briefText(a.text))}</p>`); },
+        return pkCard(esc(a.n) + techPill(a), books(a.src), ratingLine(rating('archetype', a.n), 'archetype', a.n) + `<div><b>Gains:</b> ${esc((a.abil || []).join(', '))}</div><div><b>Replaces:</b> ${esc((a.repl || []).join(', ') || 'not parsed')}</div>` + conf.map(c => `<div class="${c.hard.length ? 'bad' : 'warn'}">${c.hard.length ? '✗ Conflicts with' : '? May overlap'} ${esc(c.a === a.n ? c.b : c.a)}${c.hard.length ? ': ' + c.hard.map(esc).join(', ') : ''}</div>`).join('') + `<p>${esc(briefText(a.text))}</p>`); },
       add: a => add(a.n),
     };
   },
   feat(add, placeholder) {
     return {
       placeholder: placeholder || 'Search feats…', width: 260,
-      opts: D.feats.filter(f => !(C.hide35 && (f.tags || []).includes('3.5e'))).map(f => { const rt = rating('companion-feat', f.n) || rating('feat', f.n); return { v: f.n, label: `${rt ? '★'.repeat(rt.rating) + '☆'.repeat(5 - rt.rating) + ' · ' : ''}${(f.ft || []).join(', ')}` }; }),
+      opts: D.feats.filter(f => techFits(f) && !(C.hide35 && (f.tags || []).includes('3.5e'))).map(f => { const rt = rating('companion-feat', f.n) || rating('feat', f.n); return { v: f.n, label: `${rt ? '★'.repeat(rt.rating) + '☆'.repeat(5 - rt.rating) + ' · ' : ''}${(f.ft || []).join(', ')}` }; }),
       find: v => findFeat(v),
-      preview: f => pkCard(esc(f.n), esc((f.ft || []).join(', ')), ratingLine(rating('companion-feat', f.n) || rating('feat', f.n)) + (f.pre ? `<div><b>Prerequisites:</b> ${esc(f.pre)}</div>` : '') + (f.text ? `<p>${esc(briefText(f.text))}</p>` : '')),
+      preview: f => pkCard(esc(f.n) + techPill(f), esc((f.ft || []).join(', ')), ratingLine(rating('companion-feat', f.n) || rating('feat', f.n)) + (f.pre ? `<div><b>Prerequisites:</b> ${esc(f.pre)}</div>` : '') + (f.text ? pkText(f.text) : '')),
       add: f => add(f.n),
     };
   },
 };
+
+/** Brings an element up to date with new HTML for it, changing only what differs, so focus, a press in progress and the
+    page position survive. A part whose shape changed is replaced whole. The field being typed in keeps its text. */
+function domSync(el, html) { const box = document.createElement('template'); box.innerHTML = html.trim(); domMatch(el, box.content.firstElementChild); }
+function domMatch(a, b) {
+  for (const { name } of [...a.attributes]) if (!b.hasAttribute(name)) a.removeAttribute(name);
+  for (const { name, value } of b.attributes) if (a.getAttribute(name) !== value) a.setAttribute(name, value);
+  if (a.tagName === 'INPUT') { if (a !== document.activeElement && a.value !== b.value) a.value = b.value; return; }
+  const x = [...a.childNodes], y = [...b.childNodes];
+  if (x.length !== y.length || x.some((n, i) => n.nodeName !== y[i].nodeName)) { a.innerHTML = b.innerHTML; return; }
+  x.forEach((n, i) => { if (n.nodeType === 1) domMatch(n, y[i]); else if (n.data !== y[i].data) n.data = y[i].data; });
+}

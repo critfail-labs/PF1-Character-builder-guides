@@ -1,5 +1,5 @@
 """Rebuild a page from an existing built page: swap in the app code (vendor/ + src/ as assemble.py does), the
-template's head/header and its end (boot script), and the built-in homebrew packs (homebrew.json); keep the page's
+template's head/header and its end (boot script), the built-in homebrew packs (homebrew.json) and the build guides (build-guides.json); keep the page's
 packed data (rules data and pack-N blocks). Usage: splice.py <old.html> <source dir> <new.html>
 The old page must use the same packing as this source (b7, from assemble.py of v0.19 on); for an older page, rebuild
 with assemble.py instead (recover data.json from it first if needed)."""
@@ -18,6 +18,6 @@ else: hb, hbtype, a, atype = P.gz_b7(hb), P.GZ_TYPE, P.gz_b7(a), P.GZ_TYPE
 # end: everything from the homebrew block on (homebrew, app, boot script) comes from the template
 k = t.index('<script id="data"'); kk = h.index('<script id="data"')
 e = t.index('<script id="homebrew"'); ee = h.index('<script id="homebrew"')
-tail = P.fill(t[e:], {'HOMEBREW_TYPE': hbtype, 'HOMEBREW': hb, 'APP_TYPE': atype, 'APP': a})
+tail = P.fill(t[e:], {'HOMEBREW_TYPE': hbtype, 'HOMEBREW': hb, 'BUILDGUIDES': P.build_guides(src), 'APP_TYPE': atype, 'APP': a})
 h = t[:k] + h[kk:ee] + tail
 open(out, 'w', encoding='utf-8', newline='\n').write(h); print(len(h.encode('utf-8')), 'bytes', nparts, 'files')

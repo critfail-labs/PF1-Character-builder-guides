@@ -15,13 +15,13 @@ const SR_ACTIONS = () => [
 function srIndex() {
   if (SR.base && SR.baseKey === USED) return SR.base;
   const out = [];
-  const add = (kind, n, tabKey, show) => out.push({ kind, n, l: lc(n), tab: tabKey, show });
-  for (const f of D.feats) add('Feat', f.n, 'feats', () => showRule(featRuleHtml(f.n)));
-  for (const s of D.spells) add('Spell', s.n, 'spells', () => showRule(ruleHtml(s, 'spell')));
-  for (const t of D.traits) add('Trait', t.n, 'traits', () => showRule(ruleHtml(t, 'trait')));
-  for (const a of D.archetypes) add('Archetype (' + a.cls + ')', a.n, 'class', () => showRule(ruleHtml(a, 'archetype')));
-  for (const i of D.items) add('Magic item', i.n, 'gear', () => showRule(ruleHtml(i)));
-  for (const e of D.equipment) add('Equipment', e.n, 'gear', () => showRule(ruleHtml(e)));
+  const add = (kind, n, tabKey, show, rec) => out.push({ kind, n, l: lc(n), tab: tabKey, show, rec });
+  for (const f of D.feats) add('Feat', f.n, 'feats', () => showRule(featRuleHtml(f.n)), f);
+  for (const s of D.spells) add('Spell', s.n, 'spells', () => showRule(ruleHtml(s, 'spell')), s);
+  for (const t of D.traits) add('Trait', t.n, 'traits', () => showRule(ruleHtml(t, 'trait')), t);
+  for (const a of D.archetypes) add('Archetype (' + a.cls + ')', a.n, 'class', () => showRule(ruleHtml(a, 'archetype')), a);
+  for (const i of D.items) add('Magic item', i.n, 'gear', () => showRule(ruleHtml(i)), i);
+  for (const e of D.equipment) add('Equipment', e.n, 'gear', () => showRule(ruleHtml(e)), e);
   for (const [k, r] of Object.entries(D.rules)) add('Rule', r.n || k, '', () => document.querySelector(`[data-rule="${CSS.escape(k)}"]`)?.click() || showRule(`<h3>${esc(r.n || k)}</h3><pre>${esc(r.t || '')}</pre>`));
   SR.baseKey = USED; return SR.base = out;
 }
@@ -37,26 +37,26 @@ function srMine() {
   for (const a of C.archetypes || []) add('archetype', a, 'class');
   return out;
 }
+// gear kits (67-kits.js) depend on the class and on Plain mode, so they are not in the kept index
+const srKits = () => kitIndex().map(k => ({ kind: 'Gear kit', n: k.n, l: lc(k.n), tab: 'gear', show: () => kitOpen(k) }));
 function srSearch(q) {
   const l = lc(q.trim()); if (!l) return [];
   const score = r => r.l === l ? 0 : r.l.startsWith(l) ? 1 : new RegExp('\\b' + l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(r.l) ? 2 : r.l.includes(l) ? 3 : 9;
   const tabs = TABS_NOW().map(([k, n]) => ({ kind: 'Go to tab', n, l: lc(n), tab: k, go: true }));
   const acts = SR_ACTIONS().map(([n, f]) => ({ kind: 'Action', n, l: lc(n), act: f }));
   const pick = (list, max) => list.map(r => [score(r), r]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || a[1].n.length - b[1].n.length).slice(0, max).map(x => x[1]);
-  return [...pick(srMine(), 8), ...pick([...tabs, ...acts], 6), ...pick(srIndex(), 30)];
+  return [...pick(srMine(), 8), ...pick([...tabs, ...acts], 6), ...pick(srKits(), 5), ...pick(srIndex().filter(r => !r.rec || bookFits(r.rec)), 30)];
 }
-function srRows() { return SR.rows.map((r, i) => `<div class="sr-row ${i === SR.hi ? 'hi' : ''}" data-sr="${i}"><span class="sr-kind">${esc(r.kind)}</span> ${esc(r.n)}</div>`).join('') || (SR.q ? '<p class="small mut">Nothing found.</p>' : '<p class="small mut">Type a feat, spell, trait, item, tab or action.</p>'); }
+function srRows() { return SR.rows.map((r, i) => `<div class="sr-row ${i === SR.hi ? 'hi' : ''}" data-sr="${i}"><span class="sr-kind">${esc(r.kind)}</span> ${esc(r.n)}${techPill(r.rec)}</div>`).join('') || (SR.q ? '<p class="small mut">Nothing found.</p>' : '<p class="small mut">Type a feat, spell, trait, item, tab or action.</p>'); }
 function srShow() {
-  let el = document.getElementById('srBox');
-  if (!el) { el = document.createElement('div'); el.id = 'srBox'; el.className = 'noprint'; el.setAttribute('role', 'dialog'); el.innerHTML = '<input id="srq" placeholder="Search everything (feats, spells, traits, items, tabs, actions)" autocomplete="off"><div id="srList"></div>'; document.body.appendChild(el); }
-  el.hidden = false; const q = document.getElementById('srq'); q.value = SR.q; SR.rows = srSearch(SR.q); document.getElementById('srList').innerHTML = srRows(); q.focus(); q.select();
+  popupHtml('srBox', 'Search', '<input id="srq" placeholder="Search everything (feats, spells, traits, items, tabs, actions)" autocomplete="off"><div id="srList"></div>');
+  const q = document.getElementById('srq'); q.value = SR.q; SR.rows = srSearch(SR.q); document.getElementById('srList').innerHTML = srRows(); q.focus(); q.select();
 }
-function srClose() { const el = document.getElementById('srBox'); if (el) el.hidden = true; }
 function srOpen(r) {
-  srClose(); if (!r) return;
+  popupClose('srBox', false); if (!r) return;
   if (r.act) return r.act();
   if (PREFS.mode === 'play' && r.tab) setMode('build');
-  if (r.tab) { tab = r.tab; location.hash = tab; render(); window.scrollTo(0, 0); }
+  if (r.tab) { uncoverTabs(); tab = r.tab; location.hash = tab; render(); window.scrollTo(0, 0); }
   if (r.show) r.show();
   else if (r.mine) { const sel = r.tab === 'feats' ? '[data-feat]' : r.tab === 'spells' ? '[data-spell]' : r.tab === 'traits' ? '[data-trait]' : null;
     const el = sel && [...document.querySelectorAll('#view ' + sel)].find(x => lc(x.textContent) === r.l); if (el) { el.scrollIntoView({ block: 'center' }); el.click(); } }
@@ -65,20 +65,18 @@ document.addEventListener('input', e => { if (e.target.id === 'srq') { SR.q = e.
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); srShow(); return; }
   if (e.target.id !== 'srq') return;
-  if (e.key === 'Escape') { srClose(); return; }
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); SR.hi = Math.max(0, Math.min(SR.rows.length - 1, SR.hi + (e.key === 'ArrowDown' ? 1 : -1))); document.getElementById('srList').innerHTML = srRows(); document.querySelector('.sr-row.hi')?.scrollIntoView({ block: 'nearest' }); }
   if (e.key === 'Enter') { e.preventDefault(); srOpen(SR.rows[SR.hi]); }
 });
 document.addEventListener('click', e => {
-  const r = e.target.closest('[data-sr]'); if (r) { srOpen(SR.rows[+r.dataset.sr]); return; }
-  const box = document.getElementById('srBox'); if (box && !box.hidden && !e.target.closest('#srBox') && !e.target.closest('#bSearch')) srClose();
+  const r = e.target.closest('[data-sr]'); if (r) srOpen(SR.rows[+r.dataset.sr]);
 });
 document.getElementById('bSearch').onclick = srShow;
 
 /* More menu (header): closes after a pick or a click elsewhere. Keyboard shortcuts list. */
 document.getElementById('bCompare').onclick = () => cmpShow();
 document.getElementById('bOnePage').onclick = () => onePageShow();
-const KEYS_HELP = [['Ctrl+K', 'Search everything'], ['P', 'Build / Play mode'], ['Q', 'Quick build'], ['L', 'Level up'], ['C', 'Compare characters'], ['O', 'One-page summary'], ['S', 'Character sheet'],
+const KEYS_HELP = [['Ctrl+K', 'Search everything'], ['P', 'Build / Play mode'], ['Q', 'Quick build'], ['L', 'Level up'], ['C', 'Compare characters'], ['O', 'One-page summary'], ['S', 'Character sheet'], ['B', 'Find a buff or condition'],
   ['F', 'Frustration note'], ['T', 'Next theme'], ['[ and ]', 'Previous / next tab'], ['/', 'Jump to the search box on the tab'], ['Ctrl+S / Ctrl+O', 'Save / Open'], ['?', 'This list']];
 function keysShow() { showRule(`<h3>Keyboard shortcuts</h3><table class="small">${KEYS_HELP.map(([k, t]) => `<tr><td><kbd>${esc(k)}</kbd></td><td>${esc(t)}</td></tr>`).join('')}</table><p class="small mut">Letter keys work when you're not typing in a box.</p>`); }
 document.getElementById('bKeys').onclick = keysShow;

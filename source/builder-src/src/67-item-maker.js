@@ -30,10 +30,18 @@ function qualityEntries(it) {
   return g.map(([, lab, b]) => { const n = `${it.n} (${lab.trim()})`; let v = QV.get(lc(n));
     if (!v) { v = { n, base: it, grade: lab.trim(), slot: it.slot, price: `+${b} bonus`, get text() { return it.text; } }; QV.set(lc(n), v); } return v; });
 }
-const qItem = n => QV.get(lc(n)) || ITEM.get(lc(n)) || (D.items.filter(it => /quality$/.test(it.slot || '')).forEach(qualityEntries), QV.get(lc(n)));
+/** A special ability by name. Seven names are both an armor and a weapon ability with another price and text (Ghost Touch,
+    Defiant, Spell Storing...), so say which: m = weapon | armor | shield. */
+const qItem = (n, m) => (m && abilitiesOf(m).find(it => lc(it.n) === lc(n))) || QV.get(lc(n)) || ITEM.get(lc(n)) || (D.items.filter(it => /quality$/.test(it.slot || '')).forEach(qualityEntries), QV.get(lc(n)));
 const qLink = it => (it.base || it).n; // the rule text to open for an entry
+/** Link to an ability's rule text. */
+const abilityLink = (n, m) => `<a class="rl" data-item="${esc(n)}" data-mode="${m}">${esc(n)}</a>`;
 const MKQ = {};
 const mkQualities = m => MKQ[m] || (MKQ[m] = D.items.filter(it => m === 'weapon' ? it.slot === 'weapon quality' : m === 'shield' ? /^(shield|armor\/shield) quality$/.test(it.slot) : /^(armor|armor\/shield) quality$/.test(it.slot)).flatMap(qualityEntries));
+/* Every special ability of a kind, also about 80 whose slot the source gives as "none" (Agile, Answering...): those are known
+   by their price, "+1 bonus" or "+4,000 gp". The maker's list (mkQualities) leaves them out, having no fit rule for them. */
+const ABILITIES = {};
+const abilitiesOf = m => ABILITIES[m] || (ABILITIES[m] = mkQualities(m).concat(D.items.filter(it => (m === 'weapon' ? /^weapons-/ : /^armor-and-/).test(it.g || '') && !/quality$/.test(it.slot || '') && /^\+\d/.test(it.price || ''))));
 /* Which weapons a special ability can go on, from the "can only be placed on…" line of each ability's text
    (Core Rulebook, Ultimate Equipment and later books). Abilities not listed fit any weapon. Ammunition can't be
    made here, so ammunition-only abilities follow the weapon that fires it. */
@@ -71,14 +79,17 @@ const qualityFits = (it, e) => { const f = WEAPON_FIT[it.n]; return !f || !e || 
 // "+2 bonus" -> { bonus: 2 }, "+5,000 gp" -> { gp: 5000 }
 const qualityPrice = it => { const s = String(it.price || ''); const b = /^\+(\d+) bonus/.exec(s); if (b) return { bonus: +b[1] }; const g = /^\+?([\d,]+) gp/.exec(s); return g ? { gp: +g[1].replace(/,/g, '') } : { gp: +it.gp || 0 }; };
 
+/** An ability as it stands in an item's name: "light fortification", "improved shadow", "spell resistance (13)". */
+const abilityWord = it => { const m = /^(.+), (improved|greater)$/i.exec(it.n); return lc(m ? `${m[2]} ${m[1]}` : !it.base ? it.n : /^\d+$/.test(it.grade) ? `${it.base.n} (${it.grade})` : `${it.grade} ${it.base.n}`); };
+
 /** Weapon/armor/shield recipe -> { name, total, rows: [[label, gp]], bonus, problems, effects, mundane } */
 function armsQuote(x) {
   const m = x.mode, e = EQUIP.get(lc(x.base || '')); const P = [];
   if (!e || !mkGroupOk(m, e.g)) return { name: '', total: 0, rows: [], problems: x.base ? [`"${x.base}" isn't a ${m} in the reference files.`] : ['Pick a base ' + m + '.'] };
-  const enh = Math.max(0, Math.min(5, +x.enh || 0)); const q = x.abil.map(qItem).filter(Boolean);
+  const enh = Math.max(0, Math.min(5, +x.enh || 0)); const q = x.abil.map(n => qItem(n, m)).filter(Boolean);
   const qb = q.reduce((s, it) => s + (qualityPrice(it).bonus || 0), 0), qgp = q.reduce((s, it) => s + (qualityPrice(it).gp || 0), 0);
   const bonus = enh + qb; const mat = MATERIALS[x.mat]; const other = x.mat === 'other';
-  const rows = [[`${e.n} (base)`, +e.gp || 0]];
+  const rows = [[`${e.n} (base${gunPriced(e) && gunRules().rate(e) < 1 ? ', ' + gunRules().why : ''})`, +priceOf(e) || 0]];
   const matGp = mat ? mat.cost(e, m, x) || 0 : other ? +x.matGp || 0 : 0;
   const needMw = enh > 0 || q.length || x.mw;
   if (needMw && !(mat && mat.mw)) rows.push(['Masterwork', m === 'weapon' ? 300 : 150]);
@@ -93,9 +104,9 @@ function armsQuote(x) {
   if (x.mat === 'Alchemical silver' && m !== 'weapon') P.push('Alchemical silver is for weapons.');
   const total = rows.reduce((s, r) => s + r[1], 0);
   const mundane = rows.filter(r => !/^Enhancement/.test(r[0]) && !q.some(it => it.n === r[0])).reduce((s, r) => s + r[1], 0);
-  const words = [enh ? '+' + enh : needMw && !x.mat ? 'masterwork' : '', ...q.map(it => lc(it.base ? it.grade + ' ' + it.base.n : it.n)), x.mat && !other ? lc(x.mat) : other && x.matName ? lc(x.matName) : '', lc(e.n)].filter(Boolean);
+  const words = [enh ? '+' + enh : needMw && !x.mat ? 'masterwork' : '', ...q.map(abilityWord), x.mat && !other ? lc(x.mat) : other && x.matName ? lc(x.matName) : '', lc(e.n) + (m === 'shield' && !/shield|buckler|klar|madu/i.test(e.n) ? ' shield' : '')].filter(Boolean);
   const name = words.join(' ');
-  return { name, total, rows, bonus, problems: P, mundane, base: e, quals: q, effects: m === 'weapon' ? '' : armorEffect(name) };
+  return { name, total, rows, bonus, problems: P, mundane, base: e, quals: q, effects: m === 'weapon' ? '' : gearEffectGuess(name, '') };
 }
 
 /* Potions, scrolls, wands: price = spell level (0-level counts ½) × caster level × 50 / 25 / 750 (CRB p.460),
@@ -121,7 +132,7 @@ function potionProblems(sp, lvl) {
   return P;
 }
 function consumableQuote(x) {
-  const T = CONSUMABLE[x.mode]; const sp = SPELL.get(lc(x.spell || '')); const lvl = spellLevelFor(sp, x.cls);
+  const T = CONSUMABLE[x.mode]; const sp = spellNamed(x.spell); const lvl = spellLevelFor(sp, x.cls);
   if (!sp) return { problems: [x.spell ? `"${x.spell}" isn't a spell in the reference files.` : 'Pick a spell.'], rows: [], total: 0 };
   if (lvl == null) return { problems: [`${sp.n} isn't on the ${x.cls} spell list.`], rows: [], total: 0 };
   const minCl = minCasterLevel(x.cls, lvl) || 1; const cl = Math.max(minCl, +x.cl || minCl);
@@ -129,7 +140,6 @@ function consumableQuote(x) {
   const rows = [[`Spell level ${lvl === 0 ? '0 (counts as ½)' : lvl} × caster level ${cl} × ${T.k}`, unit * cl * T.k]];
   if (mat) rows.push([`Material component${T.mat > 1 ? ' × 50 charges' : ''}`, mat]);
   const P = x.mode === 'potion' ? potionProblems(sp, lvl) : lvl > T.max ? [`${lvl}th-level spell; a ${x.mode} holds spells up to ${T.max}th level`] : [];
-  const cap = s => s[0].toUpperCase() + s.slice(1);
   const name = `${cap(x.mode)} of ${sp.n}` + (cl !== minCl || x.mode !== 'potion' ? ` (CL ${cl})` : '') + (x.mode === 'wand' ? ' [50 charges]' : '');
   return { name, total: rows.reduce((s, r) => s + r[1], 0), rows, problems: P, sp, lvl, cl, minCl, mat };
 }
@@ -143,14 +153,14 @@ function makerCard() {
   if (isArmsMode(m)) {
     const list = 'mkBase-' + m;
     h += `<div class="mkgrid"><label>1. Base ${m}<br><input data-mk="base" list="${list}" value="${esc(MK.base)}" placeholder="e.g. ${m === 'weapon' ? 'Greatsword' : m === 'shield' ? 'Heavy steel shield' : 'Full plate'}" style="width:220px" autocomplete="off"></label>
-      ${datalist(list, 'v1', () => D.equipment.filter(e => mkGroupOk(m, e.g)).map(e => `<option value="${esc(e.n)}">${e.gp != null ? e.gp + ' gp' : ''}</option>`).join(''))}
+      ${datalist(list, techKey(), () => D.equipment.filter(e => mkGroupOk(m, e.g) && techFits(e)).map(e => `<option value="${esc(e.n)}">${e.gp != null ? priceOf(e) + ' gp' : ''}</option>`).join(''))}
       <label>2. Masterwork<br><input type="checkbox" data-mk="mw" ${MK.mw || MK.enh > 0 || MK.abil.length ? 'checked' : ''} ${MK.enh > 0 || MK.abil.length ? 'disabled title="Magic items are always masterwork"' : ''}> ${m === 'weapon' ? '+1 attack, 300 gp' : 'check penalty 1 less, 150 gp'}</label>
       <label>3. Enhancement<br><select data-mk="enh">${[0, 1, 2, 3, 4, 5].map(n => `<option value="${n}" ${+MK.enh === n ? 'selected' : ''}>${n ? '+' + n : 'none'}</option>`).join('')}</select></label>
       <label>5. Special material<br><select data-mk="mat"><option value="">none</option>${Object.keys(MATERIALS).map(k => `<option ${MK.mat === k ? 'selected' : ''}>${k}</option>`).join('')}<option value="other" ${MK.mat === 'other' ? 'selected' : ''}>Other (type it)</option></select>
       ${MK.mat === 'other' ? `<input data-mk="matName" value="${esc(MK.matName || '')}" placeholder="material" style="width:110px"> <input type="number" data-mk="matGp" value="${esc(MK.matGp || '')}" placeholder="extra gp" style="width:80px">` : ''}</label></div>
       ${MATERIALS[MK.mat] ? `<p class="small mut">${esc(MATERIALS[MK.mat].note)} (CRB p.154)</p>` : ''}`;
     const shown = mkShownQualities();
-    h += `<div><b>4. Special abilities</b> ${MK.abil.map((n, i) => `<span class="chip"><a class="rl" data-item="${esc(qLink(qItem(n) || { n }))}">${esc(n)}</a> <span class="mut">${priceLabel(qItem(n))}</span> <button class="btn x" data-act="mkDelAbil" data-i="${i}" aria-label="Remove">×</button></span>`).join(' ') || '<span class="small mut">none</span>'}
+    h += `<div><b>4. Special abilities</b> ${MK.abil.map((n, i) => `<span class="chip">${abilityLink(n, m)} <span class="mut">${priceLabel(qItem(n, m))}</span> <button class="btn x" data-act="mkDelAbil" data-i="${i}" aria-label="Remove">×</button></span>`).join(' ') || '<span class="small mut">none</span>'}
       <div class="row" style="margin-top:4px"><input id="mkAq" data-mk-q="aq" value="${esc(MK.aq)}" placeholder="Search ${mkShownQualities(true).length} ${m} abilities (holy, flaming, fortification…)" style="width:320px" autocomplete="off"></div>
       <div class="row small" style="margin-top:4px" role="group" aria-label="Price">${mkBandButtons()}</div>
       <div class="mkq" id="mkQList">${mkQualityRows(shown)}</div></div>`;
@@ -176,7 +186,7 @@ function makerCard() {
 const qualityText = it => String((it && it.text) || '').replace(/^\s*\d+\s*\n/, '').replace(/^(Source|Aura|Slot|Price|Weight|Construction|Requirements|Cost)\b[^\n]*\n/gm, '');
 const priceLabel = it => { if (!it) return ''; const p = qualityPrice(it); return p.bonus ? '+' + p.bonus + ' bonus' : gp(p.gp || 0); };
 // taken already, or another grade of one that is (one fortification per armor)
-const mkTaken = it => MK.abil.some(n => { const t = qItem(n); return t && qLink(t) === qLink(it); });
+const mkTaken = it => MK.abil.some(n => { const t = qItem(n, MK.mode); return t && qLink(t) === qLink(it); });
 // price band of an ability: '+1'…'+5' or 'gp'; the band buttons filter the list to one band
 const qBand = it => { const p = qualityPrice(it); return p.bonus ? '+' + p.bonus : 'gp'; };
 function mkBandButtons() {
@@ -201,7 +211,7 @@ function mkQualityRows(shown) {
     const p = qualityPrice(it); const b = p.bonus ? `+${p.bonus} bonus` : 'Flat price';
     if (b !== band) { band = b; h += `<div class="mkband">${b === 'Flat price' ? 'Flat price (doesn\'t count toward the +10 limit)' : b + ' (counts toward the +10 limit)'}</div>`; }
     const fit = WEAPON_FIT[it.n];
-    h += `<div class="mkqr"><button class="btn" data-act="mkAbil" data-n="${esc(it.n)}">Add</button> <a class="rl" data-item="${esc(qLink(it))}">${esc(it.n)}</a> <span class="small mut">${p.gp ? gp(p.gp) + ' · ' : ''}${fit ? 'only ' + esc(fit[0]) + ' · ' : ''}${esc(briefText(qualityText(it), 90))}</span></div>`;
+    h += `<div class="mkqr"><button class="btn" data-act="mkAbil" data-n="${esc(it.n)}">Add</button> ${abilityLink(it.n, MK.mode)} <span class="small mut">${p.gp ? gp(p.gp) + ' · ' : ''}${fit ? 'only ' + esc(fit[0]) + ' · ' : ''}${esc(briefText(qualityText(it), 90))}</span></div>`;
   }
   return h + (hidden ? `<div class="small mut">${hidden} abilities don't fit a ${esc(lc(e.n))} and are not listed (for example melee-only or ranged-only ones).</div>` : '');
 }
@@ -216,7 +226,7 @@ function mkAdd(withAttack) {
   const row = { item: Q.name, market: Q.total, how: 'bought', effects: Q.effects || '', note, made: Object.assign(recipe, { full }) };
   if (MK.editing != null && C.gear[MK.editing]) Object.assign(C.gear[MK.editing], { item: row.item, market: row.market, effects: row.effects, note: row.note, made: row.made });
   else C.gear.push(row);
-  if (withAttack) C.attacks.push({ weapon: Q.name, abil: Q.base.cat === 'Ranged' ? 'Dex' : 'Str', dmgAbil: Q.base.cat === 'Ranged' ? 'none' : 'Str', hand: Q.base.cat === 'Two-Handed' ? 'two' : 'one', enh: '' });
+  if (withAttack) C.attacks.push({ weapon: Q.name, ...rowAbils(), hand: Q.base.cat === 'Two-Handed' ? 'two' : 'one', enh: '' });
   MK.editing = null;
 }
 document.addEventListener('change', e => {
