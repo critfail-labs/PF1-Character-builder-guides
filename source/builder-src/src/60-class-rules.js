@@ -81,7 +81,6 @@ CLASS_RULES.Bard.todo = function (R, L) {
   return lv.length ? [{ tab: 'class', t: `Versatile performance at level ${lv.join(', ')}` + (miss.length ? ` (${miss.length} open)` : ''), done: !miss.length, focus: `[data-p="vp.${miss[0] || lv[0]}"]` }] : [];
 };
 CLASS_RULES.Druid.todo = function (R, n) {
-  if (replacedBy('nature bond')) return [];
   if (bondLost() || druidBond() === 'herbalism') return []; const dom = druidBond() === 'domain';
   return [{ tab: 'bond', t: dom ? 'Choose a domain' : 'Choose an animal companion', done: dom ? !!druidDomainNames()[0] : !!(C.comp && C.comp.kind), focus: dom ? '[data-p="domain"]' : '[data-p="comp.kind"]' }];
 };

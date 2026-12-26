@@ -1,4 +1,4 @@
-# MF1 Character Builder v0.49 (50 classes): source
+# MF1 Character Builder v0.49.1 (50 classes): source
 
 One offline HTML page that builds MathFinder 1st Edition characters, with ratings and build paths from the project's class, prestige and mythic guides. This folder makes that page. Three files go with this one:
 
@@ -37,7 +37,7 @@ Two ways to make a new page (from this folder; use `python3 -I`):
 1. **Full build** when the rules data, a guide or `build_data.py` changed:
 
        python3 -I build_data.py <builder-ref folder> data.json <class guide folder> <prestige guide folder>
-       python3 -I assemble.py "MathFinder 1e Character Builder v0.49 (50 classes).html"     # --plain: unpacked page for debugging
+       python3 -I assemble.py "MathFinder 1e Character Builder v0.49.1 (50 classes).html"     # --plain: unpacked page for debugging
 
    `build_data.py` takes, in each subfolder of each guide folder, the file with the highest ` vX.Y.json` version, so the guide folders must hold one subfolder per guide (rebuild symlinked folders if the guides sit flat, as in `Guide Data/`). Mini guides that aren't class guides (for example the Warpriest Racial Traits guide in `class-guides/output/`) must be left out of the folder you pass. The guide PDFs on the PC must be the same versions the data was built from, or the "guide p.N" links land on the wrong page.
 

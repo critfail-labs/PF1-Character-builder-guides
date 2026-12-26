@@ -6,7 +6,7 @@ An offline character builder and a set of class, prestige, mythic and general gu
 
 ## Download
 
-**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/raw/main/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest version). Now: **v0.49**, December 2026.
+**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/raw/main/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest version). Now: **v0.49.1**, December 2026.
 
 1. Unzip it. You get one folder, `MathFinder Character Builder`.
 2. Open `MathFinder Character Builder.html` in Chrome or Edge (Firefox and Safari work too, without the folder features). It works offline.
@@ -16,13 +16,18 @@ An offline character builder and a set of class, prestige, mythic and general gu
 
 A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.1.pdf`, is in the folder (and at the top of this page).
 
+## New in v0.49.1
+
+- **Treesinger druids** have their plant bond back: the domain with its spell slots, or the plant companion. v0.49 took it away.
+- **Plant Master hunters** get their plant companion, which was missing in every version before.
+
 ## New in v0.49
 
 - **Adamantine Breastplate** no longer stops the builder (it did in v0.48.1).
 - **Archetypes** give up and keep the right class features in more cases, and two archetypes that can't go together are always reported.
 - **Warnings** for an alignment your class doesn't allow, and for a class taken together with its alternate version.
 - **Feats that share a name** can each be picked, and at least 1 hit point per level always counts.
-- **Roll20 Helper 0.6.5.** Reading a sheet back no longer counts some ability score increases twice. Replace your old Roll20 Helper folder.
+- **Roll20 Helper** (now 0.6.6). Reading a sheet back no longer counts some ability score increases twice. Replace your old Roll20 Helper folder.
 
 ## New in v0.48.1, since v0.21
 

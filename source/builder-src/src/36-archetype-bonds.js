@@ -8,7 +8,7 @@
      at, lv      this archetype gives the companion itself: from which class level, and class level => effective druid level
      must        'companion' or 'domain': nature bond has to be that one; none: no animal companion at all
      doms, more  the druid domains it may take instead of, or besides, the usual ones (names as in DOMAIN_RULES); not: usual ones it can't
-     keeps       true: the archetype replaces nature bond by a bond that works the same way        second  druid level of a second domain
+     keeps       true: the archetype replaces nature bond (its repl says so) by a bond that works the same way        second  druid level of a second domain
      split       true: several companions that share the level (75-companion-pack.js)
    A domain name stands for itself; "Air+" also for its subdomains. */
 const compNamed = re => r => re.test(r.n), compText = r => String(r.text || ''), compType = t => r => new RegExp(`Companion Type ${t}`).test(compText(r));
@@ -39,7 +39,7 @@ const BOND_RULES = [
   { cls: 'Druid', arch: 'Ancient Guardian', must: 'domain', doms: ['Community', 'Healing', 'Knowledge', 'Protection', 'Repose'] }, { cls: 'Druid', arch: 'Hidden Mirror Lady Adept', must: 'domain' },
   { cls: 'Druid', arch: 'Blight Druid', must: 'domain', more: ['Darkness+', 'Death+', 'Destruction+'] }, { cls: 'Druid', arch: 'Cave Druid', more: ['Darkness+'], not: ['Air+', 'Weather+'] },
   { cls: 'Druid', arch: 'Drovier', must: 'domain', doms: ['Animal', 'Eagle', 'Wolf'] }, { cls: 'Druid', arch: 'Fungal Pilgrim', doms: ['Plant'] }, { cls: 'Druid', arch: 'Life Channeler', must: 'domain', doms: ['Plant', 'Growth'] },
-  { cls: 'Druid', arch: 'Leshy Warden', must: 'domain', keeps: true, doms: ['Plant'] }, { cls: 'Druid', arch: 'Treesinger', what: 'a plant', is: compType('Plant'), doms: ['Plant', 'Growth', 'Jungle', 'Swamp'] },
+  { cls: 'Druid', arch: 'Leshy Warden', must: 'domain', keeps: true, doms: ['Plant'] }, { cls: 'Druid', arch: 'Treesinger', keeps: true, what: 'a plant', is: compType('Plant'), doms: ['Plant', 'Growth', 'Jungle', 'Swamp'] },
   { cls: 'Druid', arch: 'Nature Priest', doms: () => clericDomains().map(d => d.n.replace(/ Subdomain$/, '')) }, { cls: 'Druid', arch: 'Planar Extremist', must: 'domain', doms: () => [['L', 'Law'], ['C', 'Chaos'], ['G', 'Good'], ['E', 'Evil']].filter(([l]) => !C.alignment || C.alignment.includes(l)).map(x => x[1]) },
   { cls: 'Druid', arch: 'Road Keeper', doms: ['Community+', 'Liberation+', 'Protection+', 'Travel+', 'Weather+'] }, { cls: 'Druid', arch: 'Rot Warden', doms: ['Destruction', 'Erosion', 'Repose', 'Vermin'] },
   { cls: 'Druid', arch: 'Storm Druid', must: 'domain', doms: ['Air', 'Weather', 'Cloud', 'Storms', 'Wind'], second: 9 }, { cls: 'Druid', arch: 'Tempest Druid', must: 'domain', doms: ['Air', 'Aquatic', 'Cloud', 'Storms', 'Swamp', 'Weather', 'Wind'] },
@@ -47,7 +47,7 @@ const BOND_RULES = [
   // hunters
   { cls: 'Hunter', arch: 'Pelagic Hunter', what: 'an aquatic animal', is: r => compMoves(r, 'swim') }, { cls: 'Hunter', arch: 'Treestrider', what: 'an ape', is: compNamed(/^Ape$/) }, { cls: 'Hunter', arch: 'Verminous Hunter', what: 'a vermin', is: compType('Vermin') },
   { cls: 'Hunter', arch: 'Urban Hunter', what: 'an axe beak, badger, bird, camel, dire rat, dog, horse, llama, ostrich, pony, ram or trumpeter swan', is: compNamed(/^(Axe Beak|Badger|Bird \(|Camel|Dire Rat|Dog|Horse|Llama|Ostrich|Pony|Ram|Swan, Trumpeter)/) },
-  { cls: 'Hunter', arch: 'Packmaster', at: 1, lv: n => n, split: true },
+  { cls: 'Hunter', arch: 'Packmaster', at: 1, lv: n => n, split: true }, { cls: 'Hunter', arch: 'Plant Master', at: 1, lv: n => n, what: 'a plant', is: compType('Plant') },
   // rangers: at which level the bond starts and its druid level are in CLASS_RULES.Ranger.companionLevel, unless "at" is given
   { cls: 'Ranger', arch: 'Beast Master', split: true }, { cls: 'Ranger', arch: 'Horse Lord', kind: 'mount', what: 'a camel or horse (Small riders: a pony or wolf, from 7th level also a boar or dog)', is: steeds(7) },
   { cls: 'Ranger', arch: 'Falconer', at: 1, lv: n => n, must: 'companion', what: 'a bird or falcon', is: compNamed(/^Bird \(|^Falcon$/) }, { cls: 'Ranger', arch: 'Raven Master', must: 'companion', what: 'a bird', is: compNamed(BIRDS) },

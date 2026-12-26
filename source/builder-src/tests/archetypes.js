@@ -57,6 +57,13 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     for (const r of CASTING.filter(r => r.arch && (r.none || r.table || r.like || r.list))) exists('casting', r.arch, r.cls);
     for (const [cls, t] of Object.entries(SPONTANEOUS)) for (const a of Object.keys(t)) exists('spontaneous', a, cls);
     for (const r of BOND_RULES) { exists('bond', r.arch, r.cls); mk(r.cls, 10, r.arch); want(`bond of ${r.arch} applies`, bondRules(r.cls).includes(r), true); if (r.is) want(`companions of ${r.arch}`, companionList().length > 0, true); }
+    // an archetype whose rule describes a bond has that bond, also when its text says it replaces the ordinary one
+    for (const r of BOND_RULES.filter(r => r.cls === 'Druid')) {
+      if (r.must !== 'domain') { mk('Druid', 10, r.arch, { bond: 'companion' }); want(`${r.arch}: a companion at her druid level`, compLevel(), 10); want(`${r.arch}: asked for the companion`, CLASS_RULES.Druid.todo(R, 10).some(t => /companion/.test(t.t)), true); }
+      if (r.must !== 'companion') { mk('Druid', 10, r.arch, { bond: 'domain' }); C.domain = druidDomainList()[0].n; R = calc(); want(`${r.arch}: the domain counts`, domainsOf('Druid').map(d => d.n), C.domain); want(`${r.arch}: domain spell slots`, R.domainSlots, true); want(`${r.arch}: asked for the domain`, CLASS_RULES.Druid.todo(R, 10).some(t => /domain/.test(t.t)), true); }
+    }
+    for (const r of BOND_RULES.filter(r => r.at && !r.optional)) { mk(r.cls, 10, r.arch); want(`${r.arch}: gives its companion`, compLevel() > 0, true); }
+    mk('Hunter', 5, 'Plant Master'); want('Plant Master: a plant companion at the hunter level', compLevel() + ' ' + companionList().every(compType('Plant')), '5 true');
     for (const r of DOMAIN_RULES) { exists('domains', r.arch, r.cls); mk(r.cls, 10, r.arch); want(`domains of ${r.arch} apply`, domainRules(r.cls).includes(r), true);
       const all = r.cls === 'Warpriest' ? (D.options.blessing || []).map(blessBare) : inquisitorDomains(); want(`domains named by ${r.arch}`, [...(typeof r.only === 'function' ? r.only() : r.only || []), ...(r.one || [])].filter(x => !all.some(d => domainIn(d, [x]))), ''); }
     for (const [cls, rows] of Object.entries(ARCH_BONUS)) for (const r of rows) { exists('bonus', r[0], cls); mk(cls, 20, r[0]); want(`bonus ${r[0]}: ${r[1]}`, archetypeBonuses().some(x => x.src.includes(r[1]) && Number.isFinite(x.v)), true);

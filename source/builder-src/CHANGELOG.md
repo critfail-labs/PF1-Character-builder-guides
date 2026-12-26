@@ -2,6 +2,13 @@
 
 Newest first. Developer notes written when each version was made: file names, data fields and save-format changes. For how to build, test and release the current version, see README.md and RELEASE.md.
 
+## v0.49.1 (plant bonds)
+Code only, same rules data and REV as v0.49.
+- Treesinger druids have their plant bond back: the domain with its powers and spell slots, or the plant companion. v0.49 noted that the archetype replaces nature bond, but its row in BOND_RULES didn't say that plant bond works the same way (`keeps`).
+- Plant Master hunters get their plant companion (missing in every version so far).
+- The to-do list asks treesingers, leshy wardens and pack lords for their domain or companion.
+- tests/archetypes.js: every archetype with a bond rule must really have the companion or domain the rule describes.
+
 ## v0.49 (stress test with unusual characters)
 Code only, same rules data as v0.48. REV 49, without a step for older saves.
 - **Adamantine Breastplate** (in every version since at least v0.47): the item stopped every calculation. `armorTypeOf()` looked up the base of a named armor with itself, and this armor is its own base. The base now goes to `armorTypeNamed()`, which reads the armor table only. `safe-start.js` puts on every item.
