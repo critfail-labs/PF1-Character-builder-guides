@@ -222,7 +222,7 @@ function choiceCard(cls, n, R) {
       : `<input ${hasList(s.sp) ? `list="${listOf(s)}"` : ''} data-p="${esc(s.path)}" value="${esc(v)}" style="width:220px" placeholder="${esc(hasList(s.sp) ? s.sp.label.replace(/\s*\(.*\)$/, '') + '…' : 'Type its name')}">`;
     const what = s.sp.opts ? '' : rec ? `${abilityFold(rec.n, rec.text, '', rec)}${choiceProblem(s, rec) ? ` <span class="warn">${esc(choiceProblem(s, rec))}</span>` : ''}`
       : v && (s.sp.grp || s.sp.from) && !s.sp.optional ? '<span class="warn">not found in the reference files</span>' : '';
-    const info = s.sp.info ? s.sp.info(R, n, v, s) : '';
+    const info = (s.sp.info ? s.sp.info(R, n, v, s) : '') || (!v && hasList(s.sp) && !s.sp.opts && !choiceOptions(s).length ? '<span class="mut">Nothing to pick from yet: this list fills with an earlier pick or another alignment.</span>' : '');
     h += `<tr${row.depth ? ' class="subpick"' : ''}><td class="n">${s.k} <span class="small mut">(char ${lvl})</span></td><td class="small">${subLabel(row, esc(s.sp.label))}${s.feat ? ` <span class="mut">(${esc(s.feat)})</span>` : ''}</td><td>${pick}</td><td class="small">${[what, info, keepsNote(row)].filter(Boolean).join(' ')}</td></tr>`;
   }
   for (const [key, { id, opts }] of lists) datalist(id, key, () => opts.map(r => `<option value="${esc(r.n.replace(/\s*\((Ex|Su|Sp)\)/g, ''))}"></option>`).join(''));

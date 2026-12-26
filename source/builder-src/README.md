@@ -1,4 +1,4 @@
-# MF1 Character Builder v0.48.1 (50 classes): source
+# MF1 Character Builder v0.49 (50 classes): source
 
 One offline HTML page that builds MathFinder 1st Edition characters, with ratings and build paths from the project's class, prestige and mythic guides. This folder makes that page. Three files go with this one:
 
@@ -37,7 +37,7 @@ Two ways to make a new page (from this folder; use `python3 -I`):
 1. **Full build** when the rules data, a guide or `build_data.py` changed:
 
        python3 -I build_data.py <builder-ref folder> data.json <class guide folder> <prestige guide folder>
-       python3 -I assemble.py "MathFinder 1e Character Builder v0.48.1 (50 classes).html"     # --plain: unpacked page for debugging
+       python3 -I assemble.py "MathFinder 1e Character Builder v0.49 (50 classes).html"     # --plain: unpacked page for debugging
 
    `build_data.py` takes, in each subfolder of each guide folder, the file with the highest ` vX.Y.json` version, so the guide folders must hold one subfolder per guide (rebuild symlinked folders if the guides sit flat, as in `Guide Data/`). Mini guides that aren't class guides (for example the Warpriest Racial Traits guide in `class-guides/output/`) must be left out of the folder you pass. The guide PDFs on the PC must be the same versions the data was built from, or the "guide p.N" links land on the wrong page.
 
@@ -367,6 +367,7 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `spell-names.js` | the spell lookup, however a name is written; every spell of every list opens from the Spells tab, the sheet and Play and is whole in the exports; spells given by bloodlines, domains, mysteries, patrons and archetypes; old saves |
 | `ability-folds.js` | Class & levels for every class, school, bloodline and domain: nothing cut off, every ability opens onto its text and stays open, class features link to their rules |
 | `third-party.js` | the third-party switch: what it hides and shows, old saves; the Street Magician at every level for both rogues |
+| `weird.js` (`--count=60 --from=100` for more and other characters, `--part=1/4` ... side by side) | unusual characters: faults found before, numbers worked out by hand, and random ones (`weird-maker.js`) through every tab and export, opened again in a new page |
 | `narrow-screen.js` | every tab for seven characters at 400 pixels: nothing wider than the screen or squeezed; search lists of feat slots that take only certain feats; Elephant in the Room and third-party labels |
 | `quick-fill.js` | Quick build leaves nothing illegal or open for every class, the fill buttons, level-up panel, hit point methods, class switching, calculation speed |
 | `buffs.js`, `buffs-roll20.js` | every buff's effects, stacking, switching off, search and keyboard, hit points; the layer for a Roll20 sheet against the sheet's own sums, every class |

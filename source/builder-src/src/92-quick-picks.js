@@ -264,12 +264,35 @@ function quickCompanion(part, put) {
 
 /* ----- alignment ----- */
 const ALIGN_ORDER = ['NG', 'N', 'LG', 'CG', 'LN', 'CN', 'NE', 'LE', 'CE'];
-/** The alignments every class held allows (deity rules aside), from the class text: "Any nonlawful.", "Chaotic evil.". */
-function allowedAlignments(classes = heldClasses().map(([c]) => c)) { // a prestige class asks for its alignment on the way in
+/* Archetypes with an alignment rule of their own, in place of the class's (each archetype's text). */
+const PARTLY_NEUTRAL = ['NG', 'N', 'LN', 'CN', 'NE'], NOT_EVIL = ['NG', 'N', 'LG', 'CG', 'LN', 'CN'], LAWFUL = ['LG', 'LN', 'LE'], CHAOTIC = ['CG', 'CN', 'CE'], GOOD = ['NG', 'LG', 'CG'], EVIL = ['NE', 'LE', 'CE'];
+const NOT_GOOD = ['N', 'LN', 'CN', 'NE', 'LE', 'CE'], NOT_LAWFUL = ['NG', 'N', 'CG', 'CN', 'NE', 'CE'];
+const ARCH_ALIGN = {
+  Antipaladin: { Insinuator: EVIL, Tyrant: ['LE'] }, Barbarian: { 'Geminate Invoker': PARTLY_NEUTRAL },
+  Cleric: { 'Angelfire Apostle': NOT_EVIL, Appeaser: NOT_EVIL, 'Elder Mythos Cultist': ['CN', 'CE'], Lawspeaker: LAWFUL },
+  Druid: { 'Life Channeler': ['N', 'LN', 'CN', 'NE'], 'Planar Extremist': ['LG', 'CG', 'LE', 'CE'], 'Tempest Druid': ['CN'] },
+  Inquisitor: { Oathkeeper: LAWFUL, 'Ravener Hunter': NOT_EVIL, 'Suit Seeker': PARTLY_NEUTRAL },
+  Monk: { 'Elemental Monk': ['N'], 'Hamatulatsu Master': ['LN', 'LE'], Hellcat: ['LN', 'LE'], 'Karmic Monk': ['N', ...LAWFUL], 'Martial Artist': ALIGN_ORDER, 'Menhir Guardian': ['NG', 'N', 'LN', 'NE'] },
+  Paladin: { 'Gray Paladin': ['LG', 'NG', 'LN'] }, Samurai: { 'Sovereign Blade': PARTLY_NEUTRAL, 'Ward Speaker': NOT_EVIL },
+  Skald: { Sunsinger: ['LG', 'NG', 'N'], 'Twilight Speaker': ['CG', 'NG', 'CN'] }, Warpriest: { 'Fist of the Hidden Five-Claw Order': LAWFUL, 'Mantis Zealot': ['LE'] },
+  Arcanist: { 'Hidden Jungle Academy Initiate': GOOD }, Bard: { 'Silver Balladeer': GOOD }, Investigator: { 'Ruthless Agent': NOT_GOOD },
+  Kineticist: { 'Dark Elementalist': EVIL, Elysiokineticist: ['CG'], Psammokinetic: LAWFUL }, Medium: { 'Fiend Keeper': NOT_EVIL }, Mesmerist: { Gaslighter: EVIL, 'Hate-Monger': NOT_GOOD },
+  Oracle: { 'Community Guardian': GOOD, 'Enlightened Philosopher': LAWFUL, Shigenjo: PARTLY_NEUTRAL }, Psychic: { 'Psychic Marauder': NOT_LAWFUL }, Shaman: { 'Witch Doctor': NOT_EVIL },
+  Shifter: { 'Fiendflesh Shifter': EVIL, Rageshaper: NOT_LAWFUL }, Slayer: { 'Bloody Jake': EVIL, 'Hidden Wanderer Gangs Executioner': EVIL }, Spiritualist: { Necrologist: EVIL },
+  Summoner: { 'Morphic Savant': CHAOTIC, 'Unwavering Conduit': LAWFUL }, Swashbuckler: { Azatariel: ['CG'], 'Mysterious Avenger': GOOD },
+  Vigilante: { Brute: CHAOTIC, 'Chu Ye Enforcer': NOT_GOOD, Darklantern: ['CE'], 'Serial Killer': EVIL }, Witch: { Bouda: EVIL, 'Flood Walker': EVIL, Putrefactor: CHAOTIC }, Wizard: { 'Hidden Devil Empire: Hidden Devil Capital Academy Infernal Binder': ['LE', 'LN', 'NE', 'N'] },
+};
+/** The alignments one class allows, from its text ("Any nonlawful.", "Chaotic evil.") or from the archetypes it is played with. */
+function classAlignments(c, archs = []) { // a prestige class asks for its alignment on the way in
+  const own = ARCH_ALIGN[c.replace(/ \(Unchained\)$/, '')] || {}, said = archs.map(a => own[a]).filter(Boolean); if (said.length) return ALIGN_ORDER.filter(a => said.every(l => l.includes(a)));
   const word = { lawful: a => a[0] === 'L', chaotic: a => a[0] === 'C', neutral: a => a.includes('N'), good: a => a.endsWith('G'), evil: a => a.endsWith('E') };
-  return ALIGN_ORDER.filter(a => classes.every(c => { const t = lc(((CLS(c) || {}).req || {}).align || (CLS(c) || {}).align || ''), non = /^any non-?(\w+)/.exec(t), any = /^any (lawful|chaotic|neutral|good|evil)\b/.exec(t), one = /^(lawful|chaotic|neutral) (good|neutral|evil)\b/.exec(t);
-    return non ? !(word[non[1]] || (() => false))(a) : any ? word[any[1]](a) : one ? a === (one[1] === 'neutral' ? 'N' : one[1][0].toUpperCase()) + one[2][0].toUpperCase() : true; }));
+  const t = lc(((CLS(c) || {}).req || {}).align || (CLS(c) || {}).align || ''), non = /^any non-?(\w+)/.exec(t), any = /^any (lawful|chaotic|neutral|good|evil)\b/.exec(t), one = /^(lawful|chaotic|neutral) (good|neutral|evil)\b/.exec(t);
+  return ALIGN_ORDER.filter(a => non ? !(word[non[1]] || (() => false))(a) : any ? word[any[1]](a) : one ? a === (one[1] === 'neutral' ? 'N' : one[1][0].toUpperCase()) + one[2][0].toUpperCase() : true);
 }
+/** The alignments every class held allows (deity rules aside). */
+const allowedAlignments = (classes = heldClasses().map(([c]) => c), archs = []) => { const sets = classes.map(c => classAlignments(c, archs)); return ALIGN_ORDER.filter(a => sets.every(l => l.includes(a))); };
+/** Base classes the character can't have levels in with this alignment: [{ cls, allowed }]. A prestige class asks for it in its own prerequisites. */
+const alignmentClashes = () => !C.alignment ? [] : heldClasses().filter(([c]) => CLS(c).kind !== 'prestige').map(([cls]) => ({ cls, allowed: classAlignments(cls, C.archetypes) })).filter(x => !x.allowed.includes(C.alignment));
 /** The deity's alignment, or '' when it is unknown. */
 const deityAlign = () => { const a = (deityRec() || {}).align || ''; return /^[LNC]?[GNE]$/.test(a) ? a : ''; }; // one is "Unaligned"
 /** Picks a god that grants the domains or blessings already chosen and favors the weapon Quick build is about to buy (godFor, 66-deities.js); an inquisition is no domain and is left out. */
@@ -281,7 +304,7 @@ function quickDeity(x, picks) {
 const ALIGN_WORDS = { 'lawful good': 'LG', 'neutral good': 'NG', 'chaotic good': 'CG', 'lawful neutral': 'LN', 'true neutral': 'N', 'chaotic neutral': 'CN', 'lawful evil': 'LE', 'neutral evil': 'NE', 'chaotic evil': 'CE' };
 /** Sets an alignment when there is none: what the plan says, the deity's, else a good or neutral one the classes allow. */
 function quickAlignment() {
-  if (C.alignment) return ''; const all = allowedAlignments([...new Set((C.classLevels || []).slice(0, 20))]), ok = all.length ? all : allowedAlignments(), said = planParts()('^alignment'), word = namesIn(said, Object.keys(ALIGN_WORDS))[0];
+  if (C.alignment) return ''; const all = allowedAlignments([...new Set((C.classLevels || []).slice(0, 20))], C.archetypes), ok = all.length ? all : allowedAlignments(undefined, C.archetypes), said = planParts()('^alignment'), word = namesIn(said, Object.keys(ALIGN_WORDS))[0];
   C.alignment = [word && ALIGN_WORDS[word], deityAlign(), ...ok].find(a => a && ok.includes(a)) || 'N';
   return C.alignment;
 }

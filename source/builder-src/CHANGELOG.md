@@ -2,6 +2,19 @@
 
 Newest first. Developer notes written when each version was made: file names, data fields and save-format changes. For how to build, test and release the current version, see README.md and RELEASE.md.
 
+## v0.49 (stress test with unusual characters)
+Code only, same rules data as v0.48. REV 49, without a step for older saves.
+- **Adamantine Breastplate** (in every version since at least v0.47): the item stopped every calculation. `armorTypeOf()` looked up the base of a named armor with itself, and this armor is its own base. The base now goes to `armorTypeNamed()`, which reads the armor table only. `safe-start.js` puts on every item.
+- **Archetypes** (`archReplaces()`, `archConflicts()`, `claimName()` in 30-calc.js; 13-archetype-fixes.js): seven alchemist archetypes no longer keep bombs, Cult Master and Spirit Walker touch treatment, Treesinger nature bond; Eldritch Scion, Hidden Gothic Kingdom Duelist, Visionary and 15 oracle archetypes no longer look as if they lost something they keep. Two archetypes that take the same entry of the class table are always a definite conflict (229 pairs were missed, 869 only "may overlap").
+- **Feats that share a name** (`FIRST_BOOK`, 00-core.js): nine names stood for two to four feats and only one could be reached. The others carry their book or race: "Inner Light (Ultimate Wilderness)". The plain name is still the usual one, for guides and saves.
+- **"One Knowledge skill"** (`skillPickOptions()`, 73-traits.js): the list was empty for 7 racial traits and 8 character traits.
+- **Empty class lists** say that an earlier pick or another alignment fills them.
+- **Warnings** (40-open-items.js): a class together with its alternate or unchained version (`versionClashes()`), and an alignment a base class or its archetype doesn't allow (`ARCH_ALIGN`, `alignmentClashes()`, 92-quick-picks.js). Quick build's alignment knows the archetypes too.
+- **Later levels keep the version** (`ensureLevels()`): a guide's Unchained Rogue raised above 12th level got plain Rogue levels.
+- **Hit points**: at least 1 per level, whatever the Constitution penalty.
+- **Roll20**: reading a sheet back counted age, tomes and mythic increases twice (`r20ScoreBase()`); the hard light shield sent a broken Dexterity limit.
+- New test `weird.js` with `weird-maker.js`: the faults above, hand-worked numbers, and random characters, each opened again in a new page.
+
 ## v0.48.1 (the page opened empty)
 Same rules data and REV 48.
 - **Fault**: with a composite bow on the kept character, v0.48 stopped at start-up and left an empty page. `featWeaponMods()` read the Strength modifier from the global `R`, the result of the calculation before, and at start-up there is none. It now gets the modifiers of the calculation it is part of. **Rule**: code that runs inside `calc()` never reads the global `R`. `archetypeSneak()` had the same weakness.

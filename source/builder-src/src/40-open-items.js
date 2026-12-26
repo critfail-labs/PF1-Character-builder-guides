@@ -1,4 +1,9 @@
 /* ---------- open items / rulings ---------- */
+/** Groups of the character's classes that are versions of one class: [["Rogue", "Ninja"]]. */
+function versionClashes() {
+  const by = new Map(); for (const [c] of heldClasses()) { const k = classRoot(c); by.set(k, [...(by.get(k) || []), c]); }
+  return [...by.values()].filter(l => l.length > 1);
+}
 function openItems(R) {
   const O = [], L = C.level;
   if (C.gambit || R.hp.how === 'both') O.push({ id: 'hp', label: C.gambit ? 'ASK YOUR GM' : 'HOUSE RULE', title: 'Hit points after 1st level', body: `RAW average rounded down gives <b>${R.hp.raw}</b>; the common house rule (average rounded up) gives <b>${R.hp.house}</b>.` + (C.gambit ? `<div class="issue">Gambit R0122 is <b>UNRESOLVED</b>: the GM's Discord post says roll until you get average or higher; a separate Rules Auditor answer gave half HD + 1 (half the die + 1 per level). The handbook says not to choose silently.</div>` : '') });
@@ -15,6 +20,8 @@ function openItems(R) {
     if (twoPre.length) O.push({ id: 'gestalt-pre', label: 'CHECK', bad: true, title: 'Two prestige classes at one level', body: `Levels ${twoPre.join(', ')}: gestalt can't combine two prestige classes at the same level.` });
     const mixed = heldClasses().map(([c]) => c).filter(c => MIX.test(c)); if (mixed.length) O.push({ id: 'gestalt-mix', label: 'ASK YOUR GM', title: `${mixed.join(', ')} with gestalt`, body: 'The gestalt rules suggest banning prestige classes that combine two classes, since gestalt already does that.' });
   }
+  for (const l of versionClashes()) O.push({ id: 'versions:' + l.join('+'), label: 'CHECK', bad: true, title: `${l.join(' and ')} are versions of the same class`, body: 'A character can have levels in only one version of a class: not in a class and its alternate or unchained version. Change one of them on the Class tab.' });
+  for (const x of alignmentClashes()) O.push({ id: 'classalign:' + x.cls, label: 'CHECK', bad: true, title: `${x.cls}: not possible with your alignment`, body: `You are ${esc(C.alignment)}; ${esc(x.cls)} levels ask for ${x.allowed.join(', ') || 'an alignment your archetypes don\'t agree on'}. Change the alignment on the Start tab, or the class.` });
   if (C.race.mode === 'custom') O.push({ id: 'race', label: 'ASK YOUR GM', title: 'Custom race', body: `${esc(C.race.name)}: ${rpTotal().tot} RP, ${C.race.power} power level. The Vessa standard allows 25 RP; confirm the race and its trait choices with your GM.` });
   if (pointsOn() && pointsChanged()) O.push({ id: 'race-points', label: 'ASK YOUR GM', title: `${C.race.std} changed with race points`, body: `${rpTotalText(rpTotal())} of ${raceLimit()}. ${[C.race.points.drop.length && `Taken away: ${esc(C.race.points.drop.join(', '))}.`, builtTraits().length && `Bought: ${esc(builtTraits().map(t => t.n).join(', '))}.`, ...pointsQualities().map(([k, v]) => `${k}: ${esc(v)}.`)].filter(Boolean).join(' ')} Changing a race is up to your GM.` });
   if (C.race.mode === 'standard' && (C.race.alts || []).length) O.push({ id: 'race-alts', label: 'ASK YOUR GM', title: 'Alternate racial traits', body: `${esc(C.race.std)} with ${C.race.alts.map(a => esc(a.n)).join(', ')}. Alternate racial traits need your GM's OK. Check each one's effect on the Race tab: only simple wordings are applied automatically.` });

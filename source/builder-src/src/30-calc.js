@@ -4,12 +4,29 @@ function normFeature(s) {
     .replace(/\b(all (levels|instances|increments) of|the|his|her|their|normal|bard'?s?|ability|abilities|bardic performances?|class feature)\b/g, ' ')
     .replace(/\+\d+/g, ' ').replace(/gained at \d+\w* level/g, ' ').replace(/\d+\w* level/g, ' ').replace(/\s+/g, ' ').trim() || (/^bardic performance$/i.test(String(s).trim()) ? 'bardic performance' : '');
 }
+/** The name of a feature in an archetype's "replaces" or "alters" list, without what the sentence puts around it: "the standard
+    cavalier's mount ability" is "mount". '' for a piece of a list that names nothing by itself ("8th", "s", "that"). */
+function claimName(raw, cls) {
+  const n = normFeature(raw).replace(/^(?:it )?(?:replaces|alters|modifies) /, '').replace(/^(?:(?:an?|all|of|both|as well as|standard) )+/, '')
+    .replace(new RegExp(`^${cls}(?:'s)? `), '').replace(/^standard /, '').replace(/ class(?: features?| abilities)?$/, '').trim();
+  return /^(?:\d.*|s|that|this|and|or|so on|in this way|associated)$/.test(n) ? '' : n;
+}
+/** What an archetype takes from the class table, one entry for each class level and feature: "7 Weapon training 2". */
+const TAKES_MEMO = new WeakMap();
+function archTakes(a) {
+  const held = heldClasses(20).map(([c]) => c), cls = [...held, ...Object.keys(D.classes)].find(c => archKey(c) === archKey(a.cls)); if (!cls) return new Set();
+  if (!TAKES_MEMO.has(a)) TAKES_MEMO.set(a, new Map()); const memo = TAKES_MEMO.get(a);
+  if (!memo.has(cls)) memo.set(cls, new Set(LEVELS.flatMap(k => tableEntries(cls, k).filter(t => archetypeLoses(t, [a.n]) || archetypeTakes(cls, t, k, [a.n])).map(t => k + ' ' + t))));
+  return memo.get(cls);
+}
+/** Pairs of archetypes that touch the same feature. hard: both take or change it, so they can't be combined (FAQ); soft: the names are
+    alike, so the player should read both. */
 function archConflicts(list) {
   const out = [];
   for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
     const a = ARCH.get(lc(list[i])), b = ARCH.get(lc(list[j])); if (!a || !b || a.cls !== b.cls || (a.stacks || []).includes(b.n) || (b.stacks || []).includes(a.n)) continue; // two classes never share a feature; stacks: the text says they combine
-    const steps = r => [...(r.repl || []), ...(r.mod || [])].map(raw => ({ x: normFeature(raw), at: (/\+\d+/.exec(raw) || [''])[0] })).filter(o => o.x);
-    const hard = [], soft = [];
+    const steps = r => [...(r.repl || []), ...(r.mod || [])].map(raw => ({ x: claimName(raw, r.cls), at: (/\+\d+/.exec(raw) || [''])[0] })).filter(o => o.x);
+    const taken = archTakes(b), both = [...archTakes(a)].filter(t => taken.has(t)), hard = both.map(t => normFeature(t.replace(/^\d+ /, '').replace(/\s*(?:\d+\/day|\+?\d+d\d+)$/, '')) || t), soft = [];
     for (const { x, at } of steps(a)) for (const { x: y, at: on } of steps(b)) {
       if (at && on && at !== on) continue; // two steps of one feature: poison resistance +2 and poison resistance +4
       if (x === y) hard.push(x); else if (x.startsWith(y) || y.startsWith(x)) soft.push(x + ' / ' + y);
@@ -24,7 +41,9 @@ const archReplaces = (an, f, step = 0) => {
   const a = ARCH.get(lc(an)); if (!a || !a.repl) return false;
   if (a.less) { const plain = f.replace(/ \([^)]*\)$/, '').replace('combat feat', 'feat'); if (Object.entries(a.less).some(([n, at]) => at && (plain === n || plain === n + 's'))) return false; }
   const altered = (a.mod || []).some(m => normFeature(m) === f); // "replaces spirit" and "alters spirit animal": the longer name stays
-  const is = (n, g) => n === g || (g.length > 4 && n.startsWith(g) && !namesOther(a.cls, n, g)) || (n.length > 4 && g.startsWith(n) && !altered), also = UNCHAINED_FOR[f], steps = []; let name = '';
+  // "bombs" is the bomb feature; "summon monster i" goes on to "ii", "spells" isn't spellstrike, "weapon and armor proficiency" isn't weapon mastery, and a mystery's bonus spells aren't the mystery
+  const goesOn = (long, short) => long.startsWith(short) && !/^(?:s[a-z]|(?![ivx]+$)[a-rt-z])/.test(long.slice(short.length)), own = (n, g) => new RegExp(`^${g.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} (?:bonus spells|class skills)`).test(n);
+  const is = (n, g) => n === g || n === g + 's' || (g.length > 4 && goesOn(n, g) && !own(n, g) && !namesOther(a.cls, n, g)) || (n.length > 4 && goesOn(g, n) && !/^(?:weapon|armor)$/.test(n) && !altered), also = UNCHAINED_FOR[f], steps = []; let name = '';
   for (const r of a.repl) { const n = normFeature(r), at = stepOf(r); name = n || name; // "poison resistance +2", "+4", "+6": the name carries over
     if (!(n || at) || !name || !(is(name, f) || (also && name === also && levelsIn('Rogue (Unchained)') + levelsIn('Barbarian (Unchained)')))) continue;
     if (!at) return true; steps.push(at); }
@@ -34,6 +53,7 @@ const archReplaces = (an, f, step = 0) => {
 const stepOf = s => +(/\+(\d+)(?!\d*d\d)/.exec(s) || [])[1] || 0;
 const CLASS_MEMO = new WeakMap(); // what was read from a class table, by the class record: { key: value }
 const readOnce = (cls, key, read) => { const rec = CLS(cls); if (!rec) return read(); if (!CLASS_MEMO.has(rec)) CLASS_MEMO.set(rec, new Map()); const m = CLASS_MEMO.get(rec); if (!m.has(key)) m.set(key, read()); return m.get(key); };
+const tableEntries = (cls, k) => rowText(cls, k).split(/,\s*(?![^(]*\))/).map(x => x.trim()).filter(x => x && x !== '—');
 const rowText = (cls, k) => String((progRow(cls, k) || [])[5] || ''), LEVELS = Array.from({ length: 20 }, (_, i) => i + 1);
 /** The features the class table names. "Spirit magic" is one of them, so taking it away leaves "spirit" alone. */
 const featureNames = cls => readOnce(cls, 'names', () => [...new Set(LEVELS.map(k => rowText(cls, k)).join(',').split(/,\s*(?![^(]*\))/).map(x => normFeature(x.replace(/\s*(?:\d+\/day|\d+d\d+)$/, ''))).filter(Boolean))]);
@@ -52,10 +72,10 @@ function replacedBy(feature) {
   return null;
 }
 /** The archetype (or "guns everywhere") that replaces a class feature, or null. */
-function archetypeLoses(feature) {
+function archetypeLoses(feature, list = C.archetypes) {
   const f = normFeature(feature.replace(/\s*(?:\d+\/day|\d+d\d+)$/, '')); // "Bomb 5d6" is the bomb feature
   if (f === 'gunsmith' && gunsmithTraded()) return 'Guns everywhere';
-  const step = stepOf(feature), by = C.archetypes.find(an => archReplaces(an, f, step)); return by ? ARCH.get(lc(by)).n : null;
+  const step = stepOf(feature), by = list.find(an => archReplaces(an, f, step)); return by ? ARCH.get(lc(by)).n : null;
 }
 /** The archetype that takes away the pick a class table row gives at class level k ("mercy", "major hex", "bonus feat"), or null. */
 function takenAt(cls, text, k) {
@@ -63,9 +83,9 @@ function takenAt(cls, text, k) {
   for (const swap of PICK_SWAPS) { const by = swap(cls, text, k); if (by) return by; }
   return null;
 }
-function archetypeTakes(cls, text, k) {
+function archetypeTakes(cls, text, k, list = C.archetypes) {
   let t = '';
-  for (const an of C.archetypes) { const a = ARCH.get(lc(an)); if (!a || !a.less || (a.cls !== archKey(cls) && a.cls !== lc(cls))) continue;
+  for (const an of list) { const a = ARCH.get(lc(an)); if (!a || !a.less || (a.cls !== archKey(cls) && a.cls !== lc(cls))) continue;
     t = t || lc(text).replace(/’/g, "'").replace('combat feat', 'feat');
     for (const [n, at] of Object.entries(a.less)) if (at ? at.includes(k) && t.includes(n) && (!/^wandering/.test(t) || /^wandering/.test(n)) : t.replace(/s?( \d+)?$/, '') === n || t === n) return a.n; }
   return null;
@@ -368,13 +388,15 @@ function calc() {
   const sizeHp = noCon ? noCon.hp : 0; // a construct's bonus hit points
   const common = conNow * L + fcbHp + tough + hpFx + myHp + sizeHp;
   const down = later.reduce((t, d) => t + Math.floor((d + 1) / 2), 0), up = later.reduce((t, d) => t + Math.ceil((d + 1) / 2), 0);
+  // a Constitution penalty never takes a level below 1 hit point (Core Rulebook, Constitution)
+  const atLeast1 = l => l.reduce((t, d) => t + Math.max(0, 1 - Math.floor(d) - conNow), 0), half = f => [first, ...later.map(d => f((d + 1) / 2))], lowDown = atLeast1(half(Math.floor)), lowUp = atLeast1(half(Math.ceil)), lowMain = atLeast1(gain);
   const dieTxt = [...new Set(later)].map(d => 'd' + d).join('/');
   R.hp = {
-    raw: first + down + common, house: first + up + common,
-    avg: first + Math.floor(later.reduce((t, d) => t + (d + 1) / 2, 0)) + common,
-    rolled: how === 'rolled' ? gain.reduce((a, b) => a + b, 0) + common : null, main: gain.reduce((a, b) => a + b, 0) + common, how, gain, open, // main: what the sheet, play mode and the exports use
+    raw: first + down + common + lowDown, house: first + up + common + lowUp,
+    avg: first + Math.floor(later.reduce((t, d) => t + (d + 1) / 2, 0)) + common + lowDown,
+    rolled: how === 'rolled' ? gain.reduce((a, b) => a + b, 0) + common + lowMain : null, main: gain.reduce((a, b) => a + b, 0) + common + lowMain, how, gain, open, // main: what the sheet, play mode and the exports use
     parts: [{ src: '1st level: maximum d' + first, v: first }, ...(L > 1 ? [{ src: `Levels 2–${L} (${dieTxt}): RAW average rounded down | HOUSE RULE rounded up`, v: down, alt: up }] : []),
-      { src: noCon && body === 'Con' ? 'Construct: no Constitution' : `${body} modifier ${sgn(conNow)} × ${L}`, v: conNow * L }, ...(sizeHp ? [{ src: `Construct: bonus for its size (${sizeNameNow()})`, v: sizeHp }] : []), ...(fcbHp ? [{ src: 'Favored class bonus (hp)', v: fcbHp }] : []), ...(tough ? [{ src: 'Toughness', v: tough }] : []), ...(hpFx ? [{ src: 'Other hp effects', v: hpFx }] : []), ...(myHp ? [{ src: `Mythic: ${C.mythic.path} tier ${mythicTier()}`, v: myHp }] : [])],
+      { src: noCon && body === 'Con' ? 'Construct: no Constitution' : `${body} modifier ${sgn(conNow)} × ${L}`, v: conNow * L }, ...(lowDown || lowUp ? [{ src: 'At least 1 hit point per level', v: lowDown, alt: lowUp }] : []), ...(sizeHp ? [{ src: `Construct: bonus for its size (${sizeNameNow()})`, v: sizeHp }] : []), ...(fcbHp ? [{ src: 'Favored class bonus (hp)', v: fcbHp }] : []), ...(tough ? [{ src: 'Toughness', v: tough }] : []), ...(hpFx ? [{ src: 'Other hp effects', v: hpFx }] : []), ...(myHp ? [{ src: `Mythic: ${C.mythic.path} tier ${mythicTier()}`, v: myHp }] : [])],
     conNote: conNow !== conPerm ? `Uses current ${body} modifier (${sgn(conNow)}, including gear). Without gear it is ${sgn(conPerm)}.` : ''
   };
   // class numbers (each class module adds its own, with its class level)

@@ -1,4 +1,4 @@
-// Start-up (v0.48.1). 1: every ready-made build, weapon and feat gives the same numbers as the first character of a page (no result
+// Start-up (v0.48.1). 1: every ready-made build, weapon, feat and item gives the same numbers as the first character of a page (no result
 // from before, R = null) as later on. 2: a kept character that can't be opened is set aside, never lost, and the page is never empty.
 // Usage: node tests/safe-start.js <page>.
 const path = require('path');
@@ -19,6 +19,10 @@ const url = 'file://' + path.resolve(process.argv[2]);
       const weapons = D.equipment.filter(x => /^weapons-/.test(x.g || '')).map(x => x.n), some = (list, size) => Array.from({ length: Math.ceil(list.length / size) }, (_, k) => list.slice(k * size, k * size + size));
       for (const w of some([...weapons, ...weapons.filter(x => /composite/i.test(x)).map(x => `+1 ${x} (Str +4)`)], 8)) if (mine()) { C = blankFor('Fighter'); C.pointBuy.Str = 8; ensureLevels(); C.attacks = w.map(x => ({ weapon: x, hand: 'one' })); same(w.join(', ')); }
       for (const f of some(D.feats.map(x => x.n), 8)) if (mine()) { C = blankFor('Fighter'); C.level = 20; ensureLevels(); C.bonusFeats = f.map(x => ({ n: x, src: 'test' })); C.attacks = ['Longsword', 'Composite longbow', 'Unarmed strike', 'Dagger'].map(x => ({ weapon: x, hand: 'one' })); same(f.join(', ')); }
+      const things = [...D.items, ...D.equipment], armor = things.filter(x => x.arm || /^armor-/.test(x.g || '')), wear = l => { C = blankFor('Fighter'); ensureLevels(); C.gear = l.map(x => ({ item: x, effects: gearEffectGuess(x, '', null), cost: 0 })); };
+      for (const x of armor) if (mine()) { wear([x.n]); same(x.n); }
+      for (const l of some(things.filter(x => !armor.includes(x)).map(x => x.n), 30)) if (mine()) { wear(l); same(`${l[0]} to ${l[l.length - 1]}`); }
+      if (part === 0) for (const [x, w, made] of [['+1 Adamantine Breastplate', 'medium', 'medium'], ['Mithral Breastplate', 'light', 'medium'], ['Elven Chain', 'light', 'light'], ['+2 full plate', 'heavy', 'heavy']]) { n++; const got = [armorTypeOf({ item: x }), armorTypeOf({ item: x }, true)].join(); if (got !== `${w},${made}`) bad.push(`${x}: ${got}`); }
       return { n, bad };
     }, [part, PARTS]);
     n += out.n; fails.push(...out.bad); await page.close();

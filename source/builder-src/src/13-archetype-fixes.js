@@ -13,7 +13,7 @@ const ARCH_FIXES = {
   'Enlightened Bloodrager|bloodrager': { repl: ['damage reduction', 'bloodline spell'], less: { bloodline: [], 'bloodline power': [1, 4] } }, // both keep the bloodline; its powers come later (39-bloodrager-bloodlines.js)
   "Prowler at World's End|bloodrager": { less: { bloodline: [], 'bloodline power': [1, 8, 16] } },
   'Aeromancer|arcanist': { less: { 'arcanist exploit': [1, 5, 11] } }, 'Monk of the Mantis|monk': { less: { 'ki power': [6, 10, 12] } }, // ki powers: the unchained monk's table
-  'Possessed Shaman|shaman': { less: { 'wandering hex': [6] } }, 'Visionary|shaman': { less: { 'wandering hex': [6] } }, // the one of 14th level stays
+  'Possessed Shaman|shaman': { less: { 'wandering hex': [6] } }, // the one of 14th level stays
   'Eldritch Scoundrel|rogue': { less: { 'rogue talent': [2, 6, 10, 14, 18] } }, // its slower sneak attack: ARCH_SNEAK (30-calc.js)
   'Alley Witch|witch': { repl: ['patron'] }, 'Rhetorician|witch': { repl: ['patron'] }, 'Havocker|witch': { repl: ['patron'] }, 'Hidden Slaver Tribes Demon Dancer|skald': { less: { 'rage power': [3, 6, 9] } }, // the totems it gets instead: GIVEN_OPTIONS (66-option-effects.js)
   'Hidden Orc Hold War Drummer|skald': { less: { 'versatile performance': [7] } }, 'Psychic Duelist|psychic': { less: { 'discipline spell': [4] } },
@@ -27,8 +27,12 @@ const ARCH_FIXES = {
   'Sentinel|ranger': { repl: ["hunter's bond"] }, 'Jungle Lord|ranger': { repl: ['camouflage'] },
   'Sword Saint|samurai': { repl: ['mount'] },
   'Hallucinist|investigator': { repl: ['trap sense +1'], not: ['trap sense gained at 3rd level'] }, // one step of it
-  'Vox|mesmerist': { repl: ['touch treatment'] },
+  'Vox|mesmerist': { repl: ['touch treatment'] }, 'Cult Master|mesmerist': { repl: ['touch treatment'] }, 'Spirit Walker|mesmerist': { repl: ['touch treatment'] }, // in two halves: "3rd- and 6th-level", "10th- and 14th-level"
+  'Metamorph|alchemist': { repl: ['bomb'] }, 'Treesinger|druid': { repl: ['nature bond'] },
+  'Visionary|shaman': { not: ['spirit magic spells gained from the shaman’s wandering spirit'], less: { 'wandering hex': [6] } }, // her own spirit still has its magic
 };
+// "weapon training 1, 2, 3, and 4": the name carries over to the bare numbers
+for (const a of D.archetypes) { let name = ''; a.repl = a.repl && a.repl.map(r => { const m = /^(.*[a-z]) \d$/i.exec(r); if (m) name = m[1]; else if (!/^\d$/.test(r)) name = ''; else if (name) return `${name} ${r}`; return r; }); }
 for (const [key, f] of Object.entries(ARCH_FIXES)) { const [n, cls] = key.split('|'), a = D.archetypes.find(x => x.n === n && archKey(x.cls) === archKey(cls)); if (!a) continue;
   if (f.not) a.repl = (a.repl || []).filter(r => !f.not.includes(r));
   if (f.repl) a.repl = [...new Set([...(a.repl || []), ...f.repl])]; if (f.less) a.less = Object.assign({}, a.less, f.less); }

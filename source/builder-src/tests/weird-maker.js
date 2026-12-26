@@ -1,0 +1,105 @@
+/* Unusual characters, made at random but the same for the same number (tests/weird.js runs this inside the page).
+   WEIRD.run(number): makes one (classes that don't belong together, archetypes, race points or a custom race, optional rules, mythic),
+   fills every drop-down and search list with a random entry, adds powers, a soul kind, odd skill ranks and buffs, then goes through
+   every tab, the sheet, Play, the exports, saving, levels 1 to 20 and the way back from Roll20. Returns { id, log: [{ kind, msg }], open, C }.
+   Kinds that start with INFO are worth a look but no fault by themselves. */
+window.WEIRD = (() => {
+  let s = 1; const rnd = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const pick = a => a[Math.floor(rnd() * a.length)], chance = p => rnd() < p, some = (a, n) => { const l = [...a], o = []; while (n-- > 0 && l.length) o.push(l.splice(Math.floor(rnd() * l.length), 1)[0]); return o; };
+  const BASE = CLASSES.filter(c => CLS(c).kind !== 'prestige'), PRE = Object.keys(D.classes).filter(c => CLS(c).kind === 'prestige');
+  const BADTXT = /\bNaN\b|\bundefined\b|\[object Object\]|\bInfinity\b|\bnull\b(?! blade)/;
+  const log = [];
+  const note = (kind, msg) => log.push({ kind, msg: String(msg).slice(0, 400) });
+  const guard = (kind, f) => { try { return f(); } catch (e) { note('ERR ' + kind, e.message + ' @ ' + String(e.stack).split('\n').slice(1, 4).map(x => x.trim().replace(/\(?blob:[^)]*?:(\d+:\d+)\)?/, '$1')).join(' < ')); return null; } };
+  function textBad(where, root) { const t = typeof root === 'string' ? root : root.innerText !== undefined ? root.textContent : ''; const m = BADTXT.exec(t); if (m) note('TEXT ' + where, '…' + t.slice(Math.max(0, m.index - 90), m.index + 50).replace(/\s+/g, ' ')); }
+  function make(seed) {
+    s = seed * 7919; log.length = 0;
+    const L = pick([1, 2, 3, 5, 7, 9, 11, 13, 16, 20, 20, 20]);
+    const main = pick(BASE); C = blankFor(main); C.name = 'Seed ' + seed; C.level = L; C.wealth = usualWealth(main, L);
+    C.gambit = chance(.35); C.eitr = chance(.35); C.thirdParty = chance(.5); C.alignment = pick(['LG', 'NG', 'CG', 'LN', 'N', 'CN', 'LE', 'NE', 'CE']);
+    for (const o of ['bg', 'hero', 'vmc', 'frac', 'abp', 'stamina', 'wounds', 'vigor']) if (chance(.3)) C.opt[o] = true;
+    if (C.opt.vmc) C.vmc = pick(Object.keys(D.vmc));
+    for (const a of ABIL) C.pointBuy[a] = 7 + Math.floor(rnd() * 12);
+    for (const l of [4, 8, 12, 16, 20]) C.increases[l] = pick(ABIL);
+    const mode = pick(['single', 'single', 'multi', 'multi', 'gestalt']);
+    const mixLv = () => { const cs = [main, ...some(BASE, 1 + Math.floor(rnd() * 2)), ...(chance(.6) ? some(PRE, 1 + Math.floor(rnd() * 2)) : [])]; const out = []; const base = cs.filter(c => !PRE.includes(c)), pre = cs.filter(c => PRE.includes(c)); const cut = pre.length ? 5 + Math.floor(rnd() * 6) : 20; for (let i = 0; i < 20; i++) out.push(i === 0 ? main : i < cut ? pick(base) : chance(.75) && pre.length ? pick(pre) : pick(base)); const n = {}; return out.map(c => { const cap = Math.max(1, CLS(c).prog ? CLS(c).prog.length : 20); n[c] = (n[c] || 0) + 1; return n[c] > cap ? main : c; }); };
+    if (mode === 'multi') C.classLevels = mixLv();
+    if (mode === 'gestalt') { C.gestalt = true; C.cls2 = pick(BASE.filter(x => x !== main)); C.classLevels2 = Array(20).fill(C.cls2); if (chance(.4)) C.classLevels = mixLv(); }
+    const rm = pick(['std', 'std', 'pts', 'custom']);
+    if (rm !== 'custom') { const r = pick(D.races); Object.assign(C.race, { mode: 'standard', std: r.n, name: r.n, stdChoice: r.choice ? Object.keys(r.choice)[0] : 'Str', alts: [], picks: {}, points: null });
+      ensureLevels(); useClass(C.cls, C.guide); R = calc();
+      for (const t of some(raceTraitsOf(r.n).filter(t => t.kind === 'alternate'), Math.floor(rnd() * 4))) C.race.alts.push({ n: t.n, effect: altEffect(t) }); }
+    else { C.race.mode = 'custom'; C.race.power = pick(['standard', 'advanced', 'monstrous']); C.race.type = pick(RB.types).n; }
+    ensureLevels();
+    { const held = archClasses(L); const fits = D.archetypes.filter(a => archFits(a, held)); const n = pick([0, 1, 1, 2, 3]); for (const a of some(fits, 12)) { if (C.archetypes.length >= n) break; if (typeof bookFits === 'function' && !bookFits(a)) continue; C.archetypes.push(a.n); if (archConflicts(C.archetypes).some(c => c.hard.length)) C.archetypes.pop(); } }
+    if (chance(.25)) { C.mythic.on = true; C.mythic.tier = 1 + Math.floor(rnd() * 10); C.mythic.path = pick(Object.keys(D.mythic_paths)); }
+    const id = `${seed}: L${L} ${[...new Set(C.classLevels.slice(0, L))].join('/')}${C.gestalt ? ' // ' + C.cls2 : ''}, ${rm} ${C.race.std}${C.race.mode === 'custom' ? ' (custom ' + C.race.type + ')' : ''}, arch ${C.archetypes.join('+') || '-'}, ${['gambit', 'eitr', 'thirdParty'].filter(k => C[k]).join(' ')} ${Object.keys(C.opt).join(' ')}${C.mythic.on ? ' mythic ' + C.mythic.tier : ''}`;
+    if (rm === 'pts') { tab = 'race'; guard('race points on', () => { render(); document.querySelector('#view [data-act="racePointsOn"]').click(); for (let i = 0; i < 6; i++) { const b = [...document.querySelectorAll('#view [data-act="ownDrop"],#view [data-act="rbtAdd"]:not([disabled])')]; if (b.length) pick(b).click(); } }); }
+    if (rm === 'custom') { tab = 'race'; guard('custom race', () => { render(); for (let i = 0; i < 6; i++) { const b = [...document.querySelectorAll('#view [data-act="rbtAdd"]:not([disabled])')]; if (b.length) pick(b).click(); } }); }
+    return id;
+  }
+  const SKIPP = /^(level|cls|cls2|guide|name|player|wealth|pbBudget|pbMin|pbMax|race\.(mode|std|name|power|rpLimit)|classLevels|gestalt|gambit|eitr|thirdParty|mythic\.(on|tier)|opt\.|hide35|summary|tactics|notes|feats\.|skills\.|play\.|standard|pointBuy|alignment|abp)/;
+  function fillView(k) { // every drop-down and every list box: a random entry
+    let n = 0, last = 0; const seen = new Set();
+    for (let round = 0; round < 3; round++) { let did = 0, empty = 0;
+      for (const e of [...document.querySelectorAll('#view select[data-p],#view input[list][data-p]')]) { const p = e.dataset.p; if (SKIPP.test(p) || seen.has(p)) continue; const o = [...(e.tagName === 'SELECT' ? e.options : (document.getElementById(e.getAttribute('list')) || { options: [] }).options)].filter(x => !x.disabled).map(x => x.value).filter(Boolean);
+        if (!o.length) { if (round === 2) note('INFO empty list', k + ' ' + p.replace(/\d+/g, '#') + ' | ' + (e.placeholder || '')); empty++; continue; } seen.add(p);
+        if (e.tagName === 'SELECT' && /^(skillAbil|fcb|hpView|looks|increases)/.test(p) && chance(.8)) continue;
+        guard('pick ' + p, () => { set(p, e.type === 'number' ? +pick(o) : pick(o)); n++; did++; }); }
+      if (!did && !empty) break; if (!did) { round = 1; if (last++) break; } guard('render after picks ' + k, render); }
+    return n;
+  }
+  const facts = R => JSON.stringify({ hp: R.hp, ac: R.ac.total, t: R.touch.total, f: R.ff.total, s: [R.save.fort.total, R.save.ref.total, R.save.will.total], cmb: R.cmb.total, cmd: R.cmd.total, i: R.init.total, ab: ABIL.map(a => R.abil[a].total), sk: Object.entries(R.skill).map(([k, v]) => [k, v.total]), at: R.attacks, sp: R.speed.total, mv: R.moves, cl: (R.casterCalc || []).map(k => [k.cl, k.spd, k.known, k.dcBase]), ra: R.ranksAvail, w: R.wealth.spent });
+  function nums(where, o, path = '', depth = 0) { if (depth > 6 || o == null) return; if (typeof o === 'number') { if (!Number.isFinite(o)) note('NUMBER ' + where, path + ' ' + o); return; } if (typeof o !== 'object' || o instanceof Map || o instanceof Set) return; for (const [k, v] of Object.entries(o)) { if (path === '' && ['E', 'ci', 'casters', 'caster', 'SB'].includes(k)) continue; nums(where, v, path + '.' + k, depth + 1); } }
+  function check() {
+    for (const [k, n] of TABS_NOW()) { tab = k; guard('tab ' + k, () => { render(); textBad('tab ' + k, document.getElementById('view')); }); }
+    guard('sheet', () => { setSheet(true); render(); }); guard('sheet', () => textBad('sheet', document.getElementById('sheet')));
+    const before = JSON.stringify(C); R = guard('calc', calc); if (!R) return; nums('calc', R);
+    const a = facts(R); if (JSON.stringify(C) !== before) note('MUTATES', 'calc() changed the character');
+    if (R.bad.length) note('UNREADABLE EFFECT', R.bad.map(b => b.src + ': ' + b.bad).join(' | '));
+    guard('one page', () => textBad('one page', String(onePageHtml(R)).replace(/<[^>]*>/g, ' ')));
+    const J = (w, f) => guard(w, () => { const d = f(); const j = typeof d === 'string' ? d : JSON.stringify(d, (k, v) => typeof v === 'number' && !Number.isFinite(v) ? 'NaN' : v); const m = /\bNaN\b|\bundefined\b|\[object Object\]|\bInfinity\b/.exec(j); if (m) note('TEXT ' + w, '…' + j.slice(Math.max(0, m.index - 120), m.index + 40)); return d; });
+    J('Roll20 official', () => r20OfficialDoc(R)); J('Roll20 community', () => r20CommunityDoc(R)); const fd = J('Foundry', () => foundryActorDoc(R)); J('Foundry creatures', () => foundryCreatureDocs(R));
+    guard('save', () => { const was = C; C = fromSaved(JSON.parse(JSON.stringify(C))); ensureLevels(); const b = facts(calc()); if (a !== b) { let i = 0; while (a[i] === b[i]) i++; note('SAVE CHANGES', a.slice(Math.max(0, i - 60), i + 60) + ' >>> ' + b.slice(Math.max(0, i - 20), i + 60)); } C = was; });
+    guard('play', () => { const m = PREFS.mode; setMode('play'); textBad('play', document.getElementById('view')); setMode(m === 'play' ? 'build' : m); });
+    // levels: nothing permanent may fall on the way up
+    guard('levels', () => { const L = C.level; let last = null; for (let l = 1; l <= 20; l++) { C.level = l; ensureLevels(); const r = calc(); const now = { hp: r.hp.main, bab: r.bab, fort: r.baseSave.fort, ref: r.baseSave.ref, will: r.baseSave.will }; if (last) for (const k in now) if (now[k] < last[k] && !(k === 'hp' && C.opt.abp)) { note('FALLS WITH LEVEL', `${k} ${last[k]} -> ${now[k]} at ${l}`); break; } nums('level ' + l, { hp: r.hp, ac: r.ac.total, at: r.attacks }); last = now; } C.level = L; ensureLevels(); R = calc(); if (facts(R) !== a) note('LEVEL ROUND TRIP', 'numbers differ after going 1 to 20 and back'); });
+  }
+
+  function mix() { // the v0.48 parts and extra powers together: powers, a soul kind, odd skill ranks, buffs, odd Tricks
+    guard('powers', () => { const T = [...POWER_TARGET.keys()]; for (let i = 0; i < 1 + Math.floor(rnd() * 4); i++) powerSave(cleanPower({ id: 'fz' + i, n: 'Odd Rite ' + i, text: 'A rite.\nSecond line.', uses: pick(['', 0, 1, 3]), plus: pick(['', 'Cha', 'half', 'level']), cost: pick([0, 0, 1, 3]), on: pick(['always', 'switch']), bonuses: some(T, Math.floor(rnd() * 4)).map(t => ({ t, v: pick([-3, 1, 2, 5, 30]), type: pick(BONUS_TYPES), when: pick(['', '', 'vs fear', 'while flying']) })) })); });
+    guard('soul', () => { if (chance(.7)) { C.gambit = true; hbSync(); const k = soulKinds(); if (k.length) { const e = pick(k); hbToggle(e.id, true); } } });
+    if (TABS_NOW().some(t => t[0] === 'soulkind')) { tab = 'soulkind'; guard('render soulkind', render); guard('fill soulkind', () => fillView('soulkind')); }
+    guard('ranks', () => { for (const n of some(allSkillNames(), 5)) C.skills[n] = pick([0, 1, C.level, C.level + 3, '', 2]); });
+    guard('buffs', () => { const l = bfSearch(pick(['bull', 'haste', 'bless', 'enlarge', 'reduce', 'rage', 'form of', 'shield', 'fatigued'])); for (const b of some(l, 2)) bfAdd(bfEntry(b)); for (const p of powersHeld().filter(powerSwitch)) powerTurn(p, true); });
+    guard('render', render);
+  }
+  const few = R => ({ hp: R.hp.main, ac: R.ac.total, touch: R.touch.total, ff: R.ff.total, fort: R.save.fort.total, ref: R.save.ref.total, will: R.save.will.total, cmb: R.cmb.total, cmd: R.cmd.total, init: R.init.total, abil: ABIL.map(a => R.abil[a].total).join() });
+  function roll20() {
+    const was = C, wasR = R; R = calc(); const a = facts(R), f0 = few(R), sheet = guard('r20 sheet', () => Object.fromEntries(r20Attribs(r20OfficialAttrs(R)).map(x => [x.name, [x.current, x.max]]))); if (!sheet) return;
+    const say = (w, rep) => { const f1 = few(R), d = Object.keys(f0).filter(k => String(f0[k]) !== String(f1[k])).map(k => `${k} ${f0[k]}>${f1[k]}`); if (d.length) note(w + 'R20 numbers', d.join(' ') + ' | ' + rep.notes.join(' ').slice(0, 200)); };
+    guard('r20 same', () => { const rep = r20Port(sheet, JSON.parse(JSON.stringify(was)), sheet); if (rep.extras.length) note('R20 same EXTRAS', rep.extras.map(x => x.sec + ':' + x.n).join(', ')); if (rep.differs.length) note('R20 same DIFFERS', JSON.stringify(rep.differs)); say('', rep); const strip = x => x.replace(/"conNote":"[^"]*"/, ''); if (strip(facts(R)) !== strip(a) && !rep.extras.length) { const b = strip(facts(R)), a0 = a; { const a = strip(a0); let i = 0; while (a[i] === b[i]) i++; note('R20 same FACTS', a.slice(Math.max(0, i - 60), i + 60) + ' >>> ' + b.slice(Math.max(0, i - 20), i + 60)); } } });
+    guard('r20 new', () => { C = JSON.parse(JSON.stringify(was)); const rep = r20Port(sheet, null); say('INFO ', rep); render(); });
+    C = was; R = calc(); if (facts(R) !== a) note('R20 LEFT', 'the character changed');
+  }
+  // the same character as the first one of a freshly opened page: no numbers from before
+  const whole = r => Object.fromEntries(Object.entries(r).map(([k, v]) => { try { return [k, JSON.stringify(v)]; } catch (e) { return [k, '']; } }));
+  function fresh() {
+    R = calc(); const b = whole(R = calc()); const cmp = (w, a) => { for (const k in b) if (a[k] !== b[k]) { const x = a[k] || '', y = b[k] || ''; let i = 0; while (x[i] === y[i]) i++; note(w, k + ': ' + x.slice(Math.max(0, i - 80), i + 40) + ' >>> ' + y.slice(Math.max(0, i - 20), i + 40)); } };
+    guard('fresh calc', () => { R = null; cmp('FRESH DIFFERS', whole(R = calc())); }); if (!R) R = calc();
+  }
+  function run(seed) {
+    SHEET.open = false; const id = guard('make', () => make(seed)) || 'seed ' + seed;
+    guard('first render', render);
+    document.body.style.display = 'none'; for (let pass = 0; pass < 2; pass++) for (const [k] of TABS_NOW()) { if (['start', 'rulings', 'story', 'skills'].includes(k)) continue; tab = k; guard('render ' + k, render); guard('fill ' + k, () => fillView(k)); }
+    for (const k of ['skills', 'feats', 'traits', 'spells', 'gear', 'class']) { if (!TABS_NOW().some(t => t[0] === k)) continue; tab = k; guard('fill in ' + k, () => { render(); const b = document.querySelector('#view [data-act="fillTab"]'); if (b) b.click(); }); }
+    for (const i of some(D.items, 6)) C.gear.push({ item: i.n, market: i.gp || 0, how: 'bought', effects: guard('gear effect ' + i.n, () => gearEffectGuess(i.n, '')) || '', note: '' });
+    tab = 'gear'; guard('gear render', () => { render(); fillView('gear'); });
+    const w = some(D.equipment.filter(e => /^weapons-/.test(e.g || '')), 3); for (const x of w) C.attacks.push({ weapon: x.n, enh: '' });
+    guard('render', render);
+    mix(); fresh(); check(); guard('roll20', roll20);
+    const open = guard('open items', () => openItems(R).filter(o => o.bad).map(o => o.id + ' | ' + o.title)) || [];
+    return { id, log: log.slice(), open, C: JSON.stringify(C) };
+  }
+  return { run };
+})();

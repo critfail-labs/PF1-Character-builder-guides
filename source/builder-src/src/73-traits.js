@@ -149,11 +149,11 @@ function traitRulesCard(S) {
   <p class="small">Allowed: <b>${S.of}</b> (${S.al.parts.map(p => `${esc(p.src)} ${sgn(p.v)}`).join(', ')}). Chosen: <b class="${S.over ? 'bad' : S.n === S.of ? 'ok' : 'warn'}">${S.n}</b>${C.traits.length > S.n ? ` + ${C.traits.length - S.n} drawback` : ''}.</p></div>`;
 }
 /* The skill a "choose one skill" trait applies to (Wisdom in the Flesh: Stealth...): a drop-down of the trait's skills.
-   A generic Craft / Perform / Profession in the list offers its usual kinds and the ones the character has (other kinds:
+   A generic Craft / Knowledge / Perform / Profession in the list offers its usual kinds and the ones the character has (other kinds:
    Skills tab); a trait that names no list offers every skill. now: what is chosen, always offered. */
 function skillPickOptions(list, now = []) {
   const have = [...allSkillNames(), ...Object.values(SKILL_KINDS).flat()];
-  return [...new Set([...(list && list.length ? list.flatMap(s => /^(Craft|Perform|Profession|Knowledge)$/.test(s) ? have.filter(n => skillBase(n) === s) : [s]) : have), ...now.filter(Boolean)])].sort();
+  return [...new Set([...(list && list.length ? list.flatMap(s => /^(Craft|Perform|Profession|Knowledge)$/.test(s) ? have.filter(n => n.startsWith(s + ' (')) : [s]) : have), ...now.filter(Boolean)])].sort();
 }
 function traitPickSelect(t, tr, i) {
   return PICK_FIELDS.slice(0, tr.pickN || 1).map(f => sel(`traits.${i}.${f}`, [['', 'choose a skill…'], ...skillPickOptions(tr.pick, [t[f]]).filter(k => k === t[f] || !traitPicked(t, tr).includes(k))], `style="max-width:220px" class="${t[f] ? '' : 'warn'}"`)).join(' ');

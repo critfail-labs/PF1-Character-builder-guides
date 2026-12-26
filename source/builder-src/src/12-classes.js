@@ -8,12 +8,16 @@ const CLS = n => D.classes[n] || null;
    proficiencies of both sides add up; each side's spellcasting is kept separately. Off: one side, as before. */
 const gestaltOn = (c = C) => !!(c && c.gestalt && c.cls2 && D.classes[c.cls2]);
 const SIDES = () => gestaltOn() ? [0, 1] : [0];
+/* Alternate classes are versions of another class. A character can have only one version (Ultimate Combat, "Alternate Classes"). */
+const VERSION_OF = { Antipaladin: 'Paladin', Ninja: 'Rogue', Samurai: 'Cavalier' };
+const classRoot = c => { const base = c.replace(/ \(Unchained\)$/, ''); return VERSION_OF[base] || base; };
 function ensureLevels(c = C) {
   for (const [k, main] of [['classLevels', c.cls], ['classLevels2', c.cls2]]) {
     if (!Array.isArray(c[k])) c[k] = [];
     c[k].length = Math.min(c[k].length, 20);
     if (k === 'classLevels2' && !gestaltOn(c)) continue;
-    for (let i = 0; i < c.level; i++) if (!c[k][i] || !D.classes[c[k][i]]) c[k][i] = main;
+    const next = c[k].find(x => D.classes[x] && classRoot(x) === classRoot(main || '')) || main; // a guide's Rogue made with the Unchained one stays that
+    for (let i = 0; i < c.level; i++) if (!c[k][i] || !D.classes[c[k][i]]) c[k][i] = next;
   }
   foldBgRanks(c); // 38-optional-rules.js
 }
@@ -229,12 +233,18 @@ const ARMOR_NAMES = (() => { const m = new Map(); for (const e of D.equipment) i
     table's names ("+1 mithral breastplate", "+2 spiked full plate"), or what a named magic armor is (Celestial Armor). Mithral counts one category lighter,
     but not for proficiency: asMade gives the weight it was made in, which is what the wearer has to be proficient with. */
 function armorTypeOf(g, asMade) {
-  const own = armorOfItem(g.item); if (own) return asMade && /mithral/i.test(own.b) && !/elven chain/i.test(g.item) ? armorTypeOf({ item: own.b }, true) : own.cat || armorTypeOf({ item: own.b }); // elven chain is light armor in all ways
+  const own = armorOfItem(g.item); if (!own) return armorTypeNamed(g.item, g.effects, asMade);
+  if (asMade && /mithral/i.test(own.b) && !/elven chain/i.test(g.item)) return armorTypeNamed(own.b, '', true); // elven chain is light armor in all ways
+  return own.cat || armorTypeNamed(own.b, '');
+}
+/** The same by the armor table's names alone. A named armor's base (arm.b) comes here, not back to armorTypeOf: the base of
+    "Adamantine Breastplate" is an adamantine breastplate, so it would go round for ever. */
+function armorTypeNamed(item, effects, asMade) {
   const lighter = (w, txt) => !asMade && /mithral/i.test(txt) ? (w === 'heavy' ? 'medium' : 'light') : w;
-  const words = lc(g.item).replace(/\s*\(.*\)$/, '').replace(/ armor$/, '').replace(/^\+\d\s+/, '').replace(/^(mithral|darkwood|masterwork|adamantine) /, '').split(/\s+/);
-  let w = ARMOR_NAMES.get(words.join(' ')); if (w) return lighter(w, g.item);
-  if (!/\bac armor\b/i.test(g.effects || '')) return null; // no armor bonus: "boots of elven leather" isn't leather armor
-  for (let i = 1; i < words.length; i++) { w = ARMOR_NAMES.get(words.slice(i).join(' ')); if (w) return lighter(w, g.item); }
+  const words = lc(item).replace(/\s*\(.*\)$/, '').replace(/ armor$/, '').replace(/^\+\d\s+/, '').replace(/^(mithral|darkwood|masterwork|adamantine) /, '').split(/\s+/);
+  let w = ARMOR_NAMES.get(words.join(' ')); if (w) return lighter(w, item);
+  if (!/\bac armor\b/i.test(effects || '')) return null; // no armor bonus: "boots of elven leather" isn't leather armor
+  for (let i = 1; i < words.length; i++) { w = ARMOR_NAMES.get(words.slice(i).join(' ')); if (w) return lighter(w, item); }
   return null;
 }
 /** Which armor is worn: 'light' | 'medium' | 'heavy' | null. asMade: for proficiency (see armorTypeOf). */

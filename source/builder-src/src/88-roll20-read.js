@@ -222,7 +222,10 @@ function r20Port(values, base, sent) {
     if (std) Object.assign(C.race, { mode: 'standard', std: std.n, name: std.n, alts: [], picks: {}, stdChoice: ABIL.find(a => mods[a] === 2) || keyAbil(C.cls) });
     else Object.assign(C.race, { mode: 'custom', name: race, abilMods: mods, traits: [], size: Object.keys(SIZES).find(s => lc(s) === lc(v('size'))) || 'Medium' });
   }
-  for (const a of ABIL) { const b = r20Num(v(r20Abil(a) + '_base')); if (b == null) continue; const inc = Object.entries(C.increases).filter(([l, x]) => +l <= C.level && x === a).length; if (!base || +C.pointBuy[a] + inc !== b) C.pointBuy[a] = b - (base ? inc : 0); }
+  // the sheet's base score has more in it than the point buy (r20ScoreBase): only what differs from the builder's own goes there
+  const baseOf = a => r20Num(v(r20Abil(a) + '_base')), addBuy = (a, n) => { if (n) C.pointBuy[a] = (+C.pointBuy[a] || 10) + n; };
+  if (base) { R = calc(); for (const a of ABIL) if (baseOf(a) != null && !R.abil[a].none) addBuy(a, baseOf(a) - r20ScoreBase(R, a).base); }
+  else for (const a of ABIL) if (baseOf(a) != null) C.pointBuy[a] = baseOf(a);
   R = calc();
   // rows, by name: what the builder already gives is matched, the rest is put in place or listed
   const rowsOf = sec => P.rows.filter(r => r.sec === sec), left = () => { const m = new Map(); for (const r of r20Expect().rows) { const k = r.sec + '|' + lc(r.n); m.set(k, (m.get(k) || 0) + 1); } return m; };
@@ -247,10 +250,11 @@ function r20Port(values, base, sent) {
   // money
   const coins = ['pp', 'gp', 'sp', 'cp'].reduce((t, c, i) => t + (r20Num(v('money_' + c)) || 0) * [10, 1, 0.1, 0.01][i], 0); R = calc(); if (Math.floor(coins) !== Math.floor(R.wealth.left)) C.wealth = Math.round((R.wealth.spent + coins) * 100) / 100;
   R = calc();
-  // the sheet's base score has the level increases and any tome in it; the builder counts those apart
+  // the sheet's base score has the level increases, age and any tome in it; the builder counts those apart
   if (!base) { const top = ABIL.reduce((a, b) => C.pointBuy[b] > C.pointBuy[a] ? b : a), ups = [4, 8, 12, 16, 20].filter(l => l <= C.level);
     if (ups.length && C.pointBuy[top] - ups.length >= 10) { for (const l of ups) C.increases[l] = top; C.pointBuy[top] -= ups.length; notes.push(`The sheet doesn't say where the level increases went. They are counted on ${ABIL_NAMES[top]}, its highest score.`); }
-    for (const a of ABIL) C.pointBuy[a] -= Math.min(inherentBonus(a), Math.max(0, R.abil[a].total - (r20Num(v(r20Abil(a))) ?? R.abil[a].total)));
+    R = calc(); for (const a of ABIL) { if (baseOf(a) == null || R.abil[a].none) continue; // a sheet filled in by hand can have a tome in the bonus column, so never more than the total is off by
+      const more = r20ScoreBase(R, a).base - baseOf(a), off = R.abil[a].total - (r20Num(v(r20Abil(a))) ?? R.abil[a].total); if (more * off > 0) addBuy(a, -Math.sign(more) * Math.min(Math.abs(more), Math.abs(off))); }
     R = calc(); }
   // totals, then hit points now
   const hpMax = P.f.hp && r20Num(P.f.hp[1]); const want = Object.fromEntries(Object.keys(R20_TOTALS).filter(k => P.f[k] && k !== 'hp').map(k => [k, r20Num(v(k))])); if (hpMax > 0) want.hp = hpMax;

@@ -1,5 +1,5 @@
 /* The builder's version: shown in saves, frustration notes and the header (template.html says it too). */
-const BUILDER_VERSION = 'v0.48.1';
+const BUILDER_VERSION = 'v0.49';
 const D = window.__DATA || JSON.parse(document.getElementById('data').textContent); delete window.__DATA;
 /* Packed blocks (assemble.py): raw DEFLATE stored as b7 text (unpackText, template.html) in <script id="pack-N">, each a
    JSON array. Unpacked once, synchronously, when first needed (a few ms each), then removed from the page and kept here. */
@@ -111,6 +111,14 @@ const byName = arr => { const m = new Map(); arr.forEach(x => { const k = lc(x.n
    the rules use, "Summon Monster I"; the written one still finds them (guides, characters saved before v0.45). */
 const SPELL_WRITTEN = []; // [name in the files, spell]
 for (const s of D.spells) { const m = /^(Summon .+) \d \((\1 [IVX]+)\)$/.exec(s.n); if (m) { SPELL_WRITTEN.push([s.n, s]); s.n = m[2]; } }
+/* A few feats of different books share a name. The first keeps it, so guides and saves still find it; each of the others gets its
+   book after it, or the race it asks for when they share the book too: "Inner Light (Ultimate Wilderness)". FIRST_BOOK: which one the
+   plain name means, where that isn't the first in the reference files. */
+const FIRST_BOOK = { 'strangler': /^Ultimate Combat|^UCom/, 'spell bluff': /^Ultimate Magic|^UM/ };
+{ const by = new Map(); for (const f of D.feats) { const k = lc(f.n); if (by.has(k)) by.get(k).push(f); else by.set(k, [f]); }
+  const book = f => (/^\s*(?:\[[^\]]*\]\s*)?.{0,220}?Source (.+?) pg\./s.exec(f.text || '') || [])[1] || books(f.src);
+  for (const [k, l] of by) { if (l.length < 2) continue; const main = l.find(f => FIRST_BOOK[k] && FIRST_BOOK[k].test(book(f))) || l[0];
+    for (const f of l) if (f !== main) f.n += ` (${f.src === main.src && String(f.src) === String(main.src) ? String(f.pre || '').replace(/[.\s]+$/, '') : book(f)})`; } }
 const FEAT = byName(D.feats), SPELL = byName(D.spells), TRAIT = byName(D.traits);
 for (const [n, s] of SPELL_WRITTEN) SPELL.set(lc(n), s);
 /** What a spell on a character or in a guide is: { sp, base, tag }. "Fireball (quickened)" is Fireball with the tag

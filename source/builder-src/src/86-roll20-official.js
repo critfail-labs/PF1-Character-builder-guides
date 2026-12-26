@@ -65,6 +65,11 @@ function r20LimitedRow(r, from, desc) {
 const r20SoulRow = s => ({ spellname: r20Clean(s.cost ? `${s.n} (${soulCost(s)})` : s.n), spelldisplay: `${s.n} — ${s.cost ? soulCost(s) : 'at will'}`, spelllevel: 'like', spellclasslevel: s.src, timesperday: 'at-will', spellprepared: 1,
   spelldesc: srcLine(s.src, (s.cost ? `Costs ${soulCost(s)}.\n` : '') + s.t), spelldescflag: '{{descflag=[[1]]}}', 'options-flag': 0 });
 
+/** The sheet's first two columns for an ability score: base (point buy, level increases, age, tomes, mythic) and race. */
+function r20ScoreBase(R, a) {
+  const P = R.abil[a].parts.filter(p => p.on !== false && p.type === 'base'), sum = l => l.reduce((t, p) => t + p.v, 0), race = sum(P.filter(p => /^Race/.test(p.src)));
+  return { base: sum(P) - race, race };
+}
 /** The sheet's field values for the current character: { name: value } plus repeating rows. */
 function r20OfficialAttrs(R) {
   const A = {}, order = {}, rowId = r20RowIds(), L = C.level, held = heldClasses().slice(0, 3);
@@ -78,9 +83,7 @@ function r20OfficialAttrs(R) {
     class: heldClasses().map(([c, n]) => `${r20ClassName(c)} ${n}`).join(' / '), senses: sheetSenses(R.E).join(', '),
     money_gp: Math.max(0, Math.floor(R.wealth.left)), money_pp: 0, money_sp: 0, money_cp: 0 });
   // abilities: base (point buy, level-ups...), race, bonus (gear, buffs) and the results
-  for (const a of ABIL) { const k = r20Abil(a), P = R.abil[a].parts.filter(p => p.on !== false);
-    const race = P.filter(p => p.type === 'base' && /^Race/.test(p.src)).reduce((t, p) => t + p.v, 0);
-    const base = P.filter(p => p.type === 'base').reduce((t, p) => t + p.v, 0) - race, m = R.mod[a];
+  for (const a of ABIL) { const k = r20Abil(a), { base, race } = r20ScoreBase(R, a), m = R.mod[a];
     Object.assign(A, { [k + '_base']: base, [k + '_race']: race, [k + '_bonus']: R.abil[a].total - base - race, [k]: R.abil[a].total, [k + '_mod']: m,
       [k + '_base_mod']: Math.floor((base + race - 10) / 2), [k + '_half_mod']: Math.floor(m / 2), [k + '_oneandahalf_mod']: Math.floor(1.5 * m) }); }
   // classes (3 rows); BAB and base saves as totals on row 1
@@ -179,7 +182,7 @@ function r20OfficialAttrs(R) {
     if (r.ac != null && /^(armor-|shield)/.test(r.g || '')) {
       const acv = R.ac.parts.filter(p => p.src === 'Gear: ' + g.item && ['armor', 'shield'].includes(acCol(p))).reduce((t, p) => t + p.v, 0) || parseInt(r.ac) || 0;
       row('acitems', { name: g.item, equipped: g.off ? 0 : 1, type: /shield/.test(r.g) ? 'shield' : (/armor-(light|medium|heavy)/.exec(r.g) || [, 'light'])[1], ac_bonus: acv,
-        check_penalty: parseInt(r.acp) || 0, max_dex_bonus: r.maxdex == null ? '' : parseInt(r.maxdex), spell_failure: parseInt(r.asf) || 0, 'options-flag': 0 }); }
+        check_penalty: parseInt(r.acp) || 0, max_dex_bonus: Number.isFinite(parseInt(r.maxdex)) ? parseInt(r.maxdex) : '', spell_failure: parseInt(r.asf) || 0, 'options-flag': 0 }); }
   }
   for (const a of r20Attacks(R)) row('attacks', { atkname: a.name, ...r20AttackFields(a, R), atkcritrange: a.critRange, atkrange: a.range ? a.range + ' ft.' : '',
     dmgbase: a.dice || '0', dmgcritmulti: a.critMult, dmgtype: a.type, notes: [r20SameSteps(a.its, R.bab) ? '' : 'Attack bonuses: ' + a.its.map(sgnS).join('/'), a.more, a.note].filter(Boolean).join('; '), 'options-flag': 0 });
