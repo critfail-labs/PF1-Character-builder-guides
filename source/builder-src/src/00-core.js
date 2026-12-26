@@ -1,5 +1,5 @@
 /* The builder's version: shown in saves, frustration notes and the header (template.html says it too). */
-const BUILDER_VERSION = 'v0.49.1';
+const BUILDER_VERSION = 'v0.50';
 const D = window.__DATA || JSON.parse(document.getElementById('data').textContent); delete window.__DATA;
 /* Packed blocks (assemble.py): raw DEFLATE stored as b7 text (unpackText, template.html) in <script id="pack-N">, each a
    JSON array. Unpacked once, synchronously, when first needed (a few ms each), then removed from the page and kept here. */

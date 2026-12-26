@@ -1,4 +1,4 @@
-# MF1 Character Builder v0.49.1 (50 classes): source
+# MF1 Character Builder v0.50 (50 classes): source
 
 One offline HTML page that builds MathFinder 1st Edition characters, with ratings and build paths from the project's class, prestige and mythic guides. This folder makes that page. Three files go with this one:
 
@@ -37,7 +37,7 @@ Two ways to make a new page (from this folder; use `python3 -I`):
 1. **Full build** when the rules data, a guide or `build_data.py` changed:
 
        python3 -I build_data.py <builder-ref folder> data.json <class guide folder> <prestige guide folder>
-       python3 -I assemble.py "MathFinder 1e Character Builder v0.49.1 (50 classes).html"     # --plain: unpacked page for debugging
+       python3 -I assemble.py "MathFinder 1e Character Builder v0.50 (50 classes).html"     # --plain: unpacked page for debugging
 
    `build_data.py` takes, in each subfolder of each guide folder, the file with the highest ` vX.Y.json` version, so the guide folders must hold one subfolder per guide (rebuild symlinked folders if the guides sit flat, as in `Guide Data/`). Mini guides that aren't class guides (for example the Warpriest Racial Traits guide in `class-guides/output/`) must be left out of the folder you pass. The guide PDFs on the PC must be the same versions the data was built from, or the "guide p.N" links land on the wrong page.
 
@@ -132,6 +132,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 36-armor-abilities.js | armor and shield abilities that change a number |
 | 36-gear-kinds.js | weapon, armor, worn or in the pack (`gearKind`, `gearWorn`; also in saves), metal armor for druids and shifters |
 | 36-gear-levels.js | magic items that make a class feature stronger (`GEAR_LEVELS`, `GEAR_USES`) |
+| 36-gear-skills.js | the skills a headband of vast intelligence and similar items give (`SKILL_ITEMS`, `FIXED_SKILLS`), their boxes on the Gear and Skills tabs, the reminder |
 | 36-gear-options.js | magic items with a choice (the drop-down on a gear row) |
 | 36-gear-rows.js | what magic items do where the reader misses it (`GEAR_ROWS`) |
 | 36-gear-special.js | artifacts, cursed items, implants, tattoos |

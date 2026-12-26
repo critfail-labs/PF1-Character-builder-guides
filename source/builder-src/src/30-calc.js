@@ -419,7 +419,7 @@ function calc() {
   let classRanks = 0; const perCls = {};
   for (let l = 1; l <= L; l++) { const v = Math.max(1, skpAt(l) + intPerm); classRanks += v; const c = classesAt(l).find(x => classSkp(x) === skpAt(l)); perCls[c] = v; } // gestalt: the class with more skill points
   R.ranksAvail = { perLevel: Object.entries(perCls).map(([c, v]) => R.classes.length > 1 ? `${c} ${v}` : v).join(', '), perCls, total: classRanks + fcbSk + raceRanks, fcb: fcbSk, race: raceRanks, bg: bgPool(L) };
-  R.headband = headbandSkills();
+  R.headband = itemSkills(); // 36-gear-skills.js
   const use = rankUse(); R.ranksUsed = use.normal; R.bgUsed = use.bg;
   R.skill = {}; const classSkills = classSkillList(); // 18-class-skills.js
   for (const n of allSkillNames()) {
@@ -597,8 +597,6 @@ function sneakDice(upTo, E) {
   for (const e of (E || [])) if (e.t === 'sneak' && e.v != null) parts.push({ src: e.src, v: e.v });
   return { total: parts.reduce((t, p) => t + p.v, 0), parts };
 }
-// Headband of vast intelligence / mental prowess (Int): ranks equal to HD in the chosen skills.
-function headbandSkills() { return C.gear.some(g => !g.off && /headband of (vast intelligence|mental prowess|mental superiority|mental resilience)/i.test(g.item)) ? (C.headband || []).filter(Boolean) : []; }
 // Selling an item gives half its market price (Core Rulebook), however it was paid for, and more with a Commerce Soul in the party (57-soul-kinds.js).
 const gearSell = g => Math.floor((+g.market || 0) / 2 * (1 + tradeBonus()) + 1e-9);
 // Crafting pays half of the magic part; an item-maker recipe records what is paid in full (base item, masterwork, material, costly components).

@@ -22,7 +22,7 @@
   if (window.__pf1Roll20Helper) return;
   window.__pf1Roll20Helper = true;
 
-  const VERSION = '0.6.6';
+  const VERSION = '0.6.7';
   const POPPED = /^\/editor\/(character|popout)/.test(location.pathname); // a sheet in a browser window of its own, without the game
   const $ = (tag, props = {}, kids = []) => { const e = Object.assign(document.createElement(tag), props); for (const k of [].concat(kids)) e.append(k); return e; };
   const sleep = ms => new Promise(r => setTimeout(r, ms));

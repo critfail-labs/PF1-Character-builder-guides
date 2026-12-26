@@ -62,7 +62,7 @@ const STEP_TODO = {
   spells(R) { const open = openSpellLevels(R); return [{ t: open.length ? `Choose spells: ${open.map(o => `${o.cls}${nth(o.s)}-level ${o.have}/${o.of}`).join(', ')}` : 'Choose spells for each level', done: !open.length }]; },
   gear(R) {
     const w = R.wealth, left = w.left;
-    return [{ t: left < 0 ? `Over budget by ${gp(-left)}` : `Spend wealth (${gp(left)} left)`, done: left >= 0 && left <= Math.max(1000, w.budget * 0.05) }];
+    return [{ t: left < 0 ? `Over budget by ${gp(-left)}` : `Spend wealth (${gp(left)} left)`, done: left >= 0 && left <= Math.max(1000, w.budget * 0.05) }, ...itemSkillTodo()];
   },
   bond() { return []; },
   rulings(R, O) { const n = O.filter(o => !o.done).length; return [{ t: n ? `Record a decision for ${n} open item${n > 1 ? 's' : ''}` : 'Every open item has a decision', done: !n }]; },

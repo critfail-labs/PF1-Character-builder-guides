@@ -105,8 +105,9 @@ function qbSpendSkills(planText, anew = false) {
     const pool = l === C.level ? A : Math.min(A, ranksUpTo(l, E)), bg = bgPool(l); recount(pool, bg);
     const give = (n, upTo) => { const was = +C.skills[n] || 0, inBg = isBgSkill(n), add = Math.min(upTo - was, left.normal + (inBg ? left.bg : 0)); if (add > 0) { C.skills[n] = was + add; spent += add; have[inBg ? 'bg' : 'normal'] += add; recount(pool, bg); } };
     for (const x of entry) if (l <= x.by || C.level > x.by) give(x.n, Math.min(x.v, l));
-    const names = new Set(allSkillNames());
-    for (const n of atSkillLevel(l, () => skillOrder(words)).order) { if (!left.normal && !left.bg) break; if (names.has(n)) give(n, l); }
+    const names = new Set(allSkillNames()), worn = new Set(itemSkills()); // ranks in a skill the headband has are wasted
+    for (const n of atSkillLevel(l, () => skillOrder(words)).order) { if (!left.normal && !left.bg) break; if (names.has(n) && !worn.has(n)) give(n, l); }
   }
+  if (skillItem()) fillItemSkills(skillOrder(words).order);
   return spent;
 }

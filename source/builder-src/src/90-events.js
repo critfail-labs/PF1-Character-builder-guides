@@ -107,6 +107,7 @@ document.addEventListener('change', e => {
 document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.wfeat && e.target.value.trim()) { setFeatWeapon(e.target.dataset.wfeat, e.target.value); render(); } }); // weapon for Weapon Focus and the like (Feats tab)
 document.addEventListener('change', e => { const d = e.target.dataset; if (d && d.fpick) { setFeatPick(d.fpick, +d.i, e.target.value); render(); } }); // what a feat asks the player to choose (34-feat-rules.js)
 document.addEventListener('change', e => { const d = e.target.dataset; if (d && d.gopt) { chooseGearOption(+d.gopt, e.target.value); render(); } }); // the choice of a magic item (36-gear-options.js)
+document.addEventListener('change', e => { const d = e.target.dataset; if (d && d.hskill) { pickItemSkill(+d.hskill, e.target.value); render(); } }); // the skills of a headband (36-gear-skills.js)
 document.addEventListener('change', e => { const d = e.target.dataset; if (d && d.topt) { chooseTraitOption(+d.topt, e.target.value); render(); } }); // the benefit of a trait that offers several (73-trait-options.js)
 document.addEventListener('change', e => { if (e.target.dataset && 'focusSel' in e.target.dataset) { setFocus(e.target.value); render(); } });
 // Feat browser: typing filters the list in place; Up and Down move the highlight; Enter takes the highlighted feat.

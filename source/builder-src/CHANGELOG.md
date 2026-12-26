@@ -2,6 +2,14 @@
 
 Newest first. Developer notes written when each version was made: file names, data fields and save-format changes. For how to build, test and release the current version, see README.md and RELEASE.md.
 
+## v0.50 (headband skills)
+Code only, same rules data. REV 50, without a step for older saves.
+- The skills a headband of vast intelligence gives are picked under the item on the Gear tab, and on the Skills tab as before: the same picks in both places (36-gear-skills.js).
+- One box for every +2 of Intelligence, instead of always three. Picks beyond that are kept but not counted, and the page says so.
+- The Gear step reminds you of skills that are still open. Quick build fills them with skills that have no ranks yet.
+- Mental prowess without Intelligence gives no skills. Headbands of ponderous recollection and sealed thoughts give theirs. Items that name their skills (Hidden Name 215 Crown, Carved King's Band and others) give those by themselves.
+- New test: headband-skills.js.
+
 ## v0.49.1 (plant bonds)
 Code only, same rules data and REV as v0.49.
 - Treesinger druids have their plant bond back: the domain with its powers and spell slots, or the plant companion. v0.49 noted that the archetype replaces nature bond, but its row in BOND_RULES didn't say that plant bond works the same way (`keeps`).

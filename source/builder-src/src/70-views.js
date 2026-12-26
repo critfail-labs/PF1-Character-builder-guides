@@ -258,7 +258,7 @@ VIEWS.skills = (R) => {
   ${R.acp ? `<p class="small warn">Armor check penalty ${R.acp} applies to Str and Dex skills.</p>` : ''}</div>`;
   h += hookAll('skillsCard', (f, n) => f(R, n)).join('');
   h += miscBonusCard('skills');
-  if (R.headband.length || C.gear.some(g => /headband of (vast intelligence|mental prowess|mental superiority)/i.test(g.item))) h += `<div class="card"><h2>Headband skills</h2><p class="small">A headband that raises Int gives ranks equal to your Hit Dice in one skill per +2. Skills: ${[0, 1, 2].map(i => inp('headband.' + i, 'text', 'list="skillNames" style="width:180px"')).join(' ')}</p><datalist id="skillNames">${allSkillNames().map(n => `<option value="${esc(n)}">`).join('')}</datalist></div>`;
+  h += itemSkillCard(); // 36-gear-skills.js
   return h;
 };
 /* Feat browser (Feats tab): every feat in list order (25-ratings.js) with stars, BUILD badges and the prerequisite
@@ -457,7 +457,7 @@ VIEWS.gear = (R) => {
   for (const [sec, title] of GEAR_SECTIONS) { const rows = C.gear.map((g, i) => [g, i]).filter(([, i]) => kinds[i] === sec); if (rows.length) h += `<tr class="gsec"><td colspan="8">${title}</td></tr>`; rows.forEach(([g, i]) => {
     const it = g.made ? null : findItem(g.item); const cf = g.how === 'crafted' ? craftFeatFor(g) : null;
     const craftOk = cf == null ? null : (!cf.length || cf.some(hasFeat));
-    h += `<tr><td><input list="itemList" data-p="gear.${i}.item" value="${esc(g.item)}" style="width:270px">${it ? ` <a class="rl" href="${esc(url(it) || '#')}" target="_blank" title="Archives of Nethys">↗</a>` : g.item && !g.made && !itemKnown(g.item) ? ' <span class="small warn" title="not in reference files">?</span>' : ''}${gearInfo(g, it)}${gearOptionSelect(g, i)}</td>
+    h += `<tr><td><input list="itemList" data-p="gear.${i}.item" value="${esc(g.item)}" style="width:270px">${it ? ` <a class="rl" href="${esc(url(it) || '#')}" target="_blank" title="Archives of Nethys">↗</a>` : g.item && !g.made && !itemKnown(g.item) ? ' <span class="small warn" title="not in reference files">?</span>' : ''}${gearSkillPicks(g)}${gearInfo(g, it)}${gearOptionSelect(g, i)}</td>
     <td class="n">${inp(`gear.${i}.market`, 'number', 'style="width:80px"')}</td><td>${sel(`gear.${i}.how`, ['bought', 'crafted', 'found', 'custom'])}${g.how === 'crafted' ? `<div class="small ${craftOk === false ? 'bad' : craftOk ? 'ok' : 'warn'}">${craftOk === false ? 'needs ' + esc(cf.join(' or ')) : craftOk ? '✓ ' + esc((cf || []).join(', ')) : 'feat unknown'}</div>` : ''}</td>
     <td class="n">${g.how === 'custom' ? inp(`gear.${i}.paid`, 'number', 'style="width:80px"') : gp(gearPaid(g))}</td><td class="n small">${gp(gearSell(g))}</td><td>${inp(`gear.${i}.effects`, 'text', 'style="width:200px"')}</td><td class="small">${inp(`gear.${i}.note`, 'text', 'style="width:200px"')}${R.comp && !R.comp.none ? `<br><label title="Its effects go to the companion, not you">${inp(`gear.${i}.forComp`, 'checkbox')} worn by companion</label>` : ''}</td><td><button class="btn x" data-del="gear" data-i="${i}">×</button></td></tr>`;
   }); }
