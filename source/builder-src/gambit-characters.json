@@ -1,0 +1,62 @@
+{
+  "schema": "pf1-characters/1",
+  "characters": [
+    {
+      "id": "character-x",
+      "name": "Xorak",
+      "powers": [],
+      "entries": [],
+      "picks": {},
+      "removed": []
+    },
+    {
+      "id": "adrian",
+      "name": "Adrian",
+      "powers": [],
+      "entries": [],
+      "picks": {},
+      "removed": []
+    },
+    {
+      "id": "fallow",
+      "name": "Fallow",
+      "powers": [
+        {
+          "id": "fallow-persona-engine",
+          "n": "Persona Engine",
+          "text": "Ritual power (innocence)\n\nyou may as a standard action, remove the familiar from you core and attach it to another creature (reach of touch), this transfers spell effects that were affecting you, allowing you to grant personal spells to another creature.\n\nadditionally that creature gains the \"Share Spells\" ability as if they were an animal companion while the familiar is attached.\n\nyou must retrieve your familiar before you can change the target creature for this effect.",
+          "at": 1
+        },
+        {
+          "id": "fallow-lunar-stone-of-the-dead-night",
+          "n": "Lunar Stone of the Dead Night",
+          "text": "Ritual power (innocence)\n\nas a standard action you may raise your stone and petrify yourself for 1 round, becoming immune to all damage and effects, even gravity.\n\nAt the start of your next turn when this effect expires, cleanse all negative conditions and gain a temporary hero point that must be used during that round. you must wait a minute or spend a dose of ebon to use this particular power twice during a single combat.\n\nYou may also throw or strike with this rock targeting a creature, inflicting this effect on the target, except they do not gain a temp hero point when they revive. A creature stoned this way cannot be targeted twice within 24 Hours.\n\nPetrified creatures remain aware of the world around them retaining sight and hearing.",
+          "at": 1
+        },
+        {
+          "id": "fallow-survivors-blink",
+          "n": "Survivors Blink",
+          "text": "Ritual power (Wild soul)\n\nIn combat:\nonce per combat when damaged by an effect you may as an immediate action perform one of two options, both last one round per level\n\n1:\nteleport into the space of a piece of existing furniture within 30ft, replacing it temporary as if you were under the effects of blend with surroundings. once you move out of that object's square, the object returns unharmed to it's original spot while the effects of blend with surroundings [end].\n\n2:\nTeleport to an empty space within 30ft, appearing under the effects of blend with surroundings. appearing in an observed space will likely expose you immediately as a fake.\n\nYou can only perform this ability again in a given combat by using a hero point.\n\nOut of combat:\n\nwhen you cast blend with surroundings you may pick an adjacent object to instead to \"replace\" this changes the properties of the spell reducing the cast time to an action.\n\nAdditionally if you move out of the replaced object's space the spell immediately ends and the replaced object returns unharmed to it's original spot.\n\nIf you are observed doing this it is always obvious what happened and would not be mistaken as teleportation or invisibility.",
+          "at": 1
+        },
+        {
+          "id": "fallow-occult-focus-boon-meditation",
+          "n": "Occult Focus (boon): meditation",
+          "uses": 1,
+          "text": "Boon\n\nYou may meditate for 10 minutes once per day, after which you may do one of the following\n\n1: reprepare your spell list if you are a prepared caster, you do not gain spell slots back.\n\n2: gain a \"hint\" as per the hero point ability that must be used instantly, this does not cost a hero point.",
+          "at": 1
+        },
+        {
+          "id": "fallow-occult-focus-boon-spell-of-the-day",
+          "n": "Occult Focus (boon): spell of the day",
+          "uses": 1,
+          "text": "Boon\n\nPick a first or second level spell of your choice each day, you may cast that spell once per day and regain the use of this ability after meditating regardless of what you choose to receive as your benefit for doing so. additionally if you are a caster, you may spontaneously cast that spell using your spell slots.",
+          "at": 1
+        }
+      ],
+      "entries": [],
+      "picks": {},
+      "removed": []
+    }
+  ]
+}

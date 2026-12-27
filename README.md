@@ -6,7 +6,7 @@ An offline character builder and a set of class, prestige, mythic and general gu
 
 ## Download
 
-**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/raw/main/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest version). Now: **v0.50**, December 2026.
+**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/raw/main/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest version). Now: **v0.51**, December 2026.
 
 1. Unzip it. You get one folder, `MathFinder Character Builder`.
 2. Open `MathFinder Character Builder.html` in Chrome or Edge (Firefox and Safari work too, without the folder features). It works offline.
@@ -15,6 +15,13 @@ An offline character builder and a set of class, prestige, mythic and general gu
 **Updating:** download the same link again, unzip, drag the new folder over your old one and choose Replace. Your saved characters live in your own characters folder, so they stay. If you use the Roll20 Helper, click the round reload arrow on its card in `chrome://extensions` afterwards.
 
 A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.1.pdf`, is in the folder (and at the top of this page).
+
+## New in v0.51
+
+- **Languages.** The Skills tab shows how many languages your character gets and from where, with a search box to pick them.
+- **Skinshaper druids** have their skinshaping: 52 humanoid shapes with their bonuses at every level.
+- **For the Gambit house rules:** the greater shade race, the Occult Focus racial trait, ritual paths and soul jars, the Aromatic Pocket Infuser, and a menu that gives a character of that table its own powers.
+- **Changing class** no longer deletes a character's extra powers.
 
 ## New in v0.50
 
@@ -31,7 +38,7 @@ A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.1.p
 - **Archetypes** give up and keep the right class features in more cases, and two archetypes that can't go together are always reported.
 - **Warnings** for an alignment your class doesn't allow, and for a class taken together with its alternate version.
 - **Feats that share a name** can each be picked, and at least 1 hit point per level always counts.
-- **Roll20 Helper** (now 0.6.7). Reading a sheet back no longer counts some ability score increases twice. Replace your old Roll20 Helper folder.
+- **Roll20 Helper** (now 0.6.8). Reading a sheet back no longer counts some ability score increases twice. Replace your old Roll20 Helper folder.
 
 ## New in v0.48.1, since v0.21
 

@@ -1,4 +1,4 @@
-# MF1 Character Builder v0.50 (50 classes): source
+# MF1 Character Builder v0.51 (50 classes): source
 
 One offline HTML page that builds MathFinder 1st Edition characters, with ratings and build paths from the project's class, prestige and mythic guides. This folder makes that page. Three files go with this one:
 
@@ -29,6 +29,7 @@ The page is built from:
 - `third-party/*.json`: classes and archetypes of other publishers with their options and feats, read by `third_party.py` (the format is at its top) while `build_data.py` runs. Everything in them is labelled THIRD-PARTY and credited with its Section 15 line. A class with rules of its own gets a module in `src/`, like `61-legendary-samurai.js`.
 - `vendor/*.js`: third-party code, unchanged except for a wrapper (tiny-inflate 1.0.3, MIT). Joined first.
 - `src/*.js`: the app, joined in file-name order by `assemble.py` (which also adds `"use strict"`). Only `.js` files are joined; don't leave stray copies such as `x.js.bak2.js` in `src/`.
+- `gambit-characters.json`: the character profiles of the Gambit table (58-character-profiles.js), packed into the same block as the homebrew. Change it with `tools/character_profile.py`. Without the file the page has no character menu, so leave it out of an edition that shouldn't have them.
 - `homebrew.json`: the built-in homebrew packs (`{ packs: [...] }`), a block of its own.
 - `pack_lib.py`: packing shared by `assemble.py` and `splice.py`.
 
@@ -37,11 +38,11 @@ Two ways to make a new page (from this folder; use `python3 -I`):
 1. **Full build** when the rules data, a guide or `build_data.py` changed:
 
        python3 -I build_data.py <builder-ref folder> data.json <class guide folder> <prestige guide folder>
-       python3 -I assemble.py "MathFinder 1e Character Builder v0.50 (50 classes).html"     # --plain: unpacked page for debugging
+       python3 -I assemble.py "MathFinder 1e Character Builder v0.51 (50 classes).html"     # --plain: unpacked page for debugging
 
    `build_data.py` takes, in each subfolder of each guide folder, the file with the highest ` vX.Y.json` version, so the guide folders must hold one subfolder per guide (rebuild symlinked folders if the guides sit flat, as in `Guide Data/`). Mini guides that aren't class guides (for example the Warpriest Racial Traits guide in `class-guides/output/`) must be left out of the folder you pass. The guide PDFs on the PC must be the same versions the data was built from, or the "guide p.N" links land on the wrong page.
 
-2. **Code-only build** when only `src/`, `template.html` or `homebrew.json` changed:
+2. **Code-only build** when only `src/`, `template.html`, `gambit-characters.json` or `homebrew.json` changed:
 
        python3 -I splice.py "<previous page>.html" . "<new page>.html"
 
@@ -98,6 +99,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 18-class-skills.js | class skills: the class's list, what archetypes and class choices add, drop or replace (`classSkillsOf`, `inClassSkills`) |
 | 19-race-body.js | what a race's body gives: swim, climb, burrow and fly speeds with the skills they help, racial class skills, races without Constitution (`raceSpeeds`, `moveSkillEffects`, `noConstitution`) |
 | 19-race-points.js, 19-race-points-data.js | a standard race opened up in race points (`C.race.points`, `builtTraits()`, `raceQ()`); what each race's traits cost (`RACE_RP`, `RACE_RP_MATCHED`) |
+| 22-gambit-races.js | races and racial traits of the Gambit house rules (`GAMBIT_RACES`, `GAMBIT_TRAITS`): add one, or change a race point price, here |
 | 19-race-picks.js | racial traits where the player picks the skill (`RACE_PICKS`, `C.race.picks`) |
 | 19-race-senses.js | what the race sees, alternate traits included |
 | 19-renamed.js | saves with an old option or god name are converted by fingerprint |
@@ -138,6 +140,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 36-gear-special.js | artifacts, cursed items, implants, tattoos |
 | 36-gear-technology.js | effects of Technology Guide items |
 | 37-wild-shape.js | wild shape rules: who has it and which forms (`wildSource`, `wildForms`), the whole character in a form (`inForm`), the best form (`wildChoice`), `wildShapeCalc()` for the virtual table |
+| 37-skinshaper.js, 75-skinshaper-view.js | skinshaper druid: humanoid shapes read from the races' traits, ability bonuses, the 8th, 12th and 16th-level lists, and the Gambit house rule for them (`skinHouse`) |
 | 38-class-fx.js | class and archetype features as rows (`CLASS_FX`): always on, or a state such as rage (`classStates`) |
 | 38-optional-rules.js | optional official rules (`C.opt`), age, height and weight |
 | 38-other-class-fx.js | more `CLASS_FX` rows: hybrid, occult, unchained and prestige classes |
@@ -153,12 +156,15 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 52-plan-race.js | a race of 25 race points made for a plan (`givePlanRace`, `PLAN_RACES`); a plan that needs its own race keeps it |
 | 52-play-styles.js, 52-play-style-data.js | the Start tab's Play style card; the data is written by the play style simulator |
 | 53-workshop.js, 53-workshop-data.js | plans that are in no guide (written short, tested like the others) and tuned copies of guide plans |
+| 56-homebrew-gear.js | homebrew things to buy (type `gear`): price, slot, what is put into them |
 | 55-homebrew.js | homebrew items |
 | 56-homebrew-packs.js | homebrew pack format (`pf1-homebrew/1`, described at the top), loading order, the homebrew folder, `HB_TYPES`/`HB_DEST` |
 | 57-custom-powers.js | extra powers a player adds (`C.powers`): what one can hold, its effects, uses, cost, switch, powers files (`pf1-powers/1`) |
 | 57-hero-points.js | hero points: what is held (`C.hero`), gaining, `HERO_USES`, effects that run for a while, bonuses waiting for the next d20 |
 | 57-soul-kinds.js | what each soul kind does: `SOUL_USES`, `SOUL_FX`, `SOUL_ROLL`, `SOUL_TOOLS`; item charges, jumps, selling with a Commerce Soul |
 | 57-soul-orthodoxy.js | the Orthodoxy Soul's 1st-level class ability at character level |
+| 57-soul-rituals.js | ritual paths and soul jars (`C.souls`): prices, major rituals, what the stored souls cover, cleaning a save |
+| 58-character-profiles.js | character profiles of the Gambit table (`C.profile`): what a profile gives, keeping a saved character up to date (`profileSync`) |
 | 60-class-rules.js | `CLASS_RULES` hook list (top comment), Bard and Druid |
 | 17-third-party.js | the third-party switch of the campaign settings: what it hides, what stays, the credits on the Rulings tab |
 | 66-street-magician.js | the third-party Street Magician (rogue archetype): its choices, daily uses and talents |
@@ -201,7 +207,9 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 74-homebrew-maker.js | homebrew pack maker form (draft in localStorage, Try it now, Save pack file, Edit a pack file) |
 | 74-homebrew-view.js | Homebrew tab and "Playing as" |
 | 74-custom-powers-view.js | extra powers: the card with the form (SoulKind and Homebrew tabs), their part of the sheet and Play, making and loading powers files |
+| 74-character-profiles-view.js | the character menu under the Gambit switch, the note about what is new |
 | 74-soul-view.js | SoulKind tab (choosing only), hero point card on Play and its part of the sheet (spending) |
+| 74-soul-rituals-view.js | ritual paths and soul jars: the card (SoulKind tab and Play) and the lines on the sheet |
 | 74-story.js | Story tab: backstory, character art, token maker |
 | 75-companion-archetypes.js | companion archetypes (`D.comp_archetypes`, `C.comp.arch`; `COMP_ARCH_RULES` says what each one changes), the archetype picker, ratings with the Druid guide as fallback |
 | 75-companion-attacks.js | companion attacks read from the animal's text (`attackList`), primary or secondary, companion feats on attacks (`companionAttacks`), mount size (`mountFits`) |
@@ -289,7 +297,10 @@ Import JSON accepts a class guide JSON. Its sample builds appear on the Start ta
 
 ## Adding homebrew
 
+Things to buy without attacks of their own (Gambit belt tools) are type `gear`: add them to the pack `gambit-gear` in `homebrew.json`, format at the top of `56-homebrew-gear.js`.
+
 - **For players and GMs:** a homebrew pack file, made with the pack maker at the bottom of the Homebrew tab or by hand (`HOW TO MAKE A HOMEBREW PACK.txt` in the homebrew folder; format at the top of `56-homebrew-packs.js`). Put it in the homebrew folder and the builder reads it at start-up. No new builder needed. Theme files (`pf1-theme/1`, `HOW TO MAKE A THEME.txt`) load from the same folder.
+- **For one character of the Gambit table:** `python3 -I tools/character_profile.py add <name> <file>` (the file: a powers file, a homebrew pack or a power as JSON), then `splice.py`. Players get it when they open their saved character in the new page.
 - **Built into the page:** edit `homebrew.json` (or regenerate the Gambit packs with `homebrew-folder/tools/make_packs.py` and `new_items.py`, which read the Gambit house rules PDF text), then `splice.py`. Rules text goes in verbatim. Items use the item engine in `55-homebrew.js` (styles, level choices, trackers, small formulas; see its top comment).
 
 ## Keeping it stable
@@ -329,9 +340,13 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `foundry.js` | the Foundry actor file for 129 characters (gestalt, mythic, homebrew, favored class bonuses included) |
 | `homebrew.js`, `homebrew-packs.js`, `homebrew-maker.js` | homebrew items, packs and the homebrew folder, the pack maker |
 | `custom-powers.js` | extra powers: the form, sheet, Play, buffs, hero points, exports, save and open, powers files for several players |
+| `soul-rituals.js` | ritual paths and soul jars: prices, clicks and typing, sheet, Play, saves |
+| `character-profiles.js` | character profiles: the menu, saved characters and newer builders, changes and take-backs, new builds, Spell-Like lists |
 | `loaded-files.js` (`--part=1/4` ... `--part=4/4` side by side) | markup in every field of a save, a pack and a powers file shows as text, and pack formulas never run as code |
 | `themes.js` | built-in themes, theme files, theme maker, readability |
+| `homebrew-gear.js` | gear to buy from a pack: price, daily uses, what is put into it, exports |
 | `story.js` | Story tab, art, token, sheet page 5 |
+| `gambit-races.js` | the greater shade and the Gambit racial traits: when offered, picks, prices, notes, exports |
 | `race-points.js` | race points on every standard race: printed totals, on and off without a change, taking away and adding |
 | `traits.js`, `race-feats.js` | Traits tab and trait effects; racial traits that grant feats |
 | `gold-chart.js` | the gold by level chart beside the budget: hover, keyboard, tap, table values, class starting gold, automatic bonus progression, phone width |
@@ -345,6 +360,7 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `familiar.js` | familiars against numbers worked out by hand, every class and archetype that gives one, improved familiars, the familiar adept, quick build |
 | `pets.js` | eidolon and phantom stat blocks against numbers worked out by hand, archetypes, quick build |
 | `wild-shape.js` | the character in animal, elemental, plant and vermin forms, uses a day, every archetype and shifter aspect, the card and the sheet |
+| `skinshaper.js` | skinshaping by the book and with the Gambit rule: bonus types, one ability per list, every shape, the card, saves |
 | `sources.js` | every exported row in all three export files starts with a readable Source line (63 characters: hand-filled Cavalier, multiclass, gestalt, mythic, Gambit homebrew, caster guide builds, every class at 12); `--show` prints the labels |
 | `companion-cohort.js` | companion archetypes on the stat block (Warcat of Hidden Lightning God, requirements, clashes, advancement swaps), the picker, Leadership score and cohort limit, Make the cohort |
 | `technology.js` | technology level: the section, presets, what every list leaves out, the five gun levels, gun prices, gun training in place of gunsmith, Rulings items, metals, kits and Quick build in every preset, phone width |
@@ -358,6 +374,8 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `build-guides.js` | build guides: every guide opens, no empty number or broken text, parts cover 1 to 20, race costs add up, keyboard and print; nothing is unpacked before a guide is opened |
 | `play-styles.js` (third argument `0/3`, `1/3`, `2/3` to split it) | the 31 play styles: every listed build exists, is strong (top quarter) or a fun pick with its reason, and builds in one click; ready-made builds at every level; the weapon a plan names |
 | `quick-plans.js` | Quick build makes plans as written: shields, named gear, natural attacks, animals and packs, class picks; kits of two builds don't mix |
+| `gambit-party.js` (`--count=12 --from=1 --part=1/4`) | everything of the Gambit table on one character: numbers worked out a second time from the rules, then random characters through every tab, saves, levels 1 to 20 and the exports |
+| `languages.js` (`<page> 3000` for the number of made-up characters) | languages: every race against a table written by hand, made-up characters against a sum worked out apart, single rules, the card, sheet and exports |
 | `safe-start.js` | every class and ready-made build opens as the first character of a page (no rule may need an earlier calculation), and one that fails is kept (v0.48.1) |
 | `build-faults.js` | the faults found while writing the build guides (v0.48): prestige entry, feats and ranks that stay when the level goes up, uses a day, eidolon points |
 | `disguise.js` | The Disguise build Rodger at six levels and the rules it leans on: seance boon, luck, kits, No Name, requirements, archetypes of two classes |

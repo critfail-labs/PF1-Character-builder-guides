@@ -251,7 +251,7 @@ function pathClassOrder(bp, gcls) {
 /* House rules belong to the table, not to the plan: a new plan, preset or blank character keeps them. */
 const keepHouseRules = (c, old) => { if (old) { for (const k of ['gambit', 'eitr', 'thirdParty']) if (old[k]) c[k] = true; for (const k of ['hide35', 'hpView']) if (old[k] != null) c[k] = old[k]; c.tech = Object.assign({}, old.tech); c.opt = Object.assign({}, old.opt); } return c; };
 /** Starts over with a blank character of a class, at the same table (Undo brings the old one back). */
-function newCharacter(cls) { confirmReplace(); C = keepHouseRules(blankFor(cls), C); tab = 'start'; }
+function newCharacter(cls) { confirmReplace(); C = keepProfile(keepHouseRules(blankFor(cls), C), C); tab = 'start'; }
 function fromBuildPath(g, bp) {
   fullGuide(g); bp = g.build_paths.find(x => x.n === bp.n && x.name === bp.name) || bp; // the full path, not its index entry
   // main class: the guide's base class, or for a prestige guide the first base class of the path
@@ -349,7 +349,7 @@ function switchClass(cls) {
   if (!D.classes[cls] || cls === C.cls) return;
   const fresh = blankFor(cls); const oldCast = keyAbil(C.cls); const oldCls = C.cls;
   const budget = wealthIsUsual(oldCls, C.level) ? usualWealth(cls, C.level) : C.wealth;
-  const keep = ['race', 'pointBuy', 'pbBudget', 'pbMin', 'pbMax', 'inherent', 'name', 'player', 'level', 'alignment', 'standard', 'gambit', 'eitr', 'thirdParty', 'hide35', 'tech', 'opt', 'vmc', 'abp', 'looks', 'hpView', 'feats', 'bonusFeats', 'featFx', 'featDesc', 'featPrices', 'traits', 'skills', 'bgRanks', 'skillList', 'gear', 'attacks', 'bonuses', 'rulings', 'wealth', 'summary', 'tactics', 'notes', 'backstory', 'art', 'artW', 'artH', 'token', 'hpRolls', 'fcb', 'fcbOther', 'increases', 'headband', 'homebrew', 'classLevels', 'favored', 'focus', 'mythic', 'skillAbil', 'lead', 'cohort', ...GESTALT_KEYS,
+  const keep = ['race', 'pointBuy', 'pbBudget', 'pbMin', 'pbMax', 'inherent', 'name', 'player', 'level', 'alignment', 'standard', 'gambit', 'eitr', 'thirdParty', 'hide35', 'tech', 'opt', 'vmc', 'abp', 'looks', 'hpView', 'feats', 'bonusFeats', 'featFx', 'featDesc', 'featPrices', 'traits', 'skills', 'bgRanks', 'skillList', 'gear', 'attacks', 'bonuses', 'rulings', 'wealth', 'summary', 'tactics', 'notes', 'backstory', 'art', 'artW', 'artH', 'token', 'hpRolls', 'fcb', 'fcbOther', 'increases', 'headband', 'languages', 'homebrew', 'classLevels', 'favored', 'focus', 'mythic', 'skillAbil', 'lead', 'cohort', 'powers', 'profile', 'souls', ...GESTALT_KEYS,
     // gestalt: the other side's class choices stay (a class module reads its fields only while that class is held)
     ...(gestaltOn() ? CLASS_PICKS.filter(k => !['spells', 'prepared', 'extraKnown'].includes(k)) : [])];
   for (const k of Object.keys(fresh)) if (!keep.includes(k)) C[k] = fresh[k]; // class-only picks back to blank

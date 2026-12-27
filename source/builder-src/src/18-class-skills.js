@@ -34,10 +34,17 @@ function classLevelSkills() {
   for (const l of hookAll('classSkills', (h, n) => h(n))) for (const k of l) s.add(k);
   return s;
 }
-/** Every class skill of the character: from class levels, traits, race and feats. */
+/** Takes one skill out of a set for good; a bare "Perform" in it becomes the other kinds of Perform. */
+function barSkill(set, n) {
+  const kind = n.replace(/\s*\(.*\)$/, '');
+  if (kind !== n && kind !== 'Knowledge' && set.delete(kind)) for (const k of [...(SKILL_KINDS[kind] || []), ...allSkillNames().filter(k => k.startsWith(kind + ' ('))]) set.add(k);
+  dropSkill(set, n);
+}
+/** Every class skill of the character: from class levels, traits, race and feats, without those the race can never have. */
 function classSkillList(withRacePicks = true) {
   const s = classLevelSkills();
   for (const k of [...traitClassSkills(), ...raceClassSkills(), ...featClassSkills(), ...(withRacePicks ? racePickClassSkills() : [])]) s.add(k);
+  for (const k of raceNeverSkills()) barSkill(s, k);
   return s;
 }
 const inClassSkills = (set, n) => set.has(n) || set.has(n.replace(/\s*\(.*\)$/, ''))

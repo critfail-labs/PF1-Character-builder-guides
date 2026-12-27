@@ -125,6 +125,7 @@ function raceMods() {
     if ([...stdReplaced().keys()].some(k => ABIL_TRAIT.test(k))) { for (const [a, v] of Object.entries(raceTraitAbil())) m[a] += v; return m; } // an alternate trait has its own ability modifiers (19-race-picks.js)
     const s = RACE.get(lc(r.std)); if (s && s.abil && typeof s.abil === 'object') for (const [a, v] of Object.entries(s.abil)) m[a] += v;
     else if (s && s.abil === 'any+2' && r.stdChoice) m[r.stdChoice] += 2;
+    else if (s && s.abil === 'picks') for (const [a, v] of Object.entries(raceTraitAbil())) m[a] += v; // chosen in the race's own trait
     if (s && s.choice) for (const [a, v] of Object.entries(s.choice[raceChoice(s)])) m[a] += v;
   }
   return m;
@@ -235,7 +236,7 @@ function collectEffects() {
   }
   const sizeName = raceSizeName();
   E.push(...parseEffects(sizeEffectsFor(sizeName, !!raceQ('size')).join('; '), 'Size: ' + sizeName));
-  E.push(...racePickEffects()); // 19-race-picks.js
+  E.push(...raceTypeEffects(), ...racePickEffects()); // 22-gambit-races.js, 19-race-picks.js
   // traits
   for (const t of C.traits) E.push(...parseEffects(t.effect, 'Trait: ' + t.n));
   E.push(...traitAutoEffects()); // picked-skill trait bonuses (73-traits.js)

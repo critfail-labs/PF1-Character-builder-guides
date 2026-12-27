@@ -43,16 +43,16 @@ function raceCustomView(R) {
   const own = (k, list, sz) => std ? [['', `${C.race.std}: ${std.quals[k].label} (${rpText(std.quals[k].rp)})`], ...list] : list, kept = `<div class="qinfo small mut">As the ${esc(lc(C.race.std))} has it. Pick another one to change it.</div>`;
   const rp = rpTotal(); const lim = raceLimit(); const typeNow = r.type || (std && std.quals.type.name) || '', sizeNow = r.size || (std && std.quals.size.label) || '';
   const PT = powerTable(); const pw = PT[r.power] || { max: Infinity, perCat: POWER_MAX_PER_CAT[r.power] || 5 };
-  const perCat = {}; [...ownAs(), ...r.traits].forEach(t => { const d = RB.traits.get(lc(t.n)); const c = d ? d.cat : '?'; perCat[c] = (perCat[c] || 0) + 1; });
+  const perCat = {}; [...ownAs(), ...r.traits].forEach(t => { const d = RB.traits.get(lc(t.n)); if (d && d.gambit) return; const c = d ? d.cat : '?'; perCat[c] = (perCat[c] || 0) + 1; });
   const maxCat = pw.perCat || POWER_MAX_PER_CAT[r.power] || 5;
   // Type
   const ti = typeInfo(typeNow) || { bullets: [], senses: [], rp: 0 };
   const typeOk = ti.rp < (pw.max === Infinity ? Infinity : pw.max) || pw.max === Infinity;
-  const typeOpts = RB.types.map(t => { const x = typeInfo(t.n); const okP = pw.max === Infinity || t.rp < pw.max; return [t.n, `${t.n} (${t.rp} RP)${x.senses.length ? ': ' + x.senses.join(', ') : ''}${okP ? '' : ' (needs a higher power level)'}`]; });
+  const typeOpts = RB.types.filter(t => bookFits(t) || t.n === typeNow).map(t => { const x = typeInfo(t.n); const okP = pw.max === Infinity || t.rp < pw.max; return [t.n, `${t.n} (${t.rp} RP)${x.senses.length ? ': ' + x.senses.join(', ') : ''}${t.only ? ` (${t.only})` : ''}${okP ? '' : ' (needs a higher power level)'}`]; });
   const subNeed = !std && r.type === 'Humanoid' && !String(r.subtype || '').trim();
   const typeRow = qualityInfo({
-    req: `${pw.max === Infinity ? 'any type at monstrous power' : `a type costing less than ${pw.max} RP at ${r.power} power`}${typeNow === 'Humanoid' ? '; humanoids need at least one subtype' : ''}`, reqOk: typeOk && !subNeed,
-    applies: (ti.senses.length ? `grants ${ti.senses.map(esc).join(', ')} at no extra RP (doesn't count toward the senses limit). ` : '') + (ti.bullets.filter(b => !/racial trait/.test(b)).map(esc).join(' ') || 'no other changes') + ' <span class="mut">(not used in the numbers; type matters for prerequisites and spells that target types)</span>',
+    req: `${pw.max === Infinity ? 'any type at monstrous power' : `a type costing less than ${pw.max} RP at ${r.power} power`}${typeNow === 'Humanoid' ? '; humanoids need at least one subtype' : ''}${ti.pre ? '; ' + ti.pre : ''}`, reqOk: typeOk && !subNeed,
+    applies: (ti.senses.length ? `grants ${ti.senses.map(esc).join(', ')} at no extra RP (doesn't count toward the senses limit). ` : '') + (ti.bullets.filter(b => !/racial trait/.test(b)).map(esc).join(' ') || 'no other changes') + (ti.fx ? ' Immunities are applied.' : '') + ' <span class="mut">(not used in the numbers; type matters for prerequisites and spells that target types)</span>',
     text: rbBody(ti.text || '').replace(/^Source [^\n]+\n/, ''), ruleName: 'Type Quality'
   });
   // Size
@@ -115,7 +115,7 @@ function raceCustomView(R) {
   r.traits.forEach((t, i) => {
     const d = RB.traits.get(lc(t.n)); const tierBad = d && !TIER_OK[r.power].includes(d.tier);
     const pre = d ? rbTraitPre(d) : '';
-    h += `<tr><td>${d ? `<a class="rl" data-rbt="${esc(d.n)}">${esc(t.n)}</a>` : esc(t.n)}${t.param ? ' (' + esc(t.param) + ')' : ''} <span class="small mut">${esc(d ? d.cat : '?')}</span>${tierBad ? ` <span class="bad small">${d.tier} trait not allowed at ${r.power}</span>` : ''}
+    h += `<tr><td>${d ? `<a class="rl" data-rbt="${esc(d.n)}">${esc(t.n)}</a>` : esc(t.n)}${t.param ? ' (' + esc(t.param) + ')' : ''}${onlyNote(d)} <span class="small mut">${esc(d ? d.cat : '?')}</span>${tierBad ? ` <span class="bad small">${d.tier} trait not allowed at ${r.power}</span>` : ''}
       ${d ? `<div class="small">${esc(rbTraitBenefit(d).slice(0, 220))}${rbTraitBenefit(d).length > 220 ? '…' : ''}</div>` : ''}${pre ? `<div class="small warn">Requires: ${esc(pre)}</div>` : ''}</td>
       <td class="n">${costs[i]}</td><td>${inp(`${P}.traits.${i}.effect`, 'text', `style="width:180px" placeholder="${rbAuto(t.n) ? 'see below' : 'no number changes'}"`)}${t.effect ? `<div class="small mut">${fxSummary(t.effect)}</div>` : ''}${rbAuto(t.n) ? `<div class="small ok">Automatic: ${esc(rbAuto(t.n))}</div>` : ''}${rbParamHtml(t, i)}</td><td><button class="btn x" data-del="${P}.traits" data-i="${i}">×</button></td></tr>`;
   });
@@ -137,7 +137,7 @@ function racePointsBar(s) {
   if (!s) return ''; const own = ownRace(s.n), kept = C.race.points && !C.race.points.on && pointsChanged();
   if (pointsOn()) { const t = rpTotal(), lim = raceLimit();
     return `<div class="row"><label>Race points ${inp('race.points.limit', 'number', 'style="width:64px" min="0"')}</label> <b class="${t.tot > lim ? 'bad' : 'ok'}">${esc(rpTotalText(t))} used</b> <button class="btn" data-act="racePointsOff">Back to the normal ${esc(lc(s.n))}</button></div><p class="hint">Still counts as ${/^[aeiou]/i.test(s.n) ? 'an' : 'a'} ${esc(lc(s.n))} for feats, favored class bonuses and everything else that asks for the race. ${own.total != null ? `Unchanged it costs ${own.total} RP, as printed in the Advanced Race Guide.` : 'The Advanced Race Guide prints no breakdown for this race: a trait has a price where the race builder sells the same one.'}</p>`; }
-  return `<div class="row"><label>Race points <input type="number" id="racePtsAsk" value="${+(C.race.points && C.race.points.limit) || 25}" min="0" style="width:64px"></label><button class="btn pri" data-act="racePointsOn">Enable race points</button> <span class="small mut">${kept ? 'Brings back your changes to this race.' : `Take ${esc(lc(s.n))} traits away and add others. ${own.total != null ? `As printed it costs ${own.total} RP.` : ''}`}</span></div>`;
+  return `<div class="row"><label>Race points <input type="number" id="racePtsAsk" value="${+(C.race.points && C.race.points.limit) || 25}" min="0" style="width:64px"></label><button class="btn pri" data-act="racePointsOn">Enable race points</button> <span class="small mut">${kept ? 'Brings back your changes to this race.' : `Take ${esc(lc(s.n))} traits away and add others. ${own.total != null ? `As ${s.gambit ? 'written' : 'printed'} it costs ${own.total} RP.` : ''}`}</span></div>`;
 }
 /* Racial trait browser: one collapsible section per category (ability score, defense, offense…) and one search box
    over all of them. Typing filters rows in place (no re-render) and opens the sections that have matches. */
@@ -150,7 +150,7 @@ function rbtBrowser(r, perCat, maxCat) {
   const count = {}; for (const t of [...ownAs(), ...r.traits]) count[lc(t.n)] = (count[lc(t.n)] || 0) + 1;
   const byCat = new Map(RB.cats.map(c => [c, []]));
   // Every trait is listed; ones above the power level are greyed out with a button to raise it, so a search always finds them
-  for (const t of RB.traits.values()) (byCat.get(t.cat) || byCat.set(t.cat, []).get(t.cat)).push(t);
+  for (const t of RB.traits.values()) if (bookFits(t)) (byCat.get(t.cat) || byCat.set(t.cat, []).get(t.cat)).push(t);
   let h = `<input id="rbtq" value="${esc(RBT_Q)}" placeholder="Search all racial traits (name, category or what it does)…" style="width:100%" autocomplete="off" aria-label="Search racial traits"><div id="rbtCats">`;
   const l = lc(RBT_Q.trim()); const hit = (t, cat) => lc(t.n + ' ' + cat + ' ' + rbTraitBenefit(t)).includes(l);
   for (const [cat, list] of byCat) {
@@ -167,7 +167,7 @@ function rbtBrowser(r, perCat, maxCat) {
         : k < rule.max ? `<span class="ok">✓${k > 1 ? ' ×' + k : ''}</span> <button class="btn" data-act="rbtAdd" data-n="${esc(t.n)}"${full} title="Take it again${rule.spell ? ' (another spell)' : `: ${rbPickCost(t.n, k + 1, {})} RP`}">+1 more</button>`
         : `<span class="ok">✓ taken${k > 1 ? ' ×' + k : ''}</span>`;
       const rep = rule.max > 1 ? ` <span class="mut">(${rule.max >= 9 ? 'repeatable' : `up to ${rule.max}×`}${rule.step ? ', +' + rule.step + ' RP each extra' : rule.extra ? ', ' + rule.extra + ' RP each extra' : ''})</span>` : '';
-      h += `<tr data-s="${esc(lc(t.n + ' ' + cat + ' ' + ben))}"${locked ? ' class="mut" style="opacity:.6"' : ''} ${!l || hit(t, cat) ? '' : 'hidden'}><td>${btn}</td><td><a class="rl" data-rbt="${esc(t.n)}">${esc(t.n)}</a></td><td class="n">${rbCostLabel(t)}</td><td class="mut">${t.tier === 'Standard' ? '' : esc(t.tier)}</td><td>${esc(briefText(ben, 120))}${rep}${pre ? ` <span class="warn">Requires: ${esc(pre)}</span>` : ''}</td></tr>`;
+      h += `<tr data-s="${esc(lc(t.n + ' ' + cat + ' ' + ben))}"${locked ? ' class="mut" style="opacity:.6"' : ''} ${!l || hit(t, cat) ? '' : 'hidden'}><td>${btn}</td><td><a class="rl" data-rbt="${esc(t.n)}">${esc(t.n)}</a>${onlyNote(t)}</td><td class="n">${rbCostLabel(t)}</td><td class="mut">${t.tier === 'Standard' ? '' : esc(t.tier)}</td><td>${esc(briefText(ben, 120))}${rep}${pre ? ` <span class="warn">Requires: ${esc(pre)}</span>` : ''}</td></tr>`;
     }
     h += '</table></details>';
   }
@@ -231,9 +231,10 @@ VIEWS.race = (R) => {
   if (r.mode !== 'standard') return h + raceCustomView(R);
   const on = pointsOn();
   const s = RACE.get(lc(r.std));
-  h += `<div class="card"><div class="row"><label>Race ${sel('race.std', D.races.filter(x => techFits(x) || x.n === r.std).map(x => x.n))}</label>${s && s.choice ? `<label>Modifiers ${sel('race.stdChoice', Object.entries(s.choice).map(([k, m]) => [k, (ABIL.includes(k) ? '' : k + ': ') + Object.entries(m).map(([a, v]) => a + ' ' + sgn(v)).join(', ')]))}</label>` : s && s.abil === 'any+2' ? `<label>+2 to ${sel('race.stdChoice', ABIL)}</label>` : ''}</div>`;
+  h += `<div class="card"><div class="row"><label>Race ${sel('race.std', D.races.filter(x => techFits(x) || x.n === r.std).map(x => [x.n, x.gambit ? x.n + ' (Gambit)' : x.n]))}</label>${s && s.choice ? `<label>Modifiers ${sel('race.stdChoice', Object.entries(s.choice).map(([k, m]) => [k, (ABIL.includes(k) ? '' : k + ': ') + Object.entries(m).map(([a, v]) => a + ' ' + sgn(v)).join(', ')]))}</label>` : s && s.abil === 'any+2' ? `<label>+2 to ${sel('race.stdChoice', ABIL)}</label>` : ''}</div>`;
   const rep = stdReplaced(); h += racePointsBar(s);
-  if (s) h += `<p class="small">Ability modifiers: <b>${raceQ('abilQ') || [...rep.keys()].some(k => ABIL_TRAIT.test(k)) ? Object.entries(raceMods()).filter(([, v]) => v).map(([a, v]) => a + ' ' + sgn(v)).join(', ') || 'choose them below' : typeof s.abil === 'object' && s.abil ? Object.entries(s.abil).map(([a, v]) => a + ' ' + sgn(v)).join(', ') : esc(s.abil || 'not parsed: see rule text')}</b> · Size ${esc(raceSizeName())} (${esc(sizeSummary(raceSizeName(), !!raceQ('size')))}) · Speed ${esc(ownLand())} ft.</p><p class="small">Traits: ${stdTraitList(s, rep)}</p><p class="small">${esc(C.cls)} favored class option: ${fcbFor(s).length ? fcbFor(s).map(f => esc(f[1])).join('<br>') : '<span class="mut">none listed in the reference files</span>'}</p>`;
+  if (s && s.gambit) h += `<p class="small">${tagPills(s)} A race of the Gambit house rules. Playing it in another campaign? Ask your GM first. ${s.about ? `<details class="small"><summary>About the ${esc(lc(s.n))}</summary>${esc(s.about)}</details>` : ''}</p>`;
+  if (s) h += `<p class="small">Ability modifiers: <b>${raceQ('abilQ') || s.abil === 'picks' || [...rep.keys()].some(k => ABIL_TRAIT.test(k)) ? Object.entries(raceMods()).filter(([, v]) => v).map(([a, v]) => a + ' ' + sgn(v)).join(', ') || 'choose them below' : typeof s.abil === 'object' && s.abil ? Object.entries(s.abil).map(([a, v]) => a + ' ' + sgn(v)).join(', ') : esc(s.abil || 'not parsed: see rule text')}</b> · Size ${esc(raceSizeName())} (${esc(sizeSummary(raceSizeName(), !!raceQ('size')))}) · Speed ${esc(ownLand())} ft.</p><p class="small">Traits: ${stdTraitList(s, rep)}</p><p class="small">${esc(C.cls)} favored class option: ${fcbFor(s).length ? fcbFor(s).map(f => esc(f[1])).join('<br>') : '<span class="mut">none listed in the reference files</span>'}</p>`;
   const auto = stdTraitsHeld().filter(t => t.fx); if (auto.length) h += `<p class="small ok">Counted automatically: ${auto.map(t => `${esc(t.n)} (${fxSummary(t.fx)})`).join(' · ')}</p>`;
   if (!on) h += racePicksHtml();
   h += `<p><label>Other racial effects (mini-format) ${inp('race.stdEffect', 'text', 'style="width:420px" placeholder="nothing else"')}</label></p><p class="hint">For bonuses that depend on something, if you want them counted. Standard races aren't the Vessa default. Hover a trait for what it does; click it for the full text.</p></div>`;

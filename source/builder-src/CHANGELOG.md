@@ -2,6 +2,50 @@
 
 Newest first. Developer notes written when each version was made: file names, data fields and save-format changes. For how to build, test and release the current version, see README.md and RELEASE.md.
 
+## v0.51 (languages, skinshaper and the Gambit table)
+Code and homebrew data only, same rules data. REV 51, without a step for older saves. New fields in a save: `languages` (names), `skin` ({ abil, size, base, pick }), `profile` ({ id, got }), `souls` ({ paths, jars, slots }), and `holds` in a gear row.
+
+### Greater shade and Gambit racial traits
+- New file 22-gambit-races.js: races and racial traits of the Gambit house rules, one table each (`GAMBIT_RACES`, `GAMBIT_TRAITS`). First ones: the greater shade, and the racial trait Occult Focus (6 RP) for any race. Offered only with Gambit on (`bookFits()` asks `gambitFits()`); a character that has one keeps it.
+- The greater shade's creature type and traits can be bought in the race builder too, marked "greater shades only"; on another race the Rulings tab asks for the GM.
+- `RACE_PICKS` (19-race-picks.js) knows a second set of picks in one trait (`also`), skills that can never be class skills (`never`, `barSkill()` in 18-class-skills.js) and skills only the GM can allow (`ask`).
+- A race can leave its ability bonuses to a trait with picks (`abil: 'picks'`), and a creature type can have effects (`fx`).
+
+### Character menu (campaign profiles)
+- **Character menu** under the Gambit switch (74-character-profiles-view.js): a character of the table brings its own ritual powers, boons, items and picks (58-character-profiles.js). They are in `gambit-characters.json`, packed with the homebrew (`homebrew()` in pack_lib.py) and changed with `tools/character_profile.py`.
+- **Saved characters follow:** `profileSync()` runs at every render and gives what the profile has and the character didn't get yet. What the player took off stays off, an older builder takes nothing away, and "removed" takes something back everywhere. A new build for the same character keeps the profile; a sheet read from Roll20 doesn't get it.
+- **Spell-Like list:** extra powers without uses per day or cost, passive ones too, are listed there on the sheet and on Roll20 (`powerFreeRows()`).
+- **Changing class** no longer deletes the extra powers (`switchClass()`).
+- The sheet keeps the line breaks of an extra power's text.
+
+### Gambit gear (Aromatic Pocket Infuser)
+- **New homebrew type "gear"** (`56-homebrew-gear.js`): things a character buys. They join the item list while the character can use them, so the Gear tab finds them by name, the price counts against the gold, "three times per day" gives boxes to tick, and the sheet, Roll20 and Foundry get them like any item. Ticking one on the Homebrew tab puts it in the gear. The pack maker has the type too (price and slot).
+- **Something put into an item** (`holds`): picked under the item on the Gear tab, kept in the gear row (`g.holds`), named beside the daily uses with what a use gives.
+- **Built-in pack "Gambit: gear to buy"** with the Aromatic Pocket Infuser (6,000 gp, swift belt slot, 3/day, holds a potion), text verbatim. A pack of its own, so an older pack file in somebody's homebrew folder can't hide it.
+- The item list and the search box follow the homebrew in use.
+
+### Ritual paths and soul jars
+- **Ritual paths and soul jars** on the SoulKind tab and in Play with the Gambit switch on (57-soul-rituals.js, 74-soul-rituals-view.js): the starting soul, up to two paths of ten rituals, what the next one costs, 1 to 5 jars of four souls, and whether the stored souls are enough. Two lines on the character sheet.
+- The price is the number of the ritual + 2, each path counted on its own (`RITUALS_SHARED` counts them together). Souls are not taken out by themselves when a ritual is done.
+- They stay with a class change and a new build of a profile's character; "Clear this tab" on SoulKind clears them.
+
+### Skinshaper
+- Skinshaper druids have their skinshaping (every version so far left it out): 52 Small and Medium humanoid shapes on the Companion & wild shape tab, with alter self, the ability bonuses, the monk's unarmed damage and what each shape gives at 8th, 12th and 16th level (37-skinshaper.js, 75-skinshaper-view.js).
+- Gambit house rule: no race to turn into. She improves her own body: untyped ability bonuses, tick boxes for alter self's abilities, and any one ability at a time from each of the three lists. Without Gambit it stays by the book.
+
+### Languages
+- New card "Languages" on the Skills tab: how many languages the character gets, from where, and a search box to pick them. Until now the builder had no place for languages at all.
+- 19-languages.js counts them: the race's own text and its alternate traits, the Intelligence bonus (without items; an item's extra ones have a line of their own), ranks in Linguistics (two each for tengus, wayfarers and the like), classes and archetypes (tables CLASS_LANGUAGES and ARCH_LANGUAGES), rogue talents, the tongues curse, feats and traits (read from their text).
+- Picks are dealt out over the places the rules give, so an elf with one Intelligence bonus and one rank may take Infernal (by the rank) but not two languages off the elf list.
+- 57 languages of the rulebooks' open content, Sign Language with them. Sign Language is not a rulebook language: it counts as one language, with an ASK YOUR GM note. Names of nations of the publisher's world are not in the list; a race's or trait's text brings its own, and any name can be typed.
+- "Choose the rest for me", Quick build and "Fill the rest for me" take widely spoken languages the character may learn.
+- On the sheet, the one-page summary, both Roll20 files, the live link (both ways) and the Foundry file (by Foundry's own keys).
+
+### Found while joining them
+- The Foundry export stopped for every skinshaper: the shape was sent as a creature of its own. Stat blocks of the character's own body are marked `form` now (`creatureBlocks()`, 85-vtt-extras.js).
+- The greater shade is no humanoid shape for a skinshaper without the house rules.
+- New tests: gambit-races, character-profiles, homebrew-gear, soul-rituals, skinshaper, languages, and gambit-party (all of them at once: numbers worked out a second time from the rules, and random characters through every tab, saving, levels 1 to 20 and the exports).
+
 ## v0.50 (headband skills)
 Code only, same rules data. REV 50, without a step for older saves.
 - The skills a headband of vast intelligence gives are picked under the item on the Gear tab, and on the Skills tab as before: the same picks in both places (36-gear-skills.js).

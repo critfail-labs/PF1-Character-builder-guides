@@ -37,9 +37,10 @@ function hbEntryRow(e, R, showPack) {
     e.ask && on ? `<label class="small">${esc(e.ask)} ${inp(`homebrew.${e.id}.ask`, 'text', 'style="width:280px"')}</label>` : '',
     on && e.applied ? `<p class="hint">${esc(e.applied)}</p>` : '',
     on && e.type === 'item' ? '<p class="hint">Its choices and attacks are on the Gear &amp; wealth tab.</p>' : '',
+    on && e.type === 'gear' ? '<p class="hint">It is in your gear: <a href="#" data-tab="gear">Gear &amp; wealth tab</a>.</p>' : '',
   ].join('');
   return `<div class="hbrow${on ? ' on' : ''}" data-q="${esc(hbQ(e))}"><label class="hbpick">${box} <b>${esc(e.n)}</b></label> <a href="#" class="small" data-act="hbText" data-id="${esc(e.id)}">text</a> ${who}
-    ${showPack ? `<span class="small mut">${esc(e.pack.pack)}</span>` : ''}${e.summary ? `<div class="small">${esc(e.summary)}</div>` : ''}${on ? more : ''}</div>`;
+    ${showPack ? `<span class="small mut">${esc(e.pack.pack)}</span>` : ''}${e.type === 'gear' ? `<span class="small mut">${esc([e.price != null && gp(+e.price), e.slot && 'slot ' + e.slot].filter(Boolean).join(' · '))}</span>` : ''}${e.summary ? `<div class="small">${esc(e.summary)}</div>` : ''}${on ? more : ''}</div>`;
 }
 VIEWS.homebrew = (R) => {
   hbSync();
@@ -106,8 +107,8 @@ document.addEventListener('click', async e => {
 });
 
 // Clear this tab (71-tab-clear.js): every homebrew pick, homebrew traits too
-TAB_CLEAR.homebrew = { what: 'homebrew picks (boons, items, homebrew feats and traits); the soul kind, the packs and the folder stay', keys: [],
-  after: c => { for (const k of Object.keys(c.homebrew || {})) if ((HBP.byId.get(k) || {}).type !== 'soul-kind') delete c.homebrew[k]; c.traits = c.traits.filter(t => !(TRAIT.get(lc(t.n)) || {}).hb); } };
+TAB_CLEAR.homebrew = { what: 'homebrew picks (boons, items, bought homebrew gear, homebrew feats and traits); the soul kind, the packs and the folder stay', keys: [],
+  after: c => { for (const k of Object.keys(c.homebrew || {})) if ((HBP.byId.get(k) || {}).type !== 'soul-kind') delete c.homebrew[k]; c.traits = c.traits.filter(t => !(TRAIT.get(lc(t.n)) || {}).hb); c.gear = c.gear.filter(g => !(ITEM.get(lc(S(g.item).trim())) || {}).hb); } };
 // Step list: a pick-one type to choose, and pick problems (the soul kind's step is on its own tab)
 STEP_TODO.homebrew = () => {
   const vis = hbVisible().filter(e => e.type !== 'soul-kind'), out = [];

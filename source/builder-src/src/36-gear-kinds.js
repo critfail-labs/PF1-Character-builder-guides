@@ -5,7 +5,7 @@
                 items without a bonus). A saved or exported character says so per item ("worn"), so a virtual table
                 knows what is in the pack.
    metalArmor() names of metal armor and shields in use, for the classes that may not wear metal. */
-const WORN_SLOT = /^(ring|belt|waist|body|chest|torso|eyes|goggles|feet|boots|hands?|gloves|head|helmet|headband|face|mask|neck|necklace|amulet|mantle|shoulders?|cloak|back|wrists?)\b/;
+const WORN_SLOT = /^(ring|belt|waist|body|chest|torso|eyes|goggles|feet|boots|hands?|gloves|head|helmet|headband|face|mask|neck|necklace|amulet|mantle|shoulders?|cloak|back|wrists?|swift belt)\b/;
 function gearKind(g) {
   const made = g.made && g.made.mode; if (made) return made === 'weapon' ? 'weapon' : /armor|shield/.test(made) ? 'armor' : 'pack';
   const w = weaponOf(g.item).w, it = findItem(g.item) || {}, grp = it.g || '';

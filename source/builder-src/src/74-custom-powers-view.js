@@ -49,7 +49,7 @@ const powSwitches = () => powersHeld().filter(powerSwitch).map(p => { const on =
 /** "Extra powers" on page 1 of the character sheet. */
 function sheetPowers(R) {
   const list = powersHeld(); if (!list.length) return ''; const spend = p => p.cost && heroOn() ? ` <button type="button" class="btn small noprint" data-hero="use" data-id="${esc(powerKey(p))}" ${heroHeld() < p.cost ? 'disabled title="Not enough hero points"' : ''}>Use</button>` : '';
-  return shead('Extra powers') + `<div class="shero spow">${list.map(p => { const how = [powerLimits(p, R.mod), powerBonusText(p)].filter(Boolean).join('; '); return `<div class="huse"><p><b>${esc(p.n)}</b>${how ? ` (${esc(how)})` : ''}${p.text ? `: ${esc(p.text)}` : ''}${spend(p)}</p></div>`; }).join('')}${powSwitches()}</div>`;
+  return shead('Extra powers') + `<div class="shero spow">${list.map(p => { const how = [powerLimits(p, R.mod), powerBonusText(p)].filter(Boolean).join('; '); return `<div class="huse"><p><b>${esc(p.n)}</b>${how ? ` (${esc(how)})` : ''}${p.text ? `: <span class="powtext">${esc(p.text.replace(/\n\s*\n/g, '\n'))}</span>` : ''}${spend(p)}</p></div>`; }).join('')}${powSwitches()}</div>`;
 }
 /** The card in Hit points & conditions, for what the hero point card and the daily uses don't show. */
 function playPowers(R) {

@@ -253,7 +253,7 @@ function foundryActorDoc(R) {
     details: { ...Object.fromEntries(['age', 'gender', 'height', 'weight'].map(k => [k, S(looks()[k])])), deity: S(C.deity), alignment: FV_ALIGN[C.alignment] || 'tn', xp: { value: 0 }, biography: { value: (story ? '<h3>Backstory</h3>' + fvHtml(story) : '') + [C.notes, ...tacticsExport(R)].filter(Boolean).map(t => fvHtml(t)).join('') },
       notes: { value: '' }, bonusFeatFormula: '', bonusSkillRankFormula: '', carryCapacity: { bonus: { user: 0 }, multiplier: { base: 1, user: 0 } } },
     skills,
-    traits: { size: FV_SIZE[sizeName] || 'med', senses, armorProf: [...new Set(Object.values(clsItems).flatMap(i => i.system.armorProf))], weaponProf: [...new Set(Object.values(clsItems).flatMap(i => i.system.weaponProf))], languages: [], dr: { value: [], custom: DF.dr.join('; ') }, eres: { value: [], custom: DF.resist.join('; ') }, ...fvImmune(DF.immune) },
+    traits: { size: FV_SIZE[sizeName] || 'med', senses, armorProf: [...new Set(Object.values(clsItems).flatMap(i => i.system.armorProf))], weaponProf: [...new Set(Object.values(clsItems).flatMap(i => i.system.weaponProf))], languages: languagesKnown().map(fvLanguage), dr: { value: [], custom: DF.dr.join('; ') }, eres: { value: [], custom: DF.resist.join('; ') }, ...fvImmune(DF.immune) },
     currency: { pp: 0, gp: Math.max(0, Math.floor(R.wealth.left)), sp: 0, cp: 0 }, altCurrency: { pp: 0, gp: 0, sp: 0, cp: 0 },
   };
   for (const i of Object.values(clsItems)) { delete i.system.armorProf; delete i.system.weaponProf; }
@@ -291,6 +291,10 @@ function fvClassHp(R) {
   for (let l = 1; l <= C.level; l++) { const d = hdAt(l), c = classesAt(l).find(x => classHd(x) === d) || classesAt(l)[0]; out[c] = (out[c] || 0) + R.hp.gain[l - 1]; }
   return out;
 }
+/** A language by Foundry's own key (its config.languages), a language it doesn't know as written. */
+const FV_LANGUAGES = new Set(('aboleth abyssal aklo ancientosiriani hidden star tongue aquan auran hidden sunken empire boggard catfolk celestial common cyclops dark draconic druidic dwarven dziriak elderthing elven giant gnoll gnome goblin grippli grioth halfling hidden name 2 ib ignan infernal hidden ancient imperium kasatha hidden sultanate kuru lashunta migo munavri nagaji hidden sorrow prince orc hidden pharaoh land '
+  + 'polyglot protean reptoid rougarou hidden name 739 samsaran sasquatch hidden name 372 shadowtongue shae skald sphinx strix sylvan syrinx hidden name 32 hidden law monitor tengu terran hidden sin empire tien treant triaxian undercommon vanaran hidden frontier vegepygmy vishkanya hidden eastern empire wayang yaddithian yithian').split(' '));
+const fvLanguage = n => { const k = n === 'Dark Folk' ? 'dark' : lc(n).replace(/[^a-z]/g, ''); return FV_LANGUAGES.has(k) ? k : n; };
 /** Immunities: energy types and conditions by Foundry's own keys, anything else as written. */
 const FV_ENERGY = new Set(['fire', 'cold', 'electric', 'acid', 'sonic', 'force', 'negative', 'positive']), FV_COND = { poison: 'poison', disease: 'disease', bleed: 'bleed', blindness: 'blind', confusion: 'confuse', daze: 'daze', dazzled: 'dazzle', deafness: 'deaf', 'death effects': 'deathEffects', 'energy drain': 'energyDrain', exhausted: 'exhausted', exhaustion: 'exhausted', fatigue: 'fatigue', fatigued: 'fatigue', fear: 'fear', 'mind-affecting': 'mindAffecting', paralysis: 'paralyze', petrification: 'petrify', sickened: 'sicken', sleep: 'sleep', stun: 'stun' };
 const fvImmune = list => { const e = t => t === 'electricity' ? 'electric' : t; return { di: list.map(e).filter(t => FV_ENERGY.has(t)), ci: list.filter(t => !FV_ENERGY.has(e(t))).map(t => FV_COND[t] || t) }; };

@@ -68,6 +68,7 @@ VIEWS.play = R0 => {
   const sk = allSkillNames().filter(n => R.skill[n] && (R.skill[n].r > 0 || !/^(Craft|Perform|Profession|Knowledge)/.test(n)));
   h += `<div class="row"><select id="plSkill" aria-label="Skill">${sk.map(n => `<option value="${esc(n)}" ${n === PLAY.skill ? 'selected' : ''}>${esc(n)} ${sgn(R.skill[n].total)}</option>`).join('')}</select><button class="btn" data-pl="skill">Roll skill</button></div></div>`;
   h += heroCard(R); // hero points and the soul kind (74-soul-view.js)
+  h += ritualCard(); // ritual paths and soul jars (74-soul-rituals-view.js)
   h += playPowers(R); // extra powers (74-custom-powers-view.js)
   h += '</div><div class="plcol plstate">'; // columns count inside Roll20 only (body.embedded in template.html)
   h += `<div class="card pldice"><h2 class="plnote">Dice</h2><div class="row">${[4, 6, 8, 10, 12, 20, 100].map(d => `<button class="btn" data-pl="roll" data-x="1d${d}" data-l="d${d}">d${d}</button>`).join('')}</div>

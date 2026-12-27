@@ -48,7 +48,7 @@ function itemUses(R) {
     const rec = (namedPlus(name) || {}).it || itemRecord(name), arms = g.made ? recipeArms(g.made) : readArms(name), parts = [...new Set([rec, ...(arms ? arms.abil.map(a => a.base || a) : [])])].filter(r => r && !ITEM_NOT_DAILY.test(S(r.g)));
     const list = parts.flatMap(r => dailyPowers(r, R)), names = new Set();
     for (const p of list) { let power = list.length > 1 ? p.power || 'power' : ''; for (let k = 2; names.has(power); k++) power = `${p.power} ${k}`; names.add(power);
-      const key = `it:${lc(name)}${power && '|' + power}`, had = rows.get(key); if (had) { had.v += p.v; continue; } // two of the same item
-      rows.set(key, { key, n: name + (power && `: ${power}`), v: p.v, unit: p.unit, item: name, src: 'Gear', text: p.text, note: g.off ? 'not worn now' : '' }); } }
+      const key = `it:${lc(name)}${power && '|' + power}`, had = rows.get(key); if (had) { had.v += p.v; had.note = [...new Set([had.note, holdsNote(g)])].filter(Boolean).join('; '); continue; } // two of the same item
+      rows.set(key, { key, n: name + (power && `: ${power}`), v: p.v, unit: p.unit, item: name, src: 'Gear', text: p.text, note: [g.off && 'not worn now', holdsNote(g)].filter(Boolean).join('; ') /* 56-homebrew-gear.js */ }); } }
   return [...rows.values()];
 }

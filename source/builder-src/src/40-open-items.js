@@ -59,7 +59,7 @@ function openItems(R) {
   hookAll('open', (f, n) => f(R, O, n));
   fcbOpen(O);
   companionOpen(R, O); bondOpen(O); // 36-archetype-bonds.js
-  homebrewOpen(O);
+  homebrewOpen(O); gambitRaceOpen(O); // 22-gambit-races.js
   const recorded = new Set(C.rulings.map(r => r.item).filter(Boolean));
   O.forEach(o => o.done = recorded.has(o.id));
   O.push(...gambitIssues(R)); // choices that break a Gambit house rule (41-gambit-check.js)

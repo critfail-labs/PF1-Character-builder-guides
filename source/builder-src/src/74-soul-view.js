@@ -62,18 +62,18 @@ VIEWS.soulkind = R => {
   const facts = e ? hbReadouts(e) : [];
   let h = e ? `<div class="card soul"><h2>${esc(e.n)} <span class="pill p-house">HOMEBREW</span> <a href="#" class="small" data-act="hbText" data-id="${esc(e.id)}">full text</a></h2>
       <p>${esc(soulAbility(e))}</p>${facts.length ? `<table class="bd small">${facts.map(([n, v]) => `<tr><td><b>${esc(n)}</b></td><td>${esc(v)}</td></tr>`).join('')}</table>` : ''}${soulPicks(R)}${soulUses().filter(u => u.soul).map(soulUseText).join('')}${heroOn() ? '<p class="hint">Hero points are spent on the character sheet or in Hit points &amp; conditions.</p>' : ''}</div>` : '';
-  if (e) h += powersCard(); // extra powers (74-custom-powers-view.js): above the long list once a soul kind is picked
+  if (e) h += ritualCard() + powersCard(); // ritual paths and soul jars (74-soul-rituals-view.js), extra powers (74-custom-powers-view.js): above the long list once a soul kind is picked
   h += `<div class="card"><h2>${e ? 'Change your soul kind' : 'Pick your soul kind'} <span class="small mut">one of ${list.length}</span></h2>${traders}
     <input id="soulq" placeholder="Search soul kinds (shadows, poison, machines...)" value="${esc(SOULV.q)}" autocomplete="off" style="width:100%">
     <div class="soulgrid">${list.map(row).join('')}</div>
     ${e ? `<label class="hbpick small"><input type="radio" name="soul" data-hbnone="soul-kind"> No soul kind</label>` : ''}</div>`;
-  if (!e) h += powersCard();
+  if (!e) h += ritualCard() + powersCard();
   setTimeout(soulFilter, 0); return h;
 };
 function soulFilter() { const words = lc(SOULV.q).split(/\s+/).filter(Boolean); for (const el of document.querySelectorAll('.soulrow')) el.hidden = !words.every(w => el.dataset.q.includes(w)); }
 document.addEventListener('input', e => { if (e.target.id === 'soulq') { SOULV.q = e.target.value; soulFilter(); } });
 STEP_TODO.soulkind = () => [{ t: 'Pick a soul kind', done: !!soulHeld() }, ...(hasSoul('soul-orthodoxy') ? [{ t: 'Pick the class ability of your Orthodoxy Soul', done: !!borrowed() }] : [])];
-TAB_CLEAR.soulkind = { what: 'the soul kind, its choices and running effects (hero points stay)', keys: [], after: c => { for (const e of HBP.entries) if (e.type === 'soul-kind') delete (c.homebrew || {})[e.id]; Object.assign(heroState(), { active: [], next: null }); } };
+TAB_CLEAR.soulkind = { what: 'the soul kind, its choices and running effects, the ritual paths and the soul jars (hero points stay)', keys: ['souls'], after: c => { for (const e of HBP.entries) if (e.type === 'soul-kind') delete (c.homebrew || {})[e.id]; Object.assign(heroState(), { active: [], next: null }); } };
 
 /* ----- buttons ----- */
 const HERO_CLICKS = Object.assign({

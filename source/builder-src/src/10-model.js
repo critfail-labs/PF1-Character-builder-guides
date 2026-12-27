@@ -9,8 +9,8 @@ function blank() {
     archetypes: [], vmc: '', abp: {}, boons: {}, looks: { gender: '', age: '', height: '', weight: '', step: '' }, fcb: {}, fcbOther: '', hpRolls: {}, vp: {},
     feats: {}, bonusFeats: [], featDesc: {}, featPrices: '', traits: [], skills: {}, skillAbil: {}, bgRanks: {} /* older saves only: foldBgRanks */, skillList: [],
     spells: {}, extraKnown: {}, gear: [], attacks: [], bonuses: [], rulings: [],
-    wealth: 108000, play: { hp: null, temp: 0, nonlethal: 0, cond: [], opts: [], neg: 1 }, evo: {}, petFeats: {}, wildForm: '', fam: { kind: '', name: '', where: '', effects: '', arch: [], archPick: {} }, mythic: { on: false, tier: 1, path: '', path2: '', abilities: {}, feats: {}, abil: {} }, summary: '', tactics: '', notes: '', expected: null, used: {},
-    classLevels: [], favored: '', favored2: '', talents: {}, finesse: {}, edge: {}, school: '', opp: [], headband: [], homebrew: {},
+    wealth: 108000, play: { hp: null, temp: 0, nonlethal: 0, cond: [], opts: [], neg: 1 }, evo: {}, petFeats: {}, wildForm: '', skin: { abil: {}, size: '', base: { dark: true, low: true, scent: true, swim: true }, pick: {} } /* 37-skinshaper.js */, fam: { kind: '', name: '', where: '', effects: '', arch: [], archPick: {} }, mythic: { on: false, tier: 1, path: '', path2: '', abilities: {}, feats: {}, abil: {} }, summary: '', tactics: '', notes: '', expected: null, used: {},
+    classLevels: [], favored: '', favored2: '', talents: {}, finesse: {}, edge: {}, school: '', opp: [], headband: [], languages: [] /* 19-languages.js */, homebrew: {},
     // class choices (src/63-64): fighter, brawler, ranger, cleric, warpriest, sorcerer
     wt: {}, adv: [], mt: {}, unarmedEnh: 0, style: '', fe: {}, feInc: {}, ftr: {}, ftrInc: {}, hbond: 'companion', domains: [], channel: 'positive', deity: '', blessings: [], focusWeapon: '', bloodline: '', wildblooded: '', blSkill: '',
     // gestalt (12-classes.js): second side's main class and levels, and its spells (second caster)
@@ -22,7 +22,9 @@ function blank() {
     // Story tab (74-story.js): backstory text, picture (data URL) and its size, token crop { x, y, zoom, ring, color }
     backstory: '', art: '', artW: 0, artH: 0, token: null,
     r20: null, // the Roll20 sheet this character is linked to: { id, name, rev, at } (89-roll20-link.js)
+    profile: null, // the character of the Gambit table it is: { id, got } (58-character-profiles.js)
     powers: [], // extra powers from rituals, the GM or the story (57-custom-powers.js)
+    souls: SOULS_BLANK(), // ritual paths and soul jars (57-soul-rituals.js)
     hero: HERO_BLANK(), // hero points held, what waits for the next roll, what is running (57-hero-points.js)
     // Leadership (77-cohort.js): lead = the leader's cohort settings; cohort = on a cohort, its link to the leader
     lead: { manual: false, mLevel: '', mCha: '', rep: {}, align: false, killed: 0, misc: 0 }, cohort: null
@@ -32,7 +34,7 @@ let C = null;
 /* A character from a save file, localStorage or undo, made from a blank one so fields added in later versions get
    their defaults. Records listed in FILLED (objects with fixed fields) are filled field by field too, so a new
    field inside one (race.special in v0.13) isn't left undefined when an older save has the record. */
-const FILLED = ['race', 'comp', 'pointBuy', 'play', 'mythic', 'lead', 'fam', 'hero'];
+const FILLED = ['race', 'comp', 'pointBuy', 'play', 'mythic', 'lead', 'fam', 'hero', 'skin'];
 /* A save can come from anyone: where a number belongs, anything else gives way to the default, and the picture has to be one. */
 function tidySaved(c) {
   const odd = v => typeof v === 'string' ? v.trim() !== '' && isNaN(+v) : v != null && typeof v === 'object', b = blank();
@@ -41,7 +43,7 @@ function tidySaved(c) {
   if (c.play && odd(c.play.hp)) c.play.hp = null; if (c.hero && odd(c.hero.pts)) c.hero.pts = null;
   if (!c.used || typeof c.used !== 'object') c.used = {}; for (const [k, v] of Object.entries(c.used)) if (odd(v)) delete c.used[k];
   if (c.art && !/^data:image\/[\w.+-]+;base64,[\w+\/=\s]*$/.test(c.art)) c.art = '';
-  c.powers = cleanPowers(c.powers);
+  c.powers = cleanPowers(c.powers); c.souls = cleanSouls(c.souls); c.profile = cleanProfile(c.profile);
   if (c.race) c.race.points = cleanRacePoints(c.race.points); // 19-race-points.js
 }
 function fromSaved(j) {
@@ -52,9 +54,9 @@ function fromSaved(j) {
   tidySaved(c); c.rev = REV; return c;
 }
 /* Changes a save from an older version needs, in order. rev is the version (0.13 -> 13) that first needs it.
-   Saves before v0.13 carry no rev. Not every version needs a step: v0.23, v0.24, v0.30, v0.31, v0.32, v0.33, v0.37, v0.38, v0.44, v0.49 and v0.50 had none, but raise rev so that other
+   Saves before v0.13 carry no rev. Not every version needs a step: v0.23, v0.24, v0.30, v0.31, v0.32, v0.33, v0.37, v0.38, v0.44, v0.49, v0.50 and v0.51 had none, but raise rev so that other
    tools (the virtual table) can tell which rules a save's numbers already include. */
-const REV = 50;
+const REV = 51;
 const MIGRATIONS = [
   // v0.13: race traits whose numbers the builder now fills in (Fast, Climb, Swim, Flight...) were saved with a blank effect
   { rev: 13, run: c => { const seen = {}; for (const t of (c.race && c.race.traits) || []) { seen[t.n] = (seen[t.n] || 0) + 1; const d = RB.traits.get(lc(t.n));
@@ -121,6 +123,6 @@ function blankFor(cls) { const c = blank(); c.cls = cls; const a = keyAbil(cls);
 let SAVING = true; // off while the saved character can't be opened, so that nothing writes over it (86-safe-start.js)
 function save() { if (!SAVING) return; try { localStorage.setItem(STORE, JSON.stringify(C)); } catch (e) { } }
 // Fields that hold class choices (talents, schools, domains...). Class modules read them only while the class is held.
-const CLASS_PICKS = ['choices', 'evo', 'petFeats', 'pet', 'fam', 'arcaneBond', 'wildForm', 'bond', 'domain', 'comp', 'prepared', 'vp', 'talents', 'finesse', 'edge', 'school', 'opp', 'wt', 'adv', 'mt', 'unarmedEnh', 'style', 'fe', 'feInc', 'ftr', 'ftrInc', 'hbond', 'domains', 'channel', 'deity', 'blessings', 'focusWeapon', 'bloodline', 'wildblooded', 'blSkill', 'spells', 'extraKnown'];
+const CLASS_PICKS = ['choices', 'evo', 'petFeats', 'pet', 'fam', 'arcaneBond', 'wildForm', 'skin', 'bond', 'domain', 'comp', 'prepared', 'vp', 'talents', 'finesse', 'edge', 'school', 'opp', 'wt', 'adv', 'mt', 'unarmedEnh', 'style', 'fe', 'feInc', 'ftr', 'ftrInc', 'hbond', 'domains', 'channel', 'deity', 'blessings', 'focusWeapon', 'bloodline', 'wildblooded', 'blSkill', 'spells', 'extraKnown'];
 const GESTALT_KEYS = ['gestalt', 'cls2', 'classLevels2', 'spells2', 'prepared2', 'extraKnown2'];
 const keyAbil = cls => (CLASS_RULES[cls] || {}).key || (D.classes[cls] && D.classes[cls].cast) || 'Str';

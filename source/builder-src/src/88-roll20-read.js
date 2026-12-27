@@ -264,6 +264,7 @@ function r20Port(values, base, sent) {
   differs.push(...r20MatchTotals(want, Object.fromEntries(r20SheetSkills(P).filter(s => s.total != null).map(s => [s.n, s.total]))));
   const pl = playState(), hp = r20Num(v('hp')); if (hp != null && hpMax > 0) pl.hp = hp === R.hp.main ? null : hp; pl.temp = r20Num(v('hp_temp')) || 0; pl.nonlethal = r20Num(v('nonlethaldmg')) || 0;
   const rs = r20UseKeys(R); for (const r of rowsOf('spell-like')) { const u = rs.get(lc(r.n)), used = r20Num(val(r)('perday')); if (u && used != null) { if (used > 0) C.used[u] = used; else delete C.used[u]; } }
+  if (v('languages')) takeLanguages(v('languages')); // last: race, scores and ranks say which are known anyway
   R = calc();
   return { matched, differs, extras, notes, rows: P.rows.length };
 }

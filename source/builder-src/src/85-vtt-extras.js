@@ -29,7 +29,7 @@ function plainRows(rows) { const el = document.createElement('div'); return rows
 function creatureBlocks(R) {
   const out = [], saves = c => `Fort ${sgn(c.save.fort.total)}, Ref ${sgn(c.save.ref.total)}, Will ${sgn(c.save.will.total)}`;
   const abil = (a, v) => a.map(x => `${x} ${v(x) == null ? '—' : v(x)}`).join(', ');
-  const add = (kind, name, what, src, c, hp, ac, rows, attacks) => out.push({ kind, name, src, calc: c, attacks, title: `${kind}: ${name}`,
+  const add = (kind, name, what, src, c, hp, ac, rows, attacks, form = false) => out.push({ kind, name, form /* the character's own body, not another creature */, src, calc: c, attacks, title: `${kind}: ${name}`,
     text: [what, abil(ABIL, a => c.abil[a].total), `HP ${hp}; AC ${ac}`, `${saves(c)}; Init ${sgn(c.init.total)}; CMB ${sgn(c.cmb.total ?? c.cmb)}, CMD ${c.cmd.total ?? c.cmd}`, ...plainRows(rows)].filter(Boolean).join('\n') });
   const acText = c => `${c.ac.total} (touch ${c.touch.total ?? c.touch}, flat-footed ${c.ff.total ?? c.ff})`, one = c => c.attacks.map(a => ({ n: a.n, its: [a.atk], dmg: a.dmg, crit: '', note: [a.note, a.secondary && 'secondary'].filter(Boolean).join(', ') }));
   const animal = (k, own) => { if (k && !k.none) add('Animal companion', own.name || k.P.n, `${k.P.n}${k.X.list.length ? ` (${k.X.list.map(x => x.n).join(', ')})` : ''}, ${k.size}, ${k.hd} Hit Dice`, `Class feature: companion of effective druid level ${k.eff}`, k, k.hp.faq, acText(k),
@@ -38,8 +38,8 @@ function creatureBlocks(R) {
   for (const [cls, c] of Object.entries(R.pets || {})) if (!c.none) add(cap(c.pet), petName(cls, c), `${petKind(c)}, ${c.size}, ${c.hd} Hit Dice`, `${cls} class feature`, c, c.hp.total, plainRows([['', petAcText(c)]])[0].slice(2), petRows(c), one(c));
   const f = R.familiar; if (f && !f.none) add('Familiar', f.name || f.rec.n, `${f.rec.n}, ${f.size} ${f.type}`, `${f.sources.map(s => `${s.cls}: ${lc(s.why) === 'familiar' ? 'familiar' : s.why}`).join('; ')}`, f, f.hp.total, `${f.ac.total} (touch ${f.ac.touch}, flat-footed ${f.ac.ff})`, [['Gives you', famGivesYou(f)], ...famRows(f)], one(f));
   const w = wildChoice(R); if (w) { const X = inForm(w.form);
-    add('Wild shape', w.form.n, `${w.form.size}, ${formUses(w.w, R)}. The numbers are the whole character in this form.`, `${w.w.cls || 'Class'} feature: wild shape${w.chosen ? '' : ' (best form for you; choose another on the Class tab)'}`, X, formHp(X), acText(X), formRows(w.form, X),
-      X.attacks.filter(a => a.its[0] !== 'auto').map(a => ({ n: a.label, its: a.its, dmg: a.dmg, crit: a.crit, note: [a.a.natural === 'secondary' && 'secondary', a.a.note].filter(Boolean).join(', ') }))); }
+    add((w.w.rule || {}).skin ? 'Skinshaping' : 'Wild shape', w.form.n, `${w.form.size}, ${formUses(w.w, R)}. The numbers are the whole character in this form.`, `${w.w.cls || 'Class'} feature: ${(w.w.rule || {}).skin ? 'skinshaping' : 'wild shape'}${w.chosen ? '' : ' (best form for you; choose another on the Class tab)'}`, X, formHp(X), acText(X), formRows(w.form, X),
+      X.attacks.filter(a => a.its[0] !== 'auto').map(a => ({ n: a.label, its: a.its, dmg: a.dmg, crit: a.crit, note: [a.a.natural === 'secondary' && 'secondary', a.a.note].filter(Boolean).join(', ') })), true); }
   return out;
 }
 

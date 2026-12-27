@@ -25,13 +25,15 @@
      ask       a question with a text box for the player's answer (kept with the character)
      lvl       feats: the character level the granted feat comes at (default 1)
      pre, cat  feats: prerequisites text; traits: trait category (default "Homebrew")
-   Items (type "item") use the item format described in 55-homebrew.js.
-   What is picked is kept per character in C.homebrew[id] ({ on, ask, ... }); homebrew traits are in C.traits. */
+   Items (type "item") use the item format described in 55-homebrew.js; things to buy (type "gear": price, slot, holds) the one in
+   56-homebrew-gear.js.
+   What is picked is kept per character in C.homebrew[id] ({ on, ask, ... }); homebrew traits are in C.traits, gear in C.gear. */
 const HB_SCHEMA = 'pf1-homebrew/1';
 const HB_TYPES = {
   'soul-kind': { n: 'Soul kind', one: true, dest: 'abilities' },
   boon: { n: 'Boons', dest: 'abilities' },
   item: { n: 'Items', dest: 'gear' },
+  gear: { n: 'Gear to buy', dest: 'bought' },
   feat: { n: 'Feats', dest: 'feats' },
   trait: { n: 'Traits', dest: 'traits' },
   spell: { n: 'Spells and spell-like abilities', dest: 'abilities' },
@@ -39,6 +41,7 @@ const HB_TYPES = {
 };
 const HB_DEST = {
   gear: 'Gear & wealth tab (Homebrew items) and the Attacks table',
+  bought: 'Gear & wealth tab, as an item you own, with its price',
   feats: 'Feats tab, as a granted feat (also typed into any feat slot)',
   traits: 'Traits tab, as one of your traits',
   abilities: 'character sheet, Special abilities',
@@ -70,10 +73,16 @@ function hbParse(text, file, from) {
   });
   return { pack, problems };
 }
+/** What the page brings with it (homebrew.json and gambit-characters.json): { packs, characters }. Read once. */
+const HB_BUILT = { text: null, j: {} };
+function hbBuiltIn() {
+  const text = document.getElementById('homebrew').textContent; if (text !== HB_BUILT.text) { HB_BUILT.text = text; try { HB_BUILT.j = JSON.parse(text) || {}; } catch (e) { HB_BUILT.j = {}; } }
+  return HB_BUILT.j;
+}
 // Every source as [{ text, file, from }] in load order: built in, added files, folder
 function hbSources() {
   const st = hbStore(), out = [];
-  try { const b = JSON.parse(document.getElementById('homebrew').textContent); for (const p of b.packs || (b.items ? [{ schema: HB_SCHEMA, id: 'builtin', pack: 'Built-in homebrew', entries: b.items.map(x => Object.assign({ type: 'item' }, x)) }] : [])) out.push({ text: JSON.stringify(p), file: p.pack, from: 'built in' }); } catch (e) { }
+  try { const b = hbBuiltIn(); for (const p of b.packs && [...b.packs, ...profilePacks()] || (b.items ? [{ schema: HB_SCHEMA, id: 'builtin', pack: 'Built-in homebrew', entries: b.items.map(x => Object.assign({ type: 'item' }, x)) }] : [])) out.push({ text: JSON.stringify(p), file: p.pack, from: 'built in' }); } catch (e) { }
   for (const f of st.files) out.push({ text: f.text, file: f.name, from: 'added file' });
   for (const f of st.folder) out.push({ text: f.text, file: f.name, from: 'folder' });
   return out;
@@ -94,26 +103,26 @@ const hbNeeds = e => e.requires || e.pack.requires;
 
 /* ---- who is playing: "Playing as" (PREFS.hbAs: '' = the open character, '*' = show everything, else a name) ---- */
 const hbAsName = () => PREFS.hbAs === '*' ? '*' : (PREFS.hbAs || C.name || '');
-const hbForMe = e => { const L = hbChars(e); if (!L.length) return true; const as = hbAsName(); return as === '*' || L.some(n => lc(n.trim()) === lc(as.trim())); };
+const hbForMe = e => { if (e.pack.profile) return !!(C.profile && C.profile.id === e.pack.profile); const L = hbChars(e); if (!L.length) return true; const as = hbAsName(); return as === '*' || L.some(n => lc(n.trim()) === lc(as.trim())); };
 const hbAvailE = e => !hbNeeds(e) || !!C[hbNeeds(e)];
 /** Entries this character can use: tied to nobody or to the character played, with their campaign switch on. */
 const hbVisible = () => HBP.entries.filter(e => hbForMe(e) && hbAvailE(e));
-const hbIsOn = e => e.type === 'trait' ? C.traits.some(t => lc(t.n) === lc(e.n)) : !!((C.homebrew || {})[e.id] || {}).on;
+const hbIsOn = e => e.type === 'gear' ? hbGearOwned(e) : e.type === 'trait' ? C.traits.some(t => lc(t.n) === lc(e.n)) : !!((C.homebrew || {})[e.id] || {}).on;
 /** Entries in use (picked, for this character, campaign switch on). */
 const hbPicked = () => hbVisible().filter(hbIsOn);
 
-/* ---- install into the rest of the builder: items (55-homebrew.js), feats (FEAT, featPool, featSlots), traits ---- */
+/* ---- install into the rest of the builder: items (55-homebrew.js), feats (FEAT, featPool, featSlots), traits, gear (ITEM) ---- */
 function hbInstall() {
   const vis = hbVisible();
   HB.splice(0, HB.length, ...vis.filter(e => e.type === 'item'));
-  for (const [list, map] of [[D.feats, FEAT], [D.traits, TRAIT]]) { for (let i = list.length - 1; i >= 0; i--) if (list[i].hb) { if (map.get(lc(list[i].n)) === list[i]) map.delete(lc(list[i].n)); list.splice(i, 1); } }
+  for (const [list, map] of [[D.feats, FEAT], [D.traits, TRAIT], [D.items, ITEM]]) { for (let i = list.length - 1; i >= 0; i--) if (list[i].hb) { if (map.get(lc(list[i].n)) === list[i]) map.delete(lc(list[i].n)); list.splice(i, 1); } }
   for (const e of vis) {
-    if (e.type !== 'feat' && e.type !== 'trait') continue;
-    const [list, map] = e.type === 'feat' ? [D.feats, FEAT] : [D.traits, TRAIT];
+    if (!['feat', 'trait', 'gear'].includes(e.type)) continue;
+    const [list, map] = { feat: [D.feats, FEAT], trait: [D.traits, TRAIT], gear: [D.items, ITEM] }[e.type];
     if (map.has(lc(e.n))) { HBP.problems.push({ file: e.pack.file, msg: `${e.n}: a ${e.type} with this name is already in the rules, so the homebrew one was left out.`, warn: true }); continue; }
-    const rec = { n: e.n, text: e.text || e.summary || '', hb: e.id, tags: ['homebrew'], src: e.pack.pack };
+    const rec = e.type === 'gear' ? hbGearRec(e) : { n: e.n, text: e.text || e.summary || '', hb: e.id, tags: ['homebrew'], src: e.pack.pack };
     if (e.type === 'feat') Object.assign(rec, { pre: e.pre || '', ft: ['Homebrew'] });
-    else Object.assign(rec, { cat: e.cat || 'Homebrew', req: e.req || '' });
+    else if (e.type === 'trait') Object.assign(rec, { cat: e.cat || 'Homebrew', req: e.req || '' });
     list.push(rec); map.set(lc(e.n), rec);
   }
   HBP.vis = HBP.gen + '|' + vis.map(e => e.id).join(',');
@@ -125,10 +134,10 @@ function hbSync() { const vis = HBP.gen + '|' + hbVisible().map(e => e.id).join(
 const hbFx = e => typeof e.effects === 'string' ? [{ fx: e.effects }] : Array.isArray(e.effects) ? e.effects.filter(x => x && x.fx) : [];
 const hbEVars = () => { const ci = casterInfo(); return { lvl: C.level, cl: ci ? ci.cl : C.level }; };
 const hbSafe = (f, fallback) => { try { return f(); } catch (e) { return fallback; } };
-/** Effects of picked entries that go to the sheet (soul kinds, boons...). Items, feats and traits have their own paths. */
+/** Effects of picked entries that go to the sheet (soul kinds, boons...). Items, gear, feats and traits have their own paths. */
 function hbEntryEffects() {
   const E = [], V = hbEVars();
-  for (const e of hbPicked()) { if (['item', 'feat', 'trait'].includes(e.type)) continue;
+  for (const e of hbPicked()) { if (['item', 'gear', 'feat', 'trait'].includes(e.type)) continue;
     for (const x of hbFx(e)) if (hbSafe(() => hbWhen(x.when, V), false)) E.push(...parseEffects(x.fx, `${hbType(e.type).one ? hbType(e.type).n : 'Homebrew'}: ${e.n}${x.src ? ', ' + x.src : ''}`).filter(f => !f.bad)); }
   return E;
 }
@@ -153,6 +162,7 @@ function hbAbilityRows() {
 function hbToggle(id, on) {
   const e = HBP.byId.get(id); if (!e) return;
   if (e.type === 'trait') { if (on) { takeTrait(e.n); const t = C.traits.find(x => lc(x.n) === lc(e.n)); if (t && hbFx(e).length) t.effect = hbFx(e).map(x => x.fx).join('; '); } else C.traits = C.traits.filter(t => lc(t.n) !== lc(e.n)); return; }
+  if (e.type === 'gear') { hbGearToggle(e, on); return; }
   C.homebrew = C.homebrew || {};
   if (on && hbType(e.type).one) for (const o of hbVisible()) if (o.type === e.type && o !== e && C.homebrew[o.id]) C.homebrew[o.id].on = false;
   C.homebrew[e.id] = Object.assign({}, C.homebrew[e.id], { on });

@@ -20,8 +20,8 @@ function thirdPartyUsed(c) {
 const usesThirdParty = c => thirdPartyUsed(c).length > 0;
 /** Changes whenever the lists can change because of the switch or of what the character holds. */
 const thirdPartyKey = () => !C ? '' : C.thirdParty ? '3' : thirdPartyUsed(C).map(x => x.src).join('+');
-/** Does the campaign have the book of this rules record? */
-const bookFits = rec => !isThirdParty(rec) || C.thirdParty || FEAT_E.get(lc(rec.n)) === rec || thirdPartyUsed(C).some(x => x.src === rec.src);
+/** Does the campaign have the book of this rules record? A race of the Gambit house rules: 22-gambit-races.js. */
+const bookFits = rec => rec && rec.gambit ? gambitFits(rec) : !isThirdParty(rec) || C.thirdParty || FEAT_E.get(lc(rec.n)) === rec || thirdPartyUsed(C).some(x => x.src === rec.src);
 const classOffered = c => bookFits(D.classes[c]);
 /** Under the switch: what it adds. */
 const thirdPartyHint = () => `Adds what other publishers wrote: ${(D.third_party || []).map(b => `${esc([...b.classes, ...D.archetypes.filter(a => a.src === b.src && !b.classes.length).map(a => `${a.n} (${a.cls} archetype)`)].join(', '))} by ${esc(b.publisher)}`).join('; ')}; and special materials for weapons and armor. Off by default. Ask your GM first.`;

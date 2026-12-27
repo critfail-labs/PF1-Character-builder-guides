@@ -23,7 +23,7 @@ import pack_lib as P
 CHUNK = 256 * 1024  # raw bytes of text per packed block (a block unpacks in a few ms)
 t = open(os.path.join(here, 'template.html'), encoding='utf-8').read()
 d = open(os.path.join(here, 'data.json'), encoding='utf-8').read()
-hb = open(os.path.join(here, 'homebrew.json'), encoding='utf-8').read()
+hb = P.homebrew(here)
 a, nparts = P.app_code(here)
 plain = '--plain' in sys.argv
 import re, unnamed  # no god of the setting may be named in the page; merged work that still does goes through tools/unname_source.py

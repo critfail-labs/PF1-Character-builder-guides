@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'">
 <meta name="pf1-builder" content="Lets the MF1 Roll20 Helper extension offer to send characters to Roll20">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MathFinder 1e Character Builder v0.50</title>
+<title>MathFinder 1e Character Builder v0.51</title>
 <meta name="claude:search" content="An offline MathFinder 1st Edition character builder for 45 classes, with gestalt, a printable character sheet with a breakdown for every number, and guide star ratings, levels 1 to 20, with multiclass and prestige levels such as wizard and arcane trickster. Custom race builder that explains every option, point buy, talents, feats with ratings, spells with guide ratings by level, druid companion and wild shape, attacks with two-weapon fighting and sneak attack, gear and homebrew items. Every number has a breakdown.">
 <style>
 /* ---------- themes ----------
@@ -160,7 +160,7 @@ table.fb td{vertical-align:middle}table.fb tr.hi td{background:var(--hl)}tr.targ
 .powb{display:flex;flex-wrap:wrap;gap:6px;align-items:center!important;margin:4px 0}.powb select{max-width:13em}.powform{border:1px solid var(--acc);border-radius:8px;padding:2px 10px 6px;margin:8px 0}.powform .row{display:flex;flex-wrap:wrap}.powtext{white-space:pre-wrap;margin-top:2px}.powers .row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
 body.plain #bTpl{display:none}
 .hbm .row{align-items:flex-end;gap:8px;margin:6px 0}.hbm-f{display:flex;flex-direction:column;gap:2px}.hbm-f.wide{flex:1 1 100%}.hbm-f.wide input,.hbm-f textarea{width:100%;box-sizing:border-box}.hbm h3{margin:12px 0 4px}.hbm-list li{margin:2px 0}
-.campopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}.campopt{padding:6px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--soft-line)}.campopt.on{border-color:var(--acc)}.campopt .hint{margin:4px 0 0}
+.campopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}.campopt{padding:6px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--soft-line)}.campopt.on{border-color:var(--acc)}.campopt .hint{margin:4px 0 0}.profile{padding:6px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--acc)}.profile select{max-width:100%}.profile .hint{margin:4px 0 0}
 #tech{margin-top:8px}#tech>summary{padding:2px 0}#tech .technow{color:var(--acc)}.techpresets{margin:8px 0 2px;gap:6px}.techrow{display:grid;grid-template-columns:170px 1fr;gap:4px 12px;padding:8px 0;border-top:1px solid var(--soft-line)}.techname .hint{display:block;margin:0}.techopts{display:flex;flex-wrap:wrap;gap:4px}.techopts label{cursor:pointer;position:relative}.techopts input{position:absolute;opacity:0;width:1px;height:1px}.techopts span{display:block;padding:3px 10px;border-radius:7px;background:var(--btn);border:1px solid var(--btn-line);color:var(--btn-ink);font-size:12.5px}.techopts input:checked+span{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.techopts input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}.btn.techout{opacity:.5;text-decoration:line-through}@media(max-width:600px){.techrow{grid-template-columns:1fr}.techopts span{padding:6px 10px}}
 .gestalt{margin:8px 0 2px;padding:6px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--soft-line)}.gestalt.on{border-color:var(--acc)}
 body>header button.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
@@ -181,6 +181,8 @@ tr[hidden]{display:none}
 .hsaid{margin:6px 0;padding:6px 10px;border-radius:6px;background:var(--soft);border-left:3px solid #3a8f3a}.hsaid.bad{border-left-color:#c0392b}.hrun{margin:6px 0;padding:4px 10px;border:1px solid var(--soft-line);border-radius:6px}.hrun>div{padding:3px 0}
 .huse{padding:6px 0;border-bottom:1px solid var(--soft-line)}.huse:last-of-type{border-bottom:0}.huse .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.huse input,.huse select{max-width:100%}
 .soulgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px;margin-top:8px}.soulgrid .hbrow{border:1px solid var(--soft-line)}.pg .shero{font-size:.95em}.pg .shero p{margin:.25em 0}.pg .hdot{width:1.05em;height:1.05em}.nowrap{white-space:nowrap}
+.ritpath{padding:6px 0;border-bottom:1px solid var(--soft-line)}.rituals .row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.ritout{margin-top:4px}.ritpips{display:inline-flex;flex-wrap:wrap;gap:4px}.ritsq{width:28px;height:28px;padding:0;border:1px solid var(--soft-line);border-radius:5px;background:var(--soft);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer}.ritsq.major{border:2px solid #b8860b;font-weight:700}.ritsq.on{background:var(--acc);color:#fff}
+.souljars{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}.souljar{display:flex;flex-direction:column;gap:5px;min-width:0;margin:0;padding:4px 8px 8px;border:1px solid var(--soft-line);border-radius:8px}.souljar select{width:100%;min-width:0;color:var(--mut)}.souljar select.full{color:var(--ink);font-weight:700} /* 74-soul-rituals-view.js */
 .conds{display:flex;flex-wrap:wrap;gap:4px}.cond{padding:2px 8px;border:1px solid var(--soft-line);border-radius:12px;font-size:12.5px;cursor:pointer}.cond.on{border-color:var(--acc);background:var(--soft)}
 .bfcard{font-size:13px}.bftop{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bfcard .bfq{flex:1 1 260px;min-width:0;padding:6px 9px;font-size:14px;color:var(--ink);background:var(--in);border:1px solid var(--in-line);border-radius:6px} /* 94-buffs.js */
 .fobox{position:relative;display:inline-block;max-width:100%}.fobox input{width:230px;max-width:100%}#featOpts{position:absolute;left:0;top:100%;z-index:3;width:min(440px,calc(100vw - 48px));max-height:340px;overflow:auto;margin-top:2px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0005}.fo{padding:5px 9px;cursor:pointer;border-bottom:1px solid var(--line)}.fo.hi{background:var(--hl)}.fotxt{font-size:12px;color:var(--mut)}.fomore{padding:5px 9px}@media(max-width:600px){.fobox:has(#featOpts){display:block;width:100%}#featOpts{position:static;width:auto}}
@@ -431,7 +433,7 @@ body.embedded #plLog{max-height:88px}body.embedded #plLog .roll{padding:1px 3px}
 </head>
 <body>
 <header>
-  <h1>MF1 Character Builder <span class="mut" style="color:#bfb3e0;font-weight:400">v0.50 · <span id="ncls"></span> classes</span></h1>
+  <h1>MF1 Character Builder <span class="mut" style="color:#bfb3e0;font-weight:400">v0.51 · <span id="ncls"></span> classes</span></h1>
   <div class="sum" id="hsum"></div>
   <div class="right noprint">
     <span id="modeSw" class="modesw" role="group" aria-label="Build or play (P)" title="Build the character, or play it at the table (P)"></span>

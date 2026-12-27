@@ -132,6 +132,7 @@ function lkRemote(was, now) {
   const coins = ['pp', 'gp', 'sp', 'cp'].reduce((t, c, i) => t + d('money_' + c) * [10, 1, 0.1, 0.01][i], 0); if (coins) { C.wealth = Math.round(((+C.wealth || 0) + coins) * 100) / 100; tell(`Money ${sgn(coins)} gp`); }
   // who, scores, skill ranks
   for (const [k, f] of [['character_name', 'name'], ['player', 'player'], ['deity', 'deity']]) if (has(k) && cur(k)) C[f] = cur(k);
+  if (has('languages')) { takeLanguages(cur('languages')); tell('Languages'); }
   if (has('alignment')) { const al = Object.keys(ALIGN_NAMES).find(k => lc(ALIGN_NAMES[k]) === lc(cur('alignment'))); if (al) C.alignment = al; }
   for (const k of ['age', 'gender', 'height', 'weight']) if (has(k)) C.looks = Object.assign({}, C.looks, { [k]: cur(k) });
   for (const a of ABIL) { const k = r20Abil(a) + '_base'; if (has(k) && d(k)) { C.pointBuy[a] = (+C.pointBuy[a] || 10) + d(k); tell(`${ABIL_NAMES[a]} ${sgn(d(k))}`); } }

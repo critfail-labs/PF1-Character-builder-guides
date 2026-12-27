@@ -4,7 +4,7 @@
    a wild shape form is only there, because it is the character.) The block's numbers (creatureBlocks, 85-vtt-extras.js) are
    the sheet's. Like the main file it carries inputs, not totals: ability scores, one racial class item with the Hit Dice,
    base attack bonus and base saves, natural attacks as attack items, and fvReconcile's changes for what is left. */
-function foundryCreatureDocs(R) { return creatureBlocks(R).filter(b => b.kind !== 'Wild shape').map(b => ({ name: b.name, doc: fvCreature(b) })); }
+function foundryCreatureDocs(R) { return creatureBlocks(R).filter(b => !b.form).map(b => ({ name: b.name, doc: fvCreature(b) })); }
 const creatureFileName = p => charFileName({ ...C, name: `${C.name || 'Character'} - ${p.name}` }).replace(/\.json$/, '') + ' (Foundry).json';
 function fvCreature(b) {
   const c = b.calc, ab = a => c.abil[a].total, si = Math.max(0, FV_SIZE_ORDER.indexOf(FV_SIZE[c.size] || 'med')), items = [], total = v => v.total ?? v;

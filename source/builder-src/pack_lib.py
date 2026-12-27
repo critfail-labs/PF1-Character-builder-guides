@@ -63,6 +63,14 @@ def app_code(src_dir: str) -> str:
 def script(id_, type_, body):
     return f'<script id="{id_}" type="{type_}">{body}</script>'
 
+def homebrew(src_dir: str) -> str:
+    """The homebrew block: homebrew.json, and with it the character profiles of gambit-characters.json as "characters". That file may be
+    missing (an edition without them): then the page has no character menu."""
+    import json, os
+    hb = open(os.path.join(src_dir, 'homebrew.json'), encoding='utf-8').read(); path = os.path.join(src_dir, 'gambit-characters.json')
+    if not os.path.exists(path): return hb
+    return json.dumps(dict(json.loads(hb), characters=json.load(open(path, encoding='utf-8'))), ensure_ascii=False)
+
 GUIDE_CHUNK = 256 * 1024  # raw bytes of build guides per block
 
 def build_guides(src_dir: str) -> str:

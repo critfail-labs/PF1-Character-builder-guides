@@ -61,8 +61,8 @@ function r20LimitedRow(r, from, desc) {
     spelldesc: desc, spelldescflag: '{{descflag=[[1]]}}', 'options-flag': 0 };
 }
 
-/** A row of the same list for a soul kind's ability: at will, or paid with hero points (then its name says how many). It has no count of its own. */
-const r20SoulRow = s => ({ spellname: r20Clean(s.cost ? `${s.n} (${soulCost(s)})` : s.n), spelldisplay: `${s.n} — ${s.cost ? soulCost(s) : 'at will'}`, spelllevel: 'like', spellclasslevel: s.src, timesperday: 'at-will', spellprepared: 1,
+/** A row of the same list for a soul kind's ability or an extra power without uses per day: at will, always on, or paid with hero points (then its name says how many). It has no count of its own. */
+const r20SoulRow = s => ({ spellname: r20Clean(s.cost ? `${s.n} (${soulCost(s)})` : s.n), spelldisplay: `${s.n} — ${soulHow(s)}`, spelllevel: 'like', spellclasslevel: s.src, timesperday: 'at-will', spellprepared: 1,
   spelldesc: srcLine(s.src, (s.cost ? `Costs ${soulCost(s)}.\n` : '') + s.t), spelldescflag: '{{descflag=[[1]]}}', 'options-flag': 0 });
 
 /** The sheet's first two columns for an ability score: base (point buy, level increases, age, tomes, mythic) and race. */
@@ -80,7 +80,7 @@ function r20OfficialAttrs(R) {
   Object.assign(A, { version: R20_OFFICIAL_VERSION, l1mancer_status: 'completed', mancer_confirm_flag: 0, initialize_character_flag: 0, npc: 0,
     character_name: C.name || 'Character', player: S(C.player), alignment: lc(ALIGN_NAMES[C.alignment] || 'neutral'), deity: S(C.deity), ...Object.fromEntries(['age', 'gender', 'height', 'weight'].filter(k => looks()[k]).map(k => [k, S(looks()[k])])),
     race: S(C.race.mode === 'custom' ? C.race.name : C.race.std), size: lc(sizeNameNow()), level: L, xp: 0,
-    class: heldClasses().map(([c, n]) => `${r20ClassName(c)} ${n}`).join(' / '), senses: sheetSenses(R.E).join(', '),
+    class: heldClasses().map(([c, n]) => `${r20ClassName(c)} ${n}`).join(' / '), senses: sheetSenses(R.E).join(', '), languages: languagesKnown().join(', '),
     money_gp: Math.max(0, Math.floor(R.wealth.left)), money_pp: 0, money_sp: 0, money_cp: 0 });
   // abilities: base (point buy, level-ups...), race, bonus (gear, buffs) and the results
   for (const a of ABIL) { const k = r20Abil(a), { base, race } = r20ScoreBase(R, a), m = R.mod[a];

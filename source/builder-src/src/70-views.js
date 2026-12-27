@@ -20,7 +20,8 @@ function keepTabInView() {
 }
 function render() {
   ensureLevels(); useClass(C.cls, C.guide);
-  R = calc(); save();
+  const news = profileSync(); // what the character's profile has that it doesn't yet (58-character-profiles.js)
+  R = calc(); save(); profileTell(news);
   const O = openItems(R); const openCount = O.filter(o => !o.done).length;
   const TABS = TABS_NOW(); if (!TABS.some(t => t[0] === tab)) tab = 'start';
   const todos = stepTodos(R, O);
@@ -122,6 +123,7 @@ function campaignCard() {
   return `<div class="card" id="campaign"><h2>Campaign settings <span class="small mut">Set these first. They stay on for new characters and preset builds.</span></h2>
    <div class="campopts">
    ${opt(C.gambit, inp('gambit', 'checkbox'), 'Gambit house rules <span class="pill p-house">HOUSE RULE</span>', `Background skills, extra spell known per level (spontaneous casters), any favored class bonus, hero points and <a href="#" data-tab="soulkind">SoulKinds</a> (a tab of their own). Open Gambit questions show on the Rulings tab. <a href="#" data-tab="homebrew">Homebrew tab</a>: ${packs} pack${packs === 1 ? '' : 's'} loaded.`)}
+   ${profileCard()}
    ${opt(C.eitr, inp('eitr', 'checkbox'), 'The Elephant in the Room <span class="pill p-3p">THIRD-PARTY</span>', 'Fewer feat taxes. Off by default. Changes show in their own labelled notes, never in official rules text.')}
    ${opt(C.thirdParty, inp('thirdParty', 'checkbox'), 'Third-party material <span class="pill p-3p">THIRD-PARTY</span>', thirdPartyHint())}
    ${opt(C.hide35, inp('hide35', 'checkbox'), 'Hide 3.5e-era material', 'Leaves out what was never reprinted in MF1.')}
@@ -259,6 +261,7 @@ VIEWS.skills = (R) => {
   h += hookAll('skillsCard', (f, n) => f(R, n)).join('');
   h += miscBonusCard('skills');
   h += itemSkillCard(); // 36-gear-skills.js
+  h += languageCard(); // 73-languages-view.js
   return h;
 };
 /* Feat browser (Feats tab): every feat in list order (25-ratings.js) with stars, BUILD badges and the prerequisite
@@ -436,10 +439,10 @@ function gearInfo(g, it) {
   const needs = /^(belt of physical might|headband of mental prowess)/i.test(g.item) && !/\(\w+, \w+\)/.test(g.item) ? ' <span class="warn">Add its two abilities to the name, e.g. "(Str, Con)", to apply it.</span>' : '';
   const grades = it.grade ? gradesOf(it.grade) : null;
   return (grades && grades.length > 1 ? `<div class="small">Grade <select data-p="gear.${C.gear.indexOf(g)}.item" aria-label="Grade">${grades.map(x => `<option value="${esc(x.n)}" ${x.n === it.n ? 'selected' : ''}>${esc(x.n.slice(it.grade.length).trim() || x.n)}${x.gp != null ? ' · ' + gp(x.gp) : ''}</option>`).join('')}</select></div>` : '')
-    + `<div class="small"><a class="rl" data-item="${esc(g.item)}">What it does</a>${what ? ' · ' + esc(what) : ''}${it.text ? ': ' + esc(briefText(armsProse(it.text), 140)) : ''}</div>`
+    + `<div class="small"><a class="rl" data-item="${esc(g.item)}">What it does</a>${what ? ' · ' + esc(what) : ''}${it.sum ? ': ' + esc(it.sum) : it.text ? ': ' + esc(briefText(armsProse(it.text), 140)) : ''}</div>`
     + (it.kind ? `<div class="small"><span class="pill p-ask">ASK YOUR GM</span> ${it.kind === 'artifact' ? 'An artifact: it is never for sale and can\'t be crafted.' : 'A cursed item: nobody sells one knowingly. Its drawbacks are in its text; type any number it changes.'}</div>` : '')
     + (it.gp != null && Math.abs(+g.market - priceOf(it) * gearQty(g)) > 0.005 ? `<div class="small mut">reference price ${gp(priceOf(it) * gearQty(g))}</div>` : '')
-    + `<div class="small">${fx ? 'Applies: ' + fx : '<span class="mut">Applies nothing automatic: type its effect if it changes a number.</span>'}${needs}</div>`;
+    + `<div class="small">${fx ? 'Applies: ' + fx : it.holds ? '' : '<span class="mut">Applies nothing automatic: type its effect if it changes a number.</span>'}${needs}</div>`;
 }
 // Items sold in grades (Belt of Mighty Constitution +2/+4/+6): every grade of one base item, cheapest first.
 let GRADES = null;
@@ -457,11 +460,11 @@ VIEWS.gear = (R) => {
   for (const [sec, title] of GEAR_SECTIONS) { const rows = C.gear.map((g, i) => [g, i]).filter(([, i]) => kinds[i] === sec); if (rows.length) h += `<tr class="gsec"><td colspan="8">${title}</td></tr>`; rows.forEach(([g, i]) => {
     const it = g.made ? null : findItem(g.item); const cf = g.how === 'crafted' ? craftFeatFor(g) : null;
     const craftOk = cf == null ? null : (!cf.length || cf.some(hasFeat));
-    h += `<tr><td><input list="itemList" data-p="gear.${i}.item" value="${esc(g.item)}" style="width:270px">${it ? ` <a class="rl" href="${esc(url(it) || '#')}" target="_blank" title="Archives of Nethys">↗</a>` : g.item && !g.made && !itemKnown(g.item) ? ' <span class="small warn" title="not in reference files">?</span>' : ''}${gearSkillPicks(g)}${gearInfo(g, it)}${gearOptionSelect(g, i)}</td>
+    h += `<tr><td><input list="itemList" data-p="gear.${i}.item" value="${esc(g.item)}" style="width:270px">${it && it.hb ? ' <span class="pill p-house">HOMEBREW</span>' : it ? ` <a class="rl" href="${esc(url(it) || '#')}" target="_blank" title="Archives of Nethys">↗</a>` : g.item && !g.made && !itemKnown(g.item) ? ' <span class="small warn" title="not in reference files">?</span>' : ''}${gearSkillPicks(g)}${gearInfo(g, it)}${gearOptionSelect(g, i)}${gearHoldsPick(g, i)}</td>
     <td class="n">${inp(`gear.${i}.market`, 'number', 'style="width:80px"')}</td><td>${sel(`gear.${i}.how`, ['bought', 'crafted', 'found', 'custom'])}${g.how === 'crafted' ? `<div class="small ${craftOk === false ? 'bad' : craftOk ? 'ok' : 'warn'}">${craftOk === false ? 'needs ' + esc(cf.join(' or ')) : craftOk ? '✓ ' + esc((cf || []).join(', ')) : 'feat unknown'}</div>` : ''}</td>
     <td class="n">${g.how === 'custom' ? inp(`gear.${i}.paid`, 'number', 'style="width:80px"') : gp(gearPaid(g))}</td><td class="n small">${gp(gearSell(g))}</td><td>${inp(`gear.${i}.effects`, 'text', 'style="width:200px"')}</td><td class="small">${inp(`gear.${i}.note`, 'text', 'style="width:200px"')}${R.comp && !R.comp.none ? `<br><label title="Its effects go to the companion, not you">${inp(`gear.${i}.forComp`, 'checkbox')} worn by companion</label>` : ''}</td><td><button class="btn x" data-del="gear" data-i="${i}">×</button></td></tr>`;
   }); }
-  h += `</table><p><button class="btn" data-act="addGear">Add item</button></p>${datalist('itemList', techKey(), () => [...D.items, ...D.equipment].filter(techFits).map(x => `<option value="${esc(x.n)}">${x.gp != null ? priceOf(x) + ' gp' : ''}</option>`).join(''))}
+  h += `</table><p><button class="btn" data-act="addGear">Add item</button></p>${datalist('itemList', techKey() + '|' + HBP.vis, () => [...D.items, ...D.equipment].filter(techFits).map(x => `<option value="${esc(x.n)}">${x.gp != null ? priceOf(x) + ' gp' : ''}</option>`).join(''))}
   <p class="hint">Picking a listed item fills its market price and, for common items, its effect; items sold in grades are listed by grade (Belt of Mighty Constitution +4). Bought pays full price, crafted half, found nothing, custom what you type; anything sells for half its market price. Effects feed the sheet, e.g. <code>Cha enhancement +6</code>, <code>AC deflection +2</code>, <code>saves resistance +4</code>, <code>AC armor +4; maxdex =6; acp =0</code>.</p></div>
   ${makerCard()}${homebrewCard(R)}<div class="card"><h2>Attacks</h2><table><tr><th>Weapon</th><th>Attack</th><th>Damage</th><th>Hand / type</th><th class="n">Enh.</th><th>Attack bonus</th><th>Damage</th><th>Crit</th><th></th></tr>`;
   R.attacks.forEach((x, i) => { if (x.a.homebrew || x.a.cls) { h += `<tr><td>${esc(x.label)} ${x.a.cls ? `<span class="pill p-raw">${esc(x.a.cls)}</span>` : '<span class="pill p-house">HOMEBREW</span>'}<div class="small mut">${esc(x.a.note || '')}</div></td><td class="small">${esc(x.abil)}</td><td class="small">${esc(x.a.dmgAbil)}${x.a.mult ? ' ×' + x.a.mult : ''}</td><td class="small">${x.a.hand === 'nat1' ? 'natural, primary' : x.a.hand === 'nat2' ? 'natural, secondary' : x.a.single ? 'single attack' : ''}</td><td></td><td>${x.its[0] === 'auto' ? 'hits automatically' : `<a class="rl" data-bd="atk.${i}"><b>${x.its.map(sgn).join('/')}</b></a>`}</td><td>${esc(x.dmg)}${optionLines(x).map(t => `<div class="small mut">${esc(t)}</div>`).join('')}${R.sneak.total && !x.a.noSneak ? `<div class="small mut">+${R.sneak.total}d6 sneak</div>` : ''}</td><td>${esc(x.crit)}</td><td></td></tr>`; return; }
@@ -488,6 +491,6 @@ VIEWS.rulings = (R, O) => {
   h += `</div><div class="card"><h2>Rulings on this character</h2><table><tr><th>Label</th><th>Ruling</th><th>Date</th><th></th></tr>${C.rulings.map((r, i) => `<tr><td>${sel(`rulings.${i}.label`, ['RAW', 'FAQ', 'HOUSE RULE', 'GM RULING', 'ASK YOUR GM'])}</td><td><input data-p="rulings.${i}.text" value="${esc(r.text)}" style="width:100%"></td><td>${inp(`rulings.${i}.date`, 'text', 'style="width:100px"')}</td><td><button class="btn x" data-del="rulings" data-i="${i}">×</button></td></tr>`).join('')}</table><p><button class="btn" data-act="addRuling">Add ruling</button></p></div>`;
   const gr = (G.ask_your_gm || []).map(a => `<li><b>${esc(a.title)}</b>: ${esc(a.text)}</li>`).join('');
   h += `<div class="card"><h2>Ask-your-GM list from the guide</h2><ul class="small">${gr}</ul>${gLink((G.sections || {})['Ask Your GM'], 'Guide section')}</div>`;
-  if (C.gambit) h += `<div class="card"><h2>Gambit house rules used here <span class="pill p-house">HOUSE RULE</span></h2><ul class="small"><li>R0001: hero points, The Elephant in the Room, background skills; race points limited to 25.</li><li>R0002: third-party banned until asked; extra spell known per level; any favored class bonus "within reason".</li><li>R0006: 25-point buy. R0008: 2 traits, a third with a drawback.</li><li>R0122 (UNRESOLVED): HP on level-up.</li></ul><p class="hint">From Gambit-Home-Rules.pdf. GM identity is still marked unconfirmed in that handbook.</p></div>`;
+  if (C.gambit) h += `<div class="card"><h2>Gambit house rules used here <span class="pill p-house">HOUSE RULE</span></h2><ul class="small"><li>R0001: hero points, The Elephant in the Room, background skills; race points limited to 25.</li><li>R0002: third-party banned until asked; extra spell known per level; any favored class bonus "within reason".</li>${hasArch(SKIN_ARCH) ? '<li>Skinshaper: you improve your own body, no other race; ability bonuses are untyped; one ability at a time from each of the 8th, 12th and 16th-level lists.</li>' : ''}<li>R0006: 25-point buy. R0008: 2 traits, a third with a drawback.</li><li>R0122 (UNRESOLVED): HP on level-up.</li></ul><p class="hint">From Gambit-Home-Rules.pdf. GM identity is still marked unconfirmed in that handbook.</p></div>`;
   return h;
 };

@@ -10,7 +10,7 @@ const TAB_CLEAR = {
   class: { what: 'class levels (all back to your main class), archetypes, class choices, favored class bonuses and HP rolls',
     keys: ['classLevels', 'archetypes', 'fcbOther', 'hpRolls', 'favored', 'favored2', 'choices', 'talents', 'finesse', 'edge', 'school', 'opp', 'wt', 'adv', 'mt', 'unarmedEnh', 'style', 'fe', 'feInc', 'ftr', 'ftrInc', 'hbond', 'bond', 'domain', 'domains', 'channel', 'deity', 'blessings', 'focusWeapon', 'bloodline', 'wildblooded', 'blSkill', 'evo', 'petFeats', 'pet', 'fam', 'arcaneBond'],
     after: c => { c.fcb = {}; for (let l = 1; l <= c.level; l++) c.fcb[l] = 'hp'; if (c.cls2) c.classLevels2 = Array(20).fill(c.cls2); } },
-  skills: { what: 'skill ranks, added skills, skill ability changes, versatile performance and headband skills', keys: ['skills', 'bgRanks', 'skillList', 'vp', 'headband', 'skillAbil'] },
+  skills: { what: 'skill ranks, added skills, skill ability changes, versatile performance, headband skills and languages', keys: ['skills', 'bgRanks', 'skillList', 'vp', 'headband', 'skillAbil', 'languages'] },
   feats: { what: 'feats, bonus feat slots (bought ones too), feat descriptions and effects', keys: ['feats', 'bonusFeats', 'featFx', 'featDesc'] },
   traits: { what: 'traits and drawbacks', keys: ['traits'] },
   spells: { what: 'chosen, prepared and extra known spells', keys: ['spells', 'prepared', 'extraKnown', 'spells2', 'prepared2', 'extraKnown2', 'spells3', 'prepared3', 'extraKnown3'] },

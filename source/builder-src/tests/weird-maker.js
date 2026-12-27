@@ -2,7 +2,8 @@
    WEIRD.run(number): makes one (classes that don't belong together, archetypes, race points or a custom race, optional rules, mythic),
    fills every drop-down and search list with a random entry, adds powers, a soul kind, odd skill ranks and buffs, then goes through
    every tab, the sheet, Play, the exports, saving, levels 1 to 20 and the way back from Roll20. Returns { id, log: [{ kind, msg }], open, C }.
-   Kinds that start with INFO are worth a look but no fault by themselves. */
+   Kinds that start with INFO are worth a look but no fault by themselves.
+   WEIRD.run(number, true): a character of the Gambit table: its own races, traits, profiles and items together (tests/gambit-party.js). */
 window.WEIRD = (() => {
   let s = 1; const rnd = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const pick = a => a[Math.floor(rnd() * a.length)], chance = p => rnd() < p, some = (a, n) => { const l = [...a], o = []; while (n-- > 0 && l.length) o.push(l.splice(Math.floor(rnd() * l.length), 1)[0]); return o; };
@@ -12,11 +13,12 @@ window.WEIRD = (() => {
   const note = (kind, msg) => log.push({ kind, msg: String(msg).slice(0, 400) });
   const guard = (kind, f) => { try { return f(); } catch (e) { note('ERR ' + kind, e.message + ' @ ' + String(e.stack).split('\n').slice(1, 4).map(x => x.trim().replace(/\(?blob:[^)]*?:(\d+:\d+)\)?/, '$1')).join(' < ')); return null; } };
   function textBad(where, root) { const t = typeof root === 'string' ? root : root.innerText !== undefined ? root.textContent : ''; const m = BADTXT.exec(t); if (m) note('TEXT ' + where, '…' + t.slice(Math.max(0, m.index - 90), m.index + 50).replace(/\s+/g, ' ')); }
+  let table = false; // a character of the Gambit table
   function make(seed) {
     s = seed * 7919; log.length = 0;
     const L = pick([1, 2, 3, 5, 7, 9, 11, 13, 16, 20, 20, 20]);
     const main = pick(BASE); C = blankFor(main); C.name = 'Seed ' + seed; C.level = L; C.wealth = usualWealth(main, L);
-    C.gambit = chance(.35); C.eitr = chance(.35); C.thirdParty = chance(.5); C.alignment = pick(['LG', 'NG', 'CG', 'LN', 'N', 'CN', 'LE', 'NE', 'CE']);
+    C.gambit = chance(.35) || table; C.eitr = chance(.35); C.thirdParty = chance(.5); C.alignment = pick(['LG', 'NG', 'CG', 'LN', 'N', 'CN', 'LE', 'NE', 'CE']);
     for (const o of ['bg', 'hero', 'vmc', 'frac', 'abp', 'stamina', 'wounds', 'vigor']) if (chance(.3)) C.opt[o] = true;
     if (C.opt.vmc) C.vmc = pick(Object.keys(D.vmc));
     for (const a of ABIL) C.pointBuy[a] = 7 + Math.floor(rnd() * 12);
@@ -26,7 +28,7 @@ window.WEIRD = (() => {
     if (mode === 'multi') C.classLevels = mixLv();
     if (mode === 'gestalt') { C.gestalt = true; C.cls2 = pick(BASE.filter(x => x !== main)); C.classLevels2 = Array(20).fill(C.cls2); if (chance(.4)) C.classLevels = mixLv(); }
     const rm = pick(['std', 'std', 'pts', 'custom']);
-    if (rm !== 'custom') { const r = pick(D.races); Object.assign(C.race, { mode: 'standard', std: r.n, name: r.n, stdChoice: r.choice ? Object.keys(r.choice)[0] : 'Str', alts: [], picks: {}, points: null });
+    if (rm !== 'custom') { const r = table && chance(.7) ? RACE.get(lc(pick(GAMBIT_RACES).n)) : pick(D.races); Object.assign(C.race, { mode: 'standard', std: r.n, name: r.n, stdChoice: r.choice ? Object.keys(r.choice)[0] : 'Str', alts: [], picks: {}, points: null });
       ensureLevels(); useClass(C.cls, C.guide); R = calc();
       for (const t of some(raceTraitsOf(r.n).filter(t => t.kind === 'alternate'), Math.floor(rnd() * 4))) C.race.alts.push({ n: t.n, effect: altEffect(t) }); }
     else { C.race.mode = 'custom'; C.race.power = pick(['standard', 'advanced', 'monstrous']); C.race.type = pick(RB.types).n; }
@@ -88,9 +90,20 @@ window.WEIRD = (() => {
     R = calc(); const b = whole(R = calc()); const cmp = (w, a) => { for (const k in b) if (a[k] !== b[k]) { const x = a[k] || '', y = b[k] || ''; let i = 0; while (x[i] === y[i]) i++; note(w, k + ': ' + x.slice(Math.max(0, i - 80), i + 40) + ' >>> ' + y.slice(Math.max(0, i - 20), i + 40)); } };
     guard('fresh calc', () => { R = null; cmp('FRESH DIFFERS', whole(R = calc())); }); if (!R) R = calc();
   }
-  function run(seed) {
-    SHEET.open = false; const id = guard('make', () => make(seed)) || 'seed ' + seed;
-    guard('first render', render);
+  /** What only the Gambit table has, all at once: a profile, a racial trait of the house rules, its items. */
+  function gambitThings() {
+    guard('profile', () => { profileChoose(pick(profileList()).id); render(); });
+    guard('gambit trait', () => { if (customRace() || chance(.5)) return; tab = 'race'; render(); const on = document.querySelector('#view [data-act="racePointsOn"]'); if (on) on.click(); for (const t of GAMBIT_TRAITS) { const b = [...document.querySelectorAll('#view [data-act="rbtAdd"]:not([disabled])')].find(b => b.dataset.n === t.n); if (b) b.click(); } });
+    guard('souls', () => { if (!ritualsOn()) return; const ids = soulKinds().map(e => e.id), s = soulsState(), any = () => chance(.3) ? '' : chance(.1) ? SOUL_OTHER : pick(ids);
+      s.paths = s.paths.map(() => ({ kind: chance(.8) ? pick(ids) : '', level: Math.floor(rnd() * (RITUALS + 1)) })); s.jars = 1 + Math.floor(rnd() * SOUL_JARS); s.slots = s.slots.map(j => j.map(any)); C.souls = cleanSouls(s); });
+    guard('languages', () => { C.languages = [SIGN_LANGUAGE, ...some([...LANGUAGES.keys()], Math.floor(rnd() * 4)), ...(chance(.2) ? ['Table Cant'] : [])]; if (chance(.7)) fillLanguages(); });
+    guard('skinshaper', () => { if (!heldClasses().some(([c, n]) => c === 'Druid')) return; if (chance(.7)) C.archetypes = [...C.archetypes.filter(n => (ARCH.get(lc(n)) || {}).cls !== 'druid'), 'Skinshaper'];
+      C.skin = { abil: Object.fromEntries(SKIN_ABIL_AT.map(l => [l, pick(ABIL)])), size: pick(['', 'Small', 'Medium']), base: Object.fromEntries(HOUSE_BASE.map(([k]) => [k, chance(.6)])), pick: Object.fromEntries(HOUSE_STEPS.map(x => [x.at, pick(x.of()).id])) }; render(); });
+    guard('gambit gear', () => { hbSync(); for (const e of hbVisible().filter(e => e.type === 'gear')) if (chance(.6)) { hbToggle(e.id, true); const g = C.gear[C.gear.length - 1]; if (e.holds && e.holds.of === 'potion' && chance(.8)) g.holds = pick(potionSpells()).n; } });
+  }
+  function run(seed, gambit = false) {
+    SHEET.open = false; table = gambit; const id = guard('make', () => make(seed)) || 'seed ' + seed;
+    guard('first render', render); if (table) gambitThings();
     document.body.style.display = 'none'; for (let pass = 0; pass < 2; pass++) for (const [k] of TABS_NOW()) { if (['start', 'rulings', 'story', 'skills'].includes(k)) continue; tab = k; guard('render ' + k, render); guard('fill ' + k, () => fillView(k)); }
     for (const k of ['skills', 'feats', 'traits', 'spells', 'gear', 'class']) { if (!TABS_NOW().some(t => t[0] === k)) continue; tab = k; guard('fill in ' + k, () => { render(); const b = document.querySelector('#view [data-act="fillTab"]'); if (b) b.click(); }); }
     for (const i of some(D.items, 6)) C.gear.push({ item: i.n, market: i.gp || 0, how: 'bought', effects: guard('gear effect ' + i.n, () => gearEffectGuess(i.n, '')) || '', note: '' });

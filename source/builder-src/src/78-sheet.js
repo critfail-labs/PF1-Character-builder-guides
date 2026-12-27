@@ -52,6 +52,7 @@ function sheetPage1(R) {
   h += shead('Attacks') + sheetAttacks(R);
   h += shead('Proficiencies') + sheetProficiencies(); // 77-proficiency-view.js
   h += sheetHero(R); // hero points and the soul kind (74-soul-view.js)
+  h += sheetRituals(); // ritual paths and soul jars (74-soul-rituals-view.js)
   h += sheetPowers(R); // extra powers (74-custom-powers-view.js)
   h += shead('Special abilities & class features') + sheetSpecial(R);
   return h;
@@ -140,7 +141,8 @@ function sheetPage2(R) {
   const skRow = n => { const s = R.skill[n], abil = R.mod[s.a], misc = s.total - s.r - abil; const vs = R.vpSub[n] && R.vpSub[n].v > s.total ? R.vpSub[n] : null;
     return `<tr><td>${s.cs ? '<b>' + esc(n) + '</b>' : esc(n)}</td><td class="n">${sn('sk.' + n, sgn(vs ? vs.v : s.total), 'skill.' + n, 'u')}</td><td class="n">${s.r}</td><td class="n">${sgn(abil)}</td><td class="n">${misc ? sgn(misc) : '-'}</td></tr>`; };
   let h = `<div class="sgrid g3"><div>${shead('Skills')}<table class="stb"><tr><th>Skill</th><th class="n">Total</th><th class="n">Ranks</th><th class="n">Abil</th><th class="n">Class/misc</th></tr>${[...sk, ...(EMBEDDED ? allSkillNames().filter(n => !sk.includes(n) && !/^(Craft|Perform|Profession|Knowledge)/.test(n)) : [])].map(skRow).join('') || '<tr><td colspan="5" class="mut">No ranks yet (Skills tab).</td></tr>'}</table>
-    <p class="snote">${sn('ranks', `${R.ranksUsed} of ${R.ranksAvail.total} skill ranks${R.ranksAvail.bg ? ` and ${R.bgUsed} of ${R.ranksAvail.bg} background ranks` : ''} used`, 'ranks')} (${esc(R.ranksAvail.perLevel)} per level). Bold = class skill.</p></div>
+    <p class="snote">${sn('ranks', `${R.ranksUsed} of ${R.ranksAvail.total} skill ranks${R.ranksAvail.bg ? ` and ${R.bgUsed} of ${R.ranksAvail.bg} background ranks` : ''} used`, 'ranks')} (${esc(R.ranksAvail.perLevel)} per level). Bold = class skill.</p>
+    <p class="sline2"><b>Languages:</b> ${esc(languagesKnown().join(', ')) || 'none'}</p></div>
    <div>${shead(C.race.mode === 'custom' ? `Race: ${C.race.name} (${rpTotal().tot} RP, ${C.race.power})` : 'Race: ' + C.race.std + (pointsOn() ? ` (${rpTotalText(rpTotal())})` : ''))}${sheetRace()}</div></div>`;
   const fs = chosenFeats();
   h += shead('Feats') + (fs.length ? `<div class="scol2">${fs.map(f => `<div>${sLink('feat', f.n)} <span class="mut small">(${esc(f.slot.why === 'Character level ' + f.lvl ? 'lvl ' + f.lvl : f.slot.why)})</span></div>`).join('')}</div>` : '<p class="snote">No feats yet (Feats tab).</p>');
@@ -175,7 +177,7 @@ function sheetPage3(R) {
   const cards = hookAll('sheetCards', (f, n) => f(R, n)).join(''); if (cards) h += `<div class="sinset">${cards}</div>`;
   const box = (key, n) => { const used = +(C.used[key] || 0); let s = ''; for (let i = 0; i < n; i++) s += `<span class="box ${i < used ? 'used' : ''}" data-box="${key}" data-i="${i}"></span>`; return s; };
   const tr = resourceBoxes(R, box); // 82-resources.js
-  const soul = soulLikes().map(s => `<p class="small"><b>${esc(s.n)}</b> (${s.cost ? soulCost(s) : 'at will'}; ${esc(s.src)})</p>`).join(''); // 57-soul-kinds.js
+  const soul = soulLikes().map(s => `<p class="small"><b>${esc(s.n)}</b> (${esc(soulHow(s))}; ${esc(s.src)})</p>`).join(''); // 57-soul-kinds.js
   h += shead('Spell-like abilities and uses per day') + `<div class="sres">${tr + soul || '<p class="snote">Nothing with uses per day.</p>'}<button class="btn noprint" data-act="rest">New day (clear all boxes)</button></div>`;
   return h;
 }

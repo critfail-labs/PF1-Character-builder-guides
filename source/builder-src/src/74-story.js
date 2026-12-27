@@ -14,7 +14,7 @@ const storyHas = (c = C) => !!(String(c.backstory || '').trim() || c.art);
 /* Loading a guide build or a quick start keeps the backstory and picture (they belong to the character idea, not the
    build); New blank starts over without them. */
 const STORY_KEYS = ['backstory', 'art', 'artW', 'artH', 'token'];
-function keepStory(c, old) { if (old && storyHas(old)) for (const k of STORY_KEYS) c[k] = old[k]; return c; }
+function keepStory(c, old) { keepProfile(c, old); /* and its profile, 58-character-profiles.js */ if (old && storyHas(old)) for (const k of STORY_KEYS) c[k] = old[k]; return c; }
 
 /* ----- reading files ----- */
 /** A picture file -> { url, w, h }, resized to ART_MAX and re-encoded (WebP, else JPEG; PNG kept when it has see-through parts and WebP isn't available). */

@@ -58,7 +58,7 @@ function ownRace(name) {
   const lang = (recs.find(t => t.n === 'Languages') || {}).text || '', langRec = RB.langs.find(l => l.n === (/choose any languages?\b/.test(lang) ? 'Linguist' : 'Standard'));
   const size = RB.sizes.find(x => x.n === s.size), speed = RB.speeds.find(x => x.n === (s.speed === 30 ? 'Normal Speed' : s.speed === 20 ? 'Slow Speed' : ''));
   const q = (own, rp, label, traits) => ({ rp: own ? own[0] : rp, label: own ? own[1] : label, traits });
-  const abilText = ab ? Object.entries(ab).map(([a, v]) => a + ' ' + sgn(v)).join(', ') : s.abil === 'any+2' ? '+2 to one score' : 'its own';
+  const abilText = ab ? Object.entries(ab).map(([a, v]) => a + ' ' + sgn(v)).join(', ') : s.abil === 'any+2' ? '+2 to one score' : s.abil === 'picks' ? '+2 to two scores' : 'its own';
   const quals = {
     type: q(rec.type, typeRec.rp, typeRec.n === 'Humanoid' ? `Humanoid (${lc(kin || (rec.typeTraits || []).find(n => RACE.has(lc(n))) || s.n)})` : typeRec.n, std.filter(isType)),
     size: q(null, size ? size.rp : null, s.size, std.filter(n => SIZE_TRAIT.test(n))),

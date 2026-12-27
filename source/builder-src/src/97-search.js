@@ -13,7 +13,7 @@ const SR_ACTIONS = () => [
   ['Send to Roll20', () => roll20Button()], ['Print sheet', () => printSheet()],
 ];
 function srIndex() {
-  if (SR.base && SR.baseKey === USED) return SR.base;
+  const key = USED + '|' + HBP.vis; if (SR.base && SR.baseKey === key) return SR.base; // HBP.vis: homebrew feats, traits and gear
   const out = [];
   const add = (kind, n, tabKey, show, rec) => out.push({ kind, n, l: lc(n), tab: tabKey, show, rec });
   for (const f of D.feats) add('Feat', f.n, 'feats', () => showRule(featRuleHtml(f.n)), f);
@@ -23,7 +23,7 @@ function srIndex() {
   for (const i of D.items) add('Magic item', i.n, 'gear', () => showRule(ruleHtml(i)), i);
   for (const e of D.equipment) add('Equipment', e.n, 'gear', () => showRule(ruleHtml(e)), e);
   for (const [k, r] of Object.entries(D.rules)) add('Rule', r.n || k, '', () => document.querySelector(`[data-rule="${CSS.escape(k)}"]`)?.click() || showRule(`<h3>${esc(r.n || k)}</h3><pre>${esc(r.t || '')}</pre>`));
-  SR.baseKey = USED; return SR.base = out;
+  SR.baseKey = key; return SR.base = out;
 }
 function srMine() {
   const out = []; const add = (kind, n, tabKey) => out.push({ kind: 'On your character: ' + kind, n, l: lc(n), tab: tabKey, mine: true });

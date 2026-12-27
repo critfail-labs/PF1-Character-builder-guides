@@ -43,7 +43,7 @@ const STEP_TODO = {
     return [{ t: 'Choose a standard race, or build a custom one', done: r.traits.length > 0 || rp > 0 }, ...skills, { t: `Stay within ${lim} RP (now ${rp})`, done: rp <= lim }];
   },
   abil(R) { const sp = pbSpent(C.pointBuy); return [{ t: `Spend the point buy (${sp} of ${C.pbBudget})`, done: sp === C.pbBudget }]; },
-  skills(R) { const left = ranksLeftText(R); return [{ t: `Spend skill ranks (${left || '0 left'})`, done: !left }]; },
+  skills(R) { const left = ranksLeftText(R); return [{ t: `Spend skill ranks (${left || '0 left'})`, done: !left }, languageTodo()]; },
   feats(R, O) {
     const open = openFeatSlots(); const bad = O.filter(o => o.bad && /^feat:/.test(o.id)).length;
     return [

@@ -80,7 +80,7 @@ const unarmedLevels = () => monkLevels() + vmcMonk() + UNARMED_AS_MONK.filter(([
 const monkLevels = () => replacedBy('unarmed strike') ? 0 : levelsIn('Monk', C.level) + levelsIn('Monk (Unchained)', C.level) + (hasArch('Sacred Fist') ? levelsIn('Warpriest', C.level) : 0);
 /** Damage dice of an unarmed strike for this character: the class (or Unarmed Combatant) that hits hardest, else 1d3 (Medium). */
 function unarmedDice() {
-  const monk = Math.min(20, unarmedLevels() + (hasOption('Vigilante', 'Heavy Punches') ? levelsIn('Vigilante', C.level) : 0) + gearLevels('monk')), brawler = replacedBy('unarmed strike') ? 0 : levelsIn('Brawler', C.level);
+  const monk = Math.min(20, Math.max(skinMonk(), unarmedLevels()) + (hasOption('Vigilante', 'Heavy Punches') ? levelsIn('Vigilante', C.level) : 0) + gearLevels('monk')), brawler = replacedBy('unarmed strike') ? 0 : levelsIn('Brawler', C.level);
   const dice = [monk && sizedDice('Monk', 'Unarmed Damage', hasArch('Sohei') ? 1 : monk, grownSize()), brawler && sizedDice('Brawler', 'Unarmed Damage', brawler, grownSize())].filter(Boolean);
   if (hasFeat('Unarmed Combatant') || eitrUnarmed(C.level)) dice.push({ Small: '1d4', Large: '1d8' }[grownSize()] || '1d6'); // Elephant in the Room
   return dice.sort((a, b) => dieAvg(b) - dieAvg(a))[0] || { Small: '1d2', Large: '1d4' }[grownSize()] || '1d3';

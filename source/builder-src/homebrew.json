@@ -1552,6 +1552,39 @@
      }
     }
    ]
+  },
+  {
+   "schema": "pf1-homebrew/1",
+   "id": "gambit-gear",
+   "pack": "Gambit: gear to buy",
+   "requires": "gambit",
+   "source": "Gambit table homebrew, text verbatim",
+   "version": "2026-12-26",
+   "entries": [
+    {
+     "id": "gambit-aromatic-pocket-infuser",
+     "type": "gear",
+     "n": "Aromatic Pocket Infuser",
+     "summary": "Belt tool that holds a potion without using it up: 3/day, as a swift action, inhale its vapor for the potion's effect for 1 round (instantaneous effects such as cure wounds: half, rounded down). Ready 8 hours after the potion goes in; taking the potion out ruins it.",
+     "text": "Aromatic Pocket Infuser 6000gp\n\nThis Specialized device stores a potion inside it's bottom compartment and after 8 hours transmutes the effect of the potion into a inhalable vapor.\n\nThree times per day while in your pocket slot, as a swift action you inhale a dose of this vapor gaining the effects of the slotted potion for a single round. If the effect is instantaneous such as a cure wounds potion effect, the effect is halved (rounded down).\n\nThe potion inside is not spent and the vapors are replenished after every 8 hours, however removing the potion from the device does renders the potion inert as well as the vapors.\n\nSaves the smart aristocrat a lot of money friend. trust me, in time this thing will pay for itself",
+     "price": 6000,
+     "slot": "swift belt (pocket)",
+     "holds": {
+      "n": "Potion inside",
+      "of": "potion",
+      "lasts": "1 round per dose",
+      "instant": "instantaneous, half effect (rounded down)"
+     },
+     "rulings": [
+      {
+       "id": "doses",
+       "label": "ASK YOUR GM",
+       "title": "three doses a day, or three every 8 hours?",
+       "body": "The text says \"three times per day\" and also that the vapors are replenished after every 8 hours. The builder counts three doses a day in total."
+      }
+     ]
+    }
+   ]
   }
  ]
 }

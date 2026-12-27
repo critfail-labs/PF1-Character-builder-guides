@@ -109,5 +109,6 @@ function qbSpendSkills(planText, anew = false) {
     for (const n of atSkillLevel(l, () => skillOrder(words)).order) { if (!left.normal && !left.bg) break; if (names.has(n) && !worn.has(n)) give(n, l); }
   }
   if (skillItem()) fillItemSkills(skillOrder(words).order);
+  fillLanguages(); // 19-languages.js
   return spent;
 }

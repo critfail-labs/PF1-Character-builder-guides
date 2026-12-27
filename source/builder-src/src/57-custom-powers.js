@@ -7,7 +7,7 @@
        on       'always', or 'switch': the bonuses count only while it is switched on (a buff, 38-buffs.js)
        bonuses  numbers it changes; t: a target of 20-effects.js (POWER_TARGETS), when: only then ("vs poison"), '' = always
    Where it shows up: as an ability on the sheet and in the exports (powerRows, from hbAbilityRows), with its uses per day in the
-   list of daily uses (powerResourceRows, from extraResources) and with its cost among the hero point uses (powerHeroUses, from soulUses).
+   list of daily uses (powerResourceRows, from extraResources) and with its cost among the hero point uses (powerHeroUses, from soulUses). One with neither stands in the Spell-Like list as well (powerFreeRows, from soulLikes).
 
    A powers file holds what is custom to one character or to several, for players to load (74-custom-powers-view.js):
      { schema: 'pf1-powers/1', characters: [{ name, gambit, powers: [power], entries: [homebrew pack entry], picks: { entry id: what
@@ -68,6 +68,9 @@ const powerHeroUses = () => powersHeld().filter(p => p.cost).map(p => ({ id: pow
   go: ({ R }) => {
     if (powerDaily(p)) { const used = +(C.used[powerKey(p)] || 0), max = powerUsesNow(p, R.mod); if (used >= max) return { no: `${p.n}: all ${max} uses of today are gone.` }; C.used[powerKey(p)] = used + 1; }
     if (powerSwitch(p)) powerTurn(p, true); return p.text || 'done.'; } }));
+
+/** The ones without uses per day or a cost, active or passive, for soulLikes() (57-soul-kinds.js). */
+const powerFreeRows = () => powersHeld().filter(p => !p.cost && !powerDaily(p)).map(p => ({ n: p.n, t: [p.text, powerBonusText(p) && cap(powerBonusText(p)) + '.'].filter(Boolean).join('\n') || p.n, src: POWER_SOURCE, how: p.on === 'always' && p.bonuses.length ? 'always on' : p.on === 'switch' ? 'at will' : 'no daily limit' }));
 
 /* ----- switched on and off, as a buff (38-buffs.js) ----- */
 const powerSwitch = p => p.on === 'switch' && p.bonuses.length > 0;

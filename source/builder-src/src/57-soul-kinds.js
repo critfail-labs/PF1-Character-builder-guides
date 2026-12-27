@@ -24,11 +24,13 @@ const soulAbility = e => partText((e.parts || []).find(p => p.n === 'Ability') |
 
 /** What a soul kind's own ability is called when it is something you do, at will; the others are always on. */
 const SOUL_AT_WILL = { 'soul-engine': 'Speak to machines', 'soul-clay': 'Animate a figurine', 'soul-electric': 'Recharge or short out a machine', 'soul-light': 'Swim through shadows', 'soul-life': 'Question a corpse', 'soul-innocence': 'Talk to toys', 'soul-justice': 'Sense who slighted you' };
+const soulHow = s => s.cost ? soulCost(s) : s.how || 'at will';
 const soulCost = s => `${s.cost} hero point${s.cost > 1 ? 's' : ''}`;
-/** The abilities of the soul kind held that are used, and extra powers paid with points (one with uses per day has a counter there already), for the Spell-Like lists: [{ n, t, src, cost (hero points; none: at will) }]. */
+/** The abilities of the soul kind held that are used, and extra powers paid with points (one with uses per day has a counter there already), and the other
+    extra powers without uses per day, passive ones too, for the Spell-Like lists: [{ n, t, src, cost (hero points), how (without a cost: "always on"...; none: at will) }]. */
 function soulLikes() {
   const e = soulHeld(), own = e && SOUL_AT_WILL[e.id];
-  return [...(own ? [{ n: own, t: soulAbility(e), src: `Soul kind: ${e.n}` }] : []), ...soulUses().filter(u => !u.daily).map(u => ({ n: u.n, t: u.t, src: u.src, cost: u.cost || 1 }))];
+  return [...(own ? [{ n: own, t: soulAbility(e), src: `Soul kind: ${e.n}` }] : []), ...soulUses().filter(u => !u.daily).map(u => ({ n: u.n, t: u.t, src: u.src, cost: u.cost || 1 })), ...powerFreeRows()];
 }
 
 /* ----- lists to pick from ----- */
