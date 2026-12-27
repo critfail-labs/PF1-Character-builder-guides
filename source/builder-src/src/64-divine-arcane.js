@@ -23,9 +23,7 @@ function domainSpellsOf(d) {
     if (x) out[+x[1]] = textSpell(x[2]); }
   return out;
 }
-const domainSpells = () => domainSpellsOf(domainRec()); // the druid's domain
 // Every domain the character has: the druid's nature-bond domain and the cleric's two domains
-const activeDomains = () => ['Druid', 'Cleric'].filter(c => levelsIn(c)).flatMap(domainsOf);
 function domainsOf(cls) {
   if (cls === 'Druid') return bondLost() ? [] : druidDomainNames().map(n => domainRec(n)).filter(Boolean); // 36-archetype-bonds.js
   return cls === 'Cleric' && !replacedBy('domains') ? domainsPicked('Cleric', C.domains, clericDomains()).map(n => domainRec(n)).filter(Boolean) : [];

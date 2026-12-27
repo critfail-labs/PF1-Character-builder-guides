@@ -1,86 +1,38 @@
-"""Build the single-file page: template.html + data.json + homebrew.json + src/*.js (in file-name order).
+"""Build the single-file page: template.html + data.json + homebrew.json + gambit-characters.json + src/*.js (in file-name order).
 
-Usage: python3 assemble.py "<output.html>" [--plain]
+Usage: python3 assemble.py "<output.html>" [--plain]     (needs node, for esbuild)
 
-How the data is packed (default), to keep the file small and the page fast to open (helpers in pack_lib.py):
-  - Each guide's details (its "src" string, see build_data.py) are DEFLATE-compressed, several guides to a block of about
-    CHUNK bytes, each block in its own <script id="pack-N">. The page unpacks a block only when one of its guides is
-    used (fullGuide in 00-core.js).
-  - The same for big text fields (archetype text and class text by class, trait text by category, ...): see LAZY below.
-    Small groups share a block, because bigger blocks compress better.
-  - Everything else (rules data and the guide index), the built-in homebrew packs and the app code are gzip-compressed
-    into <script id="data">, <script id="homebrew"> and <script id="app">, unpacked once at start-up by the boot script
-    at the end of template.html.
-  - Compressed bytes are stored as "b7" text, 7 bits per character (pack_lib.py; decoder unpackText in template.html).
-  - Build guides (build-guides.json) are packed apart, after the homebrew packs, so splice.py can replace them too
-    (build_guides in pack_lib.py).
-  --plain stores data.json, homebrew and the app as they are (no compression, guides inline): bigger and slower, but
-  readable for debugging.
+How the page is packed, to keep the file small and quick to open:
+  - What the start needs (rules data and the guide index, the built-in homebrew packs, the app code) is gzip-compressed into
+    <script id="data">, <script id="homebrew"> and <script id="app">, unpacked by the boot script at the end of template.html.
+  - Everything else is packed in blocks that are unpacked when something in them is first used, with LZMA: the details of each
+    guide, the long texts (page_data.py), the build guides, and the app's own large tables (DATA_MODULES in pack_lib.py).
+  - The app code is shortened with esbuild: no comments or spare spaces. The source here stays as it is.
+  - Compressed bytes are stored as "t125" text, 7 bits per character (pack_lib.py; decoder unpackText in template.html).
+  --plain stores data.json, homebrew and the app as they are: bigger and slower, but readable for debugging.
 """
-import sys, os, json
+import json, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here)
-import pack_lib as P
-CHUNK = 256 * 1024  # raw bytes of text per packed block (a block unpacks in a few ms)
-t = open(os.path.join(here, 'template.html'), encoding='utf-8').read()
-d = open(os.path.join(here, 'data.json'), encoding='utf-8').read()
-hb = P.homebrew(here)
-a, nparts = P.app_code(here)
-plain = '--plain' in sys.argv
-import re, unnamed  # no god of the setting may be named in the page; merged work that still does goes through tools/unname_source.py
-_named = [f"{what}: {', '.join(n)}" for what, n in [("template.html", unnamed.left(t)), ("src", unnamed.left(re.sub(r"(?m)^\s*(//|/?\*).*$", "", a))), ("homebrew.json", unnamed.left(hb)),
-          ("data.json", unnamed.left(re.sub(r'"(?:u|guide)":(?:"[^"]*"|\[[^\]]*\])', "", d)))] if n]
-if _named: sys.exit("Names of gods are left (run tools/unname_source.py, then build_data.py):\n" + "\n".join(_named))
-guides = ''
+import pack_lib as P, page_data
 
-def chunked(items, add):
-    """items: (key, raw bytes) in order. Starts a new block whenever the current one reaches CHUNK bytes; add(n, key,
-    position in block) is called for each item. Returns the blocks as lists of raw bytes."""
-    out, cur, size = [], [], 0
-    for key, raw in items:
-        if cur and size >= CHUNK: out.append(cur); cur, size = [], 0
-        add(len(out), key, len(cur)); cur.append(raw); size += len(raw)
-    if cur: out.append(cur)
-    return out
+def build(D, src, out, plain=False):
+    """Writes the page. D: the rules data (data.json); src: the folder with the source."""
+    import unnamed  # no god of the setting may be named in the page; merged work that still does goes through tools/unname_source.py
+    read = lambda f: open(os.path.join(src, f), encoding='utf-8').read()
+    t, hb = read('template.html'), P.homebrew(src); code, _, _ = P.app_code(src, plain=True)
+    named = [f"{what}: {', '.join(n)}" for what, n in [('template.html', unnamed.left(t)), ('src', unnamed.left(re.sub(r'(?m)^\s*(//|/?\*).*$', '', code))), ('homebrew.json', unnamed.left(hb)),
+             ('data.json', unnamed.left(re.sub(r'"(?:u|guide)":(?:"[^"]*"|\[[^\]]*\])', '', P.compact(D).decode('utf-8'))))] if n]
+    if named: sys.exit('Names of gods are left (run tools/unname_source.py, then build_data.py):\n' + '\n'.join(named))
+    if plain:
+        code, tables, n = P.app_code(src, plain=True); blocks = []; D = page_data.settle(D)
+        v = {'DATA_TYPE': 'application/json', 'DATA': P.compact(D).decode('utf-8').replace('</', '<\\/').replace('\ufffd', '\\ufffd'), 'HOMEBREW_TYPE': 'application/json', 'HOMEBREW': hb.replace('</', '<\\/'),
+             'APP_TYPE': 'text/plain', 'APP': '\n' + code.replace('</script', '<\\/script') + '\n'}
+    else:
+        code, tables, n = P.app_code(src); D, blocks = page_data.pack(D)
+        v = {'DATA_TYPE': P.GZ_TYPE, 'DATA': P.gz(P.compact(D).decode('utf-8')), 'HOMEBREW_TYPE': P.GZ_TYPE, 'HOMEBREW': P.gz(json.dumps(json.loads(hb), ensure_ascii=False, separators=(',', ':'))), 'APP_TYPE': P.GZ_TYPE, 'APP': P.gz(code)}
+    page = P.fill(t, {**v, 'BLOCKS': '\n'.join([*blocks, tables, P.build_guides(src)])})
+    open(out, 'w', encoding='utf-8', newline='\n').write(page)
+    print(len(page.encode('utf-8')), 'bytes;', n, 'source files;', page.count(P.PACK_TYPE), 'packed blocks')
 
-if plain:
-    d, dtype = d.replace('</', '<\\/').replace('\ufffd', '\\ufffd'), 'application/json'
-    hb, hbtype = hb.replace('</', '<\\/'), 'application/json'
-    a, atype = '\n' + a.replace('</script', '<\\/script') + '\n', 'text/plain'
-else:
-    D = json.loads(d); blocks = []
-    def emit(raw_parts):
-        raw = b'[' + b','.join(raw_parts) + b']'; n = len(blocks)
-        blocks.append(P.script(f'pack-{n}', P.PACK_TYPE, P.b7(P.deflate_raw(raw)))); return n, len(raw)
-    # guides: a block is a JSON array of guide details (the parsed "src"); the guide keeps its block (z), its place in it
-    # (zi) and the block's unpacked size (zlen)
-    gl = [g for g in D.get('guide_list', []) if g.get('src') is not None]; where = {}
-    parts = chunked(((i, json.dumps(json.loads(g.pop('src')), ensure_ascii=False, separators=(',', ':')).encode('utf-8')) for i, g in enumerate(gl)),
-                    lambda b, i, k: where.__setitem__(i, (b, k)))
-    made = [emit(p) for p in parts]
-    for i, g in enumerate(gl): b, k = where[i]; g['z'], g['zi'], g['zlen'] = made[b][0], k, made[b][1]
-    # Big text fields, packed by group: each record keeps its index in its block; the page installs a getter that
-    # unpacks the block the first time the field is read (installLazy in 00-core.js). Groups that share a block number
-    # their texts on from each other.
-    LAZY = [('archetypes', 'text', 'cls'), ('classes', 'text', 'n'), ('class_opts', 'text', 'grp'), ('items', 'text', 'g'), ('equipment', 'text', 'g'), ('feats', 'text', 'tg'), ('racial_traits', 'text', 'race'), ('traits', 'text', 'cat'), ('deities', 'text', 'align'), ('mythic_abilities', 'text', 'path'), ('mythic_feats', 'text', 'kind'), ('mythic_spells', 'text', 'kind')]
-    D['lazy'] = []
-    for path, field, by in LAZY:
-        recs = list(D[path].values()) if isinstance(D[path], dict) else D[path]
-        groups = {}
-        for r in recs:
-            if isinstance(r.get(field), str): groups.setdefault(r[by], []).append(r)
-        items = [(key, [json.dumps(r[field], ensure_ascii=False).encode('utf-8') for r in rs]) for key, rs in groups.items()]
-        place = {}; parts = chunked(((key, b','.join(x)) for key, x in items), lambda b, key, k: place.__setitem__(key, b))
-        spec = {'path': path, 'field': field, 'by': by, 'blocks': {}}
-        made = [emit(p) for p in parts]; count = {}
-        for key, rs in groups.items():
-            b = place[key]; start = count.get(b, 0); count[b] = start + len(rs)
-            for j, r in enumerate(rs): r[field] = start + j
-            spec['blocks'][key] = list(made[b])
-        D['lazy'].append(spec)
-    guides = '\n'.join(blocks)
-    d, dtype = P.gz_b7(json.dumps(D, ensure_ascii=False, separators=(',', ':'))), P.GZ_TYPE
-    hb, hbtype = P.gz_b7(hb), P.GZ_TYPE
-    a, atype = P.gz_b7(a), P.GZ_TYPE
-out = P.fill(t, {'DATA_TYPE': dtype, 'DATA': d, 'GUIDES': guides, 'HOMEBREW_TYPE': hbtype, 'HOMEBREW': hb, 'BUILDGUIDES': P.build_guides(here), 'APP_TYPE': atype, 'APP': a})
-open(next(x for x in sys.argv[1:] if not x.startswith('--')), 'w', encoding='utf-8', newline='\n').write(out)
-print(len(out.encode('utf-8')), 'bytes;', nparts, 'source files;', guides.count('<script'), 'packed blocks')
+if __name__ == '__main__':
+    build(json.load(open(os.path.join(here, 'data.json'), encoding='utf-8')), here, next(x for x in sys.argv[1:] if not x.startswith('--')), '--plain' in sys.argv)

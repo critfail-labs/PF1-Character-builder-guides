@@ -14,6 +14,11 @@
 const R2S = { games: [], pick: null, keep: true, q: '' };
 const R20_HOST = window.MF1_EMBED ? window.parent : window; // inside Roll20 (89-roll20-link.js) the game page around it answers
 const r20HelperHere = () => !!document.documentElement.dataset.pf1Roll20Helper;
+/** Runs `f` once the helper is on the page. Chrome may put it there after the builder has started, so asking once at the start isn't enough. */
+function whenR20Helper(f) {
+  if (r20HelperHere()) return f();
+  const seen = new MutationObserver(() => { if (r20HelperHere()) { seen.disconnect(); f(); } }); seen.observe(document.documentElement, { attributes: true, attributeFilter: ['data-pf1-roll20-helper'] });
+}
 
 /** One request to the helper. Resolves with its data, rejects with an Error (err.code 'no-tab' / 'reload' when known). */
 function r20Ask(cmd, data, tab, ms = 120000) {

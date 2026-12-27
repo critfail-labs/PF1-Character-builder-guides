@@ -107,7 +107,9 @@ function heldPowers(rec, M, n) {
   return rec.parent && domainRec(rec.n) === rec ? domainPowers(rec, M, n) : powersIn(text, M).filter(p => p.lvl <= n); // a subdomain has its parent's other power (34-granted-powers.js)
 }
 
-function resourcesOf(R) {
+/* Asked several times per drawing, for the same R: kept for the frame (00-core.js). Each caller gets rows of its own. */
+function resourcesOf(R) { return framed(R, () => resourcesNow(R)).map(r => Object.assign({}, r)); }
+function resourcesNow(R) {
   const rows = [], L = C.level, seen = new Set(), taken = new Set();
   const xOf = (cls, n) => ({ n, L, cls, M: modsFor(cls, R.mod) });
   const push = r => { if (!r || !(r.v > 0) || seen.has(r.key)) return; seen.add(r.key); rows.push(r); };

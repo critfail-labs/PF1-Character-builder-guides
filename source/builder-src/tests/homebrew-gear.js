@@ -13,7 +13,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
     const set = (sel, v) => { const el = document.querySelector(sel); if (el.type === 'checkbox') el.checked = v; else el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
     localStorage.removeItem(HB_LS); PREFS.hbAs = ''; hbRefresh();
     C = blankFor('Fighter'); C.name = 'Aristo'; C.level = 8; C.gambit = false; ensureLevels(); go('gear');
-    const listed = () => [...document.querySelectorAll('#itemList option')].some(o => o.value === N);
+    const listed = () => (fillList('itemList'), [...document.querySelectorAll('#itemList option')]).some(o => o.value === N);
     ok('Gambit off: not in the item list', !findItem(N) && !listed());
     C.gambit = true; go('gear'); ok('Gambit on: in the item list and the search', !!findItem(N) && listed() && srSearch('pocket infuser').some(r => r.n === N));
     const left = R.wealth.left, paid = R.wealth.paid;
@@ -26,7 +26,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
     ok('worn, and not in the way of a magic belt', gearKind(C.gear[i]) === 'worn' && wornSlot(C.gear[i]) !== wornSlot(C.gear[C.gear.length - 1]));
     ok('HOMEBREW label, no link to the rules site', /HOMEBREW/.test(document.querySelector(`[data-p="gear.${i}.item"]`).parentNode.innerHTML) && !document.querySelector(`[data-p="gear.${i}.item"] + a[href="#"]`));
     ok('no potion yet: says so', /none yet/.test(uses()[0].note));
-    const box = `[data-p="gear.${i}.holds"]`; ok('potion list: spells up to 3rd level', [...document.querySelectorAll('#potionList option')].some(o => o.value === 'Haste') && ![...document.querySelectorAll('#potionList option')].some(o => o.value === 'Wish'));
+    const box = `[data-p="gear.${i}.holds"]`; fillList('potionList'); ok('potion list: spells up to 3rd level', [...document.querySelectorAll('#potionList option')].some(o => o.value === 'Haste') && ![...document.querySelectorAll('#potionList option')].some(o => o.value === 'Wish'));
     set(box, 'Cure Light Wounds'); ok('instantaneous potion: half effect', C.gear[i].holds === 'Cure Light Wounds' && /half effect/.test(uses()[0].note) && /half effect/.test(view().textContent), uses()[0].note);
     set(box, 'Haste'); ok('potion with a duration: 1 round', /holds Haste: 1 round/.test(uses()[0].note), uses()[0].note);
     ok('sheet: gear row, boxes and potion', new RegExp(N).test(sheetHtml(R)) && /holds Haste/.test(sheetHtml(R)) && (sheetHtml(R).match(new RegExp(`data-box="it:${N.toLowerCase()}"`, 'g')) || []).length === 3);

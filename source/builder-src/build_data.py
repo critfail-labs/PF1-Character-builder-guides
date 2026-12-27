@@ -311,7 +311,7 @@ for i, s in enumerate(sp):
     spells.append(e)
 D["spells"] = spells; BONUS_SPELLS = BonusSpells([s["n"] for s in spells])  # mystery, patron, spirit... spells in rules text
 
-# ---------- feats: every feat keeps its rules text. "tg" is the group assemble.py packs it in: 0 for feats most characters
+# ---------- feats: every feat keeps its rules text. "tg" is the group page_data.py packs it in: 0 for feats most characters
 # look at (rated or named in a build path), otherwise the first letter of the name ----------
 ft = L("data/feats.json"); ftext = L("text/feats.json"); fcite = L("cite/feats.json")
 rf = rated({"feat", "companion-feat", "companion_feat", "cfeat"}, 3) | {"Lingering Performance", "Spell Focus", "Greater Spell Focus", "Improved Initiative", "Toughness", "Craft Wondrous Item", "Discordant Voice", "Natural Spell", "Augment Summoning", "Superior Summoning"}
@@ -368,7 +368,7 @@ for e in D["eitr"]["feats"]:  # the plain bonuses of its versions, as for the fe
     if fx: e["fx"] = fx
     if up: e["up"] = up
 # ---------- traits (Traits tab, src/73-traits.js) ----------
-# Every trait keeps its whole rule text (assemble.py packs it per category, unpacked on first read), its requirement
+# Every trait keeps its whole rule text (page_data.py packs it per category, unpacked on first read), its requirement
 # line, and what its text plainly does to skills: cs (class skills), pick / pickCs / pickBonus (choose one skill: it
 # becomes a class skill / gets a trait bonus) and swap (TRAIT_SWAPS: the skill uses another ability score).
 ABIL_WORD = {'Strength': 'Str', 'Dexterity': 'Dex', 'Constitution': 'Con', 'Intelligence': 'Int', 'Wisdom': 'Wis', 'Charisma': 'Cha'}
@@ -553,7 +553,7 @@ for r in doms:
     if r["n"] in GODS: unnamed.rename(r, f"{re.search(r'Associated Domain.s.: ([A-Z][a-z]+)', r['text']).group(1)} (possession variant)")
 D["domains"] = doms; D["companions"] = comps; D["options"] = opts
 # Choice lists for classes without a class module (ninja tricks, rage powers, hexes, psychic disciplines...): one flat
-# list, each record tagged with its group (grp). assemble.py packs their text per group, unpacked on first read.
+# list, each record tagged with its group (grp). page_data.py packs their text per group, unpacked on first read.
 # The page's CLASS_CHOICES (src/66-class-choices.js) says which class feature picks from which group.
 SKIP_GROUPS = set(OPT_GROUPS) | {"druid-domains", "cleric-domains", "companion-druid-companions", "paladin-oaths"}  # oaths are archetypes here
 GROUP_ALIAS = {"kineticist-talents-a-s": "kineticist-talents", "kineticist-talents-t-w": "kineticist-talents", "witch-unique-patrons": "witch-patrons"}
@@ -710,7 +710,7 @@ for r in core["races"]:
     races.append({**({"choice": r["choice"]} if "choice" in r else {}), "n": r["n"], "abil": r.get("abil"), "size": r.get("size"), "speed": r.get("speed"),
                   "traits": r.get("traits"), "alts": r.get("alts"), "fcb": [x for x in r.get("fcb", []) if x[0] in D["classes"]]})
 D["races"] = races
-# Racial traits of the standard races (standard and alternate), text packed per race (assemble.py)
+# Racial traits of the standard races (standard and alternate), text packed per race (page_data.py)
 # "fx": the trait's flat bonuses (flat_bonuses.py), which count for every character of the race.
 race_names = {r["n"] for r in races}
 TRAIT_FX = {("Nagaji", "Serpent\u2019s Sense"): "skill:Perception racial +2", ("Skinwalker", "Animal-Minded"): "skill:Handle Animal racial +2",
@@ -732,7 +732,7 @@ for t in D["racial_traits"]:
     if t["n"] == "Construct" or "do not have a Constitution score" in t["text"]: t["noCon"] = 1
 D["forms"] = wild_forms(L("data/creatures.json"), [c["t"] for c in L("text/creatures.json")])  # wild shape forms (src/37-wild-shape.js)
 equip = []
-eqtext = L("text/equipment.json")  # packed per group (assemble.py)
+eqtext = L("text/equipment.json")  # packed per group (page_data.py)
 for i, (g, r) in enumerate(grouped(L("data/equipment.json"))):
     e = {k: r[k] for k in ("n", "gp", "cost", "u", "tags", "dmg", "crit", "rng", "type", "spec", "cat", "prof", "ac", "maxdex", "acp", "asf", "wt") if k in r}
     e["g"] = "gear-siege-engines" if g == "weapons-siege" else g  # crewed engines aren't weapons a character wields
@@ -744,7 +744,7 @@ D["equipment"] = equip; ARMOR_NAMES = armor_names(equip)
 items = []
 itext = L("text/magic-items.json")
 # An item sold in grades ("4,000 gp ( +2), 16,000 gp ( +4)...") becomes one entry per grade ("Belt of Mighty
-# Constitution +4", 16,000 gp), so picking one fills its price and its effect. Text is packed per group (assemble.py).
+# Constitution +4", 16,000 gp), so picking one fills its price and its effect. Text is packed per group (page_data.py).
 GRADE = re.compile(r"([\d,]+(?:\.\d+)?) gp \(\s*\+(\d+)\s*\)")
 for i, (g, r) in enumerate(grouped(L("data/magic-items.json"))):
     kind = "artifact" if g.startswith("artifacts") else "cursed" if g.startswith("cursed") else None
@@ -808,7 +808,7 @@ _ms = L("data/mythic-spells.json"); _mst = L("text/mythic-spells.json")
 for r in _ma:  # "<god> (Hurling Vengeance)" -> "CN god, greatsword (Hurling Vengeance)"
     god, _, rest = r["n"].partition(" (")
     if god in GODS: unnamed.rename(r, f"{GODS[god]} ({rest}")
-D["mythic_paths"] = _mp; D["mythic_abilities"] = _ma  # top-level so assemble.py can pack their text (LAZY)
+D["mythic_paths"] = _mp; D["mythic_abilities"] = _ma  # top-level so page_data.py can pack their text (LAZY)
 D["mythic_feats"] = [dict({k: f[k] for k in ("n", "kind", "pre", "src") if k in f}, text=_mft[i]["t"]) for i, f in enumerate(_mf)]
 D["mythic_spells"] = [dict({k: f[k] for k in ("n", "kind", "src") if k in f}, text=_mst[i]["t"]) for i, f in enumerate(_ms)]
 print(len(_mp), "mythic paths;", len(_ma), "path abilities;", len(_mf), "mythic feats;", len(_ms), "mythic spells")

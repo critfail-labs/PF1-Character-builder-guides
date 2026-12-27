@@ -277,9 +277,8 @@ const OPTION_KEYS = Object.fromEntries(Object.entries(OPTION_RULES).map(([grp, r
 const ruleKey = n => coptKey(n.replace(/\s*\(Unchained\)/, '').replace(/’/g, "'"));
 const withOptionRule = (grp, rec) => { const r = OPTION_KEYS[grp].get(ruleKey(rec.n)); if (!r) return; const cs = r.cs && rec.cs ? { ...rec.cs, add: [...new Set([...(rec.cs.add || []), ...r.cs.add])] } : r.cs || rec.cs; Object.assign(rec, r, cs && { cs }); };
 for (const grp of Object.keys(OPTION_RULES)) for (const rec of COPT.get(grp) || []) withOptionRule(grp, rec);
-/** Options whose text only names their kind: masterful tricks come with mesmerist level 12, major amplifications with psychic level 11. */
+/** Its text only names its kind; the level that comes with it is in the data (settle in page_data.py). */
 const IS_MAJOR = /\bThis is a major amplification\b/;
-for (const [grp, kind, min] of [['mesmerist-tricks', /\bThis is a masterful trick\b/, 12], ['psychic-phrenic-amplifications', IS_MAJOR, 11]]) for (const rec of COPT.get(grp) || []) if (!rec.min && kind.test(rec.text || '')) rec.min = min;
 TEXT_OPTION_RULES.push((heading, rec) => { const grp = { Revelations: 'revelations', Hexes: 'spirit-hexes' }[heading]; if (grp) withOptionRule(grp, rec); });
 
 /** Every pick a character holds, with its record: [{ cls, n (class level), k (level of the pick), key, id, r }]. */

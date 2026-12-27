@@ -125,4 +125,4 @@ function tableCalc(R) {
   try { const T = Object.assign(calc(), { atTable: true, sizeName: grownSize() }); if (R) TABLE_KEPT = { R, key, T }; return T; } finally { TABLE = null; }
 }
 /** Runs f with the numbers at the table in R, for the sheet and everything read off it; afterwards R is the character's own again. */
-function atTable(f) { const own = R; R = tableCalc(own); try { return f(R); } finally { R = own; } }
+function atTable(f) { const own = R; R = tableCalc(own); try { return inFrame(() => f(R)); } finally { R = own; } }

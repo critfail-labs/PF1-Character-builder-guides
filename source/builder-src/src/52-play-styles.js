@@ -15,7 +15,7 @@
    "Build it" runs Quick build with that plan at the chosen level, so every option it has applies here too. */
 /** The levels a listed build's ranks (here and in CLASS_BUILDS) stand for. */
 const RANK_LEVELS = [5, 8, 12, 16, 20];
-const PSTYLE = { open: '', lists: {}, q: '' };
+const PSTYLE = { open: '', lists: {}, q: '', counted: false };
 
 /** Where a listed build comes from: { n, cls, pitch, page, g, bp, ready }, or null when this copy doesn't have it (a renamed path). */
 function styleSource(from, name) {
@@ -63,7 +63,12 @@ function playStyleCard() {
   return `<div class="card" id="playStyles"><h2>Play style <span class="small mut">Pick what you want to do, not which class</span></h2>
    <div class="row"><input type="search" id="styleq" value="${esc(PSTYLE.q)}" placeholder="Search play styles and builds…" aria-label="Search play styles and builds" style="width:260px" autocomplete="off">
    ${cls ? `<span class="small">Builds with <b>${name}</b></span> <button class="btn" data-act="styleAll" title="Your character stays as it is">Show every class</button>` : `<span class="small">Builds of every class</span> <button class="btn" data-act="styleAll">Only ${esc(lc(C.cls))}</button>`}</div>
-   <div id="styleBody">${styleBody()}</div></div>`;
+   <div id="styleBody">${PSTYLE.counted ? styleBody() : countStyles()}</div></div>`;
+}
+/** The first time, going through all the builds is the slowest part of opening the page: everything else is shown before that. */
+function countStyles() {
+  afterPaint(() => { PSTYLE.counted = true; for (const [id, make] of [['styleBody', styleBody], ['tplTable', tplTable]]) { const el = document.getElementById(id); if (el) { el.innerHTML = make(); stackTables(el.parentElement); } } });
+  return '<p class="small mut" style="min-height:11em">Looking up the tested builds…</p>';
 }
 /** The part of the card under the search box. Styles without a build that fits are left out; a search that only finds legacy builds shows their styles. */
 function styleBody() {

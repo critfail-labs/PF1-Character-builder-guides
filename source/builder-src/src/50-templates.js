@@ -338,7 +338,7 @@ function fillWeaponChoice(c, text) {
   for (const [k, n] of Object.entries(c.feats)) if (WEAPON_CHOICE.test(n)) c.feats[k] = `${n} (${w})`;
   for (const b of c.bonusFeats) if (WEAPON_CHOICE.test(b.n)) b.n = `${b.n} (${w})`;
 }
-function withChar(c, f) { const keep = C; C = c; try { ensureLevels(c); return f(); } finally { C = keep; } }
+function withChar(c, f) { const keep = C, was = FRAME; C = c; FRAME = null; try { ensureLevels(c); return f(); } finally { C = keep; FRAME = was; } }
 function raceFeaturesOf(c) { return withChar(c, raceFeatures); }
 function loadTemplate(cls, gi, i) {
   const g = fullGuide((D.guides[cls] || [])[gi]); const b = g && g.builds && g.builds[i];

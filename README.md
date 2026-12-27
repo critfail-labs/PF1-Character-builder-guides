@@ -6,7 +6,7 @@ An offline character builder and a set of class, prestige, mythic and general gu
 
 ## Download
 
-**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/raw/main/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest version). Now: **v0.51**, December 2026.
+**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/raw/main/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest version). Now: **v0.52**, December 2026.
 
 1. Unzip it. You get one folder, `MathFinder Character Builder`.
 2. Open `MathFinder Character Builder.html` in Chrome or Edge (Firefox and Safari work too, without the folder features). It works offline.
@@ -15,6 +15,10 @@ An offline character builder and a set of class, prestige, mythic and general gu
 **Updating:** download the same link again, unzip, drag the new folder over your old one and choose Replace. Your saved characters live in your own characters folder, so they stay. If you use the Roll20 Helper, click the round reload arrow on its card in `chrome://extensions` afterwards.
 
 A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.1.pdf`, is in the folder (and at the top of this page).
+
+## New in v0.52
+
+- **Faster.** The builder opens in about two thirds of the time and answers clicks sooner, also inside Roll20. The file is 2 MB smaller. Rules and characters are the same as in v0.51.
 
 ## New in v0.51
 
@@ -38,7 +42,7 @@ A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.1.p
 - **Archetypes** give up and keep the right class features in more cases, and two archetypes that can't go together are always reported.
 - **Warnings** for an alignment your class doesn't allow, and for a class taken together with its alternate version.
 - **Feats that share a name** can each be picked, and at least 1 hit point per level always counts.
-- **Roll20 Helper** (now 0.6.8). Reading a sheet back no longer counts some ability score increases twice. Replace your old Roll20 Helper folder.
+- **Roll20 Helper** (now 0.6.9). Reading a sheet back no longer counts some ability score increases twice. Replace your old Roll20 Helper folder.
 
 ## New in v0.48.1, since v0.21
 
@@ -74,7 +78,6 @@ Setting names (deities, places, peoples, organizations and characters) are Produ
 - The Elephant in the Room (Mathew and Michael Iantorno) feat-tax house rules are optional, off by default and labelled THIRD-PARTY.
 - The Legendary Samurai (Legendary Samurai © 2018, Legendary Games) and the Street Magician (Rogue Glory, © 2013, Drop Dead Studios) are used under the Open Game License, off by default and labelled THIRD-PARTY. Their notices are in Section 15 of `OGL.txt`.
 - Community ratings in some guides are short opinions credited to their fan-guide authors.
-- tiny-inflate 1.0.3 (MIT) unpacks the builder's packed data.
 
 ## Source
 

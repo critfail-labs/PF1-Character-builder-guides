@@ -1,25 +1,28 @@
 /* The builder's version: shown in saves, frustration notes and the header (template.html says it too). */
-const BUILDER_VERSION = 'v0.51';
+const BUILDER_VERSION = 'v0.52';
 const D = window.__DATA || JSON.parse(document.getElementById('data').textContent); delete window.__DATA;
-/* Packed blocks (assemble.py): raw DEFLATE stored as b7 text (unpackText, template.html) in <script id="pack-N">, each a
-   JSON array. Unpacked once, synchronously, when first needed (a few ms each), then removed from the page and kept here. */
+/* Packed blocks (pack_lib.py): LZMA stored as text (unpackText, template.html) in <script id="pack-N">. Unpacked once, at
+   once, when first needed (a few ms each), then removed from the page and kept here. */
 const PACKS = {};
 function unpackBlock(n, size) {
   if (PACKS[n]) return PACKS[n];
-  const el = document.getElementById('pack-' + n); const bytes = unpackText(el.textContent); el.remove();
-  return PACKS[n] = JSON.parse(new TextDecoder().decode(inflateRaw(bytes, new Uint8Array(size))));
+  const el = document.getElementById('pack-' + n), bytes = unpackText(el.textContent); el.remove();
+  return PACKS[n] = JSON.parse(new TextDecoder().decode(unlzma(bytes, size)));
 }
-/* Big text fields packed by class or group (D.lazy, from assemble.py; small groups share a block): the record holds its index in the block; a getter
-   unpacks the block on first read and puts the real text in place, so code just reads rec.text as usual. */
+/** Large tables of the app itself (DATA_MODULES in pack_lib.py), { name: size }: each is unpacked the first time the code names it. */
+function packedConsts(sizes) {
+  for (const [name, size] of Object.entries(sizes)) Object.defineProperty(globalThis, name, { configurable: true, get() {
+    const value = unpackBlock(name, size); Object.defineProperty(globalThis, name, { value, configurable: true }); return value; } });
+}
+/* Big text fields are packed, 100 to 250 KB to a block (D.lazy, from page_data.py). The record holds a number, 10000 * which of the
+   field's blocks + the place in it; a getter unpacks the block on first read and puts the real text in place, so code just reads
+   rec.text as usual. */
 (function installLazy() {
-  for (const L of D.lazy || []) {
-    const recs = Array.isArray(D[L.path]) ? D[L.path] : Object.values(D[L.path]);
-    for (const r of recs) {
-      const i = r[L.field]; if (typeof i !== 'number') continue; const [blk, size] = L.blocks[r[L.by]];
-      Object.defineProperty(r, L.field, { configurable: true, enumerable: true, get() {
-        const v = unpackBlock(blk, size)[i];
-        Object.defineProperty(r, L.field, { value: v, writable: true, enumerable: true, configurable: true }); return v;
-      }, set(v) { Object.defineProperty(r, L.field, { value: v, writable: true, enumerable: true, configurable: true }); } });
+  for (const { path, field, blocks } of D.lazy || []) {
+    const list = path.split('.').reduce((o, k) => o[k], D), own = (r, value) => { Object.defineProperty(r, field, { value, writable: true, enumerable: true, configurable: true }); return value; };
+    for (const r of Array.isArray(list) ? list : Object.values(list)) {
+      const at = r[field]; if (typeof at !== 'number') continue; const [block, size] = blocks[Math.floor(at / 10000)];
+      Object.defineProperty(r, field, { configurable: true, enumerable: true, get: () => own(r, unpackBlock(block, size)[at % 10000]), set: v => own(r, v) });
     }
   }
 })();
@@ -61,6 +64,20 @@ function bookWithBonus(K) {
   for (const [s, l] of Object.entries(K.archKnown || {})) for (const n of l) if (!(out[s] || []).some(x => base(x || '') === base(n))) out[s] = [...(out[s] || []), n]; // from archetypes
   return out;
 }
+/* ---------- one answer per question ----------
+   Working out a character, or drawing it, asks the same things thousands of times: which classes, how many levels in each, which feat
+   slots, which uses a day. inFrame(f) runs f with a notebook: framed(key, make) works an answer out once and gives it again until f is done. Outside a
+   frame nothing is kept, so code that changes the character always gets a fresh answer. Two rules: nothing inside a frame may
+   change what a kept answer depends on, and nobody may change the answer itself (copy a list before sorting it). tests/frames.js
+   sets MF1_FRAME_CHECK to have every kept answer compared with a fresh one. */
+let FRAME = null;
+function inFrame(f) { const was = FRAME; FRAME = new Map(); try { return f(); } finally { FRAME = was; } }
+function framed(key, make) {
+  if (!FRAME) return make(); const F = FRAME; let v = F.get(key);
+  if (v === undefined) { v = make(); F.set(key, v); }
+  else if (window.MF1_FRAME_CHECK) { FRAME = null; try { window.MF1_FRAME_CHECK(key, v, make()); } finally { FRAME = F; } }
+  return v;
+}
 const spellBookKey = () => SB && SB.spont ? SK.spells : SK.prepared;
 const STORE = 'pf1-builder-v2', OLD_STORE = 'pf1-builder-bard-v1';
 const CLASSES = Object.keys(D.classes).filter(c => D.classes[c].pick).sort(); // main classes (others: multiclass or prestige levels)
@@ -69,6 +86,8 @@ const CLASSES = Object.keys(D.classes).filter(c => D.classes[c].pick).sort(); //
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sgn = n => (n >= 0 ? '+' : '') + n;
 const mod = s => Math.floor((s - 10) / 2);
+/** Runs f once the browser has shown what is on the page now. A page in the background doesn't draw, so it doesn't wait there. */
+const afterPaint = f => { let done = false; const go = () => { if (!done) { done = true; f(); } }; requestAnimationFrame(() => setTimeout(go)); setTimeout(go, 1500); };
 const lc = s => String(s || '').toLowerCase().trim();
 const cap = s => s[0].toUpperCase() + s.slice(1);
 /** Hands the browser a file to download (the user's Downloads folder). */
@@ -111,14 +130,7 @@ const byName = arr => { const m = new Map(); arr.forEach(x => { const k = lc(x.n
    the rules use, "Summon Monster I"; the written one still finds them (guides, characters saved before v0.45). */
 const SPELL_WRITTEN = []; // [name in the files, spell]
 for (const s of D.spells) { const m = /^(Summon .+) \d \((\1 [IVX]+)\)$/.exec(s.n); if (m) { SPELL_WRITTEN.push([s.n, s]); s.n = m[2]; } }
-/* A few feats of different books share a name. The first keeps it, so guides and saves still find it; each of the others gets its
-   book after it, or the race it asks for when they share the book too: "Inner Light (Ultimate Wilderness)". FIRST_BOOK: which one the
-   plain name means, where that isn't the first in the reference files. */
-const FIRST_BOOK = { 'strangler': /^Ultimate Combat|^UCom/, 'spell bluff': /^Ultimate Magic|^UM/ };
-{ const by = new Map(); for (const f of D.feats) { const k = lc(f.n); if (by.has(k)) by.get(k).push(f); else by.set(k, [f]); }
-  const book = f => (/^\s*(?:\[[^\]]*\]\s*)?.{0,220}?Source (.+?) pg\./s.exec(f.text || '') || [])[1] || books(f.src);
-  for (const [k, l] of by) { if (l.length < 2) continue; const main = l.find(f => FIRST_BOOK[k] && FIRST_BOOK[k].test(book(f))) || l[0];
-    for (const f of l) if (f !== main) f.n += ` (${f.src === main.src && String(f.src) === String(main.src) ? String(f.pre || '').replace(/[.\s]+$/, '') : book(f)})`; } }
+// feats of different books that share a name have the book after it: "Inner Light (Ultimate Wilderness)" (feat_names in page_data.py)
 const FEAT = byName(D.feats), SPELL = byName(D.spells), TRAIT = byName(D.traits);
 for (const [n, s] of SPELL_WRITTEN) SPELL.set(lc(n), s);
 /** What a spell on a character or in a guide is: { sp, base, tag }. "Fireball (quickened)" is Fireball with the tag

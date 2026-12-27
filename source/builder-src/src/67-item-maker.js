@@ -211,7 +211,7 @@ function mkQualityRows(shown) {
     const p = qualityPrice(it); const b = p.bonus ? `+${p.bonus} bonus` : 'Flat price';
     if (b !== band) { band = b; h += `<div class="mkband">${b === 'Flat price' ? 'Flat price (doesn\'t count toward the +10 limit)' : b + ' (counts toward the +10 limit)'}</div>`; }
     const fit = WEAPON_FIT[it.n];
-    h += `<div class="mkqr"><button class="btn" data-act="mkAbil" data-n="${esc(it.n)}">Add</button> ${abilityLink(it.n, MK.mode)} <span class="small mut">${p.gp ? gp(p.gp) + ' · ' : ''}${fit ? 'only ' + esc(fit[0]) + ' · ' : ''}${esc(briefText(qualityText(it), 90))}</span></div>`;
+    h += `<div class="mkqr"><button class="btn" data-act="mkAbil" data-n="${esc(it.n)}">Add</button> ${abilityLink(it.n, MK.mode)} <span class="small mut">${p.gp ? gp(p.gp) + ' · ' : ''}${fit ? 'only ' + esc(fit[0]) + ' · ' : ''}${lateBrief(it, 90, () => qualityText(it))}</span></div>`;
   }
   return h + (hidden ? `<div class="small mut">${hidden} abilities don't fit a ${esc(lc(e.n))} and are not listed (for example melee-only or ranged-only ones).</div>` : '');
 }

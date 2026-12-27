@@ -56,7 +56,6 @@ const FV_SKILL_DEF = { acr: ['dex', 0, 1], apr: ['int', 0, 0], art: ['int', 0, 0
   kge: ['int', 1, 0], khi: ['int', 1, 0], klo: ['int', 1, 0], kna: ['int', 1, 0], kno: ['int', 1, 0], kpl: ['int', 1, 0], kre: ['int', 1, 0], lin: ['int', 1, 0], lor: ['int', 1, 0],
   per: ['wis', 0, 0], prf: ['cha', 0, 0], pro: ['wis', 1, 0], rid: ['dex', 0, 1], sen: ['wis', 0, 0], slt: ['dex', 1, 1], spl: ['int', 1, 0], ste: ['dex', 0, 1], sur: ['wis', 0, 0],
   swm: ['str', 0, 1], umd: ['cha', 1, 0] };
-const FV_SUBSKILL = new Set(['art', 'crf', 'lor', 'prf', 'pro']);
 // builder bonus types -> Foundry's (pf1.config.bonusTypes); armor, shield and natural go to their own AC targets
 const FV_TYPES = { enhancement: 'enh', resistance: 'resist', deflection: 'deflection', dodge: 'dodge', morale: 'morale', luck: 'luck', sacred: 'sacred', insight: 'insight',
   profane: 'profane', trait: 'trait', racial: 'racial', size: 'size', competence: 'competence', circumstance: 'circumstance', alchemical: 'alchemical', inherent: 'inherent', haste: 'haste', untyped: 'untyped' };

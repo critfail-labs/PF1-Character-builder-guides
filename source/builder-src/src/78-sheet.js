@@ -7,7 +7,7 @@
    every render while open, so it always shows the current choices. Closed, it holds no HTML at all.
    Every number has a breakdown (data-bd, see 76-breakdowns.js): hover or Tab to it for the tip, click to pin it.
    Blue names open their rules text. A number that changed since the last render flashes with the change. */
-const SHEET = { open: false, prev: null, c: null };
+const SHEET = { open: false, prev: null, c: null, html: null, quiet: false };
 const ALIGNMENTS = ['', 'LG', 'NG', 'CG', 'LN', 'N', 'CN', 'LE', 'NE', 'CE'];
 const CR_XP = [0, 400, 600, 800, 1200, 1600, 2400, 3200, 4800, 6400, 9600, 12800, 19200, 25600, 38400, 51200, 76800, 102400, 153600, 204800, 307200];
 
@@ -19,10 +19,11 @@ const tipAttr = t => t ? ` data-tip="${esc(t)}" tabindex="0"` : '';
 const sLink = (kind, n, txt) => `<a class="sk" data-${kind}="${esc(n)}">${esc(txt || n)}</a>`;
 const pageFoot = (n, of) => `<div class="pf">${esc(C.name)} · MathFinder 1e character sheet · page ${n} of ${of} · hover values for breakdowns, click blue names for rules</div>`;
 
-function sheetHtml(R) {
+function sheetPages(R) {
   const pages = [sheetPage1(R), sheetPage2(R), sheetPage3(R), sheetPage4(R)]; if (storyHas()) pages.push(sheetPage5());
-  return pages.map((p, i) => `<section class="pg">${p}${pageFoot(i + 1, pages.length)}</section>`).join('');
+  return pages.map((p, i) => p + pageFoot(i + 1, pages.length));
 }
+const sheetHtml = R => sheetPages(R).map(p => `<section class="pg">${p}</section>`).join('');
 
 /* ----- page 1: identity, abilities, defense, saves, combat, attacks, special abilities ----- */
 function sheetPage1(R) {
@@ -232,25 +233,32 @@ function sheetChart() {
 }
 
 /* ----- open, close, draw ----- */
-function setSheet(on) {
+/** draw = false: the caller draws everything right after. */
+function setSheet(on, draw = true) {
   SHEET.open = !!on; document.body.classList.toggle('sheet-open', SHEET.open);
   const b = document.getElementById('bSheet'); if (b) { b.setAttribute('aria-pressed', String(SHEET.open)); b.innerHTML = SHEET.open ? 'Close sheet <span aria-hidden="true">✕</span>' : '<span aria-hidden="true">▤</span> Sheet'; }
-  paintEmbedViews(); tipHide(); if (R) atTable(drawSheet);
+  paintEmbedViews(); tipHide(); if (!R || !draw) return; if (VIEW_OWED && !on) inFrame(paint); else atTable(drawSheet);
 }
+/* Only the pages that read differently are written anew: the sheet stays open beside the builder, and laying it all out again takes
+   longer than working out the character. SHEET.html: each page as last written; '' = write it again, because something was clicked or
+   typed on it, or because it shows changes. A closed sheet stays there hidden, so it opens at once; quiet: it was closed, so what
+   changed since isn't flashed. */
+for (const ev of ['input', 'change', 'click', 'keydown']) document.getElementById('sheet').addEventListener(ev, e => { const p = e.target.closest('.pg'); if (p && SHEET.html) SHEET.html[[...p.parentElement.querySelectorAll('.pg')].indexOf(p)] = ''; }, true);
 function drawSheet(R) {
   const el = document.getElementById('sheet'); if (!el) return;
-  if (!SHEET.open) { el.hidden = true; el.innerHTML = ''; SHEET.prev = null; return; }
-  const top = el.scrollTop; el.hidden = false;
-  el.innerHTML = `<div class="sbar"><b>Character sheet</b><span class="small">${EMBEDDED ? 'Click a red number to roll it in Roll20\'s chat · 💬 posts a text there · hover shows where a number comes from' : 'Hover or Tab to any number for its breakdown · click blue names for rules · S opens and closes'}</span><button class="btn noprint" data-act="printSheet">Print</button></div>${sheetHtml(R)}`;
-  el.scrollTop = top; paintTokens(el); // token canvases (74-story.js)
-  if (EMBEDDED) sheetChat(el); // inside Roll20 the sheet rolls and posts (89-sheet-chat.js)
+  if (!SHEET.open) { if (el.contains(document.activeElement)) document.activeElement.blur(); el.hidden = SHEET.quiet = true; return; }
+  const html = sheetPages(R), was = SHEET.html; el.hidden = false;
+  if (!was || was.length !== html.length) el.innerHTML = `<div class="sbar"><b>Character sheet</b><span class="small">${EMBEDDED ? 'Click a red number to roll it in Roll20\'s chat · 💬 posts a text there · hover shows where a number comes from' : 'Hover or Tab to any number for its breakdown · click blue names for rules · S opens and closes'}</span><button class="btn noprint" data-act="printSheet">Print</button></div>${html.map(p => `<section class="pg">${p}</section>`).join('')}`;
+  const pages = [...el.querySelectorAll('.pg')], fresh = pages.filter((p, i) => { if (!was || was.length !== html.length) return true; if (was[i] === html[i]) return false; p.innerHTML = html[i]; return true; });
+  SHEET.html = html; if (EMBEDDED) fresh.forEach(sheetChat); // inside Roll20 the sheet rolls and posts (89-sheet-chat.js)
+  paintTokens(el); // token canvases (74-story.js)
   // flash the numbers that changed since the last draw, with the change
-  const now = {}; for (const b of el.querySelectorAll('[data-lk]')) now[b.dataset.lk] = b.textContent;
-  if (SHEET.prev && SHEET.c === C) for (const b of el.querySelectorAll('[data-lk]')) {
-    const was = SHEET.prev[b.dataset.lk]; if (was === undefined || was === b.textContent) continue;
+  const old = SHEET.c === C && !SHEET.quiet && SHEET.prev, now = fresh.length < pages.length && SHEET.prev || {}, flash = [];
+  for (const p of fresh) for (const b of p.querySelectorAll('[data-lk]')) { const k = b.dataset.lk, t = b.textContent; if (old && old[k] !== undefined && old[k] !== t) flash.push([p, b, old[k], t]); else now[k] = t; }
+  for (const [p, b, a0, z0] of flash) {
     const num = t => { const m = /^[+-]?\d+/.exec(String(t).trim().replace(/,/g, '')); return m ? +m[0] : null; };
-    const a = num(was), z = num(b.textContent); b.classList.add('chg');
+    const a = num(a0), z = num(z0); now[b.dataset.lk] = z0; html[pages.indexOf(p)] = ''; b.classList.add('chg');
     if (a != null && z != null && a !== z) { b.classList.add(z > a ? 'up' : 'down'); b.insertAdjacentHTML('beforeend', `<sup class="dlt ${z > a ? 'up' : 'down'}">${sgn(z - a)}</sup>`); }
   }
-  SHEET.prev = now; SHEET.c = C;
+  SHEET.prev = now; SHEET.c = C; SHEET.quiet = false;
 }

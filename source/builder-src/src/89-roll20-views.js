@@ -5,14 +5,14 @@
    Roll20 window can hide. body.embedded and --strip in template.html make the room for it. */
 const EMBED_VIEWS = [['sheet', 'Character sheet', 'Roll and post from the sheet (S)'], ['build', 'Builder', 'Change the character: class, feats, spells, gear'], ['play', 'Hit points & conditions', 'Hit points, conditions, attack options, dice and uses per day (P)']];
 const embedView = () => SHEET.open ? 'sheet' : playing() ? 'play' : 'build';
-function goEmbedView(v) { if (v !== 'sheet') return setMode(v); if (playing()) setMode('build'); setSheet(true); }
+function goEmbedView(v, draw = true) { if (v !== 'sheet') return setMode(v); if (playing()) setMode('build'); setSheet(true, draw); }
 /** Called whenever the sheet opens or closes and when Build or Play is chosen. */
 function paintEmbedViews() {
   const el = document.querySelector('#embedViews span'); if (!el) return; const at = embedView();
   el.innerHTML = EMBED_VIEWS.map(([v, name, tip]) => `<button data-view="${v}" class="${v === at ? 'on' : ''}" aria-pressed="${v === at}" title="${esc(tip)}">${esc(name)}</button>`).join('');
 }
-/** Something on a tab was asked for: the sheet must not stay in front of it. */
-function uncoverTabs() { if (EMBEDDED && SHEET.open) setSheet(false); }
+/** Something on a tab was asked for: the sheet must not stay in front of it. Whoever calls this draws the tab next. */
+function uncoverTabs() { if (EMBEDDED && SHEET.open) setSheet(false, false); }
 if (EMBEDDED) {
   document.body.classList.add('embedded');
   document.body.insertAdjacentHTML('afterbegin', '<div id="embedViews" class="noprint" role="group" aria-label="What to show"><span></span></div>');

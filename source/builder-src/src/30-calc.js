@@ -152,7 +152,8 @@ function raceFeatures() { // feat slots and extra ranks from race (feats from ra
   for (const g of grants) ranks = Math.max(ranks, g.grant.ranks || 0);
   return { bonusFeat: grants.filter(g => g.grant.open).length, ranks };
 }
-function featSlots() {
+function featSlots() { return FRAME ? framed('feat slots', slotsNow).slice() : slotsNow(); }
+function slotsNow() {
   const slots = []; const L = C.level;
   for (let l = 1; l <= L; l += 2) if (!vmcTakesFeat(l)) slots.push({ key: 'c' + l, lvl: l, why: 'Character level ' + l });
   slots.push(...raceFeatSlots(L)); // racial traits: bonus feat slots and granted feats (16-race-feats.js)
@@ -304,7 +305,8 @@ function moveSpeeds(E) {
    what the player picked on the Class tab. */
 const HP_WAYS = { both: 'Average, rounded up', raw: 'Average, rounded down', rolled: 'Rolled', max: 'Maximum at every level' };
 const hpMode = () => C.hpView && C.hpView !== 'both' ? C.hpView : Object.entries(C.hpRolls || {}).some(([l, v]) => +l > 1 && +l <= C.level && +v > 0) ? 'rolled' : 'both';
-function calc() {
+function calc() { return inFrame(calcNow); }
+function calcNow() {
   hbSync(); // homebrew packs: install what the character played can use (56-homebrew-packs.js)
   const L = C.level, E = collectEffects(), R = { E, L };
   const bs = baseAt(L); R.classes = heldClasses(L);

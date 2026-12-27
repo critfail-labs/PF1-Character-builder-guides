@@ -272,7 +272,7 @@ function r20Port(values, base, sent) {
 const r20UseKeys = R => new Map(resourcesOf(R).map(r => [lc(r20RowName(r20LimitedRow(r, '', '').spellname)), r.key]));
 
 /** What the sheet should say for the character now, hit points and used abilities included: { f, rows: [{ key, sec, n, f }] }. */
-function r20Expect() {
+const r20Expect = () => inFrame(() => {
   const A = r20OfficialAttrs(R), P = playState(), out = {};
   A.hp = P.hp == null ? R.hp.main : P.hp; A.hp_base = A.hp; // Roll20 works hp out from hp_base again, so a wounded character would be healed there
   A.hp_temp = +P.temp || 0; A.nonlethaldmg = +P.nonlethal || 0;
@@ -281,4 +281,4 @@ function r20Expect() {
   for (const r of X.rows) if (r.sec === 'spell-like') { const u = keys.get(lc(r.n)); if (u) r.f.perday[0] = S(+C.used[u] || 0); }
   for (const k of ['version', 'l1mancer_status', 'mancer_confirm_flag', 'initialize_character_flag', 'npc', 'xp']) delete X.f[k];
   return { f: X.f, rows: X.rows.map(({ key, sec, n, f }) => ({ key, sec, n, f })) };
-}
+});

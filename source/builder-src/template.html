@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'">
 <meta name="pf1-builder" content="Lets the MF1 Roll20 Helper extension offer to send characters to Roll20">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MathFinder 1e Character Builder v0.51</title>
+<title>MathFinder 1e Character Builder v0.52</title>
 <meta name="claude:search" content="An offline MathFinder 1st Edition character builder for 45 classes, with gestalt, a printable character sheet with a breakdown for every number, and guide star ratings, levels 1 to 20, with multiclass and prestige levels such as wizard and arcane trickster. Custom race builder that explains every option, point buy, talents, feats with ratings, spells with guide ratings by level, druid companion and wild shape, attacks with two-weapon fighting and sneak attack, gear and homebrew items. Every number has a breakdown.">
 <style>
 /* ---------- themes ----------
@@ -428,12 +428,13 @@ body.embedded .play .conds{gap:3px}body.embedded .play .cond{padding:0 6px;font-
 body.embedded .play .hpbar{height:7px}body.embedded .play .hpnum{font-size:16px}body.embedded .play .bfcard{font-size:12px}body.embedded .play .bfcard .bfq{flex-basis:140px}body.embedded .play .bfon{padding:2px 0}body.embedded .play .bfend{width:18px;height:18px}body.embedded .play .bflist{max-height:240px}
 body.embedded #plLog{max-height:88px}body.embedded #plLog .roll{padding:1px 3px}body.embedded #plLog .rt{font-size:14px}body.embedded .play .hdot{width:14px;height:14px}body.embedded .play .hnum{font-size:14px}body.embedded .play .huse{padding:3px 0}
 @media print{body>*:not(#sheet){display:none!important}#sheet{position:static;width:auto;overflow:visible;box-shadow:none;background:none;padding:0;container-type:normal}#sheet .sbar,#bSheet,#tip,.noprint{display:none!important}.pg{margin:0;box-shadow:none;break-after:page;font-size:10.5px;max-width:none}body.sheet-open>header,body.sheet-open>nav,body.sheet-open main{margin:0}}
+#view:empty::before{content:"Opening the builder\2026";display:block;padding:30px;opacity:.7}
 </style>
 <script>/* apply the saved theme before the page draws (80-theme.js does the rest; a custom theme's CSS is kept ready in pf1-builder-theme-css) */try{var t=JSON.parse(localStorage.getItem('pf1-builder-prefs')||'{}').theme;if(t&&t.indexOf('c:')===0){var c=JSON.parse(localStorage.getItem('pf1-builder-theme-css')||'null');if(c&&c.key===t){document.documentElement.dataset.theme=c.base;document.documentElement.dataset.custom=t;var s=document.createElement('style');s.id='themeCustom';s.textContent=c.css;document.head.appendChild(s)}}else if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <header>
-  <h1>MF1 Character Builder <span class="mut" style="color:#bfb3e0;font-weight:400">v0.51 · <span id="ncls"></span> classes</span></h1>
+  <h1>MF1 Character Builder <span class="mut" style="color:#bfb3e0;font-weight:400">v0.52 · <span id="ncls"></span> classes</span></h1>
   <div class="sum" id="hsum"></div>
   <div class="right noprint">
     <span id="modeSw" class="modesw" role="group" aria-label="Build or play (P)" title="Build the character, or play it at the table (P)"></span>
@@ -1081,23 +1082,17 @@ MathFinder Character Builder and MathFinder guides © 2026, Critical Fail Labs.<
 <script>document.getElementById("bLic").addEventListener("click",()=>document.getElementById("licDlg").showModal());</script>
 
 <script id="data" type="/*__DATA_TYPE__*/">/*__DATA__*/</script>
-<!--__GUIDES__-->
 <script id="homebrew" type="/*__HOMEBREW_TYPE__*/">/*__HOMEBREW__*/</script>
-<!--__BUILDGUIDES__-->
 <script id="app" type="/*__APP_TYPE__*/">/*__APP__*/</script>
 <script>
-/* Packed text ("b7", see pack_lib.py): 7 bits per character. A character from 128 holds one of the three values a page
-   can't carry raw (NUL, CR, '<'), plus the next 7 bits unless it is the last, so it can carry 14 bits. Returns the bytes.
-   Used by the boot below and by unpackBlock (00-core.js). Written as one plain loop because it runs over megabytes. */
+/* Packed text ("t125", see pack_lib.py): a character is one of 125 (1 to 127 without 13 and 60). The first three hold 6 bits, the
+   others 7. Returns the bytes. Used by the boot below and by unpackBlock (00-core.js). One plain loop, because it runs over megabytes. */
 function unpackText(s) {
-  const BAD = [0, 13, 60, 0, 13, 60], n = s.length, out = new Uint8Array(Math.ceil(n * 7 / 4) + 2); let acc = 0, bits = 0, o = 0;
+  const n = s.length, out = new Uint8Array(Math.ceil(n * 7 / 8)); let acc = 0, bits = 0, o = 0;
   for (let i = 0; i < n; i++) {
-    let c = s.charCodeAt(i);
-    if (c >= 128) { // a bad value first, then (k < 3) the next 7 bits
-      const k = (c - 128) >> 7; acc = (acc << 7) | BAD[k]; bits += 7; if (bits >= 8) { bits -= 8; out[o++] = acc >> bits; acc &= (1 << bits) - 1; }
-      if (k >= 3) continue; c = (c - 128) & 127;
-    }
-    acc = (acc << 7) | c; bits += 7; if (bits >= 8) { bits -= 8; out[o++] = acc >> bits; acc &= (1 << bits) - 1; }
+    const c = s.charCodeAt(i);
+    if (c > 3) { acc = (acc << 7) | (c < 13 ? c + 2 : c < 60 ? c + 1 : c); bits += 7; } else { acc = (acc << 6) | (c - 1); bits += 6; }
+    if (bits > 7) { bits -= 8; out[o++] = acc >> bits; acc &= (1 << bits) - 1; }
   }
   return out.subarray(0, o);
 }
@@ -1110,28 +1105,35 @@ if (location.protocol === 'chrome-extension:' && window.parent !== window) windo
     window.MF1_EMBED_FOR = m.link; try { const t = JSON.parse(box['pf1-builder-prefs'] || '{}').theme; if (t && t.indexOf('c:')) document.documentElement.dataset.theme = t; } catch (x) { } ok(); };
   window.addEventListener('message', on); window.parent.postMessage({ pf1h: 'embedReady' }, host);
 });
-/* Boot: the rules data, the built-in homebrew packs and the app code are stored gzip-compressed (b7) to keep the file
-   small; unpack them, then start the app. assemble.py --plain stores them as they are instead. */
+/* Boot, first half: the rules data, the built-in homebrew packs and the app code are stored gzip-compressed to keep the file
+   small. The browser unpacks them beside reading the rest of the page, the packed blocks below, which the app opens one by one
+   when it needs them (unpackBlock in 00-core.js). assemble.py --plain stores everything as it is instead. */
+window.MF1_BOOT = (async () => {
+  const text = async id => { const el = document.getElementById(id), packed = el.textContent; if (el.type !== 'application/gzip-t125') return packed;
+    return new Response(new Blob([unpackText(packed)]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); };
+  const all = Promise.all(['data', 'homebrew', 'app'].map(text)); all.catch(() => { }); if (window.MF1_EMBED) await window.MF1_EMBED; return all;
+})();
+</script>
+<!--__BLOCKS__-->
+<script>
+/* Boot, second half: every block is in the page now, so the app can start. */
 (async () => {
-  const gz = 'application/gzip-b7';
-  const text = async el => el.type !== gz ? el.textContent : new Response(new Blob([unpackText(el.textContent)]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  const el = document.getElementById('data'), hb = document.getElementById('homebrew'), app = document.getElementById('app');
-  let code; if (window.MF1_EMBED) await window.MF1_EMBED;
+  let code; const view = document.getElementById('view');
   try {
-    const [d, h, a] = await Promise.all([text(el), text(hb), text(app)]);
+    const [d, h, a] = await window.MF1_BOOT, hb = document.getElementById('homebrew'); delete window.MF1_BOOT;
     window.__DATA = JSON.parse(d); hb.textContent = h; hb.type = 'application/json'; code = a;
   } catch (e) {
-    document.getElementById('view').innerHTML = '<div class="card"><h2>This browser could not unpack the rules data</h2><p>Open the page in a current Chrome, Edge, Firefox or Safari.</p><p class="small">' + String(e) + '</p></div>';
+    view.innerHTML = '<div class="card"><h2>This browser could not unpack the rules data</h2><p>Open the page in a current Chrome, Edge, Firefox or Safari.</p><p class="small">' + String(e) + '</p></div>';
     return;
   }
-  el.remove();
+  document.getElementById('data').remove();
   // An error in the start itself (86-safe-start.js handles a character that can't be opened): say so, never an empty page
-  const failed = e => { const view = document.getElementById('view'); if (view.innerHTML) return;
+  const failed = e => { if (view.innerHTML) return;
     view.innerHTML = '<div class="card"><h2>The builder could not start</h2><p>Your characters are still kept in this browser. Nothing was changed.</p><p><button class="btn">Save the last character as a file</button></p><p class="small"></p></div>';
     view.querySelector('.small').textContent = 'What went wrong, for a report: ' + e.message + ' (line ' + e.lineno + ')';
     view.querySelector('button').onclick = () => { const t = localStorage.getItem('pf1-builder-v2') || localStorage.getItem('pf1-builder-bard-v1'); if (t) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'application/json' })); a.download = 'character.json'; a.click(); } }; };
   addEventListener('error', failed);
-  const s = document.createElement('script'); s.textContent = code; app.remove(); document.body.appendChild(s);
+  const s = document.createElement('script'); s.textContent = code; document.getElementById('app').remove(); document.body.appendChild(s);
   removeEventListener('error', failed);
 })();
 </script>

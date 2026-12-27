@@ -25,7 +25,7 @@ const lkBare = c => { const o = Object.assign({}, c); delete o.r20; delete o.rev
 /** JSON with the fields of every object in the same order: the extension's storage hands them back sorted. */
 const lkText = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a < b ? -1 : 1)) : v);
 /** Inside Roll20 a linked sheet opens as a character sheet, the first time. */
-const lkShowSheet = () => { if (EMBEDDED && !LK.shown) { LK.shown = true; goEmbedView('sheet'); } };
+const lkShowSheet = () => { if (EMBEDDED && !LK.shown) { LK.shown = true; goEmbedView('sheet', false); } }; // the first time; render() follows
 const lkMine = () => LK.on && !!C.r20 && C.r20.id === LK.id;
 
 /** A request about the linked sheet. If its Roll20 tab was reopened, the sheet is looked up again once. */
@@ -190,7 +190,7 @@ function lkOpen(r) {
     if (mine && C.r20.dirty) lkToast('This sheet was changed somewhere else since, so that newer version is open. "Undo replace" has the one from here.');
     C = fromSaved(JSON.parse(JSON.stringify(r.state.save))); C.r20 = { id: LK.id, name: LK.name, rev: r.state.rev, at: r.state.at }; ensureLevels(C); LK.saved = lkBare(C);
   }
-  document.getElementById('rule').classList.remove('on'); if (typeof hideStartBar === 'function') hideStartBar(); render(); lkShowSheet(); lkTake();
+  document.getElementById('rule').classList.remove('on'); if (typeof hideStartBar === 'function') hideStartBar(); lkShowSheet(); render(); lkTake();
 }
 const LK_SECS = { feats: 'Feat', abilities: 'Ability', gear: 'Gear', acitems: 'Armor', attacks: 'Attack', buff: 'Buff', metamagic: 'Metamagic', 'spell-like': 'Limited use' };
 const lkSec = s => LK_SECS[s] || (/^spell-/.test(s) ? 'Spell' : /^skill/.test(s) ? 'Skill' : 'Other');
@@ -219,7 +219,7 @@ async function lkGo() {
   LK.state = { rev: 0, E, map: v.map, trash: [], extras: v.rep.extras }; LK.sheet = LK.read.sheet; LK.raw = LK.read.raw;
   try { const r = await lkAsk('linkNew', { state: Object.assign({}, LK.state, { save: C, name: LK.name, builder: BUILDER_VERSION, at: Date.now() }) }); LK.state.rev = C.r20.rev = r.rev; if (!EMBEDDED) await lkSendLook(); }
   catch (e) { LK.review = null; return lkFail(e); }
-  LK.review = null; LK.on = true; LK.saved = add || bfActive().length ? '' : lkBare(C); LK.status = 'ok'; if (typeof hideStartBar === 'function') hideStartBar(); render(); lkShowSheet();
+  LK.review = null; LK.on = true; LK.saved = add || bfActive().length ? '' : lkBare(C); LK.status = 'ok'; if (typeof hideStartBar === 'function') hideStartBar(); lkShowSheet(); render();
   showRule(`<h3>Linked ✓</h3><p><b>${esc(LK.name)}</b> on Roll20 and this page now follow each other. Backup: ${where}.</p>${lkFileLine()}<p class="small">${EMBEDDED ? 'The builder now covers this sheet for you; "Roll20 sheet" at the top shows the normal one.' : 'Now open the sheet in Roll20: the builder covers it for you, with a button to see the normal sheet. If it isn\'t open or can\'t be covered, use "My sheet" at the bottom left of the game.'} Everyone else sees the normal sheet.</p>`); lkFile();
 }
 /** Themes, homebrew packs and settings of this browser for the copy inside Roll20, which can't read this page's storage. */
@@ -307,9 +307,10 @@ document.getElementById('bLink')?.addEventListener('click', () => LK.on ? lkPane
 // the helper says when the linked sheet changed on Roll20 or another builder wrote to it
 window.addEventListener('message', e => { const m = e.data; if (e.source !== R20_HOST || !m || m.pf1h !== 'linkEvent' || !LK.on || m.id !== LK.id || m.rev === LK.state.rev) return; clearTimeout(LK.evT); LK.evT = setTimeout(lkTake, EMBEDDED ? 50 : 700); });
 AFTER_RENDER.push(lkAfterRender);
-/** At the start: the copy inside Roll20 opens its sheet; the builder's own tab picks its link up again. Called by zz-boot.js. */
+/** At the start: the copy inside Roll20 opens its sheet (nothing was drawn before, see openKept); the builder's own tab picks its link up again. Called by zz-boot.js. */
 function lkBoot() {
-  if (EMBEDDED) { const w = window.MF1_EMBED_FOR || {}; return lkPick(w.id, null, w.name); }
-  if (C.r20 && C.r20.id && r20HelperHere()) { Object.assign(LK, { id: C.r20.id, name: C.r20.name, tab: null });
-    lkAsk('linkOpen').then(r => { LK.name = r.name; if (r.state && C.r20 && C.r20.id === LK.id) lkOpen(r); }).catch(e => { console.info('[link]', e.message); LK.wait = true; }); }
+  if (EMBEDDED) { const w = window.MF1_EMBED_FOR || {}; return lkPick(w.id, null, w.name).finally(() => { if (!LK.on) render(); }); } // a sheet that isn't linked yet, or can't be read
+  if (C.r20 && C.r20.id) whenR20Helper(() => { if (LK.on || !C.r20 || !C.r20.id) return; // linked by hand, or another character opened, while the helper was on its way
+    Object.assign(LK, { id: C.r20.id, name: C.r20.name, tab: null });
+    lkAsk('linkOpen').then(r => { LK.name = r.name; if (r.state && C.r20 && C.r20.id === LK.id) lkOpen(r); }).catch(e => { console.info('[link]', e.message); LK.wait = true; }); });
 }

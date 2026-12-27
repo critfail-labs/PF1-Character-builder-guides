@@ -2,6 +2,16 @@
 
 Newest first. Developer notes written when each version was made: file names, data fields and save-format changes. For how to build, test and release the current version, see README.md and RELEASE.md.
 
+## v0.52 (smaller and faster)
+Same rules data, same rules, same save format (REV stays 51). Everything drawn, saved and exported was compared with v0.51 on a sample of characters of every class and guide: no difference.
+- **The file is 12.8 MB instead of 15.1.** Packed texts use LZMA (`src/00-unlzma.js`) and an ASCII text encoding (`t125`), the app code is shrunk by esbuild, and the large build tables are packed (`packedConsts`). `vendor/` is gone. The build now needs Node.js and esbuild (README, Build).
+- **Opens in about two thirds of the time.** Unpacking starts while the rest of the page is still being read, less is read from long texts at the start (`settle` in the new `page_data.py`), and the builds on the Start tab are looked up once the screen is there.
+- **Each click answers sooner.** `inFrame` and `framed` (`00-core.js`) keep answers for one calculation; the sheet writes only the pages that changed and stays in the page while closed; long lists and the first lines of item texts come a moment later (`lateSel`, `datalist`, `lateBrief`).
+- **Inside Roll20** the builder no longer makes a sample character before it reads the sheet, and doesn't draw the tab behind the open sheet. Helper 0.6.9: only the builder in it is new.
+- **The builder starts before Chrome has added the Roll20 helper to the page**, so `whenR20Helper()` (88-roll20-send.js) waits for it before a kept character's link is picked up again. New test `roll20-late-helper.js`.
+- The copy inside Roll20 has a class and its guide from the start (`openKept()`), although nothing is drawn yet: reading a druid's sheet needs them. New test `roll20-embed-start.js`.
+- `splice.py` reads the rules data out of any page from v0.19 on and packs it anew. New test `frames.js`. Four leftovers removed.
+
 ## v0.51 (languages, skinshaper and the Gambit table)
 Code and homebrew data only, same rules data. REV 51, without a step for older saves. New fields in a save: `languages` (names), `skin` ({ abil, size, base, pick }), `profile` ({ id, got }), `souls` ({ paths, jars, slots }), and `holds` in a gear row.
 

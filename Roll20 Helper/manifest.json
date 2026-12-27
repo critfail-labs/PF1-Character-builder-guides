@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "MF1 Builder Roll20 Helper",
   "short_name": "MF1 Roll20 Helper",
-  "version": "0.6.8",
+  "version": "0.6.9",
   "description": "Critical Fail Labs. Link an MF1 Character Builder character to a Roll20 sheet, live both ways, or send one over, with a backup of the old sheet first.",
   "author": "Critical Fail Labs",
   "host_permissions": [

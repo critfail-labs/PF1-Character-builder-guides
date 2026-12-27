@@ -34,7 +34,7 @@ const url = 'file://' + path.resolve(process.argv[2]);
     await page.addInitScript(([kept, more]) => {
       if (!sessionStorage.seen) { sessionStorage.seen = 1; for (const [k, v] of Object.entries(kept)) localStorage.setItem(k, v); }
       if (more.full) { const set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'pf1-builder-held') throw new Error('full'); return set.call(this, k, v); }; }
-      if (more.noTabs) addEventListener('DOMContentLoaded', () => document.getElementById('tabs').remove());
+      if (more.noTabs) new MutationObserver(() => { const t = document.getElementById('tabs'); if (t) t.remove(); }).observe(document, { childList: true, subtree: true }); // before the app starts
     }, [kept, more]);
     const go = async f => { await f(); await page.waitForFunction(() => document.getElementById('view').innerHTML); await page.waitForTimeout(150); };
     await go(() => page.goto(url)); return { ctx, page, errors, again: () => go(() => page.reload()), look: () => page.evaluate(() => ({ kept: localStorage.getItem('pf1-builder-v2'), held: JSON.parse(localStorage.getItem('pf1-builder-held') || '[]'), tabs: document.querySelectorAll('#tabs button').length, name: typeof C !== 'undefined' && C ? C.name : '', win: !!document.querySelector('#held:not([hidden])'), hello: !document.getElementById('startBar').hidden, count: document.getElementById('ncls').textContent })) };

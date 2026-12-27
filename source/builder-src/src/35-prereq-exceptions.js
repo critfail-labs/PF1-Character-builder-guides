@@ -4,7 +4,6 @@
    Rows start with who has it: { cls, arch, from: class level (1), lost: a feature that takes it away when replaced, talent: [choice, name] }. */
 const COMBAT_ONLY = f => (f.ft || []).includes('Combat');
 const buildsOn = (f, feat) => ((f.req || {}).feats || []).some(x => lc(x) === lc(feat));
-const styleRelated = f => (f.ft || []).includes('Style') || ((f.req || {}).feats || []).some(x => ((findFeat(x) || {}).ft || []).includes('Style'));
 /** Abilities: `use` another score for the one asked, or count as at least `least`. */
 const PREREQ_ABILITY = [
   { cls: 'Brawler', lost: "brawler's cunning", abil: ['Int'], least: 13, fits: COMBAT_ONLY }, { cls: 'Mesmerist', arch: 'Vexing Trickster', abil: ['Int'], least: 13, fits: COMBAT_ONLY },

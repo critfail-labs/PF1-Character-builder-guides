@@ -27,10 +27,12 @@ function classesAt(l) { const a = clsAt(l); if (!gestaltOn()) return [a]; const 
 const tookClass = (cls, l) => clsAt(l) === cls || (gestaltOn() && clsAt(l, 1) === cls);
 function levelsTaken(cls, upTo = C.level) { let n = 0; for (let l = 1; l <= upTo; l++) if (tookClass(cls, l)) n++; return n; }
 // the level a class's features are at: levels taken, plus those an evangelist's aligned class gives (35-prestige.js)
-const levelsIn = (cls, upTo = C.level) => cls === VMC ? (vmcClass() ? upTo : 0) : cls === SOUL_CLASS ? upTo : levelsTaken(cls, upTo) + alignedLevels(cls, upTo); // VMC: 66-variant-multiclass.js; SOUL_CLASS: 57-soul-orthodoxy.js
+const levelsIn = (cls, upTo = C.level) => FRAME ? framed(`in ${upTo} ${cls}`, () => levelsNow(cls, upTo)) : levelsNow(cls, upTo);
+const levelsNow = (cls, upTo) => cls === VMC ? (vmcClass() ? upTo : 0) : cls === SOUL_CLASS ? upTo : levelsTaken(cls, upTo) + alignedLevels(cls, upTo); // VMC: 66-variant-multiclass.js; SOUL_CLASS: 57-soul-orthodoxy.js
 const charLevelTaken = cls => { for (let l = 1; l <= C.level; l++) if (classesAt(l).includes(cls)) return l; return null; };
 // [[class, levels]] in the order first taken (both sides with gestalt)
-function heldClasses(upTo = C.level) { const m = new Map(); for (let l = 1; l <= upTo; l++) for (const c of classesAt(l)) m.set(c, (m.get(c) || 0) + 1); return [...m.entries()]; }
+function heldClasses(upTo = C.level) { return FRAME ? framed('held ' + upTo, () => heldNow(upTo)).slice() : heldNow(upTo); }
+function heldNow(upTo) { const m = new Map(); for (let l = 1; l <= upTo; l++) for (const c of classesAt(l)) m.set(c, (m.get(c) || 0) + 1); return [...m.entries()]; }
 // the same with the level each class's features are at
 const featureClasses = (upTo = C.level) => heldClasses(upTo).map(([c]) => [c, levelsIn(c, upTo)]);
 // [[class, levels]] of one gestalt side
@@ -271,7 +273,8 @@ function profFeatHeld(n) {
    class's archetypes (MathFinder Unchained: they work when every feature the archetype changes still exists in the
    unchained class; the GM decides), so the Unchained Rogue picks from the rogue list, and so on. */
 const archKey = cls => lc(cls).replace(/\s*\(unchained\)$/, '');
-function archClasses(upTo = 20) { const s = new Set(heldClasses(upTo).map(([c]) => archKey(c))); s.add(archKey(C.cls)); if (gestaltOn()) s.add(archKey(C.cls2)); return s; }
+function archClasses(upTo = 20) { return framed('arch classes ' + upTo, () => archClassesNow(upTo)); }
+function archClassesNow(upTo) { const s = new Set(heldClasses(upTo).map(([c]) => archKey(c))); s.add(archKey(C.cls)); if (gestaltOn()) s.add(archKey(C.cls2)); return s; }
 // a.uc: written for the unchained class only (lower case), filed with the others of that class
 const archFits = (a, set = archClasses()) => !a.cls || (set.has(a.cls) && (!a.uc || [C.cls, gestaltOn() && C.cls2, ...heldClasses(20).map(([c]) => c)].some(c => c && lc(c) === a.uc)));
 const archClassOf = a => a && a.cls ? (heldClasses(20).map(([c]) => c).find(c => lc(c) === (a.uc || a.cls)) || heldClasses(20).map(([c]) => c).find(c => archKey(c) === a.cls) || Object.keys(D.classes).find(c => lc(c) === a.cls)) : null;

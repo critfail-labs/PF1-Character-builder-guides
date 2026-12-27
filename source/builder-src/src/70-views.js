@@ -21,7 +21,14 @@ function keepTabInView() {
 function render() {
   ensureLevels(); useClass(C.cls, C.guide);
   const news = profileSync(); // what the character's profile has that it doesn't yet (58-character-profiles.js)
-  R = calc(); save(); profileTell(news);
+  R = calc(); save(); profileTell(news); inFrame(paint);
+  for (const f of AFTER_RENDER) f(R); // side panels that follow the character (level up, play mode, ...)
+}
+/** Draws the header, the tabs, the open tab and the sheet for R. Inside Roll20 the sheet covers the rest, which then waits until
+    the sheet is closed (setSheet). */
+let VIEW_OWED = false;
+function paint() {
+  VIEW_OWED = EMBEDDED && SHEET.open; if (VIEW_OWED) return atTable(drawSheet);
   const O = openItems(R); const openCount = O.filter(o => !o.done).length;
   const TABS = TABS_NOW(); if (!TABS.some(t => t[0] === tab)) tab = 'start';
   const todos = stepTodos(R, O);
@@ -35,7 +42,6 @@ function render() {
   stackTables(v); restorePickerFocus(); paintTokens(v); // token canvases (Story tab, 74-story.js)
   if (FB.refocus) { FB.refocus = false; const q = document.getElementById('fbq'); if (q) { q.focus({ preventScroll: true }); document.getElementById('featBrowser').scrollIntoView({ block: 'nearest' }); } }
   atTable(drawSheet); // the sheet shows the numbers at the table: buffs, conditions and options that are on (38-table-effects.js)
-  for (const f of AFTER_RENDER) f(R); // side panels that follow the character (level up, play mode, ...)
 }
 /* Phones: a table with a heading row stands as one block per row, each cell with its column's heading before it, so nothing
    is cut off or squeezed (template.html, max-width:600px). A table that reads better whole and slides sideways has the class
@@ -57,6 +63,15 @@ function set(path, val) { const ks = path.split('.'); let o = C; for (let i = 0;
 function get(path) { return path.split('.').reduce((o, k) => o == null ? o : o[k], C); }
 const inp = (path, type = 'text', extra = '') => { const v = get(path); return type === 'checkbox' ? `<input type="checkbox" data-p="${esc(path)}" ${v ? 'checked' : ''} ${extra}>` : `<input type="${type}" data-p="${esc(path)}" value="${esc(v ?? '')}" ${extra}>`; };
 const sel = (path, opts, extra = '') => { const v = get(path); if (v != null && v !== '' && !opts.some(o => String(Array.isArray(o) ? o[0] : o) === String(v))) opts = [...opts, v]; return `<select data-p="${esc(path)}" ${extra}>${opts.map(o => { const [val, lab] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(val)}" ${String(val) === String(v ?? '') ? 'selected' : ''}>${esc(lab)}</option>`; }).join('')}</select>`; };
+/* A long list that stands on the page many times (a class for each of 20 levels: 2,000 lines to lay out): only the line that is chosen is
+   written, and the rest comes when the pointer or the keyboard reaches the list. */
+const LATE_OPTS = {}; // path -> its lines, as for sel
+const lateSel = (path, opts, extra = '') => { LATE_OPTS[path] = opts; const v = String(get(path) ?? ''); return sel(path, opts.filter(o => String(o[0]) === v), extra + ' data-late'); };
+function fillLate(e) {
+  const s = e.target.closest && e.target.closest('select[data-late]'); if (!s) return; s.removeAttribute('data-late');
+  const box = document.createElement('div'); box.innerHTML = sel(s.dataset.p, LATE_OPTS[s.dataset.p]); s.replaceChildren(...box.firstChild.children);
+}
+for (const ev of ['pointerover', 'pointerdown', 'focusin']) document.addEventListener(ev, fillLate, true);
 function showRule(html) { const r = document.getElementById('rule'); r.innerHTML = `<div class="row" style="justify-content:space-between"><b>Rule</b><button class="btn" data-close-rule>Close</button></div>` + html; r.classList.add('on'); document.getElementById('side').scrollTop = 0; }
 /** Rule text as written, with an official FAQ under it in its own box. */
 function ruleText(text) { const parts = text.split(/\n(?=Q: |FAQ)/); return `<pre>${esc(parts[0])}</pre>` + (parts.length > 1 ? `<div class="faqbox"><b>Official FAQ</b><pre>${esc(parts.slice(1).join('\n'))}</pre></div>` : ''); }
@@ -106,6 +121,8 @@ function otherGuides() {
     + ((D.mythic_guides || []).length ? `<details><summary>Mythic guides (${D.mythic_guides.length})</summary><p class="small">${D.mythic_guides.map(link).join(' · ')}</p><p class="small mut">The builder doesn't track mythic tiers yet.</p></details>` : '');
 }
 function filterRows(table, q) { const l = lc(q); for (const tr of document.querySelectorAll(table + ' tr[data-q]')) tr.hidden = !!l && !l.split(/\s+/).every(w => tr.dataset.q.includes(w)); }
+/** Its rows come with the play styles the first time (countStyles, 52-play-styles.js). */
+const tplTable = () => `<tr><th></th><th>Build</th><th class="n">Lvl</th><th>Guide</th></tr>${PSTYLE.counted ? tplRows() || '<tr><td colspan="4" class="mut">No guide for this class yet.</td></tr>' : '<tr><td colspan="4" class="mut">Looking up the tested builds…</td></tr>'}`;
 const filterTpl = q => filterRows('#tplTable', q);
 function eitrCard() {
   const e = G.eitr || G.elephant_in_the_room; if (!e) return '';
@@ -151,7 +168,7 @@ VIEWS.start = (R) => {
   ${plainMode() ? '' : playStyleCard()}
   ${plainMode() ? '' : `  <div class="card" id="classBuilds"><h2>Start from a guide</h2>
    <div class="row"><input id="tplq" placeholder="Filter, e.g. archer, grapple, summoner…" style="width:260px" autocomplete="off"><label class="small"><input type="checkbox" data-act="tplAll" ${TPL_ALL ? 'checked' : ''}> every class, every plan</label></div>
-   <table id="tplTable"><tr><th></th><th>Build</th><th class="n">Lvl</th><th>Guide</th></tr>${tplRows() || '<tr><td colspan="4" class="mut">No guide for this class yet.</td></tr>'}</table>
+   <table id="tplTable">${tplTable()}</table>
    <p class="hint">Load and Quick start replace the current character (Undo in the header) and keep the campaign settings; with The Elephant in the Room on, the feats are fitted to it. Quick start uses the level set above. A newer guide JSON can be added with Import JSON in the header; its builds appear here. Your work saves automatically in this browser; Export JSON keeps a copy file.</p></div>`}
   </div><div>
   ${plainMode() ? `<div class="card"><h2>Plain mode</h2><p class="small">Guide ratings, build paths, pre-made builds and "How to decide" advice are off. Lists are in alphabetical order. Turn them back on under Campaign settings at the top.</p></div>` : `  <div class="card"><h2>Your ${esc(lc(C.cls))} guide</h2>
@@ -230,7 +247,7 @@ VIEWS.class = (R) => {
   for (let l = 1; l <= L; l++) {
     const sides = SIDES().map(s => { const [c, n] = classLevelAt(l, s); return { s, c, n, p: progRow(c, n) }; });
     const bs = baseAt(l); const hd = hdAt(l);
-    const cell = x => `<td class="small">${sel((x.s ? 'classLevels2.' : 'classLevels.') + (l - 1), clsOpts, 'style="max-width:150px"')} <span class="mut">${x.n}</span>${CLS(x.c).kind === 'prestige' && x.n === 1 ? prestigeCheck(x.c, l - 1) : ''}${gst && sides[0].c === sides[1].c ? '<div class="bad">✗ same class on both sides</div>' : ''}</td>`;
+    const cell = x => `<td class="small">${lateSel((x.s ? 'classLevels2.' : 'classLevels.') + (l - 1), clsOpts, 'style="width:150px"')} <span class="mut">${x.n}</span>${CLS(x.c).kind === 'prestige' && x.n === 1 ? prestigeCheck(x.c, l - 1) : ''}${gst && sides[0].c === sides[1].c ? '<div class="bad">✗ same class on both sides</div>' : ''}</td>`;
     const feats = sides.map(x => { const f = [featTxt(x.c, x.p), archTxt(x.c, x.n)].filter(Boolean).join(', '); return gst && f ? `<b>${esc(x.c)}:</b> ${f}` : f; }).filter(Boolean).join(gst ? '<br>' : ', ');
     const fav = sides.some(x => isFavored(x.c));
     h += `<tr><td class="n">${l}</td>${sides.map(cell).join('')}<td class="n">+${bs.bab}</td><td class="n">+${bs.fort}/+${bs.ref}/+${bs.will}</td><td class="small">${feats || '—'}${l % 4 === 0 ? ` <span class="mut">· ability +1 (${esc(C.increases[l] || '?')})</span>` : ''}</td><td>${fav ? fcbSelect(l) : '<span class="mut small">not favored</span>'}</td><td class="n">${l === 1 ? `<span class="mut">${hd} (max)</span>` : inp('hpRolls.' + l, 'number', `min="1" max="${hd}" style="width:52px" placeholder="d${hd}"`)}</td></tr>`;
@@ -439,7 +456,7 @@ function gearInfo(g, it) {
   const needs = /^(belt of physical might|headband of mental prowess)/i.test(g.item) && !/\(\w+, \w+\)/.test(g.item) ? ' <span class="warn">Add its two abilities to the name, e.g. "(Str, Con)", to apply it.</span>' : '';
   const grades = it.grade ? gradesOf(it.grade) : null;
   return (grades && grades.length > 1 ? `<div class="small">Grade <select data-p="gear.${C.gear.indexOf(g)}.item" aria-label="Grade">${grades.map(x => `<option value="${esc(x.n)}" ${x.n === it.n ? 'selected' : ''}>${esc(x.n.slice(it.grade.length).trim() || x.n)}${x.gp != null ? ' · ' + gp(x.gp) : ''}</option>`).join('')}</select></div>` : '')
-    + `<div class="small"><a class="rl" data-item="${esc(g.item)}">What it does</a>${what ? ' · ' + esc(what) : ''}${it.sum ? ': ' + esc(it.sum) : it.text ? ': ' + esc(briefText(armsProse(it.text), 140)) : ''}</div>`
+    + `<div class="small"><a class="rl" data-item="${esc(g.item)}">What it does</a>${what ? ' · ' + esc(what) : ''}${it.sum ? ': ' + esc(it.sum) : lateBrief(it, 140, armsProse, ': ')}</div>`
     + (it.kind ? `<div class="small"><span class="pill p-ask">ASK YOUR GM</span> ${it.kind === 'artifact' ? 'An artifact: it is never for sale and can\'t be crafted.' : 'A cursed item: nobody sells one knowingly. Its drawbacks are in its text; type any number it changes.'}</div>` : '')
     + (it.gp != null && Math.abs(+g.market - priceOf(it) * gearQty(g)) > 0.005 ? `<div class="small mut">reference price ${gp(priceOf(it) * gearQty(g))}</div>` : '')
     + `<div class="small">${fx ? 'Applies: ' + fx : it.holds ? '' : '<span class="mut">Applies nothing automatic: type its effect if it changes a number.</span>'}${needs}</div>`;

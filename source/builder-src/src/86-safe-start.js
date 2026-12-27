@@ -16,6 +16,7 @@ function openText(text) { const was = [C, R]; try { C = readSaved(text); if (!D.
 
 /** Start-up: opens the kept character and returns it, or opens the sample character and returns null. */
 function openKept() {
+  if (EMBEDDED) { C = blankFor('Bard'); useClass(C.cls, C.guide); R = calc(); return null; } // over a Roll20 sheet nothing is kept here: lkBoot draws once it has read that sheet
   const text = savedText(); let error = null; SAVING = false;
   if (text) try { openText(text); SAVING = true; save(); return C; } catch (e) { console.error(e); error = e; }
   C = loadTemplate('Bard', 0, 0); render();

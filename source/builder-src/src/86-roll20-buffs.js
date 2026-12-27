@@ -57,10 +57,10 @@ function r20SheetSums(get, txt, skills) {
   return o;
 }
 /** The builder's numbers at one moment, in the sheet's fields. */
-function r20BuffShot() {
+const r20BuffShot = () => inFrame(() => {
   const A = r20OfficialAttrs(R), steps = a => r20SameSteps(a.its, R.bab) ? '' : 'Attack bonuses: ' + a.its.map(sgnS).join('/');
   return { A, R, mod: Object.fromEntries(ABIL.map(a => [r20Abil(a), R.mod[a]])), atk: r20Attacks(R).map(a => ({ n: a.name, first: a.its[0], plus: a.plus, dice: a.dice, abil: r20Abil(a.abil), dmgattr: r20AttackFields(a, R).dmgattr, notes: [steps(a), ...a.note.split('; ')].filter(Boolean) })) };
-}
+});
 /** The number most of them share, the smaller one when two are as common. */
 function r20Usual(l) { const n = new Map(); for (const x of l) n.set(x, (n.get(x) || 0) + 1); return ([...n].sort((a, b) => b[1] - a[1] || Math.abs(a[0]) - Math.abs(b[0]))[0] || [0])[0]; }
 /** An ability's modifier as damage counts it: "strength_oneandahalf" of { strength: 5 } is 7. */

@@ -1,4 +1,4 @@
-# MF1 Character Builder v0.51 (50 classes): source
+# MF1 Character Builder v0.52 (50 classes): source
 
 One offline HTML page that builds MathFinder 1st Edition characters, with ratings and build paths from the project's class, prestige and mythic guides. This folder makes that page. Three files go with this one:
 
@@ -27,18 +27,18 @@ The page is built from:
 - `template.html`: page shell, CSS (one block of CSS variables per built-in theme) and the boot script.
 - `data.json`: rules data from builder-ref plus the newest version of every guide JSON. Made by `build_data.py`. About 18 MB; **not kept** in project files or on the PC, so rebuild or recover it (below).
 - `third-party/*.json`: classes and archetypes of other publishers with their options and feats, read by `third_party.py` (the format is at its top) while `build_data.py` runs. Everything in them is labelled THIRD-PARTY and credited with its Section 15 line. A class with rules of its own gets a module in `src/`, like `61-legendary-samurai.js`.
-- `vendor/*.js`: third-party code, unchanged except for a wrapper (tiny-inflate 1.0.3, MIT). Joined first.
 - `src/*.js`: the app, joined in file-name order by `assemble.py` (which also adds `"use strict"`). Only `.js` files are joined; don't leave stray copies such as `x.js.bak2.js` in `src/`.
 - `gambit-characters.json`: the character profiles of the Gambit table (58-character-profiles.js), packed into the same block as the homebrew. Change it with `tools/character_profile.py`. Without the file the page has no character menu, so leave it out of an edition that shouldn't have them.
 - `homebrew.json`: the built-in homebrew packs (`{ packs: [...] }`), a block of its own.
-- `pack_lib.py`: packing shared by `assemble.py` and `splice.py`.
+- `pack_lib.py`: packing, and joining and shrinking the app code; `page_data.py`: which rules data is packed how, and getting it back out of a page. Both are shared by `assemble.py` and `splice.py`.
+- **Node.js with esbuild 0.28.2**, which takes comments and spare characters out of the app code: `npx --yes esbuild@0.28.2` fetches it, or set `ESBUILD` to its path. `--plain` works without esbuild.
 
 Two ways to make a new page (from this folder; use `python3 -I`):
 
 1. **Full build** when the rules data, a guide or `build_data.py` changed:
 
        python3 -I build_data.py <builder-ref folder> data.json <class guide folder> <prestige guide folder>
-       python3 -I assemble.py "MathFinder 1e Character Builder v0.51 (50 classes).html"     # --plain: unpacked page for debugging
+       python3 -I assemble.py "MathFinder 1e Character Builder v0.52 (50 classes).html"     # --plain: unpacked page for debugging
 
    `build_data.py` takes, in each subfolder of each guide folder, the file with the highest ` vX.Y.json` version, so the guide folders must hold one subfolder per guide (rebuild symlinked folders if the guides sit flat, as in `Guide Data/`). Mini guides that aren't class guides (for example the Warpriest Racial Traits guide in `class-guides/output/`) must be left out of the folder you pass. The guide PDFs on the PC must be the same versions the data was built from, or the "guide p.N" links land on the wrong page.
 
@@ -46,17 +46,20 @@ Two ways to make a new page (from this folder; use `python3 -I`):
 
        python3 -I splice.py "<previous page>.html" . "<new page>.html"
 
-   It swaps in the new app code, template head and end, and built-in packs, and keeps the old page's packed data, byte for byte. It refuses pages older than v0.19 (different packing); for those, recover `data.json` first (`tools/recover_data_json_v018.py`, in project files `character-builder/v0.18-slim/`) and use `assemble.py`.
+   It reads the rules data out of the old page (any page from v0.19 on) and builds the new one the same way as `assemble.py`.
 
-Check after either build: splicing the source into its own page must give a byte-identical file, and the page should be about 9.3 MB. The version is `BUILDER_VERSION` in `src/00-core.js` plus the two strings in `template.html` (the `<title>` and the header `<h1>`); change all three together.
+Check after either build: splicing the source into its own page must give a byte-identical file, and the page should be about 12.8 MB. The version is `BUILDER_VERSION` in `src/00-core.js` plus the two strings in `template.html` (the `<title>` and the header `<h1>`); change all three together.
 
 ### How the page stays fast
 
-- Packed text is stored as **b7**: compressed bytes written 7 bits per character (`pack_lib.py`, decoder `unpackText()` in template.html), about 14% smaller than base64. The three values a `<script>` block can't hold raw (NUL, CR, `<`) become one two-byte character that also carries the next 7 bits.
-- Core rules data, the built-in homebrew packs and the app code are gzip + b7 in `<script id="data">`, `<script id="homebrew">` and `<script id="app">`. A boot script at the end of template.html unpacks all three with DecompressionStream, then starts the app.
-- Guide details (ratings, builds, build paths) are packed several guides to a block of about 256 KB (raw DEFLATE + b7, `<script id="pack-N">`, a JSON array). Only a small index (name, builds list, build path list) loads at start; `fullGuide(g)` unpacks its block (`g.z`, place `g.zi`) the first time that guide is opened.
-- Long text fields (archetype text by class, class text, class options, item text, racial trait and trait text) are packed the same way, small groups sharing a block. `installLazy()` puts getters on them, so they unpack on first read. `unpackBlock()` keeps each unpacked block, so blocks shared by several guides or groups unpack once.
-- splice.py only works on pages with this packing (v0.19 on); for an older page, recover data.json from it and run assemble.py.
+- Packed text is stored as **t125**: compressed bytes written in 125 plain ASCII characters, 7 bits in most of them (`pack_lib.py`, decoder `unpackText()` in template.html). ASCII only on purpose: one character beyond it makes a browser keep the whole text at two bytes a character and read it at half the speed.
+- Core rules data, the built-in homebrew packs and the app code (shrunk by esbuild; top-level names stay as they are) are gzip + t125 in `<script id="data">`, `<script id="homebrew">` and `<script id="app">`. The boot script in template.html has two halves: the first starts unpacking these three with DecompressionStream, then the packed blocks follow, and the second half starts the app.
+- Everything else is LZMA + t125 in blocks (`<script id="pack-N">`), unpacked by `src/00-unlzma.js` when first needed. Guide details lie several to a block (`fullGuide(g)`). Long texts (`LAZY` in page_data.py) have getters, `installLazy()`: code just reads `rec.text`. Reading the texts of a whole list opens many blocks, so a list shows them with `lateBrief()`. Items and feats lie in smaller blocks, because a sheet reads a few here and there.
+- The large tables of the app (`DATA_MODULES` in pack_lib.py: play styles, class builds, workshop plans) are blocks too, opened when the code first names them (`packedConsts()`).
+- **One answer per question:** `inFrame(f)` and `framed(key, make)` in `00-core.js` keep answers such as "how many fighter levels" for one calculation or one drawing. `tests/frames.js` checks every kept answer against a fresh one; run it after changing anything that runs inside `calc()` or a view.
+- The sheet writes only the pages that read differently (`drawSheet`), and stays in the page while it is closed. Inside Roll20 the sheet covers everything, so the tab behind it is drawn when the sheet is closed (`VIEW_OWED`).
+- The first time, the builds on the Start tab are looked up after everything else is on the screen (`countStyles`).
+- Long lists are written when the pointer or the keyboard reaches them: `lateSel()` for a class on each of 20 levels, `datalist()` for the search boxes (a test that reads one calls `fillList(id)` first).
 - Long option lists go into `#lists` once (`datalist()`), not into each view.
 
 ### What build_data reads
@@ -84,6 +87,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 
 | File | What it holds |
 |---|---|
+| 00-unlzma.js | `unlzma(bytes, size)`: unpacks one packed block (LZMA) |
 | 00-core.js | helpers, `withCaster` (show a second caster's spells through the same views), unpacking (`unpackBlock`, `installLazy`, `fullGuide`), guide links (`guidePdf`, `gLink`), data indexes, guide ratings (`useClass`, `addRatings`: with gestalt the second guide's ratings are merged, higher wins; `RLIST`; `sq`: the rating stars), Elephant in the Room overlay (`RAT_E`, `EITR`) |
 | 10-model.js | the character object (`blank`, `blankFor`), save and load |
 | 12-classes.js | gestalt sides (`gestaltOn`, `SIDES`, `clsAt(l, side)`, `classesAt`, `sideClasses`, `hdAt`, `skpAt`), multiclass levels, casting classes and caster levels (`casterInfos`, one per gestalt side; `casterInfo` is the first), `genericRules` for classes with no module (with `CLASS_FEAT_PICKS`), class hooks across held classes (`hookAll`), shared parsing helpers (`namesIn`, `choiceText`, `powersIn`, weapon groups), proficiencies (`profList`, `profFeatHeld`, `proficientWith`), prestige requirement check |
@@ -316,7 +320,7 @@ These are the rules that let the builder grow version after version without brea
 - **No personal names** in source, comments, built-in packs or test data. Credits say Critical Fail Labs.
 - **Guide JSON shape.** The builder relies on the guide fields named in `slim()` (`KEEP_RATING`, `BUILD_INDEX`, `PATH_INDEX`) plus `ratings`, `builds`, `build_paths`, `ask_your_gm`, `eitr`. Renaming one would need a builder change; adding new fields is safe.
 - **Vendor code stays untouched.** Update it only by replacing the whole file with a newer release.
-- **Speed is a feature.** Keep start-up near 0.4 s and a tab redraw under about 75 ms: pack big text lazily (`LAZY` in assemble.py), keep long option lists in `#lists` (`datalist()`), and filter lists without re-rendering the tab.
+- **Speed is a feature.** Keep start-up near 0.4 s and a tab redraw under about 75 ms: pack big text lazily (`LAZY` in page_data.py), keep long option lists in `#lists` (`datalist()`), and filter lists without re-rendering the tab.
 
 Changes that would put stability at risk, and should be planned rather than patched in: per-build ratings inside the guides (a guide field, so a builder change too), a visual redesign that rewrites the views at the same time as rules work, renaming guide JSON fields, and per-class hacks in shared files.
 
@@ -377,6 +381,8 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `gambit-party.js` (`--count=12 --from=1 --part=1/4`) | everything of the Gambit table on one character: numbers worked out a second time from the rules, then random characters through every tab, saves, levels 1 to 20 and the exports |
 | `languages.js` (`<page> 3000` for the number of made-up characters) | languages: every race against a table written by hand, made-up characters against a sum worked out apart, single rules, the card, sheet and exports |
 | `safe-start.js` | every class and ready-made build opens as the first character of a page (no rule may need an earlier calculation), and one that fails is kept (v0.48.1) |
+| `roll20-embed-start.js` | the copy inside Roll20, before anything is drawn: a sheet of every class can be read |
+| `roll20-late-helper.js` | a kept character's Roll20 link is picked up also when Chrome adds the helper after the builder has started (v0.52) |
 | `build-faults.js` | the faults found while writing the build guides (v0.48): prestige entry, feats and ranks that stay when the level goes up, uses a day, eidolon points |
 | `disguise.js` | The Disguise build Rodger at six levels and the rules it leans on: seance boon, luck, kits, No Name, requirements, archetypes of two classes |
 | `legacy-builds.js` (third argument as `play-styles.js`) | builds that left the lists: found, on no list twice, no guide plan lost, shown and hidden by the button, each builds at 5 and 20 |

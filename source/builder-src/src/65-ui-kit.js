@@ -5,12 +5,31 @@
    returns to the same box so several items can be added from the keyboard. */
 
 /* Long option lists (<datalist>) live in #lists, outside the view, and are rebuilt only when their key changes,
-   so re-rendering a tab doesn't re-parse thousands of <option>s. Returns '' so it can sit inside a view template. */
+   so re-rendering a tab doesn't re-parse thousands of <option>s. They are written when their box is reached (fillList).
+   Returns '' so it can sit inside a view template. */
+const LIST_BUILD = {}; // id -> build, for a list that isn't written yet
 function datalist(id, key, build) {
   let el = document.getElementById(id);
   if (!el) { el = document.createElement('datalist'); el.id = id; document.getElementById('lists').appendChild(el); }
-  if (el.dataset.key !== key) { el.innerHTML = build(); el.dataset.key = key; }
+  if (el.dataset.key !== String(key)) { el.dataset.key = key; LIST_BUILD[id] = build; const box = document.activeElement; if (box && box.list === el) fillList(id); }
   return '';
+}
+function fillList(id) { const build = LIST_BUILD[id]; if (build) { delete LIST_BUILD[id]; document.getElementById(id).innerHTML = build(); } }
+for (const ev of ['pointerover', 'pointerdown', 'focusin']) document.addEventListener(ev, e => { const id = e.target.getAttribute && e.target.getAttribute('list'); if (id) fillList(id); }, true);
+
+/* The first line of a long text, in lists of many records: a text that is still packed is filled in right after the list is on
+   the page, because unpacking those of a whole list takes a slow computer the better part of a second. */
+const LATE_TEXT = new Map(); // id of its place -> () => what to write there
+let lateCount = 0;
+function lateBrief(rec, n, clean = t => t, before = '') { // before: stands in front of it, when there is a text
+  const write = () => rec.text ? before + esc(briefText(clean(rec.text), n)) : ''; if (!(Object.getOwnPropertyDescriptor(rec, 'text') || {}).get) return write();
+  const id = 'late' + ++lateCount; if (!LATE_TEXT.size) afterPaint(() => fillTexts(12)); LATE_TEXT.set(id, write); return `<span id="${id}">…</span>`;
+}
+/** Writes them, for `ms` at a time, so that a click in between is answered. */
+function fillTexts(ms = Infinity) {
+  const end = performance.now() + ms;
+  for (const [id, write] of LATE_TEXT) { LATE_TEXT.delete(id); const el = document.getElementById(id); if (el) el.outerHTML = write(); if (performance.now() > end) break; }
+  if (LATE_TEXT.size) setTimeout(() => fillTexts(ms));
 }
 const weaponDatalist = () => datalist('weaponList', techKey(), () => D.equipment.filter(e => /^weapons/.test(e.g || '') && techFits(e)).map(e => e.n).map(w => `<option value="${esc(lc(w))}">`).join(''));
 // a picker's option list changes with its length, its ends, the class and guide (ratings) and the EitR and 3.5e switches

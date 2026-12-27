@@ -3,14 +3,6 @@
    list"). TEXT_PICKS names, per class, the pick, the feature in the class table, the heading the list follows and the
    heading that ends it; the options are read from the text, so their rules open with a click. rows: what an option changes
    besides its text (fields as in 66-option-effects.js). Picks with rules of their own come after the table. */
-// The class data stops in the middle of the esoteric knight's Eldritch Weapon; the rest of the printed text (Chronicle of Legends, OGL)
-{ const k = D.classes['Esoteric Knight']; if (k && /defending, frost$/.test(k.text)) k.text = k.text.replace(/frost$/, `flaming, frost, keen, merciful, or shock. This benefit stacks with (but cannot duplicate) any existing weapon enhancements. The esoteric knight can alternatively cause the weapon to be treated as cold iron or silver for the purpose of bypassing damage reduction for 1 minute.
-
-Phantom’s Armory (Su): By expending a 2nd-level spell slot as a swift action, the esoteric knight can cause her attacks (whether weapon attacks or kinetic blasts) and her armor to be treated as ghost touch weapons and armor for 1 minute, regardless of weapon or armor type or any other abilities modifying the weapons and armor.
-
-Shadow Projection (Su): By expending a 3rd-level spell slot as a standard action, the esoteric knight can summon a phantom ally resembling herself. This ability functions as the shadowdancer’s summon shadow ability except that the summoned creature remains for 1 minute per esoteric knight level, and there is no penalty for the creature’s death or dismissal.
-
-Step through Reality (Sp): By expending a 3rd-level spell slot as a swift action, the esoteric knight can teleport to a space within 30 feet as if using dimension door. This movement does not provoke attacks of opportunity. The esoteric knight cannot bring other creatures with her.`); }
 const prestigeOptions = new Map(); // "class|heading" -> records, read once
 function classTextOptions(cls, start, end, rows = {}) {
   const key = `${cls}|${start}`; if (prestigeOptions.has(key)) return prestigeOptions.get(key);

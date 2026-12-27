@@ -16,7 +16,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
     // the switch: off by default; lists, buttons, search
     C = blankFor('Rogue'); want('off for a new character', C.thirdParty, false); R = calc();
     want('archetype hidden', archs().includes(SM), false); want('Official ones stay', archs().includes('Scout'), true); want('class button hidden', view('start').includes(`data-cls="${LSAM}"`), false);
-    want('search', srSearch(SM).some(r => r.n === SM), false); want('level list', view('class').includes(LSAM), false); const items = () => { view('gear'); return document.getElementById('itemList').innerHTML; }; want('materials hidden', /THIRD PARTY/.test(items()), false);
+    want('search', srSearch(SM).some(r => r.n === SM), false); want('level list', view('class').includes(LSAM), false); const items = () => { view('gear'); fillList('itemList'); return document.getElementById('itemList').innerHTML; }; want('materials hidden', /THIRD PARTY/.test(items()), false);
     want('play styles', PLAY_STYLES.some(s => styleBuilds(s.id).filter(styleFits(s.id)).some(b => /Legendary/.test(b.cls))), false);
     const without = featPool().length; C.eitr = true; want('Elephant in the Room needs no switch', featPool().filter(f => (f.tags || []).includes('third-party')).length > 50, true); C.eitr = false;
     C.thirdParty = true; want('feats', featPool().length - without, 6); want('archetype offered', archs().includes(SM), true); want('class button', view('start').includes(`data-cls="${LSAM}"`), true); want('search on', srSearch(SM).some(r => r.n === SM), true); want('materials', /THIRD PARTY/.test(items()), true);

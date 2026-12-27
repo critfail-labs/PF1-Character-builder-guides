@@ -19,7 +19,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   // a class picked on purpose stays, and is pointed out while it has no levels
   await page.selectOption('[data-p="favored"]', 'Wizard'); await is('picked Wizard', 'Wizard', 0); ok('note', !!await page.$('#favNone'));
   await page.evaluate(() => { switchClass('Fighter'); render(); }); await is('kept when the main class changes', 'Wizard', 0);
-  await page.selectOption('[data-p="classLevels.1"]', 'Wizard'); await is('counts on its level', 'Wizard', 1); ok('note gone', !await page.$('#favNone'));
+  await page.focus('[data-p="classLevels.1"]'); await page.selectOption('[data-p="classLevels.1"]', 'Wizard'); await is('counts on its level', 'Wizard', 1); ok('note gone', !await page.$('#favNone'));
   await page.evaluate(() => { switchClass('Wizard'); render(); }); await is('main class becomes the picked one', 'Main class (Wizard)', 6);
   await page.selectOption('[data-p="favored"]', 'Rogue'); await page.click('[data-act="favMain"]'); await is('button', 'Main class (Wizard)', 6);
   // every sample build: never its own main class, and the favored class is unchanged by a save and reopen
