@@ -311,8 +311,8 @@ const CHOICE_HOOKS = {
   featSlots: c => n => choiceFeats(c, n),
   bonusKnown: c => (R, n) => Object.fromEntries(Object.entries(choiceSpells(c, n)).filter(([s]) => R.spd[s] != null)),
   calc: c => R => { if (c === 'Shaman' && !replacedBy('spirit magic') && !(hasArch('Unsworn Shaman') && levelsIn(c) < 2)) { R.domainSlots = true; R.slotLabel = 'spirit magic'; } },
-  classCard: c => (R, n) => choiceCard(c, n, R) + familiarCard(c, R) + petBlockCard(c, n) + evoCard(c, n) + petFeatCard(c, n) + (c !== 'Druid' && (wildSource() || {}).cls === c ? wildShapeCard(R) : ''), // 75-familiar-view.js, 75-pet-view.js, 67-eidolon.js
-  todo: c => (R, n) => [...choiceTodo(c, n), ...familiarTodo(c), ...evoTodo(c, n)],
+  classCard: c => (R, n) => choiceCard(c, n, R) + familiarCard(c, R) + petBlockCard(c, n) + evoCard(c, n) + petFeatCard(c, n) + servantCard(c) + (c !== 'Druid' && (wildSource() || {}).cls === c ? wildShapeCard(R) : ''), // 75-familiar-view.js, 75-pet-view.js, 67-eidolon.js
+  todo: c => (R, n) => [...choiceTodo(c, n), ...familiarTodo(c), ...evoTodo(c, n), ...servantTodo(c)],
   open: c => (R, O, n) => { choiceOpen(c, n, O); familiarOpen(c, O); evoOpen(c, n, O); },
   resources: c => (R, n) => c === 'Witch' ? bondedResource(n) : [],
   afterSkills: c => (R, n) => choiceSkills(c, n, R),

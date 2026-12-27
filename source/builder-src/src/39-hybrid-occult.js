@@ -75,10 +75,6 @@ addClassFx({
     ['Crystal Tender', 'reciprocal resonance', 4, n => `dr =${Math.floor(n / 4)} vs adamantine`, 'Reciprocal resonance'], ['Spirit Warden', 'unnatural mien', 1, 'skill:Intimidate +2 when demoralizing'],
     ['True Silvered Throne', 'esoteric rites', 8, n => `skills insight +${UP(8, 4, 5)(n)} when performing an occult ritual`],
   ],
-  'Spiritualist': [
-    ['Onmyoji', 'spiritual resistance', 1, saveVs(n => 2 + Math.min(3, Math.floor(n / 6)), 'the magic of fey, outsiders and incorporeal undead'), 'Phantom in your mind'],
-    ['Seeker of Enlightenment', 'echoes of expertise', 1, n => `saves +${n >= 12 ? 4 : 2} vs mind-affecting effects`, 'Phantom in your mind'],
-  ],
   'Vigilante': [
     ['Faceless Enforcer', "enforcer's wrath", 6, 'skill:Intimidate +4 when no other foe is within 30 ft.'], ['Hangman', 'bound to truth', 3, skillWhen('Sense Motive', halfLevel, 'when a creature in your noose lies')],
     ['Hidden Current', 'stealthy swimmer', 2, 'skill:Stealth circumstance +5 when moving between land and water'], ['Imperial Agent', 'false flag', 5, 'skill:Disguise circumstance +20', 'False flag, among outsiders'],

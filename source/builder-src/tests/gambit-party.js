@@ -56,7 +56,7 @@ const url = 'file://' + path.resolve(process.argv[2]), [part, parts] = opt('part
 
   await page.evaluate(fs.readFileSync(path.join(__dirname, 'weird-maker.js'), 'utf8')); const info = new Map(); let made = 0;
   for (let i = from + part - 1; i < from + count; i += parts) {
-    errors = []; const r = await page.evaluate(i => WEIRD.run(i, true), i); made++; for (const l of r.log) if (/^INFO/.test(l.kind)) info.set(l.kind, (info.get(l.kind) || 0) + 1); else fails.push(`${r.id}\n     ${l.kind}: ${l.msg}`);
+    errors = []; const r = await page.evaluate(i => WEIRD.run(i, 'gambit'), i); made++; for (const l of r.log) if (/^INFO/.test(l.kind)) info.set(l.kind, (info.get(l.kind) || 0) + 1); else fails.push(`${r.id}\n     ${l.kind}: ${l.msg}`);
     const ctx = await browser.newContext(), again = await ctx.newPage(); again.on('pageerror', e => errors.push('opened again: ' + String(e.stack || e).slice(0, 400)));
     await again.addInitScript(c => localStorage.setItem('pf1-builder-v2', c), r.C); await again.goto(url); await again.waitForFunction(() => document.getElementById('view').innerHTML).catch(() => {});
     const look = '[C.name, localStorage.getItem("pf1-builder-held") || "", R.hp.main, R.ac.total, R.save.will.total, C.powers.length, (C.profile || {}).id, R.wealth.paid, JSON.stringify([C.souls, C.skin, languagesKnown()]), C.gear.map(g => g.holds || "").join("/")].join()';

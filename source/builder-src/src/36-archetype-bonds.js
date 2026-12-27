@@ -77,6 +77,25 @@ const compBarred = (rec, rules = bondRules()) => { for (const r of rules) if (r.
 /** The animals the character may take, and what an archetype says about them. */
 const companionList = () => { const all = D.companions || [], rules = bondRules().filter(r => r.is); if (!rules.length) return all;
   const now = rules.map(r => ({ ...r, count: levelsOf(r.cls) })); return all.filter(r => !compBarred(r, now)); }; // levels counted once, not for every animal
+/** The animals a class's own text names; a class that isn't here takes any animal (druid, hunter, the Animal domain). An archetype's row above goes first. */
+const CLASS_ANIMALS = {
+  Ranger: compNamed(/^(Badger|Bird \(|Camel|Cat, Small|Dire Rat|Dog$|Horse|Pony|Snake, |Wolf$|Manta Ray|Octopus|Squid$)/), Cavalier: steeds(4), Samurai: steeds(4),
+  Paladin: r => (isMed() ? /^(Horse|Camel)$/ : /^(Pony|Boar|Dog)$/).test(r.n),
+};
+/** The classes that give the companion, and whether one of them may take any animal a druid may. */
+const companionGivers = () => { const out = []; hookAll('companionLevel', (h, n, cls) => { if (h(n) > 0) out.push(cls); }); return out; };
+const anyAnimal = (by = companionGivers()) => !by.length || by.some(c => !CLASS_ANIMALS[c]);
+const companionType = r => (/Companion Type (\w+)/.exec(compText(r)) || [])[1] || 'Animal';
+/** Whether an animal is one the character's classes name, so that it takes no feat and no word from the GM. */
+const companionUsual = (r, by = companionGivers()) => bondRules().some(x => x.is) || (anyAnimal(by) ? companionType(r) === 'Animal' : by.some(c => CLASS_ANIMALS[c](r, levelsOf(c))));
+/** The animals to choose from in groups [heading, records]: first what the character's classes name, then what takes a feat, an archetype or the GM. */
+function companionGroups() {
+  const list = companionList(); if (bondRules().some(r => r.is)) return [['', list]];
+  const by = companionGivers(), free = anyAnimal(by), G = new Map(['usual', 'ask', 'Vermin', 'Plant', 'Monstrous'].map(k => [k, []]));
+  for (const r of list) { const type = companionType(r); G.get(companionUsual(r, by) ? 'usual' : type === 'Animal' ? 'ask' : type).push(r); }
+  const name = { usual: free ? 'Animals' : `On the ${lc(by[0])}'s list`, Vermin: free ? 'Vermin (mindless: no feats)' : 'Vermin (ask your GM)', Plant: 'Plants (Treesinger, Plant Master)', Monstrous: 'Monstrous (needs the feat Monstrous Companion or Monstrous Mount)', ask: 'Other animals (ask your GM)' };
+  return [...G].filter(x => x[1].length).map(([k, l]) => [name[k], l]);
+}
 const compLimitText = () => bondRules().filter(r => r.what).map(r => `${r.arch}: ${r.what}.`).join(' ');
 /** A rule by which the archetype itself gives the companion, for class level n. */
 const bondGiven = (cls, n) => bondRules(cls).find(r => r.at && n >= r.at && (!r.optional || C.comp.kind));

@@ -2,6 +2,128 @@
 
 Newest first. Developer notes written when each version was made: file names, data fields and save-format changes. For how to build, test and release the current version, see README.md and RELEASE.md.
 
+## v0.53 (companions with ready builds, inventory, sharing a character)
+REV 53, no migration step: every new save field is optional, and older builders drop what they don't know. The rules data differs from v0.52 in the familiars only.
+
+### Animal companions
+- **18 guides with 42 ready builds for animal companions and mounts** (companion-guides/*.txt): ten for druids, then ranger, hunter, paladin, cavalier and samurai (two), cleric, barbarian and brawler, sorcerer. The Companion tab has one box, "Ready builds". Classes that may take any animal also see the druid builds.
+- **The guide format takes several builds, classes, roles and kinds of creature** (`GUIDE_KINDS`, tools/companion_guides.py). A new kind is a row in its own file.
+- **All 214 animals checked against their text** (new 75-companion-animals.js): about 60 lost special qualities, speed or attacks at their growth step, or never got bonus feats; second attack at 9th is listed; T. rex bites with double Strength; hooves of a trained horse are primary; typing errors in the rules text are read.
+- **Feats of an animal are checked** (new 75-companion-feats.js): list for animals, base attack bonus, ability scores. Mindless vermin have none until Intelligence is raised.
+- **The Animal drop-down is grouped**: first what the class's list names (ranger, cavalier, samurai, paladin), then animals to ask for, vermin, plants, monstrous.
+- Fallow's Warcat guide: Toughness is its 1st feat and Weapon Focus its 2nd, because the first can't ask for a base attack bonus.
+- Save format unchanged. New test `companion-builds.js`.
+
+### Eidolons
+- **Five guides with 13 ready builds for eidolons** (companion-guides/eidolon-*.txt; `GUIDE_KINDS.eidolon` in the new 75-eidolon-guides.js): cats that pounce, weapon users, a grappler, skill helpers, and the original summoner. "Ready builds" is on the eidolon card, also before a base form is chosen; one press sets subtype, form, evolutions of the level, feats and skills. Evolutions are chosen anew at every level.
+- **Evolutions are checked** (new 67-eidolon-rules.js): base form, limbs, tail, other evolutions, Charisma, subtype, how often, most attacks. What doesn't fit is named beside the evolution and in the open items. Quick building only takes what fits.
+- **Everything a subtype gives counts** (`PET_SUBTYPE`, `SUBTYPE_DEFENSE` in the new 75-eidolon-powers.js): damage reduction, resistances, immunities, spell resistance, healing, senses, later evolutions, choices such as the genie's gift. The card, the sheet, Roll20 and Foundry show defenses, senses and powers with their save DCs.
+- **An eidolon can hold a weapon**: name, enhancement, proficiency, two hands, second and third attack; natural attacks beside it are secondary.
+- Aspect and Greater Aspect take points out of the pool (`C.pet[cls].aspect`). Small base forms pay 2 points for Medium.
+- Archetypes: Synthesist has its own fused numbers, and Construct Caller, Devil Binder, Devil Impostor, First Worlder, Morphic Savant, Unwavering Conduit, Pyroclast, Shaitan Binder, Twinned Summoner, Wild Caller, Naturalist and Soulbound Summoner follow their text.
+- A guide's number table slides sideways on a phone instead of printing its columns over each other (template.html).
+- Save format: new optional fields in `C.pet[cls]` (weapon, aspect, free with ids such as "8b"); no REV step. New test `eidolons.js`.
+
+### Phantoms
+- **Everything particular to phantoms is in one file** (75-phantom.js): the 15 emotional focuses (`PHANTOM_FOCUS`), the archetypes (`PHANTOM_ARCH`, added to `PET_ARCH`), the situations of a fight (`FIGHT`) and what the phantom gives its master. The rows that lay in 38-class-fx.js, 38-other-class-fx.js, 39-hybrid-occult.js and 75-pet-calc.js moved there.
+- **"In a fight" on the card**: attacks, damage, AC and hit points with Power Attack and each power of the focus that changes them, alone and together, and the save DC of its powers.
+- Put right: archetypes that change the phantom (Death Druid, Plague Eater, Grim Apostle, Geist Channeler, Shadow Caller, Haunted, Hag-Haunted, Involutionist, Priest of the Fallen...), Emotional Conduit's spells, Phantom Ally, extra feats of the Tengu's favored class bonus, warnings for a Large phantom or a focus the archetype doesn't allow.
+- "Deals damage as if one size larger" doesn't add up with Improved Natural Attack or another effect of its kind (`asIf` on an attack row), only with real growth. Two growths don't add up either.
+- `DIE_UP` goes on after 4d8 and 6d6 (6d8, 8d6, 8d8). Before, bigger dice stopped growing there, for animal companions as well.
+- **25 ready builds in seven guides** (`companion-guides/phantoms-*.txt`), with or without The Elephant in the Room. The simulator and the text templates are in the project files, `v0.54-work/phantoms/`.
+- New test `phantoms.js`.
+
+### Familiars
+- **Numbers of a familiar follow the rules throughout** (75-familiar-numbers.js, taken out of 75-familiar-calc.js): the better of its own and the master's saves and skill ranks, Strength for damage, natural armor and Intelligence by master level, spell resistance, size and reach, what Familiar Bond without its second feat leaves out.
+- **Everything that changes a familiar is one row** in 75-familiar-gifts.js: classes, archetypes, feats (Familiar Folio feats and Mauler's Endurance too), favored class bonuses, alternate racial traits. New sources of a familiar in 75-familiar-calc.js.
+- Archetypes: battle form of the mauler, evolutions of the figment, studied skills of the sage; one that trades away an ability the familiar never had is refused (`famArchBar`), and the publisher's answer on Improved Familiar counts.
+- Creature data (familiars.py): cut-off lines repaired, spell-like abilities, languages, poison, fast healing, elementals by element, planar templates, Clockwork Spy, Eyeball, Wasp, Leaf Leshy; the impundulu serves with an imp's statistics. **A page made by splice keeps the old creature data: run `tools/refresh_familiars.py` on data.json once.**
+- **Seven guides with 29 ready builds** (`companion-guides/familiar-*`, 75-familiar-guides.js): battle pet, bodyguard, courier, wand hand, scholar, scout, quiet passenger. The box is there before an animal is chosen.
+- Tests: `familiar.js` extended, new `familiar-guides.js`. New save fields in `C.fam` only; older builders drop them.
+
+### The rarer companions
+- **Seven guides with 26 ready builds**: drake, homunculus, corpse companion, shadow, fiendish servant, Monstrous Companion and cohort (companion-guides/*.txt; rows of `GUIDE_KINDS` in 76-creatures-in-guides.js and 77-cohort-kinds.js, each with its own `picksText`). A cohort's build is a class build by name: "Use this build" fills the maker.
+- **Creatures the builder knew only as text have numbers now** (75-servants.js, tables in 75-servants-data.js from tools/servants.py): the corpse companion (Undead Lord, Undead Master, Alchemical Zombie) from any body of the six Bestiaries, the shadowdancer's shadow, the antipaladin's fiendish servant, and creatures as cohorts. 75-promethean.js: the homunculus of a promethean alchemist, on the table eidolon and phantom share.
+- **Cohorts by every rule that gives one** (77-cohort-kinds.js): Squire, Vile Leadership, Monstrous Companion, archetypes, each with its own limits; `C.lead.by` when there are several.
+- Genie-Touched Companion and Companion Figurine change the animal companion (75-companion-steeds.js).
+- `petBlock` takes `own`, `hd`, `bab`, `base`, weapon attacks and other ways to attack; `PET_LOOK` gives a kind of creature its words in the shared card; `petGuides` puts ready builds into that card for every kind with a row in `GUIDE_KINDS`; `abilityFocus` adds +2 to a creature's breath or poison.
+- Save format: new optional fields in `C.pet[class]` (body, variant, unholy, creature, classSkills), `C.pet.Cohort`, `C.lead.by`. No REV step. New test `rare-companions.js`.
+
+### All of it together
+- Comparing with a ready build works on a copy of the character (`calcWith`). Before, an eidolon looked at while its summoner was at a lower level lost the feats of the later levels.
+- New test `creatures-party.js`.
+
+### Suggestions on touch screens
+- On a phone, every box with a list of suggestions (items, weapons, spells, archetypes, skills, talents, evolutions...) used the browser's own list, which opened above or below the box, over the page or the keyboard, and which a page can't place or style. On touch screens (`pointer: coarse`) the new `src/71-suggest.js` shows the list itself: solid, full width, from the box down to the keyboard. With too little room the page first moves the box to the top. Matches: all typed words, in any order; names that start with the text first.
+- The feat box's list stands in the same place on touch screens. With a mouse nothing changes.
+- Views need nothing for it: they write `list="..."` and a `<datalist>` as before. New test `tests/suggest.js`. Save format unchanged.
+
+### Homebrew items in groups
+Code and homebrew.json only. No REV step, no new field in a save.
+- **Homebrew tab:** items and gear to buy are one card, in groups (new `56-homebrew-groups.js`): weapons, grenades bombs and traps, worn items, pocket and belt tools, healing and drugs, tools and devices. What the character owns stands on top. Groups fold; on a phone they start closed. The search opens the groups it finds something in. Folder and pack files are in a fold.
+- New field `group` on pack entries of type `item` and `gear`: a key of `HB_GROUPS` or any words for a group of its own. Without it the group comes from the attacks and the slot, so older packs need no change. The pack maker has a box for it.
+- **Gear tab:** the homebrew card uses the same groups; an item shows its summary and choices, and its text once instead of twice.
+- Ticking an item no longer moves the page or loses the keyboard focus (`hbPick`).
+- Fixed: homebrew gear with an amount in its name ("Smoke Pin ×2") counts as owned.
+- The three oldest Gambit items have a summary.
+
+### What is in the infuser, on Roll20 too
+Code only, same rules data; saves need no step.
+- **Homebrew gear a character owns stays known without its campaign switch** (`hbGearKept()`, 56-homebrew-gear.js). A sheet read from Roll20 doesn't say that the table plays the Gambit, so the Aromatic Pocket Infuser on it was an unknown item: no box for the potion, no three uses a day, no Spell-Like row.
+- **The Spell-Like row names what is in it**: "Aromatic Pocket Infuser (Haste)", with the first lines of that spell in its text. Another potion renames the row and keeps the used count (`lkDiff()`).
+- **The potion survives Roll20**: it stands in the notes of the gear row ("Potion inside: Haste") and is read back from there, or from brackets behind the item's name (`holdsWhat()`).
+- The box for it is on the Homebrew tab too, once the item is ticked. Linking opens the "only in the builder" list when something with limited uses is in it.
+
+### Two caster tools
+Data in `homebrew.json` (new pack `gambit-caster-tools`); saves need no step.
+- **Puppet hands and Rendering Diagnosis** (Gambit R0053, R0054), text verbatim, with their 4th, 8th and 12th-level powers and the choice at 12th.
+- **Powers of an item stand with the abilities**: a feature with a `summary` is on the sheet, in Roll20 and in Foundry from its level on (`hbItemPowers()`, 55-homebrew.js). A summary may hold formulas; `score` is the casting score itself. Homebrew names among the abilities on the sheet open the text.
+- **An item's power can put spells on the list** (`spells` on a feature, `hbItemSpells()`): Rendering Diagnosis adds the spells that inflict bleed from 8th level.
+- Price and slot of the tools are still open: `price` (a number) and `slot` in the pack.
+- New test `caster-tools.js`.
+
+### Companion guides
+Same rules data, same save format.
+- **Companion guides** (75-companion-guides.js): a tested build and a guide for one animal, seen by everyone or only while a character of the Gambit menu is picked. First one: Fallow's Warcat. Texts and number tables in `companion-guides/`, made into `companion-guides.json` by `tools/companion_guides.py`, packed beside the build guides; `bgIndex().comp` holds what the card needs.
+- The card on the Companion tab says what to cast at the druid level, compares the animal with the guide's build (`calcWith()`), and puts the build on with one click; Undo takes it back.
+- A guide can bring a number table of its own (`table`, `bgOwnTable()` in 53-build-guides.js) and can do without a race.
+- Fixed: with The Elephant in the Room on, Weapon Focus counts for all natural attacks of a companion (a weapon group), not only the first.
+
+### Abilities to use
+Code only, same rules data, same save format.
+- **One block "Abilities to use" on page 1 of the sheet**, under Attacks (82-abilities-view.js). It takes the place of "Extra powers" and "Hero points" on page 1 and "Spell-like abilities and uses per day" on page 3. Groups: every day, from your gear, any time, hero points. Each row: name, origin and action, boxes with how many are left, what it does; a long text opens in place.
+- Class features and picks that are counted there are not listed a second time below. That list ("Class features & always on") says what each one does and opens it; what an archetype replaced is one line at its end.
+- Play has the same rows, shorter, in place of "Per-day uses" and "Extra powers"; inside Roll20 two tight lines each.
+- On paper the extra powers and soul kind uses print in full. `sheetPowers`, `playPowers`, `powSwitches` and `sheetHero` are gone (`powSwitchBtn`, `sheetSoul`).
+- New test: sheet-uses.js.
+
+### Sharing a character in a chat
+Code only: same data, same save format, same character files.
+- **Share** (More menu, after Save, on the phone in the header): the character file, or a **short code** that fits in a Discord message (2,000 characters). A level 7 character of 19,000 characters becomes 780. One that is still too long, because of long notes or a backstory, becomes two or more messages. The picture is not in a code.
+- **Open > Paste a character** takes a short code, with or without the rest of the message, or the text of a character file. A short code can also be pasted anywhere on the page, or opened as a .txt file.
+- New files 85-share.js, 85-share-code.js, 85-share-data.js, tests/share.js. `importText(text, name)` is the part of `importFile` after reading. `hbUnused(item)` is the state of a homebrew item nobody touched.
+- Phone app: "Send to Discord" opens Discord with the character file attached; without Discord, the phone's share menu. `PhoneApp.sendTo` and `PhoneApp.paste` are new. The app still has no internet permission.
+
+### Builds that fill in one character's blanks
+- **A profile of the Gambit table can bring builds of its own** (58-character-plans.js, card in 74-character-plans-view.js on the Start tab, only while that character is picked). Fallow has 12. One press fills what is open up to the present level: feats (also bought ones, and a slot that says "Undecided"), trait, skill ranks, languages, prepared spells, skinshaping, companion. Gear stays; the plan's homebrew tools are switched on once.
+- `C.profile.fill` records what was put in, so another build, or the same one after a level-up, replaces it, and what the player changed since stays. Older builders drop the field and nothing else. No REV step.
+- The builds are `plan` in `gambit-characters.json`. Metamagic spells are written "Entangle (quickened)" and only prepared with the feat (`PLAN_META`).
+- New test `character-plans.js` (every build at every level from 7 to 20).
+
+### Item tiers and wand charges
+- **Every item sold in tiers has a Tier drop-down on its gear row** (00-item-tiers.js, 68-item-tiers-view.js): over 400 items, from metamagic rods and Pearls of Power to Ioun stones and tents. Choosing one changes name, price, effect and description, also in an open panel. The amount ("×2"), a remark in the name and effects typed by hand stay. Replaces the Grade menu.
+- An item picked without a tier starts at its cheapest one (`startTier`). Rows of older characters stay as they are; one without a tier in its name is told by its price, or the menu says "choose".
+- New effects: Swordlord's Cloak, Protean Cloak, Headband of Aerial Agility, Ironbound Ring (Master), Infernal Cord (Greater), each Necklace of Beast's Might.
+- **Wands have a number of charges** (36-gear-charges.js): 1 to 50 in the item maker, and the price follows (`made.charges`). "Charges left" on the gear row (`g.charges`, as before for the Electric Soul) doesn't change what was paid, only what the wand sells for; the sheet, Roll20 and Foundry show it. Staves have it too, out of 10.
+
+### Inventory on the Gear tab
+- **The gear table is an inventory now** (70-gear-list.js): one line per item with amount (minus and plus), weight and price, sorted into Worn and held, Not worn, Magic items, Consumables, Mundane gear, Worn by your companion, Mounts and vehicles (`gearGroup`). A click on a line opens its editing menu, with a quantity box and a "worn or held" switch (`g.off`, so far only set by Roll20). Removed items can be brought back with Undo.
+- The weight carried and the load it makes stand above the list. Speed and skills are not lowered for it.
+- The amount stays in the name ("Javelin ×5") and `market` is the price of all of them; `setGearQty` is the only place that changes it, `renameGear` the one that puts another item in a row. The name box shows the name without the amount. `weaponOf`, `gearOptions` and `gearEffectGuess` read names with an amount. Save format unchanged.
+- **The page stays put when a tab is drawn again** (65-keep-place.js, `holdPlace` in `paint`): the control just used stays where it was on the screen, on every tab.
+- Fixed: choosing the kind of item in the item maker threw the page to the top and changed the Build/Play setting: both used `data-mode`. The Build/Play buttons have `data-playmode` now.
+- New test `inventory.js`.
+
 ## v0.52 (smaller and faster)
 Same rules data, same rules, same save format (REV stays 51). Everything drawn, saved and exported was compared with v0.51 on a sample of characters of every class and guide: no difference.
 - **The file is 12.8 MB instead of 15.1.** Packed texts use LZMA (`src/00-unlzma.js`) and an ASCII text encoding (`t125`), the app code is shrunk by esbuild, and the large build tables are packed (`packedConsts`). `vendor/` is gone. The build now needs Node.js and esbuild (README, Build).

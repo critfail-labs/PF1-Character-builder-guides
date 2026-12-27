@@ -197,7 +197,7 @@ function foundryActorDoc(R) {
   // gear: armor and shields, weapons, consumables, wondrous items, the rest as gear
   const armorIt = [];
   for (const g of C.gear.filter(g => !g.forComp)) { const r = findItem(g.item) || {}, grp = S(r.g), price = +g.market || 0, wt = gearWeight(g);
-    const base = { description: { value: srcHtml(gearSource(g)) + fvHtml(r20Text(r.text)) + (g.note ? `<p><i>${esc(g.note)}</i></p>` : '') }, ...counter(uses.items(S(g.item).trim())[0]), quantity: 1, weight: { value: wt }, price, equipped: gearWorn(g) || (!g.off && !!String(g.effects || '').trim()), /* a tool that gives a bonus counts from the pack; Foundry only counts equipped items */ carried: true, identified: true, changes: [] };
+    const base = { description: { value: srcHtml(gearSource(g)) + fvHtml(r20Text(r.text)) + (g.note ? `<p><i>${esc(g.note)}</i></p>` : '') }, ...(isWandOrStaff(g) ? { uses: { value: chargesLeft(g), per: 'charges', maxFormula: String(chargesMax(g)), rechargeFormula: '' } } : counter(uses.items(S(g.item).trim())[0])), quantity: 1, weight: { value: wt }, price, equipped: gearWorn(g) || (!g.off && !!String(g.effects || '').trim()), /* a tool that gives a bonus counts from the pack; Foundry only counts equipped items */ carried: true, identified: true, changes: [] };
     let it;
     const acFx = R.E.filter(e => e.src === 'Gear: ' + g.item && e.t === 'ac' && ['armor', 'shield'].includes(e.type) && e.v != null);
     if ((/^armor-(light|medium|heavy|shield)$/.test(grp) && r.ac != null) || acFx.length) { // armor or shield: by its record, or by the AC it gives ("+2 Large full plate")

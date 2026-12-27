@@ -1,0 +1,149 @@
+= phantom|Phantoms of the archetypes
+kind: phantom
+for: Spiritualist
+role: Only with an archetype
+cls: Phantom of a Haunted, Geist Channeler, Shadow Caller or Grim Apostle
+pitch: Some archetypes change the phantom itself. One lets it feed on you, one makes it a true ghost, one turns it into your shadow, and one hands you a horseman. In the list you only see the builds your archetype allows.
+how: **Haunted: it borrows your body.** From 3rd *usurp manifestation* makes the phantom one size larger with more armor. You are *nauseated* as long as it lasts: you can move, and nothing else. So all your spells must be on it before.
+how: **Geist channeler: a real ghost.** No solid body, one slam instead of two, no feeling. It frightens by touch and throws things with [[Telekinesis]] from 7th.
+how: **Shadow caller: a shade.** It weakens whoever it hits, and hides your friends in shadow. It must stay close: adjacent, or 5 feet for each five levels.
+how: **Grim apostle: four horsemen.** Each morning you choose again: War, Death, Famine or Pestilence. The price: when it is knocked out, *you* take 1d4 for each of its Hit Dice.
+setup: Strongest build from 3rd to 11th | The Devourer, 53 damage a round at 8th, against 41 for the best phantom without an archetype
+setup: Best morning choice of the grim apostle | Death if you can hit things yourself, War if you can't
+setup: The grim apostle's feats | They stay when you change the horseman, only its own bonus feat changes. The feats of the Marked Card fit all four best
+setup: Not in the builds | Famine (bigger bite, enemies near it hit 2 points worse) and Pestilence (hits weaken, flies bite) are there too: pick them on the card above
+setup: Fated guide | always Remorse: use the Heavy Heart
+setup: Hag-haunted | only Anger, Hatred, Jealousy or Zeal. The Howler or the Shadow Knife fit
+setup: Plague eater | the phantom counts one level lower, and you may change its feeling each morning. The Shadow Knife's feats fit most of them
+setup: Necrologist | an undead phantom, healed by negative energy. Any build but the Siren, because it has no [[Constitution|]]
+setup: Ward spiritualist | fewer hit points, a lower attack bonus, only the solid body. The guards lose the least
+setup: Priest of the fallen, involutionist | a hero or a shaman's spirit in place of a feeling. Take the feats of the Marked Card
+setup: Drowned channeler, scourge, usher of lost souls, zeitgeist binder | one more power, or water. Any build of the other guides
+setup: No phantom beside you | ectoplasmatist, phantom blade, exciter, soul warden and totem spiritualist
+@1-6 | What makes it special
+take: 1 | Weapon Focus, for the Geist Ability Focus (unnerving touch)
+take: 5 | A raise: [[Strength|]] for Haunted and War, [[Dexterity|]] for the Shade and Death, [[Charisma|]] for the Geist
+take: 6 | Improved Natural Attack, Combat Reflexes for the Devourer
+why: The Marked Card is the best phantom of these levels: hit the enemy yourself with anything, and it adds 1d6 (2d6 from 5th) to every slam. The Cold Hand has a hard time: until 5th it can only touch, and after that it does half damage until 10th.
+play: **Death:** shoot first, a light crossbow is enough. **Haunted:** Mage Armor and Shield on it, then let it *usurp*, and walk behind a wall. It lasts 3 rounds and one more for each of your levels, a day. **Geist:** touch the leader, then scout.
+@7-8 | Your spells arrive
+take: 7 | *Aura of fury* (War), *umbral shroud*, *poltergeist's knack*, *fatal aura*
+take: 8 | *Usurp spell* for the Haunted
+why: The Haunted jumps from 16 to 41 damage a round. You can't cast while nauseated, so the order is important. From 8th the phantom can take personal and touch spells out of your mind by itself, for two slots each.
+play: **Haunted, round 1:** you cast Haste, it moves up. **Round 2:** it usurps at the start of your turn. **Shade:** 20% of all blows miss everybody within 10 feet, if the enemy has no darkvision. **Geist:** *violent thrust* throws a table: 1d6 for each 25 pounds, up to its Hit Dice.
+@9-11 | Teeth
+take: 9 | Combat Reflexes (Shade), Cornugon Smash (War and the Devourer), Outflank (Death), Ability Focus (telekinesis) for the Geist
+take: 11 | Improved Critical, Hurtful for War and the Devourer
+why: A Large phantom reaches 10 feet. With [[Combat Reflexes]] the Devourer hits everyone who walks past. War multiplies critical hits by three from 11th without a feat.
+play: **Death:** with [[Outflank]] on both of you, flanking is +4 instead of +2. **War:** aura first, then Hurtful as in the guide "Phantoms that hit".
+@12-16 | The real power
+take: 12 | *Bloodlust* (War), *no escape* (Death), *shadow caster* (Shade)
+take: 14 | Toughness, Improved Critical for the Devourer
+why: The Devourer now has two growths: its own from Anger and the one it takes from you. Both work like [[Enlarge Person]], so **they don't add up**. Only the rage does. War heals 1d6 with every hit, about 10 a round.
+play: **Haunted:** use *ferocious mien* in one fight and *usurp* in the next. In the first one you can cast. **Death:** step up behind whoever backs off, with its immediate action. **Shade:** [[Shadow Conjuration]] or [[Shadow Evocation]] once a day.
+@17-20 | For good
+take: 17 | *Killing word* (Death), *malevolent possession* (Geist), *juggernaut* (War)
+why: *Killing word* is [[Power Word Kill]]: no save, for a creature with 100 hit points or fewer. Hit it down to that first. The Geist takes over a body, once a day.
+play: **Haunted:** double rounds of *usurp*. From 18th it also has damage reduction and spell resistance. **Death:** round 3, when the boss is hurt, say the word.
+math: The Devourer against the Howler | Damage a round with your spells. // **5th:** 16 and 12. **8th:** 53 and 41. **12th:** 84 and 84. **20th:** 125 and 125. // From 12th they are the same in their one big fight a day. The Devourer is that big in *every* fight. // And your own turns are gone. If your spells do more than ten damage a round, or save somebody, the Howler is the better phantom.
+math: The Marked Card, step by step | 10th level against armor class 23. // Hits with +21 against a marked target: 95%. // One slam: 2d8 + 3 = 12, and 3d6 negative energy = 10.5. Together 22.5, three times with Haste, 95% of it: 64. // Damage reduction takes a bite out of the 2d8 only. The average over all monsters is **53**. // Negative energy *heals* undead. Then choose War.
+math: What still reaches you | At 8th level: Shade 76%, Geist 91%, War 116%. The Shade's -2 [[Strength|]] is one point less to hit and damage, without a save, and its shadows do the rest.
+math: Why take a Geist at all? | Not for its fists: 13 damage a round at 12th. // It has 42 AC with your spells and only magic hurts it. It flies, goes through walls and can't be tripped or held. // Its [[Telekinesis]] throws a 225-pound thing for 9d6 = 31 at 12th, four times a day. The test left that out. // Take it for a game with haunted houses and secrets, not for a dungeon full of ogres.
+weak: **The Haunted's empty chair.** While the phantom usurps, your group has one player less. Nobody heals, nobody casts.
+weak: **The shade's short leash.** At 10th level 10 feet. If it goes farther without your full attention it is gone for a day. In complete darkness it may go anywhere.
+weak: **The grim apostle's backlash.** At 12th level 9d4, about 22 damage, when the phantom falls. Call it back with Phantom Recall before that happens.
+weak: **Horsemen are evil company.** Ask your group before you bring one.
+eitr: [[Power Attack]] and [[Weapon Finesse]] are free. **What depends on it:** the Shade and Death take [[Improved Initiative]] at 3rd instead of Weapon Finesse, War takes [[Toughness]] instead of Power Attack. The Shade and Death also use Power Attack then, which they never could afford: at 12th the Shade does 40 damage a round instead of 30. The Devourer and the Geist gain nothing.
+ask: **Two growths at once.** See 12th level. Some GMs let the size from *usurp* and from *mien* add up, because neither is a spell. The builder doesn't.
+ask: **The mark.** "Has hit since its last turn": your ray or crossbow counts by the text. Ask about spells that hit without an attack roll.
+items: Belt (+2) | by 8th, +4 by 12th, +6 by 16th. The phantom wears it, so you go without one
+items: Wand of Mage Armor | from 2nd, if the morning slot hurts
+items: Wand of Cure Light Wounds | from 2nd. A phantom doesn't heal by resting
+items: Pearl of Power (3rd) | 9,000 gp from 9th: one more Haste a day
+items: Cloak of Resistance | you share the slot, so it goes to the one with the worse saves
+simNote: The phantom of each level with this build's feats, against the published numbers of every monster of that level (one lower to one higher). **Damage** is the average of a full attack, worked out from every attack roll, with its own powers switched on. **Your spells** are those the card tells you to cast, already on it. **Wins alone** is how often the phantom, by itself, beats one such monster within ten rounds (700 rolled fights). Belt in the test: +2 at 8th, +4 at 12th, +6 at 16th. Monsters' spells and special attacks, flying and walking around aren't in the numbers.
+cast: 1-2 | In the morning | Mage Armor
+cast: 1-2 | Before or in the fight | nothing more; keep Cure Light Wounds for it
+cast: 3-6 | In the morning | Mage Armor
+cast: 3-6 | Before or in the fight | Shield (touch)
+cast: 7-8 | In the morning | Mage Armor; Greater Magic Fang (at 7th +1 on both slams, at 8th once for each)
+cast: 7-8 | Before or in the fight | Shield (touch); Haste
+cast: 9-15 | In the morning | Mage Armor; Greater Magic Fang, once for each slam
+cast: 9-15 | Before or in the fight | Heroism; Shield (touch); Haste
+cast: 16-20 | In the morning | Mage Armor; Greater Magic Fang, once for each slam
+cast: 16-20 | Before or in the fight | Greater Heroism; Shield (touch); Haste
+build: The Devourer | Anger | Haunted: the phantom borrows your body's strength and grows even bigger.
+arch: Haunted
+feat: 1 | Weapon Focus (slam)
+feat: 3 | Toughness
+feat: 6 | Combat Reflexes
+feat: 9 | Cornugon Smash
+feat: 11 | Hurtful
+feat: 14 | Improved Critical (slam)
+feat: 17 | Improved Initiative
+feat: 19 | Iron Will
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Str
+pick: 1 | skill | Perception
+pick: 1 | skill | Stealth
+build: The Cold Hand | Emotionless | Geist channeler: a ghost that frightens by touch and throws furniture.
+arch: Geist Channeler
+feat: 1 | Ability Focus (unnerving touch)
+feat: 3 | Improved Initiative
+feat: 6 | Weapon Focus (slam)
+feat: 9 | Ability Focus (telekinesis)
+feat: 11 | Toughness
+feat: 14 | Improved Natural Attack (slam)
+feat: 17 | Improved Critical (slam)
+feat: 19 | Lightning Reflexes
+raise: 5 | Cha
+raise: 10 | Cha
+raise: 15 | Cha
+pick: 1 | skill | Stealth
+pick: 1 | skill | Perception
+build: The Long Shadow | Shade | Shadow caller: hides your friends in darkness and makes enemies weak.
+arch: Shadow Caller
+feat: 1 | Weapon Focus (slam)
+feat: 3 | Weapon Finesse | Improved Initiative
+feat: 6 | Improved Natural Attack (slam)
+feat: 9 | Combat Reflexes
+feat: 11 | Improved Critical (slam)
+feat: 14 | Toughness
+feat: 17 | Improved Initiative | Dodge
+feat: 19 | Iron Will
+raise: 5 | Dex
+raise: 10 | Cha
+raise: 15 | Dex
+pick: 1 | skill | Perception
+pick: 1 | skill | Bluff
+build: The Black Wing | War | Grim apostle: a bruiser with heavy critical hits. It heals itself with every blow from 12th.
+arch: Grim Apostle
+feat: 1 | Weapon Focus (slam)
+feat: 3 | Power Attack | Toughness
+feat: 6 | Improved Natural Attack (slam)
+feat: 9 | Cornugon Smash
+feat: 11 | Hurtful
+feat: 14 | Toughness | Improved Initiative
+feat: 17 | Critical Focus
+feat: 19 | Iron Will
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Str
+pick: 1 | skill | Perception
+pick: 1 | skill | Stealth
+build: The Marked Card | Death | Grim apostle: you touch an enemy with an attack, and it adds more and more dice.
+arch: Grim Apostle
+feat: 1 | Weapon Focus (slam)
+feat: 3 | Weapon Finesse | Improved Initiative
+feat: 6 | Improved Natural Attack (slam)
+feat: 9 | Outflank
+feat: 11 | Improved Critical (slam)
+feat: 14 | Toughness
+feat: 17 | Improved Initiative | Dodge
+feat: 19 | Iron Will
+raise: 5 | Dex
+raise: 10 | Dex
+raise: 15 | Dex
+pick: 1 | skill | Perception
+pick: 1 | skill | Sense Motive

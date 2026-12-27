@@ -50,13 +50,7 @@ const heroText = (name, label, width = '15em') => `<input data-hf="${name}" plac
 const heroNum = (name, label, v, max) => `<label class="small">${esc(label)} <input type="number" data-hf="${name}" value="${v}" min="0"${max ? ` max="${max}"` : ''} style="width:5.5em"></label>`;
 const foundGear = (item, market, note) => { C.gear.push({ item, market, how: 'found', effects: gearEffectGuess(item, ''), note }); };
 
-/* ----- charges on wands, staves and devices (Electric Soul) ----- */
-/** The most charges an item holds, 0 for one without: 50 for a wand, 10 for a staff, else what its text says. */
-function chargesMax(g) { const n = S(g.item); if (/^wand of /i.test(n)) return 50; if (/^staff of /i.test(n)) return 10; const m = /(?:contains|holds?|has|with|capacity:?) (?:up to |a maximum of )?(\d+) charges|capacity:? (\d+)/i.exec(S((findItem(n) || {}).text)); return m ? +(m[1] || m[2]) : 0; }
-/** Charges left: g.charges once it was changed, the number in the name ("(16 charges)"), else full. */
-const chargesLeft = g => g.charges != null ? +g.charges : +((/\((\d+) charges?\)/i.exec(S(g.item)) || [])[1] || chargesMax(g));
-const chargedGear = () => C.gear.map((g, i) => [g, i]).filter(([g]) => chargesMax(g));
-const addCharges = (g, n) => { const was = chargesLeft(g); g.charges = Math.max(0, Math.min(chargesMax(g), was + n)); return g.charges - was; };
+/* ----- charges on wands, staves and devices (Electric Soul): the numbers are in 36-gear-charges.js ----- */
 const chargedSel = (name, label) => { const L = chargedGear(); return L.length ? heroSel(name, [...L.map(([g, i]) => [i, `${g.item}: ${chargesLeft(g)} of ${chargesMax(g)}`]), ['', "something that isn't on your gear list"]], label) : ''; };
 
 /* ----- jumping (Wild Soul) ----- */

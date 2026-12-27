@@ -34,10 +34,10 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
 
   // ----- sheet, Play -----
   await ev(() => setSheet(true)); const sheet = await page.textContent('#sheet');
-  ok('on the sheet, once in full', ((await page.textContent('#sheet .spow')).match(/Ritual of the Third Lantern/g) || []).length === 1 && /Extra powers/.test(sheet)); await page.locator('#sheet :text("Extra powers")').first().scrollIntoViewIfNeeded(); await shot('sheet');
+  ok('on the sheet, once', ((await page.textContent('#sheet .abuses')).match(/Ritual of the Third Lantern/g) || []).length === 1 && /Abilities to use/.test(sheet)); await page.locator('#sheet .abuses').first().scrollIntoViewIfNeeded(); await shot('sheet');
   const have = await ev(() => heroHeld());
-  await page.click('#sheet .spow .huse:has-text("Second Dawn") [data-hero="use"]'); ok('used on the sheet: a hero point and one of today', await ev(() => [heroHeld(), C.used['cp:' + C.powers[1].id]].join()) === `${have - 1},1`);
-  await ev(() => { heroSet(3); C.hero.round = 0; C.used['cp:' + C.powers[1].id] = 2; render(); }); await page.click('#sheet .spow .huse:has-text("Second Dawn") [data-hero="use"]'); ok('none left today: nothing is spent', await ev(() => heroHeld()) === 3);
+  await page.click('#sheet .abuses .huse:has-text("Second Dawn") [data-hero="use"]'); ok('used on the sheet: a hero point and one of today', await ev(() => [heroHeld(), C.used['cp:' + C.powers[1].id]].join()) === `${have - 1},1`);
+  await ev(() => { heroSet(3); C.hero.round = 0; C.used['cp:' + C.powers[1].id] = 2; render(); }); await page.click('#sheet .abuses .huse:has-text("Second Dawn") [data-hero="use"]'); ok('none left today: nothing is spent', await ev(() => heroHeld()) === 3);
   await ev(() => { setSheet(false); PREFS.mode = 'play'; render(); }); await shot('play'); const play = await page.textContent('#view');
   ok('all three in Play', ['Ember Veil', 'Second Dawn', 'War Trance'].every(n => play.includes(n)));
   await page.click('#view [data-powa="turn"]'); ok('switched on: Strength follows', await ev(() => PLAY_R.abil.Str.total - R.abil.Str.total) === 2 && await ev(() => condEffects(PLAY_R.E).some(c => /\+3 Will vs fear/.test(c.txt))));

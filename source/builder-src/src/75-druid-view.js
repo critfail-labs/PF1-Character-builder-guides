@@ -1,21 +1,4 @@
 /* ---------- druid: nature bond and companion (wild shape: 75-wild-shape-view.js) ---------- */
-const COMP = byName(D.companions);
-function parseComp(rec) {
-  if (!rec) return null;
-  const t = rec.text.replace(/\s+/g, ' ');
-  const sec = (re) => { const m = re.exec(t); return m ? m[1] : ''; };
-  const start = sec(/Starting Statistics: (.*?)(?=\d+\w\w-Level Advancement|$)/);
-  const advM = /(\d+)\w\w-Level Advancement: (.*?)(?=Source|$)/.exec(t);
-  const fields = s => {
-    const f = {}; const g = re => { const m = re.exec(s); return m ? m[1].trim() : null; };
-    f.size = g(/Size (\w+)/); f.speed = g(/Speed ([^;]+)/); f.nat = +(g(/AC \+(\d+) natural armor/) || 0);
-    f.attack = g(/(?<!Special )Attacks? ((?:\([^)]*\)|[^;(])+)/); f.sa = g(/Special Attacks ([^;]+)/); f.sq = g(/Special Qualities ([^;]+)/);
-    // the bustard's advancement says "Attack Str +2" for its ability scores
-    f.abil = {}; const ab = g(/(?:Ability Scores|Attack(?= Str)) ([^;]+)/); if (ab) for (const m of ab.matchAll(/(Str|Dex|Con|Int|Wis|Cha) ([+\-–]?\d+|—)/g)) f.abil[m[1]] = m[2] === '—' ? null : +m[2].replace('–', '-');
-    return f;
-  };
-  return { n: rec.n, start: fields(start), adv: advM ? fields(advM[2]) : null, advLevel: advM ? +advM[1] : null, text: rec.text, u: rec.u, src: rec.src };
-}
 // Effective druid level for the animal companion: each class's companionLevel hook (druid nature bond,
 // ranger hunter's bond, cleric Animal domain), added together (levels that grant a companion stack).
 const bondLevels = () => hookAll('companionLevel', (h, n) => h(n) || 0).reduce((a, b) => a + b, 0);
@@ -27,7 +10,7 @@ function companionCalc(R) {
   const [, hd, bab, fb, rb, wb, skills, feats, natBonus, sdBonus, tricks, special] = row;
   const X = compArchCalc(P, eff, hd); // companion archetypes (75-companion-archetypes.js)
   const advd = P.adv && eff >= P.advLevel && X.advKind !== 'all';
-  const G = masterGives(P, eff, hd, (advd && P.adv.size) || P.start.size || 'Medium'), size = G.size; // what the character's classes and feats give it (75-companion-master.js)
+  const G = masterGives(P, eff, hd, (advd && P.adv.size) || P.start.size || 'Medium'), size = G.size; G.feats.push(...animalFeats(P, advd).map(f => [f, P.n])); // what the character's classes and feats give it (75-companion-master.js)
   const abil = {}; const incLv = D.companion_table.filter(r => r[0] <= eff && /Ability score increase/i.test(r[11])).map(r => r[0]);
   const E = companionGearFx();
   for (const [src, fx] of X.fx) E.push(...parseEffects(fx, src)); E.push(...G.fx);
@@ -36,8 +19,8 @@ function companionCalc(R) {
   E.push(...parseEffects(C.comp.effects, 'Other'));
   for (const a of ABIL) {
     const from = a === 'Cha' && G.body === 'Cha' && !G.setAbil.Cha ? 'Con' : a; // an undead mount: its Constitution is its Charisma
-    const s = a === 'Con' && G.body !== 'Con' ? null : G.setAbil[a] ? G.setAbil[a].v : P.start.abil[from] ?? X.abilSet[from]; if (s == null) { abil[a] = { total: null, parts: [] }; continue; }
-    const base = [{ src: G.setAbil[a] ? G.setAbil[a].src : P.start.abil[from] == null ? 'Archetype: ' + X.list.find(x => x.rule.abilSet)?.n : 'Starting', v: s }];
+    const s = a === 'Con' && G.body !== 'Con' ? null : G.setAbil[a] ? G.setAbil[a].v : P.start.abil[from] ?? X.abilSet[from]; if (s == null && !(a === 'Int' && incLv.some(l => (C.comp.incs || {})[l] === 'Int'))) { abil[a] = { total: null, parts: [] }; continue; }
+    const base = s == null ? [{ src: 'Mindless', v: 0 }] : [{ src: G.setAbil[a] ? G.setAbil[a].src : P.start.abil[from] == null ? 'Archetype: ' + X.list.find(x => x.rule.abilSet)?.n : 'Starting', v: s }];
     if (X.advAbil[from]) base.push({ src: `Archetype: ${X.noAdv} (instead of the ${P.advLevel}th-level advancement)`, v: X.advAbil[from] });
     if (advd && P.adv.abil[from] && !X.advKind) base.push({ src: P.advLevel + 'th-level advancement', v: P.adv.abil[from] });
     base.push(...G.abil.filter(x => x.a === from).map(({ src, v }) => ({ src, v })));
@@ -63,10 +46,11 @@ function companionCalc(R) {
   const save = {}; for (const [k, a, b] of [['fort', G.body || 'Con', fb], ['ref', 'Dex', rb], ['will', 'Wis', wb]]) save[k] = stat([{ src: 'Base save', v: G.save[k] ? saveAs[G.save[k]] : b }, { src: a, v: M[a] }], t => t === k || t === 'saves', E);
   const init = stat([{ src: 'Dex', v: M.Dex }], t => t === 'init', E);
   const atkFx = stat([], t => t === 'attack', E).total, dmgFx = stat([], t => t === 'damage', E).total;
-  const attacks = companionAttacks({ P, advd, eff, bab, M, size: sz[0], feats: allFeats, atkFx, dmgFx, X, grown: G.dice }); // 75-companion-attacks.js
+  const attacks = companionAttacks({ P, advd, eff, bab, M, size: sz[0], feats: allFeats, atkFx, dmgFx, X, grown: G.dice, trained: /combat trained/.test(animalSpecials(P, 'sq', advd)) || G.lines.some(l => /combat trained/.test(l[2])) }); // 75-companion-attacks.js
   // maneuvers: Dex instead of Str for the bonus of a Tiny or smaller animal; deflection, dodge and the like also raise CMD
   const cmb = bab + (SIZE_ORDER.indexOf(size) <= 2 ? M.Dex : M.Str) + sz[1], cmd = 10 + bab + M.Str + M.Dex + sz[1] + acFx.filter(raisesCmd).reduce((s, p) => s + p.v, 0);
-  return { eff, P, row, hd, bab, size, abil, M, ac, touch, ff, hp, save, init, cmb, cmd, attacks, skills: skills + G.ranks, feats, tricks: tricks * X.trickMul + G.tricks, special: compSpecials(eff, X, G), speed: G.speeds.reduce((v, f) => f(v), caSpeed((advd && P.adv.speed) || P.start.speed, X.speed)) + (X.speed && X.speedNote ? ` (+${X.speed} ${X.speedNote})` : ''), sa: (advd && P.adv.sa) || P.start.sa, sq: P.start.sq, incLv, advd, X, G, archLines: X.lineFor(M), devotion: !X.replaced.devotion && eff >= 6 };
+  const mindless = isMindless(P, abil); // vermin: no skills and feats (75-companion-feats.js)
+  return { eff, P, row, hd, bab, size, abil, M, ac, touch, ff, hp, save, init, cmb, cmd, attacks, mindless, skills: mindless ? 0 : skills + G.ranks, feats: mindless ? 0 : feats, tricks: tricks * X.trickMul + G.tricks, special: compSpecials(eff, X, G), speed: G.speeds.reduce((v, f) => f(v), caSpeed(animalSpeed(P, advd), X.speed)) + (X.speed && X.speedNote ? ` (+${X.speed} ${X.speedNote})` : ''), sa: animalSpecials(P, 'sa', advd), sq: animalSpecials(P, 'sq', advd), trip: animalTrip(P), incLv, advd, X, G, archLines: X.lineFor(M), devotion: !X.replaced.devotion && eff >= 6 };
 }
 /* The companion table's special abilities up to level eff ("3: Evasion"), with each one a companion archetype
    replaces shown as replaced. */
@@ -104,7 +88,7 @@ CLASS_RULES.Druid.bondCard = function (R) {
 };
 function companionSheetCard(R) {
   const c = R.comp; if (!c || c.none) return '';
-  return `<div class="card"><h2>Companion: ${esc(C.comp.name || c.P.n)} <span class="small mut">${esc(c.P.n)}${c.X.list.length ? ' (' + esc(c.X.list.map(x => x.n).join(', ')) + ')' : ''}, ${esc(c.size)}, ${c.hd} HD</span></h2><p class="small">HP <b>${c.hp.faq}</b> (4.5/HD; ${c.hp.up} at 5/HD) · AC <b>${c.ac.total}</b>, touch ${c.touch}, flat-footed ${c.ff} · Fort ${sgn(c.save.fort.total)} Ref ${sgn(c.save.ref.total)} Will ${sgn(c.save.will.total)} · Init ${sgn(c.init.total)} · CMB ${sgn(c.cmb)} CMD ${c.cmd} · Speed ${esc(c.speed || '')}</p><p class="small">${ABIL.map(x => `${x} ${c.abil[x].total ?? '—'}`).join(' · ')}</p><p class="small">${compAttackText(c)} · Feats: ${[...(C.comp.feats || []), ...c.X.feats.map(f => f[0])].map(esc).join(', ')}</p>${C.comp.skills || C.comp.tricks ? `<p class="small">${[C.comp.skills && 'Skills: ' + esc(C.comp.skills), C.comp.tricks && 'Tricks: ' + esc(C.comp.tricks)].filter(Boolean).join(' · ')}</p>` : ''}${c.archLines.length ? `<p class="small">${c.archLines.map(([, l, t]) => esc(t)).join('; ')}</p>` : ''}${C.expected && C.expected.comp_hp != null ? `<p class="small ${C.expected.comp_hp === c.hp.faq && C.expected.comp_ac === c.ac.total ? 'ok' : 'bad'}">Guide: HP ${C.expected.comp_hp}, AC ${C.expected.comp_ac}</p>` : ''}</div>` + packSheetCards(R);
+  return `<div class="card"><h2>Companion: ${esc(C.comp.name || c.P.n)} <span class="small mut">${esc(c.P.n)}${c.X.list.length ? ' (' + esc(c.X.list.map(x => x.n).join(', ')) + ')' : ''}, ${esc(c.size)}, ${c.hd} HD</span></h2><p class="small">HP <b>${c.hp.faq}</b> (4.5/HD; ${c.hp.up} at 5/HD) · AC <b>${c.ac.total}</b>, touch ${c.touch}, flat-footed ${c.ff} · Fort ${sgn(c.save.fort.total)} Ref ${sgn(c.save.ref.total)} Will ${sgn(c.save.will.total)} · Init ${sgn(c.init.total)} · CMB ${sgn(c.cmb)} CMD ${c.cmd} · Speed ${esc(c.speed || '')}</p><p class="small">${ABIL.map(x => `${x} ${c.abil[x].total ?? '—'}`).join(' · ')}</p><p class="small">${compAttackText(c)} · Feats: ${[...(C.comp.feats || []), ...[...c.X.feats, ...c.G.feats].map(f => f[0])].map(esc).join(', ')}</p>${C.comp.skills || C.comp.tricks ? `<p class="small">${[C.comp.skills && 'Skills: ' + esc(C.comp.skills), C.comp.tricks && 'Tricks: ' + esc(C.comp.tricks)].filter(Boolean).join(' · ')}</p>` : ''}${c.archLines.length ? `<p class="small">${c.archLines.map(([, l, t]) => esc(t)).join('; ')}</p>` : ''}${C.expected && C.expected.comp_hp != null ? `<p class="small ${C.expected.comp_hp === c.hp.faq && C.expected.comp_ac === c.ac.total ? 'ok' : 'bad'}">Guide: HP ${C.expected.comp_hp}, AC ${C.expected.comp_ac}</p>` : ''}</div>` + packSheetCards(R);
 }
 function companionOpen(R, O) {
   const c = R.comp; compArchOpen(R, O); packOpen(O);
@@ -117,7 +101,8 @@ function companionCard(R) {
   if (cl) {
     const c = R.comp;
     const mount = cl === Math.min(20, heldClasses().reduce((t, [k, n]) => t + (choiceComp(k, n) === 'mount' ? n : 0), 0)); // all of it from mount picks
-    h += `<div class="card"><h2>${mount ? 'Mount' : 'Animal companion'} <span class="small mut">effective druid level ${cl}${bondFeats(bondLevels()).map(x => `, ${esc(x.src)} +${x.v}`).join('')}</span> ${gLink((G.sections || {})['Animal Companions'])}</h2><div class="row"><label>Name ${inp('comp.name')}</label><label>Animal <select data-p="comp.kind"><option value="">Choose…</option>${C.comp.kind && COMP.get(lc(C.comp.kind)) && compBarred(COMP.get(lc(C.comp.kind))) ? `<option value="${esc(C.comp.kind)}" selected>${esc(C.comp.kind)} (not allowed by your archetype)</option>` : ''}${companionList().sort((a, b) => ((rating('companion', b.n) || {}).rating || 0) - ((rating('companion', a.n) || {}).rating || 0) || a.n.localeCompare(b.n)).map(x => { const rt = rating('companion', x.n); return `<option value="${esc(x.n)}" ${x.n === C.comp.kind ? 'selected' : ''}>${rt ? '★' + rt.rating + ' ' : ''}${esc(x.n)}</option>`; }).join('')}</select></label>${compSplits() ? `<label>Druid levels this one has ${inp('comp.levels', 'number', 'min="1" max="20" style="width:56px" placeholder="all"')}</label>` : ''}</div>${compLimitText() ? `<div class="issue">${esc(compLimitText())}</div>` : ''}${compSplits() ? '<p class="hint">Your archetype can keep several companions that share your effective druid level. The first one is shown in full, the others under "The rest of the pack".</p>' : ''}`;
+    h += `<div class="card"><h2>${mount ? 'Mount' : 'Animal companion'} <span class="small mut">effective druid level ${cl}${bondFeats(bondLevels()).map(x => `, ${esc(x.src)} +${x.v}`).join('')}</span> ${gLink((G.sections || {})['Animal Companions'])}</h2><div class="row"><label>Name ${inp('comp.name')}</label><label>Animal <select data-p="comp.kind"><option value="">Choose…</option>${C.comp.kind && COMP.get(lc(C.comp.kind)) && compBarred(COMP.get(lc(C.comp.kind))) ? `<option value="${esc(C.comp.kind)}" selected>${esc(C.comp.kind)} (not allowed by your archetype)</option>` : ''}${companionOptions()}</select></label>${compSplits() ? `<label>Druid levels this one has ${inp('comp.levels', 'number', 'min="1" max="20" style="width:56px" placeholder="all"')}</label>` : ''}</div>${compLimitText() ? `<div class="issue">${esc(compLimitText())}</div>` : ''}${compSplits() ? '<p class="hint">Your archetype can keep several companions that share your effective druid level. The first one is shown in full, the others under "The rest of the pack".</p>' : ''}`;
+    h += guideCards('animal', R); // 75-companion-guides.js
     if (c && !c.none) {
       const r = rating('companion', c.P.n); const X = c.X;
       const en = C.eitr && EITR() && EITR().note('Animal companion', 'bond');
@@ -131,15 +116,16 @@ function companionCard(R) {
        ${statBox('comp.hp', 'HP <span class="pill p-ask">ASK YOUR GM</span>', c.hp.faq, 'comp_hp', `4.5/HD rounded down; ${c.hp.up} at 5/HD`)}
        ${statBox('comp.ac', 'AC', c.ac.total, 'comp_ac', `touch ${c.touch}, flat-footed ${c.ff}`)}
        ${statBox('comp.save.fort', 'Fort', sgn(c.save.fort.total))}${statBox('comp.save.ref', 'Ref', sgn(c.save.ref.total))}${statBox('comp.save.will', 'Will', sgn(c.save.will.total), null, c.devotion ? 'devotion: +4 morale vs enchantment' : '')}
-       ${statBox('comp.init', 'Init', sgn(c.init.total))}${statBox('', 'BAB', '+' + c.bab)}${statBox('', 'CMB / CMD', sgn(c.cmb) + ' / ' + c.cmd)}${statBox('', 'Size', esc(c.size))}${statBox('', 'HD', c.hd)}
+       ${statBox('comp.init', 'Init', sgn(c.init.total))}${statBox('', 'BAB', '+' + c.bab)}${statBox('', 'CMB / CMD', sgn(c.cmb) + ' / ' + c.cmd, null, c.trip)}${statBox('', 'Size', esc(c.size))}${statBox('', 'HD', c.hd)}
       </div>
-      <p class="small"><b>Attacks:</b> ${compAttackText(c) || '—'}. Natural attacks don't get iterative attacks.${c.eff >= 9 ? ' At 9th: Multiattack if it has three or more natural attacks, otherwise a second attack at −5.' : ''}</p>
+      <p class="small"><b>Attacks:</b> ${compAttackText(c) || '—'}. Natural attacks don't get iterative attacks.${c.eff >= 9 ? ' From 9th it has Multiattack with three or more natural attacks, otherwise a second attack at −5.' : ''}</p>
       <p class="small"><b>Speed</b> ${esc(c.speed || '')} · <b>Special attacks</b> ${esc(c.sa || '—')} · <b>Special qualities</b> ${esc(c.sq || '—')}${c.advd ? ` · advanced at ${c.P.advLevel}th` : c.P.advLevel ? ` · advances at ${c.P.advLevel}th` : ''}</p>
       <p class="small"><b>Table:</b> ${c.skills} skill ranks · ${c.feats} feats · ${c.tricks} bonus tricks${X.trickMul > 1 ? ' (doubled)' : ''} · ${c.special.map(esc).join('; ')}</p>
       ${c.archLines.length ? `<p class="small"><b>From its archetype${X.list.length > 1 ? 's' : ''}:</b> ${c.archLines.map(([n, l, t]) => `${l > 1 ? l + ': ' : ''}${esc(t)}${X.list.length > 1 ? ` <span class="mut">(${esc(n)})</span>` : ''}`).join('; ')}</p>` : ''}
       ${X.noAdv && c.P.advLevel ? `<p class="small">${esc(X.noAdv)} replaces its ${c.P.advLevel}th-level ${X.advKind === 'all' ? `advancement: it stays ${esc(c.P.start.size || 'its starting size')} and gets` : 'ability changes: it gets'} ${Object.entries(COMP_ARCH_RULES[X.noAdv].advAbil).map(([a, v]) => a + ' +' + v).join(', ')} instead${c.eff < c.P.advLevel ? ` at ${c.P.advLevel}th` : ''}.</p>` : ''}
       <div class="row small">${c.incLv.map(l => `<label>Ability increase at ${l} ${sel('comp.incs.' + l, [['', 'choose…'], ...ABIL])}</label>`).join('') || ''}</div>
       <h3>Feats (${(C.comp.feats || []).length} / ${c.feats})</h3>${X.feats.length + c.G.feats.length ? `<p class="small">Bonus feats: ${[...X.feats, ...c.G.feats].map(([f, a]) => esc(f) + ' <span class="mut">(' + esc(a) + ')</span>').join(', ')}</p>` : ''}${X.featList.length ? `<p class="small">Its archetype also lets it pick: ${X.featList.map(([f]) => { const ff = findFeat(f); return ff ? ruleLink('feat', ff.n, f) : esc(f); }).join(', ')}.</p>` : ''}<div>${(C.comp.feats || []).map((f, i) => { const ff = findFeat(f); return `<span class="chip">${sq(rating('companion-feat', f) || rating('feat', f))}${ff ? ruleLink('feat', ff.n, f) : esc(f)}<button class="btn x" data-del="comp.feats" data-i="${i}">×</button></span>`; }).join('')}</div>
+      ${companionFeatIssues(c).map(t => `<div class="issue">${esc(t)}</div>`).join('')}
       ${picker('cfeat', PICK.feat(n => (C.comp.feats = C.comp.feats || []).push(n), 'Add companion feat…'))}
       <p class="small">Other companion effects ${inp('comp.effects', 'text', 'style="width:300px" placeholder="e.g. AC enhancement +1"')} · Gear marked "companion" on the Gear tab applies here.</p>
       <p class="small">Skills ${inp('comp.skills', 'text', 'style="width:300px" placeholder="e.g. Perception +8, Stealth +6"')} Tricks ${inp('comp.tricks', 'text', 'style="width:260px" placeholder="e.g. attack, come, defend, heel"')} <span class="mut">Shown on the sheet and in the exports.</span></p>

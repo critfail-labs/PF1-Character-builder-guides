@@ -1,0 +1,176 @@
+= eidolon|The Helping Hand
+kind: eidolon
+for: Summoner (Unchained)
+role: Skills
+cls: Eidolon of an unchained summoner, for everything that isn't a fight
+pitch: Sometimes the party has enough swords and nobody who can open the door. This eidolon is the party's thief, its diplomat or its best liar, and it is better at that one thing than most characters.
+how: **One point is worth eight.** The evolution Skilled costs a single point and gives +8 on one skill. No feat and no item of these levels comes close.
+how: **It has skills of its own.** Four at full ranks, and every eidolon chooses four extra class skills when it is first called. That is how it learns to open locks or to use wands without a class of its own.
+how: **Three helpers.** The Pocket Thief is a small shadow that sneaks and opens locks. The Courtier is an angel who talks, and uses scrolls and wands nobody else can. The Silver Tongue lies and frightens, and is the only one of the three that also fights.
+how: **It stays yours.** While it helps, you still have your spells. What you give up is your bodyguard, so this is a build for a party with fighters.
+setup: Ability raises | [[Dexterity|]] for the thief, [[Charisma|]] for the Courtier. The Silver Tongue takes Charisma once, then [[Strength|]].
+setup: Class skills | When you first call it, choose its four extra class skills: [[Stealth|]], [[Disable Device|]], [[Perception|]] and [[Sleight of Hand|]] (thief) or [[Diplomacy|]], [[Use Magic Device|]], [[Sense Motive|]] and [[Bluff|]] (Courtier).
+setup: Alignment | The shadow is anything but good and the angel is good, and you may be one step away. So the shadow suits every summoner and the angel everyone who isn't evil. The devil is lawful evil, so you are lawful or evil within one step.
+setup: The mark | Every eidolon has a glowing rune on its forehead, the same as yours. A hat or a scarf hides it, and [[Invisibility]] does. A magic disguise such as [[Alter Self]] does not. So buy the hat first.
+@1-4 | One thing very well
+take: 1 | Skilled: Stealth, Use Magic Device or Intimidate. Your spells: Unfetter, Mage Armor
+take: 2 | A second skill
+take: 3 | A third skill (Courtier: Charisma; Silver Tongue: a bite)
+why: At 1st level +15 is what others have at 8th. The Courtier gets a wand to work (a total of 20) in four of five tries at 1st level, and always from 5th. The thief can cast [[Darkness]] three times a day from the start, and from 4th others miss it 20% of the time outside bright light, or 50% in the dark.
+play: **Scouting:** cast [[Unfetter]]. Without it the eidolon loses half its hit points as soon as it is more than 100 feet away from you. While the spell lasts, you can't take damage in its place, and if it ends too early, the hit points go all the same. From 2nd level on you can look through its eyes ([[Bond Senses|]]), one round a level a day. **In a fight** the thief hides, the Courtier stands beside you with a wand.
+@5-9 | It goes where you can't
+take: 6 | The thief flies (Courtier: Charisma)
+take: 7 | Your spells: Fly, Displacement, Heroism
+take: 8 | The angel grows wings. The shadow gets DR 5/magic. The devil becomes a born diplomat
+why: A small flying thief with +26 in [[Stealth|]] reaches places nobody guards. [[Heroism]] adds 2 on every skill check for a long time and is the only spell it needs.
+play: **The heist:** Unfetter and Heroism. In through the window, look through its eyes, open the gate from inside. If somebody comes: [[Maker's Call|]] from 6th brings it back to your side at once. **At court:** let the Courtier do the talking while you smile. It gives up its good [[Sense Motive|]] at 7th and 8th for a better voice, and has it back at 9th.
+@10-20 | Nearly certain
+take: 10 | Blindsense (thief): it notices what is near without seeing it
+take: 12 | The angel is understood in every language and gets DR 5/evil. The shadow sees in any darkness, even its own
+take: 13 | Skill Focus counts double from 10 ranks on
+take: 15 | The devil becomes Large and fights with four claws
+why: The skills are now higher than any ordinary lock or guard. So from here on points go into what keeps it alive: skin, senses, Dexterity. The Silver Tongue changes most: from 15th it is a real fighter who also talks.
+play: **The thief** gets past the usual monster of its level nine times out of ten, up to 20th. **The Courtier** reads scrolls of any class: one with a 6th-level spell needs 31, and at 12th it only fails on a 3 or less (the ability score for the spell is a second roll of the same kind). **The Silver Tongue** opens the fight by frightening somebody and then uses its claws.
+math: What is +8 worth? | A usual trap at 5th has a difficulty around 25. // **Without the evolution:** +13, needs a 12: 45%. // **With it:** +21, needs a 4: 85%. // One evolution point almost doubles the chance.
+math: Where does +21 at 1st come from? | The Pocket Thief's [[Stealth|]]: 1 rank, 3 for the class skill, 8 from Skilled, 4 for being Small, 3 from [[Skill Focus]], 2 from its [[Dexterity|]]. // Small costs nothing: it is a choice when you first call it. For a fighter it would be a bad one.
+math: How safe is sneaking? | It rolls against the [[Perception|]] of every monster of the level, one roll each. // **1st:** 97%. **5th:** 96%. **10th:** 94%. **15th:** 96%. **20th:** 88%. // But four guards roll four times: at 10th that is 94% four times in a row, so 78%. Send it past few eyes, not past many.
+math: A wand in its hand | A roll of 20 activates any wand. // The Courtier has +15 at 1st: 80%. +17 at 3rd: 90%. From +19 it always works, and at 5th it has +20. // A wand of [[Cure Light Wounds]] in its hand means the party needs no cleric for the small wounds.
+items: Masterwork tools | +2 on one skill for 50 or 100 gp. Buy them on the first day
+items: Elixirs and wands | The Courtier uses any wand. Cure Light Wounds first, then whatever the party finds
+items: Cloak and boots of Elvenkind | +5 on two of the thief's best skills. You share the slots
+items: Headband of Alluring Charisma | You need it anyway, and only one of you can wear it: you
+weak: **It hardly fights.** The thief has two tiny claws and the Courtier one weak slam. Keep them away from the front.
+weak: **Magic traps.** Finding them is no problem, but only somebody with the trapfinding ability of a rogue can disarm the magic ones.
+weak: **The rune.** One lost hat, and everyone who knows summoners knows what your friend is.
+weak: **You must stay awake.** If you fall asleep, it is gone. So no scouting while you rest.
+eitr: The Elephant in the Room changes little here: Skill Focus is the same. The Silver Tongue gets **Risky Strike** free, so its feat at 11th becomes Iron Will, and Weapon Focus and Improved Critical count for bite and claws together.
+ask: Are you a **Fey Caller?** Then your eidolon is always a fey, and all three builds here are closed to you. Take a fey biped and give it the thief's or the Courtier's evolutions and feats: they work the same.
+ask: Does your GM let an eidolon **talk for the party?** It is a being with its own mind and speaks your languages. Some courts will still want to hear you.
+ask: **A roll for every guard or one for all?** Many tables roll once for the thief and compare it with all guards. Then four guards are no harder than the best one of them.
+cast: 1-6 | In the morning | Mage Armor
+cast: 1-6 | Before it goes off alone | Unfetter
+cast: 7-20 | In the morning | Mage Armor
+cast: 7-20 | Before the heist or the talk | Heroism; Unfetter
+simNote: The skill bonuses are the builder's own numbers, with ranks, feats and evolutions, without items or your spells. **Gets past** and **is believed** are worked out against the Perception and Sense Motive of every monster of that level (one lower to one higher): one roll each, the eidolon wins a tie.
+build: Pocket Thief | Shadow Biped | Any summoner. A small shadow: sneaks, opens locks, flies from 6th.
+feat: 1 | Skill Focus (Stealth)
+feat: 3 | Skill Focus (Disable Device)
+feat: 6 | Skill Focus (Perception)
+feat: 9 | Improved Initiative
+feat: 11 | Dodge
+feat: 14 | Iron Will
+feat: 17 | Toughness
+feat: 19 | Mobility
+raise: 5 | Dex
+raise: 10 | Dex
+raise: 15 | Dex
+pick: 1 | size | Small
+pick: 1 | skill | Stealth
+pick: 1 | skill | Disable Device
+pick: 1 | skill | Perception
+pick: 1 | skill | Sleight of Hand
+pick: 1 | evo | Skilled: Stealth
+pick: 2 | evo | Skilled: Disable Device
+pick: 3 | evo | Skilled: Perception
+pick: 5 | evo | Climb
+pick: 6 | drop | Climb
+pick: 6 | evo | Flight: wings
+pick: 7 | evo | Improved Natural Armor
+pick: 8 | drop | Improved Natural Armor
+pick: 8 | evo | Ability Increase: Dex
+pick: 9 | evo | Improved Natural Armor
+pick: 10 | drop | Ability Increase: Dex
+pick: 10 | drop | Improved Natural Armor
+pick: 10 | evo | Blindsense
+pick: 10 | evo | Climb
+pick: 11 | drop | Climb
+pick: 11 | evo | Ability Increase: Dex
+pick: 13 | evo | Improved Natural Armor
+pick: 14 | evo | Improved Natural Armor
+pick: 15 | drop | Improved Natural Armor
+pick: 15 | evo | Ability Increase: Dex
+pick: 17 | evo | Improved Natural Armor
+pick: 18 | drop | Ability Increase: Dex
+pick: 18 | drop | Improved Natural Armor
+pick: 18 | evo | Blindsight
+pick: 19 | evo | Improved Natural Armor
+build: Courtier | Angel Biped | Any summoner who isn't evil. An angel who talks, and uses every wand and scroll.
+feat: 1 | Skill Focus (Use Magic Device)
+feat: 3 | Skill Focus (Diplomacy)
+feat: 6 | Skill Focus (Sense Motive)
+feat: 9 | Improved Initiative
+feat: 11 | Iron Will
+feat: 14 | Skill Focus (Bluff)
+feat: 17 | Toughness
+feat: 19 | Dodge
+raise: 5 | Cha
+raise: 10 | Cha
+raise: 15 | Cha
+pick: 1 | skill | Diplomacy
+pick: 1 | skill | Use Magic Device
+pick: 1 | skill | Sense Motive
+pick: 1 | skill | Bluff
+pick: 1 | evo | Skilled: Use Magic Device
+pick: 2 | evo | Skilled: Diplomacy
+pick: 3 | evo | Skilled: Sense Motive
+pick: 5 | drop | Skilled: Sense Motive
+pick: 5 | evo | Ability Increase: Cha
+pick: 6 | evo | Skilled: Sense Motive
+pick: 7 | drop | Skilled: Sense Motive
+pick: 7 | evo | Ability Increase: Cha
+pick: 9 | evo | Skilled: Sense Motive
+pick: 10 | evo | Skilled: Bluff
+pick: 11 | evo | Improved Natural Armor
+pick: 12 | drop | Skilled: Bluff
+pick: 12 | drop | Improved Natural Armor
+pick: 12 | evo | Ability Increase: Cha
+pick: 13 | evo | Skilled: Bluff
+pick: 14 | evo | Improved Natural Armor
+pick: 15 | evo | Improved Natural Armor
+pick: 17 | evo | Improved Natural Armor
+pick: 18 | drop | Improved Natural Armor
+pick: 18 | evo | Ability Increase: Cha
+pick: 19 | evo | Improved Natural Armor
+build: Silver Tongue | Devil Biped | Lawful or evil summoners. Lies, frightens, and fights with claws.
+feat: 1 | Skill Focus (Bluff)
+feat: 3 | Skill Focus (Intimidate)
+feat: 6 | Skill Focus (Diplomacy)
+feat: 9 | Weapon Focus (claws) | Weapon Focus
+feat: 11 | Power Attack | Iron Will
+feat: 14 | Improved Critical (claws) | Improved Critical
+feat: 17 | Toughness
+feat: 19 | Improved Initiative
+raise: 5 | Cha
+raise: 10 | Str
+raise: 15 | Str
+pick: 1 | skill | Bluff
+pick: 1 | skill | Intimidate
+pick: 1 | skill | Diplomacy
+pick: 1 | skill | Sense Motive
+pick: 1 | evo | Skilled: Intimidate
+pick: 2 | evo | Skilled: Diplomacy
+pick: 3 | evo | Bite
+pick: 5 | evo | Improved Natural Armor
+pick: 6 | drop | Improved Natural Armor
+pick: 6 | evo | Energy Attacks: fire
+pick: 7 | evo | Improved Natural Armor
+pick: 8 | drop | Skilled: Diplomacy
+pick: 8 | evo | Improved Natural Armor
+pick: 9 | drop | Energy Attacks: fire
+pick: 9 | drop | Improved Natural Armor
+pick: 9 | drop | Improved Natural Armor
+pick: 9 | evo | Limbs: arms
+pick: 9 | evo | Claws
+pick: 9 | evo | Rend
+pick: 10 | evo | Improved Natural Armor
+pick: 11 | drop | Improved Natural Armor
+pick: 11 | evo | Energy Attacks: fire
+pick: 13 | evo | Skilled: Sense Motive
+pick: 14 | evo | Improved Natural Armor
+pick: 15 | drop | Energy Attacks: fire
+pick: 15 | drop | Improved Natural Armor
+pick: 15 | evo | Large: Large
+pick: 17 | evo | Improved Natural Armor
+pick: 18 | drop | Improved Natural Armor
+pick: 18 | evo | Energy Attacks: fire
+pick: 19 | evo | Improved Natural Armor

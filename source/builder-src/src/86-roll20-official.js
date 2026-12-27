@@ -56,7 +56,7 @@ function r20AttackFields(a, R) {
 /** A row of the Spells tab's Spell-Like list for something with uses per day (a row of resourcesOf): the sheet counts the used ones against the
     maximum. Rounds, points or feet are named; perday_qty is what RECALC reads the maximum from. */
 function r20LimitedRow(r, from, desc) {
-  const name = r20Clean(r.n) + (r.unit === 'times' ? '' : ` (${r.unit})`);
+  const name = r20Clean(r.n) + (r.holds ? ` (${r20Clean(r.holds.replace(/[()]/g, ''))})` : '') + (r.unit === 'times' ? '' : ` (${r.unit})`);
   return { spellname: name, spelldisplay: `${name} — per day`, spelllevel: 'like', spellclasslevel: from, timesperday: 'per-day', perday: 0, perday_max: r.v, perday_qty: r.v, spellprepared: 1,
     spelldesc: desc, spelldescflag: '{{descflag=[[1]]}}', 'options-flag': 0 };
 }
@@ -167,7 +167,7 @@ function r20OfficialAttrs(R) {
   for (const f of features.slice(racial.length)) ability(f.name, typeOf(f), f.desc, f.uses);
   for (const f of exportFeats()) { const u = uses.take('feat', f.n), rec = (f.mythic && mythFeatRec(f.n)) || findFeat(f.n) || {}, desc = featExportText(f, u);
     row('feats', { name: named(f.n, u), type: /combat/i.test(S(rec.type || rec.t)) ? 'combat' : f.mythic ? 'misc' : 'general', prerequisites: S(rec.pre), description: desc, 'options-flag': 0 }); limit(u, 'Feat', desc); }
-  for (const g of C.gear.filter(g => !g.forComp)) for (const r of uses.items(S(g.item).trim())) if (!limited.some(x => x.of === r)) limited.push(Object.assign(r20LimitedRow(r, 'Gear', srcLine(gearSource(g), [usesLine(r), r.text].join('\n'))), { of: r }));
+  for (const g of C.gear.filter(g => !g.forComp)) for (const r of uses.items(S(g.item).trim())) if (!limited.some(x => x.of === r)) limited.push(Object.assign(r20LimitedRow(r, 'Gear', srcLine(gearSource(g), [usesLine(r), r.text, r.spell && `${r.spell.n}: ${briefText(r.spell.text, 400)}`].filter(Boolean).join('\n'))), { of: r }));
   const like = [...limited.map(({ of, ...f }) => f), ...soulLikes().map(r20SoulRow)];
   for (const f of like) row('spell-like', f);
   if (like.length && !R.casterCalc.length) Object.assign(A, { caster_flag: 1, caster1_flag: 1 });
@@ -178,7 +178,7 @@ function r20OfficialAttrs(R) {
   // gear, armor and shields, attacks
   const gear = C.gear.filter(g => !g.forComp);
   for (const g of gear) { const r = findItem(g.item) || {};
-    row('gear', { name: g.item, quantity: 1, weight: gearWeight(g), cost: S(+g.market || 0), notes: ['Source: ' + gearSource(g), g.effects, g.note].filter(Boolean).join('; '), 'options-flag': 0 });
+    row('gear', { name: g.item, quantity: 1, weight: gearWeight(g), cost: S(+g.market || 0), notes: ['Source: ' + gearSource(g), g.effects, chargesSay(g), holdsLine(g), g.note].filter(Boolean).join('; '), 'options-flag': 0 });
     if (r.ac != null && /^(armor-|shield)/.test(r.g || '')) {
       const acv = R.ac.parts.filter(p => p.src === 'Gear: ' + g.item && ['armor', 'shield'].includes(acCol(p))).reduce((t, p) => t + p.v, 0) || parseInt(r.ac) || 0;
       row('acitems', { name: g.item, equipped: g.off ? 0 : 1, type: /shield/.test(r.g) ? 'shield' : (/armor-(light|medium|heavy)/.exec(r.g) || [, 'light'])[1], ac_bonus: acv,

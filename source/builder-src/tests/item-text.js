@@ -47,13 +47,14 @@ const ok = (name, cond, info) => { if (cond) pass++; else { bad.push(name); cons
 
   // 3. the links
   await page.evaluate(() => { C = blankFor('Gunslinger'); C.level = 8; ensureLevels(); tab = 'gear'; const k = classKits('Gunslinger', 8).find(k => k.lines.some(l => /reliable/.test(l.name))); Object.assign(KT, { open: true, group: 'class', tier: 8 }); KT.show.add(k.id); kitBuy(k);
-    C.gear.push({ item: '+2 holy longsword', market: 0, how: 'bought', effects: '', note: '' }, { item: 'gizmo', market: 0, how: 'bought', effects: '', note: '' }); render(); });
+    C.gear.push({ item: '+2 holy longsword', market: 0, how: 'bought', effects: '', note: '' }, { item: 'gizmo', market: 0, how: 'bought', effects: '', note: '' }); render(); showGear(C.gear.find(g => g.item === '+1 reliable pistol')); render(); });
   const panel = () => page.evaluate(() => document.getElementById('rule').textContent);
   await page.click('#kitCard a:text-is("+1 reliable pistol")'); ok('kit link', /reduces the misfire value/.test(await panel()), await panel());
   if (process.argv[3]) await page.screenshot({ path: path.join(process.argv[3], 'item-text.png') });
   await page.click('#view a[data-item="+1 reliable pistol"]:text-is("What it does")'); ok('gear row link', /reduces the misfire value/.test(await panel()));
+  await page.evaluate(() => { showGear(C.gear.find(g => g.item === '+2 holy longsword')); render(); });
   await page.click('#view a[data-item="+2 holy longsword"]'); ok('typed item link', /2d6 points of damage against all creatures of evil/.test(await panel()), await panel());
-  ok('typed item: price and mark', await page.evaluate(() => /reference price 32,315 gp/.test(document.getElementById('view').textContent) && document.querySelectorAll('#view [title="not in reference files"]').length === 1));
+  ok('typed item: price and mark', await page.evaluate(() => /reference price 32,315 gp/.test(document.getElementById('view').textContent) && (document.getElementById('gearList').textContent.match(/not in the reference files/g) || []).length === 1));
   await page.evaluate(() => { Object.assign(MK, { mode: 'weapon', base: 'Longsword', enh: 1, abil: ['Ghost Touch'] }); render(); });
   ok('item maker: weapon price of Ghost Touch', await page.evaluate(() => mkQuote().total === 8315), await page.evaluate(() => mkQuote()));
   await page.click('#mkCard .chip a'); ok('item maker link: the weapon ability', /ghost touch weapon deals damage/i.test(await panel()), await panel());

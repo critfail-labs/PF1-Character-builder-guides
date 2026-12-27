@@ -1,0 +1,66 @@
+= familiar|The Courier
+kind: familiar
+role: Carries your spells
+cls: Familiar for wizards, witches, sorcerers, shamans and everyone else with touch spells
+pitch: Touch spells are strong because they have no range, and you don't want to stand there. So your hawk does. From 3rd level it carries your spell to the enemy, and it hits much better than you do.
+how: **The rule in three steps.** You touch each other and you cast. You name the familiar as the one who touches. Then it goes, on its own turn, and delivers the spell.
+how: **It is better at this than you.** It attacks with your base attack bonus, plus its Dexterity, plus a bonus for being tiny. At 5th the hawk hits with 78%, you with 49%.
+how: **A miss is no loss.** The spell stays on its claws. It tries again next round, as long as **you** cast nothing else meanwhile. The next spell you cast ends the one it carries.
+how: **The danger is the last step.** To touch someone, a tiny animal must enter their square. That gives the enemy a free swing at it.
+setup: What it needs | Wings and a small body. [[Hawk|]] and owl are the best ordinary birds, the bat hits most often
+setup: Class | Anyone with [[Deliver Touch Spells|]]: 3rd level in a class with a familiar. A **witch** or **shaman** has it even better: her familiar can deliver a **hex** by touch without being in contact with her first
+setup: Archetype | [[Arcane Amplifier|https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Familiar%20Arcane%20Amplifier]] for attack spells. [[Valet|https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Familiar%20Valet]] for healing and help. Neither goes with [[Improved Familiar]], and a valet can't have your personal spells such as Shield
+setup: Your feat, if you like this | [[Unfettered Familiar]] at 5th: once a day you don't need to touch it first, up to 30 feet
+@1-2 | Not yet
+take: 1 | Choose the animal now, a new one costs a week and 200 gp a level
+why: Delivering starts at 3rd. Until then it gives you Alertness and its small gift.
+play: **Keep it on your shoulder.** It has 4 hit points at 1st.
+@3-6 | First deliveries
+take: 3 | Deliver Touch Spells
+take: 5 | It can talk with you, so it can report and take real orders. Your 3rd-level spells: Vampiric Touch
+why: The low levels are where a hawk makes the biggest difference, because your own fighting is at its worst. The [[Arcane Amplifier|]] adds its [[Echo|]] here: once a day a carried spell lasts twice as long.
+play: **Round 1:** the bird is on your arm. Cast [[Shocking Grasp]], name the bird. It flies and touches in the same round. **Round 2:** it comes back, takes your next spell. **It missed?** Don't cast. Let it try again, and use a wand, a crossbow or your legs.
+@7-12 | The strong touches
+take: 7 | Your 4th-level spells: Bestow Curse, Calcific Touch, Greater Invisibility. Amplifier: Empower Spell for free, once a day, twice from 11th
+take: 7 | Improved Familiar, if you prefer: the lyrakien (the air elemental already from 5th)
+take: 8 | [[Echo|]] twice a day
+take: 11 | Spell resistance for the familiar
+why: Now a single touch can end a fight. Curses and stone don't care about armor, and the usual touch armor class is still 12 while everything else about monsters has grown. From here your worry is the bird's way in: at 7th the free swing hits it three times out of four, for a good part of its 25 hit points.
+play: **Before the fight:** Mage Armor and Shield on the bird. Then only one swing in three hits. **Or Invisibility:** nobody swings at what they can't see. It lasts until it touches an enemy, so that one is for the first delivery. **After the touch** it should leave, not wait for the monster's whole turn.
+@13-20 | Late game
+take: 13 | Maximize Spell once a day (Amplifier). You can scry on your familiar once a day
+take: 15 | Greater versions of everything. A second pair of eyes
+why: You hit almost as well yourself by now, 70% and more. The reason to send the bird is not the roll any more, it is where you stand. A monster of this level does 30 to 70 damage a round to whoever is beside it.
+play: **Round 1:** you cast from safety and it delivers. **Hurt friend across the room?** The familiar carries the cure there. **It has under 40 hit points?** [[Heal|]] it or leave it home: one whole turn of a monster kills it.
+math: Shocking Grasp at 5th level. | 5d6 is 17.5 damage on average. // **You** hit with 49%: 8.6. And you stand in front of the monster afterwards. // **The hawk** hits with 78%: **13.7**. That is 59% more, from the same 1st-level slot. // An Amplifier's empowered one at 7th does 26, with 82%: **21.5**.
+math: What does the way in cost? | At 7th the hawk has armor class 19 and 25 hit points. // The free swing hits with 74%. One such swing almost never drops it, 3 times in 100, but two or three do. // [[Mage Armor]] gives 4 and [[Shield]] 4 more. Shield is a spell for yourself only, but you may cast it on your familiar: that is what [[Share Spells|]] means. // Then the swing hits with **34%**. Two 1st-level spells, and the bird makes twice as many trips.
+math: Which body? | Two things count: how often it hits, and how fast it is back. // Bat: 85% at 7th, 40 feet. [[Hawk|]]: 82%, 60 feet. Lyrakien: 85%, 80 feet, and it can also talk, use wands and heal once a day. // So seven in a hundred between the best and the worst: not much. // The air elemental hits with only 78%, but it flies 100 feet and has [[Flyby Attack]]: it may touch in the middle of its flight. 50 feet out, touch, 50 feet back to your arm, all in one turn. // **So it takes a new spell every round,** where a hawk needs two. If you want attack spells all day, nothing beats that. If you want one strong touch per fight, take the one you like.
+items: Beast-bond Brand | 1,000 gp. Cast touch and personal spells on it from 30 feet away, until ten spell levels are used up. For Mage Armor, Shield and cures on the bird, not for handing over attacks
+items: Glove of Familiar's Touch | 23,000 gp, by 13th. You can name it as the toucher from anywhere. This turns the courier from "every second round" to "every round"
+items: Cloak of Resistance | by 9th
+items: Bell of Returning Spirits | 3,000 gp. Calls it to your side from 100 feet, once a day, and can bring it back from the dead
+weak: **Every second round,** unless it has Flyby Attack. It must come back to touch you. Send it only over distances it can fly there and back.
+weak: **Spells with "personal" range** can't be carried to others, and neither can rays. Only what says "touch".
+weak: **A stopped bird is a dead bird.** [[Grabs|]], webs, walls of wind.
+weak: **Spell resistance** counts as always. The bird doesn't help there.
+eitr: Two things change. [[Weapon Finesse]] is free for everyone, so your own touches hit better if you have Dexterity: with Dexterity 16 instead of Strength 8 you gain four points on the column "You", so the hawk's lead shrinks by 20 in a hundred. And [[Dodge]] gives +5 armor class against swings for moving, but only to whoever has the feat, so to the familiar of an [[Eldritch Guardian|https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Fighter%20Eldritch%20Guardian]], not to a wizard's hawk. The hawk's own numbers don't depend on the book.
+ask: **[[Chill Touch]] and [[Frostbite]]** have one touch for each level. The rules allow one a round here for sure. May the bird touch with both talons, once with each? Ask first.
+ask: **[[Vampiric Touch]]:** who gets the temporary hit points, you or the familiar? The familiar touches "just as you would", so many GMs give them to you.
+ask: **When does it act?** Normally on your initiative, right after you. If your GM rolls for it separately, a delivery may come late.
+ask: **Does a claw count as a touch?** An animal may also attack normally with its talons and set the spell off with the hit. That is rarely better: armor counts then.
+cast: 1-2 | In the morning | Mage Armor on it
+cast: 1-2 | With your own hand | Shocking Grasp; Chill Touch
+cast: 3-4 | Through the familiar | Shocking Grasp; Chill Touch; Touch of Gracelessness; Cure Light Wounds (witch, shaman)
+cast: 5-6 | Through the familiar | Vampiric Touch; Shocking Grasp; Touch of Idiocy; Bestow Curse (witch, shaman)
+cast: 7-12 | Through the familiar | Bestow Curse; Calcific Touch; Vampiric Touch; Greater Invisibility for a friend
+cast: 13-20 | Through the familiar | Bestow Curse; Calcific Touch; Vampiric Touch; Greater Invisibility or Stoneskin for a friend
+cast: 3-20 | In the morning | Mage Armor on it
+cast: 3-20 | In the fight, before it flies | Shield on it; or Invisibility for the first delivery
+build: Amplifier hawk | Hawk | Carries attack spells and makes one stronger every day
+arch: Arcane Amplifier
+build: Tiny bat | Bat | Hits most often, and finds things in the dark
+build: Helping owl | Owl | Flies out with a cure or a buff and back again in one turn
+arch: Valet
+build: Air elemental | Elemental, Small (air) | From 5th, with Improved Familiar: out, touch and back in one turn, every round
+build: Lyrakien | Lyrakien azata | From 7th, for chaotic good and its neighbors: fast, clever, and it heals
+simNote: The builder's own numbers with a 25-point wizard, against every official monster of that level (one lower to one higher). **You** is a wizard with Strength 8 who touches the enemy. **Azata** is the lyrakien, which you can have from 7th. **Is hit**: the best attack of the monster, once, when the hawk flies into its square; **With armor**: the same after Mage Armor and Shield; **Falls**: that one swing drops it. Deliveries start at 3rd level; the rows before only show what is coming. Not in the test: spell resistance and saving throws of the monsters.

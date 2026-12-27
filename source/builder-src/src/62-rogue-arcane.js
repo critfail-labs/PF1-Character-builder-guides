@@ -112,7 +112,7 @@ CLASS_RULES.Wizard = {
 // the drop-down of schools: each school with its focused schools under it
 const schoolOpts = () => (D.options.school || []).filter(x => !x.parent).flatMap(x => [[x.n, x.n], ...D.options.school.filter(y => y.parent === x.n).map(y => [y.n, '\u00a0\u00a0\u00a0' + y.n.replace(/^(Hidden Devil Empire|Hidden Desert Satrapy|Hidden Capital City): /, '')])]);
 // arcane bond suggestions: the bonded objects, then every familiar (builder-ref familiar list)
-const bondDatalist = () => { datalist('bondList', 'bond' + (COPT.get('familiar-wizard-familiars') || []).length, () => ['Bonded object: amulet', 'Bonded object: ring', 'Bonded object: staff', 'Bonded object: wand', 'Bonded object: weapon', ...(COPT.get('familiar-wizard-familiars') || []).map(r => 'Familiar: ' + r.n)].map(n => `<option value="${esc(n)}"></option>`).join('')); return ''; };
+const bondDatalist = () => { datalist('bondList', 'bond' + hasArch('Undead Master') + (COPT.get('familiar-wizard-familiars') || []).length, () => [...(hasArch('Undead Master') ? ['Corpse companion'] : []), 'Bonded object: amulet', 'Bonded object: ring', 'Bonded object: staff', 'Bonded object: wand', 'Bonded object: weapon', ...(COPT.get('familiar-wizard-familiars') || []).map(r => 'Familiar: ' + r.n)].map(n => `<option value="${esc(n)}"></option>`).join('')); return ''; };
 
 CLASS_RULES['Arcane Trickster'] = {
   calc(R, M, n) { R.at = { tricky: lastNum('Arcane Trickster', n, /tricky spells (\d+)\/day/i), impromptu: lastNum('Arcane Trickster', n, /impromptu sneak attack (\d+)\/day/i) }; },

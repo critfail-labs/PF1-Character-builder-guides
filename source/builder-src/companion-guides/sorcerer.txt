@@ -1,0 +1,73 @@
+= companion|The Sorcerer's Bodyguard
+for: Sorcerer
+role: With a sorcerer
+cls: Animal companion of a Sorcerer (Sylvan bloodline)
+pitch: A sorcerer with a tiger in front. Your spells say "Target: you" more often than you think, and the tiger doesn't mind.
+how: **[[Share Spells|https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid]] with wizard spells.** Shield, Mirror Image and other personal spells of yours may go on the animal by touch. That is something no druid can do.
+how: **Three levels young.** The Sylvan bloodline counts your level minus three, at least 1. [[Boon Companion]] gives them back: take it at 5th. All numbers here have it from then on.
+how: **It buys you time.** Every round in which they hit the tiger is a round in which you cast.
+setup: Which build? | **Teeth in Front** for the pounce and for holding what it catches. **The Quiet Guard** is a Deinonychus: person-sized, five attacks every round, and it fits everywhere you fit.
+setup: Ability raises | Strength at 4th, 9th, 14th and 20th level of the animal. The card fills them in.
+@1-4 | A kitten in front of a sorcerer
+take: 1 | Your spells for it: Mage Armor, Shield
+take: 4 | Bull's Strength or Mirror Image
+why: Until 4th it is a 1st-level animal with 14 hit points. [[Mage Armor]] lasts hours and gives it AC 18. [[Shield]] gives 4 more for minutes.
+play: **In the morning:** Mage Armor on it. **In the fight:** it stands in front of you, not in front of the fighter. **You** cast what you always cast.
+@5-6 | Growing up quickly
+take: 5 | Your feat: Boon Companion. Barding instead of Mage Armor, they don't add up
+take: 6 | Your 3rd-level spell: Haste, for everybody
+why: With the feat it jumps from 2nd to 5th level at once. [[Bull's Strength]] on the cat is 69% more damage. The spells you would cast anyway help it too: from 6th [[Haste]] is one attack more for the whole party **and** the animal.
+play: **At the door:** Bull's Strength. **Round 1:** Haste. **Round 2:** your best spell.
+@7-9 | It jumps
+take: 7 | The cat is Large and pounces, the raptor Medium and pounces
+why: Haste on a cat that already makes five attacks is 27% more. On the charge it does 61, the raptor 42. A sorcerer's Fireball does 24 at this level, 12 to those who save.
+play: **Round 1:** Haste, and it charges. **Round 2:** [[Mirror Image]] on it if it is the one they hit, or on you if it isn't.
+@10-20 | You are the druid now
+take: 10 | Your 5th-level spell: Animal Growth
+why: [[Animal Growth]] is on your list too, one level after the druid's. The cat does 101 on the charge at 11th with it and Haste, the raptor 78 and 67 later. No Strong Jaw and no Atavism for you, so you stay about a quarter behind a druid's cat. You are also a full sorcerer, though.
+play: **At the door:** Animal Growth, a minute a level. **Round 1:** Haste. **Then** forget about the tiger and be a sorcerer.
+math: Haste on five attacks. | 7th level, armor class 20. // The cat bites and claws for 23 a round. Haste adds one more bite at the full bonus and +1 to hit on everything: 27% more. // The fighter gets the same from the same spell. // So the animal makes a spell better that you would cast anyway. That is the way to play it.
+math: One spell known, or not? | You know few spells, so each must earn its place. // **Haste** you want anyway. **Mirror Image, Shield, Mage Armor** too, for yourself. // **Animal Growth** is only for the animal: 68% more damage at 11th, for minutes. As a 5th-level spell that is as good as the usual ones, if there are at least two rounds of fighting. // **Bull's Strength** isn't worth a place after 7th. Use a wand, or a belt.
+math: Cat or raptor? | At 9th with Haste and Bull's Strength the cat does 64 / 38, the raptor 44 / 37. // The cat has the better charge and holds things. The raptor has the better AC by one, and it stands beside you in a corridor where the cat can't turn.
+items: Barding | a mithral chain shirt by 5th, then Mage Armor is yours again
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th
+items: Wand of Bull's Strength | 4,500 gp, instead of knowing the spell
+items: Cloak of Resistance | by 7th
+weak: **Levels 1 to 4.** It is a 1st-level animal, and one bad hit kills it. Keep it beside you.
+weak: **Your fireballs.** It stands exactly where you want to put them. From 3rd level of its own it has evasion.
+weak: **Magic that takes its mind.** Its Will save is low. Devotion gives +4 against enchantments from 6th, and Iron Will comes at 13th because damage comes first. If your table likes charm and hold spells, swap it to 5th.
+eitr: **What changes with The Elephant in the Room:** Power Attack and Weapon Finesse are free for everyone who meets the numbers, animals too. So the feat this build spends on them goes to something else, and "Use this build" puts that in by itself while the switch is on. All numbers in this guide are **without** the book. With it, expect the same damage and one more useful feat.
+house: The Gambit table plays with The Elephant in the Room, so leave that switch on there, and the card picks the feats for it. Hit points in the table here are averages. At that table the first die counts full and the others are rolled again until they are average or better, so a Gambit animal has some more.
+simNote: The animal of every class level with the feats of the build, the gear below and nothing else, against the published numbers of every monster of that level (one lower to one higher). **Charge / later** is the average damage of a charge and of every round after it, worked out from every attack roll, with Power Attack wherever it pays. **With your spells** means the spells on the card are already on it when the fight starts. **Holds it, trips it, stuns it** is the share of later rounds that end that way, with the spells. How often it wins a fight alone comes from 1,500 rolled fights. Gear: barding +4 from 5th, +5 at 10th, +7 at 14th, +9 at 18th; a Strength belt of +2 at 7th, +4 at 11th, +6 at 15th; an amulet of +1 at 11th up to +4 at 19th. Monsters only attack: no spells, no flying, no terrain. Real fights are messier.
+cast: 1-3 | Before a fight | Mage Armor
+cast: 4-5 | Before a fight | Bull's Strength
+cast: 6-9 | Before a fight | Haste; Bull's Strength
+cast: 10-20 | Before a fight | Animal Growth; Haste
+build: Teeth in Front | Cat, Big (Lion, Tiger) | A big cat between you and trouble. Best charge, holds what it catches.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (claw)
+feat: 5 | Weapon Focus (claw) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+build: The Quiet Guard | Dinosaur (Deinonychus) | Person-sized, five attacks a round, fits through every door.
+feat: 1 | Toughness
+feat: 2 | Weapon Focus (talon)
+feat: 5 | Power Attack | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel

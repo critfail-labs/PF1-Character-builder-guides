@@ -1,0 +1,81 @@
+= companion|A Druid in the Saddle
+for: Druid
+role: Riding
+cls: Animal companion of a Druid
+pitch: You sit on your own bodyguard. It carries you out of reach, you are always in touch to cast on it, and on your turn both of you act.
+how: **Two turns in one.** The mount moves and fights, you cast. If it moves only before or only after your spell, you don't even need a concentration check. If it moves on both sides of it, the DC is 10 plus the level of the spell.
+how: **Always in touch.** Strong Jaw, Barkskin and every healing spell need a touch. In the saddle you have that for free.
+how: **[[Share Spells|https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid]] is why a druid does this best.** A druid spell that says "Target: you" may go on the animal instead, by touch. And the big druid buffs for animals are made for exactly this.
+setup: Ability raises | Strength at 4th, 9th, 14th and 20th druid level, unless the build says otherwise. The card fills them in.
+setup: Tricks | Attack, taught twice so that it also goes for undead and other odd things, then come, defend, down, guard and heel. Telling your own animal to do a trick it knows is a free action. An animal with Intelligence 1 learns only half as many: attack twice, come and heel.
+setup: Which build? | **The Great Stag** for a rider of normal size, **The Small Rider's Raptor** for a gnome or halfling. A mount must be one size bigger than you, and both of these grow at 7th. **Until then** a normal rider takes a horse, a small one a wolf or a pony, and changes animals at 7th. That costs one day.
+setup: Your skill | Ride. DC 5 to guide it with your knees and keep both hands free, DC 10 to fight from it. With four or five ranks that is done.
+@1-6 | On foot, or on a horse
+take: 1 | Your spell: Magic Fang for the stag, Acid Maw for the raptor
+take: 3 | Your 2nd-level spells: Bull's Strength, Barkskin
+take: 5 | Your 3rd-level spell: Greater Magic Fang
+why: Neither of the two carries you yet, and the stag is a weak fighter: 7 a round at 5th with your spells. A horse is Large from the first day and does about 10. It is the better animal until 6th, for a rider and for a druid on foot.
+play: **On horseback:** ride up, cast, ride away next turn. Most enemies walk 30 feet, the horse 50. **In the morning from 5th:** [[Greater Magic Fang]].
+@7-8 | Into the saddle
+take: 7 | Both grow. The raptor pounces with five attacks. Your 4th-level spells: Strong Jaw, Atavism
+why: The raptor is the strongest mount there is: 60 damage on a charge with [[Strong Jaw]] and [[Atavism]], and you on top. The stag does 25 a round and hits harder with its antlers when it charges.
+play: **At the door:** both spells. **Round 1:** the mount charges, you cast after it has arrived. **Danger:** you are now where the monsters are. If you want to stay back, let it fight without you, or sit on the stag and let it only kick what comes close.
+@9-20 | A very big animal
+take: 9 | Your 5th-level spell: Animal Growth
+take: 15 | [[Quicken Spell]] with Strong Jaw or Atavism
+why: With [[Animal Growth]] the stag is Huge and does 54 a round, the raptor Large and 109 / 98. Your own AC doesn't get better from it, so keep [[Barkskin]] for yourself.
+play: **Mounted druid's turn:** the mount full-attacks, you stay in the saddle and cast at the next group. **When it goes bad:** the stag runs 50 feet a move and doesn't get slower with you on it.
+math: What the saddle is worth. | A druid on foot moves 30 feet and casts. On the stag it is 50 feet, and you still have your own move action. // For a touch spell on the animal the walk is gone: in our test with a big cat, in fights that nobody saw coming, always being in touch was worth 3 to 9% more damage by the animal. // The real gain is distance: an enemy with 30 feet never catches a rider with 50.
+math: Raptor or stag? | At 9th with your spells the raptor does 98 a round, the stag 54. // Nearly twice as much. So if you are Small, take the raptor without thinking. // If you are not and want damage, ride a big cat: it is Large from 7th as well, and most GMs allow a saddle on a tiger. The stag is for the forest, for speed and for style.
+math: What if there is no time to cast? | Every spell here costs you one turn. // **You heard them first:** cast everything outside the door. All of it lasts a minute a level or longer. // **They heard you first:** send the animal at once and cast one spell a round while it fights. From 9th start with Animal Growth: it reaches more than 100 feet, and it is worth more than the next two together. // **Two fights close together** share the same spells, so don't stop to search the room. // **Slots:** at 7th you have about two 4th-level spells a day, at 9th about two of the 5th level. Keep the best one for the fight that matters.
+items: Barding | a mithral chain shirt by 5th: +4 AC with no penalty that matters, so it needs no feat. Later put the magic on it: +5, +7, +9 in all by 10th, 14th and 18th
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th, +6 by 15th
+items: Cloak of Resistance | by 7th. A failed Will save is the usual way to lose the animal
+items: Pearl of Power (5th) | 25,000 gp, from 12th: one more Animal Growth a day
+items: Exotic saddle | 60 gp for anything that isn't a horse. The military kind keeps you in it when you are knocked out, three times in four
+weak: **You are on the front line.** Whoever hits the area hits both.
+weak: **Doors and stairs.** On a Large mount you are 10 feet wide.
+weak: **Atavism makes it forget.** Until the spell ends it knows only "attack". You can't call it back, so don't cast it when somebody in the room should live.
+weak: **Magic that takes its mind.** Its Will save is low. Devotion gives +4 against enchantments from 6th, and Iron Will comes at 13th because damage comes first. If your table likes charm and hold spells, swap it to 5th.
+eitr: **What changes with The Elephant in the Room:** Power Attack and Weapon Finesse are free for everyone who meets the numbers, animals too. So the feat this build spends on them goes to something else, and "Use this build" puts that in by itself while the switch is on. All numbers in this guide are **without** the book. With it, expect the same damage and one more useful feat.
+house: The Gambit table plays with The Elephant in the Room, so leave that switch on there, and the card picks the feats for it. Hit points in the table here are averages. At that table the first die counts full and the others are rolled again until they are average or better, so a Gambit animal has some more.
+simNote: The animal of every class level with the feats of the build, the gear below and nothing else, against the published numbers of every monster of that level (one lower to one higher). **Charge / later** is the average damage of a charge and of every round after it, worked out from every attack roll, with Power Attack wherever it pays. **With your spells** means the spells on the card are already on it when the fight starts. **Holds it, trips it, stuns it** is the share of later rounds that end that way, with the spells. How often it wins a fight alone comes from 1,500 rolled fights. Gear: barding +4 from 5th, +5 at 10th, +7 at 14th, +9 at 18th; a Strength belt of +2 at 7th, +4 at 11th, +6 at 15th; an amulet of +1 at 11th up to +4 at 19th. Monsters only attack: no spells, no flying, no terrain. Real fights are messier.
+cast: 1-2 | Before a fight | Acid Maw
+cast: 3-6 | Before a fight | Bull's Strength; Acid Maw
+cast: 5-20 | In the morning | Greater Magic Fang
+cast: 7-8 | Before a fight | Strong Jaw; Atavism
+cast: 9-20 | Before a fight | Animal Growth; Strong Jaw; Atavism
+build: The Great Stag | Megafauna (Megaloceros) | For a rider of normal size, from 7th. Fast, tough, and it looks wonderful.
+feat: 1 | Toughness
+feat: 2 | Endurance
+feat: 5 | Power Attack | Weapon Focus (gore)
+feat: 8 | Weapon Focus (gore) | Dodge
+feat: 10 | Dodge | Iron Will
+feat: 13 | Iron Will | Run
+feat: 16 | Run | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+cast: 1-2 | Before a fight | Magic Fang
+cast: 3-4 | Before a fight | Bull's Strength; Magic Fang
+cast: 5-6 | Before a fight | Bull's Strength
+cast: 5-20 | In the morning | Greater Magic Fang
+cast: 7-8 | Before a fight | Strong Jaw; Atavism
+cast: 9-20 | Before a fight | Animal Growth; Strong Jaw; Atavism
+build: The Small Rider's Raptor | Dinosaur (Velociraptor) | For a gnome or halfling, from 7th. The strongest mount there is.
+feat: 1 | Toughness
+feat: 2 | Endurance
+feat: 5 | Power Attack | Weapon Focus (talon)
+feat: 8 | Weapon Focus (talon) | Dodge
+feat: 10 | Dodge | Iron Will
+feat: 13 | Iron Will | Lightning Reflexes
+feat: 16 | Mobility | Improved Natural Armor
+feat: 18 | Lightning Reflexes | Great Fortitude
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel

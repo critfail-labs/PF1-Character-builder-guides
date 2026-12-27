@@ -148,6 +148,7 @@ function quickPicks() {
     const own = QUICK_CLASS[cls]; if (own) own({ cls, n, part, plan, stars, put });
     if (PETS[petLike(cls)]) quickPet(cls, n, part, put);
   }
+  quickServants(put); // 75-servants.js
   quickAnimal(part, put); // 92-quick-animals.js
   quickCompanion(part, put); packAnimals().forEach((_, i) => asPackAnimal(i, () => quickCompanion(part, put)));
   quickFamiliar(part, stars, put); // 75-familiar-view.js
@@ -234,7 +235,7 @@ function quickPet(cls, n, part, put) {
     const had = recs.filter(r => { const k = evoKey(r.n); return k === 'limbs' || form.evos.some(e => e.k === k) || (!legs && /^(claws|slam|hooves|pincers|rake)$/.test(k)); }).map(r => r.n); // what the base form has, and what needs limbs it lacks
     let left = evoPool(cls, n) - evoSpent(cls), hits = form.evos.reduce((t, e) => t + (PET_ATTACKS[e.k] || [0])[0], 0); rows.length = 0;
     while (left > 0) {
-      const row = r => ({ n: name(r), c: quickEvoChoice(cls, evoKey(r.n), form), cost: '' }), can = recs.filter(r => evoAutoCost(cls, row(r)) <= left && hits + (PET_ATTACKS[evoKey(r.n)] || [0])[0] <= evoMaxAttacks(cls, n));
+      const row = r => ({ n: name(r), c: quickEvoChoice(cls, evoKey(r.n), form), cost: '' }), can = recs.filter(r => evoFits(cls, n, form, row(r)) && evoAutoCost(cls, row(r)) <= left && hits + (PET_ATTACKS[evoKey(r.n)] || [0])[0] <= evoMaxAttacks(cls, n));
       const r = bestOption(can, { have: [...rows.map(x => x.n), ...had, ...forms], group: recs, plan: [text], first: QUICK_FIRST.evo }); if (!r) break;
       rows.push(row(r)); left -= evoAutoCost(cls, rows[rows.length - 1]); hits += (PET_ATTACKS[evoKey(r.n)] || [0])[0];
     }
@@ -247,7 +248,7 @@ function quickPet(cls, n, part, put) {
   if (c.none) return;
   const S = petSet(cls), up = c.pet === 'eidolon' && c.M.Dex > c.M.Str + 1 ? 'Dex' : 'Str';
   for (const l of c.incLv) if (!(S.incs || {})[l]) put(`pet.${cls}.incs.${l}`, `${kind} ability increase`, up);
-  if (c.pet === 'eidolon') for (const [l, k] of petFreeChoices(cls, c.n)) if (!(S.free || {})[l]) put(`pet.${cls}.free.${l}`, `${kind} ${k}`, k === 'skilled' ? 'Acrobatics' : up);
+  if (c.pet === 'eidolon') for (const [l, k] of petFreeChoices(cls, c.n)) if (!(S.free || {})[l]) put(`pet.${cls}.free.${l}`, `${kind} ${k}`, k === 'skilled' ? (/b$/.test(l) ? 'Stealth' : 'Acrobatics') : k === 'ability increase' ? up : petFreeChoices(cls, c.n).find(x => x[0] === l)[2][0]);
   const known = new Set([...byPosition(petSet(cls).skills).filter(Boolean), ...c.skills.map(s => s.n)]);
   for (let i = 0; i < c.perHD; i++) if (!byPosition(petSet(cls).skills)[i]) { const s = QUICK_FIRST.petSkills.find(x => !known.has(x)); if (s) { known.add(s); put(`pet.${cls}.skills.${i}`, `${kind} skill`, s); } }
 }

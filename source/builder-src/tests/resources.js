@@ -73,7 +73,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     want('every class and archetype', bad.join('; '), '');
     // ----- the three places that show them -----
     make('Paladin', 10, c => { c.used = { 'ft:Paladin|smite evil': 1 }; }); const div = document.createElement('div');
-    div.innerHTML = sheetPage3(R); want('sheet boxes', [div.querySelectorAll('[data-box="ft:Paladin|lay on hand"]').length, div.querySelectorAll('[data-box="ft:Paladin|smite evil"].used').length].join(), '10,1');
+    div.innerHTML = sheetPage1(R); want('sheet boxes', [div.querySelectorAll('[data-box="ft:Paladin|lay on hand"]').length, div.querySelectorAll('[data-box="ft:Paladin|smite evil"].used').length].join(), '10,1');
     div.innerHTML = VIEWS.play(R); want('play boxes', div.querySelectorAll('[data-box="ft:Paladin|smite evil"]').length, 4);
     make('Bard', 20); div.innerHTML = onePageHtml(R); want('one-page boxes', div.querySelectorAll('.op-tr .obox').length, 47 + 3);
     return { n, fails };

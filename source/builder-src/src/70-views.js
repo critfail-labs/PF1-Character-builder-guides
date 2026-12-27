@@ -33,13 +33,14 @@ function paint() {
   const TABS = TABS_NOW(); if (!TABS.some(t => t[0] === tab)) tab = 'start';
   const todos = stepTodos(R, O);
   if (PREFS.mode === 'play') { // play mode (94-play.js): one Play screen, no build tabs
-    document.getElementById('tabs').innerHTML = `<span class="playnote">Play mode: hit points, rolls and uses for the table. Switch to <button class="btn small" data-mode="build">Build</button> to change the character.</span>`;
+    document.getElementById('tabs').innerHTML = `<span class="playnote">Play mode: hit points, rolls and uses for the table. Switch to <button class="btn small" data-playmode="build">Build</button> to change the character.</span>`;
   } else document.getElementById('tabs').innerHTML = TABS.map(([k, n]) => `<button data-tab="${k}" class="${k === tab ? 'on' : ''}">${n}${k === 'rulings' && openCount ? `<span class="dot">${openCount}</span>` : tabBadge(k, todos)}</button>`).join('');
   keepTabInView();
   document.getElementById('hsum').innerHTML = atTable(R => `<span>${esc(C.name)}</span><span>${esc(classSummary())}</span><span>HP <b>${R.hp.main}</b></span><span>AC <b>${R.ac.total}</b></span><span>F/R/W <b>${sgn(R.save.fort.total)}/${sgn(R.save.ref.total)}/${sgn(R.save.will.total)}</b></span><span>Init <b>${sgn(R.init.total)}</b></span>` + (R.atTable ? `<span class="pill p-check" title="${esc(bfActive().map(e => e.n).join(', '))}">${bfActive().length} ON</span>` : '')) + (C.gambit ? '<span class="pill p-house">GAMBIT</span>' : '') + (C.eitr ? '<span class="pill p-3p">EitR ON</span>' : '');
   const v = document.getElementById('view');
-  v.innerHTML = PREFS.mode === 'play' ? VIEWS.play(R) : (tab === 'start' ? campaignCard() : '') + stepCard(R, O, todos) + clearTabBar(tab) + (VIEWS[tab] || VIEWS.start)(R, O);
-  stackTables(v); restorePickerFocus(); paintTokens(v); // token canvases (Story tab, 74-story.js)
+  const place = holdPlace(v); // 65-keep-place.js
+  v.innerHTML = PREFS.mode === 'play' ? VIEWS.play(R) : (tab === 'start' ? campaignCard() + planCard(profileOf()) : '') + stepCard(R, O, todos) + clearTabBar(tab) + (VIEWS[tab] || VIEWS.start)(R, O);
+  stackTables(v); place(); restorePickerFocus(); paintTokens(v); // token canvases (Story tab, 74-story.js)
   if (FB.refocus) { FB.refocus = false; const q = document.getElementById('fbq'); if (q) { q.focus({ preventScroll: true }); document.getElementById('featBrowser').scrollIntoView({ block: 'nearest' }); } }
   atTable(drawSheet); // the sheet shows the numbers at the table: buffs, conditions and options that are on (38-table-effects.js)
 }
@@ -80,6 +81,7 @@ function ruleHtml(rec, kind) {
   const u = url(rec); const r = kind ? rating(kind, rec.n) : null;
   let h = `<h3>${esc(rec.n)} ${tagPills(rec)}</h3><div class="small mut">${esc(books(rec.src))}${rec.cite ? ' · ' + esc([].concat(rec.cite).flat().join(' ')) : ''}</div>`;
   if (r) h += `<div class="issue ok">${sq(r)} <b>Guide ${r.rating}/5</b> ${esc(r.note || '')} ${gLink(r.page, null, r.g)}</div>`;
+  h += tierBox(rec);
   if (rec.pre) h += `<p><b>Prerequisites:</b> ${esc(rec.pre)}</p>`;
   if (rec.sch) h += `<p class="small">${esc(rec.sch)}${rec.sub ? ' (' + esc(rec.sub) + ')' : ''}${rec.desc ? ' [' + esc(rec.desc) + ']' : ''}; ${rec.lv ? Object.entries(rec.lv).map(([k, v]) => esc(k) + ' ' + v).join(', ') : 'bard ' + rec.l}; ${esc(rec.ct || '')}; ${esc(rec.rng || '')}; ${esc(rec.tgt || rec.area || rec.eff || '')}; ${esc(rec.dur || '')}; save ${esc(rec.save || '—')}; SR ${esc(rec.sr || '—')}</p>`;
   if (rec.repl) h += `<p class="small"><b>Replaces:</b> ${esc((rec.repl || []).join(', ') || '— (not parsed: read the text)')}${rec.mod ? '<br><b>Modifies:</b> ' + esc(rec.mod.join(', ')) : ''}</p>`;
@@ -450,12 +452,12 @@ function gearInfo(g, it) {
     return `<div class="small"><a class="rl" data-item="${esc(g.item)}">What it does</a> · ${esc(parts)}${arms.left ? ` · <span class="warn">not in the reference files: ${esc(arms.left)}</span>` : ''}</div>`
       + (price != null && Math.abs(+g.market - price * gearQty(g)) > 0.005 ? `<div class="small mut">reference price ${gp(price * gearQty(g))}</div>` : '') + (g.effects ? `<div class="small">Applies: ${fxSummary(g.effects)}</div>` : '');
   }
-  if (!it) return itemKnown(g.item) ? `<div class="small"><a class="rl" data-item="${esc(g.item)}">What it does</a>${g.effects ? ' · Applies: ' + fxSummary(g.effects) : ''}</div>` : '';
+  if (!it) return itemKnown(g.item) ? gearTierSelect(g, C.gear.indexOf(g)) + `<div class="small"><a class="rl" data-item="${esc(g.item)}">What it does</a>${g.effects ? ' · Applies: ' + fxSummary(g.effects) : ''}</div>` : '';
   const what = [it.slot && 'slot ' + it.slot, it.cl && 'CL ' + it.cl].filter(Boolean).join(' · ');
   const fx = g.effects ? fxSummary(g.effects) : '';
   const needs = /^(belt of physical might|headband of mental prowess)/i.test(g.item) && !/\(\w+, \w+\)/.test(g.item) ? ' <span class="warn">Add its two abilities to the name, e.g. "(Str, Con)", to apply it.</span>' : '';
-  const grades = it.grade ? gradesOf(it.grade) : null;
-  return (grades && grades.length > 1 ? `<div class="small">Grade <select data-p="gear.${C.gear.indexOf(g)}.item" aria-label="Grade">${grades.map(x => `<option value="${esc(x.n)}" ${x.n === it.n ? 'selected' : ''}>${esc(x.n.slice(it.grade.length).trim() || x.n)}${x.gp != null ? ' · ' + gp(x.gp) : ''}</option>`).join('')}</select></div>` : '')
+  const tiers = gearTierSelect(g, C.gear.indexOf(g)); // sold in tiers: 68-item-tiers-view.js
+  return tiers
     + `<div class="small"><a class="rl" data-item="${esc(g.item)}">What it does</a>${what ? ' · ' + esc(what) : ''}${it.sum ? ': ' + esc(it.sum) : lateBrief(it, 140, armsProse, ': ')}</div>`
     + (it.kind ? `<div class="small"><span class="pill p-ask">ASK YOUR GM</span> ${it.kind === 'artifact' ? 'An artifact: it is never for sale and can\'t be crafted.' : 'A cursed item: nobody sells one knowingly. Its drawbacks are in its text; type any number it changes.'}</div>` : '')
     + (it.gp != null && Math.abs(+g.market - priceOf(it) * gearQty(g)) > 0.005 ? `<div class="small mut">reference price ${gp(priceOf(it) * gearQty(g))}</div>` : '')
@@ -464,25 +466,14 @@ function gearInfo(g, it) {
 // Items sold in grades (Belt of Mighty Constitution +2/+4/+6): every grade of one base item, cheapest first.
 let GRADES = null;
 const gradesOf = base => { if (!GRADES) { GRADES = new Map(); for (const x of D.items) if (x.grade) (GRADES.get(x.grade) || GRADES.set(x.grade, []).get(x.grade)).push(x); for (const l of GRADES.values()) l.sort((a, b) => (a.gp || 0) - (b.gp || 0)); } return GRADES.get(base) || []; };
-// Gear table sections, by gearKind (36-gear-kinds.js)
-const GEAR_SECTIONS = [['weapon', 'Weapons'], ['armor', 'Armor and shields'], ['worn', 'Worn items'], ['pack', 'In the pack']];
 VIEWS.gear = (R) => {
   const W = R.wealth; const half = W.budget / 2;
   let h = `<div class="card"><h2>Wealth: spent ${gp(W.spent)} of <span>${inp('wealth', 'number', 'style="width:100px"')}</span> gp <button class="btn small" data-bd="wbl">Gold by level</button></h2>
   <p class="${W.left < 0 ? 'bad' : 'ok'}">${W.left < 0 ? 'Over budget by ' + gp(-W.left) : gp(W.left) + ' left'}${W.feats ? ` · gear ${gp(W.paid)} + bought feats ${gp(W.feats)}` : ''} · market value ${gp(W.market)} · sells for ${gp(W.sell)} (half of market)</p>
   <p class="${W.largest && +W.largest.market > half ? 'bad' : 'small'}">Largest item: ${W.largest ? esc(W.largest.item) + ' ' + gp(+W.largest.market || 0) : '—'} (limit ${gp(half)}, half of the budget)</p>
   <p class="hint">The budget follows the usual wealth for your level (Core Rulebook table 12-4) until you type your own; guide sample builds set theirs. Half-price crafting needs the matching item creation feat.</p></div>
-  ${kitsCard(R)}<div class="card"><table><tr><th>Item</th><th class="n">Market</th><th>How</th><th class="n">Paid</th><th class="n">Sells for</th><th>Effects (mini-format)</th><th>Note</th><th></th></tr>`;
-  const kinds = C.gear.map(gearKind);
-  for (const [sec, title] of GEAR_SECTIONS) { const rows = C.gear.map((g, i) => [g, i]).filter(([, i]) => kinds[i] === sec); if (rows.length) h += `<tr class="gsec"><td colspan="8">${title}</td></tr>`; rows.forEach(([g, i]) => {
-    const it = g.made ? null : findItem(g.item); const cf = g.how === 'crafted' ? craftFeatFor(g) : null;
-    const craftOk = cf == null ? null : (!cf.length || cf.some(hasFeat));
-    h += `<tr><td><input list="itemList" data-p="gear.${i}.item" value="${esc(g.item)}" style="width:270px">${it && it.hb ? ' <span class="pill p-house">HOMEBREW</span>' : it ? ` <a class="rl" href="${esc(url(it) || '#')}" target="_blank" title="Archives of Nethys">↗</a>` : g.item && !g.made && !itemKnown(g.item) ? ' <span class="small warn" title="not in reference files">?</span>' : ''}${gearSkillPicks(g)}${gearInfo(g, it)}${gearOptionSelect(g, i)}${gearHoldsPick(g, i)}</td>
-    <td class="n">${inp(`gear.${i}.market`, 'number', 'style="width:80px"')}</td><td>${sel(`gear.${i}.how`, ['bought', 'crafted', 'found', 'custom'])}${g.how === 'crafted' ? `<div class="small ${craftOk === false ? 'bad' : craftOk ? 'ok' : 'warn'}">${craftOk === false ? 'needs ' + esc(cf.join(' or ')) : craftOk ? '✓ ' + esc((cf || []).join(', ')) : 'feat unknown'}</div>` : ''}</td>
-    <td class="n">${g.how === 'custom' ? inp(`gear.${i}.paid`, 'number', 'style="width:80px"') : gp(gearPaid(g))}</td><td class="n small">${gp(gearSell(g))}</td><td>${inp(`gear.${i}.effects`, 'text', 'style="width:200px"')}</td><td class="small">${inp(`gear.${i}.note`, 'text', 'style="width:200px"')}${R.comp && !R.comp.none ? `<br><label title="Its effects go to the companion, not you">${inp(`gear.${i}.forComp`, 'checkbox')} worn by companion</label>` : ''}</td><td><button class="btn x" data-del="gear" data-i="${i}">×</button></td></tr>`;
-  }); }
-  h += `</table><p><button class="btn" data-act="addGear">Add item</button></p>${datalist('itemList', techKey() + '|' + HBP.vis, () => [...D.items, ...D.equipment].filter(techFits).map(x => `<option value="${esc(x.n)}">${x.gp != null ? priceOf(x) + ' gp' : ''}</option>`).join(''))}
-  <p class="hint">Picking a listed item fills its market price and, for common items, its effect; items sold in grades are listed by grade (Belt of Mighty Constitution +4). Bought pays full price, crafted half, found nothing, custom what you type; anything sells for half its market price. Effects feed the sheet, e.g. <code>Cha enhancement +6</code>, <code>AC deflection +2</code>, <code>saves resistance +4</code>, <code>AC armor +4; maxdex =6; acp =0</code>.</p></div>
+  ${kitsCard(R)}<div class="card" id="gearList">${gearCard(R)}${datalist('itemList', techKey() + '|' + HBP.vis, () => [...D.items, ...D.equipment].filter(techFits).map(x => `<option value="${esc(x.n)}">${x.gp != null ? priceOf(x) + ' gp' : ''}</option>`).join(''))}
+  <p class="hint">Picking a listed item fills its market price and, for common items, its effect; items sold in tiers (Pearl of Power, metamagic rods, Belt of Mighty Constitution) have a drop-down that changes price, effect and description. Bought pays full price, crafted half, found nothing, custom what you type; anything sells for half its market price. Effects feed the sheet, e.g. <code>Cha enhancement +6</code>, <code>AC deflection +2</code>, <code>saves resistance +4</code>, <code>AC armor +4; maxdex =6; acp =0</code>.</p></div>
   ${makerCard()}${homebrewCard(R)}<div class="card"><h2>Attacks</h2><table><tr><th>Weapon</th><th>Attack</th><th>Damage</th><th>Hand / type</th><th class="n">Enh.</th><th>Attack bonus</th><th>Damage</th><th>Crit</th><th></th></tr>`;
   R.attacks.forEach((x, i) => { if (x.a.homebrew || x.a.cls) { h += `<tr><td>${esc(x.label)} ${x.a.cls ? `<span class="pill p-raw">${esc(x.a.cls)}</span>` : '<span class="pill p-house">HOMEBREW</span>'}<div class="small mut">${esc(x.a.note || '')}</div></td><td class="small">${esc(x.abil)}</td><td class="small">${esc(x.a.dmgAbil)}${x.a.mult ? ' ×' + x.a.mult : ''}</td><td class="small">${x.a.hand === 'nat1' ? 'natural, primary' : x.a.hand === 'nat2' ? 'natural, secondary' : x.a.single ? 'single attack' : ''}</td><td></td><td>${x.its[0] === 'auto' ? 'hits automatically' : `<a class="rl" data-bd="atk.${i}"><b>${x.its.map(sgn).join('/')}</b></a>`}</td><td>${esc(x.dmg)}${optionLines(x).map(t => `<div class="small mut">${esc(t)}</div>`).join('')}${R.sneak.total && !x.a.noSneak ? `<div class="small mut">+${R.sneak.total}d6 sneak</div>` : ''}</td><td>${esc(x.crit)}</td><td></td></tr>`; return; }
 h += `<tr><td><input list="itemList" data-p="attacks.${i}.weapon" value="${esc(x.a.weapon || x.a.name || '')}" style="width:170px">${x.prof === false ? ' <span class="bad small">not proficient (−4)</span>' : ''}${x.a.homebrew ? ' <span class="pill p-house">HOMEBREW</span>' : ''}</td><td>${sel(`attacks.${i}.abil`, [['', 'auto: ' + x.abil], 'Str', 'Dex'])}${x.a.row && !x.a.row.abil ? '' : x.abil !== (x.a.abil || 'Str') ? `<div class="small ok">${esc(x.abil)} used</div>` : ''}</td><td>${sel(`attacks.${i}.dmgAbil`, [['', 'auto: ' + x.dmgAbil], 'Str', 'Dex', 'none'])}</td>

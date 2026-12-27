@@ -53,7 +53,7 @@ async function saveChar() {
   SLOTS.last = file; SLOTS.lastAt = Date.now();
   savedNote(`Downloaded <b>${esc(file)}</b>.${FOLDER_OK ? '' : ' This browser can\'t save into a folder by itself, so move the file into your characters folder. Chrome or Edge can save there directly.'}`);
 }
-function savedNote(html) { const b = document.getElementById('bSave'); if (b) { b.textContent = 'Saved ✓'; setTimeout(() => { b.textContent = 'Save'; }, 1800); } showRule('<h3>Saved</h3><p>' + html + '</p><p><button class="btn" data-act="r20">Make the Roll20 file too</button></p>'); }
+function savedNote(html) { const b = document.getElementById('bSave'); if (b) { b.textContent = 'Saved ✓'; setTimeout(() => { b.textContent = 'Save'; }, 1800); } showRule('<h3>Saved</h3><p>' + html + '</p><p><button class="btn" data-share="open">Share…</button> <button class="btn" data-act="r20">Make the Roll20 file too</button></p>'); }
 /** Loads a character object (from a file, the folder or a friend). */
 function openCharJson(j, from) {
   if (j.schema !== 'pf1-builder/1') throw new Error('This file is not a character saved by the builder.');
@@ -69,7 +69,7 @@ async function openSlot(file) {
 /** The Open panel: characters in the linked folder plus "Open a file" for anything else. */
 async function openPanel(ask) {
   const dir = await slotDir(ask);
-  const fileBtn = `<label class="btn">Open a file…<input type="file" data-act-file="open" accept=".json,application/json" hidden></label>`;
+  const fileBtn = `<label class="btn">Open a file…<input type="file" data-act-file="open" accept=".json,.txt,application/json,text/plain" hidden></label>`;
   let h = '<h3>Open a character</h3>';
   if (!FOLDER_OK) h += `<p class="small">This browser can't link a folder. Pick a character file instead (a friend's file works too, or drag it onto the page). Chrome or Edge can list a whole characters folder.</p><p>${fileBtn}</p>`;
   else if (!dir) {
@@ -83,7 +83,7 @@ async function openPanel(ask) {
       : '<p class="small">No characters saved here yet. Use Save to put the current one here.</p>';
     h += `<p>${fileBtn}</p>`;
   }
-  showRule(h); setTimeout(() => document.getElementById('slotq')?.focus(), 0);
+  showRule(h + sharePasteBox()); setTimeout(() => document.getElementById('slotq')?.focus(), 0);
 }
 /* Opening the page with a character from last time: a welcome panel asks whether to keep going, start blank or
    open another. Enter keeps going, N starts blank, O opens; Esc or a click outside keeps going. The last character

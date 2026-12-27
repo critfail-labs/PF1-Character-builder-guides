@@ -1,0 +1,149 @@
+= eidolon|The Living Rope
+kind: eidolon
+for: Summoner (Unchained)
+role: Holding
+cls: Eidolon of an unchained summoner, a snake that doesn't let go
+pitch: A big snake that bites once and then holds. While it holds somebody, that somebody can't walk, can't cast properly and is squeezed every round. Not the most damage, but the most peace and quiet for your party.
+how: **Grab is a free try.** Whenever its bite hits, it may try to seize the enemy without spending anything. From 8th the squeeze (*constrict*) then does the bite's damage a second time.
+how: **Size decides.** An unchained eidolon can only seize something **smaller** than itself. That is the whole trick of this build: first [[Enlarge Person]], from 8th the evolution Large, from 13th Huge.
+how: **A held enemy is a small enemy.** It has -2 on attacks and -4 [[Dexterity|]], it can't leave, and a caster must pass a hard check for every spell. Your friends do the rest.
+how: **Two snakes.** The Living Rope is a protean, chaos on a string, and by far the better one. The Harbor Horror comes from the deep sea: weaker on land, but it swims, breathes water, has poison from 8th and holds with its tail. Take it for ships and coasts.
+setup: Ability raises | [[Strength|]] at 5th, 10th and 15th. It counts for hitting, for damage and for holding.
+setup: The grab | The protean's own first-level gift: choose the **bite**. The tail has it already.
+setup: Alignment | Protean: chaotic neutral, so your character is chaotic or neutral. Deepwater: neutral, neutral evil, chaotic neutral or chaotic evil.
+setup: Your own feat | Extra Evolution, for Tentacle or more reach.
+@1-3 | A snake for small things
+take: 1 | Improved Damage on the bite. Your spells: Enlarge Person, Mage Armor, Grease
+take: 2 | Reach on the bite (Harbor Horror: Constrict)
+take: 3 | Tentacle; the first feat for grappling
+why: Medium, it can only hold goblins and dogs. Enlarged, it holds people. At 3rd level that is 35% of rounds with somebody in its coils, over all monsters of that level.
+play: **Before the door:** [[Enlarge Person]]. **In the fight:** bite the one who looks like a caster or an archer. **Then you:** whoever is held can't step aside from anything you or your friends do.
+@4-7 | Strength and patience
+take: 4 | Your spells: Bull's Strength, Glitterdust, Barkskin
+take: 5 | Ability Increase: Strength
+take: 7 | Energy Attacks. Your spells: Haste, Heroism, Evolution Surge
+why: These are its hard years. Many monsters are already Large and don't fit into its coils. So in these levels the plan is damage: [[Evolution Surge, Lesser]] for a pair of horns (44% more at 4th) and [[Bull's Strength]].
+play: **Before the door:** Bull's Strength, then the lesser surge for Gore. **Against people** (bandits, cultists, casters): Enlarge Person instead of the surge, and hold them one after the other. **At 7th:** Haste in round 1.
+@8-12 | Now it fits
+take: 8 | Large. The squeeze comes free
+take: 9 | Tentacle (a rest point; more skin is as good)
+take: 10 | Energy Attacks
+take: 12 | It flies without wings, and it senses what is near (*blindsense*)
+why: Large plus Enlarge Person is Huge, and a Huge snake holds everything up to Large. That is 80% of all monsters of your level. Its size is its own here, so the spell adds up with it.
+play: **Before the door:** Heroism and Enlarge Person. **Round 1:** Haste, and it bites. If it takes hold: a bite, a squeeze, and the enemy is out of the game. **Round 2:** it lets go and bites again: a full round with a new grab does more than keeping hold. Keep hold only when the enemy must not act, for example a caster.
+@13-20 | It is the room
+take: 13 | Huge (all ten points; everything else goes back into the pool)
+take: 14 | Improved Damage on the bite
+take: 15 | Reach on the bite: 15 feet
+take: 17 | Energy Attacks
+why: With Enlarge Person on top it is Gargantuan and holds even Huge monsters. At 13th it has somebody in its coils in 71% of all rounds. After 17th monsters get so strong that it holds fewer of them. Then its place is beside your fighters, not in front.
+play: **Outside or in big halls:** as before. **Inside:** without Enlarge Person. It fills 15 by 15 feet as it is. **Against dragons and giants from 17th:** use it as a wall that bites, and don't leave it alone with them.
+math: How often does it hold? | At 8th with [[Heroism]] and Enlarge Person, against a monster with a maneuver defense of 28 (the average). // It has +19, and grab gives +4: with +23 it needs a 5, that is **80%**. // It must hit first: bite +16 against armor class 21 hits 80%. Both together: **64%**, and with [[Haste]] a second bite gets another try. // Monsters that are too big or can't be held bring the average down to 54% of all rounds.
+math: What does the squeeze do? | The bite at 8th: 2d6 + 8 = 15. // Squeeze: the same 15 once more, with no roll to hit. // 64% of 15 is about **10** more damage a round, for an evolution that costs nothing.
+math: Enlarge Person at 1st and at 8th | At 1st it raises damage by a third. At 8th by **56%**, because Large monsters fit now. // Haste is worth +53% there, Heroism +17%. // A 1st-level slot is the best spell you can cast on it. Buy a wand.
+math: The honest comparison | Rounds two and three at 10th, with all spells: the rope does 75, the Storm Cat 114. // For that the rope takes an enemy's turn away in 55% of all rounds. // If your party already hits hard, the rope is worth more. If nobody hits hard, take the cat.
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th, +6 by 15th. You share the slot with it
+items: Amulet of Mighty Fists | +1 by 9th, +2 by 12th, +3 by 15th, +4 by 18th. Also shared
+items: Gauntlets of the Skilled Maneuver (grapple) | +2 on every hold, if your GM lets a snake wear them. It has no hands, so expect a no
+items: Wand of Enlarge Person | 750 gp for 50 fights. The best money you will spend
+weak: **Too big, too slippery, not there.** Huge enemies until 13th, oozes, ghosts and everybody with [[Freedom of Movement]] can't be held.
+weak: **It is slow:** 20 feet on the ground until it flies at 12th. It needs [[Haste]] or enemies who come to it.
+weak: **While it holds, it can't defend you.** Your +2 from [[Shield Ally|]] is off as long as it grapples.
+weak: **4th to 6th level** are thin. Let your summoned monsters help on days when you don't call it.
+eitr: With The Elephant in the Room **Unarmed Combatant** replaces Improved Unarmed Strike and Improved Grapple in one feat, so the harder bite comes at 6th instead of 11th. **Risky Strike** is free, while without the book you would need Power Attack in the place of Iron Will. All in all this snake does a tenth to a third less damage without the book, most of it below 10th level.
+ask: **How does constrict count here?** We let it squeeze once when it takes hold, and only for the first hold in a round. Some GMs also give it a squeeze for every later grapple check. Then keeping hold becomes the better choice.
+ask: **Large and Enlarge Person** add up in our reading, because its own size is no spell. If your GM sees it differently, cast [[Heroism]] and [[Bull's Strength]] instead.
+simNote: Each snake at every summoner level, with its feats, a belt of Strength from 7th and an amulet from 9th, against every monster of that level (one lower to one higher). **Holds** is the share of rounds in which it has the monster in its coils, too big ones included. **Alone** already has your morning spells on it, **with your spells** adds the ones the guide tells you to cast. 4,000 rolled fights a level. A held monster has -2 on its attacks here; that it can't walk or cast isn't counted, and neither is the Harbor Horror's poison.
+build: Living Rope | Protean Serpentine | Chaotic or neutral summoners. Holds with the bite, squeezes from 8th, flies from 12th.
+feat: 1 | Weapon Focus (bite) | Weapon Focus
+feat: 3 | Improved Unarmed Strike | Unarmed Combatant
+feat: 6 | Improved Grapple | Improved Natural Attack (bite)
+feat: 9 | Greater Grapple
+feat: 11 | Improved Natural Attack (bite) | Improved Critical
+feat: 14 | Improved Critical (bite) | Toughness
+feat: 17 | Iron Will
+feat: 19 | Improved Initiative
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Str
+pick: 1 | free | 1: bite
+pick: 1 | evo | Improved Damage: bite
+pick: 2 | evo | Reach: bite
+pick: 3 | evo | Tentacle
+pick: 5 | drop | Tentacle
+pick: 5 | evo | Ability Increase: Str
+pick: 6 | evo | Tentacle
+pick: 7 | drop | Tentacle
+pick: 7 | evo | Energy Attacks: acid
+pick: 8 | drop | Ability Increase: Str
+pick: 8 | drop | Energy Attacks: acid
+pick: 8 | evo | Large: Large
+pick: 9 | evo | Tentacle
+pick: 10 | drop | Tentacle
+pick: 10 | evo | Energy Attacks: acid
+pick: 11 | evo | Tentacle
+pick: 13 | drop | Large: Large
+pick: 13 | drop | Improved Damage: bite
+pick: 13 | drop | Reach: bite
+pick: 13 | drop | Energy Attacks: acid
+pick: 13 | drop | Tentacle
+pick: 13 | evo | Large: Huge
+pick: 14 | evo | Improved Damage: bite
+pick: 15 | evo | Reach: bite
+pick: 17 | drop | Reach: bite
+pick: 17 | evo | Energy Attacks: acid
+pick: 18 | evo | Reach: bite
+pick: 19 | evo | Tentacle
+cast: 1-3 | In the morning | Mage Armor
+cast: 1-3 | Before or in the fight | Enlarge Person
+cast: 4-6 | In the morning | Mage Armor
+cast: 4-6 | Before or in the fight | Bull's Strength; Evolution Surge, Lesser: Gore
+cast: 7-7 | In the morning | Mage Armor; Greater Magic Fang (+1 on all)
+cast: 7-7 | Before or in the fight | Enlarge Person; Evolution Surge, Lesser: Gore; Haste (round 1)
+cast: 8-20 | In the morning | Mage Armor; Greater Magic Fang (+1 on all)
+cast: 8-20 | Before or in the fight | Enlarge Person; Heroism; Haste (round 1)
+build: Harbor Horror | Deepwater Serpentine | For the sea. Holds with the tail, 10 feet away; poison from 8th.
+feat: 1 | Weapon Focus (tail slap) | Weapon Focus
+feat: 3 | Improved Unarmed Strike | Unarmed Combatant
+feat: 6 | Improved Grapple | Improved Natural Attack (tail slap)
+feat: 9 | Greater Grapple
+feat: 11 | Improved Natural Attack (tail slap) | Improved Critical
+feat: 14 | Improved Critical (tail slap) | Toughness
+feat: 17 | Iron Will
+feat: 19 | Improved Initiative
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Str
+pick: 1 | evo | Improved Damage: tail slap
+pick: 2 | drop | Improved Damage: tail slap
+pick: 2 | evo | Constrict
+pick: 3 | evo | Improved Damage: tail slap
+pick: 5 | drop | Improved Damage: tail slap
+pick: 5 | evo | Ability Increase: Str
+pick: 6 | evo | Improved Damage: tail slap
+pick: 7 | evo | Improved Natural Armor
+pick: 8 | drop | Ability Increase: Str
+pick: 8 | drop | Improved Damage: tail slap
+pick: 8 | drop | Improved Natural Armor
+pick: 8 | evo | Large: Large
+pick: 9 | evo | Improved Damage: tail slap
+pick: 10 | evo | Improved Natural Armor
+pick: 11 | evo | Improved Natural Armor
+pick: 13 | drop | Large: Large
+pick: 13 | drop | Constrict
+pick: 13 | drop | Improved Damage: tail slap
+pick: 13 | drop | Improved Natural Armor
+pick: 13 | drop | Improved Natural Armor
+pick: 13 | evo | Large: Huge
+pick: 14 | evo | Improved Damage: tail slap
+pick: 15 | drop | Improved Damage: tail slap
+pick: 15 | evo | Constrict
+pick: 17 | evo | Improved Damage: tail slap
+pick: 18 | evo | Improved Natural Armor
+pick: 19 | evo | Improved Natural Armor
+cast: 1-3 | In the morning | Mage Armor
+cast: 1-3 | Before or in the fight | Enlarge Person
+cast: 4-6 | In the morning | Mage Armor
+cast: 4-6 | Before or in the fight | Bull's Strength; Enlarge Person
+cast: 7-20 | In the morning | Mage Armor; Greater Magic Fang (+1 on all)
+cast: 7-20 | Before or in the fight | Enlarge Person; Heroism; Haste (round 1)

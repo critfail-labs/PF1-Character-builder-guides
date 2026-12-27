@@ -2,7 +2,7 @@
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-rtrait],[data-cfeat],[data-item],[data-copt],[data-focus],[data-tab],[data-act],[data-del],[data-feat],[data-spell],[data-trait],[data-arch],[data-rule],[data-rb],[data-rbt],[data-bd],[data-close-rule],[data-box],[data-rl-save]');
   if (!t) return;
-  if (t.dataset.focus) { e.preventDefault(); const el = document.querySelector(t.dataset.focus); if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); } return; }
+  if (t.dataset.focus) { e.preventDefault(); const el = document.querySelector(t.dataset.focus) || gearReveal(t.dataset.focus); if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); } return; }
   if (t.dataset.tab) { e.preventDefault(); if (PREFS.mode === 'play') setMode('build'); uncoverTabs(); tab = t.dataset.tab; location.hash = tab; render(); window.scrollTo(0, 0); return; }
   if (t.hasAttribute('data-close-rule')) { document.getElementById('rule').classList.remove('on'); return; }
   if (t.dataset.rtrait) { const [race, n] = t.dataset.rtrait.split('|'); const r = raceTraitsOf(race).find(x => x.n === n); return showRule(r ? `<h3>${esc(r.n)} <span class="small mut">${esc(race)} ${r.kind} racial trait</span></h3>${r.repl ? `<p class="small"><b>Replaces:</b> ${esc(r.repl.join(', '))}</p>` : ''}<pre>${esc(r.text)}</pre>` : 'Not in reference files.'); }
@@ -57,12 +57,12 @@ document.addEventListener('click', e => {
   else if (a === 'useTrait' || a === 'takeTrait') { takeTrait(t.dataset.n); if (t.closest('#traitBrowser')) TB.refocus = true; }
   else if (a === 'tbCat') { TB.cat = t.dataset.c; TB.shown = 30; TB.hi = 0; TB.refocus = true; }
   else if (a === 'tbMore') { TB.shown += 30; const el = document.getElementById('tbList'); if (el) el.innerHTML = tbRows(); return; }
-  else if (a === 'addItem') { const it = findItem(t.dataset.n); C.gear.push({ item: t.dataset.n, market: it && it.gp != null ? priceOf(it) : 0, how: 'bought', effects: gearEffectGuess(t.dataset.n, ''), note: it && it.gp == null ? 'Price depends on the bonus: set it here' : '' }); }
+  else if (a === 'addItem') { const n = startTier(t.dataset.n) || t.dataset.n, it = findItem(n); C.gear.push({ item: n, market: it && it.gp != null ? priceOf(it) : 0, how: 'bought', effects: gearEffectGuess(n, ''), note: it && it.gp == null ? 'Price depends on the bonus: set it here' : '' }); }
   else if (a === 'addBonusFeat') { C.bonusFeats.push({ n: '', lvl: 1, why: '' }); FB.slot = 'b' + (C.bonusFeats.length - 1); }
   else if (a === 'buyFeat') { buyFeat(); FB.refocus = true; }
   else if (a === 'addSkill') { const v = document.getElementById('addSkill').value.trim(); if (v && !C.skillList.includes(v)) C.skillList.push(v); }
   else if (a === 'raceAlt') { const L = C.race.alts = C.race.alts || []; const i = L.findIndex(x => x.n === t.dataset.n); if (i >= 0) L.splice(i, 1); else { const r = altRec(C.race.std, t.dataset.n); L.push({ n: t.dataset.n, effect: altEffect(r) }); if (pointsOn()) C.race.points.drop = C.race.points.drop.filter(n => !altReplaces(t.dataset.n).some(x => lc(x) === lc(n))); } } // a swap needs the traits it takes the place of
-  else if (a === 'addGear') C.gear.push({ item: '', market: 0, how: 'bought', effects: '', note: '' });
+  else if (a === 'addGear') { addGearRow(); render(); const q = document.querySelector('.invedit [list]'); if (q) { q.scrollIntoView({ block: 'center' }); q.focus({ preventScroll: true }); } return; }
   else if (a === 'addAttack') C.attacks.push({ weapon: '', ...rowAbils(), enh: '' });
   else if (a === 'addBonus') C.bonuses.push({ source: '', amount: 1, target: t.dataset.target || 'AC', type: 'untyped', desc: '', effect: '' });
   else if (a === 'addRuling') C.rulings.push({ label: 'ASK YOUR GM', text: '', date: today() });
@@ -80,7 +80,7 @@ document.addEventListener('change', e => {
   if (t.dataset.p) {
     let v = t.type === 'checkbox' ? (t.dataset.invert ? !t.checked : t.checked) : t.type === 'number' ? (t.value === '' ? '' : +t.value) : t.value;
     const p = t.dataset.p;
-    const prevItem = /^gear\.\d+\.item$/.test(p) ? get(p) : null;
+    if (/^gear\.\d+\.item$/.test(p)) { renameGear(get(p.replace(/\.item$/, '')), v); render(); return; } // 70-gear-list.js
     if (p === 'level') { v = +v; if (wealthIsUsual(C.cls, C.level)) C.wealth = usualWealth(C.cls, v); } // a budget nobody changed follows the level
     if (p === 'opt.abp' && wealthIsUsual(C.cls, C.level)) { set(p, v); C.wealth = usualWealth(C.cls, C.level); } // the same with automatic bonus progression, which halves it
     if (/^pointBuy\./.test(p)) v = +v;
@@ -90,10 +90,6 @@ document.addEventListener('change', e => {
     set(p, v);
     if (p === 'gestalt' && !v) dropStaleArchetypes();
     if (p === 'gambit') repriceGuns(); // R0002: guns cost a tenth
-    if (/^gear\.\d+\.item$/.test(p)) { // picking an item fills its price and effect, unless they were typed in by hand
-      const g = get(p.replace(/\.item$/, '')); const it = findItem(v), was = findItem(prevItem);
-      if (it && it.gp != null && (!(+g.market) || (was && priceOf(was) === +g.market))) g.market = priceOf(it);
-      if (gearFxUntouched(prevItem, g.effects)) g.effects = gearEffectGuess(v, g.note); }
     if (/^featFx\./.test(p) && v === '') delete C.featFx[p.slice(7)];
     if (/^featDesc\./.test(p) && v === '') delete C.featDesc[p.slice(9)];
     if (/^race\.(points\.)?traits\.\d+\.param$/.test(p)) { const tr = get(p.replace(/\.param$/, '')); if (tr.n === 'Skill Bonus') tr.effect = `skill:${v} racial +2`; }
@@ -106,6 +102,7 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.wfeat && e.target.value.trim()) { setFeatWeapon(e.target.dataset.wfeat, e.target.value); render(); } }); // weapon for Weapon Focus and the like (Feats tab)
 document.addEventListener('change', e => { const d = e.target.dataset; if (d && d.fpick) { setFeatPick(d.fpick, +d.i, e.target.value); render(); } }); // what a feat asks the player to choose (34-feat-rules.js)
+document.addEventListener('change', e => { const d = e.target.dataset; if (d && d.gtier && e.target.value) { setGearTier(+d.gtier, e.target.value); render(); } }); // the tier of an item (68-item-tiers-view.js)
 document.addEventListener('change', e => { const d = e.target.dataset; if (d && d.gopt) { chooseGearOption(+d.gopt, e.target.value); render(); } }); // the choice of a magic item (36-gear-options.js)
 document.addEventListener('change', e => { const d = e.target.dataset; if (d && d.hskill) { pickItemSkill(+d.hskill, e.target.value); render(); } }); // the skills of a headband (36-gear-skills.js)
 document.addEventListener('change', e => { const d = e.target.dataset; if (d && d.topt) { chooseTraitOption(+d.topt, e.target.value); render(); } }); // the benefit of a trait that offers several (73-trait-options.js)
@@ -143,26 +140,27 @@ document.getElementById('bPrint').onclick = printSheet;
 addEventListener('beforeprint', () => { if (!SHEET.open) setSheet(true); }); // Ctrl+P prints the sheet too
 function exportText() { return JSON.stringify(Object.assign({ exported: new Date().toISOString(), builder: 'MF1 Character Builder ' + BUILDER_VERSION, computed: { hp: R.hp.main, hp_raw: R.hp.raw, hp_house_rule: R.hp.house, ac: R.ac.total, touch: R.touch.total, flat_footed: R.ff.total, init: R.init.total, fort: R.save.fort.total, ref: R.save.ref.total, will: R.save.will.total, cmb: R.cmb.total, cmd: R.cmd.total } }, C, { gear: C.gear.map(g => Object.assign({}, g, { worn: gearWorn(g) })) }), null, 2); }
 document.getElementById('bUndo').onclick = () => { if (PREV) { C = fromSaved(JSON.parse(PREV)); PREV = null; document.getElementById('bUndo').hidden = true; render(); } };
-document.getElementById('bCopy').onclick = async () => { const t = exportText(); try { await navigator.clipboard.writeText(t); showRule('<h3>Copied</h3><p>The character JSON is on your clipboard. Paste it into a .json file to keep it.</p>'); } catch (e) { showRule('<h3>Character JSON</h3><p class="small">Copy this text into a .json file.</p><textarea style="height:60vh">' + esc(t) + '</textarea>'); } };
+document.getElementById('bCopy').onclick = async () => { const t = exportText(); try { await navigator.clipboard.writeText(t); showRule('<h3>Copied</h3><p>The character JSON is on your clipboard. Paste it into a .json file to keep it. It is too long for a Discord message: <a href="#" data-share="open">Share</a> has a short code.</p>'); } catch (e) { showRule('<h3>Character JSON</h3><p class="small">Copy this text into a .json file.</p><textarea style="height:60vh">' + esc(t) + '</textarea>'); } };
 document.getElementById('bSave').onclick = () => saveChar();
 document.getElementById('bOpen').onclick = () => openPanel(true);
 /** A chosen or dropped file: a character save, a class guide JSON, a Roll20 export, a homebrew pack or a theme file. */
 function importFile(f) {
-  const rd = new FileReader();
-  rd.onload = () => {
-    if (frusTakeFile(rd.result, f.name)) return;  // a player's frustration notes (91-frustrations.js)
-    try {
-      const j = JSON.parse(rd.result);
-      if (j.guide && Array.isArray(j.builds)) { const n = addGuide(j, true); tab = 'start'; render(); showRule(`<h3>Guide added</h3><p>${esc(j.title)} v${esc(j.version)}: ${n} sample build(s) are now on the Start tab. It stays in this browser until you clear site data.</p>`); return; }
-      if (r20TakeExport(j, f.name)) return;  // a Roll20 (VTTES) export: base for the Roll20 file
-      if (hbTakePack(j, f.name)) return;  // a homebrew pack (56-homebrew-packs.js)
-      if (powTakeFile(j)) return;  // powers of one or more characters (74-custom-powers-view.js)
-      if (thTakeFile(j, f.name)) return;  // a theme file (80-theme.js)
-      if (j.schema !== 'pf1-builder/1') throw new Error('Not a builder save file or class guide JSON');
-      openCharJson(j, f.name);
-    } catch (err) { showRule('<h3>Could not load</h3><p>' + esc(err.message) + '</p>'); }
-  };
-  rd.readAsText(f);
+  const rd = new FileReader(); rd.onload = () => importText(rd.result, f.name); rd.readAsText(f);
+}
+/** The same for its text; also for a text pasted on the Open panel (85-share.js). */
+function importText(text, name) {
+  if (frusTakeFile(text, name)) return;  // a player's frustration notes (91-frustrations.js)
+  try {
+    const code = /^\s*[{[]/.test(text) ? null : shareFind(text); if (code) { if (code.missing) throw new Error(`Part ${code.missing.join(' and ')} of ${code.of} of this short code is missing.`); return shareOpen(code); }
+    const j = JSON.parse(text);
+    if (j.guide && Array.isArray(j.builds)) { const n = addGuide(j, true); tab = 'start'; render(); showRule(`<h3>Guide added</h3><p>${esc(j.title)} v${esc(j.version)}: ${n} sample build(s) are now on the Start tab. It stays in this browser until you clear site data.</p>`); return; }
+    if (r20TakeExport(j, name)) return;  // a Roll20 (VTTES) export: base for the Roll20 file
+    if (hbTakePack(j, name)) return;  // a homebrew pack (56-homebrew-packs.js)
+    if (powTakeFile(j)) return;  // powers of one or more characters (74-custom-powers-view.js)
+    if (thTakeFile(j, name)) return;  // a theme file (80-theme.js)
+    if (j.schema !== 'pf1-builder/1') throw new Error('Not a builder save file or class guide JSON');
+    openCharJson(j, name);
+  } catch (err) { showRule('<h3>Could not load</h3><p>' + esc(err.message) + '</p>'); }
 }
 document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.actFile === 'open') { const f = e.target.files[0]; if (f) importFile(f); e.target.value = ''; } });
 /* Class guide JSONs can be imported at runtime (Import JSON), so a guide that gains new sample builds

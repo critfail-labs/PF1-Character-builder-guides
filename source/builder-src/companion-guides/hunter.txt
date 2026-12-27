@@ -1,0 +1,93 @@
+= companion|The Hunter's Other Half
+for: Hunter
+role: With a hunter
+cls: Animal companion of a Hunter
+pitch: Nobody fights together with an animal as well as you do. It gets all your teamwork feats for free, and it wears an animal focus all day. You are two halves of one very good fighter.
+how: **Your teamwork feats are its feats.** From 3rd it has every one you have, without meeting any requirement. So each of them works from the first moment.
+how: **The bull is a free belt.** Animal focus on the animal has no time limit. The bull gives +2 Strength, +4 from 8th, +6 from 15th. It is an enhancement bonus, so it doesn't add to a belt: it replaces it. That is 16,000 gp you may spend on something else at 8th.
+how: **[[Share Spells|https://www.aonprd.com/ClassDisplay.aspx?ItemName=Hunter]]** lets you put your personal hunter spells on it too, by touch.
+setup: Which build? | **Tiger on the Other Side** for the biggest first turn. **Raptor on the Other Side** gets the most out of your teamwork feats, because it has five attacks every round. **The Wolf Who Trips** if you fight with a polearm: what lies on the floor gets up into your free swing.
+setup: Teamwork feats | [[Outflank]] at 2nd, your Precise Companion gives it without the requirements. [[Precise Strike]] at 3rd, [[Paired Opportunists]] at 6th. [[Pack Flanking]] at 9th if you have Combat Expertise: then you flank whenever both of you stand next to the enemy. The animal has them from 3rd
+setup: Tricks | Attack, taught twice, then come, defend, down, guard and heel. You get bonus tricks at 7th, 13th and 19th: flank, bodyguard, maneuver (trip).
+@1-3 | Bull on, off you go
+take: 1 | Bull on the animal. Your spells: Acid Maw, Magic Fang
+take: 2 | Outflank
+take: 3 | Precise Strike. From now on the animal has all your teamwork feats too
+why: With the bull on it the tiger does 11 a round at 2nd with [[Acid Maw]], the raptor 8, the wolf 6. That is a second fighter at the table.
+play: **Before the fight:** Acid Maw. **Round 1:** it goes first, you step to the other side. **Precise Strike:** +1d6 on every hit of both of you while you flank.
+@4-6 | Learning to stand right
+take: 4 | Your 2nd-level spells: Barkskin, Hunter's Friend, Aspect of the Bear
+take: 6 | Paired Opportunists
+why: The bull does what [[Bull's Strength]] would do, so [[Barkskin]] is the spell here, 40 minutes and more. The animals are Medium or Small and need the AC.
+play: **At the door:** Barkskin, Acid Maw. **In the fight:** always flank. Outflank makes that +4 to hit for both of you.
+@7-9 | It grows
+take: 7 | Large cat, Large wolf, Medium raptor with pounce. Your 3rd-level spells: Strong Jaw, Greater Magic Fang
+take: 8 | Two animal focuses: the bull and the tiger or falcon
+why: You get [[Strong Jaw]] at the same level as a druid. The tiger does 66 on the charge, the raptor 47 and 39 later. And that is without flanking. The bull is +4 from 8th, a level when most people still wear +2.
+play: **In the morning:** [[Greater Magic Fang]]. **At the door:** Strong Jaw. **Round 1:** it pounces, you follow and flank. **Round 2:** both of you full-attack with +4.
+@10-20 | Two big hunters
+take: 10 | Your 4th-level spells: Animal Growth, Atavism. You can also bring it back from the dead
+take: 14 | The link between you reaches 10 miles
+why: One level after the druid you have the same three spells: 130 on the tiger's charge at 11th, 90 a round for the raptor. The wolf trips 59% of the time. The bull goes to +6 at 15th.
+play: **At the door:** [[Animal Growth]], Strong Jaw, [[Atavism]]. **Under Atavism** it only knows "attack", so you have to walk into the flank, not it. With Pack Flanking you needn't.
+math: Teamwork on five attacks. | 9th level, the raptor flanks with you. It has Strong Jaw and hits with +13 against armor class 22. // **Outflank:** +4 instead of +2 to hit. That is a tenth more hits. // **Precise Strike:** 3.5 on every hit, five times: about 14 more a round. // The raptor does 49 a round without any of it. With both feats in a flank it is about 80. No spell of your level does that.
+math: What the bull saves you. | At 8th a belt of +4 costs 16,000 gp, half of all you own. // The animal has that for free, so buy its barding and your own belt first. // From 11th, when belts of +4 are common, the bull gives nothing more until 15th. Then put the falcon or the stag on it if you have a belt lying around.
+math: Which spell first? | 9th level, on top of Greater Magic Fang. // Strong Jaw 26% on the tiger, 31% on the raptor. // 11th: Animal Growth 68% on the tiger and 91% on the raptor. // One animal, two of you, and one spell a round: Animal Growth first.
+items: Barding | a mithral chain shirt by 5th, later with magic
+items: Amulet of Mighty Fists | your first big buy for it, because the belt is free: +1 at 9th, +2 by 12th
+items: Cloak of Resistance | by 7th
+items: Belt of Physical Might (Dexterity, Constitution) | late. The bull goes on top of both
+weak: **You must stand next to the enemy.** All of this needs both of you there. An archer hunter gets half of it.
+weak: **If it dies,** half of you is gone until the next day. From 10th you can bring it back yourself.
+weak: **Atavism makes it forget.** Until the spell ends it knows only "attack". You can't call it back, so don't cast it when somebody in the room should live.
+weak: **Magic that takes its mind.** Its Will save is low. Devotion gives +4 against enchantments from 6th, and Iron Will comes at 13th because damage comes first. If your table likes charm and hold spells, swap it to 5th.
+eitr: **What changes with The Elephant in the Room:** Power Attack and Weapon Finesse are free for everyone who meets the numbers, animals too. So the feat this build spends on them goes to something else, and "Use this build" puts that in by itself while the switch is on. All numbers in this guide are **without** the book. With it, expect the same damage and one more useful feat.
+house: The Gambit table plays with The Elephant in the Room, so leave that switch on there, and the card picks the feats for it. Hit points in the table here are averages. At that table the first die counts full and the others are rolled again until they are average or better, so a Gambit animal has some more.
+simNote: The animal of every class level with the feats of the build, the gear below and nothing else, against the published numbers of every monster of that level (one lower to one higher). **Charge / later** is the average damage of a charge and of every round after it, worked out from every attack roll, with Power Attack wherever it pays. **With your spells** means the spells on the card are already on it when the fight starts. **Holds it, trips it, stuns it** is the share of later rounds that end that way, with the spells. How often it wins a fight alone comes from 1,500 rolled fights. Gear: barding +4 from 5th, +5 at 10th, +7 at 14th, +9 at 18th; a Strength belt of +2 at 7th, +4 at 11th, +6 at 15th; an amulet of +1 at 11th up to +4 at 19th. Monsters only attack: no spells, no flying, no terrain. Real fights are messier.
+cast: 1-3 | Before a fight | Acid Maw
+cast: 4-6 | Before a fight | Barkskin; Acid Maw
+cast: 7-20 | In the morning | Greater Magic Fang
+cast: 7-9 | Before a fight | Strong Jaw
+cast: 10-20 | Before a fight | Animal Growth; Strong Jaw; Atavism
+build: Tiger on the Other Side | Cat, Big (Lion, Tiger) | The biggest first turn: a pounce with the bull on it, all day.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (claw)
+feat: 5 | Weapon Focus (claw) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+build: Raptor on the Other Side | Dinosaur (Deinonychus) | Five attacks a round, and your teamwork feats count on each.
+feat: 1 | Toughness
+feat: 2 | Weapon Focus (talon)
+feat: 5 | Power Attack | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+build: The Wolf Who Trips | Wolf | Trips with every bite. Made for a hunter with a polearm.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (bite)
+feat: 5 | Weapon Focus (bite) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel

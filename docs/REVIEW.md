@@ -1,5 +1,7 @@
 # MathFinder copy: what to review
 
+**v0.53 (2026-12-27).** New texts: the companion guides (own work; links go to the open rules texts) and two more Gambit house-rule items. Of the rules data only the familiars changed. No new sources, so Section 15 is the same.
+
 **v0.49 to v0.52 (2026-12-26 and 27).** Code and homebrew only; same rules data, names and license lines as v0.48.1.
 
 **v0.48.1 (2026-12-26).** Made with `make_public.py`: the rules data is built with the original names, then names are replaced in the data and the source with the same rules. New: 352 more names replaced (`name-replacements.csv`), Section 15 lines for the Legendary Samurai and Rogue Glory, and the Legendary Samurai guide. The same 92 entries are left out, so tests that look for them (Jungle Lord, Sword-Devil, Warlord, radium weapons and the like) fail here on purpose. The other guides' PDFs are unchanged since v0.21. What follows describes the first copy (v0.12).

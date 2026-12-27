@@ -1,0 +1,54 @@
+= familiar|The Scholar
+kind: familiar
+role: Knows things
+cls: Sage familiar, for characters who didn't study themselves
+pitch: A raven that knows what the monster is, what it can't stand, and says so out loud from 1st level on. For a wizard it is a second opinion. For a fighter, sorcerer or magus it is the whole library.
+how: **[[Sage|https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Familiar%20Sage]] makes it learned.** It gets 2 skill ranks of its own each level instead of using yours, may try every Knowledge skill untrained, and adds half your level to all of them.
+how: **Its mind grows twice as fast.** Its Intelligence is 5 plus your level: 12 at 7th, 25 at 20th. Other familiars end at 15.
+how: **Two ranks a level means two full skills.** Put them always into the same two. The rest it answers from memory, with four chances in ten.
+how: **Knowing is a free action.** The GM names one useful fact, and one more for every five points above the goal. "Fire doesn't hurt it" before the first spell saves you a spell.
+setup: The two skills | **Arcana and planes** for a long campaign: dragons, constructs, magical beasts, demons, elementals. Together a third of all monsters at low levels, half in the middle and two thirds from 13th. **Nature and local** if the game ends around 5th: half of everything there
+setup: Which animal | A **raven**: its kind can speak one language, so the whole group hears it from the first day. Other animals can only talk with you, and only from 5th
+setup: What you give up | [[Alertness]], half of its natural armor, and your own skill ranks. So a sage is a poor scout and can't use wands
+setup: Your feat | [[Sage's Guidance]]: when it knows your enemy, you get +2 on attacks and skill checks against it for a round
+@1-6 | A clever bird
+take: 1 | [[Sage|]], with two skills to study
+take: 5 | Every familiar can talk with you now
+why: At 1st it knows a monster of its two fields with 57%, at 6th with 85%. The hardest sum for it is the start, when Intelligence is 6 and pulls it down two points and half your level is still zero.
+play: **When a monster appears:** ask the bird, it costs no action. **Then** ask your own memory too. You may both roll, and one of you is enough.
+@7-12 | It passes the professor
+take: 7 | A nosoi can be a sage too, with [[Improved Familiar]]. It has better Knowledge skills by nature
+take: 9 | [[Sage|]]'s Guidance, if you make attack rolls
+why: At 8th it is right 95 times in 100 and names more than two facts. At 9th it draws level with a wizard who studies the same skill, and from 10th it knows more.
+play: **First round:** it speaks, then you choose your spell. **With [[Sage|]]'s Guidance** +2 on attacks is as good as [[Outflank]] without a partner. **Sharing the monster's square** gives the +2 to everyone who understands it, but a raven has the armor class of a leather jacket: only against something held or asleep.
+@13-20 | The oracle on your shoulder
+take: 13 | Nothing left to fail: it only gets more precise
+why: Every monster is known, with three to five facts. That is weaknesses, resistances, special attacks and what triggers them. The other Knowledge skills stay at four in ten, because monsters get harder as fast as it learns.
+play: **Outside of fights** its real strength shows now: +30 at 15th answers questions no book in town can. Let it do the research while the others shop.
+math: Does it know this monster? | A monster of challenge 7. The goal is 10 + 7 = **17**. // The raven at 7th: 7 ranks, half your level (3), Intelligence 12 (+1), and 3 for a class skill: **+14**. // It needs a 3 or better: **90%**. // With a roll of 13 it has 27. That is 10 above the goal, so three facts. On average it is 2.1.
+math: And the skills it never studied? | No ranks: half your level (3) and Intelligence (+1): **+4**. // It needs a 13: 40%. // You alone, without a rank, may not even try: untrained, nobody knows anything above a goal of 10. // So for a fighter this is the difference between **never** and **four in ten**, with every kind of monster.
+math: For a wizard, is it worth it? | You know it with 95% at 7th yourself. The chance that both of you fail is 5% of 10%: almost nothing. // But two rolls give the better one, so you hear about half a fact more. That is nice, not strong. // **A wizard does better** with the courier or the wand hand. **A sorcerer, magus, bloodrager or eldritch guardian** has no time for four Knowledge skills. For them the sage is excellent.
+math: [[Sage|]]'s Guidance. | +2 on attacks for one feat, every round you ask about the same enemy again and it still succeeds. // Weapon Focus gives +1 and always works. // At 9th your usual monster is one of its two fields about half the time, with 98%, otherwise it is 40%. Together about 69%. // 69% of 2 is **1.4**. More than Weapon Focus, and it also counts for spells with an attack roll and for skill checks against that enemy, such as a feint.
+items: No headband | An archetype that sets its Intelligence to a fixed number leaves room for argument, and it doesn't need it
+items: Cloak of Resistance | by 9th
+items: Familiar Bubble | 2,500 gp. A safe place on your back from which it can still see and talk
+weak: **It is soft.** Its natural armor grows half as fast: 17 at 11th, where other birds have 21.
+weak: **It has no hands for the work.** Knowing doesn't open the door.
+weak: **Rare and strange things.** Your GM may set the goal at 15 plus the monster's challenge for rare ones. That is five points less for you.
+weak: **It is noisy.** A raven that explains things is heard by everyone.
+eitr: The [[Sage|]] archetype and [[Sage|]]'s Guidance are the same there. Weapon Focus covers a whole group of weapons in that book, so it gains a little against [[Sage|]]'s Guidance in the sum above. No number in the table depends on it.
+ask: **Does knowing your enemy again count for [[Sage|]]'s Guidance each round?** The feat says when it succeeds at a check, for 1 round. Asking again about the same thing is normally no new roll. If your GM says once per enemy, the feat is worth one good round per fight, and I'd leave it.
+ask: **How many questions are free?** Most groups allow one roll for each new kind of monster for each character. The familiar is a character for that.
+ask: **Which language does the raven speak?** You choose one of yours. It stays that way.
+cast: 1-20 | In the morning | Mage Armor on it
+cast: 1-20 | When a monster appears | Nothing yet: first ask the bird, then pick the spell that hurts
+build: Talking raven | Raven | Speaks to everyone from 1st level
+arch: Sage
+pick: 1 | arch.Sage | Knowledge (arcana), Knowledge (planes)
+build: Watchful owl | Owl | Studies one Knowledge and Perception, for groups with nobody on guard
+arch: Sage
+pick: 1 | arch.Sage | Perception, Knowledge (arcana)
+build: Learned nosoi | Nosoi (Psychopomp) | From 7th, for neutral characters: three points better, and it can ask the dead
+arch: Sage
+pick: 1 | arch.Sage | Knowledge (planes), Knowledge (religion)
+simNote: The chance to know a monster and the number of facts, for every official monster of that level (one lower to one higher), with a goal of 10 plus its challenge and one fact more for each 5 above. **The two skills it studied** have full ranks. **A wizard who studies too** has Intelligence 18, a full rank each level and a headband from 7th. The numbers of the raven are the builder's own; the owl has the same.

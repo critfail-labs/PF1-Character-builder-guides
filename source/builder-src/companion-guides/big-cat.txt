@@ -1,0 +1,79 @@
+= companion|The Big Cat
+for: Druid
+role: Damage
+cls: Animal companion of a Druid
+pitch: The lion or tiger is the classic for a reason. For six levels it is an ordinary cat. Then it grows, learns to pounce, and does 84 damage in its first turn with two of your spells on it. Few animals ever pass it.
+how: **Pounce** means a full attack at the end of a charge. **Rake** adds two more claws when it pounces or holds something. So from 7th a charge is a bite and four claws, five attacks in one turn.
+how: **Five attacks want bonuses, not dice.** One more point to hit or to damage counts five times. That is why Animal Growth and Atavism are so good on a cat.
+how: **[[Share Spells|https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid]] is why a druid does this best.** A druid spell that says "Target: you" may go on the animal instead, by touch. And the big druid buffs for animals are made for exactly this.
+setup: Ability raises | Strength at 4th, 9th, 14th and 20th druid level, unless the build says otherwise. The card fills them in.
+setup: Tricks | Attack, taught twice so that it also goes for undead and other odd things, then come, defend, down, guard and heel. Telling your own animal to do a trick it knows is a free action. An animal with Intelligence 1 learns only half as many: attack twice, come and heel.
+setup: Which build? | **Pounce First** for most games. **Hold and Crush** if you want it to pin the enemy caster down, and if the game goes past 10th. Its raise at 4th goes into Intelligence, because an animal with 3 may take any feat.
+@1-2 | An ordinary cat
+take: 1 | Your spell: Acid Maw. It lasts a minute a level
+why: [[Acid Maw]] makes the bite do 1d4 acid more, and 1d4 again a round later. At 1st that is 60% more damage. It has 14 hit points, so it is not a front line yet.
+play: **Before the fight:** Acid Maw. **Round 1:** the cat charges, you cast [[Entangle]] where the cat is not. **Later:** stand on the other side of its enemy, so both of you flank.
+@3-6 | Strength first
+take: 3 | Your 2nd-level spells: Bull's Strength, Barkskin
+take: 5 | Your 3rd-level spell: Greater Magic Fang, +1 on all its weapons
+why: [[Bull's Strength]] is worth 64% more damage at 3rd, more than any other spell you have. With the two of them the cat wins 78% of its fights at 5th alone, instead of 51%. If you want to be strong right now, look at the guide "Strong from the Start": an ape or a bear is ahead of the cat until 6th.
+play: **In the morning from 5th:** [[Greater Magic Fang]]. **At the door:** Bull's Strength, then Acid Maw. **Surprised:** the same two in the same order while it fights.
+@7-8 | It learned to jump
+take: 7 | The cat grows to Large: +8 Strength, pounce, grab, rake. Your 4th-level spells: Strong Jaw, Atavism
+why: From 21 damage a round to 84 on the charge, in one level. [[Strong Jaw]] counts its weapons as two sizes bigger (29% more), [[Atavism]] gives +2 to every roll, +4 AC and hit points (31% more). Bull's Strength no longer adds to the belt.
+play: **At the door:** Strong Jaw, Atavism. **Round 1:** it pounces on the one that matters most. **Round 2:** it stays for a full attack, or you say "attack" again and it pounces on the next.
+@9-20 | Bigger than the room
+take: 9 | Your 5th-level spell: Animal Growth
+take: 12 | Greater Magic Fang can be +3 on one weapon. With five attacks +1 on all stays better, unless you cast it five times
+take: 15 | [[Quicken Spell]] puts Strong Jaw or Atavism into an 8th-level slot, as a swift action
+why: [[Animal Growth]] alone is 65% more damage, and it stays your best spell to the end. All three make 135 on the charge at 9th and 143 at 15th. The usual monster has 112 and 218 hit points then, so one or two turns decide it.
+play: **At the door, if it is wide enough for 15 by 15 feet:** Animal Growth, Strong Jaw, Atavism. **Surprised:** Animal Growth first, from anywhere, then the other two. **Hold and Crush:** once it holds something, it stays on it: the squeeze, the rake, and from 10th a second squeeze as a move action.
+math: The first charge at 7th, step by step. | Armor class 20, the usual monster. // It hits with +13 with Atavism, and Greater Magic Fang and the charge add 3 more. Power Attack takes 2 away and gives 4 damage. // A bite with Strong Jaw does 3d6, a claw 2d6, and Strength, Atavism and Power Attack add about 15 to each. // Five attacks, most of them hit: **84** on average over all monsters of the level. Without your two spells it is 52.
+math: Pounce or squeeze? | At 7th **Pounce First** is ahead, 84 against 73 on the charge. The three grappling feats cost it that. // At 13th they do the same on the charge, and in every later round the squeezing cat does 86 against 72. // It ends a round holding its enemy 59% of the time, the other one 46%. A caster who is held needs luck to get a spell off.
+math: What if there is no time to cast? | Every spell here costs you one turn. // **You heard them first:** cast everything outside the door. All of it lasts a minute a level or longer. // **They heard you first:** send the animal at once and cast one spell a round while it fights. From 9th start with Animal Growth: it reaches more than 100 feet, and it is worth more than the next two together. // **Two fights close together** share the same spells, so don't stop to search the room. // **Slots:** at 7th you have about two 4th-level spells a day, at 9th about two of the 5th level. Keep the best one for the fight that matters.
+items: Barding | a mithral chain shirt by 5th: +4 AC with no penalty that matters, so it needs no feat. Later put the magic on it: +5, +7, +9 in all by 10th, 14th and 18th
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th, +6 by 15th
+items: Cloak of Resistance | by 7th. A failed Will save is the usual way to lose the animal
+items: Pearl of Power (5th) | 25,000 gp, from 12th: one more Animal Growth a day
+items: Amulet of Mighty Fists | from +2 on, for all five attacks
+weak: **Narrow places.** Large needs 10 feet, with Animal Growth 15. Indoors use only Strong Jaw and Atavism.
+weak: **Things that fly,** and broken ground: it can't charge there. [[Feather Step]] is a 1st-level spell and solves the ground, [[Air Walk]] solves the sky.
+weak: **Atavism makes it forget.** Until the spell ends it knows only "attack". You can't call it back, so don't cast it when somebody in the room should live.
+weak: **Magic that takes its mind.** Its Will save is low. Devotion gives +4 against enchantments from 6th, and Iron Will comes at 13th because damage comes first. If your table likes charm and hold spells, swap it to 5th.
+eitr: **What changes with The Elephant in the Room:** Power Attack and Weapon Finesse are free for everyone who meets the numbers, animals too, and Improved Unarmed Strike and Improved Grapple are one feat, Unarmed Combatant. So the grappling build comes together earlier and has a feat to spare. "Use this build" puts the right ones in by itself while the switch is on. All numbers in this guide are **without** the book.
+house: The Gambit table plays with The Elephant in the Room, so leave that switch on there, and the card picks the feats for it. Hit points in the table here are averages. At that table the first die counts full and the others are rolled again until they are average or better, so a Gambit animal has some more.
+ask: **Holding on.** After a bite it may grab what isn't bigger than itself. The test counts the bite's damage once for a held turn, plus the two raking claws. Some GMs read it more generously.
+simNote: The animal of every class level with the feats of the build, the gear below and nothing else, against the published numbers of every monster of that level (one lower to one higher). **Charge / later** is the average damage of a charge and of every round after it, worked out from every attack roll, with Power Attack wherever it pays. **With your spells** means the spells on the card are already on it when the fight starts. **Holds it, trips it, stuns it** is the share of later rounds that end that way, with the spells. How often it wins a fight alone comes from 1,500 rolled fights. Gear: barding +4 from 5th, +5 at 10th, +7 at 14th, +9 at 18th; a Strength belt of +2 at 7th, +4 at 11th, +6 at 15th; an amulet of +1 at 11th up to +4 at 19th. Monsters only attack: no spells, no flying, no terrain. Real fights are messier.
+cast: 1-2 | Before a fight | Acid Maw
+cast: 3-6 | Before a fight | Bull's Strength; Acid Maw
+cast: 5-20 | In the morning | Greater Magic Fang
+cast: 7-8 | Before a fight | Strong Jaw; Atavism
+cast: 9-20 | Before a fight | Animal Growth; Strong Jaw; Atavism
+build: Pounce First | Cat, Big (Lion, Tiger) | The most damage in the first turn. Good for almost every game.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (claw)
+feat: 5 | Weapon Focus (claw) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+build: Hold and Crush | Cat, Big (Lion, Tiger) | A little less at first. From 11th it holds what it catches and squeezes it twice a turn.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Iron Will
+feat: 5 | Improved Unarmed Strike | Unarmed Combatant
+feat: 8 | Improved Grapple | Dodge
+feat: 10 | Greater Grapple
+feat: 13 | Improved Critical (claw)
+feat: 16 | Iron Will | Improved Natural Armor
+feat: 18 | Dodge | Great Fortitude
+raise: 4 | Int
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel

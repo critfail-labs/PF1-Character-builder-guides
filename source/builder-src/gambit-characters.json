@@ -56,7 +56,517 @@
       ],
       "entries": [],
       "picks": {},
-      "removed": []
+      "removed": [],
+      "plan": {
+        "cls": "Druid",
+        "arch": "Skinshaper",
+        "raise": "Wis",
+        "fcb": "hp",
+        "set": [
+          [
+            1,
+            "alignment",
+            "N"
+          ],
+          [
+            4,
+            "skin.size",
+            "Small"
+          ],
+          [
+            6,
+            "skin.abil.6",
+            "Wis"
+          ],
+          [
+            8,
+            "skin.pick.8",
+            "fly"
+          ],
+          [
+            10,
+            "skin.abil.10",
+            "Wis"
+          ],
+          [
+            12,
+            "skin.pick.12",
+            "defensive training"
+          ],
+          [
+            14,
+            "skin.abil.14",
+            "Con"
+          ],
+          [
+            16,
+            "skin.pick.16",
+            "Perception"
+          ],
+          [
+            18,
+            "skin.abil.18",
+            "Con"
+          ]
+        ],
+        "feats": {
+          "1": "Skill Focus (Stealth)",
+          "3": "Stealthy",
+          "5": "Scribe Scroll",
+          "7": "Runic Charge"
+        },
+        "traits": [
+          "Reactionary"
+        ],
+        "languages": [
+          "Sylvan",
+          "Undercommon",
+          "Aklo",
+          "Draconic",
+          "Terran"
+        ],
+        "skills": [
+          "Stealth",
+          "Perception",
+          [
+            "Spellcraft",
+            15
+          ],
+          [
+            "Knowledge (planes)",
+            5
+          ],
+          "Sense Motive",
+          "Knowledge (nature)",
+          "Intimidate",
+          "Sleight of Hand",
+          "Handle Animal",
+          "Knowledge (geography)",
+          "Knowledge (history)"
+        ],
+        "comp": {
+          "guide": "companion|Fallow's Warcat",
+          "tricks": "attack (2), come, defend, down, guard, heel, stay, sneak",
+          "skill": "Stealth"
+        },
+        "spells": {
+          "0": [
+            "Detect Magic",
+            "Guidance",
+            "Create Water",
+            "Stabilize"
+          ],
+          "1": [
+            "Entangle",
+            "Entangle",
+            "Entangle",
+            "Feather Step",
+            "Obscuring Mist",
+            "Negate Aroma",
+            "Entangle",
+            "Faerie Fire",
+            "Feather Step"
+          ],
+          "2": [
+            "Barkskin",
+            "Barkskin",
+            "Reduce Animal",
+            "Resist Energy",
+            "Bull's Strength",
+            "Restoration, Lesser",
+            "Barkskin",
+            "Resist Energy",
+            "Restoration, Lesser"
+          ],
+          "3": [
+            "Longstrider, Greater",
+            "Magic Fang, Greater",
+            "Plant Growth",
+            "Thorny Entanglement",
+            "Entangle (persistent)",
+            "Magic Fang, Greater",
+            "Longstrider, Greater",
+            "Entangle (persistent)",
+            "Burning Entanglement"
+          ],
+          "4": [
+            "Freedom of Movement",
+            "Atavism",
+            "Strong Jaw",
+            "Freedom of Movement",
+            "Thirsting Entanglement",
+            "Atavism",
+            "Air Walk",
+            "Strong Jaw",
+            "Dispel Magic"
+          ],
+          "5": [
+            "Animal Growth",
+            "Entangle (quickened)",
+            "Wall of Thorns",
+            "Animal Growth",
+            "Entangle (quickened)",
+            "Transmute Rock to Mud",
+            "Stoneskin",
+            "Animal Growth",
+            "Tree Stride"
+          ],
+          "6": [
+            "Tar Pool",
+            "Dispel Magic, Greater",
+            "Sirocco",
+            "Barkskin (quickened)",
+            "Tar Pool",
+            "Sirocco",
+            "Dispel Magic, Greater"
+          ],
+          "7": [
+            "Creeping Doom",
+            "Heal",
+            "Legendary Proportions",
+            "Creeping Doom",
+            "Rampart",
+            "Heal",
+            "Wind Walk"
+          ],
+          "8": [
+            "Strong Jaw (quickened)",
+            "Earthquake",
+            "Stormbolts",
+            "Atavism (quickened)",
+            "Frightful Aspect",
+            "Earthquake",
+            "Stormbolts"
+          ],
+          "9": [
+            "Clashing Rocks",
+            "Shapechange",
+            "Storm of Vengeance",
+            "Shambler",
+            "Tsunami",
+            "Clashing Rocks",
+            "Shapechange"
+          ]
+        },
+        "items": [
+          "puppet-hands",
+          "rendering-diagnosis"
+        ],
+        "builds": [
+          {
+            "id": "gardener",
+            "n": "Quiet Gardener",
+            "text": "Grass, cat and hiding, each as strong as it can be without weakening another.",
+            "bought": [
+              "Totem Beast (Bull)",
+              "Spell Focus (Transmutation)"
+            ],
+            "feats": {
+              "9": "Quicken Spell",
+              "11": "Hellcat Stealth",
+              "13": "Greater Spell Focus (Transmutation)",
+              "15": "Persistent Spell",
+              "17": "Improved Initiative",
+              "19": "Dampen Presence"
+            },
+            "best": true
+          },
+          {
+            "id": "maze",
+            "n": "Thorn Maze",
+            "text": "Nobody walks: from 9th everyone in the grass saves twice. The cat hits a little less until 17th.",
+            "bought": [
+              "Spell Focus (Transmutation)",
+              "Greater Spell Focus (Transmutation)"
+            ],
+            "feats": {
+              "9": "Persistent Spell",
+              "11": "Quicken Spell",
+              "13": "Extend Spell",
+              "15": "Spell Perfection",
+              "17": "Totem Beast (Bull)",
+              "19": "Improved Initiative"
+            },
+            "spells": {
+              "3": [
+                "Entangle (persistent)",
+                "Longstrider, Greater",
+                "Magic Fang, Greater",
+                "Plant Growth",
+                "Entangle (persistent)"
+              ]
+            }
+          },
+          {
+            "id": "workshop",
+            "n": "Cat's Workshop",
+            "text": "One monster, one cat. The buffs last all day, the grass is weaker.",
+            "bought": [
+              "Totem Beast (Bull)",
+              "Extend Spell"
+            ],
+            "feats": {
+              "9": "Quicken Spell",
+              "11": "Improved Share Spells",
+              "13": "Improved Initiative",
+              "15": "Reach Spell",
+              "17": "Spell Perfection",
+              "19": "Hellcat Stealth"
+            }
+          },
+          {
+            "id": "nobody",
+            "n": "Nobody There",
+            "text": "For the war with the rogue: hide in plain daylight and from blindsight. Costs cat damage and spell DC at first.",
+            "bought": [
+              "Hellcat Stealth",
+              "Dampen Presence"
+            ],
+            "feats": {
+              "9": "Shadow's Shroud",
+              "11": "Quicken Spell",
+              "13": "Totem Beast (Bull)",
+              "15": "Signature Skill (Stealth)",
+              "17": "Spell Focus (Transmutation)",
+              "19": "Greater Spell Focus (Transmutation)"
+            },
+            "skills": [
+              "Stealth",
+              "Perception",
+              [
+                "Knowledge (planes)",
+                5
+              ]
+            ]
+          },
+          {
+            "id": "storm",
+            "n": "Storm Nobody Saw",
+            "text": "You do the damage yourself with fire and lightning; the cat is your bodyguard.",
+            "bought": [
+              "Spell Focus (Evocation)",
+              "Spell Focus (Transmutation)"
+            ],
+            "feats": {
+              "9": "Greater Spell Focus (Evocation)",
+              "11": "Dazing Spell",
+              "13": "Quicken Spell",
+              "15": "Spell Penetration",
+              "17": "Hellcat Stealth",
+              "19": "Greater Spell Penetration"
+            },
+            "spells": {
+              "3": [
+                "Burning Entanglement",
+                "Call Lightning",
+                "Longstrider, Greater",
+                "Magic Fang, Greater",
+                "Burning Entanglement"
+              ],
+              "4": [
+                "Freedom of Movement",
+                "Ball Lightning",
+                "Strong Jaw",
+                "Flame Strike",
+                "Ball Lightning"
+              ],
+              "5": [
+                "Call Lightning Storm",
+                "Entangle (quickened)",
+                "Animal Growth",
+                "Call Lightning Storm"
+              ],
+              "6": [
+                "Sirocco",
+                "Burning Entanglement (dazing)",
+                "Sirocco"
+              ],
+              "8": [
+                "Stormbolts",
+                "Stormbolts"
+              ]
+            }
+          },
+          {
+            "id": "sleeping",
+            "n": "Sleeping Garden",
+            "text": "From 11th the thorns daze: who gets hurt and fails the save loses three rounds. The cat waits outside.",
+            "bought": [
+              "Totem Beast (Bull)",
+              "Spell Focus (Transmutation)"
+            ],
+            "feats": {
+              "9": "Quicken Spell",
+              "11": "Dazing Spell",
+              "13": "Greater Spell Focus (Transmutation)",
+              "15": "Persistent Spell",
+              "17": "Spell Perfection",
+              "19": "Hellcat Stealth"
+            },
+            "spells": {
+              "6": [
+                "Thorny Entanglement (dazing)",
+                "Thorny Entanglement (dazing)",
+                "Tar Pool"
+              ]
+            }
+          },
+          {
+            "id": "stampede",
+            "n": "Stampede",
+            "text": "Any prepared spell can become summoned animals, each stronger than usual. Have their stat blocks ready.",
+            "bought": [
+              "Spell Focus (Conjuration)",
+              "Augment Summoning"
+            ],
+            "feats": {
+              "9": "Superior Summoning",
+              "11": "Quicken Spell",
+              "13": "Totem Beast (Bull)",
+              "15": "Starlight Summons",
+              "17": "Hellcat Stealth",
+              "19": "Improved Initiative"
+            }
+          },
+          {
+            "id": "rider",
+            "n": "Tiny Rider",
+            "text": "You sit on the cat: always in touch, and your personal spells land on both of you. Also where the teeth are.",
+            "bought": [
+              "Totem Beast (Bull)",
+              "Spell Focus (Transmutation)"
+            ],
+            "feats": {
+              "9": "Mounted Combat",
+              "11": "Quicken Spell",
+              "13": "Improved Share Spells",
+              "15": "Hellcat Stealth",
+              "17": "Extend Spell",
+              "19": "Greater Spell Focus (Transmutation)"
+            },
+            "skills": [
+              "Stealth",
+              "Perception",
+              "Ride"
+            ],
+            "spells": {
+              "4": [
+                "Freedom of Movement",
+                "Strong Jaw",
+                "Atavism",
+                "Air Walk"
+              ]
+            }
+          },
+          {
+            "id": "architect",
+            "n": "Architect",
+            "text": "Walls, mud and other spells that ask for no save. You split the enemies, the cat gets half of them.",
+            "bought": [
+              "Totem Beast (Bull)",
+              "Spell Focus (Conjuration)"
+            ],
+            "feats": {
+              "9": "Quicken Spell",
+              "11": "Greater Spell Focus (Conjuration)",
+              "13": "Spell Focus (Transmutation)",
+              "15": "Extend Spell",
+              "17": "Spell Penetration",
+              "19": "Hellcat Stealth"
+            },
+            "spells": {
+              "3": [
+                "Spike Growth",
+                "Longstrider, Greater",
+                "Magic Fang, Greater",
+                "Plant Growth"
+              ],
+              "5": [
+                "Wall of Thorns",
+                "Animal Growth",
+                "Transmute Rock to Mud",
+                "Hungry Earth",
+                "Entangle (quickened)"
+              ],
+              "7": [
+                "Rampart",
+                "Heal",
+                "Creeping Doom"
+              ]
+            }
+          },
+          {
+            "id": "owner",
+            "n": "Workshop Owner",
+            "text": "Makes headbands, belts and rods at half price. Needs a GM who gives you days off.",
+            "bought": [
+              "Craft Wondrous Item",
+              "Totem Beast (Bull)"
+            ],
+            "feats": {
+              "9": "Quicken Spell",
+              "11": "Craft Rod",
+              "13": "Spell Focus (Transmutation)",
+              "15": "Greater Spell Focus (Transmutation)",
+              "17": "Hellcat Stealth",
+              "19": "Persistent Spell"
+            }
+          },
+          {
+            "id": "puppets",
+            "n": "Puppet Show",
+            "text": "The Gardener built around the puppet hands: act first, then move cat, friend and zombies.",
+            "bought": [
+              "Totem Beast (Bull)",
+              "Spell Focus (Transmutation)"
+            ],
+            "feats": {
+              "9": "Improved Initiative",
+              "11": "Quicken Spell",
+              "13": "Hellcat Stealth",
+              "15": "Greater Spell Focus (Transmutation)",
+              "17": "Persistent Spell",
+              "19": "Dampen Presence"
+            }
+          },
+          {
+            "id": "red",
+            "n": "Red Garden",
+            "text": "For the days with the staff: grass packs them together, the cat makes one bleed, and the staff spreads it.",
+            "bought": [
+              "Totem Beast (Bull)",
+              "Spell Focus (Transmutation)"
+            ],
+            "feats": {
+              "9": "Quicken Spell",
+              "11": "Improved Initiative",
+              "13": "Greater Spell Focus (Transmutation)",
+              "15": "Extend Spell",
+              "17": "Hellcat Stealth",
+              "19": "Persistent Spell"
+            },
+            "spells": {
+              "3": [
+                "Fungal Infestation",
+                "Longstrider, Greater",
+                "Magic Fang, Greater",
+                "Plant Growth"
+              ],
+              "4": [
+                "Bloody Claws",
+                "Freedom of Movement",
+                "Strong Jaw",
+                "Atavism",
+                "Bloody Claws"
+              ],
+              "8": [
+                "Bloody Claws (quickened)",
+                "Strong Jaw (quickened)"
+              ]
+            }
+          }
+        ]
+      }
     }
   ]
 }

@@ -1,4 +1,4 @@
-"""Rebuild a page when only the code changed (src/, template.html, homebrew.json, gambit-characters.json, build-guides.json): takes the rules data out of an
+"""Rebuild a page when only the code changed (src/, template.html, homebrew.json, gambit-characters.json, build-guides.json, companion-guides.json): takes the rules data out of an
 existing page (any from v0.19 on) and builds the new page with it, as assemble.py does.
 Usage: python3 splice.py <old.html> <source dir> <new.html> [--plain]
 --data <file>: only write that page's rules data (data.json)."""

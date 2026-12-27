@@ -72,7 +72,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     for (const [exp, ...a] of [[false, 'Investigator', 'Longsword'], [true, 'Monk', '+1 kama'], [false, 'Monk', 'Greatsword'], [true, 'Monk (Unchained)', 'Temple sword'], [true, 'Samurai', 'Katana'], [true, 'Gunslinger', 'Musket'], [true, 'Brawler', 'Cestus'],
       [true, 'Spiritualist', 'Scythe'], [true, 'Wizard', 'Longsword', 'Elf'], [false, 'Wizard', 'Longsword'], [true, 'Fighter', 'Dwarven waraxe', 'Dwarf'], [false, 'Fighter', 'Dwarven waraxe'], [true, 'Fighter', 'Bastard sword', '', ['Exotic Weapon Proficiency (bastard sword)']],
       [true, 'Fighter', 'Bastard sword', '', [], [], 'two'], [false, 'Fighter', 'Bastard sword'], [true, 'Monk', 'Longbow', '', [], ['Zen Archer']], [null, 'Cleric', 'Longsword']]) want(a.filter(Boolean).join(' '), prof(...a), exp);
-    want('save rev', blankFor('Monk').rev, 51);
+    want('save rev', blankFor('Monk').rev, 53);
     // CB16 prestige classes that name the class they advance: "caster level/highest spell level" of each casting class
     const spells = (lvl, ...order) => { const r = make(order[0][0], lvl, null, c => { c.classLevels = order.flatMap(([cls, n]) => Array(n).fill(cls)); }); return casterInfos(lvl).map(x => `${x.cls} ${x.cl}`).join(', '); };
     const topSpell = () => (casterInfo().SB.spd[casterInfo().lv] || []).reduce((t, x, i) => x != null ? i : t, 0);
@@ -112,7 +112,8 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     want('invulnerable rager 9', dr(make('Barbarian', 9, null, arch('Invulnerable Rager'))), '4/—'); want('barbarian 6', dr(make('Barbarian', 6)), ''); want('barbarian 10', dr(make('Barbarian', 10)), '2/—'); want('bloodrager 13', dr(make('Bloodrager', 13)), '3/—');
     const device = (c, l) => { const r = make(c, l); return r.skill['Disable Device'].total - r.skill.Stealth.total; };
     want('investigator 10 trapfinding', device('Investigator', 10), 5); want('rogue 10 trapfinding', device('Rogue', 10), 5); want('fighter 10', device('Fighter', 10), 0);
-    { const r = make('Cavalier', 10, null, c => { c.comp.kind = 'Horse'; }); const cs = r.comp || {}, hoof = (cs.attacks || []).find(x => /hoo/.test(x.n)), bite = (cs.attacks || []).find(x => /bite/.test(x.n)); want('horse has bite and hooves', !!(hoof && bite), true); if (hoof && bite) want('hooves are secondary', [2, 5].includes(bite.atk - hoof.atk), true); }
+    { const r = make('Cavalier', 10, null, c => { c.comp.kind = 'Horse'; }); const cs = r.comp || {}, hoof = (cs.attacks || []).find(x => /hoo/.test(x.n)), bite = (cs.attacks || []).find(x => /bite/.test(x.n)); want('horse has bite and hooves', !!(hoof && bite), true); if (hoof && bite) want('hooves of a horse trained for combat are primary', bite.atk - hoof.atk, 0);
+      const y = make('Druid', 1, null, c => { c.bond = 'companion'; c.comp.kind = 'Horse'; }).comp.attacks, h1 = y.find(x => /hoo/.test(x.n)), b1 = y.find(x => /bite/.test(x.n)); want('untrained they are secondary (docile)', b1.atk - h1.atk, 5); }
     // CB37 worn or in the pack, CB38 metal armor
     const kinds = (...items) => items.map(n => gearKind({ item: n, effects: gearEffectGuess(n) || '' })).join();
     want('in the pack', kinds('Potion of Cure Light Wounds', 'Wand of Magic Missile (CL 1) [50 charges]', 'Spellbook', 'Black powder (dose)', 'Arrows (20)', "Thieves' tools", 'Handy Haversack', 'Sunrod'), Array(8).fill('pack').join());

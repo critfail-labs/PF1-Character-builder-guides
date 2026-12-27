@@ -8,16 +8,20 @@
    Links and explained terms: 53-guide-links.js.
      guide record: { key: 'guide title|build name' 'workshop|name' or 'ready|name', styles: [[id, score]], fun, race, scores, traits,
        parts: [{ from, to, t, take: [[level, text]], why, play }], math: [[title, text]], facts: { 5: {}, 8: {}, 12: {} },
-       how: [text], setup, items, weak, eitr, ask: only where there is no class guide build path to read them from } */
+       how: [text], setup, items, weak, eitr, ask: only where there is no class guide build path to read them from }
+   A guide for an animal companion (75-companion-guides.js) is the same record without a race and scores, with a number
+   table of its own (table) and the build and spells that its card uses. */
 const BG_AT = [5, 8, 12, 16, 20]; // the levels a build is measured at
 const BGUIDES = { index: null };
 /** { size: [...], at: { key: [block, place] } }; empty when this page was made without build guides. */
 function bgIndex() { if (!BGUIDES.index) { const el = document.getElementById('buildguides'); BGUIDES.index = el ? JSON.parse(el.textContent) : { size: [], at: {} }; } return BGUIDES.index; }
 /** The key a guide is kept under: a plan and its tuned version share one guide. '' without a guide. */
 const guideKeyOf = key => [key, /, tuned$/.test(key) ? key.slice(0, -7) : key + ', tuned'].find(k => Object.hasOwn(bgIndex().at, k)) || '';
-function buildGuide(key) { const k = guideKeyOf(key); if (!k) return null; const I = bgIndex(), [b, i] = I.at[k]; return unpackBlock('bg' + b, I.size[b])[i]; }
+function buildGuide(key) { const I = bgIndex(), pet = (I.comp || {})[key], k = pet ? key : guideKeyOf(key); if (!k) return null; const [b, i] = pet ? pet.at : I.at[k]; return unpackBlock('bg' + b, I.size[b])[i]; }
 /** The key of a build: a class guide's (g its guide, bp its build path), a workshop plan's (53-workshop.js) or a ready-made one's. */
 const buildGuideKey = ({ g, bp, ready, tuned }) => ready ? 'ready|' + ready.n : (S(bp.n).startsWith('workshop:') ? 'workshop|' : g.title + '|') + S(bp.name).replace(/, tuned$/, '') + (tuned || /, tuned$/.test(bp.name) ? ', tuned' : '');
+/** A guide's own number table: { groups: [[title, columns]], head: [column], rows: [[...]] }. */
+const bgOwnTable = t => `<div class="bg-wide"><table class="bg-num bg-own${t.head.length > 11 ? ' bg-many' : ''}"><thead>${t.groups ? `<tr>${t.groups.map(([n, w]) => `<th colspan="${w}">${esc(n)}</th>`).join('')}</tr>` : ''}<tr>${t.head.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((x, i) => i ? `<td>${esc(x)}</td>` : `<th>${esc(x)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 /** The "Guide" button beside a build; '' when it has no guide. */
 const buildGuideBtn = b => { const k = guideKeyOf(buildGuideKey(b)); return k ? `<button class="btn" data-bguide="${esc(k)}" title="Why each pick, how it plays level by level, and the math">Guide</button>` : ''; };
 
@@ -59,6 +63,7 @@ function bgWorked(L, f) { // one round at one level, step by step, against the u
    <li><b>Every monster, not only the usual one.</b> Some are harder to hit, some shrug off part of each hit. Averaged over all of them: <b>${Math.round(f.paper)} on paper</b>. The simulator rolled 20,000 rounds and got <b>${Math.round(f.rolled)}</b>.</li></ol></div>`;
 }
 function bgMath(g) {
+  if (g.table) return bgOwnTable(g.table);
   const f = g.facts || {}, Ls = BG_AT.filter(L => f[L]); if (!Ls.length) return '';
   const row = (n, get) => { const v = Ls.map(L => get(f[L])); return v.every(x => x == null || x === '') ? '' : `<tr><th>${n}</th>${v.map(x => `<td>${x == null || x === '' ? '–' : x}</td>`).join('')}</tr>`; };
   const fights = g.fights !== 'no' && Ls.some(L => f[L].paper), r = Math.round, sim = g.sim || {};
@@ -86,7 +91,8 @@ function buildGuideHtml(key, g = buildGuide(key)) {
   if ((g.how || []).length) h += `<section class="bg-how"><h2>How it works</h2><ol>${g.how.map(x => `<li>${T(x)}</li>`).join('')}</ol></section>`;
   h += `<nav class="bg-bar" aria-label="When its play changes">${g.parts.map((p, i) => `<div style="flex:${p.to - p.from + 1.6}" class="s${i % 5}"><b>${p.from === p.to ? p.from : p.from + '–' + p.to}</b><span>${bgText(p.t, g)}</span></div>`).join('')}</nav>`;
   L.section(); const setup = g.setup || (bp.build || []).filter(x => !/^(race|scores|feats|traits|at the gambit)$/i.test(x.what)).map(x => [x.what, x.text]);
-  h += `<h2>Setting it up</h2><table class="bg-set">${bgRow('Race', bgRace(g, T))}${S[1] ? bgRow('Scores', `${ABIL.map(a => `${a} ${S[1][a]}`).join(', ')} at 1st level, race included (bought as ${ABIL.map(a => g.pb[a]).join('/')}). Raises go to ${esc([...new Set(Object.values(g.inc || {}))].join(', then ') || 'your best score')}.`) : ''}${setup.map(([a, b]) => bgRow(bgText(a, g), T(b, 'take'))).join('')}${(g.traits || []).length ? bgRow('Traits', T(g.traitWhy || g.traits.join(', ') + '.', 'trait')) : ''}</table>`;
+  h += `<h2>Setting it up</h2><table class="bg-set">${g.race ? bgRow('Race', bgRace(g, T)) : ''}${S[1] ? bgRow('Scores', `${ABIL.map(a => `${a} ${S[1][a]}`).join(', ')} at 1st level, race included (bought as ${ABIL.map(a => g.pb[a]).join('/')}). Raises go to ${esc([...new Set(Object.values(g.inc || {}))].join(', then ') || 'your best score')}.`) : ''}${setup.map(([a, b]) => bgRow(bgText(a, g), T(b, 'take'))).join('')}${(g.traits || []).length ? bgRow('Traits', T(g.traitWhy || g.traits.join(', ') + '.', 'trait')) : ''}</table>`;
+  L.section(); h += guideBuildsHtml(g, T); // 75-companion-guides.js
   h += g.parts.map((p, i) => { L.section(); const take = p.take || (bp.levels || []).filter(l => l.lvl >= p.from && l.lvl <= p.to).map(l => [l.lvl, l.text]);
     return `<section class="bg-part s${i % 5}"><h2><span>${bgLevels(p)}</span> ${bgText(p.t, g)}</h2><div class="bg-take">${take.map(([l, t]) => `<div><b>${l}</b><span>${T(t, 'take')}</span></div>`).join('')}</div>${p.why ? `<p><b>Why.</b> ${T(p.why)}</p>` : ''}<p><b>At the table.</b> ${T(p.play)}</p></section>`; }).join('');
   L.section(); h += `<h2>The math</h2>${(g.math || []).map(([t, x]) => { const [say, ...steps] = x.split(/ *(?<!:)\/\/ */); return `<p><b>${bgText(t, g)}</b> ${T(say)}</p>${steps.length ? `<ol class="bg-steps">${steps.map(x => `<li>${T(x)}</li>`).join('')}</ol>` : ''}`; }).join('')}${bgMath(g)}`;

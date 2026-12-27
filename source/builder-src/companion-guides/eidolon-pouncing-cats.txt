@@ -1,0 +1,221 @@
+= eidolon|The Pouncing Cat
+kind: eidolon
+for: Summoner (Unchained)
+role: Damage
+cls: Eidolon of an unchained summoner, four-legged
+pitch: A cat from another plane that crosses the room and uses every claw it has in the same breath. The strongest thing an unchained eidolon can be, from 7th level to the end.
+how: **It wins by the number of attacks.** From 7th it has *pounce*: it charges and still makes its whole round of attacks, not just one. From 9th it grows a second pair of clawed arms, and then every charge is a bite and four claws.
+how: **You wind it up.** Your spells may go on the eidolon even when they normally only work on people or on yourself. Two or three good ones double its damage, and you have the slots for that in every fight that matters.
+how: **Evolutions are not forever.** At every new level you may spend all evolution points again. The builds here use that: what is best at 5th goes out again at 9th. One press on "Use this build" sets the points for your present level.
+how: **Three cats, one body.** The numbers hardly differ, so choose by alignment and taste. The Storm Cat (neutral) can fly from 8th, for free. The Gate-Crasher (chaotic evil, so for a chaotic neutral or evil summoner) also throws its victims on the floor. The Temple Lion (neutral good) heals with its paws from 8th, like a paladin.
+setup: Ability raises | All in [[Strength|]]: at 5th, 10th and 15th.
+setup: Energy | Electricity on the Storm Cat because it looks right, acid on the other two because it is best: acid is the energy fewest monsters resist (see the math).
+setup: Your own feat | Extra Evolution, as often as you may take it: one more point each time. The first goes into thicker skin, the second (5th) saves you a compromise. The builds below don't count on it.
+setup: Always | Use Risky Strike (or Power Attack) on all attacks. Many attacks with a small bonus each: that is where a fixed bonus counts most.
+@1-3 | A cat with a day job
+take: 1 | Claws. Your spells: Enlarge Person, Mage Armor
+take: 2 | Improved Natural Armor
+take: 3 | Improved Damage on the claws (Gate-Crasher: Trip)
+why: A bite and two claws at 1st level is already more than most fighters do in a round, but it has 6 hit points. So the second point goes into its skin. [[Mage Armor]] lasts an hour a level and is the first thing you cast in the morning.
+play: **Before the door:** [[Enlarge Person]]. It works on an eidolon, although it isn't a person, and gives reach, [[Strength|]] and bigger teeth, about a third more damage. **In the fight:** the cat goes first, you stay behind it with [[Grease]] or a crossbow. **When it falls:** it goes home and you can call it back tomorrow. Before that, your [[Life Link|]] lets you take the last hit in its place.
+@4-6 | Horns and sparks
+take: 4 | Gore. Your spells: Bull's Strength, Barkskin
+take: 5 | Energy Attacks (lion: 6th; the Gate-Crasher has Reach on the bite now and its acid at 6th)
+take: 6 | Improved Natural Armor
+why: [[Energy Attacks|]] put 1d6 on every hit. With four attacks that is as if you added a fifth. [[Bull's Strength]] is the best 2nd-level spell on a cat until you own a belt: 62% more damage at 4th.
+play: **Before the door:** Bull's Strength, then Enlarge Person if there is time (it takes a whole round to cast). **Surprised:** Bull's Strength by touch, then let it run. **Moving costs a lot at these levels:** after a move or a charge it only bites once. Let the enemy come to you when you can.
+@7-9 | It learned to jump
+take: 7 | Pounce. The energy goes back into the pool for it. Your spells: Haste, Heroism, Evolution Surge
+take: 8 | The Storm Cat flies, the lion lays on hands, the demon can't be poisoned
+take: 9 | Limbs (arms) and a second pair of claws: five attacks
+why: This is the big step. The first round goes from 7 damage to 34, because the charge is now a full round of attacks. [[Pounce|]] costs three points, so sparks and horns have to wait. From 8th [[Evolution Surge]] is the best spell you have: it gives any evolution of up to four points for a minute a level. *Large* costs exactly four.
+play: **Before the door:** [[Heroism]] (10 minutes a level) and Evolution Surge: Large. **Round 1:** [[Haste]] on the whole party and the cat pounces. **Round 2:** it stays and makes a full round of attacks, or it pounces on the next one. **At 7th** use [[Evolution Surge, Lesser]] for Rend instead.
+@10-14 | Four arms, one idea
+take: 10 | Rend (the Gate-Crasher takes Trip here and Rend at 13th; the lion at 11th). Your spell: Evolution Surge, Greater
+take: 11 | Improved Critical
+take: 13 | Energy Attacks (the lion at 14th)
+why: [[Rend|]] is made for four claws. When two of them hit the same enemy, they tear once more for a claw's damage plus one and a half times [[Strength|]]. With four tries that happens three rounds out of four. [[Evolution Surge, Greater]] now gives two evolutions of six points together: Large and the one you don't own yet.
+play: **Before the door:** the big surge with Large and what is missing: Energy Attacks for the Storm Cat, Rend for the other two. From 13th Large and Improved Damage on the claws. **Round 1:** Haste and pounce: 126 damage at 10th against 125 hit points. The usual monster of your level is gone or nearly.
+@15-20 | More of everything
+take: 15 | Gore again, six attacks (the lion at 17th)
+take: 17 | Reach for the demon's bite
+take: 19 | A third pair of arms: a bite and six claws
+why: Nothing new, only more. From here on accuracy is no problem, but defense is: big monsters hit it whenever they like. Put your own turn into keeping it standing. [[Displacement]] makes half of all hits miss.
+play: **Round 1:** Haste and pounce. **Round 2:** [[Displacement]] on the cat, or your own spell when it is winning anyway. **From 16th** you can climb inside it for a while ([[Merge Forms|]]) and cast from there, and nothing can target you.
+math: What is pounce worth? | 7th level, armor class 20, on a charge (+2), with Risky Strike (or Power Attack) (-2 to hit, +4 damage). // It hits with +13, that is 70% of the time. A bite, two claws and the horns do 1d6 + 10 each, so 13.5. // **Without pounce** a charge is one attack: 70% of 13.5 = **9**. // **With pounce** all four: 70% of 54 = **38**. // The exact average over all monsters of the level is 34: some are harder to hit or shrug part of it off.
+math: What is rend worth? | 10th level, armor class 23, a full round with Risky Strike (or Power Attack) (-3 to hit, +6 damage). // It hits with +13: 55%. Five attacks of 1d6 + 13 = 16.5 make 82.5, and 55% of that is **45**. // **Rend:** a claw's 16.5 plus one and a half times [[Strength|]] (10) = 26.5. Two or more of four claws hit in 76% of all rounds: **20** more. // Two points for almost half as much damage again. That's why it comes before energy (2 points, five times 3.5 at 55% = **10**).
+math: Which spell first? | More damage over a fight (one charge, two full rounds) with only this one spell, on top of [[Mage Armor]] and [[Greater Magic Fang]]. // **4th:** Bull's Strength +62%, Enlarge Person +34%. // **7th:** Haste +34%, lesser surge for Rend +26%, Bull's Strength and Enlarge Person +17% each, Heroism +15%. // **10th:** greater surge (Large and Energy Attacks) +53%, surge for Large alone +34%, Haste +24%, Heroism +16%. // **16th:** greater surge (Large and Improved Damage) +35%, Haste +22%, Heroism +15%. // Haste also hits for the rest of your party, so with two fighters in the group it is worth more than the surge.
+math: Which energy? | How many monsters of the level resist it at all. // **10th:** acid 21%, electricity 23%, fire 23%, cold 31%. // **16th:** acid 34%, electricity 39%, fire 47%, cold 48%. // Acid wins, but only by a little: 1d6 on something that resists 10 is always zero.
+math: Horns or arms? | Both turn points into attacks. // **Gore:** 2 points for one attack. // **Arms and claws:** 2 + 1 = 3 points for two attacks, and more chances for Rend. // So arms first, as soon as the limit of attacks allows five of them (9th level).
+items: Amulet of Mighty Fists | +1 by 9th, +2 by 12th, +3 by 15th, +4 by 18th. The eidolon and you share the body: if it wears an amulet, your own neck stays empty
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th, +6 by 15th. The same: one belt for the two of you
+items: Cloak of Resistance | On you or on the cat, not both. Most summoners keep it, because the cat's own good saves are decent
+items: Wand of Rejuvenate Eidolon, Lesser | The cheapest way to heal it between fights
+items: Wand of Enlarge Person | At 1st to 6th level, so your own slots stay free
+weak: **You.** When you fall asleep or unconscious, the cat is gone at once. Stay out of sight and keep a good Will save.
+weak: **Ceilings and doors.** Large takes 10 by 10 feet. Without space, use the surge for Rend or Energy Attacks instead.
+weak: **Spells that send it home:** [[Dismissal]] and [[Banishment]] work on it. Wards such as [[Protection from Evil]] don't: an eidolon may touch protected creatures.
+weak: **It can't charge** through rough ground or around a corner. The Storm Cat can fly over it from 8th.
+weak: **It has few hit points for its size.** About as many as a rogue. Hit first.
+eitr: **Risky Strike** (Power Attack without the feat) is free with The Elephant in the Room, so the feat at 3rd becomes Toughness. **Weapon Focus** and **Improved Critical** count for all natural attacks together, because they are one weapon group; without the book they only count for the claws. All in all the cat does 1 to 5% more damage with the book: this build doesn't depend on it.
+ask: **Rake:** the [[Rake|]] evolution for eidolons speaks only of grappled enemies. Other monsters with pounce and rake may also rake when they charge. If your GM allows it, two more claws for two points are worth taking at 9th.
+ask: **Large twice?** Magic effects that make a creature bigger don't add up. We read Evolution Surge for Large as such an effect, so none of the plans adds Enlarge Person to it.
+ask: Does the eidolon's belt or amulet use up **your** slot? The rules say so. Some tables don't enforce it, and then you should wear one yourself.
+simNote: Each cat at every summoner level, with its feats, a belt of Strength from 7th and an amulet from 9th, against the published numbers of every monster of that level (one lower to one higher). **Alone** already has your morning spells on it, Mage Armor and from 7th Greater Magic Fang. **With your spells** adds the ones the guide tells you to cast, in place when the fight starts. Damage is worked out from every attack roll; 4,000 rolled fights a level say how often the eidolon alone beats one such monster (99%+ is more than 99 of 100). Not counted: monsters' spells and special attacks, foes that fly out of reach, and your friends.
+build: Storm Cat | Elemental Quadruped | Neutral summoners and one step around it. Flies from 8th.
+feat: 1 | Weapon Focus (claws) | Weapon Focus
+feat: 3 | Power Attack | Toughness
+feat: 6 | Improved Natural Attack (claws)
+feat: 9 | Combat Reflexes
+feat: 11 | Improved Critical (claws) | Improved Critical
+feat: 14 | Improved Natural Attack (bite)
+feat: 17 | Improved Initiative
+feat: 19 | Iron Will
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Str
+pick: 1 | element | Air
+pick: 1 | evo | Claws
+pick: 2 | evo | Improved Natural Armor
+pick: 3 | evo | Improved Damage: claws
+pick: 4 | drop | Improved Damage: claws
+pick: 4 | evo | Gore
+pick: 5 | drop | Improved Natural Armor
+pick: 5 | evo | Energy Attacks: electricity
+pick: 6 | evo | Improved Natural Armor
+pick: 7 | drop | Energy Attacks: electricity
+pick: 7 | evo | Pounce
+pick: 9 | drop | Gore
+pick: 9 | evo | Limbs: arms
+pick: 9 | evo | Claws
+pick: 10 | drop | Improved Natural Armor
+pick: 10 | evo | Rend
+pick: 11 | evo | Improved Natural Armor
+pick: 13 | drop | Improved Natural Armor
+pick: 13 | evo | Energy Attacks: electricity
+pick: 14 | evo | Improved Natural Armor
+pick: 15 | drop | Improved Natural Armor
+pick: 15 | evo | Gore
+pick: 17 | evo | Improved Natural Armor
+pick: 18 | evo | Improved Damage: bite
+pick: 19 | drop | Gore
+pick: 19 | drop | Improved Natural Armor
+pick: 19 | drop | Improved Damage: bite
+pick: 19 | evo | Limbs: arms
+pick: 19 | evo | Claws
+pick: 19 | evo | Ability Increase: Str
+cast: 1-3 | In the morning | Mage Armor
+cast: 1-3 | Before or in the fight | Enlarge Person
+cast: 4-6 | In the morning | Mage Armor
+cast: 4-6 | Before or in the fight | Bull's Strength; Enlarge Person
+cast: 7-7 | In the morning | Mage Armor; Greater Magic Fang (+1 on all)
+cast: 7-7 | Before or in the fight | Evolution Surge, Lesser: Rend; Haste (round 1)
+cast: 8-9 | In the morning | Mage Armor; Greater Magic Fang (+1 on all)
+cast: 8-9 | Before or in the fight | Evolution Surge: Large; Heroism; Haste (round 1)
+cast: 10-12 | In the morning | Mage Armor; Greater Magic Fang (+1 on all)
+cast: 10-12 | Before or in the fight | Evolution Surge, Greater: Large and Energy Attacks (electricity); Heroism; Haste (round 1)
+cast: 13-20 | In the morning | Mage Armor; Greater Magic Fang (+1 on all)
+cast: 13-20 | Before or in the fight | Evolution Surge, Greater: Large and Improved Damage (claws); Heroism; Haste (round 1)
+build: Gate-Crasher | Demon Quadruped | Chaotic evil or neutral summoners. Throws its victims down with every bite.
+feat: 1 | Weapon Focus (claws) | Weapon Focus
+feat: 3 | Power Attack | Toughness
+feat: 6 | Improved Natural Attack (claws)
+feat: 9 | Combat Reflexes
+feat: 11 | Improved Critical (claws) | Improved Critical
+feat: 14 | Improved Natural Attack (bite)
+feat: 17 | Improved Initiative
+feat: 19 | Iron Will
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Str
+pick: 1 | evo | Claws
+pick: 2 | evo | Improved Natural Armor
+pick: 3 | drop | Improved Natural Armor
+pick: 3 | evo | Trip
+pick: 5 | evo | Reach: bite
+pick: 6 | drop | Reach: bite
+pick: 6 | evo | Energy Attacks: acid
+pick: 7 | drop | Energy Attacks: acid
+pick: 7 | evo | Pounce
+pick: 8 | evo | Improved Natural Armor
+pick: 9 | drop | Trip
+pick: 9 | evo | Limbs: arms
+pick: 9 | evo | Claws
+pick: 10 | drop | Improved Natural Armor
+pick: 10 | evo | Trip
+pick: 11 | evo | Reach: bite
+pick: 12 | free | 12: Str
+pick: 13 | drop | Reach: bite
+pick: 13 | evo | Rend
+pick: 14 | evo | Reach: bite
+pick: 15 | drop | Reach: bite
+pick: 15 | evo | Energy Attacks: acid
+pick: 17 | evo | Reach: bite
+pick: 18 | drop | Reach: bite
+pick: 18 | evo | Gore
+pick: 19 | drop | Gore
+pick: 19 | evo | Limbs: arms
+pick: 19 | evo | Claws
+cast: 1-3 | In the morning | Mage Armor
+cast: 1-3 | Before or in the fight | Enlarge Person
+cast: 4-6 | In the morning | Mage Armor
+cast: 4-6 | Before or in the fight | Bull's Strength; Enlarge Person
+cast: 7-7 | In the morning | Mage Armor; Greater Magic Fang (+1 on all)
+cast: 7-7 | Before or in the fight | Evolution Surge, Lesser: Rend; Haste (round 1)
+cast: 8-9 | In the morning | Mage Armor; Greater Magic Fang (+1 on all)
+cast: 8-9 | Before or in the fight | Evolution Surge: Large; Heroism; Haste (round 1)
+cast: 10-12 | In the morning | Mage Armor; Greater Magic Fang (+1 on all)
+cast: 10-12 | Before or in the fight | Evolution Surge, Greater: Large and Rend; Heroism; Haste (round 1)
+cast: 13-20 | In the morning | Mage Armor; Greater Magic Fang (+1 on all)
+cast: 13-20 | Before or in the fight | Evolution Surge, Greater: Large and Improved Damage (claws); Heroism; Haste (round 1)
+build: Temple Lion | Agathion Quadruped | Good and neutral summoners. Heals a little by touch.
+feat: 1 | Weapon Focus (claws) | Weapon Focus
+feat: 3 | Power Attack | Toughness
+feat: 6 | Improved Natural Attack (claws)
+feat: 9 | Combat Reflexes
+feat: 11 | Improved Critical (claws) | Improved Critical
+feat: 14 | Improved Natural Attack (bite)
+feat: 17 | Improved Initiative
+feat: 19 | Iron Will
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Str
+pick: 1 | evo | Claws
+pick: 2 | evo | Improved Natural Armor
+pick: 3 | evo | Improved Damage: claws
+pick: 4 | drop | Improved Natural Armor
+pick: 4 | drop | Improved Damage: claws
+pick: 4 | evo | Gore
+pick: 5 | evo | Improved Natural Armor
+pick: 6 | drop | Improved Natural Armor
+pick: 6 | evo | Energy Attacks: acid
+pick: 7 | drop | Energy Attacks: acid
+pick: 7 | evo | Pounce
+pick: 9 | drop | Gore
+pick: 9 | evo | Limbs: arms
+pick: 9 | evo | Claws
+pick: 10 | evo | Improved Natural Armor
+pick: 11 | drop | Improved Natural Armor
+pick: 11 | evo | Rend
+pick: 13 | evo | Improved Natural Armor
+pick: 14 | drop | Improved Natural Armor
+pick: 14 | evo | Energy Attacks: acid
+pick: 15 | evo | Improved Natural Armor
+pick: 17 | drop | Improved Natural Armor
+pick: 17 | evo | Gore
+pick: 18 | evo | Improved Natural Armor
+pick: 19 | drop | Gore
+pick: 19 | evo | Limbs: arms
+pick: 19 | evo | Claws
+cast: 1-3 | In the morning | Mage Armor
+cast: 1-3 | Before or in the fight | Enlarge Person
+cast: 4-6 | In the morning | Mage Armor
+cast: 4-6 | Before or in the fight | Bull's Strength; Enlarge Person
+cast: 7-7 | In the morning | Mage Armor; Greater Magic Fang (+1 on all)
+cast: 7-7 | Before or in the fight | Evolution Surge, Lesser: Rend; Haste (round 1)
+cast: 8-9 | In the morning | Mage Armor; Greater Magic Fang (+1 on all)
+cast: 8-9 | Before or in the fight | Evolution Surge: Large; Heroism; Haste (round 1)
+cast: 10-10 | In the morning | Mage Armor; Greater Magic Fang (+1 on all)
+cast: 10-10 | Before or in the fight | Evolution Surge, Greater: Large and Rend; Heroism; Haste (round 1)
+cast: 11-20 | In the morning | Mage Armor; Greater Magic Fang (+1 on all)
+cast: 11-20 | Before or in the fight | Evolution Surge, Greater: Large and Improved Damage (claws); Heroism; Haste (round 1)

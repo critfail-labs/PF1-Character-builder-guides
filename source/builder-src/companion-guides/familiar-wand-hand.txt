@@ -1,0 +1,63 @@
+= familiar|The Wand Hand
+kind: familiar
+role: Uses wands and scrolls
+cls: Improved familiar with hands and a voice
+pitch: One more turn every round. While you cast your own spell, a small friend with a wand casts another. It costs you one feat, one skill and about 7,500 gold, and it works for the rest of the campaign.
+how: **It has its own turn.** That is the whole trick. An ordinary familiar has nothing useful to do with it. A creature with hands that can speak can use a wand.
+how: **A wand asks for a skill roll.** [[Use Magic Device|https://www.aonprd.com/Skills.aspx?ItemName=Use%20Magic%20Device]] against 20. You put your skill ranks there every level, and the familiar uses **your** ranks with **its** Charisma. That is why Charisma decides who is good at this.
+how: **You can't take 10 with it.** And a roll of 1 that fails means this wand stays silent for this user for 24 hours. So don't start before the odds are fair, and carry two different wands.
+how: **The faerie dragon cheats.** It casts spells like a 3rd-level sorcerer. Whoever has a spell on their own class list needs no roll for a wand of it. So every wizard and sorcerer wand simply works.
+setup: Your feat | [[Improved Familiar]] at 7th, at 5th for the brownie. The change of familiar takes the usual ritual
+setup: Your skill | One rank of Use Magic Device each level, from the start. It doesn't matter that it isn't a skill of your class, only the familiar rolls it
+setup: Which one | It must fit your alignment, one step away at most. Chaotic good or near: **faerie dragon** or **lyrakien**. Neutral: **brownie** or **arbiter**. Lawful good or lawful neutral: **arbiter**. Lawful evil or near: **imp**. Chaotic evil or near: **quasit**
+setup: Archetype | None needed. [[Sage|https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Familiar%20Sage]] fits an improved familiar, but it loses your skill ranks, and with them the wands
+@1-4 | Saving up
+take: 1 | An ordinary familiar. The compsognathus gives +4 initiative
+take: 1 | Use Magic Device, one rank every level
+why: Nothing works yet, but the ranks must be there at 5th or 7th. Don't use [[Evolved Familiar]] or other feats on the first animal: you will trade it in.
+play: **Play it like a quiet passenger** for now: that guide is in the same list.
+@5-6 | The brownie is early
+take: 5 | Improved Familiar (only for the brownie, neutral)
+why: Two levels sooner than all the others. It succeeds with 45 to 50%, 60 to 65% with a circlet. It also has a [[Mirror Image]] and a [[Dimension Door]] of its own each day, and damage reduction 5 that only cold iron ignores.
+play: **Out of the fight,** let it use a healing wand: failing costs only six seconds. **In the fight** it is a coin toss, so use wands whose effect you'd like but don't need.
+@7-12 | Two spells a round
+take: 7 | Improved Familiar: faerie dragon, lyrakien, arbiter, imp or quasit
+take: 9 | A strong wand of Magic Missile (6,750 gp)
+why: At 9th a lyrakien makes the wand work with 75%, the faerie dragon always. Five missiles hit without a roll for 17.5, a sixth of a monster. That is as much as the fighting hawk does, from 190 feet away and without danger.
+play: **Round 1:** you cast your best spell, it casts [[Magic Missile]], or [[Enlarge Person]] on your fighter. **Someone fell?** It flies over with the healing wand, so nobody else has to stop. **Imp, quasit:** they turn invisible at will and stay so until they attack. A wand of healing or [[Haste]] doesn't count as an attack.
+@13-20 | It never fails now
+take: 13 | The circlet does the rest: about 95% or better for all
+take: 15 | Scrolls with strong spells
+why: Damage from wands doesn't grow any more: 17.5 is 10% of a monster at 13th and 5% at 20th. So change what it does. Scrolls ask for 20 plus the scroll's caster level, so at 15th a lyrakien (+20) reads most 3rd-level scrolls with 80%.
+play: **Every round** something that needs no roll against the enemy: haste, healing, walls, removing a condition from a friend. **Try big scrolls early** in a fight: a failed roll loses the round, and there may be no second one.
+math: The odds of a lyrakien at 7th. | Your ranks: 7. Its Charisma 20: +5. Together +12. // It needs 20: a roll of 8 or better. That is **65%**. // With a [[Circlet of Persuasion]] (+3 on everything with Charisma): a 5 or better, **80%**. // One point more every level. From 14th it can't fail any more without any item.
+math: What is that worth? | A wand of Magic Missile at caster level 9 does 5 x 3.5 = **17.5**. No attack roll, no save. // At 9th with 75%: 13 damage every round. At 11th with the circlet: all 17.5. // The wand costs 6,750 gp and works 50 times, so 135 gp a shot. A fight of three or four rounds costs about 500 gp. // For everyday fights a small wand (caster level 3, two missiles, 7 damage) costs 45 gp a shot.
+math: Is a better use hidden? | Healing: a wand of [[Cure Light Wounds]] costs 15 gp for 5.5 hit points. Someone who drops loses their whole turn, and one [[charge|]] gives it back. // That is worth far more than 17.5 damage. So the first wand you buy is the cheap one.
+math: Faerie dragon or lyrakien? | At 7th the dragon rolls +13, the lyrakien +12. That isn't the difference. // The dragon needs **no roll** for spells on the sorcerer's list: Magic Missile, Enlarge Person, Haste, Invisibility, Scorching Ray. For healing it must roll like the others, 70%. // The lyrakien heals once a day on its own, flies faster and moves through webs and grabs. // **Attack and help:** dragon. **Healing:** both are fine.
+items: Wand of Cure Light Wounds | 750 gp, first of all
+items: Wand of Magic Missile | caster level 3 for 2,250 gp, caster level 9 for 6,750 gp
+items: Circlet of Persuasion | 4,500 gp, by 7th. Three points are worth three levels
+items: Wand of Enlarge Person | 750 gp. No roll against the enemy, and your fighter hits harder for a whole fight
+items: Handy Haversack | 2,000 gp. What it wants is always on top
+weak: **It has half your hit points.** Behind you, above you, or invisible, never beside the monster.
+weak: **Wands are weak in saving throws.** They use the lowest score that can cast the spell. So pick spells without a save.
+weak: **Silence and lost wands.** It must speak to use one, and a wand can be knocked out of small hands.
+weak: **Money.** Each use is gold. Decide with the group who pays for the healing wand.
+weak: **No gift.** Improved familiars don't give you +4 initiative or the like. You keep Alertness while it is close.
+eitr: Nothing in this guide depends on it. Improved Familiar, Use Magic Device and the wands are the same there. But the book frees feats for you if you also fight, so there is more room for Improved Familiar at 7th.
+ask: **Do its hands work a wand?** The rules don't say who has hands enough. Imp, quasit, brownie, lyrakien and arbiter have arms. A faerie dragon has claws, and most GMs say yes.
+ask: **Does "casts as a 3rd-level sorcerer" open sorcerer wands?** The usual reading is yes. If your GM says no, it rolls like the others, and it has the best roll of all.
+ask: **When may it act?** On your initiative in most groups. That is also the simplest at the table.
+ask: **May a familiar wear a circlet?** It has a head. Many GMs let small magic things fit whoever wears them.
+cast: 1-6 | In the morning | Mage Armor on it
+cast: 7-20 | In the morning | Mage Armor on it; False Life on it
+cast: 1-6 | When the fight starts | Sleep; Color Spray; Glitterdust
+cast: 7-20 | When the fight starts | Your own best spell, while the familiar uses its wand in the same round
+cast: 13-20 | In the fight, on it when it is in danger | Mirror Image ([[Share Spells|]]); Greater Invisibility
+build: Faerie dragon | Dragon, faerie | From 7th: every sorcerer wand works without a roll
+build: Lyrakien | Lyrakien azata | From 7th: the best Charisma, fast, and it heals
+build: Brownie | Brownie | From 5th already, for neutral characters
+build: Arbiter | Arbiter inevitable | From 7th, for lawful characters, good ones too
+build: Imp | Imp (Devil) | From 7th, for lawful evil and its neighbors: invisible at will
+build: Quasit | Quasit (Demon) | From 7th, for chaotic evil and its neighbors: invisible at will
+simNote: The chance that a wand works at once, with one rank of Use Magic Device for each of your levels and the builder's own numbers for each familiar. **Imp** is the arbiter too, **Azata** the lyrakien. **+3 from an item** is a Circlet of Persuasion. **Dragon**, the faerie dragon's column, is for wands that are **not** on the sorcerer's list; for those on it the answer is always yes. A quasit rolls two lower than an imp. **Damage** is a wand of Magic Missile at your own level, up to caster level 9, when it works, against the average hit points of all official monsters of that level (one lower to one higher). Spell resistance isn't counted.

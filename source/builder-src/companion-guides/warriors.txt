@@ -1,0 +1,89 @@
+= companion|Two Fighters, One with Fur
+for: Barbarian, Brawler
+role: With a barbarian or brawler
+cls: Animal companion of a Barbarian (Mad Dog) or Brawler (Wild Child)
+pitch: Two archetypes that give up a few tricks of their own for a full-grown animal of their full level. You can't cast on it. You can stand on the other side of whatever it is biting.
+how: **Full level, no feat needed.** Both count their whole class level for the animal. Any animal a druid may have is allowed.
+how: **Mad Dog:** from 2nd you and it get +4 instead of +2 when you flank together. With the rage power [[Ferocious Beast]] it rages with you, and from 10th it shares your damage reduction.
+how: **Wild Child:** your maneuver training teaches it the maneuver too, and from 5th you have hunter's tricks for both of you.
+setup: Which build? | **Rage for Two** hits hardest at 7th and 8th. **Teeth and Tail** is an Allosaurus: a cat with thicker skin, better in long fights from about 11th. **The Bear and the Brawler** if the campaign ends by 6th, or if you want it strong at once.
+setup: Mad Dog's rage | You rage from 4th, and your first rage power is at 4th as well: Ferocious Beast. It costs one more round of rage each round while the animal is next to you, two while it isn't. The numbers "with your spells" count that rage for the barbarian's builds.
+setup: Ability raises | Strength at 4th, 9th, 14th and 20th level. The card fills them in.
+@1-3 | A friend with teeth
+take: 1 | The animal
+take: 2 | Mad Dog: +4 while flanking together
+why: The bear does 9 a round at 2nd, wins 78% of its fights alone and has 19 hit points. That is as good as you are. The lion and the dinosaur do 6 and 9.
+play: **Round 1:** it charges. **Round 2:** you step behind the enemy, and both of you hit better by 4 (Mad Dog) or 2.
+@4-6 | Rage
+take: 4 | Mad Dog: rage, and Ferocious Beast. The bear grows to Medium
+take: 5 | Mad Dog: it drags enemies back to you, as a swift action. Wild Child: hunter's tricks
+why: Rage gives +4 Strength and Constitution. For the lion at 5th that is 11 a round instead of 6. The bear without any help does 14.
+play: **Short fights:** rage for two. You have few rounds a day at this level, so not against two goblins. **The drag:** it fetches the caster from the back row and puts them in front of you.
+@7-8 | Pounce
+take: 7 | Lion and Allosaurus grow to Large and pounce
+why: Now everything changes: 58 for the lion in a rage and 36 for the Allosaurus, 44 and 27 without. The bear does 20. This is the level to change from bear to lion if you started with the bear.
+play: **Round 1:** both of you charge the same enemy from two sides. Usually that is the end of it. **Mad Dog with [[Beast Totem, Greater|]]** pounces as well.
+@9-20 | A good team, if someone helps
+take: 9 | A friend's Animal Growth is worth more now than anything you could buy
+take: 10 | Mad Dog: it shares your damage reduction
+take: 14 | Mad Dog: greater rage for both
+why: Without a caster the animals fall behind slowly. At 13th the Allosaurus wins 64% of its fights alone, 79% in a rage, the lion 56% and 73%. With a friend's [[Animal Growth]] the lion does 68% more damage.
+play: **Ask before the big fight:** Animal Growth from a druid or wizard, or [[Bull's Strength]] and [[Barkskin]] at low levels. **Never send it alone.** The two of you share one enemy.
+math: Flanking with a Mad Dog, 7th level. | The lion hits armor class 20 with +11. // +4 instead of +2 makes that a tenth more hits, on five attacks. // For you it is the same tenth. // On the lion's 44 that is about 7 more, every round, for standing in the right place.
+math: What a round of rage buys. | At 7th: from 44 to 58 on the charge, from 23 to 31 later, and 63 hit points instead of 51. // For one more round of your rage each round. // At 8th you have about 15 rounds a day, so a fight of three rounds costs six. Two such fights a day.
+math: Lion or Allosaurus? | On the charge at 7th 44 against 27, at 13th 51 against 36. // The dinosaur bites harder later on, has 3 more AC and a few hit points less. // Fights won alone at 13th: 56% against 64%. So lion early, dinosaur late.
+items: Barding | a mithral chain shirt by 5th, later with magic
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th
+items: Cloak of Resistance | by 7th. There is no caster of your own to save it
+items: Wand of Cure Light Wounds | 750 gp. Somebody will use it on the animal for you
+weak: **No spells of your own.** At high levels it needs a friend who casts, or it becomes a big flank.
+weak: **Rage rounds** go twice as fast.
+weak: **Magic that takes its mind.** Its Will save is low. Devotion gives +4 against enchantments from 6th, and Iron Will comes at 13th because damage comes first. If your table likes charm and hold spells, swap it to 5th.
+eitr: **What changes with The Elephant in the Room:** Power Attack and Weapon Finesse are free for everyone who meets the numbers, animals too. So the feat this build spends on them goes to something else, and "Use this build" puts that in by itself while the switch is on. All numbers in this guide are **without** the book.
+house: The Gambit table plays with The Elephant in the Room, so leave that switch on there, and the card picks the feats for it. Hit points in the table here are averages. At that table the first die counts full and the others are rolled again until they are average or better, so a Gambit animal has some more.
+simNote: The animal of every class level with the feats of the build, the gear below and nothing else, against the published numbers of every monster of that level (one lower to one higher). **Charge / later** is the average damage of a charge and of every round after it, worked out from every attack roll, with Power Attack wherever it pays. Your own attacks are not in it. **Holds it, trips it** is the share of later rounds that end that way. How often it wins a fight alone comes from 1,500 rolled fights. Gear: barding +4 from 5th, +5 at 10th, +7 at 14th, +9 at 18th; a Strength belt of +2 at 7th, +4 at 11th, +6 at 15th; an amulet of +1 at 11th up to +4 at 19th. Monsters only attack: no spells, no flying, no terrain. Real fights are messier.
+cast: 1-3 | Before a fight | ask a friend for Bull's Strength or Barkskin; you cast nothing yourself
+cast: 4-20 | Before a fight | your rage, through Ferocious Beast (Mad Dog)
+build: Rage for Two | Cat, Big (Lion, Tiger) | A lion that rages with you. The hardest charge at 7th and 8th.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (claw)
+feat: 5 | Weapon Focus (claw) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+build: The Bear and the Brawler | Bear | Strong from 1st to 6th, and always useful as a wall with claws.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (claw)
+feat: 5 | Weapon Focus (claw) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+cast: 1-20 | Before a fight | ask a friend for Bull's Strength or Barkskin; you cast nothing yourself
+build: Teeth and Tail | Dinosaur (Allosaurus) | An Allosaurus: pounces like the lion, thicker skin, better in long fights from about 11th.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (claw)
+feat: 5 | Weapon Focus (claw) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel

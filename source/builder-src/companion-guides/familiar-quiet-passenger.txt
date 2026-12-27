@@ -1,0 +1,55 @@
+= familiar|The Quiet Passenger
+kind: familiar
+role: Stays safe and helps
+cls: Familiar for everyone who wants the benefits and no extra turn to play
+pitch: The easiest familiar in the game, and one of the best. It sits in your pocket. You get a gift worth a feat, a second gift worth half a feat, and nothing to roll for. Most tables with a new player should start here.
+how: **Every ordinary familiar gives its master a gift.** As long as it is within a mile. The best one is **+4 on initiative**: exactly what the feat [[Improved Initiative]] does, and both together are +8.
+how: **And [[Alertness]] on top** while it is within arm's reach: +2 on Perception and Sense Motive, +4 with ten ranks.
+how: **It has no job in a fight.** So nobody has a reason to hurt it, and you have no second turn to think about.
+how: **What it still does:** you may cast your personal spells on it, it warns you with a feeling, and from 5th it is someone to talk to.
+setup: Which gift | **+4 initiative:** compsognathus, greensting scorpion, hare. **+2 Will:** hedgehog. **+2 Reflex:** fox. **+2 Fortitude:** rat. **+3 hit points:** toad. **+1 natural armor:** armadillo, turtle
+setup: Which one is right | If you cast area spells or control the fight, take initiative. If you have a poor Will save and a big sword, take the hedgehog
+setup: Archetype | [[Figment|https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Familiar%20Figment]] if you never want to pay for a new one. [[Valet|https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Familiar%20Valet]] if you make magic items
+setup: Never with | [[Improved Familiar]]: imps and small dragons give no gift
+@1-6 | A gift for free
+take: 1 | The familiar in your pocket: initiative and Alertness
+take: 3 | A figment gets one evolution: Skilled (Perception), +8 on Perception
+why: The first turn matters most at low levels, when one Sleep or Color Spray ends the fight. With +4 you act before a usual monster 64 times in 100 instead of 46.
+play: **In the fight:** nothing. That is the point. **On the road:** it keeps watch from your shoulder, and the figment has better ears than most of the group. **At night** a compsognathus or hedgehog listens while you sleep. The figment can't: it is gone as long as you dream.
+@7-12 | It earns its keep
+take: 7 | A figment has two evolutions, a valet moves, helps and moves back in one turn
+why: The valet starts to pay now. At 9th you have about 8,000 gp to turn into items on the way to the next level. Alone you need 8 days, with the valet 4. Few adventures give you eight quiet days.
+play: **[[Valet|]] on the road:** eight hours of crafting for you both, every free day. **[[Valet|]] in a fight,** if you want: it flies or runs up, helps a friend's attack (+2) and goes home, without staying in reach.
+@13-20 | Still the first to act
+take: 13 | A figment has three evolutions, a valet helps three friends at once
+why: Monsters' initiative grows slowly, from +3 to +7. Your +4 is worth as much at 20th as on the first day: 16 more fights in 100 in which you go first. And whoever goes first at this level often decides it.
+play: **Your first turn** is the strongest spell you have. **The familiar** is under your cloak. If you are likely to be caught in fire, remember that it has improved evasion, unless it is a figment or a valet.
+math: What is +4 initiative worth? | At 7th you have +2 from Dexterity, a usual monster about +4. // You act first in **40** of 100 fights. With the compsognathus in **57**. // With Improved Initiative as well: **73**. // Every one of those 17 fights is a whole extra turn before the enemy does anything. No other gift comes close for a spellcaster.
+math: What is +2 on a save worth? | A save works on a certain number or higher. +2 moves that by two of twenty faces: **10 more saves in 100**. // If you fail Will saves half the time, it is a fifth of your failures. That is the feat [[Iron Will]]. // One failed Will save can turn a fighter against friends, so the hedgehog is a fine choice for a [[Familiar Bond]] taker, but only with [[Improved Familiar Bond]]. The first feat alone gives no gift.
+math: What does the valet save? | Magic items take one day for each 1,000 gp of their price. // The valet counts as having your crafting feats and helps: **2,000 gp a day**, and +2 on the roll. // You make things for half price. If half your new gold goes into items at 9th, that is 8,000 gp worth: 8 days alone, **4** with the valet. At 13th it is 22 days or 11.
+math: Is a figment cheaper? | A dead familiar costs 200 gp for each level and at least a week. At 10th that is 2,000 gp. // A figment is back the next morning with 1 hit point, for free. // The price: a quarter of your hit points instead of half, and it vanishes when you sleep or fall unconscious, or when it is more than 100 feet away. For something that lives in a pocket that hurts little: you only miss it at night.
+items: Familiar Bubble | 2,500 gp. A bubble on your back with its own air, for water and gas
+items: Bloodstone Collar | 900 gp. Saves it three times
+items: Cloak of Resistance | for you. The familiar in your pocket needs nothing
+weak: **It does nothing in a fight.** If you like having a second turn, look at the wand hand or the courier.
+weak: **More than a mile away** the gift is gone. More than an arm's length, and Alertness is.
+weak: **Areas hit it too.** Fireballs don't stop at pockets. It has improved evasion, but the figment and the valet gave that up.
+weak: **The one in the pocket is still alive.** It wants food, air and some attention, and your GM will remember that.
+eitr: Improved Initiative and Iron Will are the same there, so the comparison above holds. That book gives fighting feats for free, not these. So a gift that is worth one of them is worth just as much.
+ask: **Is it hidden in a pocket?** Nothing in the rules says exactly. Most GMs say it can't be attacked on its own there.
+ask: **When exactly does the figment come back?** One sentence says after a full night's sleep, another says when you prepare your spells. For most characters that is the same morning. Settle it before the first broken night.
+ask: **Must the valet be beside you to help you make things?** It must be there and work the whole time. No adventures of its own on those days.
+cast: 1-20 | In the morning | Mage Armor on you. On it only if it has to leave the pocket
+cast: 1-6 | Your first turn | Sleep; Color Spray; Grease; Glitterdust
+cast: 7-12 | Your first turn | Haste; Black Tentacles; Confusion
+cast: 13-20 | Your first turn | Your strongest control spell; Time Stop at 17th
+build: Pocket dinosaur | Compsognathus dinosaur | +4 initiative. The best start for a new player
+build: Dream dinosaur | Compsognathus dinosaur | +4 initiative, and it comes back for free
+arch: Figment
+pick: 3 | evo | Skilled (Perception)
+pick: 7 | evo | Scent
+pick: 13 | evo | Improved Natural Armor
+build: Workshop monkey | Monkey | Halves the time you need to make magic items
+arch: Valet
+build: Brave hedgehog | Hedgehog | +2 on Will saves. Small enough for any pocket
+simNote: **You act before the monster**: one roll of initiative each, averaged over every official monster of that level (one lower to one higher). +2 is Dexterity 14 or 15, +6 the same with Improved Initiative. A draw counts as half. **With pet**: the +4 of the compsognathus. **Making half your new gear yourself**: the usual wealth of characters goes up by this much until the next level. Half of it as finished items at 1,000 gp a day, or 2,000 gp with help. No item takes less than a day.

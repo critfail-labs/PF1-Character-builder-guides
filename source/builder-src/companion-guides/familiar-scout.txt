@@ -1,0 +1,58 @@
+= familiar|The Scout
+kind: familiar
+role: Scouts and steals
+cls: Familiar for everyone who wants to know what is behind the door
+pitch: Nobody looks twice at a cat. Even a guard who does look has to beat a Stealth roll that is better than the rogue's. At 5th level the cat walks past a usual monster in nine tries out of ten, and it comes home and tells you what it saw.
+how: **Small is hidden.** A tiny animal gets +8 on Stealth for its size, a diminutive one +12. The cat has +14 before anyone has learned anything.
+how: **Your ranks are its ranks.** Put one skill rank a level into [[Stealth|https://www.aonprd.com/Skills.aspx?ItemName=Stealth]], and the familiar has it too, with its own Dexterity. You may be hopeless at sneaking yourself. That doesn't matter.
+how: **The report is the weak spot.** Until 5th you only feel its mood: scared, hungry, curious. From 5th it talks with you, but it has to come back first, because the link over a mile carries feelings and no words.
+how: **It thinks like an animal.** Intelligence 8 at 5th. Ask simple things: how many, how big, are they asleep?
+setup: Your skill | Stealth, one rank every level. Perception too, if you can: the familiar uses both
+setup: Your feat, if you like this | [[Evolved Familiar]] (Intelligence and Charisma 13): choose Skilled (Stealth) for +8
+setup: Archetype | [[Infiltrator|https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Familiar%20Infiltrator]] for the bat: you look through its eyes from 7th. [[Pilferer|https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Familiar%20Pilferer]] for the raccoon: it steals. A plain cat keeps everything else a familiar can do
+setup: Later | [[Improved Familiar]] at 7th: an imp is invisible whenever it likes, a silvanshee looks like a cat and can step through walls once a day
+@1-4 | A cat that comes home
+take: 1 | The familiar, and one rank in Stealth and Perception
+why: It is at its safest now: 92% against a usual monster. But all you get is a feeling. That is enough for one question: is the next room dangerous?
+play: **Agree on signs** before it goes: one paw for each enemy it saw. The GM decides how well that works at Intelligence 6. **Never into a closed room:** it can't open doors.
+@5-6 | It can tell you
+take: 5 | Speak with Master
+why: The real start of the scout. The bat finds invisible things within 20 feet with its [[Blindsense|]], and at night a bat in the air is no surprise to anyone.
+play: **Ten minutes before the raid:** out, around, back, report. **Leave armor spells off it:** glowing animals are noticed. **Two guards or more?** Each may roll. See the math.
+@7-12 | Eyes far away
+take: 7 | [[Infiltrator|]]: scry on it for 7 minutes a day, so you see what it sees at once
+take: 7 | Improved Familiar: imp, quasit, silvanshee or nosoi
+take: 11 | [[Infiltrator|]]: you talk in thoughts at any distance
+why: Without ranks the cat drops from 80% at 5th to 53% at 11th. With ranks it stays at 85%. An invisible imp is at practically 100%, at every level. Only things that see the invisible find it, and those do become more common.
+play: **Bat:** scry in slices of a minute, one for each room. **Imp:** fly in, count, fly out. It may even stay and listen, because it speaks and understands your enemies' talk. **Raccoon:** keys, a wand, a holy symbol. It tries against the enemy's defense, and a failed try is noticed.
+@13-20 | Everyone has good ears
+take: 13 | You may scry on any familiar once a day, so the cat shows you what it sees too
+why: Monsters now have Perception +18 to +27 and many have senses that ignore hiding. The plain cat falls to 69% at 20th, the [[Pilferer|]] keeps 84% because half your level is added to its Stealth.
+play: **Use it from far away.** Every 10 feet between it and the guard is one point less for the guard. 60 feet away, the cat at 20th is back at about 85%. **Before an important house** ask the wizard's question first: do they have a cat of their own?
+math: Past one guard at 5th. | The cat's Stealth: +14 of its own, 5 ranks from you, 3 because Stealth is a class skill for every familiar: **+22**. // The guard's Perception: about +9. // Both roll a die. The cat has 13 points ahead, so it is seen only when the guard rolls very well and the cat very badly: **9 times in 100**. // Without your ranks: +14 against +9. Seen 20 times in 100.
+math: Past three guards. | Each guard may roll. 91% three times in a row is 91% x 91% x 91% = **75%**. // Without ranks: 80% three times is 51%. // So your five skill ranks turn a coin toss into three out of four. And distance helps: 30 feet away the guards have 3 less, and it is 86%.
+math: Is Evolved Familiar worth a feat? | +8 on Stealth at 11th: 85% becomes 97% for one guard. For three guards that is from 61% to 91%. // For a group that plans its fights this is a strong feat. For a group that kicks doors it is nothing.
+math: Imp, cat or raccoon? | Moving while invisible gives +20 on Stealth. That is as good as twenty levels of ranks. So the imp wins from 7th on, for whoever has the alignment. // The raccoon gives up its improved evasion, Alertness and touch spells, but gets half your level on Stealth and a trick nobody else has: it brings things back.
+items: Cloak of Elvenkind | 2,500 gp, +5 on Stealth, if your GM lets it fit a cat
+items: Familiar Bubble | 2,500 gp. For the way to the house, not for the way in
+items: Wand of Invisibility | 4,500 gp. The poor man's imp: one [[charge|]], three minutes
+weak: **Scent, blindsight, tremorsense.** Dogs, snakes and oozes don't care about Stealth.
+weak: **Closed doors.** Only the raccoon and creatures with hands open things. The silvanshee can step through once a day.
+weak: **It dies alone.** Nobody is there to help. It has half your hit points, so let it run at the first sign.
+weak: **It doesn't know what it saw.** "Big, red, hot" is what you get. Ask a sage about it.
+eitr: No number here depends on it. For the raccoon there is one thing to settle: the archetype gives it [[Improved Steal]] and [[Greater Steal]]. That book rolls most of the "Improved" maneuver feats into bigger ones, but it doesn't name Steal, so both stay as they are.
+ask: **How much does it understand?** The rules only give an Intelligence score. A fair reading: it counts to ten, knows your friends, and tells big from small.
+ask: **What does the empathic link carry?** "General emotions." Many GMs allow a warning such as "danger, right now".
+ask: **Does one guard roll for the whole group?** Many GMs do that. Then use the numbers for a single guard with a small bonus for his friends.
+ask: **May the raccoon steal in a fight?** Yes, as a combat maneuver, and it is tiny: count on it only against sleepers and drunks.
+cast: 1-4 | In the morning | Mage Armor on it, if it doesn't have to look harmless
+cast: 1-4 | Before it goes | Nothing: it is good enough on its own
+cast: 5-20 | Before it goes | Invisibility; Message
+build: House cat | Cat | The simplest: +3 Stealth for you as well
+build: Night bat | Bat | Flies, senses the invisible, and lets you look through its eyes from 7th
+arch: Infiltrator
+build: Raccoon thief | Raccoon | Steals keys and wands with real hands
+arch: Pilferer
+build: Unseen imp | Imp (Devil) | From 7th, for lawful evil and its neighbors: invisible at will
+build: Cat that isn't one | Silvanshee agathion | From 7th, for good characters: flies, talks, and steps through one wall a day
+simNote: One roll of Stealth against one roll of Perception, averaged over every official monster of that level (one lower to one higher), with the builder's own numbers for each familiar. A draw counts as half. **Foe's ears**: its Perception. The raccoon is a Pilferer, the imp is invisible and comes at 7th. **You have ranks**: one rank of Stealth for each of your levels. Distance, light and special senses aren't counted. An invisible creature on the move gets +20.

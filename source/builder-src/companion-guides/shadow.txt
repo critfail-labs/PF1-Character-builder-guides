@@ -1,0 +1,42 @@
+= shadow|The Shadow
+kind: shadow
+for: Shadowdancer
+cls: Summoned shadow of a shadowdancer
+pitch: It does no damage at all. It takes [[Strength|]], one cold touch after the other, and when nothing is left the giant falls over. Most monsters can't even hurt it.
+how: **It touches.** Armor and scales don't count against a touch attack. It hits the usual monster four times out of five at 8th level and nine times out of ten from 16th, for 1d6 points of [[Strength|]].
+how: **Strength 0 is the end.** For a shadow's victim that means death. The usual monster of 9th level has 23, so it takes about eight rounds. Until then it loses 1 to hit and damage for every 2 points.
+how: **It has no body.** Weapons and claws without magic pass through it. At 9th two thirds of all monsters can't hurt it at all. The rest does half damage.
+how: **There is nothing to choose.** No feats, no raises, no gear. It has half your hit points, your base attack bonus and your base saves. You build the shadow by building yourself.
+setup: When | From 3rd shadowdancer level. The earliest is 8th character level, because the class asks for 5 ranks in Stealth, and for 2 in Perform (dance)
+setup: What helps it | Your hit points and your base attack bonus. Toughness, [[Constitution|]] and a full-attack class like slayer or ranger before shadowdancer go straight into the shadow
+setup: Which class before | In the test: a rogue of 5 levels with +3 [[Constitution|]]. With a slayer in its place the shadow hits 2 better at 8th
+cast: 1-20 | At any time | Haste from a friend; negative energy to heal it. Bless, Heroism and a bard's courage do nothing for undead
+build: The Shadow | Shadow | It has nothing to choose: your own hit points and attack bonus are its build
+@1-7 | Before the shadow
+take: 5 | 5 ranks in Stealth, 2 in Perform (dance); Combat Reflexes, Dodge and Mobility
+take: 6 | Shadowdancer
+why: All levels in this guide are your character levels. [[Combat Reflexes]], [[Dodge]] and [[Mobility]] are required and don't help the shadow. Take them early, so your later feats are free.
+play: Play your rogue. The shadow comes with the third level of the new class.
+@8-13 | The untouchable
+take: 8 | The shadow comes: 33 hit points in our test
+why: The best time. It wins seven of ten duels against a monster of your level at 8th, if the monster stays and fights. Two of three have nothing that can touch it.
+play: **Send it against the big one:** the giant, the dragon's bodyguard, the thing with 30 [[Strength|]] and no magic. It is slow, but the enemy gets weaker with every touch, and that helps everybody. **You** do something else in the meantime. **It moves through walls,** so it is a perfect scout.
+@14-20 | More magic in the world
+take: 14 | More than half of all monsters can hurt it now
+take: 20 | 81 hit points, still 1d6
+why: The shadow doesn't grow, the monsters do. The usual one has 28 to 36 [[Strength|]] and magic in its claws. The shadow still does the same as at 8th: 3 points a round.
+play: **Choose the target.** Casters and archers have 10 to 14 [[Strength|]]: three or four touches. That is a much better plan than the giant. **Take it back** when it is hurt: losing it costs more than it can win.
+math: How long does it take? | A monster of 9th level, touch armor class about 12. // The shadow has +8: 21 + 8 - 12 = 17 of 20, that is 85%. // 85% of 3.5 is **3 points a round**, 2.9 over all monsters. // 23 points of [[Strength|]] divided by 2.9: **8 rounds**. // A wizard with 10 [[Strength|]]: **3 to 4 rounds.** That is why the shadow belongs in the back row of the enemy.
+math: Who can't hurt it, and whom can't it hurt? | At 9th, **68%** of the monsters have no magic in their attacks: they can't do anything to it. At 14th it is 47%, at 20th 34%. // On the other side, **17%** are undead, constructs or have no [[Strength|]] to lose: there the shadow is useless. That stays the same on all levels.
+math: What a weakened monster means. | After four rounds at 9th it has lost 12 points: -6 to hit and to damage. // A monster that hit you half the time now needs 6 more on the die: 20% instead of 50%. // So the shadow protects the party better than most shields, from the third round on.
+math: Your hit points are its hit points. | One more point of [[Constitution|]] bonus at 10th gives you 10 hit points and the shadow 5. // With 41 that is one eighth more, for a thing that is hit for half damage. No other companion gets that much out of your own belt.
+items: Belt of Mighty Constitution | half of what you gain goes to the shadow
+items: [[Oil|]] or wand of inflict spells | negative energy heals it, cure spells hurt it
+weak: **Channeled positive energy**, although it gets +4 on the save and can't be turned. A cleric on the other side is its worst enemy.
+weak: **Force effects** such as Magic Missile, and weapons with the ghost touch property.
+weak: **Losing it.** You save with Fortitude against DC 15 or get a permanent negative level, and there is no new shadow for 30 days.
+weak: **It cannot create spawn.** What it kills just dies.
+eitr: The Elephant in the Room doesn't change the shadow. It changes your way there: Dodge and Mobility are one feat in those rules, so you may have one more to spend at 5th. The builder checks the requirement either way.
+ask: Do **Strength damage from the shadow and your poison** add up? They should: both are damage.
+ask: Does the shadow count as a **flanking partner**? It threatens with its touch, so we say yes: that is +2 for a rogue and the sneak attack too.
+simNote: We took the numbers from this builder for a rogue of 5 levels who goes on as a shadowdancer, with +3 [[Constitution|]]. **Touches hit** and **Strength a round** are averages over every published monster of about your level that can be hurt this way. **Can't hurt it** counts the monsters without a magic weapon, and without damage reduction that would make their claws magic. **Wins alone** comes from 3,000 rolled duels in which nobody runs away. A clever enemy would run.

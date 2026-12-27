@@ -1,0 +1,104 @@
+= phantom|Which phantom?
+kind: phantom
+for: Spiritualist
+role: Good first phantoms
+cls: Phantom of a Spiritualist: where to start
+pitch: Your phantom is a second fighter that lives in your head. Its feeling decides what kind: one hits, one frightens, one stands guard. Here are three easy ones to start with, and all fifteen feelings side by side.
+how: **The feeling is the big choice.** The *emotional focus* gives the phantom its two best skills, its good saves and a new power at 1st, 7th, 12th and 17th level. Everything else is the same for all phantoms, so choose what you want to see it do each round.
+how: **It has two bodies.** *Ectoplasmic* is solid: it hits, and from 5th level weapons without magic do less to it. *Incorporeal* is a ghost: it flies, but its slams only hurt other ghosts. Fight in the solid body, scout in the other.
+how: **You are its armorer.** It can't wear armor. [[Mage Armor]] in the morning and [[Shield]] before a fight make up for that, because it shares your personal spells by touch. From 7th level [[Haste]] gives it a third slam, which is half as much damage again.
+how: **Keep it out, and keep it close.** Calling it up takes a full minute, far too long once a fight has started. It must stay within 50 feet of you. When it would drop, you may pay with your own hit points to keep it standing.
+setup: Its place in the group | In front, within 50 feet of you. From 4th level, stand within its reach: you get +2 AC (a shield bonus, so not on top of your own Shield) and +2 on all saves
+setup: Changing your mind | The feeling is chosen once and stays. The feats can be changed here with one press, and Undo takes it back
+setup: Items | The two of you share magic item slots, and whatever it wears drops when it goes back into your mind. So it wears the belt, you wear the headband
+@1-2 | Two fists and a blanket of force
+take: 1 | The feeling, the first feat, two skills. Your spells: Mage Armor, Shield, Cure Light Wounds
+why: It has more armor than most fighters at this level once Mage Armor is on it, and hardly any hit points. [[Weapon Focus]] is worth one more hit in twenty, all day.
+play: **In the morning:** Mage Armor, with an hour for each level. **In the fight:** the phantom goes first and you stand behind it. **When it is hurt:** Cure Light Wounds. It doesn't heal by itself overnight.
+@3-6 | Your shield, its shield
+take: 3 | Shield on the phantom before each fight you can see coming
+take: 5 | Its first ability raise, and slams that count as bigger fists
+why: +4 AC for one 1st-level spell is the best trade you have now. It stacks with Mage Armor, because one counts as armor and the other as a shield.
+play: **Round 1:** touch it with Shield if you haven't, and it moves up. **After that:** cast at the enemy it is not fighting.
+@7-11 | Three slams
+take: 7 | The aura of its feeling. Your 3rd-level spells: Haste, Greater Magic Fang, then Heroism
+take: 9 | Its feat for this level
+why: This is the biggest step of all. Before 7th it hits twice a round, with Haste three times. For Anger the average goes from 12 to 41 damage a round between 6th and 8th level.
+play: **In the morning:** Greater Magic Fang. From 8th cast it twice, once for each fist. **Round 1:** Haste for everyone, and the phantom switches its aura on as a swift action. **Round 2 and later:** it takes all its slams, so let it stand still when it can.
+@12-16 | The second big power
+take: 12 | A new power of its feeling
+take: 15 | Its third ability raise
+why: The powers at 12th are the ones to plan your day around. Most are once or three times a day.
+play: **Before the door:** Heroism and Shield. **Round 1:** Haste. **Use its big power early,** in the first or second round, not when the fight is nearly won.
+@17-20 | The last power
+take: 17 | The final power of its feeling
+take: 19 | Its last feat
+why: Monsters now have 270 hit points and more. A phantom has 110, so it needs you beside it more than ever.
+play: **Heroism becomes Greater Heroism** from 16th: +4 instead of +2, and fear can't touch it. **Watch the 50 feet.** Your hit points are its reserve.
+math: One slam, step by step. | Simple and strong at 8th level, against armor class 21. // It hits with +15, with Power Attack, its aura, Haste, Greater Magic Fang and a belt all counted. The aura also takes 2 off the monster's armor, so a 4 is enough: 85%. // One slam does 2d6 + 11 = 18. // It has three slams a round with Haste: 85% of 54 is 46. Over all monsters of this level that comes to **41** a round, because some are hard to hurt.
+math: What are your spells worth? | The same phantom alone and with your spells, damage a round. // **5th:** 12 and 12. Your spells protect it, they don't make it hit harder yet. // **8th:** 20 and 41. // **12th:** 39 and 88. // **20th:** 45 and 125. // So from 7th on about half of its damage is yours.
+math: All fifteen feelings. | Damage a round with your spells at 5th, 12th and 20th level, from the ready builds. // Hitters: **Anger** 12 / 84 / 125, **Hatred** 8 / 79 / 136, **Zeal** 5 / 48 / 78, **Greed** 5 / 42 / 66. // Frighteners: **Fear** 5 / 19 / 37, **Despair** 8 / 39 / 75, **Jealousy** 5 / 41 / 76, **Remorse** 5 / 19 / 52. // Guards: **Kindness** 4 / 12 / 20, **Dedication** 7 / 30 / 54, **Lust** 4 / 12 / 20, **Suffering** 4 / 19 / 37. // Tricksters: **Desperation** 4 / 12 / 27, **Whimsey** 4 / 19 / 37, **Pride** 5 / 50 / 92. // Don't read this as a ranking. A monster that runs away or can't reach you did no damage either, and that isn't in these numbers.
+math: And what still reaches you? | The share of a monster's damage to *you* that is left, at 12th level, with one monster that attacks you or the phantom at random. // **Anger** 104%, **Fear** 45%, **Despair** 79%, **Jealousy** 71%, **Remorse** 100%, **Kindness** 27%, **Dedication** 28%, **Lust** 32%, **Suffering** 100%, **Desperation** 50%, **Whimsey** 72%, **Pride** 91%. // **Anger is over 100%** because its aura helps the monsters hit as well.
+weak: **Very few hit points.** About 39 at 8th level. Use the tether: your hit points can stand in for its own.
+weak: **A minute to call it.** If it isn't out when trouble starts, use *bonded manifestation* instead: its fists on your own body, as a swift action, from 3rd level.
+weak: **Knocked out means gone.** At 0 hit points it is away for the rest of the day and comes back with half.
+weak: **Creatures without a mind.** Undead, constructs and oozes feel no fear. Roughly three monsters in ten don't.
+eitr: Two feats are free there: [[Power Attack]] and [[Weapon Finesse]]. **What depends on it:** the scary and the safe build spend their 3rd-level feat on Weapon Finesse, so that they hit with [[Dexterity|]]. With the book they have it from the start and take something else; the builds here do that by themselves when you switch the book on. Anger gets less out of it, it already has Power Attack from its feeling. Between 1st and 6th level the book is worth about half as much damage again for a phantom that fights with [[Dexterity|]].
+items: Belt (+2) | by 8th, +4 by 12th, +6 by 16th. The phantom wears it, so you go without one
+items: Wand of Mage Armor | from 2nd, if the morning slot hurts
+items: Wand of Cure Light Wounds | from 2nd. A phantom doesn't heal by resting
+items: Pearl of Power (3rd) | 9,000 gp from 9th: one more Haste a day
+items: Cloak of Resistance | you share the slot, so it goes to the one with the worse saves
+simNote: The phantom of each level with this build's feats, against the published numbers of every monster of that level (one lower to one higher). **Damage** is the average of a full attack, worked out from every attack roll, with its own powers switched on. **Your spells** are those the card tells you to cast, already on it. **Reaches you** is the share of the monster's damage to you that is left in the first four rounds, when it chooses freely between you and the phantom (700 rolled fights). 100% means the phantom only draws half of the attacks; more than 100% that its aura helps the monster. **Wins alone** is how often the phantom, by itself, beats one such monster within ten rounds (700 rolled fights). Belt in the test: +2 at 8th, +4 at 12th, +6 at 16th. Monsters' spells and special attacks, flying and walking around aren't in the numbers.
+cast: 1-2 | In the morning | Mage Armor
+cast: 1-2 | Before or in the fight | nothing more; keep Cure Light Wounds for it
+cast: 3-6 | In the morning | Mage Armor
+cast: 3-6 | Before or in the fight | Shield (touch)
+cast: 7-8 | In the morning | Mage Armor; Greater Magic Fang (at 7th +1 on both slams, at 8th once for each)
+cast: 7-8 | Before or in the fight | Shield (touch); Haste
+cast: 9-15 | In the morning | Mage Armor; Greater Magic Fang, once for each slam
+cast: 9-15 | Before or in the fight | Heroism; Shield (touch); Haste
+cast: 16-20 | In the morning | Mage Armor; Greater Magic Fang, once for each slam
+cast: 16-20 | Before or in the fight | Greater Heroism; Shield (touch); Haste
+build: Simple and strong | Anger | Nothing to remember: it walks up and hits.
+feat: 1 | Weapon Focus (slam)
+feat: 3 | Toughness
+feat: 6 | Combat Reflexes
+feat: 9 | Iron Will
+feat: 11 | Improved Critical (slam)
+feat: 14 | Improved Initiative
+feat: 17 | Lightning Reflexes
+feat: 19 | Great Fortitude
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Str
+pick: 1 | skill | Perception
+pick: 1 | skill | Stealth
+build: Simple and scary | Fear | Hit it once and it wants to go home.
+feat: 1 | Weapon Focus (slam)
+feat: 3 | Weapon Finesse | Toughness
+feat: 6 | Ability Focus (horrifying strike)
+feat: 9 | Toughness | Improved Initiative
+feat: 11 | Improved Natural Attack (slam)
+feat: 14 | Improved Critical (slam)
+feat: 17 | Iron Will
+feat: 19 | Lightning Reflexes
+raise: 5 | Cha
+raise: 10 | Dex
+raise: 15 | Dex
+pick: 1 | skill | Perception
+pick: 1 | skill | Sense Motive
+build: Simple and safe | Dedication | It stays near, and everybody near it is harder to hurt.
+feat: 1 | Toughness
+feat: 3 | Weapon Finesse | Weapon Focus (slam)
+feat: 6 | Weapon Focus (slam) | Dodge
+feat: 9 | Dodge | Improved Natural Armor
+feat: 11 | Improved Natural Armor | Combat Reflexes
+feat: 14 | Combat Reflexes | Improved Critical (slam)
+feat: 17 | Improved Critical (slam) | Improved Initiative
+feat: 19 | Lightning Reflexes
+raise: 5 | Dex
+raise: 10 | Dex
+raise: 15 | Dex
+pick: 1 | skill | Perception
+pick: 1 | skill | Heal

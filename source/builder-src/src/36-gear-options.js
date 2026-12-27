@@ -19,6 +19,7 @@ const GEAR_OPTIONS = [
   [/^skillchip \(mark (i{1,3}|iv|v)\)$/i, m => pickEach(D.skills.map(s => s.n), s => `skill:${s} enhancement +${2 * (['i', 'ii', 'iii', 'iv', 'v'].indexOf(lc(m[1])) + 1)}`)],
   [/^belt of physical might \+(\d)$/i, m => pickTwo(BODY, a => `${a} enhancement +${m[1]}`)],
   [/^headband of mental prowess \+(\d)$/i, m => pickTwo(MIND, a => `${a} enhancement +${m[1]}`)],
+  [/^headband of aerial agility \+(\d)$/i, m => pickEach(MIND, a => `${a} enhancement +${m[1]}`)],
   [/^shifter's headband \+(\d)$/i, m => pickEach(MIND, a => `${a} enhancement +${m[1]}`)],
   [/^magenta prism( \((?:normal|flawed)\))? ioun stone$/i, () => pickEach(ABIL, a => `${a} enhancement +2`)],
   [/^magenta prism \(cracked\) ioun stone$/i, () => pickEach(D.skills.map(s => s.n), s => `skill:${s} competence +2`)],
@@ -30,6 +31,7 @@ const GEAR_OPTIONS = [
   [/^amber spindle \(cracked\)/i, () => ({ Fortitude: 'fort resistance +1', Reflex: 'ref resistance +1', Will: 'will resistance +1' })],
   [/^pale green prism \(cracked\)/i, () => ({ 'attack rolls': 'attack competence +1', 'saving throws': 'saves competence +1' })],
   [/^ring of energy resistance$/i, () => Object.fromEntries([['minor', 10, 12000], ['major', 20, 28000], ['greater', 30, 44000]].flatMap(([g, v, gp]) => ENERGY_KINDS.map(e => [`${g}, ${e}`, [`resist:${lc(e)} =${v}`, gp]])))],
+  [/^protean cloak \(\+(\d) bonus\)$/i, m => ({ Will: `will resistance +${m[1]}`, Fortitude: `fort resistance +${m[1]}`, Reflex: `ref resistance +${m[1]}` })],
   [/^cape of free will$/i, saveCape('will')], [/^cloak of quick reflexes$/i, saveCape('ref')], [/^pauldrons of unflinching fortitude$/i, saveCape('fort')],
   [/^caparison of resistance$/i, () => gradesBy([2700, 10800, 24300, 43200, 67500], n => `saves resistance +${n}`)],
   [/^cloak of flash and shadow$/i, () => ({ 'gold side out': 'Cha enhancement +2', 'black side out': 'skill:Stealth competence +2' })],
@@ -62,13 +64,22 @@ const GEAR_OPTIONS = [
   [/^hidden undeath goddess's gluttony$/i, () => bySet('', '', 'attack profane +1', 'attack profane +1')],
 ];
 /** [re, build] of the item's row, with the match; armor whose name doesn't say which energy it resists has a choice too. */
+const optionsByName = name => { for (const [re, f] of GEAR_OPTIONS) { const m = re.exec(name); if (m) return f(m); } return null; };
 function optionTable(item) {
-  const name = String(item || '').trim(); for (const [re, f] of GEAR_OPTIONS) { const m = re.exec(name); if (m) return f(m); }
+  const name = String(item || '').trim(), own = optionsByName(name); if (own) return own;
+  const tier = tierOptions(name); if (tier) return tier;
   const er = energyResistanceIn(name); if (!er || er.e || !armorEffect(name)) return null;
   const rest = gearEffectGuess(name, '', null); return pickEach(ENERGY_KINDS, e => [rest, `resist:${lc(e)} =${er.v}`].filter(Boolean).join('; '));
 }
+/** The choices of one tier of an item whose choices carry prices: "Ring of Energy Resistance (minor)" -> the five energies, at 10 points. */
+function tierOptions(name) {
+  const rec = variantItem(name); if (!rec) return null; const all = optionsByName(rec.tierOf.n), k = lc(endParen(rec.n)).replace(/(\/.*| bonus)$/, ''); if (!all || !Object.values(all).some(Array.isArray)) return null;
+  const own = Object.entries(all).filter(([n]) => lc(n) === k || lc(n).startsWith(k + ', ')); if (!own.length) return null;
+  return Object.fromEntries(own.map(([n, v]) => [n.slice(k.length).replace(/^, /, '') || n, Array.isArray(v) ? v[0] : v]));
+}
 const OPTION_LISTS = new Map();
 function gearOptions(item) {
+  item = oneName(item);
   const key = lc(item); if (OPTION_LISTS.has(key)) return OPTION_LISTS.get(key);
   const t = optionTable(item), list = t && Object.entries(t).map(([n, v]) => Array.isArray(v) ? { n, fx: v[0], gp: v[1] } : { n, fx: v });
   if (OPTION_LISTS.size > 400) OPTION_LISTS.clear(); OPTION_LISTS.set(key, list); return list;
@@ -86,8 +97,8 @@ function gearOptionStart(item, c) {
 const gearFxUntouched = (item, effects) => !effects || effects === gearEffectGuess(item || '', '') || (gearOptions(item) || []).some(o => o.fx === effects);
 /** The drop-down under an item's name. */
 function gearOptionSelect(g, i) {
-  const list = gearOptions(g.item); if (!list) return ''; const now = gearOptionNow(g);
-  return `<div class="small${now ? '' : ' warn'}">choice: <select data-gopt="${i}">${now ? '' : '<option value="">choose</option>'}${list.map(o => `<option${o === now ? ' selected' : ''}>${esc(o.n)}</option>`).join('')}</select></div>`;
+  const list = gearOptions(g.item); if (!list || (list.length === 1 && gearOptionNow(g))) return ''; const now = gearOptionNow(g);
+  return `<div class="small${now ? '' : ' warn'}">choice: <select data-gopt="${i}">${now ? '' : '<option value="">choose</option>'}${list.map(o => `<option value="${esc(o.n)}"${o === now ? ' selected' : ''}>${esc(o.n)}${o.gp != null ? ' · ' + gp(o.gp) : ''}</option>`).join('')}</select></div>`;
 }
 function chooseGearOption(i, n) {
   const g = C.gear[i], list = gearOptions(g.item), o = list.find(x => x.n === n), was = gearOptionNow(g); if (!o) return;

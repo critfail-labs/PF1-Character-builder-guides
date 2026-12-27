@@ -1,0 +1,87 @@
+= phantom|A death druid's phantom
+kind: phantom
+for: Druid
+role: Damage and control
+cls: Phantom of a Death Druid
+pitch: A full druid, with a spirit in place of the animal. It is weaker than a tiger, but it walks through walls, flies as a ghost, and you keep druid spells up to 9th level.
+how: **It counts as a spiritualist's phantom of your druid level.** Same slams, same feelings, same feats. You don't get the powers that link a spiritualist's mind to it, except [[Bonded Manifestation|]] at 4th level.
+how: **Your spells are different, and good.** No Haste, no Mage Armor, no Shield. Instead [[Bull's Strength]], [[Barkskin]], [[Greater Magic Fang]] and [[Strong Jaw]], which makes its fists count as two sizes bigger (for Anger one more than they already do).
+how: **No Wild Shape.** This archetype trades it away. So you are a caster behind a phantom, not a second bear.
+setup: Which feeling? | Anger if the phantom should do the fighting, Fear if you want time for your big spells. Any other feeling works too, with the feats from the spiritualist's builds
+setup: Its place | Within 50 feet of you. Your summoned animals may stand beside it, only eidolons and shadows drive it away
+setup: Belt | [[Strength|]] for Anger, [[Dexterity|]] for Fear. From 12th, with a belt of +4, Bull's Strength isn't needed
+@1-2 | Two fists
+take: 1 | Weapon Focus. Your spells: Magic Fang, Entangle, Cure Light Wounds
+why: It has no armor at all yet, 13 AC. Keep it from fighting two enemies at once.
+play: **Round 1:** [[Entangle]] where the enemies are, and the phantom waits at the edge. It takes the ones that get out, one by one.
+@3-6 | Stronger than it looks
+take: 3 | Toughness, Weapon Finesse for Fear. Your spells: Bull's Strength, Barkskin
+take: 5 | Greater Magic Fang, +1 on both fists for hours
+why: [[Bull's Strength]] is +2 to hit and damage. Anger does 19 damage a round at 5th, and the Howler of a spiritualist 12. For these levels you have the better spells.
+play: **In the morning:** Greater Magic Fang from 5th. **Before the door:** Barkskin (10 minutes a level), then Bull's Strength. **Then** your own spells. For Fear, Bull's Strength adds damage but not to hit, because it hits with [[Dexterity|]]: [[Cat's Grace]] is the better one when hitting matters.
+@7-8 | Strong Jaw
+take: 7 | Strong Jaw. The aura of its feeling
+take: 8 | Greater Magic Fang +2, once for each fist
+why: Fear's 1d8 becomes 3d6, Anger's 2d6 as well. One touch, a minute a level. Anger goes from 16 damage a round without your spells to 31 with all of them.
+play: **Round 1:** Bull's Strength or Strong Jaw by touch, it switches on its aura and goes. **Fear:** Strong Jaw first. **Round 2:** [[Call Lightning]] or [[Flame Strike]] at the ones it doesn't fight.
+@9-14 | You do the big things
+take: 9 | Cornugon Smash for Anger, Ability Focus (increase fear) for Fear
+take: 12 | *Ferocious mien* or *frightful attack*
+why: From here a spiritualist's Haste is worth more than all of that: 58 damage a round at 12th against the Howler's 84. But you have 6th-level spells now, and the spiritualist 4th-level ones.
+play: **Fear:** hits take 44% of a monster's turns at 12th. Use them for [[Wall of Thorns]] or a summoned pack. **Anger:** use Strong Jaw together with its *mien*: really being bigger and only counting as bigger do add up.
+@15-20 | The storm and the ghost
+take: 15 | 8th-level spells. Its third raise
+take: 17 | *Furious wail* or *shelter allies*
+why: The phantom falls behind the monsters now: Anger alone won 30% of its fights at 16th and 10% at 20th. It is there to hold them for the two rounds your spells need.
+play: **Heal** by touch when it matters: it saves the phantom for the day. **Never let it fight alone** against something of your own level.
+math: Strong Jaw or Bull's Strength? | Anger at 7th, against armor class 20. // The phantom hits with +10 and does 2d6 + 7 = 14 with Power Attack. Inside its aura that is 18 to reach: 65%, so 9.1 a slam. // **Bull's Strength:** 75% of 16 = 12. **Strong Jaw:** 65% of 3d6 + 7 = 17.5 is 11.4. // Bull's Strength is a third more damage, Strong Jaw a quarter, and it costs a much bigger slot. With both, Greater Magic Fang and all monsters counted it is **31** a round. // For Fear it is the other way around: 1d8 becomes 3d6, more than twice the dice.
+math: Why no Improved Natural Attack? | Strong Jaw makes the fists count as larger, and so does the feat. Two effects of that kind don't add up, only the biggest works, and Anger has one from the start. So this build takes [[Iron Will]] at 6th instead.
+math: Phantom or tiger? | A big cat with your spells does more damage from 7th on, see the guides for animal companions. // The phantom comes back the next day, even after it was knocked out. A dead tiger needs a day of prayer. // It walks through walls, scouts as a ghost, and frightens. Take it for the story and for control.
+math: What still reaches you | Fear, share of a monster's damage to you that is left: **8th** 76%, **12th** 56%, **20th** 78%.
+weak: **Low armor.** Barkskin is all it gets from you. 19 AC at 12th, where a spiritualist's Howler has 26.
+weak: **No tether tricks.** Phantom Recall is a spiritualist's power. Don't let it wander off: 50 feet.
+weak: **No Haste.** Ask the wizard. It is worth more to your phantom than any spell you have.
+eitr: [[Power Attack]] and [[Weapon Finesse]] are free there. **What depends on it:** only the Fear build. It takes [[Improved Initiative]] at 3rd instead of Weapon Finesse and uses Power Attack from 1st: 11 damage a round at 5th instead of 9. Anger already has Power Attack from its feeling.
+ask: **Strong Jaw and Anger's bigger fists.** We don't let them add up. That is the official answer for all "counts as larger" effects. A GM who does lets Anger's fists do 4d6 at 7th.
+ask: **Greater Magic Fang** wants a living creature. A phantom is an outsider and counts as living in these numbers.
+items: Belt (+2) | by 8th, +4 by 12th, +6 by 16th. The phantom wears it, so you go without one
+items: Wand of Cure Light Wounds | from 2nd. A phantom doesn't heal by resting
+items: Pearl of Power (3rd) | 9,000 gp from 9th: one more Greater Magic Fang
+items: Cloak of Resistance | you share the slot, so it goes to the one with the worse saves
+simNote: The phantom of each level with this build's feats, against the published numbers of every monster of that level (one lower to one higher). **Damage** is the average of a full attack, worked out from every attack roll, with its own powers switched on. **Your spells** are those the card tells you to cast, already on it. **Reaches you** is the share of the monster's damage to you that is left in the first four rounds, when it chooses freely between you and the phantom (700 rolled fights). 100% means the phantom only draws half of the attacks; more than 100% that its aura helps the monster. **Wins alone** is how often the phantom, by itself, beats one such monster within ten rounds (700 rolled fights). Barkskin counted as +2 throughout. Belt in the test: +2 at 8th, +4 at 12th, +6 at 16th. Monsters' spells and special attacks, flying and walking around aren't in the numbers.
+cast: 1-2 | Before or in the fight | Magic Fang
+cast: 3-4 | Before or in the fight | Barkskin; Bull's Strength
+cast: 5-6 | In the morning | Greater Magic Fang (+1 on both slams)
+cast: 5-6 | Before or in the fight | Barkskin; Bull's Strength
+cast: 7-11 | In the morning | Greater Magic Fang, from 8th once for each slam
+cast: 7-11 | Before or in the fight | Barkskin; Bull's Strength; Strong Jaw (touch)
+cast: 12-20 | In the morning | Greater Magic Fang, once for each slam
+cast: 12-20 | Before or in the fight | Barkskin; Strong Jaw (touch)
+build: The Barrow Guard | Anger | Your spirit with druid spells: Strong Jaw and Bull's Strength make it the hardest hitting phantom.
+feat: 1 | Weapon Focus (slam)
+feat: 3 | Toughness
+feat: 6 | Iron Will
+feat: 9 | Cornugon Smash
+feat: 11 | Hurtful
+feat: 14 | Improved Critical (slam)
+feat: 17 | Improved Initiative
+feat: 19 | Lightning Reflexes
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Str
+pick: 1 | skill | Perception
+pick: 1 | skill | Stealth
+build: The Last Regret | Fear | It chases them away while you call the storm.
+feat: 1 | Weapon Focus (slam)
+feat: 3 | Weapon Finesse | Improved Initiative
+feat: 6 | Ability Focus (horrifying strike)
+feat: 9 | Ability Focus (increase fear)
+feat: 11 | Combat Reflexes
+feat: 14 | Toughness
+feat: 17 | Improved Initiative | Step Up
+feat: 19 | Iron Will
+raise: 5 | Cha
+raise: 10 | Dex
+raise: 15 | Dex
+pick: 1 | skill | Perception
+pick: 1 | skill | Sense Motive

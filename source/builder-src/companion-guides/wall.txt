@@ -1,0 +1,111 @@
+= companion|The Wall
+for: Druid
+role: Guarding
+cls: Animal companion of a Druid
+pitch: Something has to stand between you and the monsters. These three stand there, take little damage, and hit back hard enough that nobody walks past them.
+how: **Armor on armor on size.** They start with thick natural armor, and barding, Dexterity and your spells come on top.
+how: **A wall must be a threat.** Monsters go around what doesn't hurt them. So all three still take Power Attack and Strength.
+how: **[[Share Spells|https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid]] is why a druid does this best.** A druid spell that says "Target: you" may go on the animal instead, by touch. And the big druid buffs for animals are made for exactly this.
+setup: Ability raises | Strength at 4th, 9th, 14th and 20th druid level, unless the build says otherwise. The card fills them in.
+setup: Tricks | Attack, taught twice so that it also goes for undead and other odd things, then come, defend, down, guard and heel. Telling your own animal to do a trick it knows is a free action. An animal with Intelligence 1 learns only half as many: attack twice, come and heel.
+setup: Which build? | **The Club** has the best AC by four or five points, and its tail stuns. **The Shell** hits hardest and is slow, 20 feet. **Tusks in the Door** walks 40 feet, and a grown person can ride it from 7th.
+@1-3 | A thick skin
+take: 1 | Your spell: Magic Fang. None of the three bites, so Acid Maw does nothing for them
+take: 3 | Your 2nd-level spells: Barkskin, Bull's Strength
+why: The Ankylosaurus has AC 21 at 1st, more than most fighters. It does little damage yet, 2 a round. The Glyptodon has AC 16 and two claws for 7.
+play: **Put it in the doorway** and stand behind it. **Tell it "guard" or "defend",** then it stays where you want it. **You:** [[Entangle]] in front of it. The enemies are slow, and it isn't going anywhere.
+@4-6 | Behind the armor
+take: 5 | Your 3rd-level spell: Greater Magic Fang
+why: At 5th the Ankylosaurus has AC 29, and the usual monster hits that one time in ten. Alone it still loses most fights, because it kills too slowly: 24% won. It isn't meant to be alone.
+play: **In the morning:** [[Greater Magic Fang]]. **At the door:** [[Bull's Strength]] for a short fight, [[Barkskin]] for a long day (50 minutes at 5th).
+@7-8 | It grows
+take: 7 | Large, +8 Strength. The tail stuns. Your 4th-level spells: Strong Jaw, Atavism
+take: 8 | The Ankylosaurus has the Strength for Power Attack now
+why: [[Atavism]] is perfect here, +4 AC and hit points besides the damage: AC 36 for the Ankylosaurus. The Glyptodon does 36 a round with [[Strong Jaw]] and Atavism, not far behind a big cat.
+play: **At the door:** Atavism first, then Strong Jaw. **Remember:** under Atavism it only knows "attack", so "guard" and "defend" are gone until it ends. If it has to stay in one place, use Barkskin and Strong Jaw instead.
+@9-20 | A gate with teeth
+take: 9 | Your 5th-level spells: Animal Growth, Stoneskin
+take: 12 | Greater Magic Fang +3 on the tail
+why: [[Animal Growth]] makes it Huge: it now fills a corridor 15 feet wide. The Ankylosaurus with all three has AC 38 at 9th and stuns 51% of the time. The other two do 95 and 89 a round. [[Stoneskin]] takes 10 off every hit, which is often worth more on a wall than another attack spell. It costs 250 gp each time.
+play: **At the door:** Animal Growth, Atavism, Strong Jaw. **With five minutes before a big fight:** Stoneskin and Barkskin too, both last long. **Late game:** the enemies who want you fly over it. Keep one spell for yourself.
+math: What seven points of AC are worth. | 9th level, a monster whose best attack is about +14. // Against AC 27, a big cat, it hits on a 13: 40%. // Against AC 34, the Ankylosaurus without spells, it needs a 20: 5%. // So the same hit points last many times as long. Against the few that attack with +20 it is still half the hits.
+math: The tail. | The enemy makes a Fortitude save or it is stunned for a round. // Stunned means: no turn, it drops what it holds, -2 AC and no Dexterity. // With your spells that happens in 51% of its rounds at 9th, without them in 25%, and at 16th still in 53%. No other animal keeps such a trick working that late.
+math: Barkskin or Bull's Strength? | At 5th for a wall that has to stand for four rounds. // Barkskin gives +2 AC. The Glyptodon was hit on a 14 and is now hit on a 16: more than a quarter of the hits are gone. // Bull's Strength gives 104% more damage. // In a single fight Bull's Strength wins, because a dead enemy is the best armor. Barkskin lasts ten times as long, so it wins on a day with several fights in a row.
+math: What if there is no time to cast? | Every spell here costs you one turn. // **You heard them first:** cast everything outside the door. All of it lasts a minute a level or longer. // **They heard you first:** send the animal at once and cast one spell a round while it fights. From 9th start with Animal Growth: it reaches more than 100 feet, and it is worth more than the next two together. // **Two fights close together** share the same spells, so don't stop to search the room. // **Slots:** at 7th you have about two 4th-level spells a day, at 9th about two of the 5th level. Keep the best one for the fight that matters.
+items: Barding | a mithral chain shirt by 5th: +4 AC with no penalty that matters, so it needs no feat. Later put the magic on it: +5, +7, +9 in all by 10th, 14th and 18th
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th, +6 by 15th
+items: Cloak of Resistance | by 7th. A failed Will save is the usual way to lose the animal
+items: Pearl of Power (5th) | 25,000 gp, from 12th: one more Animal Growth a day
+items: Amulet of Natural Armor | instead of the fists: +1 by 6th, +3 by 12th. It doesn't add to Barkskin, so then use Barkskin on someone else
+weak: **It is slow.** 30, 20 and 40 feet. Don't choose the Glyptodon if your group likes to chase things.
+weak: **Touch attacks and magic** ignore all that armor.
+weak: **Atavism makes it forget.** Until the spell ends it knows only "attack". You can't call it back, so don't cast it when somebody in the room should live.
+weak: **Magic that takes its mind.** Its Will save is low. Devotion gives +4 against enchantments from 6th, and Iron Will comes at 13th because damage comes first. If your table likes charm and hold spells, swap it to 5th.
+eitr: **What changes with The Elephant in the Room:** Power Attack and Weapon Finesse are free for everyone who meets the numbers, animals too. So the feat this build spends on them goes to something else, and "Use this build" puts that in by itself while the switch is on. All numbers in this guide are **without** the book. With it, expect the same damage and one more useful feat.
+house: The Gambit table plays with The Elephant in the Room, so leave that switch on there, and the card picks the feats for it. Hit points in the table here are averages. At that table the first die counts full and the others are rolled again until they are average or better, so a Gambit animal has some more.
+simNote: The animal of every class level with the feats of the build, the gear below and nothing else, against the published numbers of every monster of that level (one lower to one higher). **Charge / later** is the average damage of a charge and of every round after it, worked out from every attack roll, with Power Attack wherever it pays. **With your spells** means the spells on the card are already on it when the fight starts. **Holds it, trips it, stuns it** is the share of later rounds that end that way, with the spells. How often it wins a fight alone comes from 1,500 rolled fights. Gear: barding +4 from 5th, +5 at 10th, +7 at 14th, +9 at 18th; a Strength belt of +2 at 7th, +4 at 11th, +6 at 15th; an amulet of +1 at 11th up to +4 at 19th. Monsters only attack: no spells, no flying, no terrain. Real fights are messier.
+cast: 1-2 | Before a fight | Acid Maw
+cast: 3-6 | Before a fight | Bull's Strength; Acid Maw
+cast: 5-20 | In the morning | Greater Magic Fang
+cast: 7-8 | Before a fight | Strong Jaw; Atavism
+cast: 9-20 | Before a fight | Animal Growth; Strong Jaw; Atavism
+build: The Club | Dinosaur (Ankylosaurus) | The best AC of all animals, and a tail that stuns. Weak damage before 7th.
+feat: 1 | Toughness
+feat: 2 | Dodge
+feat: 5 | Improved Natural Armor
+feat: 8 | Power Attack | Weapon Focus (tail)
+feat: 10 | Weapon Focus (tail) | Iron Will
+feat: 13 | Iron Will | Improved Natural Armor
+feat: 16 | Improved Natural Armor | Combat Reflexes
+feat: 18 | Combat Reflexes | Great Fortitude
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+cast: 1-2 | Before a fight | Magic Fang
+cast: 3-4 | Before a fight | Bull's Strength; Magic Fang
+cast: 5-6 | Before a fight | Bull's Strength
+cast: 5-20 | In the morning | Greater Magic Fang
+cast: 7-8 | Before a fight | Strong Jaw; Atavism
+cast: 9-20 | Before a fight | Animal Growth; Strong Jaw; Atavism
+build: The Shell | Megafauna (Glyptodon) | Two huge claws behind a shell. Slow, but it hits like a cat.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Improved Natural Armor
+feat: 5 | Improved Natural Armor | Weapon Focus (claw)
+feat: 8 | Weapon Focus (claw) | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Improved Natural Armor
+feat: 16 | Improved Natural Armor | Combat Reflexes
+feat: 18 | Combat Reflexes | Great Fortitude
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+cast: 1-2 | Before a fight | Magic Fang
+cast: 3-4 | Before a fight | Bull's Strength; Magic Fang
+cast: 5-6 | Before a fight | Bull's Strength
+cast: 5-20 | In the morning | Greater Magic Fang
+cast: 7-8 | Before a fight | Strong Jaw; Atavism
+cast: 9-20 | Before a fight | Animal Growth; Strong Jaw; Atavism
+build: Tusks in the Door | Elephant/Mastodon | The all-rounder: solid AC, good damage, and you can ride it from 7th.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Dodge
+feat: 5 | Dodge | Weapon Focus (gore)
+feat: 8 | Weapon Focus (gore) | Combat Reflexes
+feat: 10 | Combat Reflexes | Iron Will
+feat: 13 | Iron Will | Improved Natural Armor
+feat: 16 | Improved Natural Armor | Great Fortitude
+feat: 18 | Great Fortitude | Skill Focus (Perception)
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+cast: 1-2 | Before a fight | Magic Fang
+cast: 3-4 | Before a fight | Bull's Strength; Magic Fang
+cast: 5-6 | Before a fight | Bull's Strength
+cast: 5-20 | In the morning | Greater Magic Fang
+cast: 7-8 | Before a fight | Strong Jaw; Atavism
+cast: 9-20 | Before a fight | Animal Growth; Strong Jaw; Atavism

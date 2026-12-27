@@ -13,6 +13,8 @@
      "id": "midnight-gun-wild-kind",
      "requires": "gambit",
      "n": "Midnight Gun: Wild Kind Version (Claws of the Three)",
+     "group": "weapon",
+     "summary": "Shadow claws on both hands (1d4 each, primary natural attacks) with a 30-ft. lunge; animal and angelic fighting styles at higher levels.",
      "label": "HOMEBREW",
      "source": "Critical Fail Labs table homebrew (entered verbatim, 13 Dec 2026)",
      "text": "midnight gun:\nWild Kind Version\n\n\nClaws of the Three:\n\nThis version instead of a normal blade form turns into two claws over each of the user’s hands, these a treated as primary natural weapons that deal 1d4 + primary caster mod OR DEX. \nThis version doesn’t have a ranged version however as a standard action the user may Lunge in a 30ft straight line ignoring gravity targeting a creature dealing 2d4 + 1.5x Primary caster mod OR DEX. If you end this movement above ground you immediately fall but you may attempt to grab onto a nearby surface to stop yourself from falling.\n\nYour hands are considered free for the purpose of casting spells or using your hands for other tasks.\n\n4th \nFeral acrobatics:\n\nWhile wielding your claws your land movement increases by 10ft, your jump height bonuses from your soul kind are doubled. \nIf you make a standard attack while above your enemy either from jumping over them as an acrobatic check or falling on top of them, you may strike with both claws gaining +2 to your attack rolls.\n\n8th \nAnimal Styles:\n\nYou can now refine your animalistic fighting style by switching between two distinct forms as a swift action on your turn\n\nCanine Style:\n\nYour claws extent to your feet shrouding your limbs in dark wispy shadows that may fool someone into believing them to be fur.\n\nOnce per round against a given creature, when you preform an acrobatics check to tumble through a space adjacent to them or when 5 foot stepping, you may as a free action attempt to trip that creature without provoking, successfully tripping a creature allows you to rake them with the claws on your feet dealing 1d4 force +primary caster mod or dex as part of the trip maneuver. \nBringing a creature below 0 hit points allows you to preform your claw’s lunge action as a swift action.\n\nRaven style:\n\nYour arms becomes wings gaining two secondary attacks dealing 1d4 + half primary caster mod OR DEX, you lose the use of your hands, you cannot lunge.\n\nYou gain a flight speed equal to your land speed with manoeuvrability of good and gain a ranged option by launching homing shadow feathers with a range of 30ft dealing 1d4 force +primary caster mod, this attack automatically hits similar to magic missile.\n\nWhen you take the move or dash action launch two feathers at one or two different creatures of your choice, you cannot add sneak attack damage to your feathers.\n\n12th \nDepraved Angel\n\nYou master the abstract fighting style that shouldn’t exist becoming an avatar to a forbidden power.\n\nAngelic Starvation Style:\n\nTake a monstrous humanoid form wielding a single blade or gun instead of claws using the stats of the base midnight gun, gain +200 movement speed and haste as an after image mimics and repeat your every action during your turn taking the same result on any dice rolls hit or miss including damage rolls.\n\nAngelic chimera Style:\n\nGain the powers of both canine and raven style at the same time, except your wings do not replace your arms instead appearing on your back and still usable as a secondary attack, you can still lunge.",
@@ -233,6 +235,8 @@
      "id": "light-cult-hammer",
      "requires": "gambit",
      "n": "Light Cult Hammer: Terra Sanguinis caster tool",
+     "group": "weapon",
+     "summary": "Caster tool: a large Earth Breaker (3d6, x3) that gains charge with every hit, for a light aura, healing and light powers that grow with your level.",
      "label": "HOMEBREW",
      "source": "Critical Fail Labs table homebrew (entered verbatim, 21 Dec 2026)",
      "text": "A caster tool who shares motifs with the light cult and Terra Sanguinis an unatural combination due to most light cult’s disdain for gold cults. \n\nIt is a massive war hammer with Gothic, sharpened curves with a gun hammer on its back. it’s colours a blackish combination of reds, the end of the hammer instead of gun barrel head typical of engine kind hammers is a spot light bulb which radiates light magic visibly, this is clearly no ordenary hammer.\n\n\nNormal attack: functions as a large Earth Breaker, anyone from terra sanguinis can wield as if proficient.\n\n3D6 (large) Critical x3 Type Bludgeoning. +1 damage per 4 caster levels and is considered magical for damage reduction\nWeapon group caster tool\n\nCreatures struck by the hammer radiates sunlight for 1 round, all friendly creatures gain +1 to attack and damage against that creature while it radiates light, this does not stack. This is naturally more effective against the undead or similar creatures.\n\nLight aura hammer: you can with a free action activate or deactivate an aura of sunlight that extends to adjacent squares in combat. “5ft outside of combat” every time you strike a creature the hammer gains a charge, increasing the aura by 5ft for every charge. Critical hits and downing creatures raises charge by 2. (max charge = caster level)\n\nAt charge 3 creatures take 1d6 unresistible divine damage when adjacent to you once per round (no save) you may expend charge to heal yourself 1d8 hit points per charge spent as a swift action. You may spend as much charge as you desire but be warned charge is lost on rest or if brought below zero hit points.\n\n\n4th level.\nLightwave choice\n\nchoose between Light or Drenghal version of of the light wave power. Both are standard actions to use\nLightwave: Send a wave of light in a straight 30ft line dealing 1d6 points of unresistible divine damage, normal creatures must make a reflex save (DC 10 +half caster level +primary caster mod) or also be blinded, \n\n\nundead instead take 2d6 points of divine damage per caster level and are unable to use undead abilities disabled by sunlight.\n\nDrenghal radiance: Raise your hammer and rally your allies with your blood red radiance within 30ft radius at a move action, \n\nAt charge 2 all allies including yourself gains a +1 untyped bonus to attack and damage rolls for 1 minute \n\nAt charge 4 every ally can make a single attack on your turn as well as the above bonus except at +2\n\nevery 2 charge above 4 just raises the bonus by +1. this does not stack with itself, only taking the highest bonus of charge spent.\n\n8th level.\nLight cannon choice:\n\nchoice between the light or Drenghal version of light cannon. You also gain the lightwave option you didn’t pick at 4th as well\n\nLight cannon: expend all charges and launch a massive ball of light at a location within 60ft that explodes in a 20ft radius, dealing 1d8 per charge spent divine damage to all hostiles and healing all friendlies. The area continues to emit sunlight within this radius dealing its damage and healing again on your turn, using half the dice of the initial blast (rounded down). This continues until the amount of dice is 1d8. NO SAVE as the searing light can only be dodged by blocking the source of light.\n\n(example 6 charges for 6d8, second turn will be 3d8, third will be 1d8 after dealing 1d8 the effect ends)\n\n\nDrenghal Rocket cannon:\n\nExpend all charge as a swift action, transforming the head of the hammer into a rocket of blood red light, add 1d6 divine damage per charge spent to your caster tool’s attack damage and transform it into a new attack, after you hit a creature lose half (rounded down) of its effective charge for dice and effect\n\n(6 charges = 6d6 and will launch a creature 30ft forward on rocket charge, after hitting a target it now deals 3d6 and will launch a creature 15ft)\nRocket charge/sweep: propel your hammer to inhuman speeds, you can make a single target attack that launches a creature 5ft per charge in a straight line away from you forward (not up), OR hit every creature in a circle around you (rolling for each creature) within your threaten range, reducing damage for each hit as normal, if you run out of charge mid sweep you may continue to hit creatures but you do not gain extra damage. This can friendly fire.\n\n12th level\nDawn Breaker:\n\nChoose between two ultimate abilities as you master the strange mixture of terra’s fighting style and the light’s brutal power. You also gain 2 charges instead of one on hits\n\n\nWrath of the sun:\n\nundead with 3 hit dice or less struck by this hammer are instantly disintegrated into ash. Your light aura now deals damage at charge 2 and gains an extra 1d6 damage per 2 charges. You may add your caster mod to the damage and healing of your light wave hammer powers (except light aura).\nDawn Breaker:\n\nEmbody Drenghal’s hammer in mimicry to the legendary dawn breaker.\n\nYour caster tool becomes a brilliant energy weapon that can harm any creature while at charge 3, if used with rocket cannon you retain the brilliant energy weapon effect until the rocket hammer runs out of charge. \n\nyou may also spend two charges as a reaction if you or ally within your aura is subjected to charm, domination, fear, stun, paralysis, nauseated or any effect that would force you to be restrained or act out of character to instantly cleanse the effect.\n\nWhen charge is spent gain temp hit points equal to 2x charge spent for 1 round, this stacks with other temp hit points owned including itself.",
@@ -555,6 +559,8 @@
      "id": "shotgun-hammer",
      "requires": "gambit",
      "n": "Shotgun Hammer",
+     "group": "weapon",
+     "summary": "Earth Breaker with a shotgun in it: a hit while loaded adds 1d8 damage. Move action to reload.",
      "label": "HOMEBREW",
      "source": "Critical Fail Labs table homebrew (entered verbatim, 21 Dec 2026)",
      "text": "This one as well, it is a earth shaker hammer for both of them as the base weapon \nIf you make a successful melee attack with the hammer while loaded, you add the shotgun’s damage to the attack roll “1D8” you can only add your damage modifier bonus from ability scores and enchantment bonuses for either the gun or hammer but not both.\n\nVital strike only effects the hammers damage dice not the shotgun part when used this way. \nIt is otherwise functional to a warhammer\n\nMove Action to reload the shotgun weapon.",
@@ -960,6 +966,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Head Engine Kind's personal welder",
+     "group": "tool",
      "label": "HOMEBREW",
      "summary": "Caster tool: welding, or a 15-ft. ranged touch attack for 1d4 + primary caster mod fire (+1 per 4 caster levels); from 4th level the first hit lowers DR or energy resistance; from 8th welds twice as fast.",
      "source": "Gambit house rules R0059 (#new-items), verbatim",
@@ -994,6 +1001,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Pepper pills",
+     "group": "heal",
      "label": "HOMEBREW",
      "summary": "Drug: suppresses fear effects for 1 minute (failed fear saves take effect when it fades); 1d2 Wisdom damage.",
      "source": "Gambit house rules R0061 (#new-items), verbatim",
@@ -1012,6 +1020,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Toxic Grenade",
+     "group": "bomb",
      "label": "HOMEBREW",
      "summary": "Gas grenade: creatures in the cloud cough and can't speak or breathe; DC 14 (or tool DC) or still unable to speak 1 round after leaving. Gas masks protect.",
      "source": "Gambit house rules R0061 (#new-items), verbatim",
@@ -1029,6 +1038,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Foaming bomb",
+     "group": "bomb",
      "label": "HOMEBREW",
      "summary": "Bomb that spreads 2-ft.-deep foam (difficult terrain) for 3 rounds (5, 10, 15 ft. squares); the foam hardens after 1 hour.",
      "source": "Gambit house rules R0061 (#new-items), verbatim",
@@ -1046,6 +1056,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Venom Kind Gas mask",
+     "group": "worn",
      "label": "HOMEBREW",
      "summary": "Advanced gas mask (not the eyes); drink potions through it. Powered (10 charges): immune to inhaled toxins and diseases; unpowered: +3 resistance on saves against them.",
      "source": "Gambit house rules R0062 (#new-items), verbatim",
@@ -1064,6 +1075,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Derringer",
+     "group": "weapon",
      "label": "HOMEBREW",
      "summary": "Hidden one-shot firearm, 1d4 (1d3 Small) piercing and bludgeoning, 15 ft.; belt property: fire as a swift action from the swift belt slot once per combat.",
      "source": "Gambit house rules R0064 (#new-items), verbatim",
@@ -1093,6 +1105,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Heroin",
+     "group": "heal",
      "label": "HOMEBREW",
      "summary": "Drug: fear and pain effects suppressed for 10 minutes; moderate drowsiness, 1d2 Wisdom and 1d2 Intelligence damage.",
      "source": "Gambit house rules R0067 (#new-items), verbatim",
@@ -1111,6 +1124,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Chemist Belt",
+     "group": "worn",
      "label": "HOMEBREW",
      "summary": "Specialty belt: two slots for alchemical items (not potions or class bomb abilities).",
      "source": "Gambit house rules R0068 (#new-items), verbatim",
@@ -1129,6 +1143,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Specialty belt",
+     "group": "worn",
      "label": "HOMEBREW",
      "summary": "A belt that gives two slots for one item type instead of the usual benefit (2,500 gp unless the item says otherwise).",
      "source": "Gambit house rules R0069 (#new-items), verbatim",
@@ -1147,6 +1162,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Machine lubricant",
+     "group": "tool",
      "label": "HOMEBREW",
      "summary": "A 5-ft. grease puddle: Reflex (tool DC) or fall prone on first entering; half speed avoids it, as grease.",
      "source": "Gambit house rules R0070 (#new-items), verbatim",
@@ -1165,6 +1181,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Blast land mine",
+     "group": "bomb",
      "label": "HOMEBREW",
      "summary": "A fuse grenade that explodes when stepped on: tool DC, 2d6 bludgeoning + 1d6 fire.",
      "source": "Gambit house rules R0071 (#new-items), verbatim",
@@ -1183,6 +1200,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Medical kit",
+     "group": "heal",
      "label": "HOMEBREW",
      "summary": "Heals 1d8 + Wisdom modifier hit points, 10 charges.",
      "source": "Gambit house rules R0072 (#new-items), verbatim",
@@ -1201,6 +1219,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Oplate station gun",
+     "group": "weapon",
      "label": "HOMEBREW",
      "summary": "Mounted machine gun: 2d8 piercing and bludgeoning, 120 ft., x4, 250 rounds, 140 lbs.; automatic, overwhelming fire, partial cover while mounted.",
      "source": "Gambit house rules R0073 (#new-items), verbatim",
@@ -1231,6 +1250,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Opium",
+     "group": "heal",
      "label": "HOMEBREW",
      "summary": "Drug: 1d8 temporary hit points (doesn't stack), heavily impaired thinking, 1d4 Wisdom damage.",
      "source": "Gambit house rules R0074 (#new-items), verbatim",
@@ -1248,6 +1268,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Nevermoor star",
+     "group": "heal",
      "label": "HOMEBREW",
      "summary": "Crush it to heal the party to full and regain all spell slots and hero points. Very rare.",
      "source": "Gambit house rules R0075 (#new-items), verbatim",
@@ -1265,6 +1286,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Harpoon gun",
+     "group": "weapon",
      "label": "HOMEBREW",
      "summary": "Ranged 60 ft., 1d10 piercing, x3, plus a 1d4 light melee spike; the harpoon embeds and reels the target 10 ft. closer once per turn (free action).",
      "source": "Gambit house rules R0076 (#new-items), verbatim",
@@ -1303,6 +1325,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Pocket air canister gun",
+     "group": "pocket",
      "label": "HOMEBREW",
      "summary": "Pocket tool: Reflex (tool DC) or the target is blown back 5 ft. per 5 it failed by (at least 5 ft.) and knocked prone.",
      "source": "Gambit house rules R0077 (#new-items), verbatim",
@@ -1320,6 +1343,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Death head trap jars",
+     "group": "bomb",
      "label": "HOMEBREW",
      "summary": "Four fragile contact bombs: Reflex (tool DC) 2d6 piercing + 1d6 fire; poisoned needles, Fortitude or 1d4 Str and 1d2 Con damage.",
      "source": "Gambit house rules R0078 (#new-items), verbatim",
@@ -1337,6 +1361,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Implosion bomb",
+     "group": "bomb",
      "label": "HOMEBREW",
      "summary": "Crafted (100 metal scrap, 100 Nevermoor scrap): 30 ft. range, 20-ft. radius, 3d6 force, pushes 30 ft. away, Reflex (tool DC) or prone; or a land mine (10 ft., launches 20 ft. up).",
      "source": "Gambit house rules R0079 (#new-items), verbatim",
@@ -1354,6 +1379,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Perpetual motion crank",
+     "group": "tool",
      "label": "HOMEBREW",
      "summary": "Crafted (250 Nevermoor scrap, 1,000 electronic scrap): a 5-charge battery that regains 1 charge every 10 minutes.",
      "source": "Gambit house rules R0080 (#new-items), verbatim",
@@ -1371,6 +1397,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Gravity gun",
+     "group": "weapon",
      "label": "HOMEBREW",
      "summary": "Crafted, restricted: lift an object up to 135 lbs. within 30 ft. (swift), launch it 60 ft. (standard, 1d6 per 10 lbs.); launch creatures 60 ft. (damage only if they hit a wall).",
      "source": "Gambit house rules R0081 (#new-items), verbatim",
@@ -1388,6 +1415,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Nav Grenade pouch",
+     "group": "bomb",
      "label": "HOMEBREW",
      "summary": "Crafted, restricted: 3 self-charging anti-gravity grenades (3/hour), 30 ft. range, 10-ft. sphere for 1 round: free straight-line movement, airborne creatures Reflex (tool DC) or stuck.",
      "source": "Gambit house rules R0082 (#new-items), verbatim",
@@ -1405,6 +1433,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Splatter gun",
+     "group": "weapon",
      "label": "HOMEBREW",
      "summary": "A shotgun that can only use the scatter option.",
      "source": "Gambit house rules R0083 (#new-items), verbatim",
@@ -1422,6 +1451,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Pocket darts",
+     "group": "pocket",
      "label": "HOMEBREW",
      "summary": "Belt tool, 5 darts, 20 ft., 1 + Dex modifier damage; each can hold a dose of poison (1 minute to load, standard action with poison training).",
      "source": "Gambit house rules R0084 (#new-items), verbatim",
@@ -1450,6 +1480,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Combat pouch",
+     "group": "worn",
      "label": "HOMEBREW",
      "summary": "Two pocket slots, for pocket tools only.",
      "source": "Gambit house rules R0085 (#new-items), verbatim",
@@ -1468,6 +1499,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Plague bomber kit",
+     "group": "bomb",
      "label": "HOMEBREW",
      "summary": "Three bombs, 1d6 bludgeoning + 1d6 fire, each can hold a dose of poison.",
      "source": "Gambit house rules R0086 (#new-items), verbatim",
@@ -1486,6 +1518,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Bomber gloves",
+     "group": "worn",
      "label": "HOMEBREW",
      "summary": "Hands slot: grenades get +20 ft. range and +1d6 fire damage; fuse grenades explode at once.",
      "source": "Gambit house rules R0087 (#new-items), verbatim",
@@ -1504,6 +1537,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Kobold Stitching",
+     "group": "worn",
      "label": "HOMEBREW",
      "summary": "Body slot: use one pocket slot item as a free action once per round, even on another creature's turn.",
      "source": "Gambit house rules R0088 (#new-items), verbatim",
@@ -1522,6 +1556,7 @@
      "type": "item",
      "requires": "gambit",
      "n": "Prototype machine gun",
+     "group": "weapon",
      "label": "HOMEBREW",
      "summary": "1d8 bludgeoning and piercing, 30 ft., x2, 30 rounds, misfire 4; automatic: one attack roll (at -2) against each creature in a line.",
      "source": "Gambit house rules R0089 (#new-items), verbatim",
@@ -1565,6 +1600,7 @@
      "id": "gambit-aromatic-pocket-infuser",
      "type": "gear",
      "n": "Aromatic Pocket Infuser",
+     "group": "pocket",
      "summary": "Belt tool that holds a potion without using it up: 3/day, as a swift action, inhale its vapor for the potion's effect for 1 round (instantaneous effects such as cure wounds: half, rounded down). Ready 8 hours after the potion goes in; taking the potion out ruins it.",
      "text": "Aromatic Pocket Infuser 6000gp\n\nThis Specialized device stores a potion inside it's bottom compartment and after 8 hours transmutes the effect of the potion into a inhalable vapor.\n\nThree times per day while in your pocket slot, as a swift action you inhale a dose of this vapor gaining the effects of the slotted potion for a single round. If the effect is instantaneous such as a cure wounds potion effect, the effect is halved (rounded down).\n\nThe potion inside is not spent and the vapors are replenished after every 8 hours, however removing the potion from the device does renders the potion inert as well as the vapors.\n\nSaves the smart aristocrat a lot of money friend. trust me, in time this thing will pay for itself",
      "price": 6000,
@@ -1581,6 +1617,198 @@
        "label": "ASK YOUR GM",
        "title": "three doses a day, or three every 8 hours?",
        "body": "The text says \"three times per day\" and also that the vapors are replenished after every 8 hours. The builder counts three doses a day in total."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "schema": "pf1-homebrew/1",
+   "id": "gambit-caster-tools",
+   "pack": "Gambit: caster tools",
+   "requires": "gambit",
+   "source": "Gambit house rules, #caster-tools (R0053, R0054), text verbatim",
+   "version": "2026-12-27",
+   "entries": [
+    {
+     "id": "puppet-hands",
+     "type": "item",
+     "requires": "gambit",
+     "n": "Puppet hands: caster tool",
+     "label": "HOMEBREW",
+     "source": "Critical Fail Labs table homebrew (entered verbatim, 27 Dec 2026)",
+     "group": "caster",
+     "summary": "Two arms on your shoulders or back that work like mage hand and deliver your touch spells; later they puppeteer corpses and tether allies.",
+     "text": "two large arms that attach themselves to the users shoulders or back, this tool requires more active management from their caster as it’s deceptively simple function gives way to more complex play style.\n\nThe puppet arms have a reach of 15 ft to start, It can interact with objects the same way mage hand can with the same limitations with two exceptions, first the arms are physical as such you could not reach past a wall they could not fit through. Second this effect does not require concentration.\n\nYou can also cast touch spells/spell like abilities through the puppet hands, though enemies may strike or grapple the exposed arms, hitting an arm disables it for the rest of combat.\n\n4th level: corpse puppetry\nThe reach of your arms grows to 30ft and you gain the ability to as a standard action, thrust one of your arms into a corpse or husk skin, puppeteering it into becoming an animated zombie using the typical stat block for said creature except it does not gain the typical sunlight weakness. You may command up to two puppets and attacks to your arms do not instantly disable them when puppeteering, instead gaining 15HP and can only be attacked directly and is not included in AOE effects.\n\nThe creatures make a simple slam attack against the closest enemy and go on the minion turn “end of the round” controlled by the DM. As a swift action you may move all controlled puppets anywhere within 30ft of yourself, this is the only way to move the puppets as they cannot move on their own.\n\nYou cannot move further then 30ft from your puppets.\n\n8th Level: Stronger arms\n\nYour arms now have strength score equal to your casting stat (CHR WIS INT) and can now cling to objects or buildings, allowing its user to climb or carry things. You can also command a zombie to attack as a standard action, zombies now use a base attack bonus equal to your caster level and gain a strength score equal to your arm’s instead of the base creature.\n\nYou cannot make an attack with your arms.\n\n12th Level: The Show Master\n\nGain a portion of the mutated lord of flies power, becoming quite the Vile Showmen.\n\nGain 2 more arms, and can now tether to allies, giving them a strength score equal to your caster stat as per the stronger arms ability, and gain temporary hit points equal to half your caster level. Tethering to an ally is a move action instead of a standard and can only tether two allies at once.\n\nAdditionally you gain the “All together now” ability which as a swift action you can only take at the very start of your turn to command every single creature tethered by an arm to make a single standard action.",
+     "price": null,
+     "slot": null,
+     "level_basis": "character level",
+     "mod_choice": "casting stat (CHR WIS INT)",
+     "features": [
+      {
+       "lvl": 1,
+       "n": "Puppet arms",
+       "summary": "{lvl >= 12 ? 4 : 2} arms with a reach of {lvl >= 4 ? 30 : 15} ft. They work like mage hand without concentration and deliver your touch spells. An arm that is hit is disabled for the rest of the combat.",
+       "text": "two large arms that attach themselves to the users shoulders or back, this tool requires more active management from their caster as it’s deceptively simple function gives way to more complex play style.\n\nThe puppet arms have a reach of 15 ft to start, It can interact with objects the same way mage hand can with the same limitations with two exceptions, first the arms are physical as such you could not reach past a wall they could not fit through. Second this effect does not require concentration.\n\nYou can also cast touch spells/spell like abilities through the puppet hands, though enemies may strike or grapple the exposed arms, hitting an arm disables it for the rest of combat."
+      },
+      {
+       "lvl": 4,
+       "n": "Corpse puppetry",
+       "summary": "Standard action: an arm turns a corpse or husk skin into a zombie, up to 2 puppets. The arm has 15 hp meanwhile. Swift action: move all puppets anywhere within 30 ft. of you.",
+       "text": "4th level: corpse puppetry\nThe reach of your arms grows to 30ft and you gain the ability to as a standard action, thrust one of your arms into a corpse or husk skin, puppeteering it into becoming an animated zombie using the typical stat block for said creature except it does not gain the typical sunlight weakness. You may command up to two puppets and attacks to your arms do not instantly disable them when puppeteering, instead gaining 15HP and can only be attacked directly and is not included in AOE effects.\n\nThe creatures make a simple slam attack against the closest enemy and go on the minion turn “end of the round” controlled by the DM. As a swift action you may move all controlled puppets anywhere within 30ft of yourself, this is the only way to move the puppets as they cannot move on their own.\n\nYou cannot move further then 30ft from your puppets."
+      },
+      {
+       "lvl": 8,
+       "n": "Stronger arms",
+       "summary": "The arms (not you) have Strength {score}: they climb and carry, but make no attacks. Standard action: command a zombie to attack. Zombies have base attack bonus +{cl} and Strength {score}.",
+       "text": "8th Level: Stronger arms\n\nYour arms now have strength score equal to your casting stat (CHR WIS INT) and can now cling to objects or buildings, allowing its user to climb or carry things. You can also command a zombie to attack as a standard action, zombies now use a base attack bonus equal to your caster level and gain a strength score equal to your arm’s instead of the base creature.\n\nYou cannot make an attack with your arms."
+      },
+      {
+       "lvl": 12,
+       "n": "The Show Master",
+       "summary": "2 more arms (4 in all). Move action: tether an ally, 2 at most, who gets Strength {score} and {floor(cl / 2)} temporary hit points.",
+       "text": "12th Level: The Show Master\n\nGain a portion of the mutated lord of flies power, becoming quite the Vile Showmen.\n\nGain 2 more arms, and can now tether to allies, giving them a strength score equal to your caster stat as per the stronger arms ability, and gain temporary hit points equal to half your caster level. Tethering to an ally is a move action instead of a standard and can only tether two allies at once."
+      },
+      {
+       "lvl": 12,
+       "n": "All together now",
+       "summary": "Swift action, only at the very start of your turn: every creature tethered by an arm makes one standard action.",
+       "text": "Additionally you gain the “All together now” ability which as a swift action you can only take at the very start of your turn to command every single creature tethered by an arm to make a single standard action."
+      }
+     ],
+     "rulings": [
+      {
+       "id": "level",
+       "label": "ASK YOUR GM",
+       "title": "What \"4th / 8th / 12th level\" counts",
+       "body": "The builder unlocks the powers at character level 4, 8 and 12. Confirm whether it is character level, caster level or the tool's own level."
+      },
+      {
+       "id": "hand",
+       "label": "ASK YOUR GM",
+       "title": "Do the Puppet hands need a free hand?",
+       "body": "The text of Rendering Diagnosis says that all caster tools must be held in your hand, but the Puppet hands attach to the shoulders or back. The house rules leave this open (R0121), so the builder shows no hand as taken."
+      },
+      {
+       "id": "puppets",
+       "label": "ASK YOUR GM",
+       "title": "How many puppets with 4 arms",
+       "body": "The text allows two puppets from 4th level and two tethered allies from 12th, when you have 4 arms. The builder shows 2 puppets and 2 allies."
+      },
+      {
+       "id": "str",
+       "label": "ASK YOUR GM",
+       "title": "A tethered ally who is stronger",
+       "body": "A tether gives an ally a Strength score equal to your casting score. Ask whether an ally whose own Strength is higher keeps it."
+      },
+      {
+       "id": "price",
+       "label": "ASK YOUR GM",
+       "title": "Price and slot",
+       "body": "No price or slot is given, so the tool doesn't count against wealth or take up a magic item slot."
+      }
+     ],
+     "applied": "The Strength belongs to the arms, the zombies and tethered allies. Your own Strength doesn't change."
+    },
+    {
+     "id": "rendering-diagnosis",
+     "type": "item",
+     "requires": "gambit",
+     "n": "Rendering Diagnosis: caster tool",
+     "label": "HOMEBREW",
+     "source": "Critical Fail Labs table homebrew (entered verbatim, 27 Dec 2026)",
+     "group": "caster",
+     "summary": "A staff that doubles bleed; later you cast through bleeding creatures, spread their bleed and add to it or heal from it.",
+     "text": "This large twisted staff is a visual mix of wood and metal seemingly blending within itself as one material, it pulsates unnervingly in your hand.\nA much more passive caster tool that depends on the actions of others to get the most out of, specifically in this case inflicting bleed, like all caster tools it requires you to hold it in your hand\n\nas a reaction (swift if used on your turn) double the amount of bleed dice a creature takes when a bleed effect is applied, if the bleed is a flat amount instead of dice double this amount instead. You can only double bleed for a single creature during a turn is multiple creatures suffer bleed you can only pick one creature to effect with this ability.\n\n4th level: Bloody Stream\nBleeding targets can be used as a conduit to deliver spells using the victim’s blood as “hands” for the purpose of extending your reach for touch spells, you may deliver a melee or ranged touch spell within 20ft of a bleeding target emanating from the selected bleeding creature.\n\nOther spells have their ranged reduced to 20ft when cast this way and every time you cast through a creature like this they immediately take the minimum bleed damage from their affliction\n2d4 = 2 damage,  4d4 = 4 ect. This does not end their bleed.\n\n8th level: explosive ripples\nThe blood you taint becomes far more potent capable of inflicting and spreading harm on its own, when a target suffering from double bleed takes bleed damage on their turn, Creatures of your choice within 10ft of the target suffer half the main targets bleed, this damage functions identically to bleed meaning they take this damage at the start of their every turn until cured.\nYou may also add any spell that inflicts bleed to your list whenever you’d gain a new spell.\n\n12th level\nYou’ve reached the zenith of this tool’s power and can pick one of two options to dictate how you’ll bleed your enemies dry!\n\nA: Rivers of blood\n\na spell cast through Bloody Stream now inflicts bleed damage equal to 1 per damage dice of the effect “10d6 = 10, 4d4 = 4” to the target inflicted, bleed spells cast through the conduit instead add this to the total bleed inflicted “3d4 bleed becomes 3d4 +3 as an example”\n\nB: Harvesting Parasite\n\nany time a target takes bleed damage you’ve doubled, heal yourself equal to the amount taken by the victim, you may as a free action only on your turn may designate another creature to be healed this way during combat.",
+     "price": null,
+     "slot": "held in the hand",
+     "level_basis": "character level",
+     "choices": [
+      {
+       "id": "zenith",
+       "lvl": 12,
+       "n": "12th level choice",
+       "opts": [
+        [
+         "rivers",
+         "Rivers of blood"
+        ],
+        [
+         "parasite",
+         "Harvesting Parasite"
+        ]
+       ]
+      }
+     ],
+     "features": [
+      {
+       "lvl": 1,
+       "n": "Double bleed",
+       "summary": "Reaction (swift action on your turn): when a bleed effect is applied, double its dice, or its amount if it is flat. One creature per turn.",
+       "text": "This large twisted staff is a visual mix of wood and metal seemingly blending within itself as one material, it pulsates unnervingly in your hand.\nA much more passive caster tool that depends on the actions of others to get the most out of, specifically in this case inflicting bleed, like all caster tools it requires you to hold it in your hand\n\nas a reaction (swift if used on your turn) double the amount of bleed dice a creature takes when a bleed effect is applied, if the bleed is a flat amount instead of dice double this amount instead. You can only double bleed for a single creature during a turn is multiple creatures suffer bleed you can only pick one creature to effect with this ability."
+      },
+      {
+       "lvl": 4,
+       "n": "Bloody Stream",
+       "summary": "Cast through a bleeding creature: touch spells reach 20 ft. from it, and other spells have a range of 20 ft. Each cast deals it the minimum damage of its bleed.",
+       "text": "4th level: Bloody Stream\nBleeding targets can be used as a conduit to deliver spells using the victim’s blood as “hands” for the purpose of extending your reach for touch spells, you may deliver a melee or ranged touch spell within 20ft of a bleeding target emanating from the selected bleeding creature.\n\nOther spells have their ranged reduced to 20ft when cast this way and every time you cast through a creature like this they immediately take the minimum bleed damage from their affliction\n2d4 = 2 damage,  4d4 = 4 ect. This does not end their bleed."
+      },
+      {
+       "lvl": 8,
+       "n": "Explosive ripples",
+       "summary": "When a creature takes bleed you doubled, creatures of your choice within 10 ft. of it take half that bleed each turn until cured. Spells that inflict bleed count as on your spell list.",
+       "text": "8th level: explosive ripples\nThe blood you taint becomes far more potent capable of inflicting and spreading harm on its own, when a target suffering from double bleed takes bleed damage on their turn, Creatures of your choice within 10ft of the target suffer half the main targets bleed, this damage functions identically to bleed meaning they take this damage at the start of their every turn until cured.\nYou may also add any spell that inflicts bleed to your list whenever you’d gain a new spell.",
+       "spells": {
+        "1": "Litany of the Red Crusader",
+        "3": "Black Sword of War"
+       }
+      },
+      {
+       "lvl": 12,
+       "n": "12th level choice",
+       "text": "12th level\nYou’ve reached the zenith of this tool’s power and can pick one of two options to dictate how you’ll bleed your enemies dry!"
+      },
+      {
+       "lvl": 12,
+       "n": "Rivers of blood",
+       "choice": "zenith",
+       "opt": "rivers",
+       "summary": "A spell cast through Bloody Stream also inflicts 1 bleed per damage die (10d6 = 10). A bleed spell adds that to its bleed instead (3d4 becomes 3d4+3).",
+       "text": "A: Rivers of blood\n\na spell cast through Bloody Stream now inflicts bleed damage equal to 1 per damage dice of the effect “10d6 = 10, 4d4 = 4” to the target inflicted, bleed spells cast through the conduit instead add this to the total bleed inflicted “3d4 bleed becomes 3d4 +3 as an example”"
+      },
+      {
+       "lvl": 12,
+       "n": "Harvesting Parasite",
+       "choice": "zenith",
+       "opt": "parasite",
+       "summary": "When a creature takes bleed damage you doubled, you heal the same amount. Free action on your turn: name another creature to be healed instead.",
+       "text": "B: Harvesting Parasite\n\nany time a target takes bleed damage you’ve doubled, heal yourself equal to the amount taken by the victim, you may as a free action only on your turn may designate another creature to be healed this way during combat."
+      }
+     ],
+     "rulings": [
+      {
+       "id": "level",
+       "label": "ASK YOUR GM",
+       "title": "What \"4th / 8th / 12th level\" counts",
+       "body": "The builder unlocks the powers at character level 4, 8 and 12. Confirm whether it is character level, caster level or the tool's own level."
+      },
+      {
+       "id": "spells",
+       "label": "ASK YOUR GM",
+       "title": "Which spells inflict bleed",
+       "body": "From 8th level the builder puts the two spells of its rules data that always deal bleed damage on your list, at the lowest level any class has them: Litany of the Red Crusader (1st) and Black Sword of War (3rd). Ask your GM about others."
+      },
+      {
+       "id": "spread",
+       "label": "ASK YOUR GM",
+       "title": "Is spread bleed doubled bleed?",
+       "body": "Explosive ripples hands half the bleed to other creatures. Ask whether that counts as bleed you doubled, so that it spreads again or heals you through Harvesting Parasite."
+      },
+      {
+       "id": "price",
+       "label": "ASK YOUR GM",
+       "title": "Price and slot",
+       "body": "No price or slot is given, so the tool doesn't count against wealth or take up a magic item slot."
       }
      ]
     }

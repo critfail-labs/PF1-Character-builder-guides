@@ -63,12 +63,13 @@ function eidolonFormFits(rec) {
 }
 /** An archetype may fix the subtype, and one subtype (Fey) comes only from an archetype: sub in PET_ARCH (75-pet-calc.js). */
 function eidolonAlignFits(rec) {
-  const line = /^Alignment: ([^.\n]+)/m.exec(rec.text || ''), a = C.alignment; if (!line || !a || /^(any|varies)$/i.test(line[1])) return true;
+  const line = /^Alignment: ([^.\n]+)/m.exec(rec.text || ''), a = C.alignment; if (hasArch('Soulbound Summoner') || hasArch('Construct Caller')) return true; // it has the summoner's alignment, or any
+  if (!line || !a || /^(any|varies)$/i.test(line[1])) return true;
   return ['LG', 'NG', 'CG', 'LN', 'N', 'CN', 'LE', 'NE', 'CE'].some(x => alignSteps(a, x) <= 1 && alignFits(line[1], x) !== false); // "within one alignment step of the summoner"
 }
 function eidolonSubtypeFits(rec) {
-  const fixed = petArchs('Summoner (Unchained)').map(a => a.sub).find(Boolean);
-  if (!eidolonAlignFits(rec)) return false;
+  const fixed = petArchs('Summoner (Unchained)').map(a => a.sub).find(Boolean), few = petArchs('Summoner (Unchained)').map(a => a.subs).find(Boolean);
+  if (!eidolonAlignFits(rec) || (few && !few.includes(rec.n))) return false;
   return fixed ? rec.n === fixed : !Object.values(PET_ARCH).some(a => a.ownSub && a.sub === rec.n);
 }
 /** An anointing takes the place of a major hex, for a witch with the transformation patron (Arcane Anthology). */

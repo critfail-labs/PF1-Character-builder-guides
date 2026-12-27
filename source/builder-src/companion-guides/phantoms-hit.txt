@@ -1,0 +1,125 @@
+= phantom|Phantoms that hit
+kind: phantom
+for: Spiritualist
+role: Damage
+cls: Phantom of a Spiritualist: Anger, Hatred, Zeal, Greed
+pitch: Four phantoms whose job is to end the fight. Anger hits hardest up to 17th level, Hatred takes one enemy apart and gets hurt much less, Zeal and Greed live from big critical hits. You bring the third slam.
+how: **Few blows, so each must count.** A phantom has two slams, three with Haste. Every point of damage counts three times, and that is why these builds collect bonuses to damage, not more tricks.
+how: **Anger grows Strength, the others Dexterity.** Anger's fists count as one size bigger from the start. The other three hit with [[Dexterity|]], have 6 to 12 points more AC, and take their damage from their own powers.
+how: **Power Attack is most of the damage** for the three with [[Dexterity|]]: less to hit, more damage, on all slams. The one Strength raise at 5th is there because the feat asks for 13. Without it they can't take it.
+how: **Swift actions are your traffic light.** A phantom has one a round. Anger wants it for its aura, for *ferocious mien* and for Hurtful. Hatred wants it to name its target. Start with the one that lasts longest.
+setup: Best for most groups | The Howler. Its aura helps everybody in 20 feet who fights in melee, also the enemy
+setup: Best against one big monster | The Shadow Knife: from 12th it has sneak attack against its hated target, and needs nobody to flank
+setup: Best with other fighters | The Relentless. Its aura gives everybody +2 to hit and on saves, and that is worth more than its own fists
+setup: Belt | [[Strength|]] for Anger, [[Dexterity|]] for the others: +2 by 8th, +4 by 12th, +6 by 16th
+@1-6 | Two good blows
+take: 1 | Weapon Focus for Anger and Hatred, Weapon Finesse for Zeal and Greed
+take: 5 | [[Strength|]] raise for all four
+take: 6 | Intimidating Prowess for Anger, Power Attack for the others
+why: Anger is far ahead here: 12 damage a round at 5th, the others 8, 5 and 5. Hatred names its target with a move action until 7th, so do that before the fight.
+play: **Before the fight:** Shield by touch. **Round 1:** it walks up and slams. **Hatred:** name the target from afar, then go. It has -2 against everybody else until 7th.
+@7-8 | The third slam
+take: 7 | Auras. Your spells: Haste, Greater Magic Fang
+take: 8 | A belt of +2, and Greater Magic Fang on each fist (two castings)
+why: From 12 to 30 and 41 damage a round for Anger. Anger's aura is +2 to hit and -2 AC for *everyone* in it, monsters too. For your side that is as good as +4 to hit.
+play: **Round 1:** Haste, aura on, all slams. **Zeal:** stay within 20 feet of it, the +2 on saves is for you as well. **Greed:** cast [[Heroism]] on yourself and it gets it too, once a day.
+@9-11 | Fear for free
+take: 9 | Cornugon Smash for Anger, Improved Natural Attack for the others
+take: 11 | Hurtful for Anger, Improved Critical for Hatred
+why: [[Cornugon Smash]]: each hit with Power Attack may frighten the enemy, for no action. [[Hurtful]] then gives another slam at once, as a swift action. Zeal and Greed multiply critical hits by three from 11th, without any feat.
+play: **Anger:** aura in round 1. From round 2 the swift action belongs to Hurtful. If Hurtful's blow misses, the enemy is no longer shaken. **Hatred:** a new target costs a swift action, so finish one before you name the next.
+@12-16 | Bigger, and in the back
+take: 12 | *Ferocious mien* for Anger, sneak attack 3d6 for Hatred
+take: 14 | Improved Critical for Anger
+why: Anger grows to Large and rages, once a day for a round per level. Hatred adds 3d6 to each blow against its target. At 12th they stand at 84 and 79, the others at 48 and 42.
+play: **The fight that matters:** Anger starts with *mien* in round 1 and the aura in round 2. **Small fights:** only the aura. **Mind the door:** a Large phantom fills 10 by 10 feet.
+@17-20 | Finish it
+take: 17 | *Furious wail* for Anger, *shared hatred* for Hatred
+take: 18 | Sneak attack 5d6 for Hatred, frightful presence for Anger
+why: *Furious wail* works like [[Wail of the Banshee]], once a day. *Shared hatred* gives your friends +2 to hit and +4 damage against the target, and nothing in the game does that for free. From 18th Hatred hits harder than Anger: 136 against 125 at 20th.
+play: **Hatred:** name the boss first thing, so that the whole group hits better. **Anger:** wail when three or more weak enemies stand near and no friend does.
+math: The Howler at 12th, step by step. | Armor class 26, and 24 inside its aura. // It hits with +23, Power Attack counted: only a natural 1 misses. // One slam: 3d8 + 18 = 13.5 + 18 = 31.5. Three of them: 94. // Take off the misses and the monsters with damage reduction, add critical hits: **84** a round. The usual monster has 156 hit points, so it falls in the second round.
+math: The Shadow Knife at 12th. | +22 against armor class 26: it misses on a 1 to 3. // One slam: 2d8 + 14 = 23, and 3d6 sneak attack on top = 33.5. // Three slams at 85% come to 85. Critical hits add some, monsters that can't be sneak attacked take some away: **79**. // It also has 38 AC with your spells, the Howler 26.
+math: Improved Natural Attack, for whom? | The feat makes the dice count as one size bigger: for Hatred at 9th 1d10 becomes 2d8, 3.5 more on each slam. // Anger's fists count as one size bigger already, from *powerful strike*. Two effects of that kind don't add up, only the biggest works. **So never take it for Anger.** The builder warns you if you do. // Really growing, as with *ferocious mien*, is a different thing and does add up.
+math: Critical feats, or not? | [[Improved Critical]] doubles the chance from 1 in 20 to 2 in 20. That is 5% more damage for x2 fists. // Zeal and Greed have 19-20 from their feeling, so for them the feat does nothing. Don't take it there. // Their x3 from 11th adds another 10%. // [[Critical Focus]] is for them alone: +4 to confirm.
+math: Why is the aura worth more than the fists? | Zeal, 12th level. The phantom does 48 a round. // A fighter and a rogue who hit half the time now hit 60% of the time: a fifth more damage from each. // With two such friends at 50 a round, that is another 20, and +2 on every save on top. So bring Zeal to a big group and Anger to a small one.
+math: Who wins alone? | One phantom with your spells against one monster of its level, how often it is the last one standing. // **8th:** Howler 71%, Shadow Knife 75%, Relentless 62%, Collector 57%. // **20th:** 27%, 76%, 55%, 41%. // The Shadow Knife gets hit much less, and late in the game that decides.
+weak: **The Howler gets hit.** 26 AC at 12th with your spells and everything on. Use Displacement, and your own hit points through the tether.
+weak: **Your 3rd-level spells run out** first: Haste, Greater Magic Fang twice, Heroism. At 7th you have two. Then: Haste for the hard fight, Greater Magic Fang (+1 on both fists) in the morning.
+weak: **Creatures immune to fear** stop Cornugon Smash and Hurtful. Then the Howler is only strong.
+weak: **Hatred without its target** loses a third of its damage at 5th and about half at 12th.
+eitr: [[Power Attack]] and [[Weapon Finesse]] are free. **What depends on it:** Hatred, Zeal and Greed get one or two feats back, and with them [[Toughness]], [[Outflank]] or [[Critical Focus]] earlier. They also have Power Attack from 1st instead of 6th: at 5th Zeal does 8 a round instead of 5. The Strength raise at 5th isn't needed for the feat any more, so you may put it into [[Dexterity|]]. Anger already has Power Attack, so it gains nothing.
+ask: **Hurtful and Haste** in the same round: we count the extra blow in rolled fights, not in the damage column.
+ask: **Sneak attack** needs an enemy with weak spots. Oozes and elementals have none.
+items: Belt (+2) | by 8th, +4 by 12th, +6 by 16th. The phantom wears it, so you go without one
+items: Wand of Mage Armor | from 2nd, if the morning slot hurts
+items: Wand of Cure Light Wounds | from 2nd. A phantom doesn't heal by resting
+items: Pearl of Power (3rd) | 9,000 gp from 9th: one more Haste a day
+items: Cloak of Resistance | you share the slot, so it goes to the one with the worse saves
+simNote: The phantom of each level with this build's feats, against the published numbers of every monster of that level (one lower to one higher). **Damage** is the average of a full attack, worked out from every attack roll, with its own powers switched on. **Your spells** are those the card tells you to cast, already on it. **Wins alone** is how often the phantom, by itself, beats one such monster within ten rounds (700 rolled fights). Belt in the test: +2 at 8th, +4 at 12th, +6 at 16th. Monsters' spells and special attacks, flying and walking around aren't in the numbers.
+cast: 1-2 | In the morning | Mage Armor
+cast: 1-2 | Before or in the fight | nothing more; keep Cure Light Wounds for it
+cast: 3-6 | In the morning | Mage Armor
+cast: 3-6 | Before or in the fight | Shield (touch)
+cast: 7-8 | In the morning | Mage Armor; Greater Magic Fang (at 7th +1 on both slams, at 8th once for each)
+cast: 7-8 | Before or in the fight | Shield (touch); Haste
+cast: 9-15 | In the morning | Mage Armor; Greater Magic Fang, once for each slam
+cast: 9-15 | Before or in the fight | Heroism; Shield (touch); Haste
+cast: 16-20 | In the morning | Mage Armor; Greater Magic Fang, once for each slam
+cast: 16-20 | Before or in the fight | Greater Heroism; Shield (touch); Haste
+build: The Howler | Anger | The hardest hitter. From 9th every blow also scares, from 11th that gives it a blow more.
+feat: 1 | Weapon Focus (slam)
+feat: 3 | Toughness
+feat: 6 | Intimidating Prowess
+feat: 9 | Cornugon Smash
+feat: 11 | Hurtful
+feat: 14 | Improved Critical (slam)
+feat: 17 | Combat Reflexes
+feat: 19 | Iron Will
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Str
+pick: 1 | skill | Perception
+pick: 1 | skill | Stealth
+build: The Shadow Knife | Hatred | Picks one enemy and takes it apart. Sneak attack against it from 12th, without flanking.
+feat: 1 | Weapon Focus (slam)
+feat: 3 | Improved Initiative
+feat: 6 | Power Attack | Toughness
+feat: 9 | Improved Natural Attack (slam)
+feat: 11 | Improved Critical (slam)
+feat: 14 | Toughness | Iron Will
+feat: 17 | Critical Focus
+feat: 19 | Iron Will | Lightning Reflexes
+raise: 5 | Str
+raise: 10 | Dex
+raise: 15 | Dex
+pick: 1 | skill | Stealth
+pick: 1 | skill | Sense Motive
+build: The Relentless | Zeal | Makes the whole party hit better, and lands heavy critical hits itself.
+feat: 1 | Weapon Finesse | Weapon Focus (slam)
+feat: 3 | Weapon Focus (slam) | Toughness
+feat: 6 | Power Attack | Outflank
+feat: 9 | Improved Natural Attack (slam)
+feat: 11 | Outflank | Critical Focus
+feat: 14 | Critical Focus | Improved Initiative
+feat: 17 | Toughness | Staggering Critical
+feat: 19 | Staggering Critical | Iron Will
+raise: 5 | Str
+raise: 10 | Dex
+raise: 15 | Dex
+pick: 1 | skill | Perception
+pick: 1 | skill | Stealth
+build: The Collector | Greed | Heavy critical hits, and your friends' small helpful spells land on it for free.
+feat: 1 | Weapon Finesse | Weapon Focus (slam)
+feat: 3 | Weapon Focus (slam) | Toughness
+feat: 6 | Power Attack | Outflank
+feat: 9 | Improved Natural Attack (slam)
+feat: 11 | Outflank | Critical Focus
+feat: 14 | Toughness | Improved Initiative
+feat: 17 | Critical Focus | Staggering Critical
+feat: 19 | Staggering Critical | Iron Will
+raise: 5 | Str
+raise: 10 | Dex
+raise: 15 | Cha
+pick: 1 | skill | Perception
+pick: 1 | skill | Stealth

@@ -1,0 +1,104 @@
+= homunculus|The Homunculus Companion
+kind: homunculus
+for: Alchemist
+cls: Homunculus of a Promethean Alchemist
+pitch: You gave up your bombs and your mutagen for this creature. So give it everything you can brew: with three extracts it does more than twice its damage, and you need no discovery for it.
+how: **The homunculus replaces your bombs and mutagen.** It is not an extra, it is your main attack. Plan your extracts, your gold and your place in the fight around it.
+how: **Your extracts work on it as if it were you.** The rule is called sympathetic alchemy. No infusion discovery, and it counts as a humanoid or as a construct, whichever helps more. So Enlarge Person works. Shield works too, although it says "you".
+how: **It is a construct.** [[Poison|]], disease, sleep, stunning, fear and charm do nothing, and most effects that ask for a Fortitude save don't either. It never gets tired.
+how: **Its base attack bonus is as good as a fighter's**, one point for each Hit Die. That is better than yours, and one more reason why the extract belongs to it.
+setup: Ability raises | [[Strength|]] for the two fighters, [[Dexterity|]] for the Bodyguard, at 5th, 10th, 15th and 20th
+setup: Two class skills | You may choose two. Disable Device and Sleight of Hand make a fine little burglar
+setup: At 4th level | It grows to Medium: two claws, a poisoned bite, +4 [[Strength|]]. Until then it is a scout, not a fighter
+setup: Repairs | 1 hour, your blood and 100 gp for each Hit Die bring it back when it was destroyed. Dying is allowed, it just isn't cheap
+cast: 1-3 | Before the fight | Shield; Enlarge Person
+cast: 4-6 | Before the fight | Bull's Strength; Enlarge Person; Barkskin
+cast: 7-20 | Before the fight | Heroism; Barkskin; Enlarge Person
+cast: 7-20 | In the fight | Haste
+build: The Brawler | Homunculus | A bite and two claws in the front row, with your extracts on them
+feat: 1 | Weapon Finesse | Toughness
+feat: 3 | Weapon Focus (bite)
+feat: 6 | Power Attack | Weapon Focus (claw)
+feat: 9 | Improved Natural Attack (claw)
+feat: 11 | Improved Critical (claw)
+feat: 14 | Improved Critical (bite)
+feat: 17 | Improved Natural Attack (bite)
+feat: 19 | Iron Will
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Str
+raise: 20 | Str
+tricks: Fly, Perception
+pick: 1 | classSkill | Climb
+pick: 1 | classSkill | Survival
+build: The Sandman | Homunculus | One bite and the target falls asleep: the poison is the weapon
+feat: 1 | Weapon Finesse | Toughness
+feat: 3 | Weapon Focus (bite)
+feat: 6 | Ability Focus (poison)
+feat: 9 | Flyby Attack
+feat: 11 | Power Attack | Weapon Focus (claw)
+feat: 14 | Improved Critical (claw)
+feat: 17 | Improved Natural Attack (claw)
+feat: 19 | Iron Will
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Str
+raise: 20 | Str
+tricks: Fly, Stealth
+pick: 1 | classSkill | Disable Device
+pick: 1 | classSkill | Sleight of Hand
+build: The Bodyguard | Homunculus | It stands next to you and pushes blades aside: +2 AC for you, four times a round by 9th level
+feat: 1 | Combat Reflexes
+feat: 3 | Bodyguard
+feat: 6 | In Harm's Way
+feat: 9 | Toughness
+feat: 11 | Dodge
+feat: 14 | Iron Will
+feat: 17 | Improved Initiative
+feat: 19 | Lightning Reflexes
+raise: 5 | Dex
+raise: 10 | Dex
+raise: 15 | Dex
+raise: 20 | Dex
+tricks: Perception, Sense Motive
+pick: 1 | classSkill | Heal
+pick: 1 | classSkill | Use Magic Device
+@1-3 | A child with teeth
+take: 1 | Weapon Finesse
+take: 3 | Weapon Focus (bite). It has evasion now
+why: Small, 15 hit points, one bite for 1d4. It flies, though, it is hard to see, and you hear and see everything it hears and sees within 1,500 feet. No other companion scouts like that at 1st level.
+play: **Scouting:** send it ahead, listen. **Fighting:** Shield on the homunculus, then it flanks for your friend with the big weapon. **You** throw alchemist's fire: it is what you have.
+@4-8 | It learned to stand up
+take: 4 | Medium, two claws, poison
+take: 6 | Power Attack, or Ability Focus (poison) for the Sandman. It can speak now
+take: 7 | Your 3rd-level extracts: Haste, Heroism
+why: The best levels of this creature. With Enlarge Person and [[Bull's Strength]] it does 17 points a round at 5th instead of 8, and at 7th with [[Haste]] and [[Heroism]] over 40 instead of 18. At 4th and 5th the poison puts nearly one enemy in five to sleep with every bite that hits.
+play: **Before the door:** Heroism (it lasts 70 minutes), then Enlarge Person. **Round 1:** Haste for everybody, the homunculus charges. **When something falls asleep:** it stays down for a minute. Someone should walk over with an axe.
+@9-14 | The laboratory's best work
+take: 9 | Spell resistance of 11 + your level. Improved Natural Attack (claw), Flyby Attack or Toughness
+take: 11 | Improved Critical (claw)
+take: 14 | Improved Critical (bite)
+why: Its damage keeps up, its skin does not. Armor class 18 at 9th is easy to hit, so it stands two rounds against a monster that wants it dead. [[Barkskin]], Displacement and your healing extracts now matter more than the next point of damage.
+play: **Don't send it alone.** Let the fighter go first, then the homunculus on the flank. **Heal it with your own extracts:** they work on it as they do on you.
+@15-20 | Improved evasion
+take: 15 | Improved evasion: dragon breath does half at worst, usually nothing
+take: 17 | Improved Natural Attack
+take: 19 | Iron Will or Lightning Reflexes
+why: 60 to 70 points a round with your extracts, at every level from here. The poison has done its work: hardly any monster fails the save now.
+play: **Round 1:** Haste. **Round 2:** Stoneskin or Displacement on the homunculus if it is in trouble. **Keep the money for one repair** in your bag: 1,500 gp at 20th is nothing.
+math: Which extract first? | Average damage a round of the [[Brawler|]], compared with none. // **5th:** Bull's Strength +63%, Enlarge Person +37%. Together with Barkskin they make 17 points out of 8. // **9th:** Haste +46%, Enlarge Person +26%, Heroism +20%, Bull's Strength +19%. // Bull's Strength falls behind because it wears a belt of +2 by then and only the bigger bonus counts. Haste is one extract for the whole table: the best one you have.
+math: The bite that puts them to sleep, at 6th. | The save DC is 10 + half its Hit Dice + 2. That is 14 with 5 Hit Dice, 16 with [[Ability Focus]]. // The usual monster has +8 on Fortitude and needs an 8 or more: that fails 35% of the time. // But nearly half of all monsters don't care: undead, constructs, plants, oozes, dragons, elementals. // What remains is **19%** for every bite that hits, 13% without the feat. At 12th it is 7%, at 20th 2%.
+math: What is a bodyguard worth? | Aid another gives you +2 armor class against one attack. // The enemy needs 2 more on the die, so 2 of 20 rolls turn from a hit to a miss: 10%. // If a monster hits you half the time, you lose a fifth fewer hit points. // At 9th it has 17 [[Dexterity|]]: four such attacks of opportunity a round, enough for everything the usual monster does to you. It hits armor class 10 with anything but a 1.
+math: Is a changed shape better still? | Your extracts work on it as they do on you, and that should include Monstrous Physique. With the size bonus of the second version (+4 [[Strength|]], Large) and its own attacks we get +48% at 9th, instead of +26% for Enlarge Person. The two don't add up. Whether it keeps its claws and poison depends on the shape, so ask first.
+items: Amulet of Mighty Fists | +1 by 7th, +2 by 11th, +3 by 15th, +4 by 18th
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th, +6 by 15th
+items: Cloak of Resistance | its base saves are poor: +4 at 15th
+items: Bracers of Armor | it isn't trained in armor, but these work for everybody
+weak: **Armor class 14 to 20.** It is hit by everything. Barkskin, Shield and Displacement are your friends.
+weak: **Its Reflex and Will saves** are poor. Constructs ignore charm and fear, but not Slow, a pit or a wall of fire.
+weak: **You without it.** No bombs, no mutagen. Carry alchemist's fire and a crossbow for the hour when it lies in pieces.
+weak: **Dispel Magic** takes your extracts off it.
+eitr: With The Elephant in the Room everybody may use Power Attack, and natural attacks take [[Dexterity|]] without a feat. The builds take Toughness at 1st and Weapon Focus (claw) for Power Attack; the builder does this by itself when the rules are switched on. Combat Reflexes and Bodyguard are still needed.
+ask: Does **Monstrous Physique** work on it, and does it keep its poison then? The rule for the extracts says yes to the first question. The second is up to the GM.
+ask: May it **drink your potions** and infusions in its own turn? It has hands, so we think so.
+simNote: We took each build's numbers from this builder, level by level, and worked out the average damage of a full round against every published monster of about that level. The gear is the one listed under Gear. **With extracts** means Shield and Enlarge Person up to 3rd level, Enlarge Person, Bull's Strength and Barkskin up to 6th, and Heroism, Enlarge Person, Barkskin and Haste from 7th. **Wins alone** is how often it beat one such monster in 3,000 rolled duels with these extracts, the poison included. Monsters only attack and use no spells.

@@ -21,7 +21,7 @@ const path = require('path'), { chromium } = require(process.env.PW || '/opt/nod
     ok('with Gambit: one line for each', await page.locator('#profilePick option').count() === real.length + 1);
     for (const id of real) { await start({ gambit: true }); await page.selectOption('#profilePick', id); ok(id + ' has all of it', await ev(() => C.name === profileOf().name && profileItems(profileOf()).every(x => x.has()) && profileItems(profileOf()).length === profileOf().powers.length + profileIds(profileOf()).length)); if (!await ev(() => C.powers.length)) continue; await shot('start-' + id);
       ok(id + ': every power is under Spell-Like on Roll20, once', await ev(() => { const l = Object.entries(r20OfficialAttrs(R)).filter(([k]) => /^repeating_spell-like_.*_spellname$/.test(k)).map(([, v]) => v); return C.powers.every(p => l.filter(n => n.startsWith(r20Clean(p.n))).length === 1); }));
-      await ev(() => { tab = 'soulkind'; render(); }); await shot('soulkind-' + id); await ev(() => setSheet(true)); await page.locator('#sheet .spow').scrollIntoViewIfNeeded(); await shot('sheet-' + id); await ev(() => setSheet(false)); }
+      await ev(() => { tab = 'soulkind'; render(); }); await shot('soulkind-' + id); await ev(() => setSheet(true)); await page.locator('#sheet .abuses').scrollIntoViewIfNeeded(); await shot('sheet-' + id); await ev(() => setSheet(false)); }
   }
 
   // ----- made-up profiles -----
@@ -66,7 +66,7 @@ const path = require('path'), { chromium } = require(process.env.PW || '/opt/nod
   // ----- every extra power in the Spell-Like lists -----
   const like = await ev(() => { powerSave({ id: 'p1', n: 'Plain', text: 'No limit.' }); powerSave({ id: 'p2', n: 'Daily', uses: 2 }); powerSave({ id: 'p3', n: 'Paid', cost: 1 }); render(); const A = r20OfficialAttrs(R); return Object.keys(A).filter(k => /^repeating_spell-like_.*_spellname$/.test(k)).map(k => `${A[k]}|${A[k.replace('spellname', 'spelldisplay')]}|${A[k.replace('spellname', 'spelldesc')]}`); });
   for (const [n, how] of [['Ember Veil', 'always on'], ['Plain', 'no daily limit'], ['Daily', 'per day'], ['Paid', '1 hero point']]) { const l = like.filter(x => x.startsWith(n)); ok(`${n}: once under Spell-Like on Roll20`, l.length === 1 && l[0].includes(how), JSON.stringify(like)); }
-  ok('and on the sheet', await ev(() => { const h = sheetPage3(R); return ['Ember Veil', 'Plain', 'Daily', 'Paid'].every(n => h.includes(n)); }));
+  ok('and on the sheet', await ev(() => { const h = sheetPage1(R); return ['Ember Veil', 'Plain', 'Daily', 'Paid'].every(n => h.includes(n)); }));
 
   // ----- saves from strangers, phone -----
   ok('a strange profile field is cleaned', await ev(() => { const j = JSON.parse(exportText()); j.profile = { id: '"><img>', got: 1 }; const a = fromSaved(j).profile; j.profile = { id: 'ann', got: { 'p:x': 'y', '<b>': 1, 'h:__proto__': 2 }, more: 1 }; const b = fromSaved(j).profile; delete j.profile; return a === null && JSON.stringify(b) === '{"id":"ann","got":{"p:x":1}}' && fromSaved(j).profile === null; }));

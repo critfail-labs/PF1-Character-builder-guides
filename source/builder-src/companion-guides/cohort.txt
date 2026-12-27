@@ -1,0 +1,53 @@
+= cohort|The Cohort
+kind: cohort
+cls: Cohort by Leadership, Squire and their relatives
+pitch: A second character of your own, two levels behind you. It is the strongest feat in the game, so many GMs forbid it. If yours allows it: this is how you get the most out of it without making every fight twice as long.
+how: **A cohort is a whole character.** Its own class, spells, feats and gear. No other feat gives you a second set of actions with real power behind it.
+how: **Two levels are the best you can do.** Your Leadership score decides how close it comes: character level + [[Charisma|]] modifier + your reputation. The table below tells you what you need.
+how: **Let it make others better.** Two levels less means 2 less to hit and lower save DCs. That hurts a fighter and a hexer. A song, a wall, a healing hand and Haste work at any level.
+how: **Keep its turns short.** The others wait while you play two characters. Every build here can be played in one sentence a round.
+setup: Which feat | [[Leadership]] at 7th. A [[Squire]] comes at 4th already: a fighter, paladin or another warrior class, at least three levels behind you. The Esquire, Daring General and Instructor get theirs from the class. The builder knows the limits of each and hides the builds that aren't allowed
+setup: In the builder | On the [[Companion|]] tab pick a ready build, press "Use this build", check level and gear, press "Make the cohort". You get a finished character with its own file
+setup: Gear | The rules give it the gear of an important NPC of its level: 6,000 gp at 7th, 21,000 at 12th. That is an eighth to a fifth of yours. What you find and don't need goes to the cohort
+cast: 1-20 | To keep it alive | Shield Other from a priest, Protection from Evil, and your healing before anybody else's plans
+build: The Flag and Song | Bard | Makes everybody else better: the most useful helper of all in the test
+build: The Life Oracle | Oracle | Healing in reserve, every round without an action, and nobody has to play the healer
+build: The Sword-and-Board Crusader | Paladin | A wall beside you that saves its friends. A squire may be this too
+build: The Mutagen Brute | Fighter | Simple turns, heavy blows: walk up, swing, done
+build: The Divine Hunter | Paladin | A bow in the back row: hard to reach, so it lives, and one die roll per arrow
+build: The Pit Boss | Wizard | Digs holes in the battlefield. The apprentice of an instructor may be this too
+@1-6 | Before the feat
+take: 4 | Squire, if you want one early and fight with martial weapons
+why: Leadership needs 7th level. If you plan for it, one or two points of [[Charisma|]] are worth more now than later.
+play: Be nice to people. "[[Fairness|]] and generosity" is +1 on the score, a cohort that died because of you is -2.
+@7-10 | The new face
+take: 7 | Leadership. Your cohort starts at 5th level, if the score is 7
+take: 8 | The table asks for 9 now, so [[Charisma|]] 12 or a good name
+why: At 7th everybody gets the full level, whatever the [[Charisma|]]. After that the score has to grow faster than your level does.
+play: **The song first:** "I sing, and I cast Haste." That is the cohort's whole turn, and four people hit better. **The healer** stands behind you and uses the link: no action at all.
+@11-15 | Falling behind, or not
+take: 11 | Needed for the full level: score 13
+take: 15 | Needed: score 19
+why: Without [[Charisma|]] and reputation you lose a level against the best cohort at 8th, two around 13th. A cloak of [[Charisma|]] is not a waste of gold for a leader.
+play: **Don't let it stand in the front row** unless it is the wall. At 12th the usual monster needs two rounds for an archer, sometimes one.
+@16-20 | A hero of its own
+take: 18 | Needed: score 23
+take: 20 | The table ends at 17th level: 18th isn't possible
+why: A 16th-level bard or cleric is a power in the land, with friends, plans and an opinion. Give it a scene now and then.
+play: Leave it at home when you need somebody there. A cohort who runs the castle is worth more than one who holds your cloak.
+math: What score do I need? | At 11th the best cohort is of 9th level. // The table gives 9th level at a score of 13. // Your level is 11, so 2 are missing: [[Charisma|]] 14, or 12 and the reputation of being fair. // A familiar or an animal companion costs 2 points: then it is [[Charisma|]] 18.
+math: What does a fifth hero bring? | In a test of whole parties with builds from this builder (24 kinds of party, 96 fights each, levels 5, 8 and 12), four heroes with every role filled won 83% of their fights, five heroes 91%. // Five heroes of the same level, mind you. A cohort is two levels lower, so expect half of that. // The best role for a party that already hits hard was the helper: one buffer behind three weapon users won 85%.
+math: A bard in numbers. | You are 9th level, the bard is 7th. // Inspire Courage +2, Haste +1 to hit and one more attack for everybody. // A fighter with two attacks at 60% and 40% for 20 points: 20 a round. // With the bard: 75%, 75% and 55% for 22 points: 45 a round. // That is for one friend. With three of them no cohort with a sword of its own comes close.
+math: Why no blaster and no hexer? | Its spells are one level lower than yours, and the casting ability is 2 to 4 points lower with so little gold. // Together the save DC is about 3 lower. A monster that fails against you half the time fails 35% of the time against the cohort. // The Pit Boss works anyway: a pit takes away the floor, saved or not, and the enemy has to walk around it.
+items: First | A Cloak of Resistance and a few potions. A dead cohort is -2 on your score
+items: Second | What makes its one job better: a wand of Cure Light Wounds for the healer, a pearl of power for the bard's Haste
+items: Never | Your second-best sword. It hits 2 worse than you do and dies next to you
+weak: **It costs time at the table.** Ask the others first. Honestly.
+weak: **Area damage.** It has perhaps 60% of your hit points and lower saves.
+weak: **Your name.** [[Cruelty|]] is -2, failure -1, a dead cohort -2, and it stays that way.
+weak: **The GM may play it.** It is loyal, not a puppet.
+eitr: Leadership is the same with The Elephant in the Room. The ready builds here were tested with those rules on. If your table plays without them, leave the switch off: the builder then picks the feats that are needed first, such as Power Attack and Weapon Finesse. The cohort always follows the setting of its leader.
+ask: Is **Leadership allowed** at all? Many tables say no. A Squire is often a yes.
+ask: Who **plays** the cohort in a fight, and who in a talk?
+ask: Does it get a **share of the treasure** or only what you give it?
+simNote: The table comes from the rules, not from a simulator: the Leadership table and the gear for important NPCs in the Core Rulebook. The party numbers are from an earlier test with the builds of this builder on a virtual tabletop. How each ready build does at its own level is in its guide: click its name in Quick build.

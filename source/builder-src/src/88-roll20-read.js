@@ -77,8 +77,9 @@ const R20_TAKE = {
   },
   gear(n, v) {
     if (!n) return false; const it = findItem(n), qty = Math.max(1, r20Num(v('quantity')) || 1), cost = parseFloat(S(v('cost')).replace(/[^\d.]/g, '')), fx = gearEffectGuess(n, '') || r20NoteEffects(v('notes'));
-    C.gear.push({ item: n, market: Number.isFinite(cost) ? cost * qty : it && it.gp != null ? priceOf(it) * qty : 0, how: 'bought', effects: fx,
-      note: [qty > 1 ? `${qty} of them` : '', S(v('notes')).replace(/^Source: [^;]*;?\s*/, '').replace(fx, '').replace(/^[;\s]+/, ''), S(v('special'))].filter(Boolean).join('; ') }); return true;
+    const inside = HOLDS_LINE.exec(S(v('notes'))); // 56-homebrew-gear.js
+    C.gear.push({ item: n, ...(inside ? { holds: inside[1].trim() } : {}), market: Number.isFinite(cost) ? cost * qty : it && it.gp != null ? priceOf(it) * qty : 0, how: 'bought', effects: fx,
+      note: [qty > 1 ? `${qty} of them` : '', S(v('notes')).replace(HOLDS_LINE, '').replace(/^Source: [^;]*;?\s*/, '').replace(fx, '').replace(/^[;\s]+/, ''), S(v('special'))].filter(Boolean).join('; ') }); return true;
   },
   acitems(n, v) {
     if (!n) return false; const have = C.gear.find(g => lc(g.item) === lc(n)); if (have && r20Num(v('equipped')) === 0) have.off = true; if (have && have.effects) return true;

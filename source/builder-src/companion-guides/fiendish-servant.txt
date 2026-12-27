@@ -1,0 +1,92 @@
+= fiend|The Fiendish Servant
+kind: fiend
+for: Antipaladin
+cls: Fiendish servant of an antipaladin
+pitch: A real monster on a full-round action. From 11th level on it beats most monsters of your level without your help, and nobody notices because everyone looks at the list for 5th level.
+how: **You call one creature** from the list of [[Summon Monster III|]], and the list gets one step better at every odd level, up to Summon Monster IX at 17th. It stays until it dies or you send it away.
+how: **At 11th it becomes advanced:** +4 to all abilities, +2 natural armor. That is the big jump: from 13 points a round to 32, and from 60 hit points to 133.
+how: **You may choose a new one** when you call again. So look at the list at every odd level. Nothing you did before is lost.
+how: **Don't let it die.** If it does, you wait 30 days or until your next level, and you have -1 on attacks and damage for that time.
+setup: Which list | Animals on the list are fiendish versions, and every antipaladin may have them. [[Demons|]] are for chaotic evil, devils for the Tyrant. An Insinuator may call outsiders of any kind that will come, elementals too. A Blighted Myrmidon uses the list of nature's allies
+setup: The builder | On the Class tab choose the boon "Fiendish servant", then the creature. It adds the advanced version by itself from 11th, and the spell resistance from 15th
+setup: The other choice | A weapon that burns brighter is the alternative at 5th. It is better up to 10th. From 11th we would take the servant
+cast: 1-6 | Before the fight | nothing yet: heal it instead
+cast: 7-12 | Before the fight | Bull's Strength
+cast: 13-20 | Before the fight | Bull's Strength
+cast: 13-20 | In the fight | Greater Invisibility
+build: The Beast Pack | Servant | Fiendish animals: the hardest hitters up to 16th, and any antipaladin may call them
+pick: 5 | creature | Dire Ape (Gigantopithecus)
+pick: 7 | creature | Grizzly Bear
+pick: 9 | creature | Dire Lion (Spotted Lion)
+pick: 11 | creature | Dire Tiger (Smilodon)
+pick: 13 | creature | Roc
+pick: 15 | creature | Mastodon
+build: The Demon Ladder | Servant | True demons, with wits, wings and spells of their own. For chaotic evil
+pick: 5 | creature | Dretch
+pick: 9 | creature | Babau
+pick: 11 | creature | Succubus
+pick: 13 | creature | Bebilith
+pick: 15 | creature | Hezrou
+pick: 17 | creature | Glabrezu
+build: The Devil's Contract | Servant | Devils in order of rank, for the tyrant's lawful evil
+pick: 5 | creature | Lemure
+pick: 7 | creature | Hell Hound
+pick: 9 | creature | Kyton
+pick: 11 | creature | Erinyes
+pick: 13 | creature | Bone Devil (Osyluth)
+pick: 15 | creature | Barbed Devil (Hamatula)
+pick: 17 | creature | Ice Devil (Gelugon)
+build: The Walking Stone | Servant | Earth elementals: the insinuator's best fighter until the great demons and angels answer
+pick: 5 | creature | Small Earth Elemental
+pick: 7 | creature | Medium Earth Elemental
+pick: 9 | creature | Large Earth Elemental
+pick: 11 | creature | Huge Earth Elemental
+pick: 13 | creature | Greater Earth Elemental
+pick: 15 | creature | Elder Earth Elemental
+build: The Giant's Debt | Servant | Giants of the blighted myrmidon, the strongest servants of all
+pick: 5 | creature | Dire Ape (Gigantopithecus)
+pick: 7 | creature | Tiger
+pick: 9 | creature | Ettin
+pick: 11 | creature | Dire Tiger (Smilodon)
+pick: 13 | creature | Fire Giant
+pick: 15 | creature | Purple Worm
+pick: 17 | creature | Storm Giant
+@1-4 | Before the pact
+take: 4 | Your first spells
+why: The boon comes at 5th level.
+play: Smite, touch, and be polite to nobody.
+@5-8 | A beast on a leash
+take: 5 | [[Dire ape|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Dire%20Ape%20(Gigantopithecus)]]
+take: 7 | [[Grizzly bear|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Grizzly%20Bear]], or a [[tiger|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Tiger]] for the Blighted Myrmidon
+why: The creatures of these lists are for a summoner's few rounds, not for a companion. The bear does 9 points a round at 7th, 14 with [[Bull's Strength]]. [[Demons|]] are worse still here: a dretch does 2.
+play: **Flank.** That is +2 for you, on every attack, and it eats one enemy's turn. **Pull it back** below ten hit points: losing it hurts more than it helps.
+@9-12 | It grows teeth
+take: 9 | [[Dire lion|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Dire%20Lion%20(Spotted%20Lion)]], or a [[babau|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Babau]] or [[kyton|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Kyton]] if you want one that thinks
+take: 11 | [[Dire tiger|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Dire%20Tiger%20(Smilodon)]], advanced: 133 hit points
+why: At 11th everything changes. The tiger does 32 points a round with three attacks and stands longer than you do. In the duels it beats 86 of 100 monsters of its level.
+play: **Round 1:** the tiger charges, you smite. **Round 2:** both attack from two sides. It grabs what it hits, and what is held is easy for you.
+@13-16 | The strongest years
+take: 13 | [[Roc|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Roc]], [[bebilith|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Bebilith]] or greater earth elemental; a [[fire giant|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Fire%20Giant]] for the Blighted Myrmidon
+take: 15 | Spell resistance of your level + 11. [[Mastodon|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Mastodon]], [[hezrou|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Hezrou]] or elder earth elemental
+why: With Bull's Strength and [[Invisibility, Greater]] on it, almost every monster of your level loses against it alone. The invisibility does two things: +2 to hit, and half of all blows go into the air.
+play: **Before the door:** Bull's Strength. **Round 1:** Greater Invisibility on the servant, and it attacks. **The roc** also carries you, if there is a sky.
+@17-20 | The end of the list
+take: 17 | [[Glabrezu|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Glabrezu]], [[ice devil|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Ice%20Devil%20(Gelugon)]], elder earth elemental or [[storm giant|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Storm%20Giant]]
+why: Summon Monster IX is the last step, so from 18th on the monsters catch up. A glabrezu still does 45 points a round with your spells at 18th. The storm giant does 90, and that is why the Blighted Myrmidon has the best servant.
+play: **Use its own magic.** A glabrezu has mirror image, confusion and a teleport of its own. An ice devil slows what it hits and flies. Read the stat block before you call it, not in the fight.
+math: Why the tiger at 11th is so good. | Armor class 25. // It attacks with +20: 21 + 20 - 25 = 16 of 20, that is 80%. // Two claws do 2d4 + 10 = 15 each, the bite 2d6 + 10 = 17. Together 47. // 80% of that is 37.6. Over all monsters of the level, with their damage reduction, it is **32**. // A level earlier the lion hits half the time for 32.5 and does 13.
+math: Which spell first? | Damage a round compared with no spell. // **9th:** Bull's Strength +44%. // **13th:** Haste from a friend +43%, Bull's Strength +29%, Greater Invisibility +14%. // **17th:** Bull's Strength +39%, Haste +38%, Greater Invisibility +19%. // But look at the duels too: at 16th the mastodon wins 24 of 100 without spells and 71 with both. The invisibility is a shield that also helps to hit.
+math: Animal or demon? | All without your spells. At 9th the lion does 15 points a round and the babau 10. The babau has damage reduction 10 that most monsters can't get through, and stands four times as long. In the duels it wins 47 of 100, the lion 22. // At 11th the tiger wins 86, the succubus 23: she is a talker, not a fighter. // At 13th the bebilith and the roc are equal. // From 17th the glabrezu does twice what the best animal does. // So: **babau at 9th, tiger at 11th, bebilith at 13th, glabrezu at 17th**, if you are chaotic evil.
+math: What a death costs. | -1 to hit and damage until your next level or for 30 days. // At 11th you hit perhaps 70% of the time for 20: -1 and -1 costs about a tenth of your damage. // And you are without 32 points a round from the servant. That is the real price.
+items: Amulet of Mighty Fists | +1 makes no difference early: most servants have magic attacks. From +3 on it goes through silver and cold iron
+items: Barding | for the animals. Mithral, so it costs no feat. Ask first
+items: Wand of Infernal Healing | 10 hit points a charge, slowly, for good and bad servants alike
+weak: **Protection from Evil** keeps it from touching you: it is a summoned creature of evil. The cheapest answer to your best weapon.
+weak: **Banishment and Dismissal** send it home. It isn't dead, so you may call again, if you have a use left.
+weak: **5th to 8th level.** It dies in two rounds. Keep it at the edge.
+weak: **Towns,** temples, and every conversation.
+eitr: The Elephant in the Room changes the servant's numbers very little: its feats come from the printed stat block. Everyone may use Power Attack there, so animals without the feat get it as well. For the tiger at 11th (base attack bonus +10) that is up to -3 to hit for +6 damage, good against low armor class. The test did without it.
+ask: May you **call another one** every day? The text says the servant stays until it dies or is dismissed. We read it as: send it home, call something else.
+ask: Does a **fiendish animal** on the chaotic list have to be chaotic? The builder lets every antipaladin have them, because the list marks them as following your alignment.
+ask: What will a **glabrezu** want for its help? The rules say nothing. A good GM has an idea.
+simNote: We took each servant's numbers from its Bestiary stat block, with the changes at 11th and 15th made by this builder, and worked out the average damage of a full round against every published monster of about your level. Every number in the table is with your spells: [[Bull's Strength]] from 7th and [[Invisibility, Greater]] from 13th. **Wins alone** is how often it beat one such monster in 3,000 rolled duels with these spells. Damage reduction counts for both sides. Nobody uses spells or special attacks, so demons and devils are better than their numbers.

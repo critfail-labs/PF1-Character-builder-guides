@@ -1,0 +1,125 @@
+= corpse|The Corpse Companion
+kind: corpse
+for: Cleric, Wizard, Alchemist
+cls: Corpse companion of an Undead Lord or Undead Master, or the zombie of an alchemist
+pitch: Other people raise a companion from a puppy. Yours was a tiger until last week. The good thing is that you can change it: every new monster you beat is a better body.
+how: **A template on a dead body.** Skeleton or zombie, its Hit Dice at most your cleric or wizard level. You need eight hours for the ritual, and you can only have one. Everything the body had in magic, poison and tricks is gone. What stays is its size, its [[Strength|]] and its teeth.
+how: **It is best early.** At 5th level a polar bear skeleton does 17 points a round without any spell, about twice as much as a druid's big cat. At 7th the cat learns to pounce and passes it.
+how: **Change it often.** The numbers grow with the body's Hit Dice, not with your level. The list "Good bodies at this level" in the builder sorts everything the Bestiaries have.
+how: **Skeleton or zombie?** A skeleton has a full attack and few hit points. A zombie has more hit points and is staggered: it moves or attacks, one blow a round. For damage take the skeleton, by a wide margin.
+setup: Where to get it | From your enemies. Tell the GM which body you are looking for: a hunt for a dire bear is an evening's adventure
+setup: Desecrate | Do the ritual inside a [[Desecrate]] spell: 1 hit point more for each Hit Die, forever. With an altar of your faith it is 2
+setup: An alchemist | The discovery Alchemical Zombie (8th level) allows twice your level in Hit Dice, but zombies only. Read The Slow Hammer and The Dead Wings at twice your level
+setup: Alignment | Animating the dead is an evil act, and people in town notice. Talk about it with the others before the first session, not after
+cast: 1-2 | Before the fight | Shield of Faith
+cast: 3-6 | Before the fight | Desecrate (a cleric); Bull's Strength; Shield of Faith
+cast: 7-20 | Before the fight | Desecrate (a cleric); Bull's Strength
+cast: 7-20 | In the fight | Blessing of Fervor (a cleric) or Haste (a wizard, an alchemist)
+build: The Bone Zoo | Corpse | Ordinary beasts and giants: strong skeletons you can find on every hunt
+pick: 1 | body | Orc
+pick: 2 | body | Lizardfolk
+pick: 3 | body | Leopard
+pick: 4 | body | Dire Ape (Gigantopithecus)
+pick: 5 | body | Polar Bear
+pick: 6 | body | Tiger
+pick: 8 | body | Dire Lion (Spotted Lion)
+pick: 10 | body | Dire Polar Bear
+pick: 12 | body | Dire Crocodile
+pick: 14 | body | Mastodon
+pick: 16 | body | Cloud Giant
+pick: 18 | body | Great Cyclops
+pick: 20 | body | Storm Giant
+build: The Trophy Wall | Corpse | The worst thing you ever killed, now on your side
+pick: 1 | body | Nagaji
+pick: 2 | body | Skum
+pick: 3 | body | Sasquatch
+pick: 5 | body | Polar Bear
+pick: 6 | body | Half-Fiend (Minotaur)
+pick: 8 | body | Gray Render
+pick: 10 | body | Hezrou
+pick: 12 | body | Glabrezu
+pick: 14 | body | Rukh
+pick: 16 | body | Horned Devil (Cornugon)
+pick: 18 | body | Immolation Devil (Puragaus)
+pick: 20 | body | Pit Fiend
+build: The One That Gets Up Again | Corpse | A bloody skeleton: weaker, but it heals itself every round and comes back an hour after it falls
+pick: 1 | variant | bloody
+pick: 1 | body | Orc
+pick: 4 | body | Lizardfolk
+pick: 6 | body | Sasquatch
+pick: 8 | body | Dire Ape (Gigantopithecus)
+pick: 10 | body | Polar Bear
+pick: 12 | body | Tiger
+pick: 14 | body | Rock Troll
+pick: 16 | body | Dire Lion (Spotted Lion)
+pick: 18 | body | Vrock
+pick: 20 | body | Dire Polar Bear
+build: The Slow Hammer | Corpse | A zombie: more hit points, one heavy blow a round. The only one an alchemist can make
+pick: 1 | variant | zombie
+pick: 1 | body | Porcupine
+pick: 2 | body | Orc
+pick: 4 | body | Sasquatch
+pick: 6 | body | Ogre
+pick: 7 | body | Bison
+pick: 8 | body | Minotaur
+pick: 10 | body | Woolly Rhinoceros
+pick: 11 | body | Arsinoitherium
+pick: 14 | body | Roper
+pick: 15 | body | Elasmotherium
+pick: 20 | body | Cloud Giant
+build: The Dead Wings | Corpse | A flying zombie to ride: bones forget how to fly, rotting wings don't
+pick: 1 | variant | zombie
+pick: 1 | body | Hawk
+pick: 2 | body | Vulture
+pick: 3 | body | Giant Raven
+pick: 5 | body | Hippogriff
+pick: 6 | body | Giant Eagle
+pick: 7 | body | Giant Vulture
+pick: 8 | body | Manticore
+pick: 13 | body | Young Red Dragon
+pick: 15 | body | Adult White Dragon
+pick: 16 | body | Adult Black Dragon
+pick: 19 | body | Adult Green Dragon
+pick: 20 | body | Adult Blue Dragon
+@1-4 | Fresh from the graveyard
+take: 1 | An [[orc|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Orc]]: Strength 17, two claws
+take: 2 | A [[lizardfolk|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Lizardfolk]]
+take: 3 | A [[leopard|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Leopard]]: fast, bite and two claws, armor class 17
+take: 4 | A [[dire ape|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Dire%20Ape%20(Gigantopithecus)]], reach of 10 feet
+why: Two claws for 1d4 + 3 at 1st level are as good as a fighter's sword. It has 5 hit points, but edged weapons, claws and arrows do 5 points less to it.
+play: **Send it in first.** That is what it is for, and it isn't afraid. **At 3rd:** Desecrate where you want to fight, [[Bull's Strength]] on the skeleton. **Heal it** with negative energy: an inflict spell or your channel.
+@5-9 | The golden years
+take: 5 | A [[polar bear|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Polar%20Bear]]
+take: 6 | A [[tiger|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Tiger]]
+take: 8 | A [[dire lion|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Dire%20Lion%20(Spotted%20Lion)]]
+why: The bear hits with +9 three times for about 11. With Desecrate and Bull's Strength it does 28 a round and beats two out of three monsters of its level alone. From 7th [[Blessing of Fervor]] adds one more attack, for the skeleton and for your friends.
+play: **Before the door:** Bull's Strength. **Round 1:** Desecrate or Blessing of Fervor, the skeleton charges. **Round 2:** channel negative energy if it needs healing and no friend stands close, or hold a door.
+@10-15 | Bigger bones
+take: 10 | A [[dire polar bear|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Dire%20Polar%20Bear]]
+take: 12 | A [[dire crocodile|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Dire%20Crocodile]]: 3d6 + 13 with the bite, reach of 15 feet
+take: 14 | A [[mastodon|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Mastodon]]
+why: Its base attack bonus is three quarters of its Hit Dice, and it gets no better feats or items by itself. So it falls back, and spells double its damage from here on. At 11th [[Harm]] heals 110 points: more than any skeleton has.
+play: Use it as a **wall with teeth**. Reach and size block a corridor. If it breaks, it breaks: tomorrow there is another one.
+@16-20 | The last trophies
+take: 16 | A [[cloud giant|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Cloud%20Giant]] with its morningstar
+take: 18 | A [[great cyclops|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Great%20Cyclops]]
+take: 20 | A [[storm giant|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Storm%20Giant]], or whatever you have killed that was worse
+why: Alone it no longer wins against anything of your level. With your spells it still does 50 points a round and more, and it takes the first full attack that would have hit you.
+play: **It stands one round.** Choose which one. Let it fight beside the others, never in front of them, and keep Harm ready when it is worth saving.
+math: The polar bear at 5th, step by step. | Armor class 18, no spells. // It attacks with +9: 21 + 9 - 18 = 12 of 20, that is 60%. // The bite does 1d8 + 7 = 11.5, each claw 1d6 + 7 = 10.5. Together 32.5. // 60% of that is 19.5. Over all monsters of the level it is **17**. // **With Desecrate and Bull's Strength:** +12 to hit, 75%, and 3 points more with each attack: 41.5. 75% of that is 31, and **28** over all monsters.
+math: Which spell first? | Damage a round compared with the same skeleton without a spell. // **5th:** Bull's Strength +41%, Desecrate +20%. // **9th:** Bull's Strength +45%, Blessing of Fervor +36% (one more attack), Desecrate +21%. // **13th:** Blessing of Fervor +37%, Bull's Strength +30%, Desecrate +16%. // Desecrate counts for every undead you lead and lasts two hours a level.
+math: Spells that do nothing here. | Undead are immune to everything that works on the mind, the friendly spells too. So **Bless, Prayer, Heroism and a bard's courage** don't help it. // **Barkskin, Magic Fang and cure spells** ask for a living creature. Cure spells even hurt it. // Shield of Faith, Bull's Strength, Haste and Blessing of Fervor work.
+math: The skeleton that heals itself. | A bloody skeleton may have only half your level in Hit Dice. // At 1st that costs nothing: the same orc with 7 hit points and 1 back every round wins 58% of its duels instead of 44%. // At 6th it is 13 points a round with spells against 27 for the tiger, and at 10th 21 against 39. // So: at 1st and 2nd level always, later only when you can't get new bodies.
+math: One blow or three? | At 10th the dire polar bear skeleton does 39 with your spells. The woolly rhinoceros zombie does 15: one big blow, and nothing else. // It has 65 hit points instead of 55. Ten more hit points for 24 points of damage is a bad trade. // But the zombie keeps its wings: a dead dragon that carries you is not about damage.
+items: Amulet of Mighty Fists | the only item that is clearly worth it, from +1 at 7th. The test did without it
+items: Wand of Inflict Light Wounds | heals it for 5.5 a charge, 750 gp
+items: Onyx for Animate Dead | from 5th (cleric) you can lead more of them, 25 gp for each Hit Die. Your companion doesn't count against that limit
+weak: **Hammers and clubs** go through a skeleton's damage reduction, swords and claws through a zombie's.
+weak: **Channeled positive energy** and every cleric on the other side.
+weak: **It is mindless.** It does what you say, word by word. "Guard the door" includes your friends.
+weak: **Towns.** Leave it outside, or bring a very big coat.
+eitr: The Elephant in the Room changes nothing for the skeleton itself: it has no feats of its own, only Improved Initiative (a zombie: Toughness). Power Attack is free for everybody there, but a mindless creature hardly weighs its blows. We didn't count it. If your GM allows it, a skeleton of 5 Hit Dice gives up 1 to hit for 2 damage.
+ask: Which **bodies** can you find or buy? The numbers here need the ones on the list. A troll or an ogre is easy, a pit fiend is a campaign.
+ask: May your skeleton **wear barding or a belt**? Nothing forbids it. The test did without.
+ask: Do templates count? A half-fiend minotaur is in the Bestiary as an example, so the Trophy Wall uses it.
+simNote: We took the numbers from this builder, level by level, and worked out the average damage of a full round against every published monster of about that level. The companion was raised inside a Desecrate and wears nothing. Every number in the table is with your spells: Shield of Faith from 1st, Desecrate and Bull's Strength from 3rd, and one more attack (Blessing of Fervor or Haste) from 7th. **Wins alone** is how often it beat one such monster in 3,000 rolled duels with these spells. Monsters only attack and use no spells.

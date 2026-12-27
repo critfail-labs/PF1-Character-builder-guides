@@ -3,7 +3,8 @@
    powers, boons, items, a soul kind. They are in gambit-characters.json, built into the page beside the homebrew packs, and changed
    with tools/character_profile.py. Without that file there are no profiles and no menu.
      { id, name, powers: [extra power (57-custom-powers.js) + at], entries: [homebrew pack entry], picks: { entry id: what was picked },
-       removed: [ids of powers, entries and picks that were taken back] }
+       removed: [ids of powers, entries and picks that were taken back],
+       plan: builds that fill in what is still open (58-character-plans.js) }
        id   never changes, so the name can
        at   raised when a power is changed: a character who has the older one gets the new one
    Entries become a pack of the profile (profilePacks) that only its character sees, and all of them are switched on; picks are for
@@ -22,7 +23,7 @@ const profilePacks = () => profileList().filter(p => (p.entries || []).length).m
 function cleanProfile(x) {
   const id = safeId(x && x.id), got = {}; if (!id) return null;
   for (const [k, v] of Object.entries(x.got && typeof x.got === 'object' ? x.got : {})) if (/^[ph]:/.test(k) && safeId(k.slice(2))) got[k] = plainInt(v, 1, 9999);
-  return { id, got };
+  const fill = cleanFill(x.fill); return fill ? { id, got, fill } : { id, got }; // fill: 58-character-plans.js
 }
 
 /** What a profile gives: [{ key, id, n, has(), give(), drop() }]. */

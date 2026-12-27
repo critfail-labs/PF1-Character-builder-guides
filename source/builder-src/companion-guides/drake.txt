@@ -1,0 +1,120 @@
+= drake|The Drake Companion
+kind: drake
+cls: Drake companion of a Drakerider, Draconic Druid, Draconic Shaman, Silver Champion or Drake Warden
+pitch: A small dragon with an opinion about you. It starts the size of a cat and ends the size of an elephant. Up to 8th level you protect it more than it protects you, and that is better to know before you choose it.
+how: **It is slow to grow up.** Tiny at 1st, Small at 5th, Medium at 9th, Large at 13th, Huge at 17th. A tiger from the druid's list is Large at 7th and does five to six times as much damage at 9th. You take a drake because you want a dragon, not because it wins the comparison.
+how: **It is tough where animals are weak.** All three saves are good, sleep and paralysis do nothing to it, and with d12 Hit Dice it lasts about as many rounds as you do.
+how: **Five powers, at 3rd, 7th, 11th, 15th and 19th.** They are what makes one drake different from the next. The subtype gives one more for free, so choose the subtype for the powers it opens.
+how: **It wears almost nothing.** No armor, no barding, one amulet or one ring. That makes your spells worth more on a drake than on any other companion.
+how: **It is not an animal.** It understands you and needs no tricks. The price: Animal Growth, Atavism and everything else that says "animal" does not work on it.
+setup: Levels | All levels here are the drake's. For most riders that is the class level. A [[Silver Champion|]] gets the drake at 5th, at full level. A Drake Warden's drake is three levels behind, gets two powers only and stops growing at Small: read parts 1 and 2 and ignore the rest.
+setup: Subtype | Air for riding in the sky, fire or cold for the breath, aether for the bite. Earth and water give a digger or a swimmer: nice in the right campaign, not tested here.
+setup: Ability raises | [[Strength|]] at 5th, 10th, 15th and 20th. The Firebreather puts the first two into Constitution, because the breath's save DC runs on it.
+setup: Always | One amulet: [[Amulet of Mighty Fists|https://www.aonprd.com/MagicWondrousDisplay.aspx?FinalName=Amulet%20of%20Mighty%20Fists]]. It is the only slot that makes a drake hit harder.
+cast: 1-2 | Before the fight | Magic Fang
+cast: 3-4 | Before the fight | Bull's Strength; Barkskin
+cast: 5-6 | In the morning | Greater Magic Fang
+cast: 5-6 | Before the fight | Bull's Strength; Barkskin
+cast: 7-20 | In the morning | Greater Magic Fang
+cast: 7-20 | Before the fight | Strong Jaw; Bull's Strength; Barkskin
+cast: 7-20 | In the fight, from a friend | Haste
+build: The Sky Mount | Air | The drake that carries you through the air in the end, and fights beside you until then
+feat: 1 | Weapon Finesse | Toughness
+feat: 3 | Weapon Focus (bite)
+feat: 6 | Improved Natural Attack (bite)
+feat: 9 | Power Attack | Iron Will
+feat: 11 | Flyby Attack
+feat: 14 | Improved Critical (bite)
+feat: 17 | Hover
+feat: 19 | Lightning Reflexes
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Str
+raise: 20 | Str
+tricks: Fly, Perception, Stealth
+pick: 3 | power | Breath Weapon
+pick: 3 | breath | Electricity
+pick: 7 | power | Flight
+pick: 11 | power | Flight, Improved
+pick: 15 | power | Mount
+pick: 19 | power | Flight, Greater
+build: The Firebreather | Fire | A blast into the crowd first, teeth afterwards; use Cold when your enemies laugh at fire
+feat: 1 | Weapon Finesse | Toughness
+feat: 3 | Weapon Focus (bite)
+feat: 6 | Ability Focus (breath weapon)
+feat: 9 | Power Attack | Iron Will
+feat: 11 | Improved Natural Attack (bite)
+feat: 14 | Improved Critical (bite)
+feat: 17 | Toughness | Great Fortitude
+feat: 19 | Lightning Reflexes
+raise: 5 | Con
+raise: 10 | Con
+raise: 15 | Str
+raise: 20 | Str
+tricks: Fly, Perception, Intimidate
+pick: 3 | power | Glide
+pick: 7 | power | Energy Bite
+pick: 11 | power | Breath Weapon, Improved
+pick: 15 | power | Breath Weapon, Greater
+pick: 19 | power | Flight
+build: The Ghost Biter | Aether | One big bite, one and a half times its Strength, and ghosts are no safer than anyone else
+feat: 1 | Weapon Finesse | Toughness
+feat: 3 | Weapon Focus (bite)
+feat: 6 | Improved Natural Attack (bite)
+feat: 9 | Power Attack | Iron Will
+feat: 11 | Improved Critical (bite)
+feat: 14 | Vital Strike
+feat: 17 | Toughness | Great Fortitude
+feat: 19 | Improved Vital Strike
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Str
+raise: 20 | Str
+tricks: Fly, Perception, Stealth
+pick: 3 | power | Glide
+pick: 7 | power | Aether Bite
+pick: 11 | power | Flight
+pick: 15 | power | Flight, Improved
+pick: 19 | power | Scent
+@1-4 | Dragon in a backpack
+take: 1 | Weapon Finesse: Dexterity 17 instead of Strength 8 on its attack rolls
+take: 3 | Weapon Focus (bite) and the first power
+why: At 1st level it has 6 hit points and does one point of damage a round. No feat repairs that. What it can do is flank, carry a message, look around a corner and, from 3rd, breathe once a day: 4d6 in a 10-foot circle is about 8 points on every enemy after saves, more than a whole fight of biting.
+play: **Keep it behind you** and let it come in when the enemy is busy, to flank. **From 3rd:** save the breath for three enemies standing together. **When it bleeds:** send it away. It can hide in a hat.
+@5-8 | Out of the hat
+take: 5 | Small. First ability raise
+take: 6 | Improved Natural Attack (bite), or Ability Focus (breath weapon) for the Firebreather
+take: 7 | The second power: Flight, Energy Bite or Aether Bite
+why: Now your spells start to pay. [[Bull's Strength]] adds about three quarters to its damage at 5th, [[Magic Fang, Greater]] another half. The Energy Bite is worth 3.5 points on every bite, which is as much as the bite itself here.
+play: **Before the door:** Bull's Strength, and Greater Magic Fang from the morning. **In the fight:** flank. +2 for you and +2 for it is still its best contribution. With Flight it can reach the archer on the wall and spoil the shot.
+@9-12 | A partner
+take: 9 | Medium. Power Attack
+take: 11 | The third power, and Flyby Attack or Improved Critical (bite)
+why: At 9th it grows, its bite does real damage, and with three spells on it reaches about 15 points a round. That is still half of what a tiger does without any spell. A small rider can climb on now if the drake has [[Mount|]].
+play: **Round 1:** Strong Jaw or Haste on the drake if you have it, then it charges. **Round 2:** full attack while you hit from the other side. **The Firebreather** breathes first and bites after, and breathes again when the 1d4 rounds are over: three times a day now.
+@13-16 | Now it is a dragon
+take: 13 | Large: people of normal size can ride it
+take: 14 | Improved Critical (bite), or Vital Strike for the Ghost Biter
+take: 15 | The fourth power: [[Mount|]] for the Sky [[Mount|]], [[Greater Breath Weapon|]] for the Firebreather
+why: This is the drake from the cover of the book. The bite does 2d6, the armor class with your spells reaches 28 to 30. The [[Greater Breath Weapon|]] does 8d6 in a 20-foot circle, five times a day: about 17 points on every enemy, so four enemies are 67 points in one breath.
+play: **The Sky [[Mount|]]** carries you over the wall. **The Firebreather** opens every fight, waits 1d4 rounds, and does it again. **The Ghost Biter** goes for the wraith nobody else can hurt.
+@17-20 | Bigger than the inn
+take: 17 | Huge, reach of 10 feet
+take: 19 | The last power
+why: Reach means everybody who walks up to you gets bitten first. Alone it still loses against a monster of your level, almost always. Next to you, with spells on, it adds 30 to 40 points a round.
+play: Put it where people have to walk past. **Keep a healing spell in reserve:** at these levels it stands two rounds against a monster that wants only the drake.
+math: What a bite is worth at 9th. | The Sky [[Mount|]] without any spell, against armor class 22. // It attacks with +12: 21 + 12 - 22 = 11, so 11 of 20 rolls hit, that is 55%. // The bite does 1d8 + 4, on average 8.5. The tail slap hits with +6, 25%, for 1d6 + 2 = 5.5. // 55% of 8.5 is 4.7, and 25% of 5.5 is 1.4: together **6**. // The average over all monsters of that level is **5.4**, because some are harder to hit. A tiger in the same test does 30.
+math: Which spell first? | Damage a round compared with the same drake without a spell. // **5th:** Bull's Strength +77%, Greater Magic Fang +49%. // **9th:** Haste +107%, Strong Jaw +59%, Bull's Strength +52%, Greater Magic Fang +26%. // **13th:** Haste +105%, Strong Jaw +56%, Bull's Strength +40%, Greater Magic Fang +20%. // Haste wins because it adds a second bite, and the bite is nearly everything a drake has. A friend's Haste is on you as well, so ask for it.
+math: Breath or bite? | The Firebreather at 11th. // 6d6 is 21 on average. The usual monster makes its save about three times in four, so what remains is about **13 for every enemy** in the circle. // A round of biting with spells on is **15**, on one enemy. // One enemy: bite. Two or more: breathe.
+math: [[Mount|]] or [[Improved Mount|]]? | While it carries you, the drake loses its best flying power. // **With [[Improved Mount|]]** nothing is lost: with plain Flight you fly 40 feet, clumsy. // **With [[Mount|]] and Improved Flight** only Improved Flight is lost, and you fly with Flight: the same 40 feet, clumsy. // Both take the same number of powers and are ready at 15th. But the second drake flies 60 feet when you are not on it, and at 19th Greater Flight gives you 60 feet, average, with you on its back. So plain **[[Mount|]]** is better. A [[Silver Champion|]] gets [[Mount|]] for free at 13th, so there you can take [[Improved Mount|]] at 15th on top.
+items: Amulet of Mighty Fists | +1 by 7th, +2 by 11th, +3 by 15th, +4 by 18th. That is what the test used
+items: Rod of Metamagic, Extend (lesser) | for Greater Magic Fang and Barkskin
+items: Wand of Mage Armor | needs a friend who can use it: +4 AC for an hour, and it isn't armor
+weak: **The first eight levels.** If your campaign ends at 8th, take a normal companion.
+weak: **Cold and fire drakes** take half again as much from the other element, and their breath meets many monsters that are immune to fire.
+weak: **One slot for an item.** What a tiger gets from belts and barding, the drake needs from you.
+weak: **Clumsy wings.** At 7th it flies 40 feet with -8 on [[Fly|]] checks. Don't let it hover in a corridor.
+eitr: The Elephant in the Room gives two of these feats away. Attacking with [[Dexterity|]] needs no Weapon Finesse there, and everybody may use Power Attack. So take Toughness at 1st and Iron Will at 9th instead: "Use this build" does that by itself when the rules are switched on in the builder. The Vital Strike feats stay as they are.
+ask: Will you let the drake wear a **belt**? The rule says one amulet or ring and no more. A belt of Strength would be worth as much as Bull's Strength all day.
+ask: What does it want for **[[Mount|]]**? The text says the drake "deigns" to carry you. Some GMs like to play that scene.
+simNote: We took each build's numbers from this builder, level by level, and worked out the average damage of a full round against every published monster of about that level (one level up or down). **With spells** means Bull's Strength, Barkskin and Greater Magic Fang on the drake, and from 7th Strong Jaw. **Wins alone** is how often the drake, with those spells, beat one such monster in 3,000 rolled duels. Monsters only attack, use no spells and never run. A companion is not meant to fight alone, so read that column as a comparison.

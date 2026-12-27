@@ -1,0 +1,99 @@
+= companion|The Squeezers
+for: Druid
+role: Holding and tripping
+cls: Animal companion of a Druid
+pitch: They catch one enemy and don't let go. That enemy can't walk away, can't use a big weapon and can hardly cast. A held boss is half a boss.
+how: **Grab** means: after a hit the animal may start a grapple for free. A grappled creature can't move, has -4 Dexterity and -2 on attacks, and needs one hand free to do anything clever.
+how: **Holding pays every round.** Each later round the animal squeezes again and does its damage without having to hit armor. It rolls against the *maneuver defense* instead, which is low for casters and archers.
+how: **[[Share Spells|https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid]] is why a druid does this best.** A druid spell that says "Target: you" may go on the animal instead, by touch. And the big druid buffs for animals are made for exactly this.
+setup: Ability raises | Strength at 4th, 9th, 14th and 20th druid level, unless the build says otherwise. The card fills them in.
+setup: Tricks | Attack, taught twice so that it also goes for undead and other odd things, then come, defend, down, guard and heel. Telling your own animal to do a trick it knows is a free action. An animal with Intelligence 1 learns only half as many: attack twice, come and heel.
+setup: Which build? | **The Coil** from 1st to 6th, there it is the best animal of all. **Long Teeth** from 7th: it pounces and holds. **The Bear Hug** with Greater Grapple, if you like it slow and certain. Its raise at 4th goes into Intelligence, because an animal with 3 may take any feat.
+@1-3 | Learning to hold
+take: 1 | Your spell: Acid Maw
+take: 3 | Your 2nd-level spells: Bull's Strength, Barkskin
+why: The snake can grab from the first day and ends 27% of its rounds holding something at 2nd. The young saber-toothed cat holds even more often, 48%, but its two claws do only 7 damage a round. The bear can't hold yet, it just hits hard: 14.
+play: **Before the fight:** [[Acid Maw]], from 3rd also [[Bull's Strength]], which helps the grapple too. **Send it at:** the caster or the archer. **You:** hit what it holds. Attacks against a held enemy hit more easily, because it loses 4 Dexterity.
+@4-6 | The snake's best levels
+take: 4 | The constrictor is Large with +8 Strength
+take: 5 | Your 3rd-level spell: Greater Magic Fang
+why: At 5th the snake does 28 a round, holds its enemy 57% of the time and wins 97% of its fights alone. It has one attack and squeezes on top, so give it the big version of [[Greater Magic Fang]] when that starts to pay, at 8th.
+play: **In the morning:** Greater Magic Fang on the bite. **At the door:** Bull's Strength, Acid Maw. **Round 1:** the bite, then the coil. **Round 2 on:** it squeezes. It only moves 20 feet, so bring the enemy to it, or let it wait in a tree.
+@7-8 | Big claws that hold
+take: 7 | The saber-toothed cat and the grizzly bear grow to Large. The cat learns to pounce, the bear to grab. Your 4th-level spells: Strong Jaw, Atavism
+why: Now **Long Teeth** pounces with both claws, and each may grab. It holds 69% of the time with [[Strong Jaw]] and [[Atavism]] on it, the bear 55%, the snake 50%. Atavism is the one that helps the grip: +2 on every roll.
+play: **At the door:** Strong Jaw, Atavism. **Round 1:** the cat pounces. When the first claw holds, the long teeth go in. **Round 2 on:** keep the hold until it stops moving.
+@9-20 | It holds giants
+take: 9 | Your 5th-level spell: Animal Growth
+take: 12 | Greater Magic Fang +3 on one weapon: perfect for the snake
+why: [[Animal Growth]] does two things at once. The animal is stronger, and it is a size bigger, so it may grab things a size bigger. At 9th with all three spells the cat holds 91% of the time, the snake 86%, the bear 83%. Later the big monsters get harder to hold: 60% for the cat at 16th.
+play: **At the door:** Animal Growth, Strong Jaw, Atavism. **Pick the target by body, not by rank:** casters, archers and humanoids yes, dragons and giants only with Animal Growth, oozes and ghosts never.
+math: Will it hold? 9th level, with the three spells. | The usual monster of this level has a maneuver defense of about 30. // The saber-toothed cat rolls with about +30 after Animal Growth, Atavism, the +4 that every grab gets and its size. // So it needs a 2 or so, and it gets a try with each claw that hits: 91% over all monsters. // Without the spells it is 59%.
+math: What a hold is worth. | Damage a round at 9th, with your spells: the cat 80, the snake 85, the bear 68. // The big cat of the other guide does about 78. So holding costs you nothing in damage. // On top, a held enemy can't step back, can't make its full attack with a two-handed weapon and needs a concentration roll for every spell against 10 + the animal's whole grapple bonus + the spell's level. At 9th that is about 45.
+math: What if there is no time to cast? | Every spell here costs you one turn. // **You heard them first:** cast everything outside the door. All of it lasts a minute a level or longer. // **They heard you first:** send the animal at once and cast one spell a round while it fights. From 9th start with Animal Growth: it reaches more than 100 feet, and it is worth more than the next two together. // **Two fights close together** share the same spells, so don't stop to search the room. // **Slots:** at 7th you have about two 4th-level spells a day, at 9th about two of the 5th level. Keep the best one for the fight that matters.
+items: Barding | a mithral chain shirt by 5th: +4 AC with no penalty that matters, so it needs no feat. Later put the magic on it: +5, +7, +9 in all by 10th, 14th and 18th
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th, +6 by 15th
+items: Cloak of Resistance | by 7th. A failed Will save is the usual way to lose the animal
+items: Pearl of Power (5th) | 25,000 gp, from 12th: one more Animal Growth a day
+items: Amulet of Mighty Fists | for the snake never mind it: one spell of yours does the same for its single bite
+weak: **Freedom of Movement.** From about 13th many bosses have it, and then nothing holds them.
+weak: **It holds one.** Its friends can hit it freely, and it is easier to hit while it grapples, because it loses 4 Dexterity.
+weak: **Teleporting enemies** are gone the moment they get their spell off.
+weak: **Atavism makes it forget.** Until the spell ends it knows only "attack". You can't call it back, so don't cast it when somebody in the room should live.
+eitr: **What changes with The Elephant in the Room:** Power Attack and Weapon Finesse are free for everyone who meets the numbers, animals too, and Improved Unarmed Strike and Improved Grapple are one feat, Unarmed Combatant. So the grappling build comes together earlier and has a feat to spare. "Use this build" puts the right ones in by itself while the switch is on. All numbers in this guide are **without** the book.
+house: The Gambit table plays with The Elephant in the Room, so leave that switch on there, and the card picks the feats for it. Hit points in the table here are averages. At that table the first die counts full and the others are rolled again until they are average or better, so a Gambit animal has some more.
+ask: **The saber-toothed bite** needs a grapple check to do its damage. The test lets it bite each round in which it holds something. Ask your GM to read it the same way.
+simNote: The animal of every class level with the feats of the build, the gear below and nothing else, against the published numbers of every monster of that level (one lower to one higher). **Charge / later** is the average damage of a charge and of every round after it, worked out from every attack roll, with Power Attack wherever it pays. **With your spells** means the spells on the card are already on it when the fight starts. **Holds it, trips it, stuns it** is the share of later rounds that end that way, with the spells. How often it wins a fight alone comes from 1,500 rolled fights. Gear: barding +4 from 5th, +5 at 10th, +7 at 14th, +9 at 18th; a Strength belt of +2 at 7th, +4 at 11th, +6 at 15th; an amulet of +1 at 11th up to +4 at 19th. Monsters only attack: no spells, no flying, no terrain. Real fights are messier.
+cast: 1-2 | Before a fight | Acid Maw
+cast: 3-6 | Before a fight | Bull's Strength; Acid Maw
+cast: 5-20 | In the morning | Greater Magic Fang
+cast: 7-8 | Before a fight | Strong Jaw; Atavism
+cast: 9-20 | Before a fight | Animal Growth; Strong Jaw; Atavism
+build: The Coil | Snake, Constrictor | The best animal of all from 4th to 6th. Slow, but what it bites it keeps.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (bite)
+feat: 5 | Weapon Focus (bite) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, heel
+build: The Bear Hug | Grizzly Bear | Two claws that hold, and from 10th two squeezes a turn.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Iron Will
+feat: 5 | Improved Unarmed Strike | Unarmed Combatant
+feat: 8 | Improved Grapple | Dodge
+feat: 10 | Greater Grapple
+feat: 13 | Improved Critical (claw)
+feat: 16 | Iron Will | Improved Natural Armor
+feat: 18 | Dodge | Great Fortitude
+raise: 4 | Int
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+build: Long Teeth | Saber-Toothed Cat | Pounces and holds from 7th. The surest grip of all.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (claw)
+feat: 5 | Weapon Focus (claw) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+cast: 1-2 | Before a fight | Magic Fang
+cast: 3-4 | Before a fight | Bull's Strength; Magic Fang
+cast: 5-6 | Before a fight | Bull's Strength
+cast: 5-20 | In the morning | Greater Magic Fang
+cast: 7-8 | Before a fight | Strong Jaw; Atavism
+cast: 9-20 | Before a fight | Animal Growth; Strong Jaw; Atavism

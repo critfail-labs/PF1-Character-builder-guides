@@ -1,5 +1,5 @@
 /* The builder's version: shown in saves, frustration notes and the header (template.html says it too). */
-const BUILDER_VERSION = 'v0.52';
+const BUILDER_VERSION = 'v0.53';
 const D = window.__DATA || JSON.parse(document.getElementById('data').textContent); delete window.__DATA;
 /* Packed blocks (pack_lib.py): LZMA stored as text (unpackText, template.html) in <script id="pack-N">. Unpacked once, at
    once, when first needed (a few ms each), then removed from the page and kept here. */
@@ -102,7 +102,7 @@ function url(rec) {
   if (!rec) return null; const u = rec.u;
   if (u == null) return null;
   if (typeof u === 'string') return u;
-  if (typeof u === 'number') return D.url_prefix[u] + encodeURIComponent(rec.n);
+  if (typeof u === 'number') return D.url_prefix[u] + encodeURIComponent((rec.tierOf || rec).n);
   return D.url_prefix[u[0]] + u[1];
 }
 function books(src) { if (src == null) return ''; return [].concat(src).map(i => D.books[i]).filter(Boolean).join(', '); }
@@ -168,21 +168,6 @@ function findItem(n) {
   const ioun = /^(.+?) ioun stone$/.exec(b); // "pale green prism ioun stone" is listed as "Pale Green Prism (Normal) Ioun Stone"
   return ITEM.get(b) || ITEM.get(b.replace(/\s*\+\d+$/, '')) || (ioun && ITEM.get(ioun[1] + ' (normal) ioun stone')) || EQUIP.get(b.replace(/^\+\d\s+/, '').replace(/^(masterwork|mithral|darkwood|cold iron|adamantine)\s+/, '')) || variantItem(b) || null;
 }
-/* Items sold in several sizes or grades under one entry: "Tent (small)", "Pearl of Power (1st)", "Rod of Metamagic,
-   Extend (lesser)". The entry lists them in one price line, "10 gp (small), 15 gp (medium)"; variantItem gives the
-   entry with that size's own price and weight. Indexed on first use. */
-let VARIANTS = null;
-const variantParts = s => { const out = {}; for (const m of String(s || '').matchAll(/([^()]*?)\s*\(\s*([^()]+?)\s*\)(?:,\s*|$)/g)) out[lc(m[2])] = m[1].trim(); return out; };
-const coins = s => { const m = /^([\d,.]+)\s*(gp|sp|cp)/.exec(s || ''); return m ? +m[1].replace(/,/g, '') * { gp: 1, sp: 0.1, cp: 0.01 }[m[2]] : null; };
-function variantItem(name) {
-  const m = /^(.+?)\s*\(([^()]+)\)$/.exec(lc(name)); if (!m) return null;
-  if (!VARIANTS) { VARIANTS = new Map(); for (const x of [...D.items, ...D.equipment]) if (x.gp == null && /\)/.test(x.price || x.cost || '')) { const k = lc(x.n.replace(/\s*\([^()]*\)$/, '')); if (!VARIANTS.has(k)) VARIANTS.set(k, x); } }
-  const rec = VARIANTS.get(m[1]); if (!rec) return null;
-  if (!rec.variants) Object.defineProperty(rec, 'variants', { value: {} }); if (rec.variants[m[2]]) return rec.variants[m[2]];
-  const price = coins(variantParts(rec.price || rec.cost)[m[2]]); if (price == null) return null;
-  const label = new RegExp('\\(\\s*(' + m[2].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\s*\\)', 'i').exec(rec.price || rec.cost)[1];
-  return rec.variants[m[2]] = Object.create(rec, { n: { value: rec.n.replace(/\s*\([^()]*\)$/, '') + ` (${label})`, enumerable: true }, gp: { value: price, enumerable: true }, wt: { value: variantParts(rec.wt)[m[2]] ?? rec.wt, enumerable: true } });
-}
 /* Weights. "33-1/2 lbs." -> 33.5. Magic items keep theirs in the rules text ("Weight 5 lbs."); a magic weapon or armor
    weighs what its base item does, half in mithral or darkwood. gearWeight: one gear row, times its "×N"; use this,
    not findItem(...).wt, wherever a row's weight is needed. */
@@ -192,6 +177,8 @@ function itemWeight(rec, name) {
   const w = rec.wt != null ? pounds(rec.wt) : ITEM.get(lc(rec.n)) === rec || rec.slot ? pounds((/^(?:Slot|Aura|Price)[^\n]*?\bWeight\s+([^\n;]+)/m.exec(rec.text || '') || [])[1]) : 0;
   return /^(armor-|weapons-)/.test(rec.g || '') && !/weapons-(a|f|p|u)-/.test(rec.g) && /\b(mithral|darkwood)\b/i.test(name || '') ? w / 2 : w;
 }
+const oneName = name => String(name || '').replace(/\s*×\s*\d+\s*$/, ''); // "Javelin ×5" -> "Javelin"
+const gearName = g => oneName(g.item);
 const gearQty = g => +((/×\s*(\d+)\s*$/.exec(String(g.item || '')) || [])[1] || 1);
 const gearWeight = g => (g.made && !g.made.base ? 0 : itemWeight(findItem((g.made && g.made.base) || g.item), g.item)) * gearQty(g);
 

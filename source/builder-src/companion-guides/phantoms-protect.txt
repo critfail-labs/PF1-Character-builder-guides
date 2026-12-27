@@ -1,0 +1,122 @@
+= phantom|Phantoms that protect
+kind: phantom
+for: Spiritualist
+role: Protecting
+cls: Phantom of a Spiritualist: Kindness, Dedication, Lust, Suffering
+pitch: A bodyguard who was never paid. Kindness and Dedication turn blows away, Lust talks the attacker into hitting it instead, Suffering takes over your bad moments.
+how: **[[Bodyguard]] is the heart of two of these builds.** When somebody attacks you beside the phantom, it uses an attack of opportunity to raise your AC against that attack. With [[Combat Reflexes]] it can do that once for each point of its [[Dexterity|]] bonus, and once more.
+how: **Kindness helps better.** Normal help is +2 AC. Kindness gives you +4, and other friends +3. It is on average one blow in five that now misses.
+how: **[[In Harm's Way]] takes the rest.** Once a round the phantom throws itself into a hit that would have landed on you. It uses its immediate action.
+how: **Lust works the other way around.** *Alluring presence*: when an enemy targets you, the phantom makes a Diplomacy check, and all its attacks for a round go to the phantom.
+setup: Best guard | The Siren up to 8th level. From 9th, with In Harm's Way, the Good Neighbor and the Oathkeeper, and they are equally good
+setup: Best if it should also fight | The Oathkeeper: 30 damage a round at 12th, the Good Neighbor 12
+setup: Stand next to it | Bodyguard and In Harm's Way work only while you two are adjacent. Move together
+setup: Belt | [[Dexterity|]] for Kindness, Dedication and Suffering, [[Constitution|]] for Lust: +2 by 8th, +4 by 12th, +6 by 16th
+@1-6 | The shield walks beside you
+take: 1 | Combat Reflexes for Kindness and Dedication, Toughness for Lust and Suffering
+take: 3 | Bodyguard, Persuasive for Lust, Weapon Finesse for Suffering
+take: 5 | A raise in [[Charisma|]] (Kindness), [[Dexterity|]] (Dedication), [[Constitution|]] (Lust and Suffering)
+why: At 5th only 65% of the damage meant for you still arrives with Kindness beside you, and 34% with Lust. That is a lot for a phantom that needs no spell for it.
+play: **You and it, side by side.** You cast, it stands. **Kindness:** if nobody attacks you, use *opening strike*: it hits, and a friend beside that enemy gets a free attack. With a strong fighter that is more than its own fists do. **Suffering:** each hit pushes the enemy 5 feet back.
+@7-8 | Auras and healing
+take: 7 | *Etheric healing* (Kindness), *defending aura* (Dedication), *numbing aura* (Suffering), *mine alone* (Lust)
+why: Dedication: +2 AC and +2 on all saves for everybody within 10 feet. Kindness: lay on hands like a paladin, on you as a swift action. Your Haste is +1 AC for all of you.
+play: **Round 1:** Haste and the aura. **Then** keep everyone within 10 feet of Dedication. **Healing:** the phantom can also heal itself with lay on hands, and that is the easiest way to get it back on its feet.
+@9-11 | The last step
+take: 9 | In Harm's Way
+take: 11 | Extra Lay on Hands (Kindness), Weapon Focus (Dedication), Improved Natural Armor (Lust), Diehard (Suffering)
+why: Now only 20% of the damage gets to you with Kindness and 20% with Dedication. Everything else misses or hits the phantom.
+play: **One immediate action a round:** the phantom's goes to In Harm's Way. That also uses up its next swift action, so switch the aura on first. **Heal it, not yourself.**
+@12-16 | Two for one
+take: 12 | Kindness helps as a move action and gets four mercies. *Suffer in stead* for Suffering, *aura of ecstasy* for Lust
+take: 14 | Greater Mercy (Kindness), Ability Focus (Lust)
+why: Mercies: choose fatigued, sickened, dazed or nauseated, whatever your GM likes to use. Suffering takes blindness, stunning, paralysis and more off you as your immediate action, before it begins. That can be the difference between a bad round and a dead character.
+play: **Kindness:** move action: help a friend hit. Standard action: *opening strike*. **Lust:** walk into the middle. Whoever stands next to it must save each round or is shaken and staggered.
+@17-20 | Nobody dies here
+take: 17 | *Exceptional aid*, *steadfast devotion*, *sinful command*, *willing martyr*
+why: *Willing martyr*: when you or a friend fall to a quarter of your hit points, the phantom takes that damage. Kindness adds its [[Charisma|]] bonus to a friend's free attack. Lust may dominate any monster, once a day.
+play: **Suffering:** keep it healthy, because now everybody's worst hit goes there. You can switch it off as a free action. **Lust:** start the fight with *sinful command* on the second-biggest enemy.
+math: +4 AC, is that much? | At 7th the usual monster hits with +13 and your AC is about 21. It hits with an 8 or more: 65%. // With Kindness beside you: 25 AC, and it needs a 12: 45%. **Three hits in ten are gone.** // Dedication's aura (+2) and help (+2) come to the same +4, and the aura works for the whole group.
+math: What still reaches you | Share of the monster's damage to you that was left. // **5th:** Kindness 65%, Dedication 82%, Lust 34%, Suffering 100%. // **8th:** 69%, 67%, 33%, 100%. // **12th:** 27%, 28%, 32%, 100%. // **20th:** 45%, 46%, 31%, 100%. // Suffering's own powers work against conditions and only in the worst moment, and the test can't see that. Its number stays at 100% until then.
+math: The Siren's check | At 6th level: Diplomacy +12. The difficulty is 10 + half the monster's Hit Dice + its Wisdom bonus, about 15. It works with a 3 or more. // From about 9th only a creature without a mind can say no, and three monsters in ten have none. That is why its number never goes below a quarter. // It has 26 AC then, and 121 hit points at 12th, where others have about 67. That is who should be hit.
+math: How long does a guard last? | The test let one monster choose freely between you and the phantom. Against one that only goes for the phantom, with your spells, the Oathkeeper won 71% of its fights at 8th and 44% at 16th; the Good Neighbor 33% and 18%. // So Kindness needs a group that does the killing.
+weak: **Two steps apart and it's over.** Anything that pushes, pulls or carries one of you off ends the protection. Phantom Recall (6th level) brings it back to your side.
+weak: **Big area spells** ignore AC. Dedication's +2 on saves helps, Bodyguard doesn't.
+weak: **They don't end fights.** 12 damage a round at 12th for Kindness, against 84 for Anger.
+weak: **Lust and mindless enemies.** An undead doesn't listen.
+eitr: [[Weapon Finesse]] and [[Power Attack]] are free. **What depends on it:** the Oathkeeper takes [[Weapon Focus]] at 6th instead of Weapon Finesse and moves everything after it up, so it does 43 damage a round at 12th instead of 30. Suffering gets Weapon Focus at 3rd. Bodyguard and In Harm's Way stay as they are, and what reaches you hardly changes. Combat Reflexes keeps its place, it is no free feat there.
+ask: **How often per attack?** We count one help for each attack on you, as long as it has attacks of opportunity left. That is how [[Bodyguard]] is written.
+ask: **Does Kindness's bonus count for Bodyguard?** It raises the bonus of "a successful aid another". Bodyguard says it uses aid another, so we say yes.
+ask: **Improved Natural Armor** may be taken more than once. The phantom's natural armor comes from its feeling's table, so ask if that is enough. The feat only wants natural armor and [[Constitution|]] 13.
+items: Belt (+2) | by 8th, +4 by 12th, +6 by 16th. The phantom wears it, so you go without one
+items: Wand of Mage Armor | from 2nd, if the morning slot hurts
+items: Wand of Cure Light Wounds | from 2nd. A phantom doesn't heal by resting
+items: Pearl of Power (3rd) | 9,000 gp from 9th: one more Haste a day
+items: Cloak of Resistance | you share the slot, so it goes to the one with the worse saves
+simNote: The phantom of each level with this build's feats, against the published numbers of every monster of that level (one lower to one higher). **Damage** is the average of a full attack, worked out from every attack roll, with its own powers switched on. **Your spells** are those the card tells you to cast, already on it. **Reaches you** is the share of the monster's damage to you that is left in the first four rounds, when it chooses freely between you and the phantom (700 rolled fights). 100% means the phantom only draws half of the attacks; more than 100% that its aura helps the monster. Belt in the test: +2 at 8th, +4 at 12th, +6 at 16th. Monsters' spells and special attacks, flying and walking around aren't in the numbers.
+cast: 1-2 | In the morning | Mage Armor
+cast: 1-2 | Before or in the fight | nothing more; keep Cure Light Wounds for it
+cast: 3-6 | In the morning | Mage Armor
+cast: 3-6 | Before or in the fight | Shield (touch)
+cast: 7-8 | In the morning | Mage Armor; Greater Magic Fang (at 7th +1 on both slams, at 8th once for each)
+cast: 7-8 | Before or in the fight | Shield (touch); Haste
+cast: 9-15 | In the morning | Mage Armor; Greater Magic Fang, once for each slam
+cast: 9-15 | Before or in the fight | Heroism; Shield (touch); Haste
+cast: 16-20 | In the morning | Mage Armor; Greater Magic Fang, once for each slam
+cast: 16-20 | Before or in the fight | Greater Heroism; Shield (touch); Haste
+build: The Good Neighbor | Kindness | Stands beside you and turns blows away, then heals what got through.
+feat: 1 | Combat Reflexes
+feat: 3 | Bodyguard
+feat: 6 | Toughness
+feat: 9 | In Harm's Way
+feat: 11 | Extra Lay on Hands
+feat: 14 | Greater Mercy
+feat: 17 | Improved Natural Armor
+feat: 19 | Iron Will
+raise: 5 | Cha
+raise: 10 | Dex
+raise: 15 | Dex
+pick: 1 | skill | Perception
+pick: 1 | skill | Sense Motive
+build: The Oathkeeper | Dedication | A guard with a protective aura for everybody near it, who strikes back.
+feat: 1 | Combat Reflexes
+feat: 3 | Bodyguard
+feat: 6 | Weapon Finesse | Weapon Focus (slam)
+feat: 9 | In Harm's Way
+feat: 11 | Weapon Focus (slam) | Toughness
+feat: 14 | Toughness | Improved Initiative
+feat: 17 | Improved Critical (slam)
+feat: 19 | Lightning Reflexes
+raise: 5 | Dex
+raise: 10 | Dex
+raise: 15 | Dex
+pick: 1 | skill | Perception
+pick: 1 | skill | Intimidate
+build: The Siren | Lust | The most hit points of all phantoms. It talks attackers into hitting it instead of you.
+feat: 1 | Toughness
+feat: 3 | Persuasive
+feat: 6 | Improved Natural Armor
+feat: 9 | Skill Focus (Diplomacy)
+feat: 11 | Improved Natural Armor
+feat: 14 | Ability Focus (aura of ecstasy)
+feat: 17 | Improved Natural Armor
+feat: 19 | Iron Will
+raise: 5 | Con
+raise: 10 | Cha
+raise: 15 | Con
+pick: 1 | skill | Perception
+pick: 1 | skill | Sense Motive
+build: The Martyr | Suffering | Pushes enemies off you and later takes your conditions and wounds.
+feat: 1 | Toughness
+feat: 3 | Weapon Finesse | Weapon Focus (slam)
+feat: 6 | Weapon Focus (slam) | Improved Natural Armor
+feat: 9 | Improved Natural Armor
+feat: 11 | Diehard
+feat: 14 | Improved Natural Armor
+feat: 17 | Great Fortitude
+feat: 19 | Iron Will
+raise: 5 | Con
+raise: 10 | Dex
+raise: 15 | Dex
+pick: 1 | skill | Perception
+pick: 1 | skill | Sense Motive

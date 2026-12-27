@@ -210,7 +210,7 @@ function classFx(early, R) {
 }
 /** "+4 Str, +4 Con, +2 Will, -2 AC" */
 const fxWords = E => E.filter(e => e.v || e.set || /^(cond:)?sense:/.test(e.t)).map(e => { const [t, k] = e.t.replace(/^cond:/, '').split(/:(.*)/); const v = e.set != null ? e.set : sgn(e.v);
-  return (t === 'dr' ? `DR ${v}${e.vs ? '/' + e.vs : ''}` : t === 'sr' ? `SR ${v}` : t === 'sense' ? `${k}${e.set ? ` ${v} ft.` : e.v ? ` ${v} ft.` : ''}` : t === 'speed' && k ? `${k} speed ${v} ft.` : t === 'resist' ? `resist ${k} ${v}` : t === 'immune' ? `immune to ${k}` : `${v} ${COND_NAMES[t] || (k && !/^(melee|ranged)$/.test(k) ? k : t)}${/^(melee|ranged)$/.test(k) ? ` (${k})` : ''}`) + (e.cond ? ' ' + e.cond : ''); }).join(', ');
+  return (t === 'dr' ? `DR ${v}${e.vs ? '/' + e.vs : ''}` : t === 'sr' ? `SR ${v}` : t === 'spelldc' ? `${v} save DC of ${k} spells` : t === 'sense' ? `${k}${e.set ? ` ${v} ft.` : e.v ? ` ${v} ft.` : ''}` : t === 'speed' && k ? `${k} speed ${v} ft.` : t === 'resist' ? `resist ${k} ${v}` : t === 'immune' ? `immune to ${k}` : `${v} ${COND_NAMES[t] || (k && !/^(melee|ranged)$/.test(k) ? k : t)}${/^(melee|ranged)$/.test(k) ? ` (${k})` : ''}`) + (e.cond ? ' ' + e.cond : ''); }).join(', ');
 /** What a state does to an attack besides adding numbers: { state: { plus: extra dice (R => text), note: a line for the row (damage it adds => text), fits: rows it works on } }. */
 const STATE_ROW = {
   'Bane': { plus: () => levelsIn('Inquisitor') >= 12 && !replacedBy('greater bane') ? '4d6' : '2d6', note: () => "Bane's extra dice are not multiplied on a critical hit" },

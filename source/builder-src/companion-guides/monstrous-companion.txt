@@ -1,0 +1,62 @@
+= beast|The Monstrous Companion
+kind: beast
+cls: Magical beast in place of an animal companion or mount (feat Monstrous Companion)
+pitch: Let's be honest: this feat makes your companion weaker. But it is a pegasus.
+how: **You trade your animal for a magical beast.** The feat needs 7th level and 7 ranks in Handle Animal. A table says how strong a beast you may have: cohort level 4 at 7th, 6 at 9th, 8 at 13th, 10 at 17th, 12 at 20th.
+how: **It doesn't grow like an animal.** The beast has its printed numbers. If its cohort level is lower than yours, it fills the difference with class levels, at most a few. A tiger of the same druid has twice the Hit Dice.
+how: **What you get is wings and wits.** 120 feet of flight at 9th, a mount that understands you, and one that does not have to be taught tricks. No animal companion flies you that fast so early.
+how: **Keep it out of the fight.** The numbers below are hard: it loses practically every duel. It is transport with a personality.
+setup: Before you take it | Compare with a roc from the normal animal list. A roc carries a rider from 7th and hits like a companion should. Take the magical beast for the story, for speed, or because you need to talk to it
+setup: Alignment | A pegasus wants a good rider, a worg or a manticore an evil one. Ask your GM about the rest
+setup: In the builder | Take the feat, then open the [[Companion|]] tab: the card shows what may come at your level
+cast: 1-6 | Nothing yet | the feat needs 7th level
+cast: 7-20 | In the morning | Greater Magic Fang; Barkskin
+cast: 7-20 | Before the fight | Resist Energy; Strong Jaw when it has to fight
+build: The Hunter's Ladder | Mount | A new and stronger beast whenever one will come
+pick: 7 | creature | Blink Dog
+pick: 8 | creature | Worg
+pick: 9 | creature | Giant Eagle
+pick: 14 | creature | Manticore
+pick: 17 | creature | Dragonne
+build: The Faithful Pegasus | Mount | One winged horse from 9th to 20th: 120 feet of flight and more hit points with every level
+pick: 7 | creature | Blink Dog
+pick: 8 | creature | Worg
+pick: 9 | creature | Pegasus
+build: The Great Owl | Mount | Huge, quiet and tough: room for two riders
+pick: 7 | creature | Blink Dog
+pick: 8 | creature | Worg
+pick: 9 | creature | Giant Eagle
+pick: 13 | creature | Giant Owl
+@1-6 | Before the feat
+take: 6 | 6 ranks in Handle Animal, one more at 7th
+why: Monstrous Companion needs an effective druid level of 7.
+play: Ride the horse you have. It will understand.
+@7-8 | The first guest
+take: 7 | [[Blink dog|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Blink%20Dog]], cohort level 4
+take: 8 | [[Worg|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Worg]], cohort level 5
+why: Neither of them carries a grown person. If you want a mount, wait with the feat until 9th and take something else now.
+play: The blink dog is a scout: it teleports, at will. The worg talks. Use them for that.
+@9-13 | Wings
+take: 9 | [[Pegasus|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Pegasus]] or [[giant eagle|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Giant%20Eagle]], cohort level 6
+take: 13 | [[Giant owl|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Giant%20Owl]] or [[griffon|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Griffon]], cohort level 8
+why: The pegasus flies 120 feet, the eagle 80 and has claws. With Greater Magic Fang, Bull's Strength and Strong Jaw the eagle does 22 points a round at 9th, without them 5. It has 26 hit points, so it does that once.
+play: **You** fight, from above, with a bow or a lance. **The beast** flies. On a charge the lance does double damage, so the wings are worth more than the claws ever would be.
+@14-20 | The heavy ones
+take: 14 | [[Manticore|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Manticore]], cohort level 9
+take: 17 | [[Dragonne|https://www.aonprd.com/MonsterDisplay.aspx?ItemName=Dragonne]], cohort level 10
+why: Better armor and more hit points, but everything you meet is stronger still. At 20th a dragonne has 93 hit points, and one full attack is enough.
+play: Land behind the lines, get off, send it up again. **Cast on it only what saves it:** Barkskin in the morning, Resist Energy against dragons.
+math: How far behind is it? | A druid of 9th level, average damage in a normal round without spells. // The tiger from the test of animal companions: **30**. // The giant eagle: **5**. The pegasus: **2**. // The tiger has 100 hit points, the eagle 26, the pegasus 34. // So the feat costs about 25 points of damage a round. What does it buy? 120 feet of flight.
+math: What the wings are worth. | A knight with a lance, 9th level. // 60 feet on a horse: a charge reaches 120 feet, on the ground, in a straight line. // 120 feet on a pegasus: a charge reaches 240 feet, over walls, pits and the front row. // One more charge in every fight that starts at a distance, at double damage. That is where the feat pays, in your numbers and not in the beast's.
+math: Which spell first? | Giant eagle at 9th: Strong Jaw +78%, Greater Magic Fang +72%, Bull's Strength +72%. // Manticore at 14th: Greater Magic Fang +172%, Bull's Strength +103%, Strong Jaw +81%. // It misses so often that everything that helps to hit comes first. Even so it stays under 20 points a round.
+items: Exotic military saddle | 60 gp, for the flying ones
+items: Mithral barding | +4 to +6 armor class. A cohort may own things: this one needs them
+items: Horseshoes | of speed for the pegasus: only its run on the ground gets faster, so buy the barding first
+weak: **Everything with a full attack.** One round.
+weak: **Area spells:** you save, it doesn't. Resist Energy is a 2nd-level spell and lasts long.
+weak: **Falling.** If it dies at 100 feet, you have a new problem. Carry a Feather Fall.
+eitr: Nothing in The Elephant in the Room is about this feat. Mounted Combat and Ride-By Attack are still there, and Power Attack is free for you and for the beast.
+house: **Two other ways to an unusual mount** are in the builder too, and both keep a full companion. [[Genie-Touched Companion]] makes a horse with energy resistance and three gifts; one breed walks on air at 8th level. [[Companion Figurine]] turns a figurine into your companion: the ebony fly flies at 8th, and it only turns back to stone when it is killed. For fighting on horseback we prefer either of them to this feat.
+ask: Which **beasts** live in your world, and what do they think of a saddle?
+ask: What does the beast **take as class levels**? The builder counts them as fighter levels.
+simNote: We took the numbers from this builder: the printed stat block, and fighter levels for the difference to the cohort level that is allowed. Average damage of a full round against every published monster of about your level. **With spells** means Greater Magic Fang, Bull's Strength, Barkskin and Strong Jaw. **Wins alone** is how often it beat one such monster in 3,000 rolled duels with these spells.

@@ -24,44 +24,62 @@ const evoRows = cls => ((C.evo = C.evo || {})[cls] = C.evo[cls] || []);
 const EVO_ENERGY = ['acid', 'cold', 'electricity', 'fire'], EVO_ALIGN = ['chaotic', 'evil', 'good', 'lawful'];
 const EVO_ONE_ATTACK = ['Which attack', ['bite', 'claws', 'gore', 'hooves', 'pincers', 'slam', 'sting', 'tail slap', 'tentacle', 'wing buffet']];
 const EVO_CLAWS = ['', ['instead of claws']];
+const EVO_SPELLS = Object.fromEntries(Object.entries({ // the spells the magic evolutions choose from
+  'basic magic': 'acid splash,dancing lights,daze,detect magic,flare,ghost sound,light,mage hand,ray of frost,stabilize,touch of fatigue',
+  'minor magic': 'burning hands,comprehend languages,cure light wounds,detect chaos,detect evil,detect good,detect law,magic missile,obscuring mist,silent image,vanish (self only),ventriloquism',
+  'major magic': 'acid arrow,cure moderate wounds,darkness,daze monster,glide,invisibility (self only),lesser restoration,levitate,minor image,scorching ray,see invisibility,spider climb',
+  'ultimate magic': 'arcane sight,create food and water,cure serious wounds,daylight,fireball,fly,gaseous form,lightning bolt,major image,stinking cloud,tongues,water breathing',
+  'basic psychic magic': 'dancing lights,detect magic,ghost sound,grave words,know direction,lullaby,mage hand,open/close,telekinetic projectile',
+  'intermediate psychic magic': 'compel hostility,lesser confusion,hypnotism,mind thrust I,vanish', 'advanced psychic magic': 'darkness,detect thoughts,disfiguring touch,id insinuation I,mind thrust II,touch of idiocy',
+  'superior psychic magic': "confusion,deeper darkness,displacement,jester's jaunt,id insinuation II,mind thrust III",
+}).map(([k, l]) => [k, ['Which spell', l.split(',')]]));
 const EVO_ASK = {
   'ability increase': ['Which ability', ABIL], limbs: ['Arms or legs', ['arms', 'legs']], large: ['Large', ['Large', 'Huge']], flight: ['Wings', ['wings', 'magic']], 'weapon training': ['Simple', ['simple', 'martial']],
   'damage reduction': ['Beaten by', [...EVO_ALIGN.map(a => 'DR 5/' + a), ...EVO_ALIGN.map(a => 'DR 10/' + a)]], resistance: ['Which energy', [...EVO_ENERGY, 'sonic']], immunity: ['Which energy', [...EVO_ENERGY, 'sonic']],
   'energy attacks': ['Which energy', EVO_ENERGY], 'breath weapon': ['Which energy', EVO_ENERGY], skilled: ['Which skill', D.skills.map(s => s.n)], slam: EVO_CLAWS, hooves: EVO_CLAWS, pincers: EVO_CLAWS,
   ...Object.fromEntries(['reach', 'grab', 'improved damage', 'bleed', 'pull', 'push'].map(k => [k, EVO_ONE_ATTACK])), poison: ['Which attack', ['bite', 'sting']],
+  disease: ['Which disease', ['bubonic plague', 'filth fever', 'leprosy', 'red ache', 'shakes', 'demon fever', 'devil chills', 'slimy doom']], 'alignment smite': ['Smites', EVO_ALIGN], ...EVO_SPELLS,
 };
-const EVO_MORE = { large: c => c === 'Huge' ? 6 : 0, flight: c => c === 'magic' ? 2 : 0, 'weapon training': c => c === 'martial' ? 2 : 0, 'damage reduction': c => /10/.test(c) ? 2 : 0 };
+/** An evolution's choice for this class. The unchained Damage Reduction adds 5 to what the subtype gives, so there is nothing to choose. */
+const evoAsk = (cls, k) => k === 'damage reduction' && petLike(cls) === 'Summoner (Unchained)' ? null : EVO_ASK[k];
+const EVO_MORE = { large: c => c === 'Huge' ? 6 : 0, flight: c => c === 'magic' ? 2 : 0, 'weapon training': c => c === 'martial' ? 2 : 0, 'damage reduction': c => /10/.test(c) ? 2 : 0, disease: c => /demon fever|devil chills|slimy doom/.test(c) ? 2 : 0 };
 /** The choice made for an evolution; "Ability Increase (Str)" typed as the name counts too. */
 const evoChoice = r => r.c || (EVO_ASK[evoKey(r.n)] || ['', []])[1].find(o => lc(o) === lc(featParam(r.n))) || '';
 /** The listed cost, with what its choice adds; Strength or Constitution of a Large or Huge eidolon costs double. */
 function evoAutoCost(cls, r) {
   const k = evoKey(r.n), base = EVO_COST[petLike(cls)].get(k); if (base == null) return null;
   const c = evoChoice(r), big = k === 'ability increase' && (c === 'Str' || c === 'Con') && evoRows(cls).some(x => evoKey(x.n || '') === 'large');
-  return base * (big ? 2 : 1) + (EVO_MORE[k] ? EVO_MORE[k](c) : 0);
+  return base * (big ? 2 : 1) + (EVO_MORE[k] && evoAsk(cls, k) ? EVO_MORE[k](c) : 0);
 }
 const evoCostOf = (cls, r) => r.cost !== '' && r.cost != null ? +r.cost || 0 : evoAutoCost(cls, r);
-const evoPool = (cls, n) => { const l = petLevel(cls, n); return Math.max(0, EVO[petLike(cls)].pool[l - 1] + petPoolBonus(cls, l)); };
+const evoPool = (cls, n) => { const l = petLevel(cls, n); return Math.max(0, EVO[petLike(cls)].pool[l - 1] + petPoolBonus(cls, l) - evoAspect(cls, n).cost); };
+/** The Aspect class feature: points of the pool the summoner takes for themselves. { most, points, cost: what the pool loses }. */
+function evoAspect(cls, n) {
+  const greater = n >= 18 && !replacedBy('greater aspect'), most = greater ? 6 : n >= 10 && !replacedBy('aspect') ? 2 : 0, points = Math.min(most, Math.max(0, +petSet(cls).aspect || 0));
+  return { most, points, cost: greater ? Math.ceil(points / 2) : points };
+}
+/** An avian or tauric eidolon starts Small: Medium or larger costs 2 points (Cohorts and Companions). */
+const evoSizeCost = cls => { const f = petForm(cls); return f && f.small && (petSet(cls).size === 'Medium' || evoRows(cls).some(r => evoKey(r.n || '') === 'large')) ? 2 : 0; };
 const evoMaxAttacks = (cls, n) => Math.min(EVO_MAX_ATTACKS[petLevel(cls, n) - 1], ...petArchs(cls).map(a => a.maxAttacks || Infinity));
-function evoSpent(cls) { return evoRows(cls).reduce((t, r) => t + (r.n ? evoCostOf(cls, r) || 0 : 0), 0); }
+function evoSpent(cls) { return evoRows(cls).reduce((t, r) => t + (r.n ? evoCostOf(cls, r) || 0 : 0), evoSizeCost(cls)); }
 
 function evoCard(cls, n) {
   const E = EVO[petLike(cls)]; if (!E || n < 1 || petGone(cls)) return '';
-  const pool = evoPool(cls, n), spent = evoSpent(cls), rows = evoRows(cls), recs = COPT.get(E.grp) || [];
+  const pool = evoPool(cls, n), spent = evoSpent(cls), rows = evoRows(cls), recs = COPT.get(E.grp) || [], c = (R.pets || {})[cls] || {}, bad = c.problems || { rows: {}, all: [] }, aspect = evoAspect(cls, n), size = evoSizeCost(cls);
   const listId = 'evo-' + E.grp;
   datalist(listId, listId + recs.length, () => recs.map(r => { const c = EVO_COST[petLike(cls)].get(evoKey(r.n)); return `<option value="${esc(r.n.replace(/\s*\((Ex|Su|Sp|Ex or Su)\)/g, ''))}" label="${c ? c + ' pt' + (c > 1 ? 's' : '') : ''}${r.min ? ' · from level ' + r.min : ''}"></option>`; }).join(''));
   let h = `<div class="card"><h2>Eidolon evolutions <span class="small mut">${esc(cls)} level ${n}: pool ${pool} points, at most ${evoMaxAttacks(cls, n)} natural attacks</span></h2>
     <div class="issue ${spent > pool ? 'bad' : spent === pool ? 'ok' : 'warn'}">${spent} of ${pool} evolution points spent${spent > pool ? ': that is more than the pool' : spent < pool ? ` (${pool - spent} left)` : ''}.</div>
     <table class="picks"><tr><th>Evolution</th><th>Choice</th><th class="n">Points</th><th>What it does</th><th></th></tr>`;
   rows.forEach((r, i) => {
-    const rec = r.n ? recs.find(x => evoKey(x.n) === evoKey(r.n)) : null, auto = r.n ? evoAutoCost(cls, r) : null, ask = EVO_ASK[evoKey(r.n || '')];
-    const low = rec && rec.min && rec.min > n;
+    const rec = r.n ? recs.find(x => evoKey(x.n) === evoKey(r.n)) : null, auto = r.n ? evoAutoCost(cls, r) : null, ask = evoAsk(cls, evoKey(r.n || '')), why = bad.rows[i] || (rec && rec.min > petLevel(cls, n) && [`needs summoner level ${rec.min}`]) || [];
     h += `<tr><td><input list="${listId}" data-p="evo.${cls}.${i}.n" value="${esc(r.n || '')}" placeholder="Evolution…" style="width:220px"></td>
       <td>${ask ? sel(`evo.${cls}.${i}.c`, [['', ask[0] ? ask[0] + '…' : 'extra'], ...ask[1]], `aria-label="${esc(r.n)}: choice" style="max-width:150px"`) : ''}</td>
       <td class="n"><input type="number" min="0" data-p="evo.${cls}.${i}.cost" value="${esc(r.cost ?? '')}" placeholder="${auto ?? '?'}" style="width:60px" title="Empty = the listed cost, with what the choice adds. Type a number only to spend more on it."></td>
-      <td class="small">${rec ? abilityFold(rec.n, rec.text, '', rec) : r.n ? '<span class="warn">not found in the reference files; type its cost</span>' : ''}${low ? ` <span class="warn">needs ${esc(cls)} level ${rec.min}</span>` : ''}</td>
+      <td class="small">${rec ? abilityFold(rec.n, rec.text, '', rec) : r.n ? '<span class="warn">not found in the reference files; type its cost</span>' : ''}${why.length ? ` <span class="warn">${esc(cap(why.join('; ')))}.</span>` : ''}</td>
       <td><button class="btn x" data-del="evo.${cls}" data-i="${i}" title="Remove">×</button></td></tr>`;
   });
-  return h + `</table><div class="row"><button class="btn" data-act="evoAdd" data-cls="${esc(cls)}">Add evolution</button></div>
+  return h + `</table><div class="row"><button class="btn" data-act="evoAdd" data-cls="${esc(cls)}">Add evolution</button>${aspect.most ? ` <label>Aspect: points for yourself ${inp(`pet.${cls}.aspect`, 'number', `min="0" max="${aspect.most}" style="width:60px" placeholder="0" title="Up to ${aspect.most}. ${aspect.most > 2 ? 'The pool loses 1 point for every 2.' : 'The pool loses as many.'} Note the evolutions you give yourself under your own features."`)}</label>` : ''}</div>${bad.all.map(t => `<div class="issue warn">${esc(t)}</div>`).join('')}${size ? '<p class="small">2 points of the pool make this base form Medium.</p>' : ''}
     <p class="hint">Points come from each evolution's cost group (1 to 4 points). To take one again, add another row. The choice sets the price (Huge, magical flight, Strength of a Large eidolon); type the points only to spend extra, such as faster flight. The free evolutions of the base form${cls.includes('Unchained') ? ' and subtype' : ''} don't use the pool; list only the ones you buy.</p></div>`;
 }
 /* Feats of an eidolon or phantom: as many as its Hit Dice give (Eidolon and Phantom tables). Stored in C.petFeats[class] = [names]. */
@@ -70,8 +88,8 @@ const petLike = cls => drakeOf(cls) ? 'Drake' : PETS[cls] ? cls : (Object.entrie
 const PETS = { 'Summoner': 'eidolon', 'Summoner (Unchained)': 'eidolon', 'Spiritualist': 'phantom', 'Drake': 'drake' }; // Drake: a drake companion (75-drake.js)
 const petHD = n => Math.min(n, 20) - Math.floor(Math.min(n, 20) / 4);
 const petFeatCount = n => 1 + Math.floor((petHD(n) - 1) / 2);
-/** Feats this eidolon or phantom has: by its Hit Dice, plus the Extra Feat evolution. A synthesist's has none. */
-const petFeatSlots = (cls, n) => petArchs(cls).some(a => a.bare) ? 0 : petFeatCount(petLevel(cls, n)) + (EVO[petLike(cls)] ? evoRows(cls).filter(r => evoKey(r.n || '') === 'extra feat').length : 0);
+/** Feats this eidolon or phantom has: by its Hit Dice, plus the Extra Feat evolution (bought, or given by the subtype). A synthesist's has none. */
+const petFeatSlots = (cls, n) => petArchs(cls).some(a => a.bare) ? 0 : petFeatCount(petLevel(cls, n)) + (EVO[petLike(cls)] ? [...evoRows(cls).map(r => evoKey(r.n || '')), ...petLaterEvos(cls, petLevel(cls, n)).map(e => e.k)].filter(k => k === 'extra feat').length : fcbForCreature(/\bphantom\b/, cls).feats);
 /** What was filled in by position (petFeats.Summoner.0): a list, whether the save has a list or { 0: ... }. */
 const byPosition = o => Array.isArray(o) ? o : Object.entries(o || {}).reduce((l, [i, v]) => { l[+i] = v; return l; }, []);
 const petFeats = (cls, n) => byPosition((C.petFeats || {})[cls]).slice(0, petFeatSlots(cls, n)).filter(Boolean);
@@ -101,6 +119,8 @@ function evoPointsTodo(cls, n) {
 function evoOpen(cls, n, O) {
   if (!EVO[petLike(cls)] || n < 1 || petGone(cls)) return; const pool = evoPool(cls, n), spent = evoSpent(cls);
   if (spent > pool) O.push({ id: 'evo:' + cls, label: 'CHECK', bad: true, title: `Eidolon evolutions: ${spent} points for a pool of ${pool}`, body: 'Remove an evolution on the Class tab, or check the points typed in.' });
+  const c = R && R.pets && R.pets[cls], P = c && c.problems, names = P ? [...Object.entries(P.rows).map(([i, t]) => `${(evoRows(cls)[i] || {}).n}: ${t.join('; ')}`), ...P.all] : [];
+  if (names.length) O.push({ id: 'evoneeds:' + cls, label: 'CHECK', bad: true, title: 'Eidolon evolutions that don\'t fit', body: esc(names.join('. ')) });
   petOpen(cls, O); // 75-pet-view.js
 }
 document.addEventListener('click', e => {

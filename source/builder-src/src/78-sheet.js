@@ -1,6 +1,6 @@
 /* ---------- character sheet (Vessa layout) ----------
    The sheet is laid out like the Vessa Thrennic level-12 sheet: four letter-size pages (1 abilities, defense,
-   saves, combat, attacks, proficiencies, special abilities; 2 skills, race, feats, traits, gear; 3 spells and per-day resources;
+   saves, combat, attacks, abilities to use, proficiencies, class features; 2 skills, race, feats, traits, gear; 3 spells and companions;
    4 summary and tactics, rulings, round tracker, plus the leveling chart; 5 portrait and backstory, only when the
    Story tab has either). It opens and closes with the Sheet
    toggle in the top-right corner (or the S key), sits beside the tabs on a wide screen, and is rebuilt from R after
@@ -51,11 +51,11 @@ function sheetPage1(R) {
   // saves | initiative, speed, combat
   h += `<div class="sgrid g2"><div>${shead('Saving throws')}${sheetSaves(R)}</div><div>${shead('Initiative / speed / combat')}${sheetCombat(R)}</div></div>`;
   h += shead('Attacks') + sheetAttacks(R);
+  h += sheetAbilities(R); // uses per day, gear, at will, hero points (82-abilities-view.js)
   h += shead('Proficiencies') + sheetProficiencies(); // 77-proficiency-view.js
-  h += sheetHero(R); // hero points and the soul kind (74-soul-view.js)
+  h += sheetSoul(R); // the soul kind (74-soul-view.js)
   h += sheetRituals(); // ritual paths and soul jars (74-soul-rituals-view.js)
-  h += sheetPowers(R); // extra powers (74-custom-powers-view.js)
-  h += shead('Special abilities & class features') + sheetSpecial(R);
+  h += shead('Class features & always on') + sheetSpecial(R);
   return h;
 }
 function sheetDefense(R) {
@@ -121,17 +121,19 @@ function sheetFeatures() {
 const featureTitle = f => f.n + (f.note ? ': ' + f.note : '');
 function sheetSpecial(R) {
   const boxes = hookAll('sheetBoxes', (f, n) => f(R, n)).join('') + optionalBoxes(R);
-  const feats = sheetFeatures();
+  const shown = abilitiesShown(R), feats = sheetFeatures().filter(f => !shown.has(f)), gone = feats.filter(f => f.rep); // what is counted stands under Abilities to use
   const rows = [
-    ...hbAbilityRows().filter(r => !['soul-kind', 'power'].includes(r.e.type)).map(r => [`<b>${esc(r.e.n)}</b>`, `${esc(r.type)} (homebrew): ${esc(r.line)}`]), // boons... (56-homebrew-packs.js); the soul kind and the extra powers have a section of their own
+    ...hbAbilityRows(R).filter(r => !['soul-kind', 'power'].includes(r.e.type)).map(r => [`<a class="sk" data-act="hbText" data-id="${esc(r.e.id)}">${esc(r.e.n)}</a>`, `${esc(r.type)} (homebrew): ${esc(r.line)}`]), // boons... (56-homebrew-packs.js); the soul kind and the extra powers have a section of their own
     ...(R.mythic ? [[`<b>Mythic ${esc(R.mythic.path)} ${R.mythic.tier}</b>`, `Mythic power ${R.mythic.power}/day, surge +${R.mythic.surge}; ${esc(R.mythic.features.join(', '))}`], ...R.mythic.abilities.map(a => [`<b>${esc(a.n)}</b>`, `Path ability (${esc(a.path)}, tier ${a.tier})`]), ...R.mythic.feats.map(f => [`<b>${esc(f)}</b>`, 'Mythic feat'])] : []), // 99-mythic.js
     ...C.archetypes.map(an => { const a = ARCH.get(lc(an)); return [sLink('arch', an), 'Archetype' + (a && (a.repl || []).length ? ': replaces ' + esc(a.repl.join(', ')) : '')]; }),
-    ...choicePicks().map(p => [(p.depth ? SUB_MARK : '') + (p.grp && p.rec && p.rec.text ? `<a class="sk" data-copt="${esc(p.grp + '|' + p.rec.n)}">${esc(p.n)}</a>` : `<b>${esc(p.n)}</b>`), `${esc(p.label)} (${esc(p.cls)}${p.k ? ' ' + p.k : ''})${p.rec && p.rec.text ? ': ' + esc(briefText(p.rec.text, 110)) : ''}`]),
+    ...choicePicks().filter(p => !shown.has(p)).map(p => [`${p.depth ? SUB_MARK : ''}<b>${esc(p.n)}</b><span class="abfrom">${esc(p.label)}, ${esc(p.cls)}${p.k ? ' ' + p.k : ''}</span>`, p.rec && p.rec.text ? whatHtml(`pick:${p.cls}|${p.label}|${p.n}`, p.rec.text, { whole: 120, brief: 110 }) : '']),
     ...heldClasses().flatMap(([c, n]) => petSheetRows(c, n)),
-    ...feats.map(f => [f.rep ? `<span class="strike">${esc(f.n)}</span>` : `<b>${esc(featureTitle(f))}</b>`, f.rep ? `replaced by ${esc(f.rep)}` : f.cls === OBEY ? esc(briefText(f.text, 110)) : f.cls === SOUL_CLASS ? esc(borrowedSource().replace(/^[^:]*: /, '')) : `${f.cls === VMC ? esc(`${vmcClass()} (variant multiclass), level`) : esc(f.cls)} ${f.n0}${f.last !== f.n0 ? ` (improves to class level ${f.last})` : ''}${f.arch ? ` (${esc(f.arch)})` : ''}`])
+    ...feats.filter(f => !f.rep).map(f => { const own = f.cls === OBEY || f.cls === SOUL_CLASS;
+      return [`<b>${esc(cap(featureTitle(f)))}</b><span class="abfrom">${f.cls === SOUL_CLASS ? esc(borrowedSource().replace(/^[^:]*: /, '')) : f.cls === OBEY ? '' : esc(featureFrom(f)) + (f.last !== f.n0 ? `, better at ${f.last}` : '')}</span>`, whatHtml('ft:' + f.cls + '|' + f.n, own ? f.text || featureOwnText(f) : featureOwnText(f), { whole: 120, brief: 110 })]; })
   ];
   return (boxes ? `<div class="cboxes">${boxes}</div>` : '') +
     (rows.length ? `<table class="sab">${rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>` : '<p class="snote">No class features yet.</p>') +
+    (gone.length ? `<p class="snote"><b>Traded away:</b> ${gone.map(f => `<span class="strike">${esc(f.n)}</span> (${esc(f.rep)})`).join(', ')}</p>` : '') +
     hookAll('sheetNotes', (f, n) => f(R, n)).join('') +
     `<p class="snote">Values include the gear and bonuses marked On (Gear &amp; wealth tab).</p>`;
 }
@@ -150,7 +152,7 @@ function sheetPage2(R) {
   h += shead('Traits & class choices') + `<div class="scol2">${C.traits.map(t => `<div>${sLink('trait', t.n)} <span class="small">${esc(t.effect || '')}</span></div>`).join('') || '<div class="mut">No traits yet.</div>'}</div>
    <div class="sline2">${[C.school && sLink('rule', C.school), C.bloodline && esc('Bloodline: ' + C.bloodline), domainsOf('Cleric').length && esc('Domains: ' + domainsOf('Cleric').map(d => d.n).join(', ')), (C.blessings || []).length && esc('Blessings: ' + C.blessings.join(', ')), C.deity && esc('Deity: ' + C.deity),
       ...fcbSheet()].filter(Boolean).join(' &nbsp; ')}</div>`;
-  h += shead('Gear (market / paid)') + `<table class="stb gear"><tr><th>Item</th><th class="n">Market</th><th class="n">Paid</th><th class="n">Sells for</th><th>Notes</th></tr>${C.gear.map(g => `<tr class="${g.off ? 'na' : ''}"><td>${findItem(g.item) ? sLink('item', g.item) : esc(g.item)}${g.forComp ? ' <span class="small mut">(companion)</span>' : ''}</td><td class="n">${(+g.market || 0).toLocaleString()}</td><td class="n">${gearPaid(g).toLocaleString()}</td><td class="n">${gearSell(g).toLocaleString()}</td><td class="small">${esc([g.how, g.note].filter(Boolean).join(' · '))}${g.effects ? ' · ' + fxSummary(g.effects) : ''}</td></tr>`).join('') || '<tr><td colspan="5" class="mut">No gear yet (Gear &amp; wealth tab).</td></tr>'}
+  h += shead('Gear (market / paid)') + `<table class="stb gear"><tr><th>Item</th><th class="n">Market</th><th class="n">Paid</th><th class="n">Sells for</th><th>Notes</th></tr>${C.gear.map(g => `<tr class="${g.off ? 'na' : ''}"><td>${findItem(g.item) ? sLink('item', g.item) : esc(g.item)}${g.forComp ? ' <span class="small mut">(companion)</span>' : ''}</td><td class="n">${(+g.market || 0).toLocaleString()}</td><td class="n">${gearPaid(g).toLocaleString()}</td><td class="n">${gearSell(g).toLocaleString()}</td><td class="small">${esc([g.how, chargesSay(g), g.note].filter(Boolean).join(' · '))}${g.effects ? ' · ' + fxSummary(g.effects) : ''}</td></tr>`).join('') || '<tr><td colspan="5" class="mut">No gear yet (Gear &amp; wealth tab).</td></tr>'}
    <tr class="tot"><td>TOTALS</td><td class="n">${R.wealth.market.toLocaleString()}</td><td class="n">${sn('paid', R.wealth.paid.toLocaleString(), 'wealth', 'u')}</td><td class="n">${R.wealth.sell.toLocaleString()}</td><td>Unspent: ${gp(R.wealth.left)}${R.wealth.feats ? ` (after ${gp(R.wealth.feats)} of bought feats)` : ''} · WBL ${gp(R.wealth.budget)}</td></tr></table>`;
   return h;
 }
@@ -165,7 +167,7 @@ function sheetRace() {
   return `<table class="srace">${[...std, ...alt].join('') || '<tr><td class="mut">No racial traits listed.</td></tr>'}</table>`;
 }
 
-/* ----- page 3: spells, companion, per-day resources ----- */
+/* ----- page 3: spells, companion ----- */
 function sheetPage3(R) {
   let h = '';
   for (const K of R.casterCalc) h += withCaster(K, () => sheetSpells(K));
@@ -176,10 +178,6 @@ function sheetPage3(R) {
   const wild = wildSheetCard(R); if (wild) h += shead('Wild shape') + `<div class="sinset">${wild}</div>`; // 75-wild-shape-view.js
   const coh = cohortSheetLine(R); if (coh) h += shead('Leadership') + `<div class="sinset">${coh}</div>`; // 77-cohort.js
   const cards = hookAll('sheetCards', (f, n) => f(R, n)).join(''); if (cards) h += `<div class="sinset">${cards}</div>`;
-  const box = (key, n) => { const used = +(C.used[key] || 0); let s = ''; for (let i = 0; i < n; i++) s += `<span class="box ${i < used ? 'used' : ''}" data-box="${key}" data-i="${i}"></span>`; return s; };
-  const tr = resourceBoxes(R, box); // 82-resources.js
-  const soul = soulLikes().map(s => `<p class="small"><b>${esc(s.n)}</b> (${esc(soulHow(s))}; ${esc(s.src)})</p>`).join(''); // 57-soul-kinds.js
-  h += shead('Spell-like abilities and uses per day') + `<div class="sres">${tr + soul || '<p class="snote">Nothing with uses per day.</p>'}<button class="btn noprint" data-act="rest">New day (clear all boxes)</button></div>`;
   return h;
 }
 function sheetSpells(K) {

@@ -1,0 +1,76 @@
+= companion|Strong from the Start
+for: Druid
+role: Early levels
+cls: Animal companion of a Druid
+pitch: Most companions become good at 7th. These two are good from the first day. If your game starts at 1st and may end at 6th, take one of them, and change to something bigger later if you like.
+how: **They grow early.** The ape becomes Large at 4th, the bear Medium at 4th. Cats, raptors and wolves wait until 7th.
+how: **Three attacks from the start,** a bite and two claws, each with full Strength.
+how: **[[Share Spells|https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid]] is why a druid does this best.** A druid spell that says "Target: you" may go on the animal instead, by touch. And the big druid buffs for animals are made for exactly this.
+setup: Ability raises | Strength at 4th, 9th, 14th and 20th druid level, unless the build says otherwise. The card fills them in.
+setup: Tricks | Attack, taught twice so that it also goes for undead and other odd things, then come, defend, down, guard and heel. Telling your own animal to do a trick it knows is a free action. An animal with Intelligence 1 learns only half as many: attack twice, come and heel.
+setup: Changing later | You may let an animal go and call a new one with a ceremony of 24 hours. The classic plan is the ape until 6th and a big cat from 7th. Nothing is lost except the good memories.
+@1-3 | Better than the fighter
+take: 1 | Your spell: Acid Maw
+take: 3 | Your 2nd-level spells: Bull's Strength, Barkskin
+why: At 2nd the bear does 11 damage a round with [[Acid Maw]], the ape 8, a big cat about 8. The bear also has 19 hit points. [[Bull's Strength]] at 3rd adds 57%.
+play: **Before the fight:** Acid Maw, from 3rd also Bull's Strength. **Round 1:** it charges, one bite or claw. **From round 2:** all three attacks. **You:** [[Entangle]] behind the first enemy, so the others come one by one.
+@4-6 | Its best levels
+take: 4 | The ape is Large, reaches 10 feet and has +8 Strength. The bear is Medium with +4
+take: 5 | Your 3rd-level spell: Greater Magic Fang, +1 on all its weapons
+why: At 5th the ape does 31 a round with your spells and wins 96% of its fights alone, the bear 27 and 93%. No other animal with this kind of body comes close here. Only the constrictor snake does, see "The Squeezers".
+play: **In the morning:** [[Greater Magic Fang]]. **At the door:** Bull's Strength, Acid Maw. **The ape** stands one square back and lets its arms do the work: whoever walks up to it gets hit first. **The bear** stands in the door.
+@7-8 | The others catch up
+take: 7 | Your 4th-level spells: Strong Jaw, Atavism
+why: They are still fine, but now a big cat charges for more than 80. The ape does 17 on the charge and 42 later. The charge is the problem: without pounce it is a single attack. This is the moment to change animals, if you want to.
+play: **At the door:** [[Strong Jaw]], [[Atavism]]. **Round 1:** let the enemy come, if you can. Every round in which it makes all three attacks is worth three charges.
+@9-20 | For love, not for numbers
+take: 9 | Your 5th-level spell: Animal Growth
+why: With [[Animal Growth]] and the other two the ape still does 73 a round at 9th and 67 at 16th. That is a good fighter's work. It is about as much as the cat in a long fight, and a lot less in the first round.
+play: **At the door:** Animal Growth, Strong Jaw, Atavism. **Then** put it where the enemy has to come to it. A Huge ape reaches 15 feet.
+math: What size is worth at 4th. | The ape grows at 4th, and gets +8 Strength. // +4 to hit and +4 damage on each of three attacks, minus 1 to hit for being Large. // At 3rd it does 7 a round without spells, at 4th 18. // The big cat gets the same growth three levels later. Those three levels are what this guide is about.
+math: Which one? | **1st to 3rd:** the bear, 11 against 8 a round at 2nd, and more hit points. // **4th to 6th:** the ape, 31 against 27, and it reaches 10 feet. // **Indoors and in tunnels:** the bear. It stays Medium. // **Climbing:** the ape, 30 feet a round straight up a wall.
+math: One spell only: which? | At 5th, on the ape that already has Greater Magic Fang. // [[Bull's Strength]] 38%, [[Acid Maw]] 19%, [[Pouncing Fury]] 15%. // Pouncing Fury is a personal spell and lets it use both claws after a charge. Good when the enemy never comes to you.
+items: Barding | a mithral chain shirt by 5th: +4 AC with no penalty that matters, so it needs no feat. Later put the magic on it: +5, +7, +9 in all by 10th, 14th and 18th
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th, +6 by 15th
+items: Cloak of Resistance | by 7th. A failed Will save is the usual way to lose the animal
+items: Pearl of Power (5th) | 25,000 gp, from 12th: one more Animal Growth a day
+weak: **The first round.** One attack on a charge. Cats and raptors make five.
+weak: **Later levels.** From 13th without your spells it wins about a third of its fights alone, less than most animals in these guides.
+weak: **Atavism makes it forget.** Until the spell ends it knows only "attack". You can't call it back, so don't cast it when somebody in the room should live.
+weak: **Magic that takes its mind.** Its Will save is low. Devotion gives +4 against enchantments from 6th, and Iron Will comes at 13th because damage comes first. If your table likes charm and hold spells, swap it to 5th.
+eitr: **What changes with The Elephant in the Room:** Power Attack and Weapon Finesse are free for everyone who meets the numbers, animals too. So the feat this build spends on them goes to something else, and "Use this build" puts that in by itself while the switch is on. All numbers in this guide are **without** the book. With it, expect the same damage and one more useful feat.
+house: The Gambit table plays with The Elephant in the Room, so leave that switch on there, and the card picks the feats for it. Hit points in the table here are averages. At that table the first die counts full and the others are rolled again until they are average or better, so a Gambit animal has some more.
+simNote: The animal of every class level with the feats of the build, the gear below and nothing else, against the published numbers of every monster of that level (one lower to one higher). **Charge / later** is the average damage of a charge and of every round after it, worked out from every attack roll, with Power Attack wherever it pays. **With your spells** means the spells on the card are already on it when the fight starts. **Holds it, trips it, stuns it** is the share of later rounds that end that way, with the spells. How often it wins a fight alone comes from 1,500 rolled fights. Gear: barding +4 from 5th, +5 at 10th, +7 at 14th, +9 at 18th; a Strength belt of +2 at 7th, +4 at 11th, +6 at 15th; an amulet of +1 at 11th up to +4 at 19th. Monsters only attack: no spells, no flying, no terrain. Real fights are messier.
+cast: 1-2 | Before a fight | Acid Maw
+cast: 3-6 | Before a fight | Bull's Strength; Acid Maw
+cast: 5-20 | In the morning | Greater Magic Fang
+cast: 7-8 | Before a fight | Strong Jaw; Atavism
+cast: 9-20 | Before a fight | Animal Growth; Strong Jaw; Atavism
+build: The Long Arms | Ape | The strongest animal from 4th to 6th. Large, long reach, climbs walls.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (bite)
+feat: 5 | Weapon Focus (bite) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+build: The Bear in the Cave | Bear | The strongest from 1st to 3rd, and it fits through every door.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (claw)
+feat: 5 | Weapon Focus (claw) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel

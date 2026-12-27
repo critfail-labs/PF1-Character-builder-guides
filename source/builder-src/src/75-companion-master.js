@@ -131,7 +131,7 @@ function giveFocus(G, name, fx) {
 /* ----- favored class bonuses that go to the animal, eidolon or phantom ----- */
 /** What the racial options with these words give their creature: { fx (parsed effects), natural, ranks, pool (evolution points), lines }. */
 function fcbForCreature(words, cls) {
-  const out = { fx: [], natural: [], ranks: 0, pool: 0, lines: [], speed: 0 };
+  const out = { fx: [], natural: [], ranks: 0, pool: 0, lines: [], speed: 0, feats: 0 };
   for (const p of fcbPicks()) {
     const s = fcbFirst(p.text), m = /\+?(\d+)(?:\/(\d+))?/.exec(s); if (!words.test(s) || (cls && p.cls !== cls) || !m) continue;
     const v = Math.floor(p.n * m[1] / (m[2] || 1)), src = fcbName(p), fx = t => { if (v) out.fx.push(...parseEffects(`${t} +${v}`, src)); }, dr = /\bDR (?:1\/|\/)?([a-z ]+)/.exec(s);
@@ -144,6 +144,7 @@ function fcbForCreature(words, cls) {
     else if (/luck bonus on (?:the )?saving throws/.test(s)) fx('saves luck');
     else if (/damage dealt by/.test(s)) fx('damage');
     else if (/evolution pool/.test(s)) out.pool += v;
+    else if (/of a bonus feat/.test(s)) out.feats += v;
     else out.lines.push([src, 1, `${s} (${fcbTally(p)})`]);
   }
   return out;

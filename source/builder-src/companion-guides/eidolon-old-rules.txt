@@ -1,0 +1,164 @@
+= eidolon|The Old Summoner's Monster
+kind: eidolon
+for: Summoner
+role: Damage
+cls: Eidolon of the original summoner (Advanced Player's Guide), four-legged or two-legged
+pitch: The original eidolon, with almost twice the evolution points of the new one. The strongest pet in the game, and the reason why many tables don't allow it.
+how: **Ask first.** The Gambit campaign, for example, only allows the unchained summoner. If your GM says no, look at The Pouncing Cat: the same idea with the new rules.
+how: **You have points for everything.** 3 at 1st level instead of 1, 14 at 10th instead of 8, 26 at 20th instead of 15. And [[Pounce|]] costs one point and is there from the first day.
+how: **The limit isn't points but attacks.** Three natural attacks at 1st, four at 4th, five at 9th, six at 14th, seven at 19th. A good build has exactly that many, and then makes each of them hurt more.
+how: **Two bodies.** The Old Cat charges and does everything at once. Four Arms stands still and tears: a bit more damage in the later rounds and a reach of 15 feet, but only one attack after a charge.
+setup: Ability raises | [[Strength|]] at 5th, 10th and 15th. Not with evolutions after Large: from then on two points of Strength cost four instead of two.
+setup: Energy | Take acid. The fewest monsters resist it.
+setup: Your own spells | You get [[Haste]] already at 4th level. That is two or three levels earlier than a wizard or sorcerer has it.
+@1-3 | Three points of trouble
+take: 1 | Claws, Pounce and Improved Natural Armor (Four Arms: a bite and +2 Strength)
+take: 2 | One more point: harder claws, or reach
+take: 3 | Old Cat: +2 Strength
+why: A bite and two claws right after a charge, at 1st level. Nobody else at the table does that. [[Enlarge Person]] adds about a third.
+play: **Before the door:** [[Mage Armor]] in the morning, Enlarge Person before the fight. **Round 1:** it charges. **You:** stay behind it and don't get hit. You are the weak spot, always.
+@4-7 | Haste before everybody else
+take: 4 | A fourth attack: horns, or two more claws. Your spells: Haste, Bull's Strength
+take: 5 | Energy Attacks
+take: 6 | Rend
+why: Now everything arrives at once: four attacks, 1d6 acid on each and [[Haste]] for one more. The Old Cat's first charge at 5th does 56 damage with your spells. The usual monster has 53 hit points.
+play: **Before the door:** Bull's Strength. **Round 1:** Haste and charge. **Four Arms** walks up in round 1 and does its work from round 2 on, or waits until they come.
+@8-13 | Large, and it stays that way
+take: 8 | Large: +8 Strength, reach
+take: 9 | A fifth attack
+take: 13 | Four Arms grows wings
+why: [[Large|]] costs four points and gives +8 [[Strength|]], bigger dice and reach. Nothing else comes near. From here on it is bigger than most of what it eats. Your job changes from making it stronger to keeping it alive and on target.
+play: **Before the door:** [[Heroism]], Enlarge Person if there is room for something Huge. **Round 1:** Haste. **After that** your own spells are free for the rest: walls, pits, [[Glitterdust]].
+@14-20 | Now with wings
+take: 14 | The Old Cat flies too, and has six attacks
+take: 16 | More skin
+take: 19 | A seventh attack: six claws and a bite
+why: Damage is no longer the question. It does two thirds of a usual monster's hit points in one round, without your help. The points go into wings and thick skin.
+play: **Spread it out.** At this level it can take the spotlight from the whole party. A nice habit: let it guard somebody, or let it take the second-biggest enemy.
+math: Why is it so strong? | 10th level, a full round with your spells, both against the same monsters. // **This one:** 177 on the charge. **The new one:** 126. // The old one owns Large, Rend, five attacks, energy, thick skin and still has a point over. The new one needs your biggest spell to be Large for some minutes. // Six points more in the pool, and pounce for one point instead of three: that is the whole difference.
+math: Large or something else at 8th? | +8 [[Strength|]] is +4 to hit and +4 damage on every attack, and the dice get bigger. // With four attacks at +13 against armor class 21 (65%): before, each did 3.5 + 6 = 9.5, together **25**. // After: +16 (size takes 1 off) hits 80%, each does 4.5 + 10 = 14.5, together **46**. // Almost twice the damage for four points.
+math: Haste or Enlarge Person? | More damage over a fight, one spell at a time. // **Old Cat at 4th:** Bull's Strength +53%, Haste +39%, Enlarge Person +29%. **At 10th:** Haste +21%, Enlarge Person +16%, Heroism +11%. // **Four Arms at 7th:** Haste +22%, Bull's Strength +13%, Enlarge Person +12%. // The better the eidolon gets, the less one more spell adds. That's the point where you should cast something else.
+math: Charge or stand? | At 10th, with all spells. **Old Cat:** 177 in the first round, 164 after that. **Four Arms:** 24, then 179. // Over three rounds: 505 against 382. The cat wins until the fifth round or so, and few fights last that long.
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th, +6 by 15th. You and the eidolon share the slot
+items: Amulet of Mighty Fists | +1 by 9th, +2 by 12th, +3 by 15th, +4 by 18th. Shared as well
+items: Wand of Enlarge Person | Until 6th level, so your slots go into Haste
+items: Pearl of Power (2nd) | One more Haste a day for 4,000 gp
+weak: **You.** Asleep, unconscious or dead: it is gone. Enemies who know that go for you.
+weak: **The table's patience.** If your pet does more than the fighter, the fighter's player notices. Talk about it before the first session.
+weak: **[[Dismissal]] and [[Banishment]]** send it home.
+weak: **Low doors and tight tunnels** from 8th. It is always Large.
+eitr: **Risky Strike** is free with The Elephant in the Room, so Power Attack at 3rd becomes Toughness. **Weapon Focus** and **Improved Critical** then count for bite, claws and horns together. It adds 1 to 5% damage: the build works without the book.
+house: The Gambit campaign doesn't allow the core summoner, only the unchained one. This guide is for other tables.
+ask: Is the **original summoner** allowed at all? Many GMs only take the version from MathFinder Unchained.
+ask: **Rake on a charge:** the [[Rake|]] evolution speaks of enemies it grapples. Our numbers don't count it.
+simNote: Each eidolon at every summoner level, with its feats, a belt of Strength from 7th and an amulet from 9th, against every monster of that level (one lower to one higher). **Alone** already has your morning spells on it, Mage Armor and from 7th Greater Magic Fang. **With your spells** adds the ones the guide tells you to cast. 4,000 rolled fights a level say how often the eidolon alone beats one such monster (99%+ is more than 99 of 100). Not counted: monsters' spells and special attacks and foes that fly out of reach.
+build: Old Cat | Quadruped | Pounces from 1st level, Large from 8th, flies from 14th.
+feat: 1 | Weapon Focus (claws) | Weapon Focus
+feat: 3 | Power Attack | Toughness
+feat: 6 | Improved Natural Attack (claws)
+feat: 9 | Combat Reflexes
+feat: 11 | Improved Critical (claws) | Improved Critical
+feat: 14 | Improved Natural Attack (bite)
+feat: 17 | Improved Initiative
+feat: 19 | Iron Will
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Str
+pick: 1 | evo | Claws
+pick: 1 | evo | Pounce
+pick: 1 | evo | Improved Natural Armor
+pick: 2 | evo | Improved Damage: claws
+pick: 3 | drop | Improved Damage: claws
+pick: 3 | evo | Ability Increase: Str
+pick: 4 | evo | Gore
+pick: 5 | drop | Improved Natural Armor
+pick: 5 | evo | Energy Attacks: acid
+pick: 6 | drop | Gore
+pick: 6 | evo | Rend
+pick: 6 | evo | Improved Natural Armor
+pick: 7 | drop | Ability Increase: Str
+pick: 7 | evo | Gore
+pick: 7 | evo | Improved Damage: claws
+pick: 8 | drop | Gore
+pick: 8 | drop | Improved Damage: claws
+pick: 8 | evo | Large: Large
+pick: 9 | drop | Energy Attacks: acid
+pick: 9 | evo | Limbs: arms
+pick: 9 | evo | Claws
+pick: 9 | evo | Improved Natural Armor
+pick: 10 | drop | Improved Natural Armor
+pick: 10 | evo | Energy Attacks: acid
+pick: 11 | evo | Improved Damage: claws
+pick: 12 | evo | Magic Attacks
+pick: 13 | evo | Improved Natural Armor
+pick: 14 | drop | Improved Damage: claws
+pick: 14 | drop | Improved Natural Armor
+pick: 14 | evo | Gore
+pick: 14 | evo | Flight: wings
+pick: 15 | evo | Improved Damage: claws
+pick: 16 | evo | Improved Natural Armor
+pick: 17 | evo | Improved Natural Armor
+pick: 18 | evo | Improved Damage: bite
+pick: 19 | drop | Gore
+pick: 19 | evo | Limbs: arms
+pick: 19 | evo | Claws
+pick: 19 | evo | Improved Natural Armor
+pick: 20 | evo | Scent
+cast: 1-3 | In the morning | Mage Armor
+cast: 1-3 | Before or in the fight | Enlarge Person
+cast: 4-6 | In the morning | Mage Armor
+cast: 4-6 | Before or in the fight | Bull's Strength; Haste (round 1)
+cast: 7-20 | In the morning | Mage Armor; Greater Magic Fang (+1 on all)
+cast: 7-20 | Before or in the fight | Enlarge Person; Heroism; Haste (round 1)
+build: Four Arms | Biped | Four claws and a bite, 15 feet of reach. Stands and tears.
+feat: 1 | Weapon Focus (claws) | Weapon Focus
+feat: 3 | Power Attack | Toughness
+feat: 6 | Improved Natural Attack (claws)
+feat: 9 | Combat Reflexes
+feat: 11 | Improved Critical (claws) | Improved Critical
+feat: 14 | Toughness | Improved Initiative
+feat: 17 | Lunge
+feat: 19 | Iron Will
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Str
+pick: 1 | evo | Bite
+pick: 1 | evo | Ability Increase: Str
+pick: 2 | evo | Reach: claws
+pick: 3 | evo | Improved Natural Armor
+pick: 4 | drop | Bite
+pick: 4 | evo | Limbs: arms
+pick: 4 | evo | Claws
+pick: 5 | drop | Improved Natural Armor
+pick: 5 | evo | Energy Attacks: acid
+pick: 6 | drop | Ability Increase: Str
+pick: 6 | evo | Rend
+pick: 6 | evo | Improved Natural Armor
+pick: 7 | drop | Improved Natural Armor
+pick: 7 | evo | Ability Increase: Str
+pick: 8 | drop | Reach: claws
+pick: 8 | drop | Ability Increase: Str
+pick: 8 | evo | Large: Large
+pick: 9 | evo | Bite
+pick: 9 | evo | Reach: claws
+pick: 10 | evo | Improved Natural Armor
+pick: 11 | evo | Improved Damage: claws
+pick: 12 | evo | Magic Attacks
+pick: 13 | drop | Improved Damage: claws
+pick: 13 | evo | Flight: wings
+pick: 14 | evo | Gore
+pick: 15 | evo | Improved Damage: claws
+pick: 16 | evo | Improved Natural Armor
+pick: 17 | evo | Improved Natural Armor
+pick: 18 | evo | Improved Natural Armor
+pick: 19 | drop | Gore
+pick: 19 | evo | Limbs: arms
+pick: 19 | evo | Claws
+pick: 19 | evo | Improved Damage: bite
+pick: 20 | evo | Scent
+cast: 1-3 | In the morning | Mage Armor
+cast: 1-3 | Before or in the fight | Enlarge Person
+cast: 4-6 | In the morning | Mage Armor
+cast: 4-6 | Before or in the fight | Bull's Strength; Haste (round 1)
+cast: 7-20 | In the morning | Mage Armor; Greater Magic Fang (+1 on all)
+cast: 7-20 | Before or in the fight | Enlarge Person; Heroism; Haste (round 1)

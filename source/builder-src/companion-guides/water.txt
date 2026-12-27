@@ -1,0 +1,92 @@
+= companion|Under Water
+for: Druid
+role: Water
+cls: Animal companion of a Druid
+pitch: For the campaign on a ship, in a swamp or below the sea. On dry land other animals are better. In the water nothing you could bring is.
+how: **Water changes the rules.** Swords and clubs do half damage below the surface and hit worse. Teeth don't. An animal with a swim speed also moves and fights there without a single check.
+how: **You need air, it doesn't.** Bring [[Water Breathing]] (3rd level, hours). [[Freedom of Movement]] (4th) lets you fight down there as if you stood on land.
+how: **[[Share Spells|https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid]] is why a druid does this best.** A druid spell that says "Target: you" may go on the animal instead, by touch. And the big druid buffs for animals are made for exactly this.
+setup: Ability raises | Strength at 4th, 9th, 14th and 20th druid level, unless the build says otherwise. The card fills them in.
+setup: Tricks | Attack, taught twice so that it also goes for undead and other odd things, then come, defend, down, guard and heel. Telling your own animal to do a trick it knows is a free action. An animal with Intelligence 1 learns only half as many: attack twice, come and heel.
+setup: Which build? | **The Crocodile** if you are on land half the time. **The Armored Fish** if you never are: it can't leave the water at all. **Many Arms** for scouting and for getting away, not for fighting.
+@1-3 | Something in the reeds
+take: 1 | Your spell: Acid Maw
+take: 3 | Your 2nd-level spells: Bull's Strength, Barkskin
+why: The Dunkleosteus and the crocodile do 7 a round at 2nd with [[Acid Maw]]. The octopus does 4, nearly all of it your acid.
+play: **From below:** let it wait under water, next to the bank or the boat. Surprise gives it a free turn. **You** stay on the boat and cast [[Entangle]] on whoever is on the shore.
+@4-6 | Pulling them under
+take: 4 | The crocodile grows to Medium and learns to grab
+take: 5 | Your 3rd-level spells: Greater Magic Fang, Water Breathing
+why: The crocodile bites, grabs and rolls: 13 a round, and it wins 86% of its fights at 5th. What it holds, it can pull under water. Who can't breathe there can't cast most spells there either.
+play: **In the morning:** [[Greater Magic Fang]]. **Round 1:** bite and grab. **Round 2:** it goes under with its catch. **You** need not do anything about that enemy any more.
+@7-8 | The armored fish grows
+take: 7 | The Dunkleosteus is Large and grabs. Your 4th-level spells: Strong Jaw, Atavism
+why: 25 a round with [[Strong Jaw]] and [[Atavism]], and it holds 44% of the time. The crocodile stays Medium, so it falls behind: 17.
+play: **Before you go in:** Strong Jaw, Atavism. Both last minutes, so cast them above the water.
+@9-20 | Lord of the lake
+take: 9 | Your 5th-level spell: Animal Growth
+take: 12 | Greater Magic Fang +3 on its bite
+why: With [[Animal Growth]] the Dunkleosteus does 78 a round and holds 83% of the time. That is as good as the best animals on land. The crocodile gets 52, the octopus 23.
+play: **Animal Growth, Strong Jaw, Atavism,** then let it hunt. **On land** the fish can't follow you. Many druids keep a second plan for such days: summoned animals, or wild shape.
+math: Fighting under water, 9th level. | A fighter with a longsword does 2d6+15, half of it below the surface, with -2 to hit: less than half of the usual. // The Dunkleosteus does all of its 78 there. // So down there your animal is worth two fighters or more. On land it is worth none.
+math: Crocodile or fish? | At 5th the crocodile is ahead, 86% against 80% of fights won. // From 7th the fish is: 25 against 17 a round, at 9th 78 against 52. // A crocodile that walks into the tavern with you is worth something too, though.
+math: What if there is no time to cast? | Every spell here costs you one turn. // **You heard them first:** cast everything outside the door. All of it lasts a minute a level or longer. // **They heard you first:** send the animal at once and cast one spell a round while it fights. From 9th start with Animal Growth: it reaches more than 100 feet, and it is worth more than the next two together. // **Two fights close together** share the same spells, so don't stop to search the room. // **Slots:** at 7th you have about two 4th-level spells a day, at 9th about two of the 5th level. Keep the best one for the fight that matters.
+items: Barding | a mithral chain shirt by 5th: +4 AC with no penalty that matters, so it needs no feat. Later put the magic on it: +5, +7, +9 in all by 10th, 14th and 18th
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th, +6 by 15th
+items: Cloak of Resistance | by 7th. A failed Will save is the usual way to lose the animal
+items: Pearl of Power (5th) | 25,000 gp, from 12th: one more Animal Growth a day
+weak: **Dry land.** The crocodile walks 20 feet, but it can sprint: once a minute, 40 feet. The octopus also crawls 20 feet. The fish lies there.
+weak: **The octopus** wins 15% of its fights at 9th without your spells. Take it for its ink, its 200 feet of jet and its eight arms, and keep it out of trouble.
+weak: **Atavism makes it forget.** Until the spell ends it knows only "attack". You can't call it back, so don't cast it when somebody in the room should live.
+weak: **Magic that takes its mind.** Its Will save is low. Devotion gives +4 against enchantments from 6th, and Iron Will comes at 13th because damage comes first. If your table likes charm and hold spells, swap it to 5th.
+eitr: **What changes with The Elephant in the Room:** Power Attack and Weapon Finesse are free for everyone who meets the numbers, animals too. So the feat this build spends on them goes to something else, and "Use this build" puts that in by itself while the switch is on. All numbers in this guide are **without** the book. With it, expect the same damage and one more useful feat.
+house: The Gambit table plays with The Elephant in the Room, so leave that switch on there, and the card picks the feats for it. Hit points in the table here are averages. At that table the first die counts full and the others are rolled again until they are average or better, so a Gambit animal has some more.
+ask: **Holding someone under water:** the rules let people hold their breath for twice their Constitution in rounds, less when they fight. Ask your GM how long a surprised enemy lasts.
+simNote: The animal of every class level with the feats of the build, the gear below and nothing else, against the published numbers of every monster of that level (one lower to one higher). **Charge / later** is the average damage of a charge and of every round after it, worked out from every attack roll, with Power Attack wherever it pays. **With your spells** means the spells on the card are already on it when the fight starts. **Holds it, trips it, stuns it** is the share of later rounds that end that way, with the spells. How often it wins a fight alone comes from 1,500 rolled fights. Gear: barding +4 from 5th, +5 at 10th, +7 at 14th, +9 at 18th; a Strength belt of +2 at 7th, +4 at 11th, +6 at 15th; an amulet of +1 at 11th up to +4 at 19th. Monsters only attack: no spells, no flying, no terrain. Real fights are messier.
+cast: 1-2 | Before a fight | Acid Maw
+cast: 3-6 | Before a fight | Bull's Strength; Acid Maw
+cast: 5-20 | In the morning | Greater Magic Fang
+cast: 7-8 | Before a fight | Strong Jaw; Atavism
+cast: 9-20 | Before a fight | Animal Growth; Strong Jaw; Atavism
+build: The Crocodile | Crocodile (Alligator) | Bites, grabs, rolls, and walks on land as well.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (bite)
+feat: 5 | Weapon Focus (bite) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, heel
+build: The Armored Fish | Dunkleosteus | As strong as the best land animals, but it can't leave the water.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (bite)
+feat: 5 | Weapon Focus (bite) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, heel
+build: Many Arms | Octopus | A clever escape artist with ink. For scouting, not for fighting.
+feat: 1 | Weapon Finesse | Toughness
+feat: 2 | Toughness | Dodge
+feat: 5 | Dodge | Weapon Focus (tentacle)
+feat: 8 | Weapon Focus (tentacle) | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel

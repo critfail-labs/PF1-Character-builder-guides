@@ -1,0 +1,77 @@
+= companion|Off Its Feet
+for: Druid
+role: Holding and tripping
+cls: Animal companion of a Druid
+pitch: One bite, and the enemy lies on the floor. Then the whole party hits it more easily, and it gets hit again when it stands up. This is the animal for a group with two or three other fighters.
+how: **Trip** comes free with the bite: when it hits, it may roll to throw the enemy down. No feat needed, and it can't be tripped back for trying.
+how: **What lying down costs.** -4 on its attacks, -4 AC against everyone next to it. Standing up is a move action, so it can't make a full attack, and everyone beside it gets a free swing.
+how: **[[Share Spells|https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid]] is why a druid does this best.** A druid spell that says "Target: you" may go on the animal instead, by touch. And the big druid buffs for animals are made for exactly this.
+setup: Ability raises | Strength at 4th, 9th, 14th and 20th druid level, unless the build says otherwise. The card fills them in.
+setup: Tricks | Attack, taught twice so that it also goes for undead and other odd things, then come, defend, down, guard and heel. Telling your own animal to do a trick it knows is a free action. An animal with Intelligence 1 learns only half as many: attack twice, come and heel.
+setup: Which build? | **The Wolf** is a wolf: 50 feet a round, a good nose, welcome in most towns. **The Horned Hunter** is a dinosaur that bites harder (83 against 71 a round at 9th) and doesn't fall over when it is dying, because it has ferocity.
+@1-3 | A dog with a plan
+take: 1 | Your spell: Acid Maw
+take: 3 | Your 2nd-level spells: Bull's Strength, Barkskin
+why: With one bite a round it is not strong yet, and it trips only 15% of the time. [[Acid Maw]] counts double here, 69% more damage on the wolf at 2nd, because the bite is all it has.
+play: **Before the fight:** Acid Maw. **Round 1:** the wolf goes first, then your friends. If it trips something, everybody profits. **You:** flank with it.
+@4-6 | Thin years
+take: 5 | Your 3rd-level spell: Greater Magic Fang
+why: These are the weakest levels of both: at 5th the wolf wins 27% of its fights alone, and 69% with your spells. Never let it fight alone now. [[Bull's Strength]] is worth 60% and helps the trip as well.
+play: **In the morning:** [[Greater Magic Fang]]. **At the door:** Bull's Strength, Acid Maw. **Always** together with a friend who hits hard: the wolf is there for the +4 and the free swing.
+@7-8 | Now it is a wolf from the stories
+take: 7 | Large, +8 Strength. Your 4th-level spells: Strong Jaw, Atavism
+why: [[Atavism]] gives +2 to the bite **and** +2 to the trip. With both spells the wolf throws its enemy down in 32% of its rounds.
+play: **At the door:** [[Strong Jaw]], Atavism. **Round 1:** it charges, bites, trips. **Your friends** walk up and get +4. **When the enemy stands up:** free swings for everyone beside it.
+@9-20 | The floor belongs to you
+take: 9 | Your 5th-level spell: Animal Growth. From now on it has a second bite
+take: 9 | Aspect of the Wolf, your other 5th-level spell: one extra trip a round
+take: 12 | Greater Magic Fang +3 on one weapon: perfect, it has only one
+why: The second bite doubles its chances. With [[Animal Growth]] and the other two it trips 70% of the time at 9th and 51% at 13th. After that monsters grow faster than it does, and many fly or have six legs: 34% at 16th.
+play: **At the door:** Animal Growth, Strong Jaw, Atavism. **Round 1:** the charge. **Later:** the first bite trips, the second bite goes in at +4. **With one slot over:** Aspect of the Wolf.
+math: Second bite, step by step. | 9th level, armor class 22, with the three spells. // The first bite hits almost always, and then it trips about two times in three. // Lying down, the enemy has -4 AC. The second bite comes with -5, so the two nearly cancel out. // That is why later rounds (71) are so much better than the charge (40), where it has only one bite.
+math: What it does for the others. | A fighter who hits the usual monster on a 10 hits a lying one on a 6: 75% instead of 55%, a third more damage. // With three such friends that is one more fighter at the table. // Each free swing when it stands up comes on top. // None of this is in the damage table, so read the "Trips it" column as well.
+math: What if there is no time to cast? | Every spell here costs you one turn. // **You heard them first:** cast everything outside the door. All of it lasts a minute a level or longer. // **They heard you first:** send the animal at once and cast one spell a round while it fights. From 9th start with Animal Growth: it reaches more than 100 feet, and it is worth more than the next two together. // **Two fights close together** share the same spells, so don't stop to search the room. // **Slots:** at 7th you have about two 4th-level spells a day, at 9th about two of the 5th level. Keep the best one for the fight that matters.
+items: Barding | a mithral chain shirt by 5th: +4 AC with no penalty that matters, so it needs no feat. Later put the magic on it: +5, +7, +9 in all by 10th, 14th and 18th
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th, +6 by 15th
+items: Cloak of Resistance | by 7th. A failed Will save is the usual way to lose the animal
+items: Pearl of Power (5th) | 25,000 gp, from 12th: one more Animal Growth a day
+weak: **What can't fall down:** things that fly, swim or crawl, snakes, oozes. Each pair of extra legs gives +4 against it.
+weak: **Alone it is ordinary.** In damage it is behind every cat and raptor.
+weak: **Atavism makes it forget.** Until the spell ends it knows only "attack". You can't call it back, so don't cast it when somebody in the room should live.
+weak: **Magic that takes its mind.** Its Will save is low. Devotion gives +4 against enchantments from 6th, and Iron Will comes at 13th because damage comes first. If your table likes charm and hold spells, swap it to 5th.
+eitr: **What changes with The Elephant in the Room:** Power Attack and Weapon Finesse are free for everyone who meets the numbers, animals too. So the feat this build spends on them goes to something else, and "Use this build" puts that in by itself while the switch is on. All numbers in this guide are **without** the book. With it, expect the same damage and one more useful feat.
+house: The Gambit table plays with The Elephant in the Room, so leave that switch on there, and the card picks the feats for it. Hit points in the table here are averages. At that table the first die counts full and the others are rolled again until they are average or better, so a Gambit animal has some more.
+simNote: The animal of every class level with the feats of the build, the gear below and nothing else, against the published numbers of every monster of that level (one lower to one higher). **Charge / later** is the average damage of a charge and of every round after it, worked out from every attack roll, with Power Attack wherever it pays. **With your spells** means the spells on the card are already on it when the fight starts. **Holds it, trips it, stuns it** is the share of later rounds that end that way, with the spells. How often it wins a fight alone comes from 1,500 rolled fights. Gear: barding +4 from 5th, +5 at 10th, +7 at 14th, +9 at 18th; a Strength belt of +2 at 7th, +4 at 11th, +6 at 15th; an amulet of +1 at 11th up to +4 at 19th. Monsters only attack: no spells, no flying, no terrain. Real fights are messier.
+cast: 1-2 | Before a fight | Acid Maw
+cast: 3-6 | Before a fight | Bull's Strength; Acid Maw
+cast: 5-20 | In the morning | Greater Magic Fang
+cast: 7-8 | Before a fight | Strong Jaw; Atavism
+cast: 9-20 | Before a fight | Animal Growth; Strong Jaw; Atavism
+build: The Wolf | Wolf | Fast, loyal, welcome in town, and it trips with every bite.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (bite)
+feat: 5 | Weapon Focus (bite) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+build: The Horned Hunter | Ceratosaurus | Bites harder than the wolf and fights on below 0 hit points.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (bite)
+feat: 5 | Weapon Focus (bite) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel

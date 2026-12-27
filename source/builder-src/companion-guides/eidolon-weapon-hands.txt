@@ -1,0 +1,185 @@
+= eidolon|Hands That Hold a Weapon
+kind: eidolon
+for: Summoner (Unchained)
+role: Weapons
+cls: Eidolon of an unchained summoner, two-legged, with a real weapon
+pitch: A partner on two legs who uses a sword, a polearm or a bow like any fighter. It does less damage than a clawed cat, but it fits through doors, looks like somebody and uses the magic weapons your party finds.
+how: **Real weapons have three advantages.** They hit several times a round once its attack bonus is +6, +11 and so on. A two-handed weapon adds one and a half times [[Strength|]]. And a magic one costs half of what the amulet for claws costs.
+how: **Three spirits are born with all martial weapons:** genies, kami and azatas. For everyone else that training costs four evolution points, so choose one of these three.
+how: **Three jobs.** The Growing Djinni swings a greatsword and becomes a giant twice a day. The Shrine Guard holds a doorway with a glaive. The Winged Archer shoots from above and never comes close.
+how: **A weapon counts toward the limit of attacks,** and hands that hold a sword don't punch. That is why the builds buy a second pair of arms later: the slam with the free hands comes on top.
+setup: Ability raises | [[Strength|]] for the djinni and the guard, [[Dexterity|]] for the archer, at 5th, 10th and 15th.
+setup: Alignment | The kami goes with every non-evil summoner. Azatas are chaotic good. Genies can be chaotic good, chaotic neutral, neutral, lawful neutral or lawful evil. Your own alignment may be one step away.
+setup: Bow | A composite longbow made for its [[Strength|]]. Have it adjusted when the Strength grows, or order the next one with it in mind.
+setup: Your own feat | Extra Evolution. The points go into Improved Natural Armor and later into Strength.
+@1-3 | A sword and a friend
+take: 1 | Improved Natural Armor. Your spells: Enlarge Person, Mage Armor
+take: 2 | Ability Increase: Strength (archer: Dexterity)
+take: 3 | Improved Natural Armor
+why: One good hit is enough at these levels. A greatsword does 2d6 and adds one and a half times [[Strength|]]. Two points buy +2 to an ability score, and here that counts for hitting and for damage.
+play: **Before the door:** [[Enlarge Person]] on the djinni or the guard: 42% more damage at 1st and a longer arm. The glaive then reaches 20 feet. **The archer** needs nothing but a clear line.
+@4-6 | The djinni grows
+take: 4 | The djinni can become Large by itself, twice a day. Your spells: Bull's Strength, Barkskin
+take: 5 | Improved Natural Armor (archer: Strength)
+take: 6 | Ability Increase: Strength once more
+why: The djinni's growth takes its whole turn and lasts one round for each of its Hit Dice. Use it before the fight or in the round when the enemy comes to you. [[Bull's Strength]] adds 41% damage at 4th. The archer is waiting for 7th level: one arrow a round is not much.
+play: **Djinni:** grow first, then fight for three to five rounds. **Guard:** stand in the doorway, ready an attack, and use [[Combat Reflexes]]: everybody who walks through the glaive's reach is hit. **Archer:** stay beside you. While you are within its reach, you have +2 AC ([[Shield Ally|]]).
+@7-10 | Two swings a round
+take: 7 | A second attack. Your spells: Haste, Heroism, Evolution Surge
+take: 8 | The guard becomes Large for good and grows a second pair of arms for a slam (the djinni at 9th). The azata and the djinni fly
+take: 9 | More hit points or more strikes when others move (archer: two arrows with the first shot)
+why: [[Haste]] is worth more here than anywhere: one more swing on top of two is 56% more damage for the djinni and 75% for the archer at 10th. That is your spell for the first round, always.
+play: **Before the door:** [[Heroism]]. **Round 1:** Haste, and the djinni grows if it hasn't. From 8th use [[Evolution Surge]] for Large when it has already grown twice today. **The guard** can be made Huge with Enlarge Person when there is room, and then reaches 30 feet with the glaive. **The archer** flies up 30 feet and shoots four arrows.
+@11-20 | Steady hands
+take: 11 | Improved Critical
+take: 12 | The guard heals by itself, 1 hit point a round
+take: 15 | A third swing since 14th, Strength once more
+take: 19 | The last points into skin and fists
+why: This is no build that suddenly doubles. It grows with every weapon you find. A holy or bane weapon that nobody else in the party uses is perfect here: the claws of other eidolons can't hold it.
+play: **Round 1:** Haste, the charge or the first volley. **Round 2:** [[Displacement]] on whoever stands in front. **Against flyers** the archer is worth more than everything else you could summon: at 16th almost half of all monsters fly.
+math: Why Haste first? | Djinni at 7th, armor class 20, with Risky Strike (or Power Attack) (-2 to hit, +6 damage with two hands). // Greatsword +15/+10, 2d6 + 12. With the attack taken off: +13 hits 70%, +8 hits 45%. Each hit does 7 + 12 + 6 = 25. // **Without Haste:** 115% of 25 = **29**. // **With Haste:** a third swing at the best bonus and +1 on all of them: 75% + 50% + 75% = 200% of 25 = **50**. // The table says +56% over a whole fight, because the round with the charge only has one swing either way.
+math: How much is growing worth? | Large gives +4 [[Strength|]] and bigger dice: 2d6 become 3d6. // At 4th the djinni goes from 9 to 14 damage a round: **+57%**, for one lost turn. // So growing pays if the fight lasts at least two more rounds. When the enemy already stands next to it, swing instead.
+math: Sword or claws? | Later rounds at 10th, with all spells. // **Growing Djinni:** 92. **Shrine Guard:** 87. **Winged Archer:** 55, but from the first round on and from far away. // **The Storm Cat** from the other guide: 114, and as much on the charge. // You pay about a third of the damage for hands, doors, reach and magic weapons.
+math: The archer's price | It shoots with -2 on all arrows for one more arrow ([[Rapid Shot]]), and with -1 to -4 for [[Deadly Aim]]. // At 9th its best arrow hits with +17, minus 2 for the extra arrow and minus 2 for Deadly Aim: +13 against armor class 22, so 60%. // Four shots with Haste, the first with two arrows, each about 1d8 + 11 = 15.5. The exact average: 44 a round.
+items: A magic weapon | +1 by 9th, +2 by 12th, +3 by 15th, +4 by 18th. It uses no body slot, so your own neck stays free for something useful
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th, +6 by 15th (archer: the same one also counts for its arrows). One belt for the two of you
+items: Arrows of cold iron, silver and adamantine | 20 each. An archer's answer to monsters that shrug off half the damage
+items: Bracers of Archery | For the archer. They take your own bracer slot
+weak: **A few big hits, or none.** Two or three swings miss more easily all at once than five claws.
+weak: **Moving.** After a walk or a charge there is only one swing. Only the archer always shoots everything.
+weak: **It can be disarmed,** and it looks like someone who fights. Clever enemies go for it, or for you.
+weak: **You.** When you are unconscious, it is gone.
+eitr: The archer needs the book the most: **Deadly Aim** is free, **Precise Shot** no longer needs Point-Blank Shot, so Rapid Shot comes at 3rd instead of 6th. Without it the archer does only half as much at 5th to 9th, and a sixth to a quarter less later. For the two swords it is only **Risky Strike** instead of Power Attack at 3rd, which frees one feat. The feats after the names in brackets are the ones to take with the book.
+ask: **Where is the weapon when it goes home?** The rules don't say. Many tables let it fall where the eidolon stood. Then pick it up, or carry a spare.
+ask: **The djinni's growth** also makes its weapon bigger, that is written there. Ask whether the armor or belt it wears grows along.
+simNote: Each eidolon at every summoner level with its weapon, a belt of Strength from 7th and a magic weapon from 9th, against every monster of that level (one lower to one higher). **Alone** already has your Mage Armor on it. **With your spells** adds the ones the guide tells you to cast, and the djinni has grown. 4,000 rolled fights a level say how often it alone beats one such monster. Rapid Shot, Manyshot and Deadly Aim are in the archer's numbers here; the builder's own attack line shows the plain attack without them. Not counted: attacks of opportunity with the glaive, height and distance for the archer (it is hit as often as the others here, at the table much less), monsters' special attacks.
+build: Growing Djinni | Genie Biped | Greatsword. Becomes Large by itself, twice a day from 4th.
+feat: 1 | Weapon Focus (greatsword) | Weapon Focus
+feat: 3 | Power Attack | Combat Reflexes
+feat: 6 | Toughness
+feat: 9 | Combat Reflexes | Vital Strike
+feat: 11 | Improved Critical (greatsword) | Improved Critical
+feat: 14 | Iron Will
+feat: 17 | Improved Initiative
+feat: 19 | Critical Focus
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Str
+pick: 1 | weapon | Greatsword
+pick: 1 | free | 1: acid
+pick: 1 | evo | Improved Natural Armor
+pick: 2 | drop | Improved Natural Armor
+pick: 2 | evo | Ability Increase: Str
+pick: 3 | evo | Improved Natural Armor
+pick: 5 | evo | Improved Natural Armor
+pick: 6 | drop | Improved Natural Armor
+pick: 6 | evo | Ability Increase: Str
+pick: 7 | evo | Improved Natural Armor
+pick: 8 | free | 8: flight
+pick: 9 | drop | Improved Natural Armor
+pick: 9 | evo | Limbs: arms
+pick: 10 | evo | Improved Natural Armor
+pick: 11 | evo | Improved Damage: slam
+pick: 12 | drop | Improved Natural Armor
+pick: 12 | drop | Improved Damage: slam
+pick: 12 | evo | Ability Increase: Str
+pick: 13 | evo | Improved Natural Armor
+pick: 14 | evo | Improved Natural Armor
+pick: 15 | evo | Improved Damage: slam
+pick: 17 | evo | Improved Natural Armor
+pick: 18 | drop | Improved Damage: slam
+pick: 18 | evo | Ability Increase: Str
+pick: 19 | evo | Improved Damage: slam
+cast: 1-3 | In the morning | Mage Armor
+cast: 1-3 | Before or in the fight | Enlarge Person
+cast: 4-6 | In the morning | Mage Armor
+cast: 4-6 | Before or in the fight | its own growth (its whole turn); Bull's Strength
+cast: 7-20 | In the morning | Mage Armor
+cast: 7-20 | Before or in the fight | its own growth (its whole turn); Heroism; Haste (round 1)
+build: Shrine Guard | Kami Biped | Glaive. Holds a door, reaches far, heals itself from 12th.
+feat: 1 | Weapon Focus (glaive) | Weapon Focus
+feat: 3 | Combat Reflexes
+feat: 6 | Power Attack | Stand Still
+feat: 9 | Toughness
+feat: 11 | Improved Critical (glaive) | Improved Critical
+feat: 14 | Iron Will
+feat: 17 | Improved Initiative
+feat: 19 | Lunge
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Str
+pick: 1 | weapon | Glaive
+pick: 1 | evo | Improved Natural Armor
+pick: 2 | drop | Improved Natural Armor
+pick: 2 | evo | Ability Increase: Str
+pick: 3 | evo | Improved Natural Armor
+pick: 5 | evo | Improved Natural Armor
+pick: 6 | drop | Improved Natural Armor
+pick: 6 | evo | Ability Increase: Str
+pick: 7 | evo | Improved Natural Armor
+pick: 8 | drop | Ability Increase: Str
+pick: 8 | drop | Ability Increase: Str
+pick: 8 | drop | Improved Natural Armor
+pick: 8 | drop | Improved Natural Armor
+pick: 8 | evo | Large: Large
+pick: 8 | evo | Limbs: arms
+pick: 9 | evo | Improved Natural Armor
+pick: 10 | evo | Improved Natural Armor
+pick: 11 | evo | Improved Natural Armor
+pick: 13 | drop | Improved Natural Armor
+pick: 13 | drop | Improved Natural Armor
+pick: 13 | drop | Improved Natural Armor
+pick: 13 | evo | Ability Increase: Str
+pick: 14 | evo | Improved Natural Armor
+pick: 15 | evo | Improved Natural Armor
+pick: 17 | evo | Improved Natural Armor
+pick: 18 | evo | Improved Natural Armor
+pick: 19 | evo | Improved Damage: slam
+cast: 1-3 | In the morning | Mage Armor
+cast: 1-3 | Before or in the fight | Enlarge Person
+cast: 4-6 | In the morning | Mage Armor
+cast: 4-6 | Before or in the fight | Bull's Strength; Enlarge Person
+cast: 7-20 | In the morning | Mage Armor
+cast: 7-20 | Before or in the fight | Enlarge Person; Heroism; Haste (round 1)
+build: Winged Archer | Azata Biped | Composite longbow. Flies from 8th.
+feat: 1 | Point-Blank Shot | Precise Shot
+feat: 3 | Precise Shot | Rapid Shot
+feat: 6 | Rapid Shot | Weapon Focus
+feat: 9 | Deadly Aim | Manyshot
+feat: 11 | Manyshot | Improved Critical
+feat: 14 | Improved Critical (composite longbow) | Point-Blank Shot
+feat: 17 | Weapon Focus (composite longbow) | Clustered Shots
+feat: 19 | Clustered Shots | Improved Initiative
+raise: 5 | Dex
+raise: 10 | Dex
+raise: 15 | Dex
+pick: 1 | weapon | Composite longbow
+pick: 1 | evo | Improved Natural Armor
+pick: 2 | drop | Improved Natural Armor
+pick: 2 | evo | Ability Increase: Dex
+pick: 3 | evo | Improved Natural Armor
+pick: 5 | drop | Improved Natural Armor
+pick: 5 | evo | Ability Increase: Str
+pick: 6 | evo | Improved Natural Armor
+pick: 7 | drop | Improved Natural Armor
+pick: 7 | evo | Ability Increase: Dex
+pick: 9 | evo | Improved Natural Armor
+pick: 10 | drop | Improved Natural Armor
+pick: 10 | evo | Ability Increase: Str
+pick: 11 | evo | Improved Natural Armor
+pick: 13 | drop | Improved Natural Armor
+pick: 13 | evo | Ability Increase: Dex
+pick: 14 | evo | Improved Natural Armor
+pick: 15 | drop | Improved Natural Armor
+pick: 15 | evo | Ability Increase: Str
+pick: 16 | free | 16: Dex
+pick: 17 | evo | Improved Natural Armor
+pick: 18 | drop | Improved Natural Armor
+pick: 18 | evo | Ability Increase: Dex
+pick: 19 | evo | Improved Natural Armor
+cast: 1-3 | In the morning | Mage Armor
+cast: 1-3 | Before or in the fight | Shield on it, if you have nothing better
+cast: 4-6 | In the morning | Mage Armor
+cast: 4-6 | Before or in the fight | Bull's Strength
+cast: 7-20 | In the morning | Mage Armor
+cast: 7-20 | Before or in the fight | Heroism; Haste (round 1)

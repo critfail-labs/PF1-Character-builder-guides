@@ -1,0 +1,104 @@
+= phantom|Phantoms with tricks
+kind: phantom
+for: Spiritualist
+role: Tricks and holding
+cls: Phantom of a Spiritualist: Desperation, Whimsey, Pride
+pitch: Drowning hands, sand in the eyes, and a ghost who can't stop talking about itself. These three are the most fun and the least simple.
+how: **They don't roll against AC, they roll against CMD.** Grabbing and dirty tricks use the *combat maneuver* bonus. Big monsters have a very high defense there, small and human-sized ones don't.
+how: **Desperation grabs with [[Dexterity|]].** At half its hit points it gets +4 more. What it holds can't walk to you and can't use two-handed weapons.
+how: **Whimsey blinds.** A dirty trick can take the enemy's sight for a round or more. A blind monster misses half of its attacks, and anyone can sneak attack it.
+how: **Pride talks.** From 7th everybody within 30 feet who can hear it is shaken, with *no save*. No other phantom has that.
+setup: Best damage | The Peacock, 50 a round at 12th
+setup: Against people and small groups | The Drowning Hands: wizards hate being held
+setup: For low levels | The Prankster: its *colorful burst* ends a fight at 1st level, once a day
+setup: Belt | [[Dexterity|]] for Desperation and Whimsey, [[Strength|]] for Pride: +2 by 8th, +4 by 12th, +6 by 16th
+@1-6 | The first trick
+take: 1 | Improved Unarmed Strike, Improved Initiative, Weapon Focus
+take: 3 | Improved Grapple for Desperation, Toughness for the others
+take: 6 | Weapon Focus (grapple), Weapon Finesse, Power Attack
+why: *Colorful burst* is [[Color Spray]] that stays good: weaker enemies than the phantom fall over unconscious, stronger ones are stunned for a round. Use it each day.
+play: **Whimsey, round 1:** walk up, burst in a 15-foot cone. **After that:** a dirty trick each round. **Desperation:** grab in round 1, squeeze in round 2. **Pride:** use *flagrant disregard* each round, a swift action.
+@7-11 | Auras
+take: 7 | *Aura of desperation*, *aura of laughter*, *vainglorious oration*
+take: 9 | Greater Grapple, Combat Reflexes, Improved Natural Attack
+take: 11 | Improved Critical for Pride
+why: Casters near Desperation must make a concentration check for every spell with words. Laughter is -2 on attack and damage for everyone within 10 feet. [[Greater Grapple]] lets the phantom squeeze twice a turn: hold, then pin.
+play: **Desperation:** go for the caster. Held and in the aura, it casts nothing. **Pride:** turn the oration on when you see the enemy and leave it on. Then *flagrant disregard* from round 2: both need the swift action.
+@12-16 | From afar
+take: 12 | *Clutch of terror*, *telekinetic prankster*, *overwhelming confidence*
+take: 14 | Improved Initiative, Ability Focus (invoke laughter), Outflank
+why: *Clutch of terror*: hands grab an enemy 60 feet away, three times a day, and count as big as it is. They do slam damage each round. Whimsey can now play its tricks from 15 feet.
+play: **Desperation:** hands on the one in the back, fists on the one in front. **Pride, careful:** its *confidence* doubles morale bonuses as long as it isn't afraid, but one miss or failed check turns them into *penalties* for an hour. So don't cast Heroism on it.
+@17-20 | Big finish
+take: 17 | *Burst of desperation* (Haste), *invoke laughter*, *illusion of perfection*
+why: *Invoke laughter*: everybody within 30 feet saves or laughs on the floor, once a day. Your friends too, so let the phantom go first. Pride adds its [[Charisma|]] bonus to damage: 66 becomes 87 a round.
+play: **Whimsey:** fly in as a ghost, laugh, and fly out. It works in both bodies. **Desperation** can bring its own Haste, so you may cast something else in round 1.
+math: Can it hold that? Desperation at 6th. | It grabs with +8 ([[Dexterity|]] and base attack), +2 for Improved Grapple and +1 for Weapon Focus: +11. The usual defense is about 24. It needs a 13: 40%. // Once it holds, it has +5: 65% each round. // From 12th the hands hold as well. A monster then lost 34% of its turns. At 20th the usual defense is 56, and it lost only 5%. **This build is best from 1st to 16th.**
+math: The blind monster | Whimsey blinds, the monster misses half. Together with its aura 66% of the damage still reaches you at 8th. // It doesn't slam while it does that. If you'd rather have damage, it can hit for 12 a round at 8th and 19 at 12th.
+math: No save for being shaken | Pride's oration is -2 to hit for the enemy, and -2 on saves against your spells. // At 12th that alone keeps one blow in ten away from you: 91% arrives. // Think of it as a free, weaker Despair phantom that hits for 50.
+math: Overwhelming confidence, a trap | Heroism gives +2, doubled +4. // At 12th Pride hits armor class 26 about 95% of the time without Power Attack. Three slams: 0.95 x 0.95 x 0.95 = 86% that none misses. // Over three rounds it is 63%. In the other fights you pay: -4 to hit from the first miss on. // Leave morale bonuses off, or use a bonus of another kind. The Peacock's numbers here were made with Heroism, *not* doubled.
+weak: **Giants, dragons, everything with many legs.** Their CMD is out of reach. Then Desperation and Whimsey are poor fighters.
+weak: **Being alone.** The Prankster beat 2% of its monsters by itself at 8th. It needs friends who hit what it blinds.
+weak: **Deaf enemies** ignore laughter and oration.
+weak: **Pride after a miss** isn't immune to fear any more, for an hour.
+eitr: This one matters here. Improved Unarmed Strike and Improved Grapple become **one** feat there, Unarmed Combatant. **What depends on it:** the Drowning Hands takes Unarmed Combatant at 1st and has every later feat one step earlier, with the free 3rd-level feat for Weapon Focus (grapple). [[Weapon Finesse]] and [[Power Attack]] are free, so the Peacock has [[Outflank]] at 6th and does 10 damage a round at 5th instead of 5. Combat Expertise doesn't exist there; Whimsey's dirty trick comes from its feeling, so it never needed it.
+ask: **Damage from a hold.** A successful check to hold deals its slam damage. We count it once for each check.
+ask: **The hands and Haste.** We didn't give *clutch of terror* a second check from Greater Grapple in the damage column, only in rolled fights.
+items: Belt (+2) | by 8th, +4 by 12th, +6 by 16th. The phantom wears it, so you go without one
+items: Wand of Mage Armor | from 2nd, if the morning slot hurts
+items: Wand of Cure Light Wounds | from 2nd. A phantom doesn't heal by resting
+items: Pearl of Power (3rd) | 9,000 gp from 9th: one more Haste a day
+items: Cloak of Resistance | you share the slot, so it goes to the one with the worse saves
+simNote: The phantom of each level with this build's feats, against the published numbers of every monster of that level (one lower to one higher). **Damage** is the average of a full attack, worked out from every attack roll, with its own powers switched on. **Your spells** are those the card tells you to cast, already on it. **Reaches you** is the share of the monster's damage to you that is left in the first four rounds, when it chooses freely between you and the phantom (700 rolled fights). 100% means the phantom only draws half of the attacks; more than 100% that its aura helps the monster. Belt in the test: +2 at 8th, +4 at 12th, +6 at 16th. Monsters' spells and special attacks, flying and walking around aren't in the numbers.
+cast: 1-2 | In the morning | Mage Armor
+cast: 1-2 | Before or in the fight | nothing more; keep Cure Light Wounds for it
+cast: 3-6 | In the morning | Mage Armor
+cast: 3-6 | Before or in the fight | Shield (touch)
+cast: 7-8 | In the morning | Mage Armor; Greater Magic Fang (at 7th +1 on both slams, at 8th once for each)
+cast: 7-8 | Before or in the fight | Shield (touch); Haste
+cast: 9-15 | In the morning | Mage Armor; Greater Magic Fang, once for each slam
+cast: 9-15 | Before or in the fight | Heroism; Shield (touch); Haste
+cast: 16-20 | In the morning | Mage Armor; Greater Magic Fang, once for each slam
+cast: 16-20 | Before or in the fight | Greater Heroism; Shield (touch); Haste
+build: The Drowning Hands | Desperation | Holds one enemy down. From 12th a mass of hands does it from 60 feet away.
+feat: 1 | Improved Unarmed Strike | Unarmed Combatant
+feat: 3 | Improved Grapple | Weapon Focus (grapple)
+feat: 6 | Weapon Focus (grapple) | Toughness
+feat: 9 | Greater Grapple
+feat: 11 | Toughness | Improved Initiative
+feat: 14 | Improved Initiative | Improved Natural Attack (slam)
+feat: 17 | Improved Natural Attack (slam) | Dodge
+feat: 19 | Iron Will
+raise: 5 | Dex
+raise: 10 | Dex
+raise: 15 | Dex
+pick: 1 | skill | Perception
+pick: 1 | skill | Stealth
+build: The Prankster | Whimsey | Sand in the eyes, shoelaces tied together. From 12th without standing close.
+feat: 1 | Improved Initiative
+feat: 3 | Toughness
+feat: 6 | Weapon Finesse | Weapon Focus (slam)
+feat: 9 | Combat Reflexes
+feat: 11 | Weapon Focus (slam) | Dodge
+feat: 14 | Ability Focus (invoke laughter)
+feat: 17 | Dodge | Lightning Reflexes
+feat: 19 | Iron Will
+raise: 5 | Dex
+raise: 10 | Cha
+raise: 15 | Dex
+pick: 1 | skill | Stealth
+pick: 1 | skill | Bluff
+build: The Peacock | Pride | Hits almost anything, and frightens a whole room by talking about itself.
+feat: 1 | Weapon Focus (slam)
+feat: 3 | Toughness
+feat: 6 | Power Attack | Outflank
+feat: 9 | Improved Natural Attack (slam)
+feat: 11 | Improved Critical (slam)
+feat: 14 | Outflank | Critical Focus
+feat: 17 | Critical Focus | Improved Initiative
+feat: 19 | Iron Will
+raise: 5 | Str
+raise: 10 | Str
+raise: 15 | Cha
+pick: 1 | skill | Bluff
+pick: 1 | skill | Stealth

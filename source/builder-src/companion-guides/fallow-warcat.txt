@@ -1,0 +1,89 @@
+= companion|Fallow's Warcat
+companion: Warcat of the Hidden Lightning God
+profile: fallow
+cls: Animal companion of a Druid, for one character at the Gambit table
+pitch: A tiger with armor plates, and a druid who knows which spell to put on it first. It hits about one seventh harder than the ordinary big cat, and it is two points of AC harder to hurt. With the right three spells it does more than twice its damage.
+how: **The cat is the weapon, you are the workshop.** It has a bite and two claws. From 7th it is as big as a horse, and after a charge it makes five attacks at once: that is *pounce*, with the two hind claws (*rake*) on top.
+how: **Every spell goes where it counts five times.** One point of damage on a cat that attacks five times is five points. So we look for spells that raise the roll to hit and the damage of all attacks.
+how: **[[Share Spells|https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid]] opens your personal spells.** The rule says: "The druid may cast a spell with a target of 'You' on her animal companion (as a spell with a range of touch) instead of on herself." Touch means touch: you stand next to it. The spell must also come from a class that grants a companion, so for you: druid spells.
+how: **Persona Engine opens the other door.** It moves the spell effects that are on you over to the creature you touch, and says nothing about which class they come from. Together with Occult Focus, your free pick of a 1st or 2nd-level spell each day, the cat can wear a priest's Divine Favor. No druid spell of that size comes close.
+setup: Ability raises | [[Strength|]] at 4th, 9th, 14th and 20th druid level. If you are sure the game goes past 12th, the raise at 4th may go into Intelligence instead: see "Smart cat" in the math.
+setup: Tricks | Attack (twice, so it also goes for undead and other odd things), come, defend, down, guard, heel. Ordering your own companion is a free action, making it do something it hasn't learned is a move action.
+setup: Your own feat | [[Totem Beast]], with the bull. The cat gets +2 [[Strength|]] all day, +4 once it has 8 Hit Dice (9th druid level) and +6 at 15 (18th). It doesn't add to a belt or to Bull's Strength, only the biggest of them counts: it *is* the belt, for free.
+setup: Always | Use Risky Strike on every attack: less to hit, more damage. In the test the full amount was right against nearly every monster, because five attacks carry the bonus.
+@1-2 | A kitten with plates
+take: 1 | Toughness, because its first feat can't be one that asks for a base attack bonus. Your spells: Acid Maw, Magic Fang, Bristle
+take: 2 | Weapon Focus (natural weapons)
+why: Acid Maw is a 1st-level spell with a close range, made for companions: the bite does 1d4 acid more, and 1d4 again in the next round. That is a third more damage. [[Bristle]] and [[Magic Fang]] add about 15% each, so they come later or never.
+play: **Round 1:** Acid Maw on the cat, then it charges. **Round 2:** your own spell, Entangle for a crowd, but not where the cat stands. **When it bleeds:** heal it. It has 16 hit points at 1st level.
+@3-6 | Strength first
+take: 3 | Your 2nd-level spells: Bull's Strength, Barkskin, Ironskin, Pouncing Fury
+take: 5 | Iron Will. Your 3rd-level spells: Greater Magic Fang, Hunter's Friend
+why: [[Bull's Strength]] is the best thing you can cast here: half again as much damage. At 5th [[Greater Magic Fang]] lasts five hours. Take the version that gives +1 to **all** its natural weapons; at 5th the other version gives the same +1 to a single one only. Until 7th the cat doesn't pounce, so a charge is only one bite. [[Pouncing Fury]] is a personal spell that lets it use both claws after a charge.
+play: **In the morning:** Greater Magic Fang. **Before the door:** Bull's Strength, then Acid Maw. **Surprised?** The same two in the same order, one a round, while the cat fights: Bull's Strength while you still stand next to it, Acid Maw from 30 feet or more. **With your ritual powers:** Divine Favor beats Acid Maw from 6th, where its bonus becomes +2.
+@7-8 | It learned to jump
+take: 7 | The cat grows to Large: +8 [[Strength|]], pounce, grab, rake. Your 4th-level spells: Strong Jaw, Atavism, Thorn Body, Aspect of the Stag
+take: 8 | Dodge
+why: This is the big step. The first charge goes from about 7 damage to over 60, because it is now five attacks instead of one. [[Strong Jaw]] counts the cat as two sizes bigger for its dice, on all five. [[Atavism]] adds 2 to every roll, 4 to AC and 2 hit points for each Hit Die. Stop using [[Bull's Strength|]] when the belt or the bull does the same job.
+play: **Round 1:** touch it with Strong Jaw, say "attack", and it pounces. **Round 2:** Atavism, from up to 40 feet away. **Know this about Atavism:** until it ends the cat forgets every trick but "attack". You can't call it back, so don't use it when something in the room should live. **Round 3:** your own spell at the next enemy.
+@9-12 | Bigger than the room
+take: 9 | Your 5th-level spells: Animal Growth, Stoneskin
+take: 10 | Improved Initiative
+take: 12 | Greater Magic Fang becomes +3
+why: [[Animal Growth]] is the best spell this cat will ever get, up to 20th. Huge, +8 [[Strength|]], and at 9th it reaches 190 feet, so distance is no problem. Strong Jaw still adds on top, because the cat really is bigger now and the spell only pretends. All three together make the charge more than twice as strong. With slots to spare, look at Greater Magic Fang again: from 12th the big version gives +3 to one natural weapon per casting. Five castings, for the bite and every claw, raise the full charge from 141 to 161.
+play: **Before the door,** if it opens wide enough for a cat that fills 15 by 15 feet: Animal Growth, Strong Jaw, Atavism. **Surprised, standing beside it:** Strong Jaw first and the cat goes; then Animal Growth and Atavism from where you are. **Surprised, away from it:** Animal Growth first. **Slots:** two or three 5th-level ones a day, so keep one for the fight that matters.
+@13-20 | The same three, faster
+take: 13 | Combat Reflexes. Your 7th-level spells: Legendary Proportions
+take: 15 | Your 8th-level spells: Frightful Aspect
+take: 16 | Great Fortitude
+take: 18 | Lightning Reflexes
+why: New spells arrive, and the old three stay the best. [[Legendary Proportions]] and [[Frightful Aspect]] give a *size* bonus to [[Strength|]], the same kind as Animal Growth, so they don't add up. They are the reserve when you have run out of 5th-level slots, and they bring damage reduction 10. What does change is time: with [[Quicken Spell]] (four spell levels more) Strong Jaw or Atavism fits into an 8th-level slot from 15th, as a swift action.
+play: **Round 1 from 15th:** quickened Strong Jaw and Animal Growth in one turn, then the pounce. **Round 2:** Atavism. **From 17th** a usual monster has 270 hit points or more. The cat needs three to four rounds for it, so it must also survive them: see "Keeping it alive".
+math: Bull's Strength at 5th, step by step. | Armor class 18, with Greater Magic Fang (+1) and Weapon Focus. // **Without:** the cat hits with +8, that is 55% of the time. The bite does 3.5 + 4 = 7.5, each claw 2.5 + 4 = 6.5. Together 20.5, and 55% of that is **11**. // **With +4 [[Strength|]]:** +2 to hit and +2 damage on each attack. 65% of 26.5 is **17**. // One 2nd-level slot is worth half a cat.
+math: The jump at 7th. | Armor class 20, on a charge, with a belt of +2 and Risky Strike (-2 to hit, +4 damage). // It hits with 13 + 1 (Greater Magic Fang) + 2 (charge) - 2 = +14: 75%. // A bite does 4.5 + 14 = 18.5, a claw 3.5 + 14 = 17.5, and there are four claws. All five together: 88.5. // 75% of 88.5 is **66**. The exact average over all monsters is 62, because some are harder to hit or shrug part of it off. // **Strong Jaw:** 24.5 and four times 21, together 108.5. 75% of that is **81**, for one touch.
+math: One spell only: which? | Damage over a charge and two more rounds, compared with the cat that has only Greater Magic Fang on it. // **5th:** Bull's Strength +50%, Acid Maw +26%, Divine Favor +24%. // **7th:** Atavism and Strong Jaw +27% each, Divine Favor +27%, Thorn Body +20%. // **9th:** Animal Growth +58%, Divine Favor +39%, Strong Jaw and Atavism +26%, Thorn Body +20%. // **16th:** Animal Growth +62%, Divine Favor +45%, Legendary Proportions and Frightful Aspect +45%, Atavism +29%, Strong Jaw +24%. // So from 9th a **1st-level slot** is your second-best buff. That is what the ritual power is for. A friend's Haste is another 26 to 30% at every level.
+math: What is distance worth? | A fight you didn't see coming, 9th level, one spell a round, three rounds of damage. // **No spells:** 136. // **Only what works from afar** once the cat is gone (Strong Jaw by touch, then Animal Growth and Atavism): 241. // **Always in touch** (Animal Growth first, then Strong Jaw, then Atavism): 260. // So sharing at a distance would add 8% here, 3% at 7th and 8 to 9% later. Nice, and it keeps you out of reach of the thing you are fighting. But the big gain is having the spells at all.
+math: Four ways to cast from farther away. | Nothing written in Share Spells or Persona Engine works from afar, but these do. // **Pick spells that reach.** Animal Growth (100 feet and more), Atavism, Acid Maw and Greater Magic Fang (25 feet and more) need no touch at all. // **Walk.** The [[Wild|]] soul makes you 10 feet faster, so with 30 feet from your race you keep up with the cat: 40 feet, then a touch, in one turn. [[Survivors Blink|]] gets you out again. // **Ride it.** From 7th it is Large, and you are always in touch. You are also always where the teeth are. // **[[Reach Spell]],** a feat: a touch spell gets a close range for one spell level more. Strong Jaw then takes a 5th-level slot.
+math: Smart cat. | With 3 Intelligence, the raise at 4th, it may take any feat its body can use. // **The price:** about a tenth less damage from 7th to 9th. // **The gain:** Unarmed Combatant at 5th and [[Greater Grapple]] at 10th let it squeeze what it holds twice a turn, [[Improved Critical]] at 13th doubles its critical hits. With your spells on it that is +12% at 12th and around +15% at 13th and from 15th to 17th, but only +1 to +5% at 14th, 18th and 19th. // Worth it for a long campaign, not for one that ends at 10th.
+items: Mithral chain shirt barding | by 5th. +4 AC and no penalty, so it needs no feat for it. About 1,200 gp at Medium and 1,400 gp at Large
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th, +6 by 15th. Skip it as long as Totem Beast's bull gives the same
+items: Cloak of Resistance | by 7th. Its saves are what loses you the cat
+items: Amulet of Mighty Fists | from +2 on. The +1 does the same as the morning's Greater Magic Fang
+items: Rod of Metamagic, Extend (lesser) | by 9th, for Barkskin and the morning's Greater Magic Fang
+items: Pearl of Power (5th) | 25,000 gp from 12th: one more Animal Growth a day
+weak: **Magic that takes its mind.** Will +4 at 7th, Iron Will included. From 6th it has another +4 against enchantments (devotion), and that still isn't much.
+weak: **Narrow halls and low doors.** Huge fills 15 by 15 feet. Without space use Strong Jaw and Atavism only.
+weak: **Things that fly,** and difficult ground: it can't charge through either. Feather Step (1st level, 10 minutes a level) solves the ground.
+weak: **Dispel Magic** takes three slots off it with one roll.
+weak: **It goes down in front of you.** Keeping it alive: Ironskin (personal, a minute a level) makes it stand 5 of 6 rounds against two monsters at 7th, instead of 3. [[Barkskin]] gives 4.6 and lasts ten times as long. They don't add up. Cast one of them whenever you have a round before the fight.
+eitr: Risky Strike is free there, and it is worth 10 to 17% more damage for the cat. Without it an animal needs the feat Power Attack: take that at 2nd instead of Toughness. Weapon Focus counts for bite and claws together; without the book it is one kind of attack only, so choose the claws. The cat's feats above are all on the book's list for animals. **Share Feature** isn't, so that one needs the GM or 3 Intelligence.
+house: Persona Engine, Occult Focus, [[Survivors Blink|]] and the [[Wild|]] soul are Gambit rules, and only this character has them together. **How to use them:** attach the familiar to the cat before the trouble starts. Pick Divine Favor as the spell of the day: +1 to hit and damage, +2 from 6th, +3 from 9th, for ten rounds. If the engine gives the cat its [[Share Spells|https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid]], touch it and cast. If the GM says effects only move at the moment you attach it, cast on yourself first and attach second: two rounds, so only before a fight. Against a horde, take Mirror Image instead: personal as well, and the cat stands about a round longer.
+ask: May the **spell of the day** come from any class's list? Without that, Divine Favor is out and you pick a druid spell.
+ask: Does the engine carry **another class's personal spell** to the cat? [[Share Spells|https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid]] itself says druid spells only. The engine's own first sentence has no such limit.
+ask: Does everything on me move over **in one action**? Then I can put on my own spells one by one and hand them all to the cat at once.
+ask: Once the familiar sits on the cat, can I cast through it **from a distance**? The text only gives a reach of touch, for attaching it. It is a familiar, though, and from 3rd level a normal familiar may deliver touch spells for its master.
+ask: Can the engine hand over a druid's **polymorph** spells, such as Aspect of the Stag? [[Share Spells|https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid]] can. Only one of that kind works at a time.
+ask: **Plant Growth with a charging cat.** The safe way needs no ruling: the spell lets you leave places free, so leave a lane. Hunter's Friend gives the cat your woodland stride for hours, but that rule says magically grown plants still slow you, so it helps in ordinary undergrowth only, unless the GM is generous. Aspect of the Stag says in so many words that it works in magical undergrowth.
+ask: **Holding on.** After a bite the cat may grab what isn't bigger than itself. We counted the bite's damage once for a held turn, plus the two hind claws. Some GMs let it do a second attack's damage as well.
+cast: 1-2 | Before or in the fight | Acid Maw
+cast: 3-4 | Before or in the fight | Bull's Strength; Acid Maw
+cast: 5-6 | In the morning | Greater Magic Fang (+1 on all)
+cast: 5-6 | Before or in the fight | Bull's Strength; Acid Maw
+cast: 7-8 | In the morning | Greater Magic Fang (+1 on all)
+cast: 7-8 | Before or in the fight | Strong Jaw (touch); Atavism
+cast: 9-20 | In the morning | Greater Magic Fang
+cast: 9-20 | Before or in the fight | Animal Growth; Strong Jaw (touch); Atavism
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+feat: 1 | Toughness
+feat: 2 | Weapon Focus
+feat: 5 | Iron Will
+feat: 8 | Dodge
+feat: 10 | Improved Initiative
+feat: 13 | Combat Reflexes
+feat: 16 | Great Fortitude
+feat: 18 | Lightning Reflexes
+tricks: attack (2), come, defend, down, guard, heel
+simNote: The cat of each druid level, with its feats, the armor and belt below and nothing else, against the published numbers of every monster of that level (one lower to one higher). **On the charge** and **later rounds** are average damage, worked out from every attack roll; 4,000 rolled fights a level gave the rest. **Your spells** are the ones the text tells you to cast, already on the cat when the fight starts. **Beats it** (99%+ is more than 99 of 100) is how often the cat alone drops one such monster within ten rounds before it goes down itself. Gear in the test: barding from 5th, a [[Strength|]] belt of +2 at 7th, +4 at 11th and +6 at 15th, an amulet of +1 at 11th up to +4 at 19th. Monsters only attack: no spells, no flying, no terrain.

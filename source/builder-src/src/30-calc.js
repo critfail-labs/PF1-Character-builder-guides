@@ -486,6 +486,7 @@ function casterCalc(ci, R, M, E, slotBy) {
 /* Attacks. Row fields: weapon, abil (Str/Dex), dmgAbil (Str/Dex/none), enh, hand (one/two/main/off),
    natural (''/primary/secondary), atk and dmgBonus (extra), dmg and crit (override). */
 function weaponOf(name) {
+  name = oneName(name);
   const m = /^\+(\d)\s+(.+)$/.exec(String(name || '').trim()); const full = (m ? m[2] : String(name || '')).replace(/\s*\((off hand|main hand|offhand)\)\s*$/i, '').trim();
   // "+2 holy cold iron greatsword": drop leading words (special abilities, materials, masterwork) until a weapon matches
   const words = full.split(/\s+/); let base = full.replace(/^(masterwork|mithral|cold iron|adamantine|silver(ed)?)\s+/i, ''), w = null;
@@ -600,8 +601,8 @@ function sneakDice(upTo, E) {
   for (const e of (E || [])) if (e.t === 'sneak' && e.v != null) parts.push({ src: e.src, v: e.v });
   return { total: parts.reduce((t, p) => t + p.v, 0), parts };
 }
-// Selling an item gives half its market price (Core Rulebook), however it was paid for, and more with a Commerce Soul in the party (57-soul-kinds.js).
-const gearSell = g => Math.floor((+g.market || 0) / 2 * (1 + tradeBonus()) + 1e-9);
+// Selling an item gives half its market price (Core Rulebook), however it was paid for, a used wand the share of its charges left, and more with a Commerce Soul in the party (57-soul-kinds.js).
+const gearSell = g => Math.floor((+g.market || 0) / 2 * chargesWorth(g) * (1 + tradeBonus()) + 1e-9);
 // Crafting pays half of the magic part; an item-maker recipe records what is paid in full (base item, masterwork, material, costly components).
 function gearPaid(g) { const m = +g.market || 0; if (g.how === 'crafted') { const full = Math.min(m, +(g.made && g.made.full) || 0); return full + (m - full) / 2; } if (g.how === 'found') return 0; if (g.how === 'custom') return +g.paid || 0; return m; }
 function craftFeatFor(g) { const it = findItem(g.item) || findItem(String(g.item).replace(/\s*\(.*\)$/, '').replace(/\s*\+\d+.*$/, '')); return it ? (it.cf || []) : null; }

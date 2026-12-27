@@ -22,7 +22,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
     ok('6,000 gp spent', R.wealth.paid === paid + 6000 && R.wealth.left === left - 6000, `${left} -> ${R.wealth.left}`);
     ok('three uses a day, once', uses().length === 1 && uses()[0].v === 3 && uses()[0].unit === 'times', JSON.stringify(uses()));
     const i = C.gear.findIndex(g => g.item === N);
-    C.gear.push({ item: 'Belt of Giant Strength +2', market: 4000, how: 'bought', effects: 'Str enhancement +2', note: '' }); go('gear');
+    C.gear.push({ item: 'Belt of Giant Strength +2', market: 4000, how: 'bought', effects: 'Str enhancement +2', note: '' }); showGear(C.gear[i]); go('gear');
     ok('worn, and not in the way of a magic belt', gearKind(C.gear[i]) === 'worn' && wornSlot(C.gear[i]) !== wornSlot(C.gear[C.gear.length - 1]));
     ok('HOMEBREW label, no link to the rules site', /HOMEBREW/.test(document.querySelector(`[data-p="gear.${i}.item"]`).parentNode.innerHTML) && !document.querySelector(`[data-p="gear.${i}.item"] + a[href="#"]`));
     ok('no potion yet: says so', /none yet/.test(uses()[0].note));
@@ -36,7 +36,21 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
     const c2 = fromSaved(JSON.parse(exportText())); ok('save keeps the potion', c2.gear.some(g => g.item === N && g.holds === 'Haste'));
     C.gear[i].how = 'crafted'; go('gear'); ok('crafted: half price', gearPaid(C.gear[i]) === 3000);
     const bad = []; for (const [k] of TABS_NOW()) { try { go(k); } catch (e) { bad.push(k + ': ' + e.message); } } ok('all tabs render', !bad.length, bad.join('; '));
-    C.gambit = false; let e1 = ''; try { go('gear'); } catch (e) { e1 = e.message; } ok('Gambit off again: page still opens', !e1, e1); C.gambit = true;
+    // v0.53: named on Roll20, kept there, and known without the Gambit switch
+    C.gear[i].how = 'bought'; const like = () => r20Expect().rows.filter(r => r.sec === 'spell-like' && /Infuser/.test(r.n)), sheetOf = () => Object.fromEntries(r20OfficialDoc(R, null).character.attribs.map(a => [a.name, [String(a.current ?? ''), String(a.max ?? '')]]));
+    C.gear[i].holds = 'Haste'; go('gear'); ok('Roll20: one Spell-Like row, named after the potion, 3 a day', like().length === 1 && like()[0].n === N + ' (Haste)' && +like()[0].f.perday[1] === 3 && like()[0].f.timesperday[0] === 'per-day' && /Haste: /.test(like()[0].f.spelldesc[0]), JSON.stringify(like().map(r => r.f)).slice(0, 900));
+    go('homebrew'); ok('potion box on the Homebrew tab', !!document.querySelector(box)); go('gear');
+    { // on a linked sheet: another potion renames the row and leaves the count alone
+      C.used['it:' + N.toLowerCase()] = 1; const E = r20Expect(), sheet = sheetOf(), map = lkMapRows(E, sheet), id = map[like()[0].key]; set(box, 'Fly'); const X = r20Expect(), ops = lkDiff(E, X, map, sheet);
+      ok('link: another potion renames the row', id && !ops.del.length && ops.set.some(o => o[0] === `repeating_spell-like_${id}_spellname` && /Fly/.test(o[1])) && !ops.set.some(o => /_perday$/.test(o[0])) && !ops.add.some(o => /spell-like/.test(o[0])), JSON.stringify([ops.del, ops.set.map(o => o[0])]));
+      const none = { f: X.f, rows: X.rows.filter(r => !(r.sec === 'spell-like' && /Infuser/.test(r.n))) }, bare = Object.fromEntries(Object.entries(sheet).filter(([k]) => !k.includes(id))), o2 = lkDiff(none, X, {}, bare);
+      ok('link: a sheet linked before gets the missing row', o2.add.some(o => /^repeating_spell-like_.*_spellname$/.test(o[0]) && o[1] === N + ' (Fly)')); set(box, 'Haste'); }
+    { const keep = C, sheet = sheetOf(); C = blankFor('Fighter'); C.gambit = false; R = calc(); r20Port(sheet, null); const g = C.gear.find(g => g.item === N);
+      ok('read from Roll20 without the Gambit switch: potion, uses', !C.gambit && g && g.holds === 'Haste' && uses().length === 1 && uses()[0].v === 3 && like().length === 1 && !/inside/.test(g.note), JSON.stringify(g));
+      if (typeof showGear === 'function') showGear(g); go('gear'); ok('... with the box on the Gear tab', !!document.querySelector('[data-p$=".holds"]')); C.gear = []; go('gear'); ok('... and gone with the item', !findItem(N));
+      C.gear.push({ item: N + ' (Cure Light Wounds)', market: 6000, how: 'bought', effects: '', note: '' }); go('gear'); ok('potion written behind the name', resourcesOf(R).some(r => r.holds === 'Cure Light Wounds' && r.v === 3) && like()[0].n === N + ' (Cure Light Wounds)', JSON.stringify(like().map(r => r.n)));
+      C = keep; go('gear'); }
+    C.used = {}; C.gambit = false; let e1 = ''; try { go('gear'); } catch (e) { e1 = e.message; } ok('Gambit off again: page still opens', !e1, e1); C.gambit = true;
     go('homebrew'); set(`[data-hb="${ID}"]`, false); ok('unticked: gone from the gear', !C.gear.some(g => g.item === N) && !uses().length && C.gear.length === 1);
     HBM = null; localStorage.removeItem(HBM_LS); hbmLoad().open = true; hbmLoad().cur = Object.assign(HBM_BLANK(), { type: 'gear', n: 'Smoke Pin', price: '250', slot: 'swift belt', text: 'Once per day, smoke.' }); hbmAdd();
     hbTakePack(hbmPack(), 'mine.json'); hbToggle('smoke-pin', true); go('gear');

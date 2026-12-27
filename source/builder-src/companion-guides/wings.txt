@@ -1,0 +1,94 @@
+= companion|From Above
+for: Druid
+role: Flying and scouting
+cls: Animal companion of a Druid
+pitch: What flies decides where the fight happens. The Roc does that and hits like a bear, the small bird sees everything, and the bat finds what nobody can see.
+how: **Nothing on the ground reaches it.** It comes down, strikes, and goes up again. Most monsters of the low levels can only wait for it.
+how: **Two eyes in the sky.** With 80 feet a round and good Perception it sees an ambush before you walk into it. With a trick or [[Companion Mind Link]] it can also tell you.
+how: **[[Share Spells|https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid]] is why a druid does this best.** A druid spell that says "Target: you" may go on the animal instead, by touch. And the big druid buffs for animals are made for exactly this.
+setup: Ability raises | Strength at 4th, 9th, 14th and 20th druid level, unless the build says otherwise. The card fills them in.
+setup: Tricks | Attack, taught twice so that it also goes for undead and other odd things, then come, defend, down, guard and heel. Telling your own animal to do a trick it knows is a free action. An animal with Intelligence 1 learns only half as many: attack twice, come and heel.
+setup: Which build? | **The Roc** for almost everybody. **The Scout** stays Small, so it fits on your arm and into every house, and it isn't there to fight. **Ears in the Dark** notices everything within 40 feet, invisible or not.
+@1-3 | Harder to hit than to hurt
+take: 1 | Your spell: Acid Maw
+take: 3 | Your 2nd-level spells: Bull's Strength, Barkskin
+why: The Roc has AC 19 and three attacks, 7 damage a round at 2nd. It has only 13 hit points, though. The scout is a scout: 6 a round with [[Acid Maw]].
+play: **Round 1:** it charges down, that gives +2 to hit. **When it is hurt:** up and away. **Outside a fight:** let it circle above you, 100 feet ahead.
+@4-6 | Hit and away
+take: 5 | Your 3rd-level spells: Greater Magic Fang, Companion Mind Link
+why: At 5th the Roc has AC 26 and wins 83% of its fights alone with [[Bull's Strength]] and Acid Maw, even if it stays on the ground the whole time. In the air it is better than that.
+play: **In the morning:** [[Greater Magic Fang]]. **At the door:** Bull's Strength, Acid Maw. **Small rooms** take its wings away. There it is a big chicken with a good beak.
+@7-8 | Big enough to carry you
+take: 7 | The Roc and the bat grow to Large. The Roc's talons grab. Your 4th-level spells: Strong Jaw, Atavism
+why: The Roc does 40 a round with [[Strong Jaw]] and [[Atavism]], and holds what its talons catch 58% of the time. And a grown person can sit on it now: you fly at 7th, for hours, without a spell.
+play: **On its back:** it moves before or after your spell, never both, then you need no concentration check. **The nasty trick:** it grabs a caster and climbs. When it lets go, 60 feet are 6d6.
+@9-20 | A shadow over the battlefield
+take: 9 | Your 5th-level spell: Animal Growth
+take: 13 | The Roc takes Spring Attack: down, bite, up again in one turn
+why: With [[Animal Growth]] and the other two the Roc does 71 a round and holds 81% of the time. The bat gets 51. The scout stays small even now: 33, and without your spells 8.
+play: **At the door or in the open:** Animal Growth, Strong Jaw, Atavism. **Against things that can't fly:** single strikes from above, every turn, until they give up. **Against other flyers:** hold them. What is held can't fly away.
+math: The Roc or a big cat? | 9th level with the three spells. The cat does about 135 on the charge and 78 later, the Roc 27 and 71. // So the cat is far ahead in round one and level after that. // But the Roc gets to every enemy, over walls, water and Entangle. A cat that can't reach its enemy does 0.
+math: Hit and away. | At 9th in the open. The Roc comes down, strikes once and is gone again: about 27 a turn with your spells. // A full attack does 71, but then it stands there and gets a full attack back. // Against something that hits for 40 a round, four turns from above are better than two on the ground.
+math: What a scout is good for. | With all its ranks in Perception and Skill Focus the bird has about +11 at 2nd and +16 at 9th. // At 100 feet the DC goes up by 10. So at 9th it finds an ambush of DC 15 from there three times in five, and it gets a new try every round. // Finding it first means your three spells are on before the fight, and that doubles your animal's damage.
+math: What if there is no time to cast? | Every spell here costs you one turn. // **You heard them first:** cast everything outside the door. All of it lasts a minute a level or longer. // **They heard you first:** send the animal at once and cast one spell a round while it fights. From 9th start with Animal Growth: it reaches more than 100 feet, and it is worth more than the next two together. // **Two fights close together** share the same spells, so don't stop to search the room. // **Slots:** at 7th you have about two 4th-level spells a day, at 9th about two of the 5th level. Keep the best one for the fight that matters.
+items: Barding | a mithral chain shirt by 5th: +4 AC with no penalty that matters, so it needs no feat. Later put the magic on it: +5, +7, +9 in all by 10th, 14th and 18th
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th, +6 by 15th
+items: Cloak of Resistance | by 7th. A failed Will save is the usual way to lose the animal
+items: Pearl of Power (5th) | 25,000 gp, from 12th: one more Animal Growth a day
+weak: **Ceilings.** Half its strength is height.
+weak: **Few hit points.** 84 for the Roc with your spells at 9th, about 100 for a cat. Bows and lightning are its enemies.
+weak: **Turning in the air** takes room and Fly checks. Give it ranks in Fly.
+weak: **Atavism makes it forget.** Until the spell ends it knows only "attack". You can't call it back, so don't cast it when somebody in the room should live.
+weak: **Magic that takes its mind.** Its Will save is low. Devotion gives +4 against enchantments from 6th, and Iron Will comes at 13th because damage comes first. If your table likes charm and hold spells, swap it to 5th.
+eitr: **What changes with The Elephant in the Room:** Power Attack and Weapon Finesse are free for everyone who meets the numbers, animals too, and Mobility is part of Dodge. So the Roc has Spring Attack at 10th instead of 13th. "Use this build" puts the right feats in by itself while the switch is on. All numbers in this guide are **without** the book.
+house: The Gambit table plays with The Elephant in the Room, so leave that switch on there, and the card picks the feats for it. Hit points in the table here are averages. At that table the first die counts full and the others are rolled again until they are average or better, so a Gambit animal has some more.
+ask: **Flyby Attack** does the same as Spring Attack in the air, with one feat instead of three, and it is made for flying beasts. It isn't on the list of feats for animals, so ask. If your GM says yes, take it at 8th instead of Dodge.
+ask: **Letting go of someone in the air** is clear by the rules, 1d6 for each 10 feet. Whether it may lift something as big as itself is up to your GM.
+simNote: The animal of every class level with the feats of the build, the gear below and nothing else, against the published numbers of every monster of that level (one lower to one higher). **Charge / later** is the average damage of a charge and of every round after it, worked out from every attack roll, with Power Attack wherever it pays. **With your spells** means the spells on the card are already on it when the fight starts. **Holds it, trips it, stuns it** is the share of later rounds that end that way, with the spells. How often it wins a fight alone comes from 1,500 rolled fights. Gear: barding +4 from 5th, +5 at 10th, +7 at 14th, +9 at 18th; a Strength belt of +2 at 7th, +4 at 11th, +6 at 15th; an amulet of +1 at 11th up to +4 at 19th. Monsters only attack: no spells, no flying, no terrain. Real fights are messier.
+cast: 1-2 | Before a fight | Acid Maw
+cast: 3-6 | Before a fight | Bull's Strength; Acid Maw
+cast: 5-20 | In the morning | Greater Magic Fang
+cast: 7-8 | Before a fight | Strong Jaw; Atavism
+cast: 9-20 | Before a fight | Animal Growth; Strong Jaw; Atavism
+build: The Roc | Roc | Fights like a bear, flies like an eagle, and carries you from 7th.
+feat: 1 | Toughness
+feat: 2 | Weapon Focus (talon)
+feat: 5 | Power Attack | Dodge
+feat: 8 | Dodge | Spring Attack
+feat: 10 | Mobility | Improved Initiative
+feat: 13 | Spring Attack | Iron Will
+feat: 16 | Iron Will | Combat Reflexes
+feat: 18 | Improved Initiative | Lightning Reflexes
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+build: The Scout | Bird (Eagle/Hawk/Owl) | Eyes, not claws. Stays Small, sees everything, avoids fights.
+feat: 1 | Weapon Finesse | Skill Focus (Perception)
+feat: 2 | Skill Focus (Perception) | Dodge
+feat: 5 | Dodge | Toughness
+feat: 8 | Toughness | Iron Will
+feat: 10 | Iron Will | Improved Initiative
+feat: 13 | Mobility | Lightning Reflexes
+feat: 16 | Improved Initiative | Improved Natural Armor
+feat: 18 | Lightning Reflexes | Great Fortitude
+raise: 4 | Dex
+raise: 9 | Dex
+raise: 14 | Dex
+raise: 20 | Dex
+tricks: attack (2), come, defend, down, guard, heel
+build: Ears in the Dark | Dire Bat | Notices everything within 40 feet, invisible or hidden. Weak until 7th.
+feat: 1 | Dodge
+feat: 2 | Toughness
+feat: 5 | Iron Will
+feat: 8 | Power Attack | Weapon Focus (bite)
+feat: 10 | Weapon Focus (bite) | Improved Initiative
+feat: 13 | Improved Initiative | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel

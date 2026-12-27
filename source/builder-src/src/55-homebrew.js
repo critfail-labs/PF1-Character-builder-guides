@@ -7,10 +7,14 @@
      styles     pick one at a time; each lists the attacks it uses and unlocks at "from"
      choices    pick one option at a level; "both_at" = the other option comes too from that level
      tracker    a number the player keeps (charge), with a max formula
+     features   the item's text in parts, each with its level "lvl" (and "choice" + "opt" for a picked option). One with a "summary"
+                (a line for play, {braces} allowed) also stands with the character's abilities on the sheet, in Roll20 and in Foundry
+                "spells" ({ spell level: "spell, spell" }) can then be chosen by the character's casting classes
      attacks    rows for the Attacks table; effects (numbers applied); readouts (lines on the card); rulings
    "when" fields and {braces} in text are small formulas (see hbExpr) over the item's variables (hbVars). */
 const HB = []; // the items of the loaded homebrew packs for the character played (filled by hbInstall, 56-homebrew-packs.js)
-const hbState = it => (C.homebrew = C.homebrew || {})[it.id] = Object.assign({ on: false, style: it.styles ? it.styles[0].id : '', abil: '', pick: {}, charge: '', prof: false, enh: '' }, (C.homebrew || {})[it.id]);
+const hbUnused = it => ({ on: false, style: it.styles ? it.styles[0].id : '', abil: '', pick: {}, charge: '', prof: false, enh: '' }); // an item nobody touched; a short code leaves it out (85-share.js)
+const hbState = it => (C.homebrew = C.homebrew || {})[it.id] = Object.assign(hbUnused(it), (C.homebrew || {})[it.id]);
 const hbAvail = it => !it.requires || !!C[it.requires];
 const hbOn = () => HB.filter(it => hbAvail(it) && (C.homebrew || {})[it.id] && C.homebrew[it.id].on);
 const hbName = it => it.n.split(':')[0];
@@ -60,14 +64,24 @@ function hbHas(it, ch, opt) {
   if (C.level < ch.lvl) return false; if (ch.both_at && C.level >= ch.both_at) return true;
   return (hbState(it).pick[ch.id] || ch.opts[0][0]) === opt;
 }
-function hbVars(it, M) {
+function hbVars(it, M, scores) {
   const st = hbState(it); const ci = casterInfo(); const cl = ci ? ci.cl : C.level;
-  const V = { lvl: C.level, cl, mod: M ? M[hbAbil(it, M)] : 0 };
+  const ab = M ? hbAbil(it, M) : '', V = { lvl: C.level, cl, mod: M ? M[ab] : 0, score: scores && ab ? scores[ab].total : 0 }; // score: that ability itself, not its modifier
   if (it.tracker) { V.max = Math.max(0, Math.floor(hbExpr(it.tracker.max, V))); V.charge = Math.min(V.max, Math.max(0, st.charge === '' || st.charge == null ? V.max : +st.charge || 0)); }
   for (const s of it.styles || []) V['style_' + s.id] = hbStyle(it) === s ? 1 : 0;
   for (const ch of it.choices || []) for (const [o] of ch.opts) V[ch.id + '_' + o] = hbHas(it, ch, o) ? 1 : 0;
   return V;
 }
+const hbHeld = (it, f) => !f.choice || hbHas(it, (it.choices || []).find(c => c.id === f.choice), f.opt);
+const hbHeldFeatures = it => it.features.filter(f => f.lvl <= C.level && hbHeld(it, f));
+/** Spells the items carried put on a class's list, as rows for archSpellRows() (14-archetype-spells.js). A spell the class has already keeps its level. */
+function hbItemSpells(cls) {
+  const news = n => { const sp = spellNamed(n); return sp && spellLv(sp, castingRecord(cls)) == null; };
+  return hbOn().flatMap(it => hbHeldFeatures(it).filter(f => f.spells).map(f => ({ cls, arch: `${hbName(it)}, ${f.n}`, add: Object.fromEntries(Object.entries(f.spells).map(([s, l]) => [s, l.split(', ').filter(news).join(', ')]).filter(([, l]) => l)) }))).filter(r => Object.keys(r.add).length);
+}
+/** Powers of the items carried, as rows for hbAbilityRows() (56-homebrew-packs.js): those with a summary, from their level on. */
+const hbItemPowers = R => hbOn().flatMap(it => { const V = hbVars(it, R.mod, R.abil);
+  return hbHeldFeatures(it).filter(f => f.summary).map(f => ({ e: { id: it.id, n: f.n, type: 'item', text: f.text, pack: it.pack }, type: hbName(it), line: hbFill(f.summary, V) })); });
 const hbSrc = it => 'Homebrew: ' + hbName(it) + (hbStyle(it) ? ' (' + hbStyle(it).n + ')' : '');
 function homebrewEffects() {
   const E = [];
@@ -97,17 +111,17 @@ function homebrewAttacks(M) {
 function homebrewOpen(O) {
   for (const it of [...hbOn(), ...hbPicked().filter(e => e.type !== 'item')]) for (const r of it.rulings || []) O.push({ id: 'hb:' + it.id + ':' + r.id, label: r.label, title: `${hbName(it)}: ${r.title}`, body: esc(r.body) + ' <span class="pill p-house">HOMEBREW</span>' });
 }
-// Gear tab: the homebrew items turned on, with their choices (items are picked on the Homebrew tab)
+// Gear tab: the homebrew items turned on, with their choices, in the groups of the Homebrew tab (items are picked there)
 function homebrewCard(R) {
   const all = HB.filter(hbAvail), list = all.filter(it => hbState(it).on); if (!all.length) return '';
   if (!list.length) return `<div class="card small">${all.length} homebrew item${all.length === 1 ? '' : 's'} can be picked on the <a href="#" data-tab="homebrew">Homebrew tab</a>.</div>`;
-  return `<div class="card"><h2>Homebrew items <span class="pill p-house">HOMEBREW</span> <a class="small" href="#" data-tab="homebrew">more on the Homebrew tab</a></h2>${list.map(it => {
-    const st = hbState(it); const p = 'homebrew.' + it.id;
-    return `<div style="margin:6px 0"><label><input type="checkbox" data-p="${p}.on" ${st.on ? 'checked' : ''}> <b>${esc(it.n)}</b></label> <span class="small mut">${esc(it.source)}</span>${st.on ? hbBody(it, R) : ''}</div>`;
-  }).join('')}</div>`;
+  const hints = [list.some(it => it.attacks) && 'Attacks appear in the Attacks table below.', list.some(it => (it.rulings || []).length) && 'Open questions are on the Rulings tab.', list.some(it => +it.price) && 'Prices here are not taken from your gold.'].filter(Boolean);
+  return `<div class="card hbcard"><h2>Homebrew items <span class="pill p-house">HOMEBREW</span> <a class="small" href="#" data-tab="homebrew">more on the Homebrew tab</a></h2>${hbGrouped(list).map(([g, L]) => `<h3>${esc(g.n)}</h3>${L.map(it => `<div class="hbown">
+    <div class="hbhead"><b>${esc(it.n)}</b> <span class="small mut">${hbPrice(it)}</span> <button class="btn x" data-act="hbDrop" data-id="${esc(it.id)}" title="Remove ${esc(it.n)}" aria-label="Remove ${esc(it.n)}">×</button></div>${hbBody(it, R)}</div>`).join('')}`).join('')}
+    ${hints.length ? `<p class="hint">${hints.join(' ')}</p>` : ''}</div>`;
 }
 function hbBody(it, R) {
-  const st = hbState(it); const s = hbStyle(it); const p = 'homebrew.' + it.id; const V = hbVars(it, R.mod);
+  const st = hbState(it); const s = hbStyle(it); const p = 'homebrew.' + it.id; const V = hbVars(it, R.mod, R.abil);
   const ctl = [];
   if (it.styles) ctl.push(`<label>Style ${sel(p + '.style', it.styles.map(x => [x.id, x.n + (x.from > C.level ? ` (from level ${x.from})` : '')]))}</label>`);
   for (const ch of it.choices || []) ctl.push(`<label>${esc(ch.n)} ${C.level >= (ch.both_at || 99) ? '<span class="chip">both</span>' : sel(p + '.pick.' + ch.id, ch.opts.map(([o, n]) => [o, n + (ch.lvl > C.level ? ` (from level ${ch.lvl})` : '')]))}</label>`);
@@ -117,13 +131,13 @@ function hbBody(it, R) {
   if (it.enh_opt) ctl.push(`<label>Enhancement ${sel(p + '.enh', [['', '+0'], ...[1, 2, 3, 4, 5].map(n => [String(n), '+' + n])])}</label>`);
   if (s && s.fly) ctl.push(`<span class="chip">Fly ${R.speed.total} ft. (good)</span>`);
   if (s && s.swap) ctl.push(`<span class="chip">Switch style: ${esc(s.swap)}</span>`);
-  const held = f => !f.choice || hbHas(it, (it.choices || []).find(c => c.id === f.choice), f.opt);
-  const feats = it.features.map(f => { const later = f.lvl > C.level, off = !later && !held(f);
-    return `<tr class="${later || off ? 'na' : ''}"><td class="n">${f.lvl}</td><td><b>${esc(f.n)}</b>${later ? ' <span class="mut">(not yet)</span>' : off ? ' <span class="mut">(not chosen)</span>' : ''}<details><summary>Text</summary><p style="white-space:pre-wrap">${esc(f.text)}</p></details></td></tr>`; }).join('');
+  const feats = it.features.map(f => { const later = f.lvl > C.level, off = !later && !hbHeld(it, f);
+    return `<tr class="${later || off ? 'na' : ''}"><td class="n">${f.lvl}</td><td><b>${esc(f.n)}</b>${later ? ' <span class="mut">(not yet)</span>' : off ? ' <span class="mut">(not chosen)</span>' : ''}${f.summary && !later && !off ? `<div>${esc(hbFill(f.summary, V))}</div>` : ''}<details><summary>Text</summary><p style="white-space:pre-wrap">${esc(f.text)}</p></details></td></tr>`; }).join('');
   const reads = (it.readouts || []).filter(r => hbWhen(r.when, V)).map(r => `<tr><td><b>${esc(r.n)}</b></td><td>${esc(hbFill(r.v, V))}</td></tr>`).join('');
-  return `<div class="row small" style="margin-top:4px">${ctl.join('')}</div>
+  // an item with one feature has nothing by level: its text is the full text below
+  return `${it.summary ? `<div class="small">${esc(it.summary)}</div>` : ''}${ctl.length ? `<div class="row small" style="margin-top:4px">${ctl.join('')}</div>` : ''}
       ${reads ? `<table class="bd small">${reads}</table>` : ''}
-      <table class="bd small">${feats}</table>
-      <p class="hint">Attacks appear in the Attacks table below.${it.applied ? ' ' + esc(it.applied) : ''} Open questions are on the Rulings tab.</p>
-      <details class="small"><summary>Full item text (verbatim)</summary><p style="white-space:pre-wrap">${esc(it.text)}</p></details>`;
+      ${it.features.length > 1 ? `<table class="bd small">${feats}</table>` : ''}
+      ${it.applied ? `<p class="hint">${esc(it.applied)}</p>` : ''}
+      <details class="small"><summary>Full item text (verbatim)</summary><p style="white-space:pre-wrap">${esc(it.text)}</p><p class="mut">${esc(it.source || it.pack.pack)}</p></details>`;
 }

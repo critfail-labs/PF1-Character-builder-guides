@@ -6,13 +6,13 @@
    folder when one is linked (after the browser's OK to write there), else downloads it. "Edit a pack file" loads a
    pack back into the form. Typing never re-renders the page; only the type drop-down does (its fields differ). */
 const HBM_LS = 'pf1-builder-hb-draft';
-const HBM_BLANK = () => ({ type: 'boon', n: '', summary: '', text: '', effects: '', lvl: '', pre: '', cat: '', price: '', slot: '', requires: '', character: '' });
+const HBM_BLANK = () => ({ type: 'boon', n: '', summary: '', text: '', effects: '', lvl: '', pre: '', cat: '', price: '', slot: '', group: '', requires: '', character: '' });
 // The fields each type shows besides name, summary, text and effects
-const HBM_FIELDS = { feat: ['lvl', 'pre'], trait: ['cat'], item: ['price'], gear: ['price', 'slot'] };
+const HBM_FIELDS = { feat: ['lvl', 'pre'], trait: ['cat'], item: ['group', 'price'], gear: ['group', 'price', 'slot'] };
 const HBM_LABEL = {
   n: 'Name', summary: 'One-line summary (shown on the Homebrew tab)', text: 'Rules text (as written)',
   effects: 'Numbers it changes (optional), e.g. "speed +10; fort +1; skill:Stealth +2"',
-  lvl: 'Character level the feat comes at', pre: 'Prerequisites', cat: 'Trait category (e.g. Combat, Magic, Social)', price: 'Price in gp', slot: 'Slot it is worn in (empty = none)',
+  lvl: 'Character level the feat comes at', pre: 'Prerequisites', cat: 'Trait category (e.g. Combat, Magic, Social)', price: 'Price in gp', group: 'Group on the Homebrew tab (pick or type your own)', slot: 'Slot it is worn in (empty = none)',
 };
 let HBM = null;
 function hbmLoad() {
@@ -31,6 +31,7 @@ function hbmEntry(f) {
   for (const k of ['summary', 'text', 'effects', 'pre', 'cat']) if (String(f[k] || '').trim()) e[k] = String(f[k]).trim();
   if (f.type === 'feat' && +f.lvl > 1) e.lvl = +f.lvl;
   if (f.type === 'gear') { if (+f.price) e.price = +f.price; if (f.slot.trim()) e.slot = f.slot.trim(); }
+  if (['item', 'gear'].includes(f.type) && f.group.trim()) e.group = f.group.trim();
   if (f.requires) e.requires = f.requires;
   if (hbList(f.character).length && f.character.trim()) e.character = f.character.split(',').map(s => s.trim()).filter(Boolean);
   if (f.type === 'item') { // the item engine (55-homebrew.js) shows features on the card; a made item has one, its text
@@ -58,7 +59,7 @@ function hbmInput(k, v, wide) {
   const big = k === 'text';
   return `<label class="hbm-f${big || wide ? ' wide' : ''}"><span class="small">${esc(HBM_LABEL[k] || k)}</span>${big
     ? `<textarea data-hbm="${k}" rows="6">${esc(v)}</textarea>`
-    : `<input data-hbm="${k}" value="${esc(v)}" ${k === 'lvl' || k === 'price' ? 'type="number" min="0" style="width:110px"' : ''} autocomplete="off">`}</label>`;
+    : `<input data-hbm="${k}" value="${esc(v)}" ${k === 'lvl' || k === 'price' ? 'type="number" min="0" style="width:110px"' : ''} ${k === 'group' ? 'list="hbGroupList"' : ''} autocomplete="off">${k === 'group' ? `<datalist id="hbGroupList">${HB_GROUPS.map(g => `<option value="${esc(g.n)}">`).join('')}</datalist>` : ''}`}</label>`;
 }
 /** The maker card at the bottom of the Homebrew tab. */
 function hbMakerCard() {
@@ -116,7 +117,7 @@ function hbmOpenText(s, name) {
 // Entry from the pack -> form fields (items keep their extra item fields when saved again: see hbmAdd)
 function hbmForm(e) {
   return Object.assign(HBM_BLANK(), { type: e.type || 'ability', n: e.n || '', summary: e.summary || '', text: e.text || '', pre: e.pre || '', cat: e.cat || '',
-    lvl: e.lvl || '', price: e.price || '', slot: e.slot || '', requires: e.requires || '', character: hbList(e.character).join(', '),
+    lvl: e.lvl || '', price: e.price || '', slot: e.slot || '', group: (HB_GROUPS.find(g => g.key === e.group) || {}).n || e.group || '', requires: e.requires || '', character: hbList(e.character).join(', '),
     effects: typeof e.effects === 'string' ? e.effects : Array.isArray(e.effects) ? e.effects.map(x => x.fx || '').filter(Boolean).join('; ') : '' });
 }
 function hbmAdd() {
@@ -125,7 +126,7 @@ function hbmAdd() {
   const e = hbmEntry(f), old = P.edit >= 0 ? P.entries[P.edit] : null;
   // keep what the form doesn't show (parts, readouts, attacks, styles of a hand-written item...)
   const kept = old ? Object.assign({}, old, e) : e;
-  if (old) { for (const k of ['summary', 'effects', 'pre', 'cat', 'requires', 'character', 'price', 'slot', 'lvl']) if (!(k in e)) delete kept[k]; if (old.type === 'item' && old.features && old.features.length > 1) kept.features = old.features; }
+  if (old) { for (const k of ['summary', 'effects', 'pre', 'cat', 'requires', 'character', 'price', 'slot', 'group', 'lvl']) if (!(k in e)) delete kept[k]; if (old.type === 'item' && old.features && old.features.length > 1) kept.features = old.features; }
   const clash = P.entries.findIndex((x, i) => i !== P.edit && (x.id || hbSlug(x.n)) === kept.id);
   if (clash >= 0) kept.id += '-' + (P.entries.length + 1);
   if (old) P.entries[P.edit] = kept; else P.entries.push(kept);

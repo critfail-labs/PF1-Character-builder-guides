@@ -25,6 +25,7 @@
      ask       a question with a text box for the player's answer (kept with the character)
      lvl       feats: the character level the granted feat comes at (default 1)
      pre, cat  feats: prerequisites text; traits: trait category (default "Homebrew")
+     group     items and gear: the heading they stand under (56-homebrew-groups.js)
    Items (type "item") use the item format described in 55-homebrew.js; things to buy (type "gear": price, slot, holds) the one in
    56-homebrew-gear.js.
    What is picked is kept per character in C.homebrew[id] ({ on, ask, ... }); homebrew traits are in C.traits, gear in C.gear. */
@@ -113,7 +114,7 @@ const hbPicked = () => hbVisible().filter(hbIsOn);
 
 /* ---- install into the rest of the builder: items (55-homebrew.js), feats (FEAT, featPool, featSlots), traits, gear (ITEM) ---- */
 function hbInstall() {
-  const vis = hbVisible();
+  const vis = [...hbVisible(), ...hbGearKept()];
   HB.splice(0, HB.length, ...vis.filter(e => e.type === 'item'));
   for (const [list, map] of [[D.feats, FEAT], [D.traits, TRAIT], [D.items, ITEM]]) { for (let i = list.length - 1; i >= 0; i--) if (list[i].hb) { if (map.get(lc(list[i].n)) === list[i]) map.delete(lc(list[i].n)); list.splice(i, 1); } }
   for (const e of vis) {
@@ -128,7 +129,7 @@ function hbInstall() {
   HBP.vis = HBP.gen + '|' + vis.map(e => e.id).join(',');
 }
 // Re-install when the character played or a campaign switch changes what is visible (cheap: compares ids)
-function hbSync() { const vis = HBP.gen + '|' + hbVisible().map(e => e.id).join(','); if (vis !== HBP.vis) { HBP.gen++; hbInstall(); } }
+function hbSync() { const vis = HBP.gen + '|' + [...hbVisible(), ...hbGearKept()].map(e => e.id).join(','); if (vis !== HBP.vis) { HBP.gen++; hbInstall(); } }
 
 /* ---- what picked entries do ---- */
 const hbFx = e => typeof e.effects === 'string' ? [{ fx: e.effects }] : Array.isArray(e.effects) ? e.effects.filter(x => x && x.fx) : [];
@@ -149,13 +150,13 @@ function hbFeatSlots(L) {
     .map(e => ({ key: 'hb' + hbSlug(e.id), lvl: +e.lvl || 1, why: 'Homebrew: ' + e.pack.pack, fixed: e.n, noPrereq: 'Granted by homebrew' }));
 }
 const hbReadouts = e => { const V = hbEVars(); return (e.readouts || []).filter(r => hbSafe(() => hbWhen(r.when, V), false)).map(r => [r.n, hbSafe(() => hbFill(r.v, V), r.v)]); };
-/** Picked entries for the sheet and Roll20: [{ e, type, line }] (not items, feats or traits: those have their own places). */
-function hbAbilityRows() {
+/** Picked entries for the sheet and Roll20: [{ e, type, line }]. Feats and traits have their own places; of an item, the powers it has now. */
+function hbAbilityRows(now = R) { // now: the worked-out character
   return [...hbPicked().filter(e => hbType(e.type).dest === 'abilities').map(e => {
     const ans = ((C.homebrew || {})[e.id] || {}).ask;
     const line = [e.summary || briefText(e.text || '', 140), ...hbReadouts(e).map(([n, v]) => `${n} ${v}`), e.ask && ans ? `${e.ask} ${ans}` : ''].filter(Boolean).join(' ');
     return { e, type: hbType(e.type).one ? hbType(e.type).n : hbType(e.type).n.replace(/s$/, ''), line };
-  }), ...powerRows()]; // and the character's extra powers (57-custom-powers.js)
+  }), ...hbItemPowers(now), ...powerRows()]; // and the character's extra powers (57-custom-powers.js)
 }
 
 /* ---- picking ---- */

@@ -1,0 +1,53 @@
+= familiar|The Bodyguard
+kind: familiar
+role: Protects you
+cls: Protector familiar, for everyone who gets hit
+pitch: It sits on your shoulder and pushes blades aside. From 5th level it also carries half your wounds. Together that is about 60% less damage from the monster in front of you, at every level from 5th to 20th, and it costs you no action at all.
+how: **A free hand in your defense.** The [[Protector|https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Familiar%20Protector]] archetype gives your familiar [[Bodyguard]] and [[Combat Reflexes]]. When someone attacks you, it may answer with an attack of opportunity: it helps you, and your armor class is 2 higher against that attack.
+how: **Combat Reflexes says how often.** Once a round, plus once for each point of its Dexterity bonus. That is why the scarlet spider is the best bodyguard in the game: Dexterity 21 means six times a round.
+how: **From 5th you share the pain.** While you touch each other, you may split any damage either of you takes in half. A familiar has half your hit points, so for each two you own you now have a third one to spend.
+how: **From 11th it is as tough as you.** Its hit points are now the same as yours, and [[In Harm's Way]] lets it take a hit completely.
+setup: Where it sits | In your own square, touching you. Then it protects you even from attackers it can't reach, such as archers
+setup: What you give up | [[Alertness]], its improved evasion, and touch spells through it. A witch also loses touching with hexes from afar
+setup: Never with | [[Improved Familiar]] (the publisher's rule answer), or a tumor familiar
+setup: Who wants it | Magus, bloodrager, eldritch guardian, shaman, any caster who ends up in front. Anyone else pays three feats: Iron Will, [[Familiar Bond]] and [[Improved Familiar Bond]]. The last one is needed, because the archetype trades away abilities that a familiar from Familiar Bond alone doesn't have
+@1-4 | Small hands, quick hands
+take: 1 | Bodyguard and Combat Reflexes, from the archetype
+why: At 1st a usual monster has fewer than two attacks a round, so even the compsognathus with three helps catches nearly all of them. You take a quarter less damage. It has 4 hit points, so nobody should be looking at it: that is your GM's kindness, and a good reason to look harmless.
+play: **Every enemy turn:** say "bodyguard" each time you are attacked, before the roll is known. The spider needs an attack roll of 10 or more in all to help, and at +7 it fails on a 1 or 2.
+@5-10 | You bleed half
+take: 5 | [[Shield Master|]]: split all damage while you touch
+why: This is the reason to take it. At 5th a monster that would do 7 damage a round now costs you 2.7. The other 2.7 go to the spider, who can stand that for almost seven rounds. Without healing it falls after about four and a half rounds at 10th.
+play: **You choose** each time whether to split. Do it for swords and claws. **Don't** when it is low: let the hit come to you. **After the fight** heal both. An area cure such as [[Channel Energy|]] counts for both of you at once.
+@11-20 | Two of you
+take: 11 | In Harm's Way, and hit points equal to yours
+why: Its hit points double overnight, from 36 at 10th to 79 at 11th. From now on you two are nearly twice as hard to kill as you alone. [[In Harm's Way]] doesn't save hit points once you split anyway. It is for the hit you must not take: a poisoned bite, a grab, a vorpal blade.
+play: **Bite, sting or grab coming in?** In Harm's Way, once a round. The familiar suffers the poison, and you go on. **Something with one huge attack?** Split it. **Fire and other areas:** both of you are caught and it has lost its improved evasion. Step out of its square before you walk into a dragon's breath.
+math: What are two points of armor class worth? | Take a fighter at 5th with armor class 22, against a monster that attacks twice at +11. // Alone: it hits on an 11 or better, 50%. // With the spider's help: on a 13 or better, 40%. // So one hit in five never lands. That is **20%** less, and the test over all monsters says 24% with the spider and 19% with the compsognathus, which misses its own roll more often. // Later monsters hit more often, and 10 points out of 90 are less than 10 out of 50: at 20th it is 11%.
+math: The full sum at 5th. | Alone you take 7.0 a round. // The spider wards off 24%: 5.4 left. // [[Shield Master|]] splits that: **2.7** for you, 2.7 for the spider. // 2.7 instead of 7.0 is 62% less. // Your own hit points last two and a half times as long.
+math: Which animal? | Attacks of a usual monster: 2.2 at 5th, 3.0 at 10th, 4.5 at 20th. // The compsognathus helps 3 times a round, the spider 6 times. Against one monster that hardly matters until 13th. Against four goblins or an archer with many arrows it does. // The compsognathus gives you +4 initiative instead, and the armadillo +1 natural armor, which counts all day against everything. // **Many small enemies:** spider. **A few big ones:** compsognathus.
+items: Bloodstone Collar | 900 gp from 3rd. If it falls, it is stable at -1 and the rest of the damage goes to you. Works three times
+items: Collar of Sacrifice | 2,000 gp. If **you** die, it dies and you come back with 1 hit point. Grim, cheap, and it makes your pet sad
+items: Cloak of Resistance | by 9th, because it shares every fireball with you
+items: Familiar Bubble | 2,500 gp. Not for this one: it must touch you to share damage
+weak: **Fireballs and breath.** Both take the damage, and it gave up improved evasion. Splitting then only moves wounds around.
+weak: **It can die.** A new one costs 200 gp for each level and a week's wait. Stop splitting when it is under a quarter.
+weak: **Out of touch, out of luck.** Grabbed away, turned to mist, swimming in different squares: no sharing.
+weak: **Surprise is fine, blindness isn't.** Combat Reflexes works before its turn, but it needs a line to the attacker.
+eitr: The archetype is not changed there, and neither are Bodyguard, In Harm's Way and Combat Reflexes. What changes is your side: an [[Eldritch Guardian|https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Fighter%20Eldritch%20Guardian]] who wants the same two feats for his own use no longer pays [[Combat Expertise]] and the like on the way to other defenses. This guide's numbers don't depend on the book at all.
+ask: **Does a pet in your square count as "adjacent"?** The archetype says it may use Bodyguard from there, so yes in spirit. Settle it before the first fight.
+ask: **Is a familiar in a bag or under a coat still sharing your square,** with a line to the attacker? A shoulder is safe ground for the rule. A closed bag isn't.
+ask: **Can the helper roll be skipped?** From about 5th the spider only fails on a natural 1, and only if your GM says a 1 always fails here.
+cast: 1-4 | In the morning | Mage Armor on it
+cast: 5-10 | In the morning | Mage Armor on it; False Life on it
+cast: 1-4 | Before a fight | Shield on you; or Shield on it, when it stands in front
+cast: 5-10 | Before a fight | Shield on you; Barkskin on it or on you
+cast: 11-20 | Before a fight | Stoneskin on you; Barkskin on it
+cast: 11-20 | In the morning | Mage Armor on it; False Life on it
+build: Six-handed spider | Spider, scarlet | Helps six times a round. The best against crowds and archers
+arch: Protector
+build: Quick little dinosaur | Compsognathus dinosaur | Helps three times a round and gives you +4 initiative
+arch: Protector
+build: Walking shield | Armadillo | Helps three times a round, and +1 natural armor for you all day
+arch: Protector
+simNote: One monster attacks **you** with everything it has, for every official monster of that level (one lower to one higher). Your armor class is 17 plus your level, a usual front-line value. The familiar has the builder's own numbers with a 25-point wizard, so a fighter's or magus's is tougher. Damage was worked out exactly from every roll. **Alone** and **Left**: damage to you in a round, without and with it. **Wards off**: the part its help prevents. **Saved**: all it takes off you, the shared half included. **Lasts**: the rounds it can stand that, and it counts only its half of your damage, without healing. Not in the test: attacks on the familiar itself, spells and areas.

@@ -1,0 +1,70 @@
+= companion|The Lancer's Mount
+for: Cavalier, Samurai
+role: Riding
+cls: Mount of a Cavalier or Samurai
+pitch: You have it from the first day, it is always trained for war, and your whole class is built around the moment it starts to run. Keep it alive and moving, and the lance does the rest.
+how: **The mount is half of your charge.** A lance does double damage from its back, triple with Spirited Charge. Without the mount you are a fighter with a long stick.
+how: **It fights too.** When it charges, it attacks at the end like you do. That is a few points more a round, for free.
+how: **No share spells.** You cast nothing, and personal spells of others don't work on it. But a friend's [[Barkskin]], [[Bull's Strength]] or [[Animal Growth]] do.
+setup: Which build? | **The Destrier** for a rider of normal size. **The Wolf Rider** for a halfling or gnome: it fits into a dungeon, and from 7th it trips what it bites.
+setup: Ability raises | Strength at 4th, 9th, 14th and 20th level. Constitution is fine too if it dies too often.
+setup: Your own feats | [[Mounted Combat]] at 1st, [[Ride-By Attack]] at 3rd, [[Spirited Charge]] at 5th or 6th
+@1-4 | The first charge
+take: 1 | Mounted Combat for you. Light barding for it, it has the training
+why: At 2nd the horse has 22 hit points, more than you, and does 8 a round itself, wins 80% of its fights alone. It is the best fighter on the table for two levels.
+play: **Round 1:** challenge, charge, lance. **Round 2:** it kicks and bites while you draw a sword, or you ride out and turn. **Mounted Combat:** when it is hit, roll Ride. If the roll beats the attack, the hit is gone.
+@5-8 | Through and out again
+take: 5 | Spirited Charge for you: triple damage with the lance
+take: 7 | The wolf is Large and carries on tripping. For the horse: Horseshoes of Speed
+why: The horse has reached its size and only gets tougher now: AC 23, 51 hit points, 14 damage a round. The wolf catches up at 7th, 14 on the charge and 12 later, and trips 20% of the time.
+play: **Ride-By Attack:** charge, hit, and ride on. You need a straight line and the same space behind the enemy. **Next turn** the same from the other side. Whoever follows you doesn't attack your friends.
+@9-14 | The enemy knows you
+take: 10 | Dodge, then Mobility for the horse: it rides past a lot of claws
+take: 11 | Mighty Charge for you
+why: Alone the horse wins 44% of its fights at 9th and 28% at 13th. Its job is not to win them. The wolf does 20 a round at 9th, a bit more, and Large enemies lie down for it too.
+play: **Before the fight** ask for wings: a friend's [[Fly]] or [[Air Walk]] on the mount makes every enemy a target. **Keep a potion** for it, not only for you.
+@15-20 | Hard to stop
+why: It has AC 35 and 110 hit points at 16th. The monsters now hit that easily, so never end your turn next to one.
+play: **Charge every turn,** from the air if you can. **If the mount falls,** you may fall with it: Ride DC 15 and you land on your feet.
+math: What the ride is worth. | 7th level, lance 1d8+12 with Power Attack, armor class 20. // On foot you do about 16 with one hit. // On a charge with Spirited Charge three times that: 49, and with +2 to hit. // The horse adds 6. So nine tenths of the mount's worth is that it gets you there.
+math: Mounted Combat. | 7th level: Ride 7 ranks + 3 class + 3 Dexterity = +13, so 23 on average. // The usual monster attacks with about +12, so 22. // So a bit more than half of its hits just don't happen, one a round. // With 51 hit points and hits for 12, that is two more rounds in the saddle.
+math: Horse or wolf? | At 9th the wolf does 20 a round, the horse 15. // The wolf wins 70% of its fights alone, the horse 44%. // From 1st to 6th it is the other way round. The horse is grown up when you get it.
+items: Barding | it is trained for light armor. Mithral makes medium armor count as light
+items: Horseshoes of Speed | 3,000 gp, by 6th. 30 feet more, so a charge of 160 feet
+items: Cloak of Resistance | by 7th
+items: Lance +1, later with more | the horse is happy when the enemy is dead
+weak: **Caves and stairs.** A horse needs 10 feet. That is why the halfling on a wolf is the better cavalier in a dungeon.
+weak: **Difficult ground** stops every charge. A friend's [[Feather Step]] solves it.
+weak: **If it dies** you need a week in mourning before a new one comes. If you can't wait, a friend may cast [[Raise Animal Companion]]: a 5,000 gp diamond.
+eitr: **What changes with The Elephant in the Room:** Power Attack and Weapon Finesse are free for everyone who meets the numbers, animals too. So the feat this build spends on them goes to something else, and "Use this build" puts that in by itself while the switch is on. All numbers in this guide are **without** the book. With it, expect the same damage and one more useful feat.
+house: The Gambit table plays with The Elephant in the Room, so leave that switch on there, and the card picks the feats for it. Hit points in the table here are averages. At that table the first die counts full and the others are rolled again until they are average or better, so a Gambit animal has some more.
+simNote: The animal of every class level with the feats of the build, the gear below and nothing else, against the published numbers of every monster of that level (one lower to one higher). **Charge / later** is the average damage of a charge and of every round after it, worked out from every attack roll, with Power Attack wherever it pays. Your own attacks are not in it. **Holds it, trips it** is the share of later rounds that end that way. How often it wins a fight alone comes from 1,500 rolled fights. Gear: barding +4 from 5th, +5 at 10th, +7 at 14th, +9 at 18th; a Strength belt of +2 at 7th, +4 at 11th, +6 at 15th; an amulet of +1 at 11th up to +4 at 19th. Monsters only attack: no spells, no flying, no terrain. Real fights are messier.
+cast: 1-20 | Before a fight | ask a friend for Barkskin or Bull's Strength; you cast nothing yourself
+build: The Destrier | Horse | The classic. Grown up from the first day, tough, 50 feet a round.
+feat: 1 | Endurance
+feat: 2 | Toughness
+feat: 5 | Power Attack | Dodge
+feat: 8 | Dodge | Iron Will
+feat: 10 | Mobility | Lightning Reflexes
+feat: 13 | Iron Will | Improved Initiative
+feat: 16 | Lightning Reflexes | Improved Natural Armor
+feat: 18 | Improved Initiative | Great Fortitude
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+build: The Wolf Rider | Wolf | For a halfling or gnome. Weak until 6th, better than the horse from 7th.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (bite)
+feat: 5 | Weapon Focus (bite) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel

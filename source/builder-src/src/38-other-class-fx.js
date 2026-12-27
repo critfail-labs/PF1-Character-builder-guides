@@ -103,7 +103,6 @@ const studiedCombat = (n, more = 0) => { const v = halfLevel(n), far = hasOption
 const unchainedRage = n => { const v = n >= 20 ? 4 : n >= 11 ? 3 : 2; return `attack:melee +${v}; damage:melee +${v}; will +${v}; ac rage -2; hp +${v * C.level}`; };
 const inspiredRage = n => { const v = n >= 16 ? 6 : n >= 8 ? 4 : 2; return `Str morale +${v}; Con morale +${v}; will morale +${1 + Math.floor(n / 4)}; ac rage -1`; };
 const shieldAlly = n => { const v = n >= 12 && !replacedBy('greater shield ally') ? 4 : 2; return `ac shield +${v}; saves circumstance +${v}`; };
-const besidePhantom = n => { const v = n >= 12 && !replacedBy('greater spiritual interference') ? 4 : 2; return `ac shield +${v}; saves circumstance +${v}`; };
 /** Enhancement a class adds to worn armor or a shield: with its own, at most +5. */
 const upToFive = (v, kind) => { const own = Math.max(0, ...C.gear.filter(g => !g.off && !g.forComp && gearKind(g) === kind).map(g => +g.enh || +(/\+(\d)/.exec(g.item || '') || [])[1] || 0)); return Math.max(0, Math.min(v, 5 - own)); };
 const elementalOverflow = (n, abils, type) => { // the size bonuses a kineticist has while at 3, 5 and 7 points of burn: [[effects, state]]
@@ -242,11 +241,8 @@ const OTHER_CLASS_FX = {
   'Occultist': [...perAbility(PHYSICAL, 'Battle Host', 'heroic splendor', 6, a => `${a} insight +4`, 'Heroic splendor'), ['Extemporaneous Channeler', 'transformative resonance', 1, n => (v => `attack enhancement +${v}; damage enhancement +${v}`)(Math.min(5, 1 + Math.floor((n - 1) / 4))), 'Transformative resonance'], ['Curator', 'relic resistance', 4, 'will +4 vs intelligent items']],
   'Psychic': [['', 'phrenic amplification', 1, (n, M) => hasOption('Psychic', 'Radiation Resistance') && M.Int > 0 ? `fort +${M.Int} vs radiation` : ''], ['Mutation Mind', 'physical mutation', 1, n => `Str enhancement +${n >= 12 ? 6 : 4}; Int -2`, 'Physical mutation'], ['Psychic Marauder', 'unreal understanding', 20, 'immune:mind-affecting effects =1']],
   'Shaman': [['Spirit Warden', 'laugh at death', 10, 'saves insight +4 vs death effects and negative levels']],
-  'Spiritualist': [
-    ['', 'shared consciousness', 1, n => `saves +${n >= 12 ? 8 : 4} vs mind-affecting effects`, 'Phantom in your mind'], ['', 'spiritual interference', 4, besidePhantom, 'Beside your phantom'],
-    ['Plague Eater', 'shared consciousness', 1, n => `saves +${n >= 12 ? 8 : 4} vs disease`, 'Phantom in your mind'], ['Plague Eater', 'spiritual interference', 4, n => n >= 12 ? 'immune:disease =1' : 'saves circumstance +4 vs disease', 'Beside your phantom'],
-    ['Grim Apostle', 'hardened soul', 1, n => `saves +${4 + 2 * Math.floor(n / 6)} vs death effects, possession and soul magic`, 'Phantom in your mind'],
-    ['Ectoplasmatist', 'ectoplasmic armor', 4, 'ac armor +4', 'Spiritual lash'], ['Shadow Caller', 'inhabit shadow', 1, n => `skill:Stealth circumstance +${n >= 12 ? 8 : 4}; sense:darkvision =60`, 'Shade in your shadow'],
+  'Spiritualist': [ // what the phantom gives: 75-phantom.js
+    ['Ectoplasmatist', 'ectoplasmic armor', 4, 'ac armor +4', 'Spiritual lash'],
     ['Usher of Lost Souls', 'spirit senses', 2, n => `skill:Perception +${halfLevel(n)} when detecting haunts and incorporeal creatures; skill:Sense Motive +${halfLevel(n)} when judging possession or enchantment`],
   ],
 

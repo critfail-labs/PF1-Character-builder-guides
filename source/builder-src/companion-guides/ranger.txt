@@ -1,0 +1,88 @@
+= companion|The Ranger's Partner
+for: Ranger
+role: With a ranger
+cls: Animal companion of a Ranger
+pitch: A ranger's animal comes at 4th and three levels young. With one feat it catches up, and with your favored enemy on it, it earns its food.
+how: **One feat makes it whole.** The animal counts as three levels lower than you are. [[Boon Companion]] at 5th gives four levels back, up to your own level. All numbers here have that feat. Without it, read the table three rows further up.
+how: **It shares your hunt.** From 7th [[Hunter's Friend]] gives it one of your favored enemies or terrains for hours, one more at each fourth caster level. +4 to hit and damage on every bite is better than any other spell you have.
+how: **It is there for the flank.** You fight, it stands on the other side. +2 to hit for both of you, every round.
+setup: Which build? | **The Wolf at Your Side** for a ranger who fights in the front: it trips. **The Snake in the Tree** for the most damage and for holding one enemy: the best of the ranger's list by far. **The Leopard** for an archer: it is fast, climbs into trees and comes back.
+setup: Ability raises | Strength at 4th, 9th, 14th and 20th level of the animal. The card fills them in.
+setup: Tricks | Attack, taught twice so that it also goes for undead, then come, defend, down, guard and heel. The snake is simpler: attack twice, come, heel.
+@1-3 | Not yet
+why: Your animal comes at 4th. You can already pay for a trained dog, 25 gp, and get used to thinking for two.
+play: **Plan ahead:** put ranks into Handle Animal. Take Boon Companion as your feat at 5th.
+@4-6 | A young animal
+take: 4 | The animal comes as if you were a 1st-level druid. Your first spells: Acid Maw, Magic Fang
+take: 5 | Your feat: Boon Companion
+why: At 5th the snake does 18 damage a round and wins 91% of its fights alone. The leopard does 14, the wolf 5, so the wolf is only there for the flank now.
+play: **Before the fight:** [[Acid Maw]], a minute a level. **At 4th** keep it behind you, it has 14 hit points or so.
+@7-9 | It grows
+take: 7 | The wolf is Large. Your 2nd-level spells: Hunter's Friend, Barkskin, Bull's Strength
+why: The wolf goes from 7 to 14 a round and trips 20% of the time. The snake holds what it bites 36% of the time. The leopard stays Medium, and its damage stays with it: 15.
+play: **Against your favored enemy:** Hunter's Friend in the morning, it lasts hours. **Before the fight:** Acid Maw. **Order:** you shoot or strike first, the wolf bites and trips, and its victim lies there for everyone.
+@10-20 | Real spells at last
+take: 10 | Your 3rd-level spells: Greater Magic Fang, Strong Jaw
+take: 13 | Your 4th-level spells: Animal Growth, Freedom of Movement
+why: [[Strong Jaw]] comes at 10th, [[Animal Growth]] at 13th. Then the snake does 64 a round and holds 60% of the time, the wolf does 53 and trips 38%. Those are a druid's numbers of a few levels ago, and you fight beside it.
+play: **In the morning:** [[Greater Magic Fang]]. **At the door:** Animal Growth, Strong Jaw. You have one or two such slots a day, so save them for the big fight. **Otherwise** Hunter's Friend and Acid Maw are enough.
+math: What Boon Companion is worth. | At 7th without it the animal is that of a 4th-level druid, with the feat that of a 7th. // For the wolf that is the difference between Medium and Large: about 3 damage a round against 14, and about 30 hit points against 57. // No other feat gives a ranger that much at 5th.
+math: Hunter's Friend. | 7th level, the wolf against your favored enemy (+4). // It bites with +11 against armor class 20. With +4 it hits 20% more often on the die, and each bite does 4 more. // That is more than half as much damage again, for an hour per caster level, for one 2nd-level slot. // Acid Maw is 22% for minutes.
+math: One spell only, at 13th. | On the wolf that has Greater Magic Fang. // Animal Growth 74%, Strong Jaw 24%, Acid Maw 12%. // So Animal Growth first, always.
+items: Barding | a mithral chain shirt by 5th, later with magic: +5, +7, +9 in all by 10th, 14th and 18th
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th. Yours comes first, though: you make more attacks than it does
+items: Wand of Magic Fang or Cure Light Wounds | 750 gp each, from the day it comes
+items: Cloak of Resistance | by 9th
+weak: **Between 8th and 12th** it falls behind: the monsters grow and your spells don't yet. Use it for the flank and the trip there, not for its teeth.
+weak: **Few slots.** One big spell a day at 13th.
+weak: **Magic that takes its mind.** Its Will save is low. Devotion gives +4 against enchantments from 6th, and Iron Will comes at 13th because damage comes first. If your table likes charm and hold spells, swap it to 5th.
+eitr: **What changes with The Elephant in the Room:** Power Attack and Weapon Finesse are free for everyone who meets the numbers, animals too. So the feat this build spends on them goes to something else, and "Use this build" puts that in by itself while the switch is on. All numbers in this guide are **without** the book. With it, expect the same damage and one more useful feat.
+house: The Gambit table plays with The Elephant in the Room, so leave that switch on there, and the card picks the feats for it. Hit points in the table here are averages. At that table the first die counts full and the others are rolled again until they are average or better, so a Gambit animal has some more.
+simNote: The animal of every class level with the feats of the build, the gear below and nothing else, against the published numbers of every monster of that level (one lower to one higher). **Charge / later** is the average damage of a charge and of every round after it, worked out from every attack roll, with Power Attack wherever it pays. **With your spells** means the spells on the card are already on it when the fight starts. **Holds it, trips it, stuns it** is the share of later rounds that end that way, with the spells. How often it wins a fight alone comes from 1,500 rolled fights. Gear: barding +4 from 5th, +5 at 10th, +7 at 14th, +9 at 18th; a Strength belt of +2 at 7th, +4 at 11th, +6 at 15th; an amulet of +1 at 11th up to +4 at 19th. Monsters only attack: no spells, no flying, no terrain. Real fights are messier.
+cast: 1-3 | Before a fight | nothing yet, your animal comes at 4th
+cast: 4-9 | Before a fight | Acid Maw
+cast: 10-20 | In the morning | Greater Magic Fang
+cast: 10-12 | Before a fight | Strong Jaw
+cast: 13-20 | Before a fight | Animal Growth; Strong Jaw
+build: The Wolf at Your Side | Wolf | Flanks, trips, follows any trail. For a ranger who fights in the front.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (bite)
+feat: 5 | Weapon Focus (bite) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+build: The Leopard | Cat, Small (Cheetah, Leopard) | Fast and quiet, climbs trees. For an archer who wants company, not a second fighter.
+feat: 1 | Weapon Finesse | Toughness
+feat: 2 | Weapon Focus (claw)
+feat: 5 | Power Attack | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+build: The Snake in the Tree | Snake, Constrictor | The strongest animal on the ranger's list. Holds one enemy still while you shoot it.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (bite)
+feat: 5 | Weapon Focus (bite) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, heel

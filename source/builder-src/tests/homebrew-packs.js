@@ -15,12 +15,12 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
     localStorage.removeItem(HB_LS); PREFS.hbAs = ''; hbRefresh();
     C = blankFor('Fighter'); C.name = 'Brannoc'; C.level = 6; C.gambit = false; tab = 'homebrew'; render();
     ok('Homebrew tab listed', TABS_NOW().some(t => t[0] === 'homebrew'));
-    ok('built-in packs', HBP.packs.map(p => p.id).join() === 'gambit-items,gambit-soul-kinds,gambit-new-items,gambit-gear', HBP.packs.map(p => p.id).join());
+    ok('built-in packs', HBP.packs.map(p => p.id).join() === 'gambit-items,gambit-soul-kinds,gambit-new-items,gambit-gear,gambit-caster-tools', HBP.packs.map(p => p.id).join());
     ok('13 soul kinds', HBP.entries.filter(e => e.type === 'soul-kind').length === 13);
     ok('no pack problems', !HBP.problems.length, JSON.stringify(HBP.problems));
     ok('Gambit off: soul kinds hidden, button offered', !hbVisible().length && /Turn on Gambit house rules/.test(view()));
     document.querySelector('[data-act="hbGambit"]').click();
-    ok('Gambit on: 46 entries (3 items, 13 soul kinds, 29 new items, 1 gear)', hbVisible().length === 46, hbVisible().length);
+    ok('Gambit on: 48 entries (3 items, 13 soul kinds, 29 new items, 1 gear, 2 caster tools)', hbVisible().length === 48, hbVisible().length);
     tab = 'soulkind'; render(); // the soul kinds' own tab (more in soul-kinds.js)
     ok('step: pick a soul kind (not done)', stepTodos(R, openItems(R)).soulkind.some(t => /soul kind/.test(t.t) && !t.done));
     const sp0 = R.speed.total;

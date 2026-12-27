@@ -1,0 +1,60 @@
+= familiar|The Battle Pet
+kind: familiar
+role: Fights beside you
+cls: Mauler familiar, at its best with an Eldritch Guardian fighter
+pitch: A hawk the size of a wolf that uses your own fighting feats. It takes the other side of the enemy, so you both flank, and from 3rd to 11th level it takes 15 to 30% of a monster's hit points every round. No other familiar comes near that.
+how: **An ordinary familiar can't fight.** It uses your base attack bonus, so it hits often enough, but a hawk's talon does 1d4-2. That is about one point a round at every level from 1st to 20th.
+how: **[[Mauler|https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Familiar%20Mauler]] fixes the body.** From 3rd level it turns into a Medium beast three times a day, as a standard action, and stays that way until it changes back. Its Strength also grows by one point every second level. In exchange it can never talk, not even with you, and it can't carry your touch spells.
+how: **[[Eldritch Guardian|https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Fighter%20Eldritch%20Guardian]] fixes the skill.** From 2nd level this fighter's familiar uses every combat feat the fighter has, without meeting the requirements. One feat, two fighters. That is why you pick feats that help both of you.
+setup: Your class | [[Eldritch Guardian|https://www.aonprd.com/ArchetypeDisplay.aspx?FixedName=Fighter%20Eldritch%20Guardian]] (fighter). Any other class with a familiar can have a mauler too, but it does a third of the damage or less: look at the column "On a mage"
+setup: Your feats | [[Power Attack]] by 3rd, [[Precise Strike]] at 4th, [[Dodge]] at 5th, [[Outflank]] at 6th, [[Mauler's Endurance]] at 7th, [[Vital Strike]] at 8th, [[Improved Vital Strike]] at 11th. All except [[Mauler|]]'s Endurance are combat feats, so the animal has them as well
+setup: Which animal | [[Hawk|]] when you want it to fly and hit twice. Cat for three attacks when it can stand still. [[Flying fox|]] when it will move every round
+setup: Never with | [[Improved Familiar]]. The publisher's rule answer says both change the same feature, so you can't have both
+@1-2 | It is still only a bird
+take: 1 | The familiar and the [[Mauler|]] archetype
+take: 2 | Share [[Training|]]: it uses your combat feats
+why: It has 6 hit points and no battle form yet. Keep it out of reach and let it watch: while it is within arm's reach you have [[Alertness]].
+play: **In a fight:** on your shoulder, or in the air. **It may flank for you** by landing behind a monster that is busy with you, but one bite kills it.
+@3-6 | Battle form
+take: 3 | Battle form, and your Power Attack
+take: 4 | Precise Strike: 1d6 more on every hit while you flank together
+take: 5 | When you drop a strong enemy, you both get +2 on attacks and damage for a round
+take: 6 | Outflank: +4 for flanking instead of +2, for both of you
+why: These are its best levels. At 4th the hawk alone does 31% of a usual monster's hit points each round. At 1d8 damage the extra 1d6 of Precise Strike nearly doubles a talon.
+play: **Before the door:** change shape. It costs a standard action, and it lasts. **Round 1:** you go in front, it flies around to the opposite side. **Round 2 on:** you both attack with everything. **At half its hit points** it flies out: it has the speed, use it.
+@7-10 | The magic amulet
+take: 7 | [[Mauler|]]'s Endurance: 2 hit points a level. An Amulet of Mighty Fists +1 for the pet
+take: 8 | Vital Strike: one attack after a move does double dice
+take: 10 | The amulet becomes +2
+why: [[Mauler|]]'s Endurance takes it from 38 to 54 hit points at 8th, so it stands in front of a monster for 2.3 rounds instead of 1.6. That is one feat for almost half as much life. The amulet matters twice: it adds to every attack, and it makes them magic, which opens the skin of monsters that shrug off ordinary claws.
+play: **Moving every round?** The flying fox bites for 17 after a move, the hawk only for 12. **Standing still?** The hawk does 17.5 and the cat 19.5.
+@11-20 | A good second blade
+take: 11 | Damage reduction 5/magic, and Improved Vital Strike
+take: 13 | Amulet +3. Later +4 at 16th and +5 at 19th
+why: Monsters grow faster than it does. Its share falls to 15% at 11th and 7% at 20th. It still gives you the flank, and with Outflank that is +4 for you on every attack. From here that is its main job, and its own damage is the bonus.
+play: **Pick the second most dangerous enemy,** or the one you are already fighting, never one alone. **Big monsters** hit it with almost everything: after two or three rounds in front of one it is down.
+math: One round of the hawk at 8th level, step by step. | The usual monster has armor class 21 and 97 hit points. // The hawk's own roll is +10. Outflank gives 4, the amulet 1: +15. // Power Attack takes 3 away and gives 6 damage: +12, so a roll of 9 hits. That is 60%. // One talon: 1d8 (4.5) + 2 Strength + 1 amulet + 6 Power Attack + 1d6 (3.5) Precise Strike = 17. // Two talons: 34. 60% of 34 is **20**. // Over all real monsters it is **17.5**, because some are better armored or shrug part of it off. // Is Power Attack right? Without it: +15 hits 75%, two talons do 22, and 75% of 22 is 16.5. So yes.
+math: Why not on a wizard? | At 8th a wizard's mauler hawk attacks with +6 instead of +10, because a wizard fights badly and lends that to it. It has no Power Attack, no Outflank, no Precise Strike. // Against armor class 21 with flanking and the amulet: +9, that is 45%. A talon does 7.5. Two talons, 45%: 6.8, and over all monsters **5**. // The eldritch guardian's hawk does **17.5**. Same bird.
+math: Is one more attack better than a bigger one? | Bonuses that count on every hit like many attacks. At 13th the cat gets 1d6 from Precise Strike, 3 from the amulet and 8 from Power Attack on each of three attacks. // So the cat overtakes the hawk from 11th (23 against 20), although each claw is only 1d4. // But a move leaves one attack, and there the flying fox wins with 22: a single bite adds one and a half times its Strength and half again as much from Power Attack.
+items: Amulet of Mighty Fists | +1 for 4,000 gp by 7th, +2 for 16,000 gp by 10th. It is the best thing you can buy it
+items: Cloak of Resistance | by 9th. It saves with your base bonus or its own, whichever is better, but with its own poor Wisdom
+items: Bloodstone Collar | 900 gp. Takes the neck slot, so only before the amulet: when it falls, it is stable at -1 and you take the rest of the damage
+weak: **Its armor class.** Battle form costs it three points, and at 8th it has 17. Mage Armor from a friend or a wand is the cheapest cure.
+weak: **It can't tell you anything.** Not even at 20th. You feel its moods and that's all, so it is a poor scout.
+weak: **No healing on its own.** Plan for it when you share out cures.
+weak: **It needs to see and hear you** to use your feats. In darkness or silence it is just a big bird again.
+eitr: Risky Strike is what Power Attack is called there, and everyone with a base attack bonus of +1 has it for free, the familiar too, even a wizard's. So your feat at 3rd is open: take [[Dodge]] there, which also covers it when it leaves a monster's reach (+5 armor class against those swings), and Combat Reflexes at 5th. Outflank, Precise Strike and Vital Strike work as written above. Everything about Share [[Training|]] depends on you owning the feat, so a feat that the book gives everyone needs no sharing.
+ask: Does **gear melt into the battle form?** The rules for changing shape say magic that is always on, like the amulet, keeps working, and armor doesn't. Some GMs treat a bigger body of the same animal more kindly.
+ask: **How long does the battle form last?** The text gives three changes a day and no time limit. The numbers here assume it stays on for the whole fight.
+ask: May the cat use **Vital Strike** or other weapon feats? Your GM may rule out feats that don't suit its body. Biting harder normally does.
+cast: 1-2 | From a friend, before a fight | Mage Armor
+cast: 3-6 | From a friend, before a fight | Mage Armor; Bull's Strength
+cast: 7-20 | From a friend, in the morning | Mage Armor; Greater Magic Fang (until the amulet is better)
+cast: 7-20 | In the first round | Haste on the whole group: one more attack for each of you
+build: Fighting hawk | Hawk | Two talons and wings: always gets to the other side of the enemy
+arch: Mauler
+build: Fighting cat | Cat | Three attacks. The most damage from 11th, when it can stand still
+arch: Mauler
+build: Biting flying fox | Flying fox | One big bite after every move
+arch: Mauler
+simNote: The builder's own numbers for each animal with a 25-point fighter who took the feats above, against every official monster of that level (one lower to one higher). Average damage was worked out exactly from every roll, always flanking with you. An amulet of +1 from 7th, +2 from 10th, +3 from 13th, +4 from 16th and +5 from 19th is included. **Hurts for**, [[Cat|]] and [[Fox|]]: damage in a round, the cat standing still and the flying fox after a move. **On a mage**: a wizard's mauler hawk. **Plain**: a hawk without the archetype. **Share**: that part of the monster's hit points. **Lasts**: how many rounds it stands when one such monster puts all its attacks on it. Not in the test: monsters' spells, breath and special attacks.

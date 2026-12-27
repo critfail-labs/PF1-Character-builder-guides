@@ -1,0 +1,84 @@
+= companion|One Big Hit
+for: Druid
+role: Damage
+cls: Animal companion of a Druid
+pitch: One attack, but what an attack. A thick hide counts only once against it, and one casting of Greater Magic Fang covers its whole body. For druids who would rather keep their spells for themselves, this is the best choice there is.
+how: **One natural attack gets one and a half times Strength.** The Tyrannosaurus has a *powerful bite* and gets double. Every point of Strength is worth more here than elsewhere.
+how: **The big Greater Magic Fang.** It gives +1 to all weapons, or the full bonus to one. These animals have only one. So from 8th it is +2, from 12th +3, and it costs you nothing in the fight.
+how: **[[Share Spells|https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid]] is why a druid does this best.** A druid spell that says "Target: you" may go on the animal instead, by touch. And the big druid buffs for animals are made for exactly this.
+setup: Ability raises | Strength at 4th, 9th, 14th and 20th druid level, unless the build says otherwise. The card fills them in.
+setup: Tricks | Attack, taught twice so that it also goes for undead and other odd things, then come, defend, down, guard and heel. Telling your own animal to do a trick it knows is a free action. An animal with Intelligence 1 learns only half as many: attack twice, come and heel.
+setup: Which build? | **The Charge** for the first round: the rhinoceros doubles its dice when it charges. **The King** for every round after it, and it holds what it bites.
+@1-3 | Big for its age
+take: 1 | Your spell: Acid Maw, for the Tyrannosaurus. The rhinoceros has no bite, give it [[Magic Fang]]
+take: 3 | Your 2nd-level spells: Bull's Strength, Barkskin
+why: The young Tyrannosaurus does 7 a round at 2nd, the rhinoceros 7 on its charge. Both have thick skin: AC 17 at 2nd.
+play: **Before the fight:** [[Acid Maw]] or Magic Fang. **Round 1:** charge. **Later:** let the rhinoceros walk away and charge again when nobody can hit it for leaving.
+@4-6 | Patience
+take: 5 | Your 3rd-level spell: Greater Magic Fang
+why: One attack a round is not much until they grow. [[Bull's Strength]] helps a lot, 51% more for the rhinoceros. With your spells they win 69% and 75% of their fights at 5th.
+play: **In the morning:** [[Greater Magic Fang]]. **At the door:** Bull's Strength, then Acid Maw for the Tyrannosaurus.
+@7-8 | Large
+take: 7 | +8 Strength, and the real weapons: 2d6 gore with powerful charge, or a 2d6 bite that grabs. Your 4th-level spells: Strong Jaw, Atavism
+why: Without any spell but the morning's one, the rhinoceros does 31 on the charge and wins 89% of its fights. With [[Strong Jaw]] and [[Atavism]] it is 48. A big cat does more with your spells, but not in a room with something that shrugs off 10 points a hit.
+play: **Round 1:** charge. You cast **your own** spell in the meantime, that is the point of this animal. **The King** holds what it bites, so send it at the caster.
+@9-20 | Two hits
+take: 9 | A second attack at -5. Your 5th-level spell: Animal Growth
+take: 12 | Greater Magic Fang +3
+take: 16 | Greater Magic Fang +4
+why: From here on they are the best animals **without** help in the fight: at 13th the rhinoceros wins 82% of its fights alone, the Tyrannosaurus 80%, a big cat 56%. With [[Animal Growth]] and the other two, 93 on the charge and 100 a round for the Tyrannosaurus.
+play: **A small fight:** the morning's spell is enough. **A big one:** Animal Growth, Strong Jaw, Atavism, as always. **The Tyrannosaurus** then holds 84% of the time at 9th.
+math: One big tooth against thick skin. | 12th level, a monster with damage reduction 10, Tyrannosaurus and big cat without spells in the fight. // The Tyrannosaurus bites twice, for about 38 each: it loses 20 of 76. // The cat makes five attacks for about 22 on a charge: it loses 50 of 112. // A quarter lost against nearly half.
+math: Is Greater Magic Fang enough? | At 12th it is +3 to hit and +3 damage on all the rhinoceros has, for one 3rd-level slot and twelve hours. // For the same bonus on the cat's bite and four claws you would cast it five times. // That is why this animal keeps up on days when you have better things to do.
+math: What if there is no time to cast? | Every spell here costs you one turn. // **You heard them first:** cast everything outside the door. All of it lasts a minute a level or longer. // **They heard you first:** send the animal at once and cast one spell a round while it fights. From 9th start with Animal Growth: it reaches more than 100 feet, and it is worth more than the next two together. // **Two fights close together** share the same spells, so don't stop to search the room. // **Slots:** at 7th you have about two 4th-level spells a day, at 9th about two of the 5th level. Keep the best one for the fight that matters.
+items: Barding | a mithral chain shirt by 5th: +4 AC with no penalty that matters, so it needs no feat. Later put the magic on it: +5, +7, +9 in all by 10th, 14th and 18th
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th, +6 by 15th
+items: Cloak of Resistance | by 7th. A failed Will save is the usual way to lose the animal
+items: Pearl of Power (5th) | 25,000 gp, from 12th: one more Animal Growth a day
+items: Amulet of Mighty Fists | not needed for damage. An amulet of natural armor is better here
+weak: **A crowd.** One attack a round kills one goblin a round.
+weak: **A bad roll.** When it misses, the turn is gone. The numbers are averages, and it swings more than a cat does.
+weak: **Doors.** Large from 7th, Huge with Animal Growth.
+weak: **Atavism makes it forget.** Until the spell ends it knows only "attack". You can't call it back, so don't cast it when somebody in the room should live.
+eitr: **What changes with The Elephant in the Room:** Power Attack and Weapon Finesse are free for everyone who meets the numbers, animals too. So the feat this build spends on them goes to something else, and "Use this build" puts that in by itself while the switch is on. All numbers in this guide are **without** the book. With it, expect the same damage and one more useful feat.
+house: The Gambit table plays with The Elephant in the Room, so leave that switch on there, and the card picks the feats for it. Hit points in the table here are averages. At that table the first die counts full and the others are rolled again until they are average or better, so a Gambit animal has some more.
+simNote: The animal of every class level with the feats of the build, the gear below and nothing else, against the published numbers of every monster of that level (one lower to one higher). **Charge / later** is the average damage of a charge and of every round after it, worked out from every attack roll, with Power Attack wherever it pays. **With your spells** means the spells on the card are already on it when the fight starts. **Holds it, trips it, stuns it** is the share of later rounds that end that way, with the spells. How often it wins a fight alone comes from 1,500 rolled fights. Gear: barding +4 from 5th, +5 at 10th, +7 at 14th, +9 at 18th; a Strength belt of +2 at 7th, +4 at 11th, +6 at 15th; an amulet of +1 at 11th up to +4 at 19th. Monsters only attack: no spells, no flying, no terrain. Real fights are messier.
+cast: 1-2 | Before a fight | Acid Maw
+cast: 3-6 | Before a fight | Bull's Strength; Acid Maw
+cast: 5-20 | In the morning | Greater Magic Fang
+cast: 7-8 | Before a fight | Strong Jaw; Atavism
+cast: 9-20 | Before a fight | Animal Growth; Strong Jaw; Atavism
+build: The Charge | Rhinoceros | Doubles its dice on a charge. The best animal for a druid who would rather cast for the party.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (gore)
+feat: 5 | Weapon Focus (gore) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+cast: 1-2 | Before a fight | Magic Fang
+cast: 3-4 | Before a fight | Bull's Strength; Magic Fang
+cast: 5-6 | Before a fight | Bull's Strength
+cast: 5-20 | In the morning | Greater Magic Fang
+cast: 7-8 | Before a fight | Strong Jaw; Atavism
+cast: 9-20 | Before a fight | Animal Growth; Strong Jaw; Atavism
+build: The King | Dinosaur (Tyrannosaurus) | Double Strength on every bite, and it holds what it bites.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (bite)
+feat: 5 | Weapon Focus (bite) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel

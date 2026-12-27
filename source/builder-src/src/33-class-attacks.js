@@ -114,7 +114,7 @@ function bowFlurries(M, R, attacks, how, n) {
   return weaponFlurries(M, R, attacks, `${how} Not with Rapid Shot or Manyshot.${n >= 5 ? ` Ki arrows (1 ki point, swift action): arrows deal ${unarmedDice()} until your next turn, if that is more.` : ''}`, w => W_IS.bow(w));
 }
 // Damage dice one size larger (Improved Natural Attack's list)
-const DIE_UP = { '1d2': '1d3', '1d3': '1d4', '1d4': '1d6', '1d6': '1d8', '1d8': '2d6', '1d10': '2d8', '1d12': '3d6', '2d4': '2d6', '2d6': '3d6', '3d6': '4d6', '4d6': '6d6', '2d8': '3d8', '3d8': '4d8' };
+const DIE_UP = { '1d2': '1d3', '1d3': '1d4', '1d4': '1d6', '1d6': '1d8', '1d8': '2d6', '1d10': '2d8', '1d12': '3d6', '2d4': '2d6', '2d6': '3d6', '3d6': '4d6', '4d6': '6d6', '2d8': '3d8', '3d8': '4d8', '4d8': '6d8', '6d6': '8d6', '6d8': '8d8' };
 const DIE_DOWN = { '3d6': '2d6', '2d8': '1d10', '2d6': '1d8', '1d10': '1d8', '1d8': '1d6', '1d6': '1d4', '1d4': '1d3', '1d3': '1d2', '1d2': '1' };
 /* Shifter claws in natural form: two primary natural attacks; damage and critical grow with level. From 6th, shifter's fury
    can make iterative attacks with one of them. Forms taken with wild shape are left to the player. */

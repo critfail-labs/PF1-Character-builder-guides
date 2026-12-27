@@ -26,7 +26,11 @@ const GEAR_ROWS = {
   'Scouting Leather': 'skill:Stealth competence +3 when in its true form', 'Skin of Hidden Name 852 the Troll King': 'skill:Diplomacy +2 when dealing with giants; skill:Intimidate +2 when dealing with giants',
   'Surefooted Shield': 'cmd +2 vs awesome blow, bull rush, and overrun', "Tiger's Hide": '=AC armor +7; maxdex =6; asf =10', "Wizard's Mail": '=AC armor +6; maxdex =8; skill:Escape Artist competence +15',
   // Rings
-  'Dark Life Ring': 'will profane +2 vs channeled negative energy and inflict spells', 'Ironbound Ring': "will resistance +3 vs effects that would force you to act against the ring's instructions",
+  'Dark Life Ring': 'will profane +2 vs channeled negative energy and inflict spells', 'Ironbound Ring (Master)': '=', 'Infernal Cord (Greater)': '=Con enhancement +4', // tiers whose numbers differ from the entry's
+  "Necklace of Beast's Might (Bones)": '=dr =2 vs — when hit by natural attacks of the associated creature type', "Necklace of Beast's Might (Claws)": '=attack morale +2 vs the associated creature type',
+  "Necklace of Beast's Might (Eyes)": '=skill:Knowledge insight +5 when used to identify the associated creature type', "Necklace of Beast's Might (Hair)": '=skill:Survival competence +2 when used to track the associated creature type',
+  "Necklace of Beast's Might (Horn)": '=cmb +2 vs the associated creature type; cmd +2 vs the associated creature type', "Necklace of Beast's Might (Scales)": '=AC insight +2 vs the associated creature type', "Necklace of Beast's Might (Teeth)": '=damage +2 vs the associated creature type',
+  'Ironbound Ring': "will resistance +3 vs effects that would force you to act against the ring's instructions",
   'Ophidian Coil': 'saves -2 vs spells with the cold descriptor and the effects of cold weather', 'Ring of Emancipation': 'skill:Escape Artist competence +2',
   'Ring of Energy Dampening': 'resist:acid =5; resist:cold =5; resist:electricity =5; resist:fire =5', 'Ring of Jumping': 'skill:Acrobatics competence +5 when used to make high or long jumps',
   'Ring of Refusal': 'saves +2 vs enchantment spells and effects', 'Ring of Sacred Mistletoe': 'skill:Handle Animal competence +2; skill:Knowledge (nature) competence +2',

@@ -1,0 +1,74 @@
+= companion|The Holy Steed
+for: Paladin
+role: Riding
+cls: Divine bond mount of a Paladin
+pitch: Your mount is smarter than any other animal, comes when you call it, and from 11th it is a creature of heaven. It isn't there to kill things. It is there so that you get to them.
+how: **It is called, not walked.** Once a day, more often later, you call it to your side as a full-round action. So a dungeon is no reason to leave it behind.
+how: **It has Intelligence 6.** So it may take any feat its body can use, and it understands a language. You don't need tricks for the simple things.
+how: **Your spells work on it.** Every paladin spell that says "Target: you" may go on the mount by touch. In the saddle you always touch it.
+setup: Which build? | **The Warhorse** for a rider of normal size, **The Boar of a Small Knight** for a halfling or gnome. The boar fights on below 0 hit points.
+setup: Ability raises | Strength at 4th, 9th, 14th and 20th level of the mount. If you only ride and never let it fight, Constitution is better.
+@1-4 | The other knights ride too
+why: Divine bond comes at 5th. Until then buy a horse, 110 gp for a light one that is trained for war, and learn to ride it.
+play: **Mounted Combat** early: one Ride check a round takes away a hit on your horse. **Lance** and shield.
+@5-8 | It answers
+take: 5 | The mount comes with 5 levels at once. Your 1st-level spell: Divine Favor
+take: 7 | Your 2nd-level spells: Bull's Strength, Saddle Surge, Ironskin
+why: The horse has 42 hit points and does 12 a round alone. That is a nice bonus on yours. [[Divine Favor]] on it adds 23%, but the same spell on **you** does more, because you hit harder. So it comes second.
+play: **Round 1:** charge. A lance does double damage from horseback, and your smite counts double too. The horse attacks as well when it arrives. **Round 2:** ride on and charge again, don't stand still. **[[Saddle Surge]]:** +1 damage for each 5 feet it moves, up to your caster level, for you and for it.
+@9-14 | Wings
+take: 10 | Your 3rd-level spells: Sky Steed, Heal Mount
+take: 11 | The mount becomes celestial: damage reduction, resistances, and a smite of its own
+why: [[Sky Steed]] gives it wings for minutes: 50 feet of flying, and nobody on the ground is safe from your lance. From 11th it counts as a magical beast for spells. **So a friend's Animal Growth stops working on it then,** and [[Bull's Strength]] still does.
+play: **Before the fight:** Sky Steed. **Round 1:** charge from above. **When it is nearly down:** [[Heal Mount]], or lay on hands. **Its own smite,** once a day: on the first big evil thing you meet.
+@15-20 | A knight in the sky
+take: 15 | Spell resistance, 11 + your level
+why: Its fighting falls behind: 34 a round at 16th with Divine Favor, against monsters with 236 hit points. It doesn't matter. You do the damage. It has AC 35, 110 hit points and wings.
+play: **Every turn** a charge with the lance, from another side. [[Ride-By Attack]] lets you fly on, so nobody gets a full attack at you.
+math: Your spell: on you or on it? | 9th level, Divine Favor +2. // **You** with two attacks for about 25: +2 to hit and +2 damage are about 8 more a round, more on a smite. // **The horse** goes from 16 to about 23: 7 more. // Close. But you also have the smite, so you first, and the horse with a spare slot.
+math: Saddle Surge on a charge, 10th level. | The horse charges 70 feet, caster level 7: +7 damage. // With a lance that is doubled for you: +14. // The horse gets +7 on its bite. // Nothing else on your list of 2nd-level spells comes near it, as long as you keep moving. When you stand still it does nothing.
+math: Horse or boar? | At 9th alone, with your spells: the horse 27 a round, the boar 25. // Fights won alone: 71% and 80%. // They are equal enough. The size of the rider decides.
+items: Barding | chain shirt first, later the heaviest it can wear without getting slow. Your mount is the first thing they shoot at
+items: Horseshoes of Speed | 3,000 gp, 30 feet more. The best buy for a charging knight
+items: Belt of Physical Might or Constitution | it needs hit points more than Strength
+items: Saddle, military | 20 gp, +2 to stay in it
+weak: **Stairs, ladders, taverns.** Call it when you are outside again.
+weak: **Area spells** hit both of you. It has evasion from 3rd level on, you don't.
+weak: **It is one call a day** at first. Don't let it die on the way to the fight.
+eitr: **What changes with The Elephant in the Room:** Power Attack and Weapon Finesse are free for everyone who meets the numbers, animals too. So the feat this build spends on them goes to something else, and "Use this build" puts that in by itself while the switch is on. All numbers in this guide are **without** the book. With it, expect the same damage and one more useful feat.
+house: The Gambit table plays with The Elephant in the Room, so leave that switch on there, and the card picks the feats for it. Hit points in the table here are averages. At that table the first die counts full and the others are rolled again until they are average or better, so a Gambit animal has some more.
+ask: **Mighty Strength** (4th level, from 13th) gives +8 Strength, but it is written for the followers of one faith only. If your GM allows it, it beats Bull's Strength and every belt.
+ask: **Which feats?** With Intelligence 6 the rules let it take any feat it qualifies for. Some GMs still ask for the list for animals. All feats of these two builds are on that list, so you are safe either way.
+simNote: The animal of every class level with the feats of the build, the gear below and nothing else, against the published numbers of every monster of that level (one lower to one higher). **Charge / later** is the average damage of a charge and of every round after it, worked out from every attack roll, with Power Attack wherever it pays. **With your spells** means the spells on the card are already on it when the fight starts. **Holds it, trips it, stuns it** is the share of later rounds that end that way, with the spells. How often it wins a fight alone comes from 1,500 rolled fights. Gear: barding +4 from 5th, +5 at 10th, +7 at 14th, +9 at 18th; a Strength belt of +2 at 7th, +4 at 11th, +6 at 15th; an amulet of +1 at 11th up to +4 at 19th. Monsters only attack: no spells, no flying, no terrain. Real fights are messier.
+cast: 1-4 | Before a fight | nothing yet, your mount comes at 5th
+cast: 5-6 | Before a fight | Divine Favor
+cast: 7-10 | Before a fight | Bull's Strength; Divine Favor
+cast: 11-20 | Before a fight | Divine Favor
+build: The Warhorse | Horse | The classic for a rider of normal size. Fast, tough, always there.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Endurance
+feat: 5 | Endurance | Weapon Focus (hoof)
+feat: 8 | Weapon Focus (hoof) | Dodge
+feat: 10 | Dodge | Iron Will
+feat: 13 | Iron Will | Run
+feat: 16 | Run | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+build: The Boar of a Small Knight | Boar | For a halfling or gnome. Tusks, thick skin, and it doesn't fall over.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (gore)
+feat: 5 | Weapon Focus (gore) | Improved Natural Armor
+feat: 8 | Improved Natural Armor | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Great Fortitude
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel

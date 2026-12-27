@@ -69,7 +69,6 @@ VIEWS.play = R0 => {
   h += `<div class="row"><select id="plSkill" aria-label="Skill">${sk.map(n => `<option value="${esc(n)}" ${n === PLAY.skill ? 'selected' : ''}>${esc(n)} ${sgn(R.skill[n].total)}</option>`).join('')}</select><button class="btn" data-pl="skill">Roll skill</button></div></div>`;
   h += heroCard(R); // hero points and the soul kind (74-soul-view.js)
   h += ritualCard(); // ritual paths and soul jars (74-soul-rituals-view.js)
-  h += playPowers(R); // extra powers (74-custom-powers-view.js)
   h += '</div><div class="plcol plstate">'; // columns count inside Roll20 only (body.embedded in template.html)
   h += `<div class="card pldice"><h2 class="plnote">Dice</h2><div class="row">${[4, 6, 8, 10, 12, 20, 100].map(d => `<button class="btn" data-pl="roll" data-x="1d${d}" data-l="d${d}">d${d}</button>`).join('')}</div>
     <div class="row"><input id="plExpr" placeholder="e.g. 2d6+3 or 1d20+7" value="${esc(PLAY.expr)}" style="width:14em"><button class="btn pri" data-pl="expr">Roll</button><button class="btn" data-pl="clearlog">Clear</button></div>
@@ -77,13 +76,12 @@ VIEWS.play = R0 => {
   h += `<div class="card"><h2>Conditions</h2><div class="conds">${CONDITIONS.map(([n, t]) => `<label class="cond ${P.cond.includes(n) ? 'on' : ''}" title="${esc(t)}"><input type="checkbox" data-pl="cond" data-n="${esc(n)}" ${P.cond.includes(n) ? 'checked' : ''}> ${esc(n)}</label>`).join('')}</div>
     ${P.cond.length ? `<ul class="small plnote">${P.cond.map(n => `<li><b>${esc(n)}:</b> ${esc((condRec(n))[1])}</li>`).join('')}</ul>${P.cond.includes('Energy drained') ? `<p><label>Negative levels <input type="number" min="1" max="20" data-pl="neg" value="${Math.max(1, +P.neg || 1)}" style="width:4em"></label></p>` : ''}<p class="small mut plnote">Every number on this screen and on the sheet counts them. The save and the exports keep your own numbers.</p>` : ''}</div>`;
   const box = (key, n) => { const used = +(C.used[key] || 0); let s = ''; for (let i = 0; i < n; i++) s += `<span class="box ${i < used ? 'used' : ''}" data-box="${key}" data-i="${i}"></span>`; return s; };
-  const tr = resourceBoxes(R, box); // 82-resources.js
   let spells = '';
   for (const K of R.casterCalc || []) { const book = bookWithBonus(K); const i = K.ci.idx;
     spells += `<h3>${esc(K.ci.cls)} spells <span class="small mut">DC 10 + level ${sgn(R.mod[K.ca])} · concentration ${sgn(K.conc.total)}</span></h3>`;
     for (const s of Object.keys(K.spd).map(Number).sort((a, b) => a - b)) { const d = K.spd[s]; if (typeof d.total !== 'number' || s === 0) continue; const key = (i ? 'sp' + i + '_' : 'sp') + s;
       spells += `<div class="row small"><b style="width:3em">${s}${ordSuffix(s)}</b>${box(key, d.total)}<span class="mut">${(book[s] || []).filter(Boolean).map(spellLink).join(', ') || '—'}</span></div>`; } }
-  h += `</div><div class="plcol pluses"><div class="card"><h2>Per-day uses</h2>${tr || '<p class="small mut">No per-day class abilities.</p>'}${spells}<div class="row"><button class="btn" data-act="rest">New day (clear all boxes)</button><span class="small mut plnote">Click a box to use it, click again to give it back.</span></div>
+  h += `</div><div class="plcol pluses"><div class="card"><h2>Abilities to use</h2>${playAbilities(R, spells)}<div class="row"><button class="btn" data-act="rest">New day (clear all boxes)</button><span class="small mut plnote">Click a box to use it, click again to give it back.</span></div>
     <div class="row"><button class="btn" data-act="round-">−</button><b>Round ${C.used.round || 1}</b><button class="btn" data-act="round+">Next round</button><button class="btn" data-act="round0">End combat</button></div></div></div></div>`;
   return h;
 };
@@ -91,11 +89,11 @@ VIEWS.play = R0 => {
 /* ----- mode switch ----- */
 const playing = () => PREFS.mode === 'play';
 function setMode(m) { PREFS.mode = m; savePrefs(); document.body.classList.toggle('playing', m === 'play'); paintModeSwitch(); uncoverTabs(); render(); window.scrollTo(0, 0); }
-function paintModeSwitch() { const el = document.getElementById('modeSw'); if (el) el.innerHTML = ['build', 'play'].map(m => `<button data-mode="${m}" class="${(PREFS.mode || 'build') === m ? 'on' : ''}" aria-pressed="${(PREFS.mode || 'build') === m}">${m === 'build' ? 'Build' : 'Play'}</button>`).join(''); paintEmbedViews(); }
+function paintModeSwitch() { const el = document.getElementById('modeSw'); if (el) el.innerHTML = ['build', 'play'].map(m => `<button data-playmode="${m}" class="${playing() === (m === 'play') ? 'on' : ''}" aria-pressed="${playing() === (m === 'play')}">${m === 'build' ? 'Build' : 'Play'}</button>`).join(''); paintEmbedViews(); }
 function refreshLog() { if (PLAY.stale) { PLAY.stale = false; render(); return; } const el = document.getElementById('plLog'); if (el) el.innerHTML = rollLogHtml(); }
 
 document.addEventListener('click', e => {
-  const m = e.target.closest('[data-mode]'); if (m) { setMode(m.dataset.mode); return; }
+  const m = e.target.closest('[data-playmode]'); if (m) { setMode(m.dataset.playmode); return; }
   const b = e.target.closest('[data-pl]'); if (!b || b.tagName === 'INPUT') return; const a = b.dataset.pl; const P = playState();
   const T = PLAY_R; const amt = Math.max(0, +(document.getElementById('plAmt') || {}).value || 0); PLAY.amt = amt; const max = hpMax(T), cur = hpNow(T), shift = hpShift(T);
   if (a === 'roll') { logRoll(b.dataset.l, b.dataset.x); refreshLog(); return; }

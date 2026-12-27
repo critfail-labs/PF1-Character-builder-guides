@@ -5,7 +5,8 @@
      VIEWS.soulkind   the tab (with the Gambit house rules, or when a pack brings soul kinds): the chosen one in full on
                       top, then all of them to pick from with a search box; nothing is spent here
      heroCard(R)      the tracker card of the Play screen
-     sheetHero(R)     "Hero points" and "Soul kind" on page 1 of the character sheet (buttons don't print)
+     sheetSoul(R)     "Soul kind" on page 1 of the character sheet; the points and what they buy are in its section
+                      "Abilities to use" (82-abilities-view.js; buttons don't print)
      heroAnyone(R)    what anyone can do with a point, folded: both places
      heroOnePage()    the line of the one-page summary
    Every button is [data-hero]; a use reads the fields beside it ([data-hf]). */
@@ -36,13 +37,10 @@ const HERO_OPEN = { uses: false };
 /* ----- character sheet ----- */
 /** A use in words, with what it costs. */
 const soulUseText = u => `<p><b>${esc(u.n)}</b> (${u.cost || 1} hero point${u.cost > 1 ? 's' : ''}): ${esc(u.t)}</p>`;
-function sheetHero(R) {
-  const e = soulHeld(); let h = '';
-  if (heroOn()) h += shead('Hero points') + `<div class="shero"><div>${heroCount()}</div>${heroSaid()}${heroRunningHtml()}
-    <p class="snote">+${heroGain()} at each new level, ${heroMax()} at most; a new day brings none back. ${HERO_USES.map(u => esc(u.n) + (u.cost ? ` (${u.cost})` : '')).join(' · ')}.</p>${heroAnyone(R)}</div>`;
-  if (e) { const reads = [...hbReadouts(e).map(([n, v]) => `${n} ${v}`), soulSheetLine(R)].filter(Boolean), tools = soulTools(R);
-    h += shead(`Soul kind: ${e.n}`) + `<div class="shero"><p><b>Ability:</b> ${esc(soulAbility(e))}${reads.length ? ` <b>${esc(reads.join('; '))}.</b>` : ''}</p>${tools ? `<div class="noprint">${tools}</div>` : ''}${soulUses().filter(u => u.soul).map(u => heroOn() ? heroUseRow(u, R) : soulUseText(u)).join('')}</div>`; }
-  return h;
+function sheetSoul(R) {
+  const e = soulHeld(); if (!e) return '';
+  const reads = [...hbReadouts(e).map(([n, v]) => `${n} ${v}`), soulSheetLine(R)].filter(Boolean), tools = soulTools(R);
+  return shead(`Soul kind: ${e.n}`) + `<div class="shero"><p><b>Ability:</b> ${esc(soulAbility(e))}${reads.length ? ` <b>${esc(reads.join('; '))}.</b>` : ''}</p>${tools ? `<div class="noprint">${tools}</div>` : ''}</div>`;
 }
 /** The numbers of a soul kind worked out for this character, in words. */
 function soulSheetLine(R) {

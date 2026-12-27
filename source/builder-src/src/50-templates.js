@@ -14,6 +14,7 @@ const GEAR_FX = [
   [/^bracers of armor \+(\d)/i, m => `AC armor +${m[1]}`],
   [/^boots of striding and springing/i, () => 'speed enhancement +10; skill:Acrobatics competence +5 when jumping'],
   [/^ring of resistance \+(\d)/i, m => `saves resistance +${m[1]}`],
+  [/^swordlord's cloak \(\+(\d)/i, m => `saves resistance +${m[1]}`],
   [/^ring of the godless \+(\d)/i, m => `saves luck +${m[1]} vs divine spells`],
   [/^amulet of bullet protection \+(\d)/i, m => `AC luck +${m[1]} vs firearm attacks that target touch AC`],
   [/^fetish of natural armor \+(\d)/i, m => `AC natural +${m[1]}`],
@@ -31,9 +32,10 @@ const GEAR_FX = [
     (36-gear-rows.js) and the abilities in an armor's name (36-armor-abilities.js). An item with a choice (36-gear-options.js)
     starts with the one that suits c, the character; c = null: without it. before43: as v0.42 filled it in, for older saves. */
 function gearEffectGuess(item, note, c = C, before43 = false) {
+  item = oneName(item);
   for (const [re, f] of GEAR_FX) { const m = re.exec(item); if (m) return f(m); }
   const start = c && gearOptionStart(item, c); if (start) return start.fx;
-  const rec = findItem(item) || {}, named = armorOfItem(item), row = before43 && SPECIAL_GEAR_ROWS[rec.n] ? '' : GEAR_ROWS[rec.n] || '', suit = named ? namedArmorEffect(named) : /^armor-and/.test(rec.g || '') && !rec.arm ? '' : armorEffect(item);
+  const rec = findItem(item) || {}, named = armorOfItem(item), row = before43 && SPECIAL_GEAR_ROWS[rec.n] ? '' : GEAR_ROWS[rec.n] ?? GEAR_ROWS[(rec.tierOf || rec).n] ?? '', suit = named ? namedArmorEffect(named) : /^armor-and/.test(rec.g || '') && !rec.arm ? '' : armorEffect(item);
   if (row.startsWith('=')) return row.slice(1);
   return [suit, rec.fx, row, suit && armorAbilities(named ? named.b : item)].filter(Boolean).join('; ');
 }

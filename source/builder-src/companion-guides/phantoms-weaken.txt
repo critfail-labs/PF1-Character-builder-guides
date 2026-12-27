@@ -1,0 +1,119 @@
+= phantom|Phantoms that weaken
+kind: phantom
+for: Spiritualist
+role: Control
+cls: Phantom of a Spiritualist: Fear, Despair, Jealousy, Remorse
+pitch: These four win by taking the enemy's turn away, or by making it a bad one. Fear is the strongest of them, Despair also hits hard, Jealousy protects you, Remorse waits for 17th level.
+how: **Every slam asks a question.** When Fear, Despair or Remorse hits, the enemy rolls a Will save. Three slams with Haste are three questions a round, and one bad answer is enough.
+how: **Charisma makes the question harder.** The difficulty is 10 + half its Hit Dice + its [[Charisma|]] bonus. A phantom's Charisma grows by itself, so one raise at 5th is enough.
+how: **[[Ability Focus]] is the feat for this job:** +2 to the difficulty of one power. That is 10% more failed saves, every time.
+how: **Fear has steps:** shaken (-2 on nearly everything), frightened (it runs), panicked (it runs and drops what it holds). Most sources stop at shaken. A Fear phantom's aura moves them one step up.
+setup: Best of the four | The Thing Under the Bed, unless your enemies are mostly undead or constructs
+setup: Best damage | The Weeping Fist, and from 12th the Green-Eyed
+setup: Best with spells of your own | The Weeping Fist: its aura takes 2 off every save against *your* spells, too
+setup: Belt | [[Dexterity|]]: +2 by 8th, +4 by 12th, +6 by 16th
+@1-6 | One step
+take: 1 | Weapon Focus: no hit, no question
+take: 3 | Weapon Finesse
+take: 5 | [[Charisma|]] raise, for Despair [[Strength|]] (for Power Attack)
+take: 6 | Ability Focus with its strike, for Despair Power Attack
+why: A shaken enemy hits you two points less and saves two points worse against your spells. That is what they do now, and it is fine. Damage is modest: 5 to 8 a round at 5th.
+play: **Round 1:** the phantom hits, you hold back. **Round 2:** now cast the spell with the save. **Jealousy:** whoever it hits has -2 against everyone except the phantom, no save at all.
+@7-11 | The aura
+take: 7 | *Increase fear*, *aura of despair*, *resentful aura*, *aura of regret*
+take: 9 | Ability Focus with the aura for Fear and Jealousy, Cornugon Smash for Despair
+take: 11 | Combat Reflexes for Fear, Hurtful for Despair
+why: Fear becomes something else at 7th: a shaken enemy within 20 feet that fails another save runs away. In the test a monster lost 24% of its turns at 8th. Jealousy: an enemy that attacks you and not the phantom may be *staggered*, with one action instead of two.
+play: **Fear:** aura on as a swift action, then hit. Fighters with [[Combat Reflexes]] get a free blow when it runs. **Jealousy:** stand where they want to attack you. **Despair:** enemy within 10 feet, then your strongest spell with a Will save.
+@12-16 | No more small steps
+take: 12 | *Frightful attack*, *despairing shout*, *retribution*, *keening*
+take: 14 | Improved Natural Attack, or Improved Initiative for Fear
+why: From 12th a Fear phantom's hit frightens at once, and its aura can make that panic. The monster now loses 54% of its turns, against 24% before. Jealousy gets 2d8 more damage against whoever attacked you, and goes from 14 to 41 a round.
+play: **Fear:** go for the biggest enemy that has a mind. When it runs, don't let the phantom chase farther than 50 feet from you. **Despair:** the shout is a cone, three times a day. Use it when three or more stand in it.
+@17-20 | The end of courage
+take: 17 | *Shelter allies*, *inescapable despair*, *mine to take*, *utter misery*
+why: Remorse finally pays: an enemy that fails is *stunned* until the phantom's next turn. That took 34% of the monster's turns at 17th. Despair's strike has no save any more. Jealousy can swap places with you when something terrible is about to hit you.
+play: **Remorse:** never stop hitting the same enemy. A stunned one also has -2 AC and drops its weapon. **Fear:** your group is immune to fear within 20 feet, and so are you everywhere.
+math: How often does it run? Fear at 12th. | The difficulty is 18, with Ability Focus 20. The usual Will save is +11. It fails with an 8 or less: 40%. // It has to be hit first, 90%. One slam frightens 36 times in 100, three slams together: 1 - (0.64 x 0.64 x 0.64) = **74%** in a round. // Three monsters in ten feel no fear. All in all, and because the fear lasts 1 to 4 rounds, a monster lost **54%** of its turns.
+math: And later? | Will saves grow faster than your phantom's powers. // Turns lost to Fear: **8th** 24%, **12th** 54%, **16th** 46%, **20th** 36%. // Your own spells help: a shaken enemy saves two points worse, and Despair's aura is another two.
+math: What still reaches you | The share of the monster's damage to you that was left, at 12th level. // Fear **45%**, Jealousy **71%**, Despair **79%**, Remorse **100%**. // Jealousy's is steady from 7th to 16th, because its -2 needs no save.
+math: Despair's extra blow | At 9th the Weeping Fist has Intimidate +13. The usual monster's difficulty is 23, so it is shaken with a 10 or more: 55% for each hit with Power Attack. // From 11th Hurtful turns the first of those into another slam. // Its own +2 to hit and damage against the shaken and despairing counts too: 39 damage a round at 12th, against 19 for Fear.
+weak: **No mind, no fear.** Undead, constructs, oozes, plants and vermin don't care. Three monsters in ten in the test. Against those they are weak fighters, so have a plan for them: Haste on somebody else.
+weak: **A running enemy comes back.** Fear lasts 1 to 4 rounds. Use them to finish the others, or shoot it in the back.
+weak: **It succeeds once, and that's it.** Whoever saves against *increase fear* is immune to that aura for a day. From 12th the hits alone are enough.
+weak: **Remorse before 17th** is the weakest of the four: only +1 for your group. Its keening at 12th is once a day.
+eitr: [[Weapon Finesse]] and [[Power Attack]] are free. **What depends on it:** all four builds spend their 3rd-level feat on Weapon Finesse, Despair also its 6th-level feat on Power Attack. With the book Fear takes [[Improved Initiative]] and the others [[Toughness]] at 3rd, and Despair gets [[Ability Focus]] at 6th. Every one of them then uses Power Attack from 1st: Fear does 7 damage a round at 5th instead of 5. The turns it takes away stay the same.
+ask: **Shaken from two sources.** Fear's strike says that several hits don't add up to *frightened*. We count Cornugon Smash the same way.
+ask: **Does a frightened monster really run?** By the rules it must, with everything it can. Some GMs let it fight when it is cornered.
+items: Belt (+2) | by 8th, +4 by 12th, +6 by 16th. The phantom wears it, so you go without one
+items: Wand of Mage Armor | from 2nd, if the morning slot hurts
+items: Wand of Cure Light Wounds | from 2nd. A phantom doesn't heal by resting
+items: Pearl of Power (3rd) | 9,000 gp from 9th: one more Haste a day
+items: Cloak of Resistance | you share the slot, so it goes to the one with the worse saves
+simNote: The phantom of each level with this build's feats, against the published numbers of every monster of that level (one lower to one higher). **Damage** is the average of a full attack, worked out from every attack roll, with its own powers switched on. **Your spells** are those the card tells you to cast, already on it. **Reaches you** is the share of the monster's damage to you that is left in the first four rounds, when it chooses freely between you and the phantom (700 rolled fights). 100% means the phantom only draws half of the attacks; more than 100% that its aura helps the monster. Belt in the test: +2 at 8th, +4 at 12th, +6 at 16th. Monsters' spells and special attacks, flying and walking around aren't in the numbers.
+cast: 1-2 | In the morning | Mage Armor
+cast: 1-2 | Before or in the fight | nothing more; keep Cure Light Wounds for it
+cast: 3-6 | In the morning | Mage Armor
+cast: 3-6 | Before or in the fight | Shield (touch)
+cast: 7-8 | In the morning | Mage Armor; Greater Magic Fang (at 7th +1 on both slams, at 8th once for each)
+cast: 7-8 | Before or in the fight | Shield (touch); Haste
+cast: 9-15 | In the morning | Mage Armor; Greater Magic Fang, once for each slam
+cast: 9-15 | Before or in the fight | Heroism; Shield (touch); Haste
+cast: 16-20 | In the morning | Mage Armor; Greater Magic Fang, once for each slam
+cast: 16-20 | Before or in the fight | Greater Heroism; Shield (touch); Haste
+build: The Thing Under the Bed | Fear | What it touches runs away. The best controller from 7th to 20th.
+feat: 1 | Weapon Focus (slam)
+feat: 3 | Weapon Finesse | Improved Initiative
+feat: 6 | Ability Focus (horrifying strike)
+feat: 9 | Ability Focus (increase fear)
+feat: 11 | Combat Reflexes
+feat: 14 | Improved Initiative | Step Up
+feat: 17 | Toughness
+feat: 19 | Iron Will
+raise: 5 | Cha
+raise: 10 | Dex
+raise: 15 | Dex
+pick: 1 | skill | Perception
+pick: 1 | skill | Bluff
+build: The Weeping Fist | Despair | Hits harder the more afraid its enemy is, and makes it afraid by itself.
+feat: 1 | Weapon Focus (slam)
+feat: 3 | Weapon Finesse | Toughness
+feat: 6 | Power Attack | Ability Focus (miserable strike)
+feat: 9 | Cornugon Smash
+feat: 11 | Hurtful
+feat: 14 | Improved Natural Attack (slam)
+feat: 17 | Improved Critical (slam)
+feat: 19 | Toughness | Iron Will
+raise: 5 | Str
+raise: 10 | Dex
+raise: 15 | Cha
+pick: 1 | skill | Perception
+pick: 1 | skill | Sense Motive
+build: The Green-Eyed | Jealousy | Attack someone else beside it and you lose half your turn.
+feat: 1 | Weapon Focus (slam)
+feat: 3 | Weapon Finesse | Toughness
+feat: 6 | Improved Initiative
+feat: 9 | Ability Focus (resentful aura)
+feat: 11 | Toughness | Dodge
+feat: 14 | Improved Natural Attack (slam)
+feat: 17 | Improved Critical (slam)
+feat: 19 | Iron Will
+raise: 5 | Cha
+raise: 10 | Dex
+raise: 15 | Dex
+pick: 1 | skill | Perception
+pick: 1 | skill | Intimidate
+build: The Heavy Heart | Remorse | Every friend hits the same enemy better. From 17th its blows stun.
+feat: 1 | Weapon Focus (slam)
+feat: 3 | Weapon Finesse | Toughness
+feat: 6 | Ability Focus (long-suffering strike)
+feat: 9 | Improved Initiative
+feat: 11 | Toughness | Outflank
+feat: 14 | Improved Natural Attack (slam)
+feat: 17 | Improved Critical (slam)
+feat: 19 | Iron Will
+raise: 5 | Cha
+raise: 10 | Dex
+raise: 15 | Dex
+pick: 1 | skill | Diplomacy
+pick: 1 | skill | Intimidate

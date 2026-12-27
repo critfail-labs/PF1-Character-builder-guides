@@ -46,6 +46,7 @@ function lkNext(s, a, b) {
   const [x, y, z] = [s, a, b].map(r20Num); if (x != null && y != null && z != null) return S(Math.round((x + z - y) * 100) / 100);
   return lkSame(s, a) ? S(b) : undefined;
 }
+const lkBase = n => lc(S(n).replace(/\s*\([^()]*\)$/, '')); // "Aromatic Pocket Infuser (Haste)" without what is in it
 /** Operations that bring the sheet from E to X: { set: [[name, current|null, max|null, and what the sheet says now, twice]], add: [[name, current, max]], del: [{ id, sec, n }], map, kept: [name] }.
     skip: names that were just changed on Roll20 (they are already right there). */
 function lkDiff(E, X, map0, sheet, skip = new Set()) {
@@ -59,7 +60,7 @@ function lkDiff(E, X, map0, sheet, skip = new Set()) {
   let gone = E.rows.filter(r => !now.has(r.key)), fresh = X.rows.filter(r => !was.has(r.key));
   const inRow = (id, sec, f0, f1) => { for (const [k, b] of Object.entries(f1)) field(`repeating_${sec}_${id}_${k}`, f0[k], b); };
   // one row out and one in, in the same list: it was renamed ("Longsword" to "+1 longsword"), so its own notes and count stay
-  for (const sec of new Set(gone.map(r => r.sec))) { const g = gone.filter(r => r.sec === sec), a = fresh.filter(r => r.sec === sec); if (g.length !== 1 || a.length !== 1 || !map0[g[0].key] || /^spell-/.test(sec)) continue;
+  for (const sec of new Set(gone.map(r => r.sec))) { const g = gone.filter(r => r.sec === sec), a = fresh.filter(r => r.sec === sec); if (g.length !== 1 || a.length !== 1 || !map0[g[0].key] || (/^spell-/.test(sec) && !(sec === 'spell-like' && lkBase(g[0].n) === lkBase(a[0].n)))) continue; // spell-like: another potion in the same item
     const id = map0[g[0].key]; ops.map[a[0].key] = id; delete ops.map[g[0].key]; inRow(id, sec, g[0].f, a[0].f); gone = gone.filter(r => r !== g[0]); fresh = fresh.filter(r => r !== a[0]); }
   for (const r of X.rows) { const a = was.get(r.key), id = map0[r.key]; if (a && id) inRow(id, r.sec, a.f, r.f); }
   for (const r of gone) { const id = map0[r.key]; delete ops.map[r.key]; if (id) ops.del.push({ id, sec: r.sec, n: r.n }); }
@@ -205,7 +206,7 @@ function lkReview(base, sent) {
     ${rep.notes.length ? `<ul class="small">${rep.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
     ${lkExtras(rep.extras)}
     ${rep.differs.length ? `<details><summary><b>${rep.differs.length} number${rep.differs.length > 1 ? 's differ' : ' differs'} from the rules</b> <span class="small mut">your sheet's numbers are kept</span></summary><table class="bd"><tr><th></th><th class="n">Roll20</th><th class="n">Rules</th></tr>${rep.differs.map(x => `<tr><td>${esc(x.what)}</td><td class="n">${x.sheet}</td><td class="n">${x.rules}</td></tr>`).join('')}</table><p class="small mut">Each difference is a bonus called "${FROM_R20}" on the Skills and Gear tabs. Remove one there to use the rules' number.</p></details>` : ''}
-    ${only.length ? `<details><summary><b>${only.length} only in the builder</b> <span class="small mut">not on the sheet</span></summary><p class="small">${only.map(r => `${lkSec(r.sec)}: ${esc(r.n)}`).join('; ')}</p><label class="small"><input type="checkbox" id="lkAdd"> Add these to the Roll20 sheet too</label></details>` : ''}
+    ${only.length ? `<details ${only.some(r => r.sec === 'spell-like') ? 'open' : ''}><summary><b>${only.length} only in the builder</b> <span class="small mut">not on the sheet</span></summary><p class="small">${only.map(r => `${lkSec(r.sec)}: ${esc(r.n)}`).join('; ')}</p><label class="small"><input type="checkbox" id="lkAdd"> Add these to the Roll20 sheet too</label></details>` : ''}
     <p class="small">A backup of the Roll20 sheet is saved to your computer first.${EMBEDDED ? '' : ' The character open here now can be brought back with "Undo replace".'}</p>
     <p><button class="btn pri" id="lkGo" data-act="lkGo">Link it</button> <button class="btn" data-act="lkCancel">Cancel</button></p>`);
   document.getElementById('lkGo')?.focus();

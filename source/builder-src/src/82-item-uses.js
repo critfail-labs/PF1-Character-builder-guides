@@ -3,7 +3,7 @@
    Mountebank: once), in the form of resourcesOf (82-resources.js), which lists them with everything else. The count is read
    from the item's rules text (81-uses-text.js), sentence by sentence, so an item with two powers gets two rows; the special
    abilities of a weapon, armor or shield are looked up too ("+1 calming breastplate").
-     { key: 'it:' + item (and power), n, v, unit, item (its name on the Gear tab), src: 'Gear', text, note }
+     { key: 'it:' + item (and power), n, v, unit, item (its name on the Gear tab), src: 'Gear', text, note, holds, spell (what is put into it, and that spell) }
    Wands, staves, scrolls and potions work with charges or are used up, so they are left out. A staff that also has a power
    "once per day" is listed for that power. */
 const ITEM_NOT_DAILY = /^(poisons|drugs|special-materials|vehicles|potions|gear-(?!technology)|weapons-(?:ammo|special|simple|martial|exotic)$|armor-(?:light|medium|heavy|shield)$)/; // without magic: "per day" in their texts is about wear, food or practice
@@ -48,7 +48,7 @@ function itemUses(R) {
     const rec = (namedPlus(name) || {}).it || itemRecord(name), arms = g.made ? recipeArms(g.made) : readArms(name), parts = [...new Set([rec, ...(arms ? arms.abil.map(a => a.base || a) : [])])].filter(r => r && !ITEM_NOT_DAILY.test(S(r.g)));
     const list = parts.flatMap(r => dailyPowers(r, R)), names = new Set();
     for (const p of list) { let power = list.length > 1 ? p.power || 'power' : ''; for (let k = 2; names.has(power); k++) power = `${p.power} ${k}`; names.add(power);
-      const key = `it:${lc(name)}${power && '|' + power}`, had = rows.get(key); if (had) { had.v += p.v; had.note = [...new Set([had.note, holdsNote(g)])].filter(Boolean).join('; '); continue; } // two of the same item
-      rows.set(key, { key, n: name + (power && `: ${power}`), v: p.v, unit: p.unit, item: name, src: 'Gear', text: p.text, note: [g.off && 'not worn now', holdsNote(g)].filter(Boolean).join('; ') /* 56-homebrew-gear.js */ }); } }
+      const key = `it:${lc(name)}${power && '|' + power}`, had = rows.get(key); if (had) { had.v += p.v; had.note = [...new Set([had.note, holdsNote(g)])].filter(Boolean).join('; '); had.holds = [...new Set([had.holds, holdsWhat(g)])].filter(Boolean).join(' / '); continue; } // two of the same item
+      rows.set(key, { key, n: name + (power && `: ${power}`), v: p.v, unit: p.unit, item: name, src: 'Gear', text: p.text, note: [g.off && 'not worn now', holdsNote(g)].filter(Boolean).join('; '), holds: holdsWhat(g), spell: holdsSpell(g) /* 56-homebrew-gear.js */ }); } }
   return [...rows.values()];
 }

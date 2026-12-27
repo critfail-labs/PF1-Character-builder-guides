@@ -1,0 +1,80 @@
+= companion|Great Beasts to Ride
+for: Cavalier
+role: Riding
+cls: Mount of a Cavalier (Beast Rider or Saurian Champion)
+pitch: Why ride a horse when you can ride a tiger? These mounts don't only carry you to the enemy. They eat it.
+how: **Beast Rider** may ride great animals of land from 4th on, **Saurian Champion** any dinosaur. The mount has your full level.
+how: **It must be big enough.** All three of these are Medium until 6th and Large from 7th. A Beast Rider of normal size needs a Large mount, so ride a horse until 6th and change then. A Saurian Champion may ride a mount of their own size, so the dinosaurs work from the first day.
+how: **No share spells** for a cavalier's mount. But a friend's [[Animal Growth]] or [[Bull's Strength]] works, and Animal Growth on a tiger is the best gift a druid can give you.
+setup: Which build? | **The Tiger Rider** for the biggest first turn (Beast Rider). **The King's Saddle** for the most damage in long fights, and it holds what it bites (both). **The Horned Wall** has the best AC and doubles its dice on a charge (both).
+setup: Ability raises | Strength at 4th, 9th, 14th and 20th level. The card fills them in.
+@1-6 | A horse, or a young dinosaur
+take: 1 | Mounted Combat for you
+take: 5 | Spirited Charge for a Beast Rider. A Saurian Champion gives up the lance's double damage, so take Power Attack and a big weapon
+why: Young, they are not special. At 5th the Tyrannosaurus does 5 a round, the tiger 6, the Triceratops 2. A horse does 12. So a Beast Rider is better off with the horse, see "The Lancer's Mount", and a Saurian Champion starts with the Tyrannosaurus.
+play: **A small rider** can start earlier: for a halfling a Medium mount is enough, so the great dinosaurs work from 4th.
+@7-8 | The new saddle
+take: 7 | Tiger, Triceratops or Tyrannosaurus, now Large. As a Beast Rider you may change mounts when you gain a level
+why: The tiger pounces with five attacks, 44 damage without any spell. The Tyrannosaurus bites for 16 and holds 31% of the time. The Triceratops does 20 on the charge and has AC 28. A horse at this level: 6 on the charge and 14 after it.
+play: **Round 1:** you charge together. The mount makes its whole pounce at the end, you one attack. **Round 2:** stay, the mount makes its full attack. You make all of yours too, as long as it moves 5 feet at most.
+@9-20 | Two monsters in one saddle
+take: 9 | The Triceratops and the Tyrannosaurus get a second attack
+take: 11 | Ask for Animal Growth: a friendly druid, or a scroll for 1,125 gp
+why: At 13th alone the Tyrannosaurus wins 70% of its fights, the tiger 56%, the Triceratops 37%. With you on top it is a different story.
+play: **Against one big enemy:** the Tyrannosaurus, it bites and holds, you hit what is held. **Against many:** the tiger, a new pounce every turn. **When you must hold a gate:** the Triceratops.
+math: A turn at 7th. | You on a tiger, Power Attack with a lance and Spirited Charge: about 49 when you hit. // The tiger pounces for 44. // Together that is more than the 82 hit points of the usual monster of this level. On a horse it is 55.
+math: What a friend's Animal Growth does. | 9th level, tiger, no other spell. // Alone 46 on the charge and 24 a round. With it 73% more. // The Tyrannosaurus gets 82%, the Triceratops 101%. // But the animal is Huge then, so check the door first.
+items: Barding | with your favorite color on it. Mithral makes medium armor light
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th. Here the mount is worth it as much as you are
+items: Exotic saddle, military | 60 gp
+items: Cloak of Resistance | by 9th. You don't want to sit on a charmed tiger
+weak: **Towns.** Nobody lets a Tyrannosaurus into the inn. Carry Companion, a friend's 2nd-level spell, turns it into a small figure for your pocket.
+weak: **Its Will save** is low, and when it is charmed you are already sitting on it.
+weak: **Narrow halls,** as with every Large mount.
+eitr: **What changes with The Elephant in the Room:** Power Attack and Weapon Finesse are free for everyone who meets the numbers, animals too. So the feat this build spends on them goes to something else, and "Use this build" puts that in by itself while the switch is on. All numbers in this guide are **without** the book. With it, expect the same damage and one more useful feat.
+house: The Gambit table plays with The Elephant in the Room, so leave that switch on there, and the card picks the feats for it. Hit points in the table here are averages. At that table the first die counts full and the others are rolled again until they are average or better, so a Gambit animal has some more.
+ask: **The list for a Beast Rider** names lion and tiger from 4th, but says the mount must be big enough to carry you. At 4th they are still Medium. We read it strictly: from 7th. Some GMs give you the Large one at once.
+simNote: The animal of every class level with the feats of the build, the gear below and nothing else, against the published numbers of every monster of that level (one lower to one higher). **Charge / later** is the average damage of a charge and of every round after it, worked out from every attack roll, with Power Attack wherever it pays. Your own attacks are not in it. **Holds it, trips it** is the share of later rounds that end that way. How often it wins a fight alone comes from 1,500 rolled fights. Gear: barding +4 from 5th, +5 at 10th, +7 at 14th, +9 at 18th; a Strength belt of +2 at 7th, +4 at 11th, +6 at 15th; an amulet of +1 at 11th up to +4 at 19th. Monsters only attack: no spells, no flying, no terrain. Real fights are messier.
+cast: 1-20 | Before a fight | ask a friend for Animal Growth or Bull's Strength; you cast nothing yourself
+build: The Tiger Rider | Cat, Big (Lion, Tiger) | Pounces with you in the saddle. The biggest first turn on four legs. For Beast Riders.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (claw)
+feat: 5 | Weapon Focus (claw) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+build: The Horned Wall | Dinosaur (Triceratops) | Horns down, best AC of the three. For Beast Riders and Saurian Champions.
+feat: 1 | Toughness
+feat: 2 | Weapon Focus (gore)
+feat: 5 | Dodge
+feat: 8 | Power Attack | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+build: The King's Saddle | Dinosaur (Tyrannosaurus) | Bites with double Strength and holds on. The strongest mount in a long fight.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (bite)
+feat: 5 | Weapon Focus (bite) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel

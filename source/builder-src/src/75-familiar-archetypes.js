@@ -16,6 +16,7 @@
      self          → true: Alertness and the kind's bonus are the familiar's own, not yours; 'alert': only Alertness is
      speed(text)   → its speed line
      lines(lv, v, F, now) → [[from level, text]] for the stat block; now(ability) = its modifier
+     form(lv, F, total)   → another body with full numbers: { n, size, total: { Str, Dex } }, null before it has one
    Anything a rule doesn't put in numbers stays in the archetype text, one click away. */
 const FAM_ARCHETYPE = byName(D.fam_archetypes || []);
 const FA_FEATURES = ['Alertness', 'Improved evasion', 'Share spells', 'Empathic link', 'Deliver touch spells', 'Speak with master', 'Speak with animals of its kind', 'Spell resistance', 'Scry on familiar', 'Intelligence', 'Natural armor', "Master's skill ranks", "Kind's bonus"];
@@ -75,8 +76,9 @@ const FAM_ARCH_RULES = {
   'Mascot': { takes: [FA_AL, FA_IE, FA_SM, FA_SA, FA_SR, FA_SC], alters: [FA_EL, FA_SH, FA_DT], cs: ['Perform'],
     lines: lv => [[1, `Its team: you${lv >= 3 ? ` and ${Math.floor(lv / 3)} more` : ''}; the empathic link reaches all of them`], [1, 'Its aid another also gives a team member +1 luck to AC for 1 round'], [3, 'Shares spells of its team at caster level −2'], [5, 'Delivers touch spells of its team at caster level −2'], [7, 'Speaks with its team'], [13, 'Once per day any team member counts as its master for its numbers']] },
   'Mauler': { takes: [FA_SM, FA_SA, FA_DT, FA_SR], alters: [FA_INT], cs: ['Intimidate'], abil: (lv, own) => ({ Int: 6, ...(lv >= 3 && own.Str != null ? { Str: own.Str + Math.floor((lv - 1) / 2) } : {}) }),
-    lines: (lv, v, F, now, total) => { const s = POLY_SIZE[F.rec.size]; return [[1, 'Can\'t speak'], [3, `Battle form 3/day (standard action): Medium${s && total('Str') != null ? `, Str ${total('Str') + s[0] + 2}, Dex ${total('Dex') + s[1]}` : ''}`], [5, 'When you drop a foe of at least half your level: +2 morale on attack and damage rolls for you both, 1 round'], [11, 'DR 5/magic']]; } },
-  'Occult Messenger': { takes: [FA_AL, FA_DT], lines: lv => [[1, 'Within arm\'s reach you have the Psychic Sensitivity feat'], [1, `Within arm's reach: +${famHalf(lv)} competence on your occult skill unlocks`]] },
+    form: (lv, F, total) => { const s = POLY_SIZE[F.rec.size]; return lv >= 3 && s && total.Str != null ? { n: 'Battle form', uses: '3/day, standard action', size: 'Medium', total: { Str: total.Str + s[0] + 2, Dex: total.Dex + s[1] } } : null; },
+    lines: () => [[1, 'Can\'t speak'], [3, 'Battle form 3/day (standard action, until it changes back)'], [5, 'When you drop a foe of at least half your level: +2 morale on attack and damage rolls for you both, 1 round'], [11, 'DR 5/magic']] },
+  'Occult Messenger': { takes: [FA_AL, FA_DT], lines: lv => [[1, 'Within arm\'s reach you have the Psychic Sensitivity feat'], [1, `Within arm's reach: +${Math.floor(lv / 2)} competence on your occult skill unlocks`]] },
   'Parasite': { takes: [FA_IE, FA_SH, FA_DT, FA_SA, FA_SR, FA_SC], lines: lv => [[1, 'Infests a willing or helpless creature two sizes larger (full round, 1d6 Con damage) and shares its senses'], [3, `Controls its host 1/day, as ${lv >= 15 ? 'dominate monster' : lv >= 7 ? 'dominate person' : 'suggestion'}`]] },
   'Patron Familiars': { req: F => F.cls !== 'Witch' ? 'needs a witch\'s familiar' : heldRow(PATRON_FAM, famPatron()) ? '' : `needs one of these patrons: ${Object.keys(PATRON_FAM).join(', ')}`, pick: () => famPatron() === 'Elements' ? ['Energy', FA_ENERGY] : null,
     cs: () => famPatron() === 'Deception' ? ['Bluff', 'Sense Motive'] : [], abil: lv => famPatron() === 'Wisdom' ? { Wis: 5 + Math.ceil(lv / 2) } : {}, speed: (s, v, lv) => famPatron() === 'Agility' ? s.replace(/(\d+) ft\./g, (_, n) => `${+n + (lv >= 20 ? 30 : lv >= 10 ? 20 : 10)} ft.`) : s,
@@ -84,27 +86,31 @@ const FAM_ARCH_RULES = {
   'Pilferer': { takes: [FA_AL, FA_IE, FA_DT, FA_SA], cs: ['Disable Device', 'Escape Artist', 'Sleight of Hand'], feats: lv => ['Improved Steal', ...(lv >= 9 ? ['Greater Steal'] : [])], fx: lv => lv >= 3 ? `skill:Sleight of Hand competence +${famHalf(lv)}; skill:Stealth competence +${famHalf(lv)}` : '', lines: lv => [[1, `Constant nondetection (DC 15 + your caster level)`]] },
   'Prankster': { takes: [FA_AL, FA_IE, FA_SH, FA_DT, FA_SR], alters: [FA_EL, FA_SC], cs: ['Bluff', 'Disguise', 'Perform (comedy)', 'Sleight of Hand'], feats: lv => ['Improved Dirty Trick', ...(lv >= 11 ? ['Greater Dirty Trick'] : [])],
     fx: lv => lv >= 3 ? ['Bluff', 'Disguise', 'Perform (comedy)'].map(s => `skill:${s} competence +${famHalf(lv)}`).join('; ') : '', lines: () => [[1, 'Ghost sound, mage hand and prestidigitation at will'], [13, 'Can fool your scrying on it with false vision']] },
-  'Protector': { takes: [FA_AL, FA_IE, FA_DT, FA_SA, FA_SR], feats: lv => ['Bodyguard', 'Combat Reflexes', ...(lv >= 11 ? ["In Harm's Way"] : [])], hp: (R, usual, lv) => lv >= 11 ? R.hp.main : usual,
+  'Protector': { takes: [FA_AL, FA_IE, FA_DT, FA_SA, FA_SR], feats: lv => ['Bodyguard', 'Combat Reflexes', ...(lv >= 11 ? ["In Harm's Way"] : [])], req: F => F.tumor ? 'a tumor familiar can\'t be a protector' : '', hp: (R, usual, lv) => lv >= 11 ? R.hp.main : usual,
     lines: () => [[1, 'Sharing your square, it can use Bodyguard for you even if it doesn\'t threaten the attacker'], [5, 'While you touch, damage to either of you can be split evenly']] },
-  'Sage': { takes: [FA_AL, FA_RANKS], alters: [FA_INT, FA_NA], cs: ['Knowledge'], abil: lv => ({ Int: 5 + lv }), armor: lv => Math.ceil(famHalf(lv) / 2), pick: ['Skills it studies, up to two (full ranks in each)', null], fx: lv => `skill:Knowledge +${famHalf(lv)}`,
+  'Sage': { takes: [FA_AL, FA_RANKS], alters: [FA_INT, FA_NA], cs: ['Knowledge'], abil: lv => ({ Int: 5 + lv }), armor: lv => Math.ceil(famHalf(lv) / 2), pick: ['Skills it studies, up to two (full ranks in each)', null], fx: lv => `skill:Knowledge +${Math.floor(lv / 2)}`,
     lines: lv => [[1, `Has ${2 * lv} skill ranks of its own, not yours, and can try every Knowledge check`]] },
   'School Familiar': { alone: true, alters: [FA_SH, FA_DT], req: F => heldRow(SCHOOL_FAM, famSchool()) ? '' : 'needs a wizard with a specialized school',
-    lines: (lv, v, F, now) => [[1, `Shares and delivers only ${lc(famSchool())} spells; one ${lc(famSchool())} cantrip at will; can use your school powers at twice the cost`], ...(heldRow(SCHOOL_FAM, famSchool()) || (() => []))(lv, now, v).flatMap(([l, t]) => l === 'G' ? (hasFeat('Greater School Familiar') ? [[1, t]] : []) : [[l, t]])] },
+    lines: (lv, v, F, now) => [[1, `Shares and delivers only ${lc(famSchool())} spells; one ${lc(famSchool())} cantrip at will; can use your school powers at twice the cost`], ...(heldRow(SCHOOL_FAM, famSchool()) || (() => []))(lv, now, v).flatMap(([l, t]) => l === 'G' ? (hasFeat('Greater School Familiar') ? [[1, t]] : famAdept() ? [[8, t]] : []) : [[famAdept() ? 4 : l, t]])] },
   'Soulbound Familiar': { takes: [FA_AL, FA_SA, FA_SC], pick: ['Skill Focus in', null], feats: (lv, v) => [`Skill Focus${v ? ` (${v})` : ''}`], req: F => spellGiver(F) ? 'a witch\'s or shaman\'s familiar can\'t be soulbound' : '',
     fx: (lv, v) => v ? `skill:${v} +${ranksIn(v) >= 10 ? 6 : 3}` : '', lines: lv => [[1, 'Its soul lives in a focus crystal (hardness 8, 12 hp) and can move to a new body'], [8, `1/day by its alignment: CN rage, LN suggestion, N deep slumber, NE inflict serious wounds, NG heroism (caster level = yours${lv >= 13 ? '' : ' − 3'})`]] },
   'Valet': { takes: [FA_AL, FA_SH, FA_IE, FA_SA, FA_SC], alters: [FA_DT], cs: ['Craft', 'Perform', 'Profession'],
     lines: () => [[1, 'You treat it as having Cooperative Crafting, your Craft skills and your item creation feats'], [1, 'Open/close and prestidigitation at will'], [1, 'Counts as having your teamwork feats'], [3, 'Moves before and after delivering a harmless touch spell'], [7, 'Moves before and after it uses aid another'], [13, 'Aid another for up to three adjacent creatures (full round)']] },
 };
+/** Archetypes a class archetype gives by itself: a familiar adept's school familiar, a chosen one's emissary. */
+const famAdept = () => hasArch('Familiar Adept') && levelsIn('Wizard') > 0;
 const famArchPick = (rule, n) => { const p = typeof rule.pick === 'function' ? rule.pick() : rule.pick; return p ? { label: p[0], opts: p[1], v: ((C.fam || {}).archPick || {})[n] || '' } : null; };
 /** The bloodline familiar is taken either as an archetype of the familiar a bloodline already gives (arcane), or by choosing an animal where the bloodline offers one. */
 const isBloodlineFam = F => !!F && ((C.fam || {}).arch || []).includes('Bloodline Familiars') || !!F && F.sources.length === 1 && !!F.sources[0].bloodlineFam;
-const famArchNames = F => [...new Set([...(isBloodlineFam(F) ? ['Bloodline Familiars'] : []), ...((C.fam || {}).arch || [])])];
+const famArchNames = F => [...new Set([...(isBloodlineFam(F) ? ['Bloodline Familiars'] : []), ...(famAdept() ? ['School Familiar'] : []), ...(hasArch('Chosen One') && levelsIn('Paladin') ? ['Emissary'] : []), ...((C.fam || {}).arch || [])])];
+/** Why this familiar can't take an archetype: its own rule, or a feature to trade away that it never had (Familiar Bond, buccaneer). */
+function famArchBar(rule, F) { const own = rule.req ? rule.req(F) : '', gone = [...(rule.takes || []), ...(rule.alters || [])].filter(f => (F.lacks || []).includes(f)); return own || (gone.length ? `trades away ${lc(gone[0])}, which this familiar doesn't have` : ''); }
 /** The archetypes held: { list: [{ n, a, rule, v, why, given }], took: { feature: archetype }, clash: [text], lacks: [features gone], self, cs, feats }. */
 function famArchCalc(F) {
-  const X = { list: [], took: {}, clash: [], lacks: [], self: '', cs: [], feats: [] };
+  const X = { list: [], took: F.rec && F.rec.min ? { [FA_SA]: 'Improved Familiar' } : {}, clash: [], lacks: [], self: '', cs: [], feats: [] }; // official FAQ: Improved Familiar counts as an archetype that takes "speak with animals of its kind"
   for (const n of famArchNames(F)) {
     const a = FAM_ARCHETYPE.get(lc(n)), rule = FAM_ARCH_RULES[a && a.n]; if (!rule) continue;
-    const p = famArchPick(rule, a.n), v = p ? p.v : ''; X.list.push({ n: a.n, a, rule, pick: p, v, why: rule.req ? rule.req(F) : '', given: !((C.fam || {}).arch || []).includes(a.n) });
+    const p = famArchPick(rule, a.n), v = p ? p.v : ''; X.list.push({ n: a.n, a, rule, pick: p, v, why: famArchBar(rule, F), given: !((C.fam || {}).arch || []).includes(a.n) });
     for (const f of [...(rule.takes || []), ...(rule.alters || [])]) { if (X.took[f]) X.clash.push(`${X.took[f]} and ${a.n} both change ${lc(f)}`); else X.took[f] = a.n; }
     X.lacks.push(...(rule.takes || [])); if (rule.self) X.self = X.self === true ? true : rule.self;
     X.cs.push(...(typeof rule.cs === 'function' ? rule.cs() : rule.cs || [])); X.feats.push(...(rule.feats ? rule.feats(F.lv, v) : []));
@@ -125,7 +131,7 @@ function famSpellDelay(cls) {
 function famArchPicker(F) {
   if (!F.rec || !FAMILIAR_ARCHES().length) return ''; const X = F.X, picked = new Set(X.list.map(x => x.n));
   const chips = X.list.map(x => `<span class="chip"><a class="rl" data-farch="${esc(x.n)}">${esc(x.n)}</a>${x.why ? ` <span class="pill p-ask">${esc(x.why)}</span>` : ''}${x.given ? '' : `<button class="btn x" data-del="fam.arch" data-i="${C.fam.arch.indexOf(x.n)}" aria-label="Remove ${esc(x.n)}">×</button>`}</span>`).join('');
-  const opts = FAMILIAR_ARCHES().filter(a => !picked.has(a.n)).map(a => { const rule = FAM_ARCH_RULES[a.n], why = rule.req ? rule.req(F) : '', clash = X.list.length && (rule.alone || X.list.some(x => x.rule.alone)) ? ['another archetype'] : [...(rule.takes || []), ...(rule.alters || [])].filter(f => X.took[f]);
+  const opts = FAMILIAR_ARCHES().filter(a => !picked.has(a.n)).map(a => { const rule = FAM_ARCH_RULES[a.n], why = famArchBar(rule, F), clash = X.list.length && (rule.alone || X.list.some(x => x.rule.alone)) ? ['another archetype'] : [...(rule.takes || []), ...(rule.alters || [])].filter(f => X.took[f]);
     return { n: a.n, off: why || (clash.length ? `clashes with ${X.took[clash[0]] || clash[0]}` : '') }; }).sort((p, q) => !!p.off - !!q.off || p.n.localeCompare(q.n));
   const picks = X.list.filter(x => x.pick).map(x => { const path = `fam.archPick.${x.n}`; return `<label>${esc(x.pick.label)} ${x.pick.opts ? sel(path, [['', 'choose…'], ...x.pick.opts]) : inp(path, 'text', `style="width:220px" placeholder="${x.n === 'Sage' ? 'Knowledge (arcana), Knowledge (planes)' : x.n === 'Emissary' ? 'Protection' : 'Perception'}"`)}</label>`; }).join('');
   return `<div class="row" style="margin-top:6px"><b>Archetype</b> ${chips || '<span class="small mut">none (optional)</span>'} <select data-farch-add aria-label="Add a familiar archetype"><option value="">Add a familiar archetype…</option>${opts.map(o => `<option value="${esc(o.n)}" ${o.off ? 'disabled' : ''}>${esc(o.n)}${o.off ? ` (${esc(o.off)})` : ''}</option>`).join('')}</select>${picks}</div>${X.clash.map(t => `<div class="issue">${esc(t)}: these can't be combined.</div>`).join('')}`;

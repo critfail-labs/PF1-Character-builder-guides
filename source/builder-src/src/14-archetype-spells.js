@@ -208,7 +208,7 @@ const ARCH_SPELLS = [
   { cls: 'Paladin', arch: 'Unsanctioned Knowledge', when: () => featWritten('Unsanctioned Knowledge'), pick: { id: 'unsanctioned', at: [4, 7, 10, 13], lists: ['bard', 'cleric', 'inquisitor'], exact: s => at4(s), label: 'Unsanctioned Knowledge: spell on your list' } }, // the feat's four spells, each at the level it can first be cast
   { cls: 'Sorcerer', arch: 'Phoenix bloodline', when: () => bloodPowers(1, null).some(p => p.n === 'The Unseen World'), known: [[1, 0, 'Detect Magic, Read Magic']] },
 ];
-const archSpellRows = cls => ARCH_SPELLS.filter(r => r.by ? levelsIn(r.by) && cls === advancedCaster(r.by)[0] : archKey(r.cls) === archKey(cls) && (r.when ? r.when() : hasArch(r.arch)));
+const archSpellRows = cls => [...ARCH_SPELLS.filter(r => r.by ? levelsIn(r.by) && cls === advancedCaster(r.by)[0] : archKey(r.cls) === archKey(cls) && (r.when ? r.when() : hasArch(r.arch))), ...hbItemSpells(cls)]; // hbItemSpells: 55-homebrew.js
 /** The casting class a prestige class adds to and its caster level where the prestige class reaches its level k: [class, level]. */
 function advancedCaster(by, k = levelsIn(by)) {
   const cls = (heldClasses().find(([c]) => c !== by && CLS(c).cast) || [])[0]; if (!cls) return [];

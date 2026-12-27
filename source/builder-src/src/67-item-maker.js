@@ -4,7 +4,7 @@
    Core Rulebook magic item tables (CRB p.460-462, p.478) and special materials (CRB p.154-155).
    The maker's state (MK) is not part of the character; "Add to gear" copies the result into C.gear with
    g.made = the recipe, so the row can be reopened in the maker and crafting pays the right amount. */
-const MK = { mode: 'weapon', base: '', enh: 1, mw: true, abil: [], mat: '', matGp: 0, cls: '', spell: '', cl: '', aq: '' };
+const MK = { mode: 'weapon', base: '', enh: 1, mw: true, abil: [], mat: '', matGp: 0, cls: '', spell: '', cl: '', charges: WAND_CHARGES, aq: '' };
 const MK_MODES = [['weapon', 'Weapon'], ['armor', 'Armor'], ['shield', 'Shield'], ['potion', 'Potion'], ['scroll', 'Scroll'], ['wand', 'Wand']];
 const isArmsMode = m => m === 'weapon' || m === 'armor' || m === 'shield';
 const mkGroupOk = (m, g) => m === 'weapon' ? /^weapons-(?!ammo)/.test(g || '') : m === 'shield' ? g === 'armor-shield' : /^armor-(light|medium|heavy)$/.test(g || '');
@@ -110,8 +110,9 @@ function armsQuote(x) {
 }
 
 /* Potions, scrolls, wands: price = spell level (0-level counts ½) × caster level × 50 / 25 / 750 (CRB p.460),
-   plus costly material components (×1 for potions and scrolls, ×50 for a wand's 50 charges). */
-const CONSUMABLE = { potion: { k: 50, max: 3, mat: 1 }, scroll: { k: 25, max: 9, mat: 1 }, wand: { k: 750, max: 4, mat: 50 } };
+   plus costly material components (×1 for potions and scrolls, once per charge for a wand). A new wand has 50 charges;
+   one with fewer costs its share. What is left after using it is g.charges (36-gear-charges.js). */
+const CONSUMABLE = { potion: { k: 50, max: 3, mat: 1 }, scroll: { k: 25, max: 9, mat: 1 }, wand: { k: 750, max: 4, mat: WAND_CHARGES } };
 const castingClasses = () => Object.keys(D.classes).filter(n => D.classes[n].spd && D.classes[n].list).sort();
 /** Lowest caster level at which a class casts spells of level s (0 = cantrips/orisons). */
 function minCasterLevel(cls, s) {
@@ -136,12 +137,13 @@ function consumableQuote(x) {
   if (!sp) return { problems: [x.spell ? `"${x.spell}" isn't a spell in the reference files.` : 'Pick a spell.'], rows: [], total: 0 };
   if (lvl == null) return { problems: [`${sp.n} isn't on the ${x.cls} spell list.`], rows: [], total: 0 };
   const minCl = minCasterLevel(x.cls, lvl) || 1; const cl = Math.max(minCl, +x.cl || minCl);
-  const unit = lvl === 0 ? 0.5 : lvl; const mat = materialGp(sp) * T.mat;
-  const rows = [[`Spell level ${lvl === 0 ? '0 (counts as ½)' : lvl} × caster level ${cl} × ${T.k}`, unit * cl * T.k]];
-  if (mat) rows.push([`Material component${T.mat > 1 ? ' × 50 charges' : ''}`, mat]);
+  const wand = x.mode === 'wand', charges = wand ? Math.max(1, Math.min(WAND_CHARGES, Math.floor(+x.charges) || WAND_CHARGES)) : T.mat, part = charges / T.mat;
+  const unit = lvl === 0 ? 0.5 : lvl; const mat = materialGp(sp) * charges;
+  const rows = [[`Spell level ${lvl === 0 ? '0 (counts as ½)' : lvl} × caster level ${cl} × ${T.k}${part < 1 ? ` × ${charges} of ${T.mat} charges` : ''}`, Math.round(unit * cl * T.k * part * 100) / 100]];
+  if (mat) rows.push([`Material component${wand ? ` × ${charges} charge${charges === 1 ? '' : 's'}` : ''}`, mat]);
   const P = x.mode === 'potion' ? potionProblems(sp, lvl) : lvl > T.max ? [`${lvl}th-level spell; a ${x.mode} holds spells up to ${T.max}th level`] : [];
-  const name = `${cap(x.mode)} of ${sp.n}` + (cl !== minCl || x.mode !== 'potion' ? ` (CL ${cl})` : '') + (x.mode === 'wand' ? ' [50 charges]' : '');
-  return { name, total: rows.reduce((s, r) => s + r[1], 0), rows, problems: P, sp, lvl, cl, minCl, mat };
+  const name = `${cap(x.mode)} of ${sp.n}` + (cl !== minCl || x.mode !== 'potion' ? ` (CL ${cl})` : '') + (wand ? ` [${charges} charge${charges === 1 ? '' : 's'}]` : '');
+  return { name, total: rows.reduce((s, r) => s + r[1], 0), rows, problems: P, sp, lvl, cl, minCl, mat, charges };
 }
 const mkQuote = () => isArmsMode(MK.mode) ? armsQuote(MK) : consumableQuote(MK);
 
@@ -170,8 +172,9 @@ function makerCard() {
       <label>2. Spell<br><input data-mk="spell" list="${list}" value="${esc(MK.spell)}" placeholder="Type a spell name" style="width:240px" autocomplete="off"></label>
       ${datalist(list, 'v1', () => D.spells.map(sp => [sp, spellLevelFor(sp, cls)]).filter(([, l]) => l != null).sort((a, b) => a[1] - b[1] || a[0].n.localeCompare(b[0].n)).map(([sp, l]) => `<option value="${esc(sp.n)}" label="level ${l}${m === 'potion' && potionProblems(sp, l).length ? ' · can\'t be a potion' : l > T.max ? ` · too high for a ${m}` : ''}"></option>`).join(''))}
       <label>3. Spell level<br><b>${Q.lvl ?? '—'}</b></label>
-      <label>4. Caster level<br><input type="number" data-mk="cl" value="${esc(Q.cl ?? MK.cl)}" min="${Q.minCl || 1}" max="20" style="width:60px"> <span class="small mut">${Q.minCl ? 'lowest ' + Q.minCl : ''}</span></label></div>
-      ${m === 'potion' ? '<p class="small mut">A potion holds a spell of 3rd level or lower that targets one or more creatures or objects. Not allowed: personal-range spells (range "personal" or target "you"), area spells and effect spells (CRB p.477).</p>' : m === 'wand' ? '<p class="small mut">A wand holds a spell of 4th level or lower and has 50 charges (CRB p.496).</p>' : ''}
+      <label>4. Caster level<br><input type="number" data-mk="cl" value="${esc(Q.cl ?? MK.cl)}" min="${Q.minCl || 1}" max="20" style="width:60px"> <span class="small mut">${Q.minCl ? 'lowest ' + Q.minCl : ''}</span></label>
+      ${m === 'wand' ? `<label>5. Charges<br><input type="number" data-mk="charges" value="${esc(Q.charges || MK.charges)}" min="1" max="${WAND_CHARGES}" style="width:60px"> <span class="small mut">of ${WAND_CHARGES}</span></label>` : ''}</div>
+      ${m === 'potion' ? '<p class="small mut">A potion holds a spell of 3rd level or lower that targets one or more creatures or objects. Not allowed: personal-range spells (range "personal" or target "you"), area spells and effect spells (CRB p.477).</p>' : m === 'wand' ? '<p class="small mut">A wand holds a spell of 4th level or lower and is made with 50 charges (CRB p.496). One with fewer, found or bought used, costs its share.</p>' : ''}
       ${Q.sp ? `<p class="small"><a class="rl" data-spell="${esc(Q.sp.n)}">${esc(Q.sp.n)}</a> · ${esc([Q.sp.rng && 'range ' + Q.sp.rng, Q.sp.tgt && 'target ' + Q.sp.tgt, Q.sp.area && 'area ' + Q.sp.area, Q.sp.eff && 'effect ' + Q.sp.eff, Q.sp.comp].filter(Boolean).join(' · '))}</p>` : ''}`;
   }
   h += `<div class="mkout"><div><b style="font-size:15px">${esc(Q.name || '—')}</b> <span class="big">${gp(Q.total || 0)}</span></div>
@@ -219,15 +222,16 @@ function mkQualityRows(shown) {
 /** Copies the maker's result into the gear list (and an attack for a weapon). */
 function mkAdd(withAttack) {
   const Q = mkQuote(); if (!Q.name || Q.problems.length) return;
-  const recipe = Object.assign({}, MK, { abil: [...MK.abil] }); delete recipe.editing; delete recipe.aq;
+  const recipe = Object.assign({}, MK, { abil: [...MK.abil] }); delete recipe.editing; delete recipe.aq; if (MK.mode === 'wand') recipe.charges = Q.charges; else delete recipe.charges;
   const note = isArmsMode(MK.mode) ? [MATERIALS[MK.mat] && MK.mat, ...Q.quals.map(it => it.n)].filter(Boolean).join(', ') : `${MK.cls} list, spell level ${Q.lvl}, CL ${Q.cl}${Q.mat ? `, includes ${gp(Q.mat)} material` : ''}`;
   // Crafting pays half of the magic part only: the base item, masterwork, material and costly components are paid in full.
   const full = isArmsMode(MK.mode) ? Q.mundane : Q.mat;
   const row = { item: Q.name, market: Q.total, how: 'bought', effects: Q.effects || '', note, made: Object.assign(recipe, { full }) };
-  if (MK.editing != null && C.gear[MK.editing]) Object.assign(C.gear[MK.editing], { item: row.item, market: row.market, effects: row.effects, note: row.note, made: row.made });
+  const old = MK.editing != null && C.gear[MK.editing]; if (old && chargesBought(old) !== chargesBought(row)) delete old.charges; // another number bought: it starts full again
+  if (old) { const n = gearQty(old); Object.assign(old, { item: row.item, market: row.market, effects: row.effects, note: row.note, made: row.made }); setGearQty(old, n); } // a changed recipe keeps the amount
   else C.gear.push(row);
   if (withAttack) C.attacks.push({ weapon: Q.name, ...rowAbils(), hand: Q.base.cat === 'Two-Handed' ? 'two' : 'one', enh: '' });
-  MK.editing = null;
+  MK.editing = null; MK.charges = WAND_CHARGES;
 }
 document.addEventListener('change', e => {
   const k = e.target.dataset && e.target.dataset.mk; if (!k) return;
@@ -249,7 +253,7 @@ document.addEventListener('click', e => {
   else if (a === 'mkAdd') mkAdd(false);
   else if (a === 'mkAddAtk') mkAdd(true);
   else if (a === 'mkCancel') MK.editing = null;
-  else if (a === 'mkEdit') { const g = C.gear[+t.dataset.i]; if (!g || !g.made) return; Object.assign(MK, g.made, { abil: [...(g.made.abil || [])], editing: +t.dataset.i, aq: '' }); render(); document.getElementById('mkCard')?.scrollIntoView({ block: 'start' }); return; }
+  else if (a === 'mkEdit') { const g = C.gear[+t.dataset.i]; if (!g || !g.made) return; Object.assign(MK, { charges: WAND_CHARGES }, g.made, { abil: [...(g.made.abil || [])], editing: +t.dataset.i, aq: '' }); render(); document.getElementById('mkCard')?.scrollIntoView({ block: 'start' }); return; }
   render();
   if (a === 'mkAbil') document.getElementById('mkAq')?.focus();
 });

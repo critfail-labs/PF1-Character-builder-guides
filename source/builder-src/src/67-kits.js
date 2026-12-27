@@ -141,7 +141,6 @@ function kitsShown() { const g = kitGroup(); return g === 'class' ? classKits(ki
    change them at once. */
 const KIT_MOST = 999;
 const kitHeld = id => C.gear.some(g => g.kit === id);
-const gearName = g => String(g.item || '').replace(/\s*×\s*\d+$/, '');
 function kitPicked(id, list) { // the chosen amounts; with a list: remember it (null forgets)
   const all = KT.amounts.get(C) || {}; if (list === undefined) return all[id];
   if (list) all[id] = list; else delete all[id];
@@ -174,7 +173,7 @@ function kitSetAmount(k, i, n) {
   n = Math.max(0, Math.min(KIT_MOST, Math.floor(+n) || 0)); const a = kitAmounts(k).slice(), l = k.lines[i]; if (l.bad || a[i] === n) return false;
   a[i] = n; if (!kitHeld(k.id)) { kitPicked(k.id, a); return false; }
   const g = kitGearRow(k, l);
-  if (g && n) { g.market = Math.round(+g.market / gearQty(g) * n * 100) / 100; g.item = n > 1 ? `${l.name} ×${n}` : l.name; }
+  if (g && n) setGearQty(g, n); // 70-gear-list.js
   else if (g) { C.gear.splice(C.gear.indexOf(g), 1); C.attacks = C.attacks.filter(x => !(x.kit === k.id && x.weapon === l.name && (x.hand === 'off') === (l.weapon === 'off'))); }
   else kitPut(k, kitLineAt(l, n));
   if (!kitHeld(k.id)) kitPicked(k.id, a); // the last item went: keep the zeros, so nothing comes back by itself

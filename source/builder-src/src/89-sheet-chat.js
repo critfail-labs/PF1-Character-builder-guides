@@ -96,7 +96,7 @@ function sheetChat(el) {
   for (const a of el.querySelectorAll('.scol2 a[data-feat]')) say(a, 'text|feat|' + a.dataset.feat);
   for (const a of el.querySelectorAll('.scol2 a[data-trait]')) say(a, 'text|trait|' + a.dataset.trait);
   for (const a of el.querySelectorAll('.srace a')) say(a, 'text|race|' + own(a).replace(/\s*\(.*\)$/, ''));
-  for (const b of el.querySelectorAll('.sab td:first-child > :is(a, b), .sres p > b:first-child, .spow p > b:first-child')) say(b, `text|feature|${own(b)}${b.dataset.arch ? ' archetype' : ''}`);
+  for (const b of el.querySelectorAll('.sab td:first-child > :is(a, b), .abn > b')) say(b, `text|feature|${own(b)}${b.dataset.arch ? ' archetype' : ''}`);
   C.gear.forEach((g, i) => { const c = el.querySelectorAll('.stb.gear tr td:first-child')[i]; if (c) c.insertAdjacentHTML('afterbegin', sayBtn('text|item|' + g.item, 'Post this in Roll20\'s chat')); });
 }
 async function sayClick(say) {

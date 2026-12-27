@@ -18,7 +18,7 @@ function onePageHtml(R) {
   h += `<div class="op-cols"><div><h2>Skills</h2><div class="op-sk">${sk.map(n => `<span>${esc(n)} <b>${sgn(R.skill[n].total)}</b></span>`).join('') || '<span class="mut">No ranks yet.</span>'}</div>
    <h2>Languages</h2><p>${esc(languagesKnown().join(', ')) || '<span class="mut">None.</span>'}</p>
    <h2>Feats</h2><p>${chosenFeats().map(f => esc(f.n)).join(', ') || '<span class="mut">None yet.</span>'}</p>
-   <h2>Traits &amp; specials</h2><p>${[...(C.traits || []).map(t => t.n), ...choicePicks().map(p => p.n), ...hbAbilityRows().map(r => r.e.n)].map(esc).join(', ') || '<span class="mut">None.</span>'}</p></div><div>`;
+   <h2>Traits &amp; specials</h2><p>${[...(C.traits || []).map(t => t.n), ...choicePicks().map(p => p.n), ...hbAbilityRows(R).map(r => r.e.n)].map(esc).join(', ') || '<span class="mut">None.</span>'}</p></div><div>`;
   for (const K of R.casterCalc || []) { const book = bookWithBonus(K);
     h += `<h2>${esc(K.ci.cls)} spells <span class="mut">CL ${K.cl} · concentration ${sgn(K.conc.total)}</span></h2><table class="op-t">`;
     for (const s of Object.keys(K.spd).map(Number).sort((a, b) => a - b)) { const d = K.spd[s]; const list = (book[s] || []).filter(Boolean);

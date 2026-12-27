@@ -9,7 +9,7 @@ const SR = { q: '', hi: 0, rows: [] };
 const SR_ACTIONS = () => [
   ['Level up', () => levelUp()], ['Quick build', () => qbShow()], ['Compare with another character', () => cmpShow()],
   ['Play mode', () => setMode('play')], ['Build mode', () => setMode('build')], ['One-page summary', () => onePageShow()],
-  ['Frustration notes', () => frusShow()], ['Character sheet', () => setSheet(true)], ['Save', () => saveChar()], ['Open a saved character', () => openPanel(true)],
+  ['Frustration notes', () => frusShow()], ['Character sheet', () => setSheet(true)], ['Save', () => saveChar()], ['Open a saved character', () => openPanel(true)], ['Share this character (Discord, short code)', () => sharePanel()],
   ['Send to Roll20', () => roll20Button()], ['Print sheet', () => printSheet()],
 ];
 function srIndex() {
@@ -58,6 +58,7 @@ function srOpen(r) {
   if (PREFS.mode === 'play' && r.tab) setMode('build');
   if (r.tab) { uncoverTabs(); tab = r.tab; location.hash = tab; render(); window.scrollTo(0, 0); }
   if (r.show) r.show();
+  else if (r.mine && r.tab === 'gear') { const g = C.gear.find(g => lc(g.item) === r.l); if (g) { showGear(g); render(); document.querySelector('.inv.open')?.scrollIntoView({ block: 'center' }); } }
   else if (r.mine) { const sel = r.tab === 'feats' ? '[data-feat]' : r.tab === 'spells' ? '[data-spell]' : r.tab === 'traits' ? '[data-trait]' : null;
     const el = sel && [...document.querySelectorAll('#view ' + sel)].find(x => lc(x.textContent) === r.l); if (el) { el.scrollIntoView({ block: 'center' }); el.click(); } }
 }

@@ -104,7 +104,7 @@ function r20CommunityDoc(R) {
     defenses: { armor: gear.filter(isArmor).map(g => ({ _name: g.item, _ac: S(acFrom(g) || parseInt(recOf(g).ac) || 0), _equipped: g.off ? 'no' : 'yes' })), special: [] },
     melee: list('weapon', weapons.filter(w => !w.ranged)), ranged: list('weapon', weapons.filter(w => w.ranged)),
     trackedresources: { trackedresource: tracked },
-    magicitems: {}, gear: list('item', gear.map(g => { const r = recOf(g); return { _name: g.item, _quantity: '1', weight: { _value: S(gearWeight(g)) }, cost: { _value: S(+g.market || 0) }, description: ['Source: ' + gearSource(g), ...uses.items(S(g.item).trim()).map(u => (u.n === u.item ? '' : u.n + '. ') + usesLine(u)), g.effects, g.note, r20Text(r.text)].filter(Boolean).join('\n') }; })),
+    magicitems: {}, gear: list('item', gear.map(g => { const r = recOf(g); return { _name: g.item, _quantity: '1', weight: { _value: S(gearWeight(g)) }, cost: { _value: S(+g.market || 0) }, description: ['Source: ' + gearSource(g), ...uses.items(S(g.item).trim()).map(u => (u.n === u.item ? '' : u.n + '. ') + usesLine(u)), g.effects, chargesSay(g), g.note, r20Text(r.text)].filter(Boolean).join('\n') }; })),
     attack: { _baseattack: its(R.bab), _meleeattack: its(R.bab + R.mod.Str + R.size[0]), _rangedattack: its(R.bab + R.mod.Dex + R.size[0]), special: [] },
     otherspecials: list('special', specials), movement: { speed: { _value: S(R.speed.total) }, special: (R.moves || []).map(x => ({ _name: `${x.mode} ${x.ft} ft.${x.man ? ' (' + x.man + ')' : ''}`, _shortname: `${x.mode} ${x.ft} ft.`, description: '' })) },
     defensive: {}, feats: list('feat', feats), traits: list('trait', traits), spelllike: {},

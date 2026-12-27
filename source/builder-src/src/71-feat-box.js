@@ -3,7 +3,8 @@
    Typing lists the feats whose name fits, best first; an empty box lists the best feats the slot can take. The feat
    marked in the list (arrow keys or mouse) shows in the panel too. Enter or a click takes it, Escape closes the list and
    puts the old name back, and leaving the box keeps what was typed (any other name is a custom feat, 71-feat-custom.js).
-   There is one list for all boxes (#featOpts); it moves into the slot in use. FO is page state, not part of the character. */
+   There is one list for all boxes (#featOpts); it moves into the slot in use
+   (on a touch screen it lies between the box and the keyboard, 71-suggest.js). FO is page state, not part of the character. */
 const FO = { box: null, rows: [], hi: 0, was: '', more: false };
 const FO_MAX = 40;
 // Up to 1100 px the rules panel lies over the page: up to 800 it would cover the boxes (only the "rule" link opens it there), above that only the open list
@@ -45,11 +46,12 @@ const foRow = ({ n, f, ck, taken, own }, i) => {
   const st = taken ? '<span class="mut">you have it</span>' : ck.bad.length ? `<span class="bad">✗ ${esc(ck.bad[0])}${ck.bad.length > 1 ? ' …' : ''}</span>` : ck.check.length ? `<span class="warn">? ${esc(ck.check[0])}</span>` : '<span class="ok">✓ qualify</span>';
   return `<div ${at}>${sq(rating('feat', n))}${fitTag('feat', n)} <b>${esc(n)}</b> <span class="small">${st}</span><div class="fotxt">${esc(foText(f))}</div></div>`;
 };
-function foDraw() {
+function foDraw(typing) {
   let el = document.getElementById('featOpts');
   if (!el) { el = document.createElement('div'); el.id = 'featOpts'; el.setAttribute('role', 'listbox'); el.setAttribute('aria-label', 'Feats'); }
-  if (el.parentNode !== FO.box.parentNode) FO.box.after(el);
+  if (!TOUCH.matches && el.parentNode !== FO.box.parentNode) FO.box.after(el);
   el.innerHTML = FO.rows.map(foRow).join('') + (FO.more ? '<div class="fotxt fomore">There are more: keep typing</div>' : '');
+  if (TOUCH.matches) dropUnder(FO.box, el, typing); // between the box and the keyboard (71-suggest.js)
   FO.box.setAttribute('aria-expanded', 'true'); FO.box.setAttribute('aria-controls', 'featOpts');
   foMark(FO.hi);
 }
@@ -60,16 +62,16 @@ function foMark(i) {
   if (r) { FO.box.setAttribute('aria-activedescendant', 'fo-' + FO.hi); if (FO_WIDE.matches) foShow(r.n); } else FO.box.removeAttribute('aria-activedescendant');
 }
 const foShow = n => { if (n && FO_BESIDE.matches) showRule(featRuleHtml(n)); };
-function foOpen(box, text) {
+function foOpen(box, text, typing) {
   const s = slotByKey(foKey(box)); if (!s) return;
   if (FO.box !== box) { foClose(); FO.box = box; FO.was = slotFeat(s) || s.fixed || ''; }
   const { q, param } = foQuery(text), { rows, more } = featOptions(s, q), typed = text.trim();
   for (const r of rows) if (param) r.n = `${r.f.n} ${param}`;
   if (typed && !rows.some(r => lc(r.f.n) === q)) rows.push({ n: typed, f: findFeat(typed), own: true }); // a custom feat, or one the lists leave out
-  Object.assign(FO, { rows, more, hi: 0 }); foDraw(); document.getElementById('featOpts').scrollTop = 0;
+  Object.assign(FO, { rows, more, hi: 0 }); foDraw(typing); document.getElementById('featOpts').scrollTop = 0;
 }
 function foClose() {
-  document.getElementById('featOpts')?.remove();
+  const el = document.getElementById('featOpts'); if (el) { if (DROP.el === el) dropEnd(); else el.remove(); }
   if (FO.box) { FO.box.setAttribute('aria-expanded', 'false'); FO.box.removeAttribute('aria-activedescendant'); }
   Object.assign(FO, { box: null, rows: [], hi: 0 });
 }
@@ -86,7 +88,7 @@ const isFeatBox = el => !!(el && el.dataset && 'foBox' in el.dataset);
 function foEnter(box) { if (FO.box === box) return; if (box.value.trim()) foShow(box.value.trim()); else foOpen(box, ''); }
 document.addEventListener('focusin', e => { if (isFeatBox(e.target)) foEnter(e.target); });
 document.addEventListener('focusout', e => { if (e.target === FO.box) foClose(); });
-document.addEventListener('input', e => { if (isFeatBox(e.target)) foOpen(e.target, e.target.value); });
+document.addEventListener('input', e => { if (isFeatBox(e.target)) foOpen(e.target, e.target.value, true); });
 document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('#featOpts')) e.preventDefault(); }); // the box keeps the focus
 document.addEventListener('click', e => {
   if (isFeatBox(e.target)) return foEnter(e.target); // clicked again after the list or the panel was closed

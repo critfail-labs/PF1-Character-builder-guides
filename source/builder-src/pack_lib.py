@@ -73,7 +73,8 @@ def unpack(type_, body):
 # ---------- the app code ----------
 # Large tables the app only needs now and then: each const in these files becomes a packed block, and the code gets a
 # stand-in that unpacks it on first use (packedConsts in 00-core.js). The files may hold plain data only.
-DATA_MODULES = ['52-play-style-data.js', '53-class-builds-data.js', '53-legacy-data.js', '53-workshop-data.js', '54-plan-picks-data.js']
+DATA_MODULES = ['52-play-style-data.js', '53-class-builds-data.js', '53-legacy-data.js', '53-workshop-data.js', '54-plan-picks-data.js',
+                '75-servants-data.js', '85-share-data.js']
 
 def _consts(path):
     """{ name: value } of a file of plain data constants, read with node."""
@@ -123,22 +124,29 @@ GUIDE_CHUNK = 512 * 1024  # raw bytes of build guides per block
 
 def build_guides(src_dir: str) -> str:
     """build-guides.json (made by build-guides/compile.py; may be missing) as blocks <script id="pack-bgN"> of about
-    GUIDE_CHUNK bytes, before them their index: { size: [bytes of each block], at: { key: [block, place] } }. The page
+    GUIDE_CHUNK bytes, before them their index: { size: [bytes of each block], at: { key: [block, place] }, comp: the companion guides of companion-guides.json,
+    each with what its card on the Companion tab needs, foe: the usual monster of every level }. The page
     unpacks a block when one of its guides is opened (53-build-guides.js)."""
     import unnamed
     path = os.path.join(src_dir, 'build-guides.json')
     if not os.path.exists(path): return ''
     raw = open(path, encoding='utf-8').read(); named = unnamed.left(raw)
     if named: raise SystemExit('Names of gods are left in build-guides.json: ' + ', '.join(named))
-    done, cur, size, at = [], [], 0, {}
-    for g in json.loads(raw):
+    done, cur, size, at, comp = [], [], 0, {}, {}
+    extra = os.path.join(src_dir, 'companion-guides.json')          # made by tools/companion_guides.py; may be missing
+    creatures = json.load(open(extra, encoding='utf-8')) if os.path.exists(extra) else {}; pets = creatures.get('guides', [])
+    named = unnamed.left(json.dumps(pets, ensure_ascii=False))
+    if named: raise SystemExit('Names of gods are left in companion-guides.json: ' + ', '.join(named))
+    for g in json.loads(raw) + pets:
         r = compact(g)
         if cur and size + len(r) > GUIDE_CHUNK: done.append(cur); cur, size = [], 0
-        if g['key'] in at: raise SystemExit('Two build guides for ' + g['key'])
-        at[g['key']] = [len(done), len(cur)]; cur.append(r); size += len(r)
+        if g['key'] in at or g['key'] in comp: raise SystemExit('Two build guides for ' + g['key'])
+        place = [len(done), len(cur)]; cur.append(r); size += len(r)
+        if 'builds' in g: comp[g['key']] = {'at': place, **{k: g[k] for k in ('kind', 'for', 'role', 'profile', 'builds', 'cast') if g.get(k)}, **({'foe': g['table']['foe']} if 'foe' in g['table'] else {})}
+        else: at[g['key']] = place
     if cur: done.append(cur)
     done = [b'[' + b','.join(b) + b']' for b in done]
-    index = compact({'size': [len(b) for b in done], 'at': at}).decode('utf-8').replace('</', '<\\/')
+    index = compact({'size': [len(b) for b in done], 'at': at, **({'comp': comp, 'foe': creatures['foe']} if comp else {})}).decode('utf-8').replace('</', '<\\/')
     return '\n'.join([script('buildguides', 'application/json', index)] + blocks([(f'bg{i}', b) for i, b in enumerate(done)]))
 
 def fill(template: str, values: dict) -> str:

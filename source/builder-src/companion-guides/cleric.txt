@@ -1,0 +1,76 @@
+= companion|The Temple Beast
+for: Cleric
+role: With a cleric
+cls: Animal companion of a Cleric (Animal domain)
+pitch: Few people know this one. Your best combat spells say "Target: you", and with an animal companion they may go on the animal instead. A tiger with Divine Power on it is a terrible thing.
+how: **[[Share Spells|https://www.aonprd.com/ClassDisplay.aspx?ItemName=Druid]] works with cleric spells.** The animal comes from your domain, so the spells of your class count: Divine Favor, Divine Power, Righteous Might. You touch the animal and it gets the spell.
+how: **It comes at 4th and three levels young.** The feat [[Boon Companion]] at 5th gives them back. All numbers here have it.
+how: **Five attacks with the same luck.** Divine Power gives a bonus to hit and damage on every attack, and one attack more. You have one or two attacks, the tiger has five.
+setup: How to get one | The **Animal domain**, or anything else that gives an animal companion at 4th cleric level. Inquisitors can do the same with the Animal domain. They get these spells some levels later: Divine Power at 10th, Righteous Might at 13th.
+setup: Which build? | **The Temple Lion** for the pounce. **The Messenger** for a priest who would like to fly: it carries you from 7th.
+setup: Ability raises | Strength at 4th, 9th, 14th and 20th level of the animal. The card fills them in.
+@1-3 | Not yet
+why: The animal comes at 4th. Until then you are a cleric like any other, and that is quite good.
+play: **Plan ahead:** Boon Companion as your feat at 5th.
+@4-6 | Small and holy
+take: 4 | It comes as if you were a 1st-level druid. Your spells: Divine Favor, Bull's Strength
+take: 5 | Your feat: Boon Companion
+why: At 5th [[Bull's Strength]] and [[Divine Favor]] take the lion from 36% to 72% of fights won alone. [[Magic Vestment|]] on its barding holds for hours.
+play: **At the door:** Bull's Strength, a minute a level. **Round 1:** Divine Favor by touch, then send it. It lasts only a minute, so not before.
+@7-8 | Divine Power on paws
+take: 7 | The lion pounces, the Roc carries you. Your 4th-level spell: Divine Power
+why: [[Divine Power]] is 70% more damage on the lion: 79 on the charge instead of 44. A druid at 7th needs two spells for that. It lasts a round a level, so cast it when the fight starts.
+play: **At the door:** Bull's Strength. **Round 1:** touch, Divine Power, and it pounces. **Round 2:** now you have your hands free for the rest of the party.
+@9-20 | Righteous
+take: 9 | Your 5th-level spell: Righteous Might
+take: 12 | Divine Power gives +4, at 15th +5, at 18th +6
+why: [[Righteous Might]] makes it a size bigger, +4 Strength and damage reduction. With Divine Power the lion does 116 on the charge at 9th and 137 at 16th, close to a druid's lion with three spells. **Divine Power is the better of the two** at every level: 114% against 32% at 13th.
+play: **Round 1:** Divine Power, and it goes. **If you had a warning:** Righteous Might one round before. Both last a round a level. **Don't** cast Divine Favor on top, both are luck bonuses.
+math: On you or on the lion? | 7th level, Divine Power. +2 to hit and damage, and one more attack. // **A cleric** with a mace, two attacks for 12: about 9 more a round. // **The lion:** from 23 to 47 a round, from 44 to 79 on the charge. // Three times as much for the same slot, and nobody hits you for it.
+math: Cleric or druid behind the same lion? | At 9th the druid's lion does 135 / 78 with three spells, yours 116 / 72 with two. // At 16th 130 / 72 against 137 / 84. // So you are behind by a little at 9th, and ahead at the end, because Divine Power keeps growing. // The druid's spells last minutes, yours rounds.
+items: Barding | a mithral chain shirt by 5th, and your own [[Magic Vestment|]] on it
+items: Belt of Giant Strength | +2 by 7th, +4 by 11th, +6 by 15th
+items: Pearl of Power (4th) | 16,000 gp, one more Divine Power a day
+items: Rod of Metamagic, Extend | Divine Power for twice as many rounds
+weak: **Rounds, not minutes.** You can't prepare three rooms at once.
+weak: **Touch.** You stand next to it when you cast, and it leaves you there.
+weak: **Magic that takes its mind.** Its Will save is low. Devotion gives +4 against enchantments from 6th, and Iron Will comes at 13th because damage comes first. If your table likes charm and hold spells, swap it to 5th.
+eitr: **What changes with The Elephant in the Room:** Power Attack and Weapon Finesse are free for everyone who meets the numbers, animals too. So the feat this build spends on them goes to something else, and "Use this build" puts that in by itself while the switch is on. All numbers in this guide are **without** the book. With it, expect the same damage and one more useful feat.
+house: The Gambit table plays with The Elephant in the Room, so leave that switch on there, and the card picks the feats for it. Hit points in the table here are averages. At that table the first die counts full and the others are rolled again until they are average or better, so a Gambit animal has some more.
+ask: **Does share spells work with cleric spells?** The rule says the spells must come from a class that grants an animal companion. Yours does, through the domain. Most GMs agree. Ask before you plan on it.
+ask: **Flyby Attack** for the Roc isn't on the list of feats for animals. If your GM allows it, take it at 8th.
+simNote: The animal of every class level with the feats of the build, the gear below and nothing else, against the published numbers of every monster of that level (one lower to one higher). **Charge / later** is the average damage of a charge and of every round after it, worked out from every attack roll, with Power Attack wherever it pays. **With your spells** means the spells on the card are already on it when the fight starts. **Holds it, trips it, stuns it** is the share of later rounds that end that way, with the spells. How often it wins a fight alone comes from 1,500 rolled fights. Gear: barding +4 from 5th, +5 at 10th, +7 at 14th, +9 at 18th; a Strength belt of +2 at 7th, +4 at 11th, +6 at 15th; an amulet of +1 at 11th up to +4 at 19th. Monsters only attack: no spells, no flying, no terrain. Real fights are messier.
+cast: 1-3 | Before a fight | nothing yet, your animal comes at 4th
+cast: 4-5 | Before a fight | Bull's Strength; Divine Favor
+cast: 6-6 | Before a fight | Bull's Strength; Divine Favor
+cast: 7-8 | Before a fight | Divine Power; Bull's Strength
+cast: 9-10 | Before a fight | Righteous Might; Divine Power; Bull's Strength
+cast: 11-20 | Before a fight | Righteous Might; Divine Power
+build: The Temple Lion | Cat, Big (Lion, Tiger) | Pounces with your own combat spells on it.
+feat: 1 | Toughness
+feat: 2 | Power Attack | Weapon Focus (claw)
+feat: 5 | Weapon Focus (claw) | Dodge
+feat: 8 | Dodge | Improved Initiative
+feat: 10 | Improved Initiative | Iron Will
+feat: 13 | Iron Will | Combat Reflexes
+feat: 16 | Combat Reflexes | Lightning Reflexes
+feat: 18 | Lightning Reflexes | Improved Natural Armor
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
+build: The Messenger | Roc | Flies, carries you from 7th, and hits like a bear.
+feat: 1 | Toughness
+feat: 2 | Weapon Focus (talon)
+feat: 5 | Power Attack | Dodge
+feat: 8 | Dodge | Spring Attack
+feat: 10 | Mobility | Improved Initiative
+feat: 13 | Spring Attack | Iron Will
+feat: 16 | Iron Will | Combat Reflexes
+feat: 18 | Improved Initiative | Lightning Reflexes
+raise: 4 | Str
+raise: 9 | Str
+raise: 14 | Str
+raise: 20 | Str
+tricks: attack (2), come, defend, down, guard, heel
