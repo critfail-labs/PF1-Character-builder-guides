@@ -51,14 +51,19 @@ function slotFill() {
   }
   return { cells, loose };
 }
-const slotOver = c => !c.many && c.has.length > 1;
+/** Of the things in a slot: the sigils on it (56-sigils.js), and the items themselves. One of each fits. */
+const sigilsIn = c => c.has.filter(x => x.g && isSigil(x.g)), itemsIn = c => c.has.filter(x => !(x.g && isSigil(x.g)));
+const slotOver = c => !c.many && Math.max(sigilsIn(c).length, itemsIn(c).length) > 1;
+/** What can still go into a slot: 'any', 'sigil' (an item is there), 'item' (a sigil is there), or '' when it is full. */
+const slotTakes = c => c.many || !c.has.length ? 'any' : C.gambit && SIGIL_ITEMS[c.k] ? (!sigilsIn(c).length ? 'sigil' : !itemsIn(c).length ? 'item' : '') : '';
+const slotLets = (takes, item) => takes === 'any' || !!takes && isSigil({ item }) === (takes === 'sigil');
 
 /* ---- the figure ---- */
 const SLOT_ROW = 48; // px per slot, the same in the picture and in template.html (.slotcol)
 /** A name short enough for its button, which already says the slot: "Cloak of Resistance +2" is "Resistance +2" under Shoulders. */
 const slotShort = n => n.replace(/^(\w+) of (?:the )?(?=\S)/, (all, w) => SLOT_NAMES.some(([, re]) => re.test(lc(w))) ? '' : all).replace(/^./, x => x.toUpperCase());
 function slotCell(c) {
-  const what = c.has.map(x => c.tool ? x.n : slotShort(x.n)).join(', '), all = c.has.map(x => x.n).join(', ');
+  const items = itemsIn(c), what = items.length && sigilsIn(c).length ? items.map(x => slotShort(x.n)).join(', ') + ' + sigil' : c.has.map(x => c.tool ? x.n : slotShort(x.n)).join(', '), all = c.has.map(x => x.n).join(', ');
   return `<button class="slotcell${c.has.length ? ' full' : ''}${slotOver(c) ? ' over' : ''}" data-slot="${c.k}" aria-pressed="${SLV.pin === c.k}" aria-label="${esc(c.n)}: ${esc(all || 'empty')}"><span class="slotn">${esc(c.n)}</span><span class="slotw">${what ? esc(what) : 'empty'}</span></button>`;
 }
 function slotPicture(F) {
@@ -71,28 +76,28 @@ function slotPicture(F) {
 
 /* ---- the box beside it ---- */
 /** What the list of an empty slot offers: everything the files have for it that fits the technology level. */
-function slotOffers(k) {
+function slotOffers(k, takes) {
   const ways = x => k === 'weapon' ? /^weapons-/.test(x.g || '') : k === 'armor' ? /^armor-(light|medium|heavy|and)/.test(x.g || '') && !/shield|buckler/i.test(x.n) : k === 'shield' ? /^armor-shield|^shield/.test(x.g || '') || /^armor-and/.test(x.g || '') && /shield|buckler/i.test(x.n) : placesOf(x.slot).some(way => way.includes(k));
-  return [...D.items, ...D.equipment].filter(x => !/quality/.test(x.slot || '') && ways(x) && techFits(x)).map(x => `<option value="${esc(x.n)}">${x.gp != null ? priceOf(x) + ' gp' : ''}</option>`).join('');
+  return [...D.items, ...D.equipment].filter(x => !/quality/.test(x.slot || '') && ways(x) && slotLets(takes, x.n) && techFits(x)).map(x => `<option value="${esc(x.n)}">${x.gp != null ? priceOf(x) + ' gp' : ''}</option>`).join('');
 }
 function slotThing(x, c) {
   const it = x.g && gearRec(x.g), e = x.g ? fxSummary(x.fx) : '';
   const text = e ? `Gives ${e}` : it && it.sum ? esc(it.sum) : x.hb ? 'Homebrew: its powers are on the sheet.' : 'It changes no number by itself.';
-  return `<div class="slotthing"><b>${esc(x.n)}</b>${x.g && x.g.forComp ? ' <span class="small mut">worn by your companion, which shares your slots</span>' : ''}<div class="small">${text}</div>
+  return `<div class="slotthing"><b>${esc(x.n)}</b>${x.g && x.g.forComp ? ' <span class="small mut">worn by your companion, which shares your slots</span>' : ''}<div class="small">${text}${x.g && isSigil(x.g) ? ` <span class="mut">A sigil on ${esc(sigilHost(x.g) || 'a plain item')}.</span>` : ''}</div>
     ${x.g ? `<div class="row"><button class="btn small" data-slotdo="show" data-i="${x.i}">Open</button><button class="btn small" data-slotdo="off" data-i="${x.i}">${c.k === 'weapon' ? 'Put away' : 'Take off'}</button> <a class="rl small" data-item="${esc(x.g.item)}">What it does</a></div>` : ''}</div>`;
 }
 function slotBox(F, k) {
   const c = F.cells.find(x => x.k === k);
   if (!c) {
     const own = F.cells.filter(x => !x.tool), over = own.filter(slotOver), empty = own.filter(x => !x.has.length);
-    return `<p><b>${own.length - empty.length} of ${own.length} slots filled.</b> ${TOUCH.matches ? 'Tap' : 'Point at'} a slot to see what is in it${TOUCH.matches ? '' : ', or click it to change it'}.</p>${over.map(x => `<p class="small bad">${esc(x.n)}: ${esc(x.has.map(y => y.n).join(' and '))}. Only one fits.</p>`).join('')}${empty.length ? `<p class="small mut">Empty: ${esc(empty.map(x => x.n).join(', '))}.</p>` : ''}${F.loose.length ? `<p class="small mut">Worn without a slot: ${esc(F.loose.map(x => x.n).join(', '))}.</p>` : ''}`;
+    return `<p><b>${own.length - empty.length} of ${own.length} slots filled.</b> ${TOUCH.matches ? 'Tap' : 'Point at'} a slot to see what is in it${TOUCH.matches ? '' : ', or click it to change it'}.</p>${over.map(x => `<p class="small bad">${esc(x.n)}: ${esc(x.has.map(y => y.n).join(' and '))}. ${sigilsIn(x).length > 1 ? 'Only one sigil fits.' : 'Only one fits.'}</p>`).join('')}${empty.length ? `<p class="small mut">Empty: ${esc(empty.map(x => x.n).join(', '))}.</p>` : ''}${F.loose.length ? `<p class="small mut">Worn without a slot: ${esc(F.loose.map(x => x.n).join(', '))}.</p>` : ''}`;
   }
   const kind = c.of || c.k, head = `<h4>${esc(c.n)}${c.has.length ? '' : ' <span class="mut">empty</span>'}</h4>`;
   if (c.tool) return head + toolSlotControls();
-  const ready = c.has.length && !c.many ? [] : C.gear.map((g, i) => ({ g, i })).filter(({ g }) => g.off && !g.forComp && S(g.item).trim() && gearPlaces(g).some(way => way.includes(kind)));
+  const takes = slotTakes(c), ready = !takes ? [] : C.gear.map((g, i) => ({ g, i })).filter(({ g }) => g.off && !g.forComp && S(g.item).trim() && slotLets(takes, g.item) && gearPlaces(g).some(way => way.includes(kind)));
   return `${head}${c.has.map(x => slotThing(x, c)).join('')}${slotOver(c) ? `<p class="small bad">Only one of these fits here. The builder still counts both: take one off.</p>` : ''}
     ${ready.length ? `<div class="row">${ready.map(({ g, i }) => `<button class="btn small" data-slotdo="on" data-i="${i}">${c.k === 'weapon' ? 'Take in hand' : 'Put on'}: ${esc(gearName(g))}</button>`).join('')}</div>` : ''}
-    ${c.has.length && !c.many ? '' : `${datalist('slotList', kind + '|' + techKey() + '|' + HBP.vis, () => slotOffers(kind))}<input list="slotList" data-slotadd="${c.k}" placeholder="${c.many ? 'Add another' : 'Add an item for this slot'}" aria-label="Add an item: ${esc(c.n)}" autocomplete="off">`}`;
+    ${!takes ? '' : `${datalist('slotList', kind + '|' + takes + '|' + C.gambit + '|' + techKey() + '|' + HBP.vis, () => slotOffers(kind, takes))}<input list="slotList" data-slotadd="${c.k}" placeholder="${c.many ? 'Add another' : takes === 'sigil' ? 'Add a sigil on top' : takes === 'item' ? 'Add an item under the sigil' : 'Add an item for this slot'}" aria-label="Add an item: ${esc(c.n)}" autocomplete="off">`}`;
 }
 /** The whole part, with the list of worn things (70-gear-list.js) beside the figure. */
 function slotsHtml(rows) {

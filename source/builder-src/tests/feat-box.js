@@ -9,7 +9,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
     await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button'));
     await page.evaluate(() => { hideStartBar(); C = blankFor('Fighter'); C.level = 7; ensureLevels(); C.feats = { c1: 'Toughness', c3: 'Iron Will' }; tab = 'feats'; render(); }); return page; };
   const page = await open({ viewport: { width: 1500, height: 1000 } });
-  const box = k => `tr[data-fbox="${k}"] [data-fo-box]`, card = () => page.evaluate(() => document.querySelector('#rule.on h3')?.textContent.trim() || ''), feat = k => page.evaluate(k => C.feats[k] || '', k);
+  const box = k => `[data-fbox="${k}"] [data-fo-box]`, card = () => page.evaluate(() => document.querySelector('#rule.on h3')?.textContent.trim() || ''), feat = k => page.evaluate(k => C.feats[k] || '', k);
   const rows = () => page.evaluate(() => [...document.querySelectorAll('#featOpts .fo b:not(.fit)')].map(x => x.textContent)), listed = () => page.locator('#featOpts').count();
 
   await page.click(box('c1')); is('click shows the feat', (await card()).startsWith('Toughness'), true); is('and no list over the slots below', await listed(), 0);
@@ -33,12 +33,12 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   await page.fill(box(lim), 'greater weapon'); is('not yet possible is marked', await page.evaluate(() => /✗/.test(document.getElementById('featOpts').textContent)), true); await page.keyboard.press('Escape');
   await page.click('[data-act="addBonusFeat"]'); await page.fill(box('b0'), 'alertn'); await page.keyboard.press('Enter'); is('bonus slot', await page.evaluate(() => C.bonusFeats[0].n), 'Alertness');
   await page.evaluate(() => { C.eitr = true; render(); }); await page.fill(box('c7'), 'power attack'); is('Elephant in the Room', errors, []); await page.keyboard.press('Escape'); await page.evaluate(() => { C.eitr = false; render(); });
-  const ms = await page.evaluate(() => { const b = document.querySelector('tr[data-fbox="c7"] [data-fo-box]'); let most = 0; for (const t of ['', 'i', 'im', 'imp', 'a', 'e']) { const t0 = performance.now(); foOpen(b, t); most = Math.max(most, performance.now() - t0); } foClose(); return most; }); console.log('slowest list', Math.round(ms), 'ms'); is('list is quick', ms < 150, true);
+  const ms = await page.evaluate(() => { const b = document.querySelector('[data-fbox="c7"] [data-fo-box]'); let most = 0; for (const t of ['', 'i', 'im', 'imp', 'a', 'e']) { const t0 = performance.now(); foOpen(b, t); most = Math.max(most, performance.now() - t0); } foClose(); return most; }); console.log('slowest list', Math.round(ms), 'ms'); is('list is quick', ms < 150, true);
 
   is('every feat has its text and a line for the list', await page.evaluate(() => D.feats.filter(f => !f.text || !foText(f)).map(f => f.n)), []);
 
   const phone = await open({ viewport: { width: 400, height: 860 }, isMobile: true, hasTouch: true });
-  await phone.tap(box('c1')); is('phone: the panel does not cover the box', await phone.locator('#rule.on').count(), 0);
+  await phone.tap('[data-fbox="c1"] .invname'); is('phone: the panel does not cover the feat', await phone.locator('#rule.on').count(), 0);
   await phone.tap(box('c5')); await phone.keyboard.type('dodge'); const b = await phone.locator('#featOpts').boundingBox(); is('phone: list on the screen', b.x >= 0 && b.x + b.width <= 400, true);
   await phone.tap('#featOpts [data-fo="0"]'); is('phone: tap takes it', await phone.evaluate(() => C.feats.c5), 'Dodge');
   is('page errors', errors, []); console.log(`feat-box: ${n} checks; ${bad} failures`); await browser.close(); process.exit(bad ? 1 : 0);

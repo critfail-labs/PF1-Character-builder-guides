@@ -134,10 +134,10 @@ function quickFeatPicks() {
   const count = {}; for (const l of [C.spells, C.prepared]) for (const n of Object.values(l || {}).flat()) { const x = spellNamed(n); if (x && x.sch) { const k = SCHOOLS.find(q => lc(x.sch).startsWith(lc(q))); if (k) count[k] = (count[k] || 0) + (/none|harmless/i.test(x.saves || 'none') ? 0.1 : 1); } }
   const bpPlan = followedPath() || {}, bpText = lc([...(bpPlan.levels || []), ...(bpPlan.build || [])].map(x => x.text).concat(plannedFeats()).join('; ')); // "Spell Focus (enchantment)" in the feats entry, "Spell Focus" at its level
   const bySpells = l => l.slice().sort((a, b) => (count[b] || 0) - (count[a] || 0));
-  for (const s of featSlots()) { if (s.fixed) continue; const path = s.bonus != null ? `bonusFeats.${s.bonus}.n` : `feats.${s.key}`, n = s.bonus != null ? C.bonusFeats[s.bonus].n : C.feats[s.key]; const sp = featPickSpec(n), usual = QUICK_OPTIONS[n];
+  for (const s of featSlots()) { if (s.fixed) continue; const path = s.bonus != null ? `bonusFeats.${s.bonus}.n` : `feats.${s.key}`, n = s.bonus != null ? C.bonusFeats[s.bonus].n : C.feats[s.key]; const sp = FEAT_PICKS[featBase(n)], usual = QUICK_OPTIONS[n];
     if (usual) { const o = usual().find(x => x && !hasFeat(`${n} (${x})`)); if (o) { if (s.bonus != null) C.bonusFeats[s.bonus].n = `${n} (${o})`; else C.feats[s.key] = `${n} (${o})`; } continue; }
     if (!sp || sp.n !== 1 || featPicked(n).length) continue;
-    const opts = sp.of(), taken = new Set(chosenFeats().filter(f => featPickSpec(f.n) === sp).flatMap(f => featPicked(f.n)).map(lc)); const w = mainWeapon(), mine = w && opts.find(o => lc(o) === lc(w)); if (mine && !taken.has(lc(mine))) { setFeatPick(path, 0, mine); continue; } // Slashing Grace
+    const opts = sp.of(), taken = new Set(chosenFeats().filter(f => FEAT_PICKS[featBase(f.n)] === sp).flatMap(f => featPicked(f.n)).map(lc)); const w = mainWeapon(), mine = w && opts.find(o => lc(o) === lc(w)); if (mine && !taken.has(lc(mine))) { setFeatPick(path, 0, mine); continue; } // Slashing Grace
     if (opts.length && SCHOOLS.includes(opts[0])) { const said = opts.filter(x => bpText.includes(`${lc(n)} (${lc(x)}`)), o = [...said, ...bySpells(opts)].find(x => !taken.has(lc(x))); if (o) setFeatPick(path, 0, o); }
     if (/^Skill Focus/.test(n)) { const o = quickSkillFocus(opts.filter(x => !taken.has(lc(x)))); if (o) setFeatPick(path, 0, o); } }
   // Weapon Focus and its kin without a weapon: the one carried (before it is bought: the one another feat or the plan names), unless the same feat has it already
@@ -183,7 +183,7 @@ function listStars(list) {
 }
 /** The spells of one level for the caster being shown (withCaster), best first. */
 function spellOrder(s, K) {
-  const barredSchools = heldClasses().some(([c]) => c === 'Wizard') && K.ci.cls === 'Wizard' ? (C.opp || []).map(o => lc(String(o).replace(/ School$/, ''))) : [];
+  const barredSchools = heldClasses().some(([c]) => c === 'Wizard') && K.ci.cls === 'Wizard' ? oppSchools().map(o => lc(String(o).replace(/ School$/, ''))) : [];
   const given = new Set([(K.bonusKnown || {})[s], ...[].concat((K.archKnown || {})[s] || [])].flat().filter(Boolean).map(n => lc(normSpellName(n))));
   const pool = listSpells(s).filter(x => !spellBarred(x, K.ci.cls) && !barredSchools.includes(lc(x.sch)) && !given.has(lc(x.n)));
   const other = listStars(SB.list), sc = new Map(pool.map(x => { const i = rankInfo('spell', x.n), v = i.r ? rnum(i.r) : 0; return [x, v || i.named ? i.score : 20000 - (other.get(lc(x.n)) || 0) * 100]; }));
@@ -198,6 +198,9 @@ function quickSpells() {
       const of = SB.spont ? (K.known[s] ? K.known[s].base + K.known[s].extra : 0) : typeof K.spd[s].total === 'number' ? K.spd[s].total - (K.slotLabel === 'school' ? 0 : K.spd[s].dom || 0) : 0;
       const list = book[s] = book[s] || []; if (list.length >= of) continue; const may = schoolRoom(K, list);
       const order = spellOrder(s, K), told = plannedSpells(K.ci.cls, s), was = list.length;
+      if (s && K.ci.cls === 'Wizard' && sinMagic() && of - list.length >= 2) { // the two slots of a Hidden Sin Empire specialist: one spell of the school, twice
+        const own = x => lc(x.sch) === lc(sinMagic().school), x = order.find(o => told.some(n => lc(n) === lc(o.n)) && own(spellNamed(o.n))) || order.find(o => own(spellNamed(o.n)));
+        if (x) { while (list.filter(m => lc(spellParts(m).base) === lc(x.n)).length < 2) list.push(x.n); } }
       for (const n of told) { const x = order.find(o => lc(o.n) === lc(n)), times = l => l.filter(m => lc(spellParts(m).base) === lc(n)).length; if (x && list.length < of && times(list) < (SB.spont ? 1 : times(told)) && may(x.n)) list.push(x.n); }
       const have = new Set(list.map(n => lc(spellParts(n).base))), fresh = order.filter(x => !have.has(lc(x.n))), good = fresh.filter(x => x.rated);
       const take = []; for (const x of good.length ? good : fresh) if (take.length < of - list.length && may(x.n)) take.push(x.n);
@@ -231,8 +234,8 @@ function nextUpgrade(g) {
   const it = findItem(g.item); if (!it || !it.grade || !UPGRADES.test(it.grade)) return null;
   const l = gradesOf(it.grade).filter(x => /\+\d+$/.test(x.n)), up = l[l.findIndex(x => x.n === it.n) + 1]; return up && up.gp != null ? { item: up.n, market: priceOf(up), effects: gearEffectGuess(up.n, '') } : null;
 }
-/** The body slot a gear row takes ("neck"), or '', as one word however the files spell it (placesOf, 70-gear-slots.js). A character has one of each and two rings. */
-const wornSlot = g => { const s = lc((findItem(g.item) || {}).slot || '').trim(); if (!s || /^(none|—|-|varies)/.test(s)) return ''; if (BELT_SLOT.test(s)) return s; const k = (placesOf(s)[0] || [s])[0]; return /^(armor|shield|weapon)/.test(k) ? '' : k; };
+/** The body slot a gear row takes ("neck"), or '', as one word however the files spell it (placesOf, 70-gear-slots.js). A character has one of each and two rings. A sigil of the Gambit has a place of its own on its slot, "sigil belt" (56-sigils.js). */
+const wornSlot = g => { const on = sigilSlot(g); if (on) return 'sigil ' + on; const s = lc((findItem(g.item) || {}).slot || '').trim(); if (!s || /^(none|—|-|varies)/.test(s)) return ''; if (BELT_SLOT.test(s)) return s; const k = (placesOf(s)[0] || [s])[0]; return /^(armor|shield|weapon)/.test(k) ? '' : k; };
 /** Gear rows by the slot they take. An eidolon or a phantom uses its master's slots, other companions have their own. */
 function slotsWorn() {
   const shared = slotsShared(), out = new Map();
@@ -246,11 +249,12 @@ const withFreeSlot = recs => { const worn = slotsWorn(); return recs.filter(x =>
 /** Items nearly everybody wears that the kit left out, at their lowest grade: a slot already in use is skipped. */
 function missingBasics() {
   const has = re => C.gear.some(g => !g.forComp && re.test(g.item || '')), a = kitAbility(), cast = ((R.casterCalc || [])[0] || {}).ca, body = KIT_BELT[a] ? a : +C.pointBuy.Dex > +C.pointBuy.Str ? 'Dex' : 'Con', out = [];
-  if (!has(/^(cloak|cape|wings) |\bcloak\b/i)) out.push('Cloak of Resistance +1');
+  const free = (slot, re) => C.gambit ? !C.gear.some(g => !g.forComp && sigilSlot(g) === slot) : !has(re); // a sigil goes on top of what is worn
+  if (free('shoulders', /^(cloak|cape|wings) |\bcloak\b/i)) out.push('Cloak of Resistance +1');
   if (!has(/^ring of protection/i)) out.push('Ring of Protection +1');
   if (!has(/amulet|necklace|periapt|medallion|scarab|brooch/i)) out.push('Amulet of Natural Armor +1');
-  if (!has(/^belt|\bbelt\b|girdle/i)) out.push(`${KIT_BELT[body]} +2`);
-  if (cast && KIT_HEAD[cast] && !has(/^headband|circlet|diadem|\bhat\b|helm|crown/i)) out.push(`${KIT_HEAD[cast]} +2`);
+  if (free('belt', /^belt|\bbelt\b|girdle/i)) out.push(`${KIT_BELT[body]} +2`);
+  if (cast && KIT_HEAD[cast] && free('headband', /^headband|circlet|diadem|\bhat\b|helm|crown/i)) out.push(`${KIT_HEAD[cast]} +2`);
   return withFreeSlot(out.map(n => findItem(n)).filter(x => x && x.gp != null && techFits(x)));
 }
 /** A tome or manual one better than the one read so far, for the scores the character lives on. It works for good once

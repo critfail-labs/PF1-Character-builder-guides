@@ -104,7 +104,7 @@ function armsQuote(x) {
   if (x.mat === 'Alchemical silver' && m !== 'weapon') P.push('Alchemical silver is for weapons.');
   const total = rows.reduce((s, r) => s + r[1], 0);
   const mundane = rows.filter(r => !/^Enhancement/.test(r[0]) && !q.some(it => it.n === r[0])).reduce((s, r) => s + r[1], 0);
-  const words = [enh ? '+' + enh : needMw && !x.mat ? 'masterwork' : '', ...q.map(abilityWord), x.mat && !other ? lc(x.mat) : other && x.matName ? lc(x.matName) : '', lc(e.n) + (m === 'shield' && !/shield|buckler|klar|madu/i.test(e.n) ? ' shield' : '')].filter(Boolean);
+  const words = [enh ? '+' + enh : needMw && !(mat && mat.mw) ? 'masterwork' : '', ...q.map(abilityWord), x.mat && !other ? lc(x.mat) : other && x.matName ? lc(x.matName) : '', lc(e.n) + (m === 'shield' && !/shield|buckler|klar|madu/i.test(e.n) ? ' shield' : '')].filter(Boolean);
   const name = words.join(' ');
   return { name, total, rows, bonus, problems: P, mundane, base: e, quals: q, effects: m === 'weapon' ? '' : gearEffectGuess(name, '') };
 }
@@ -157,12 +157,13 @@ function makerCard() {
     h += `<div class="mkgrid"><label>1. Base ${m}<br><input data-mk="base" list="${list}" value="${esc(MK.base)}" placeholder="e.g. ${m === 'weapon' ? 'Greatsword' : m === 'shield' ? 'Heavy steel shield' : 'Full plate'}" style="width:220px" autocomplete="off"></label>
       ${datalist(list, techKey(), () => D.equipment.filter(e => mkGroupOk(m, e.g) && techFits(e)).map(e => `<option value="${esc(e.n)}">${e.gp != null ? priceOf(e) + ' gp' : ''}</option>`).join(''))}
       <label>2. Masterwork<br><input type="checkbox" data-mk="mw" ${MK.mw || MK.enh > 0 || MK.abil.length ? 'checked' : ''} ${MK.enh > 0 || MK.abil.length ? 'disabled title="Magic items are always masterwork"' : ''}> ${m === 'weapon' ? '+1 attack, 300 gp' : 'check penalty 1 less, 150 gp'}</label>
-      <label>3. Enhancement<br><select data-mk="enh">${[0, 1, 2, 3, 4, 5].map(n => `<option value="${n}" ${+MK.enh === n ? 'selected' : ''}>${n ? '+' + n : 'none'}</option>`).join('')}</select></label>
+      <label>3. ${C.gambit ? 'Sigil: enhancement' : 'Enhancement'}<br><select data-mk="enh">${[0, 1, 2, 3, 4, 5].map(n => `<option value="${n}" ${+MK.enh === n ? 'selected' : ''}>${n ? '+' + n : 'none'}</option>`).join('')}</select></label>
       <label>5. Special material<br><select data-mk="mat"><option value="">none</option>${Object.keys(MATERIALS).map(k => `<option ${MK.mat === k ? 'selected' : ''}>${k}</option>`).join('')}<option value="other" ${MK.mat === 'other' ? 'selected' : ''}>Other (type it)</option></select>
       ${MK.mat === 'other' ? `<input data-mk="matName" value="${esc(MK.matName || '')}" placeholder="material" style="width:110px"> <input type="number" data-mk="matGp" value="${esc(MK.matGp || '')}" placeholder="extra gp" style="width:80px">` : ''}</label></div>
       ${MATERIALS[MK.mat] ? `<p class="small mut">${esc(MATERIALS[MK.mat].note)} (CRB p.154)</p>` : ''}`;
+    if (C.gambit) h += `<p class="small mut">${SIGIL_PILL} In the Gambit all magic on weapons and armor comes from sigils on a masterwork item. They cost the same and can be moved later: click the item in the inventory.</p>`;
     const shown = mkShownQualities();
-    h += `<div><b>4. Special abilities</b> ${MK.abil.map((n, i) => `<span class="chip">${abilityLink(n, m)} <span class="mut">${priceLabel(qItem(n, m))}</span> <button class="btn x" data-act="mkDelAbil" data-i="${i}" aria-label="Remove">×</button></span>`).join(' ') || '<span class="small mut">none</span>'}
+    h += `<div><b>4. Special abilities${C.gambit ? ', as sigils' : ''}</b> ${MK.abil.map((n, i) => `<span class="chip">${abilityLink(n, m)} <span class="mut">${priceLabel(qItem(n, m))}</span> <button class="btn x" data-act="mkDelAbil" data-i="${i}" aria-label="Remove">×</button></span>`).join(' ') || '<span class="small mut">none</span>'}
       <div class="row" style="margin-top:4px"><input id="mkAq" data-mk-q="aq" value="${esc(MK.aq)}" placeholder="Search ${mkShownQualities(true).length} ${m} abilities (holy, flaming, fortification…)" style="width:320px" autocomplete="off"></div>
       <div class="row small" style="margin-top:4px" role="group" aria-label="Price">${mkBandButtons()}</div>
       <div class="mkq" id="mkQList">${mkQualityRows(shown)}</div></div>`;

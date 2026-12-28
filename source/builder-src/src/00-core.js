@@ -1,5 +1,5 @@
 /* The builder's version: shown in saves, frustration notes and the header (template.html says it too). */
-const BUILDER_VERSION = 'v0.55';
+const BUILDER_VERSION = 'v0.56.1';
 const LIGHT = document.querySelector('meta[name="pf1-edition"]')?.content === 'light'; // the edition for slow computers (pack_lib.py)
 const D = window.__DATA || JSON.parse(document.getElementById('data').textContent); delete window.__DATA;
 fromColumns(D); let STARTING = true; // until the first character is drawn (zz-boot.js)
@@ -136,7 +136,7 @@ for (const e of D.equipment) { const m = /^(.+) \(\d+\)$/.exec(e.n); if (m && e.
 const WEAPON_NAMES = () => D.equipment.filter(e => /^weapons/.test(e.g || '')).map(e => e.n);
 // FEAT_E: The Elephant in the Room's own feat versions, used while it is on (71-feat-eitr.js)
 const FEAT_E = byName((D.eitr && D.eitr.feats) || []);
-function findFeat(n) { if (!n) return null; if (C && C.eitr) { const e = FEAT_E.get(lc(n)) || FEAT_E.get(lc(n.replace(/\s*\(.*\)\s*$/, ''))); if (e) return e; } let f = FEAT.get(lc(n)); if (f) return f; const b = n.replace(/\s*\(.*\)\s*$/, ''); return FEAT.get(lc(b)) || null; }
+function findFeat(n) { if (!n) return null; if (C && C.eitr) { const e = FEAT_E.get(lc(n)) || FEAT_E.get(lc(n.replace(/\s*\(.*\)\s*$/, ''))); if (e) return e; } let f = FEAT.get(lc(n)); if (f) return f; const b = n.replace(/\s*\(.*\)\s*$/, ''); return FEAT.get(lc(b)) || FEAT.get(lc(D.renamed[godKey(b.replace(/’/g, "'"))] || '')) || null; } // the last: a name as the book has it (19-renamed.js)
 /** The choice in a feat's name, brackets inside it included: "Skill Focus (Perform (sing))" -> "Perform (sing)". */
 function featParam(n) { const m = /\(((?:[^()]|\([^()]*\))*)\)\s*$/.exec(n || ''); return m ? m[1] : ''; }
 function findItem(n) {

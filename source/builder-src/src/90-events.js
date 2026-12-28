@@ -2,7 +2,7 @@
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-rtrait],[data-cfeat],[data-item],[data-copt],[data-focus],[data-tab],[data-act],[data-del],[data-feat],[data-spell],[data-trait],[data-arch],[data-rule],[data-rb],[data-rbt],[data-bd],[data-close-rule],[data-box],[data-rl-save]');
   if (!t) return;
-  if (t.dataset.focus) { e.preventDefault(); const el = document.querySelector(t.dataset.focus) || gearReveal(t.dataset.focus); if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); } return; }
+  if (t.dataset.focus) { e.preventDefault(); const el = document.querySelector(t.dataset.focus) || gearReveal(t.dataset.focus) || featReveal(t.dataset.focus); if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); } return; }
   if (t.dataset.tab) { e.preventDefault(); if (PREFS.mode === 'play') setMode('build'); uncoverTabs(); tab = t.dataset.tab; location.hash = tab; render(); window.scrollTo(0, 0); return; }
   if (t.hasAttribute('data-close-rule')) { document.getElementById('rule').classList.remove('on'); return; }
   if (t.dataset.rtrait) { const [race, n] = t.dataset.rtrait.split('|'); const r = raceTraitsOf(race).find(x => x.n === n); return showRule(r ? `<h3>${esc(r.n)} <span class="small mut">${esc(race)} ${r.kind} racial trait</span></h3>${r.repl ? `<p class="small"><b>Replaces:</b> ${esc(r.repl.join(', '))}</p>` : ''}<pre>${esc(r.text)}</pre>` : 'Not in reference files.'); }
@@ -50,7 +50,10 @@ document.addEventListener('click', e => {
   else if (a === 'clearTab') { const k = t.dataset.t; if (!clearTab(k)) return; render(); showRule(`<h3>Cleared the ${esc(tabName(k))} tab</h3><p>Removed: ${esc(TAB_CLEAR[k].what)}. Everything on the other tabs is unchanged.</p><p class="small">Changed your mind? Press <b>Undo replace</b> in the top bar.</p>`); return; }
   else if (a === 'clrFeat') { if (!clearFeatSlot(t.dataset.k)) return; } // stays put, so several slots can be cleared in a row
   else if (a === 'printSheet') { printSheet(); return; }
+  else if (a === 'sheetBar') { toggleSheetBar(); return; }
   else if (a === 'featWeapon') setFeatWeapon(t.dataset.p, t.dataset.w);
+  else if (a === 'flOpen') FL.open = FL.open === t.dataset.k ? null : t.dataset.k; // 71-feat-list.js
+  else if (a === 'eitrFree') { PREFS.eitrFree = !PREFS.eitrFree; savePrefs(); }
   else if (a === 'fbSlot') { FB.slot = t.dataset.k; FB.refocus = true; }
   else if (a === 'fbMode') { FB.mode = t.dataset.m; FB.shown = 30; FB.hi = 0; FB.refocus = true; }
   else if (a === 'fbMore') { FB.shown += 30; const el = document.getElementById('fbList'); if (el) el.innerHTML = fbRows(); return; }

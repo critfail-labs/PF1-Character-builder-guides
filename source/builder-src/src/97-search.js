@@ -40,7 +40,7 @@ function srMine() {
 // gear kits (67-kits.js) depend on the class and on Plain mode, so they are not in the kept index
 const srKits = () => kitIndex().map(k => ({ kind: 'Gear kit', n: k.n, l: lc(k.n), tab: 'gear', show: () => kitOpen(k) }));
 function srSearch(q) {
-  const l = lc(q.trim()); if (!l) return [];
+  const l = lc(rulesName(q).trim()); if (!l) return [];
   const score = r => r.l === l ? 0 : r.l.startsWith(l) ? 1 : new RegExp('\\b' + l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(r.l) ? 2 : r.l.includes(l) ? 3 : 9;
   const tabs = TABS_NOW().map(([k, n]) => ({ kind: 'Go to tab', n, l: lc(n), tab: k, go: true }));
   const acts = SR_ACTIONS().map(([n, f]) => ({ kind: 'Action', n, l: lc(n), act: f }));

@@ -2,6 +2,55 @@
 
 Newest first. Developer notes written when each version was made: file names, data fields and save-format changes. For how to build, test and release the current version, see README.md and RELEASE.md.
 
+## v0.56.1 (sin magic, campaign traits, names as printed)
+REV 57, no migration step; same rules data as v0.55. Two versions were made from v0.55 under the number v0.56; this one joins them. The part below was made for a Rise of the Hidden Sin-Wizards campaign.
+
+### Sin magic
+- **Hidden Sin Empire Specialist works now** (new 62-sin-magic.js; it was text only): two extra spell slots of the sin's school per spell level instead of one, both for the same spell, and the two opposition schools come with the sin. Their spells can't be prepared, and the spell list says why. With the feat New Hidden Sin Empire Magic one of the two can be chosen.
+- `oppSchools()` answers which schools are opposed; nothing reads `C.opp` for it any more. A character saved with other opposition schools keeps them in the save and gets a line on the Rulings tab.
+- Quick fill prepares the pair of school spells. "Hidden Sin Empire specialization" is understood as a prerequisite.
+
+### Traits
+- **Student of Faith, Sacred Conduit, Eager Performer and Outlander (Lore Seeker, Missionary)** count (new 73-trait-spells.js): channel DC, and caster level or DC of the three spells chosen on the Traits tab. Also in Roll20 and Foundry exports. The picks are `C.traits[i].spell`, `spell2`, `spell3`; all optional.
+- **Improved Channel** raised no DC until now; it adds its 2.
+
+### Names
+- An option whose name this builder changed is found by its printed name too, in search and in every picker (`rulesName()`, 19-renamed.js). It is still shown under the builder's name.
+- New test `sin-magic.js`.
+
+## v0.56 (sigils, the sheet on a phone)
+REV 56, no migration step, no new save field; same rules data as v0.53.
+
+### Sigils of the Gambit
+- **Only with the Gambit rules on** (new 56-sigils.js). Cloak of Resistance and the belts and headbands that raise ability scores are sigils: they lie on top of what is worn in their slot, one per slot. The gear rows are the same as before; `isSigil()` reads it from the name, so older characters need no change. `wornSlot()` calls their place "sigil belt", so quick fill, plans and quick build leave the item under them alone. In the equipment slots `slotTakes()` says what still fits.
+- **Weapons, armor and shields**: the editing menu of the inventory has a Sigils line: plus, abilities, move to another weapon, swap, take off. Sigils taken off are a row named "Weapon sigils (+1 keen)", read back from its name. What was paid moves along (`how` becomes "custom" where the two rows were paid for differently). Only masterwork takes them; magic weapons and armor with a name of their own take none.
+- Prices are those of the normal magic items.
+- Sigils taken off a shield have their price, and an item of cold iron, silver and the like stays masterwork without them.
+
+### The character sheet on a phone
+- **One column at a readable size** when the sheet is under 600 px wide, instead of the paper page made small, which ran off the right edge at 360 px (`@container sheet` in template.html). Wide screens and print are as before.
+- **The hint bar has an X** (`toggleSheetBar()` in 78-sheet.js, `PREFS.noSheetBar`): it stays away until brought back from the end of the sheet, where Print is then too. On a phone the bar scrolls away with the page.
+- Under 1200 px "Close sheet" is a strip under the sheet and no longer lies over it.
+- New test `sheet-phone.js`.
+
+### Tiny Shadeborne
+- Shadeborne qualify for the Tiny size in the race builder, at its usual 4 RP (house rule). A type in `GAMBIT_RACES` lists such sizes in `sizes` (22-gambit-races.js); the size row on the Race tab reads it.
+
+### Soul kinds
+- Bring The Market never swaps an item for itself.
+
+### Feats tab on a phone
+No migration step; `PREFS.eitrFree` is optional.
+- **One line per feat under 800 px** (new 71-feat-list.js): slot, name, whether it is allowed. A tap opens it: what the feat does, then move, clear, prices and the rest. Wide screens keep the table (`featTable()` in 70-views.js).
+- **The free Elephant in the Room feats are hidden**, on every screen, behind one line with Show/Hide. They count as before.
+- "Read it all" beside a feat in the list while typing, on touch screens, so a feat can be read before it is taken.
+
+### Feats with a choice inside
+- **A drop-down with the text of every choice** (new 34-feat-choices.js, `FEAT_CHOICES`): Totem Beast and about 130 other feats that only described their choice before (animal focuses, blessings, ranger traps, totem spirits, planes...). It opens by itself when such a feat is taken, and can be searched; the choice is written into the feat's name ("Totem Beast (Bull)"), as the older choices (`FEAT_PICKS`) are. The rules panel lists all choices too.
+- Only choices that change numbers (`FEAT_PICKS`) are asked for on the step card. A feat whose list is empty for a character (Master Craftsman without a Craft skill) has a box to type in.
+- Totem Beast and Victory Through Unity show the text of an aspect that has no number rows (Mouse, Wolf).
+- New test `feat-list.js`.
+
 ## v0.55 (equipment slots, a light edition for slow computers)
 REV 55, no migration step, no new save field; same rules data as v0.53. Every version now has two pages from one source, the normal and the light one.
 

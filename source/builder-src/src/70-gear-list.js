@@ -18,7 +18,7 @@ const usedUpGear = g => {
   if (g.made) return !isArmsMode(g.made.mode); const w = weaponOf(g.item).w;
   return !!(w && /^weapons-/.test(w.g || '') && !w.dmg) || USED_UP_GROUP.test((gearRec(g) || {}).g || '') || USED_UP_NAME.test(g.item);
 };
-const magicGear = g => { const A = g.made ? g.made : readArms(g.item); return !!(A && +A.enh > 0) || MAGIC_GROUP.test((gearRec(g) || {}).g || ''); };
+const magicGear = g => { const A = g.made ? g.made : readArms(g.item); return !!(A && +A.enh > 0) || !!looseSigils(g) || MAGIC_GROUP.test((gearRec(g) || {}).g || ''); };
 function gearGroup(g) {
   if (!S(g.item).trim()) return 'new'; if (g.forComp) return 'comp';
   if (g.on || AWAY_GROUP.test((gearRec(g) || {}).g || '')) return 'away';
@@ -70,9 +70,9 @@ const gearStep = (g, i, typed) => { const n = gearQty(g), name = esc(gearName(g)
 /** The small line under a name: what it is, and what still needs a look. */
 function gearTags(g) {
   const it = gearRec(g), kind = gearKind(g), slot = lc((it || {}).slot || '').replace(/^(none|see text|special).*/, ''), cf = g.how === 'crafted' ? craftFeatFor(g) : null;
-  const parts = [it && it.hb ? '<span class="pill p-house">HOMEBREW</span>' : '', magicGear(g) ? 'magic' : '', kind === 'weapon' || kind === 'armor' ? kind : esc(slot), gearHolds(g) ? (holdsWhat(g) ? `holds ${esc(holdsWhat(g))}` : 'nothing in it yet') : '', isWandOrStaff(g) ? `${chargesLeft(g)} of ${chargesMax(g)} charges` : '', g.how !== 'bought' ? esc(g.how) : '',
+  const parts = [it && it.hb ? '<span class="pill p-house">HOMEBREW</span>' : '', magicGear(g) ? 'magic' : '', isSigil(g) && !g.off ? `sigil on ${esc(sigilHost(g) || 'a plain item')}` : '', kind === 'weapon' || kind === 'armor' ? kind : esc(slot), gearHolds(g) ? (holdsWhat(g) ? `holds ${esc(holdsWhat(g))}` : 'nothing in it yet') : '', isWandOrStaff(g) ? `${chargesLeft(g)} of ${chargesMax(g)} charges` : '', g.how !== 'bought' ? esc(g.how) : '',
     gearOptions(g.item) && !gearOptionNow(g) ? '<span class="warn">choice open</span>' : '', cf && cf.length && !cf.some(hasFeat) ? '<span class="bad">feat missing</span>' : '',
-    !it && !g.made && !itemKnown(g.item) ? '<span class="warn">not in the reference files</span>' : ''].filter(Boolean).join(' · ');
+    !it && !g.made && !looseSigils(g) && !itemKnown(g.item) ? '<span class="warn">not in the reference files</span>' : ''].filter(Boolean).join(' · ');
   return `${parts}<span class="invgp">${parts ? ' · ' : ''}${gp(+g.market || 0)}</span>`; // narrow screens, which have no price column
 }
 function gearLine(g, i, R) {
@@ -81,8 +81,8 @@ function gearLine(g, i, R) {
 }
 function gearEditor(g, i, R) {
   const it = gearRec(g), cf = g.how === 'crafted' ? craftFeatFor(g) : null, craftOk = cf == null ? null : (!cf.length || cf.some(hasFeat)), n = gearQty(g), field = (name, html) => `<label><span>${name}</span>${html}</label>`;
-  const link = it && it.hb ? ' <span class="pill p-house">HOMEBREW</span>' : it ? ` <a class="rl" href="${esc(url(it) || '#')}" target="_blank" title="Archives of Nethys">↗</a>` : g.item && !g.made && !itemKnown(g.item) ? ' <span class="small warn" title="not in reference files">?</span>' : '';
-  return `<div class="invedit"><div class="invitem"><input list="itemList" data-p="gear.${i}.item" value="${esc(gearName(g))}" placeholder="Type an item" aria-label="Item" autocomplete="off">${link}</div>${gearSkillPicks(g)}${gearInfo(g, it)}${gearOptionSelect(g, i)}${gearHoldsPick(g, i)}${chargesInput(g, i)}
+  const link = it && it.hb ? ' <span class="pill p-house">HOMEBREW</span>' : it ? ` <a class="rl" href="${esc(url(it) || '#')}" target="_blank" title="Archives of Nethys">↗</a>` : g.item && !g.made && !looseSigils(g) && !itemKnown(g.item) ? ' <span class="small warn" title="not in reference files">?</span>' : '';
+  return `<div class="invedit"><div class="invitem"><input list="itemList" data-p="gear.${i}.item" value="${esc(gearName(g))}" placeholder="Type an item" aria-label="Item" autocomplete="off">${link}</div>${gearSkillPicks(g)}${gearInfo(g, it)}${gearOptionSelect(g, i)}${gearHoldsPick(g, i)}${chargesInput(g, i)}${sigilMenu(g, i)}
     <div class="invfields"><div class="invqty"><span>Quantity</span>${gearStep(g, i, true)}</div>${field(n > 1 ? `Market, all ${n}` : 'Market', inp(`gear.${i}.market`, 'number'))}${field('How', sel(`gear.${i}.how`, ['bought', 'crafted', 'found', 'custom']))}${g.how === 'custom' ? field('Paid', inp(`gear.${i}.paid`, 'number')) : `<div><span>Paid</span>${gp(gearPaid(g))}</div>`}<div><span>Sells for</span>${gp(gearSell(g))}</div><div><span>Weight</span>${gearWeight(g) ? lb(gearWeight(g)) : '—'}</div></div>
     ${g.how === 'crafted' ? `<div class="small ${craftOk === false ? 'bad' : craftOk ? 'ok' : 'warn'}">${craftOk === false ? 'Crafting needs ' + esc(cf.join(' or ')) : craftOk ? '✓ ' + esc((cf || []).join(', ')) : 'Crafting feat unknown'}</div>` : ''}
     <div class="invchecks">${g.off || (g.item && gearKind(g) !== 'pack') ? `<label title="Off: it is carried, and its bonuses don't count"><input type="checkbox" data-p="gear.${i}.off" data-invert="1" ${g.off ? '' : 'checked'}> worn or held</label>` : ''}${R.comp && !R.comp.none || g.forComp ? `<label title="Its effects go to the companion, not you">${inp(`gear.${i}.forComp`, 'checkbox')} worn by companion</label>` : ''}</div>

@@ -170,8 +170,8 @@ function bondOpen(O) {
   for (const [cls, recs] of [['Cleric', domainsOf('Cleric')], ['Warpriest', (C.blessings || []).filter(Boolean).map(b => ({ n: b.replace(/ Blessing$/, '') }))], ['Inquisitor', pickedFor('Inquisitor', 'domain').map(n => domainRec(n) || { n })]])
     if (levelsIn(cls, C.level)) for (const t of domainProblems(cls, recs)) O.push({ id: 'domrule:' + t, label: 'CHECK', bad: true, title: `${cls} ${cls === 'Warpriest' ? 'blessing' : 'domain'} and archetype`, body: esc(t) + '.' });
 }
-/** Extra slots of each spell level for domain spells (a channeler of the unknown has two). */
-const domainSlotCount = cls => cls === 'Cleric' ? Math.max(1, ...domainRules('Cleric').map(r => r.slots || 0)) : 1;
+/** Extra slots of each spell level for domain spells (a channeler of the unknown has two) or for a wizard's school (a Hidden Sin Empire specialist has two: 62-sin-magic.js). */
+const domainSlotCount = cls => cls === 'Cleric' ? Math.max(1, ...domainRules('Cleric').map(r => r.slots || 0)) : cls === 'Wizard' ? sinSlots() : 1;
 
 /** Whether an archetype forbids something the guide rates, so that no advice list offers it. */
 function adviceBarred(kind, name) {

@@ -1,4 +1,4 @@
-# MF1 Character Builder v0.55 (50 classes): source
+# MF1 Character Builder v0.56.1 (50 classes): source
 
 One offline HTML page that builds MathFinder 1st Edition characters, with ratings and build paths from the project's class, prestige and mythic guides. This folder makes that page. Three files go with this one:
 
@@ -42,7 +42,7 @@ Two ways to make a new page (from this folder; use `python3 -I`):
 1. **Full build** when the rules data, a guide or `build_data.py` changed:
 
        python3 -I build_data.py <builder-ref folder> data.json <class guide folder> <prestige guide folder>
-       python3 -I assemble.py "MathFinder 1e Character Builder v0.55 (50 classes).html"     # --plain: unpacked page for debugging
+       python3 -I assemble.py "MathFinder 1e Character Builder v0.56.1 (50 classes).html"     # --plain: unpacked page for debugging
 
    `build_data.py` takes, in each subfolder of each guide folder, the file with the highest ` vX.Y.json` version, so the guide folders must hold one subfolder per guide (rebuild symlinked folders if the guides sit flat, as in `Guide Data/`). Mini guides that aren't class guides (for example the Warpriest Racial Traits guide in `class-guides/output/`) must be left out of the folder you pass. The guide PDFs on the PC must be the same versions the data was built from, or the "guide p.N" links land on the wrong page.
 
@@ -134,6 +134,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 33-natural-attacks.js | natural attacks by source, and their rows on the Attacks table |
 | 34-favored-class.js | the favored class, its hp and skill bonuses, and the races' options (`fcbOptions`, `fcbPicks`, `fcbEffect`): Use button, sheet and export rows |
 | 34-feat-bonuses.js | feat bonuses that need finished ability scores or the weapons in hand (`featBonuses`) |
+| 34-feat-choices.js | feats whose benefit is one of several (Totem Beast, War Blessing, Heavenly Radiance...): one row per feat in `FEAT_CHOICES`, where the names and texts of the choices come from (`pickSays`), and the drop-down that shows and searches them |
 | 34-feat-rules.js | what feats do to the numbers (`FEAT_FX_BY_NAME`), feats with a choice (`FEAT_PICKS`), class skills from feats |
 | 34-feat-sometimes.js | feat bonuses that count only sometimes |
 | 34-granted-powers.js | domain, bloodline and school powers that are always on (`POWER_FX`, `optionPowers`, `defenseList`) |
@@ -175,6 +176,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 52-play-styles.js, 52-play-style-data.js | the Start tab's Play style card; the data is written by the play style simulator |
 | 53-workshop.js, 53-workshop-data.js | plans that are in no guide (written short, tested like the others) and tuned copies of guide plans |
 | 56-homebrew-slots.js | caster tool slot and belt tool slot of the Gambit, belts with two slots |
+| 56-sigils.js | sigils of the Gambit: resistance cloak, stat belts and headbands on top of other items; sigils on weapons, armor and shields that can be added, moved and taken off. Which items are sigils: `SIGIL_ITEMS` |
 | 56-homebrew-gear.js | homebrew things to buy (type `gear`): price, slot, what is put into them |
 | 55-homebrew.js | homebrew items |
 | 56-homebrew-groups.js | the headings homebrew items stand under (`HB_GROUPS`, `hbGroup`, `hbGrouped`), on the Homebrew tab and the Gear tab |
@@ -190,6 +192,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 66-street-magician.js | the third-party Street Magician (rogue archetype): its choices, daily uses and talents |
 | 61-legendary-samurai.js | the third-party Legendary Samurai: its own rules and choices |
 | 62-rogue-arcane.js | Rogue and Unchained Rogue, Wizard, Arcane Trickster |
+| 62-sin-magic.js | Hidden Sin Empire magic: the seven sins and their schools, two extra slots, the fixed opposition schools and their Rulings checks; `oppSchools()` is what the rest of the code asks |
 | 63-martial.js | Fighter (weapon and armor training, advanced training), Brawler (martial flexibility, maneuver training, unarmed strike and flurry), Ranger (combat style, favored enemies and terrains, hunter's bond) |
 | 64-divine-arcane.js | Cleric (domains, channel energy), Warpriest (blessings, sacred weapon and armor, fervor), Sorcerer (bloodlines, wildblooded) |
 | 65-keep-place.js | the control just used stays where it is on the screen when the tab is drawn again (`holdPlace`, called by `paint`) |
@@ -224,6 +227,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 70-views.js | tabs: Start (campaign settings first, `campaignCard`; class buttons, guide builds and build paths with a filter, prestige paths that start from the class, other guides, Elephant in the Room card), Abilities, Class, Skills, Feats, Spells, Gear, Rulings; `statBox` for class modules' sheet boxes |
 | 71-feat-custom.js | custom feats (`C.featDesc`), where a bonus slot came from, bought feats (Gambit) |
 | 71-feat-eitr.js | feats under The Elephant in the Room (THIRD-PARTY; `D.eitr`, `findFeat`, free combat options, weapon groups `weaponFeatFits`, `offHandAttacks`) |
+| 71-feat-list.js | the feats as lines on a narrow screen (under 800 px): tap to open, description, the controls of one feat; the switch for the free Elephant in the Room feats (`PREFS.eitrFree`) |
 | 71-feat-box.js | the feat box of a slot: the list of matching feats while typing (`featOptions`), what the feat does in the rules panel |
 | 71-suggest.js | touch screens: the builder's own list of suggestions for every `<input list="...">` in place of the browser's (`SUG`), and where an open list stands: solid, between the box and the keyboard (`dropUnder`, `DROP`; the feat box uses it too) |
 | 71-feat-moves.js | drag a feat by its name or handle, Alt+↑/↓, clear a slot |
@@ -232,6 +236,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 72-race-view.js | Race tab |
 | 73-trait-options.js | traits with a choice of benefits (`C.traits[i].opt`) |
 | 73-traits.js | Traits tab: trait rules, chosen traits, trait browser, skill effects |
+| 73-trait-spells.js | traits that raise a save DC or a caster level of chosen spells or of channel energy (`TRAIT_SPELLS`, `TRAIT_CHANNEL`), and Improved Channel |
 | 74-homebrew-maker.js | homebrew pack maker form (draft in localStorage, Try it now, Save pack file, Edit a pack file) |
 | 74-homebrew-view.js | Homebrew tab and "Playing as" |
 | 74-custom-powers-view.js | extra powers: the card with the form (SoulKind and Homebrew tabs), their part of the sheet and Play, making and loading powers files |
@@ -398,6 +403,7 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `caster-tools.js` | Puppet hands and Rendering Diagnosis: powers by level, their numbers, where they show |
 | `homebrew-gear.js` | gear to buy from a pack: price, daily uses, what is put into it, exports |
 | `homebrew-groups.js` | groups of homebrew items: every built-in item has one, packs without groups, owned list, folds, search, old saves, phone width |
+| `sigils.js` | sigils of the Gambit: two things in one slot, moving, swapping and taking off with the gold unchanged, attacks and AC, odd names, both ways of paying; nothing changes without the Gambit; phone width |
 | `story.js` | Story tab, art, token, sheet page 5 |
 | `gambit-races.js` | the greater shade and the Gambit racial traits: when offered, picks, prices, notes, exports |
 | `race-points.js` | race points on every standard race: printed totals, on and off without a change, taking away and adding |
@@ -409,6 +415,7 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `item-tiers.js` | every tier of every item leads back to itself with its price and says what it does; the drop-down changes name, price, effect and description; older gear rows stay as they were; a wand's price follows its charges |
 | `class-picks.js` | class choices at levels 1, 7, 12 and 20 for every class: nothing left open, nothing illegal for its level, alignment; revelations, focus powers, kineticist, favored enemies, spells known, pets |
 | `rules-audit.js` | the rules checks behind CB39 to CB87, the gaps closed in v0.30 and v0.31 and the Elephant in the Room feats: racial, feat, armor and item bonuses, class features and skills, casting archetypes, prestige classes, three casters, companions, mounts |
+| `sin-magic.js` | Hidden Sin Empire Specialist and the New Hidden Sin Empire Magic choice for all seven sins (slots, opposition schools, forbidden spells, Rulings), the spells and channel DCs of the Hidden Sin-Wizards campaign traits, options found under the book's own names |
 | `table-issues.js` | the problems the table simulations logged: speed, feature text, weapon feats, phone width, class order, repeated feats, class AC and saves, Shield Focus, holy symbol, weapon proficiency, caster level, bombs, damage reduction, worn or in the pack, metal armor |
 | `archetypes.js` | the Goliath Druid by hand (spell, wild shape, companion, domains), samples of every kind of archetype change, and every row of the archetype tables: archetype, spells, domains, companions, skills and feats exist and apply once |
 | `background-skills.js` | background skills: ranks typed in one box, who pays, saves up to v0.47, rule on and off, Quick build, sheet, level-up panel, phone width |
@@ -450,6 +457,7 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `legacy-builds.js` (third argument as `play-styles.js`) | builds that left the lists: found, on no list twice, no guide plan lost, shown and hidden by the button, each builds at 5 and 20 |
 | `class-builds.js` (third argument as `play-styles.js`) | the suggested builds of each class: found, strong and fun in balance, legal and within wealth at five levels, corrected guide plans, old saves keep a plan that is no longer suggested |
 | `feat-repeats.js` | feats that can be taken more than once (34-feat-repeats.js): how often by their text, no warning on allowed copies, a warning on the others, both feat lists |
+| `feat-list.js` | the Feats tab at 320 to 780 px (read, move, clear, choose, nothing wider than the screen), the free feats switch, and every feat with a choice inside: each choice has its text and can be written into the feat and read again |
 | `class-exceptions.js` | feat requirements met another way, picks and features an archetype gives or takes, picks from "Extra ..." feats, rage and pool switches, flurry rows, companion's amulet |
 | `attack-rows.js` | what feats and class states do to an attack row (Manyshot, Dragon Style, bane, furious, fast bombs, bigger weapons), armor proficiency in mithral, the Gambit check and Elephant in the Room feats |
 | `spell-names.js` | the spell lookup, however a name is written; every spell of every list opens from the Spells tab, the sheet and Play and is whole in the exports; spells given by bloodlines, domains, mysteries, patrons and archetypes; old saves |
@@ -465,6 +473,7 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `feats-races-gear.js` | feat, trait, racial and item bonuses, picks inside them, Play switches, prerequisites |
 | `natural-attacks.js`, `shifter-forms.js`, `companion-master.js`, `hybrid-occult.js`, `bloodrager-bloodlines.js` | natural attacks by source; rare shifter shapes; what a master's features give a companion; hybrid and occult archetypes |
 | `occult-rules.js` | occult class rules: kineticist talents by element, element chosen again and the Extra Wild Talent limits; occultist spells by school; psychic amplifications; shaman hexes and spirits of the Unsworn Shaman; Vox and Veiled Illusionist spells |
+| `sheet-phone.js` | the sheet at 340 to 600 px (nothing cut off or out of its box), the hint bar's X, paper layout for wide screens and print |
 | `sheet-uses.js` | "Abilities to use": each thing once with boxes and text for every class, ticking, New day, print, phone |
 | `resources.js`, `exports.js` | uses per day against numbers worked out by hand; that they, creatures, ranges and picks reach the export files |
 | `feat-moves.js`, `feat-extras.js`, `feat-eitr.js`, `tab-clear.js` | Feats tab moves, custom and bought feats, Elephant in the Room feats, Clear this tab |

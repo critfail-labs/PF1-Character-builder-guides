@@ -6,7 +6,7 @@ An offline character builder and a set of class, prestige, mythic and general gu
 
 ## Download
 
-**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/raw/main/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest version). Now: **v0.55**, December 2026.
+**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/raw/main/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest version). Now: **v0.56.1**, December 2026.
 
 1. Unzip it. You get one folder, `MathFinder Character Builder`.
 2. Open `MathFinder Character Builder.html` in Chrome or Edge (Firefox and Safari work too, without the folder features). It works offline.
@@ -15,6 +15,15 @@ An offline character builder and a set of class, prestige, mythic and general gu
 **Updating:** download the same link again, unzip, drag the new folder over your old one and choose Replace. Your saved characters live in your own characters folder, so they stay. If you use the Roll20 Helper, click the round reload arrow on its card in `chrome://extensions` afterwards.
 
 A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.1.pdf`, is in the folder (and at the top of this page).
+
+## New in v0.56.1
+
+- **Phones.** The character sheet is one readable column on a small screen, and the Feats tab has one line per feat that opens with a tap.
+- **Feats with a choice inside** (Totem Beast and about 130 others) have a searchable list with the text of every choice.
+- **Sin magic works.** The wizard archetype for the seven sins gives its two extra spell slots per spell level, and its two prohibited schools come with the sin.
+- **Traits that help spells and channeling count:** Student of Faith, Sacred Conduit, Eager Performer and Outlander. The feat Improved Channel now raises the save DC too.
+- **Find options by the name in your book.** Type the printed name of an option that has another name here, and the search still finds it.
+- **For the Gambit house rules:** sigils that move between weapons, armor and shields, and lie on top of what is worn; Tiny Shadeborne; Bring The Market never swaps an item for itself.
 
 ## New in v0.55
 
@@ -60,7 +69,7 @@ A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.1.p
 - **Archetypes** give up and keep the right class features in more cases, and two archetypes that can't go together are always reported.
 - **Warnings** for an alignment your class doesn't allow, and for a class taken together with its alternate version.
 - **Feats that share a name** can each be picked, and at least 1 hit point per level always counts.
-- **Roll20 Helper** (now 0.6.12). Reading a sheet back no longer counts some ability score increases twice. Replace your old Roll20 Helper folder.
+- **Roll20 Helper** (now 0.6.14). Reading a sheet back no longer counts some ability score increases twice. Replace your old Roll20 Helper folder.
 
 ## New in v0.48.1, since v0.21
 

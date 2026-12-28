@@ -67,7 +67,7 @@ document.addEventListener('click', e => {
   else if (a === 'close') { LU.open = false; document.getElementById('rule').classList.remove('on'); }
   else if (a === 'save') saveChar().then(() => { LU.open = false; });
   else if (a === 'feat') { tab = 'feats'; location.hash = tab; FB.slot = b.dataset.k; FB.refocus = true; render(); }
-  else if (a === 'go') { tab = b.dataset.t; location.hash = tab; render(); const f = b.dataset.f && (document.querySelector(b.dataset.f) || gearReveal(b.dataset.f)); if (f) { f.scrollIntoView({ block: 'center' }); f.focus(); } else window.scrollTo(0, 0); }
+  else if (a === 'go') { tab = b.dataset.t; location.hash = tab; render(); const f = b.dataset.f && (document.querySelector(b.dataset.f) || gearReveal(b.dataset.f) || featReveal(b.dataset.f)); if (f) { f.scrollIntoView({ block: 'center' }); f.focus(); } else window.scrollTo(0, 0); }
 });
 document.addEventListener('keydown', e => {
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;

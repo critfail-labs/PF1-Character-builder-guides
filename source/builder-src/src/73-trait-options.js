@@ -53,5 +53,6 @@ function traitOptionSelect(t, i) {
 function chooseTraitOption(i, opt) {
   const t = C.traits[i], tr = traitRec(t); if (!tr) return;
   if (!String(t.effect || '').trim() || t.effect === traitFx(tr, t.opt)) t.effect = traitFx(tr, opt);
+  if (t.opt !== opt) for (const f of TRAIT_SPELL_FIELDS) delete t[f];
   t.opt = opt; if (!traitAsChosen(t).pick) for (const f of PICK_FIELDS) delete t[f];
 }

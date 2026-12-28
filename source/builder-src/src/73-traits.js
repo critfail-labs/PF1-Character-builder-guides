@@ -5,6 +5,7 @@
    to choose one from ([] = any), pickCs = the picked skill becomes a class skill, pickBonus = trait bonus on it,
    pickN = how many skills are chosen (kept in skill, skill2, skill3),
    opt (a chosen trait's own field) is the benefit picked where the trait offers several (73-trait-options.js).
+   spell, spell2, spell3 (chosen trait): the spells it helps (73-trait-spells.js).
    swap = { to, skill }: the skill (or the picked one when skill is null) uses another ability ("Int|Wis" = the better).
    The calc reads traitClassSkills(), traitAutoEffects() and traitAbilSwap(); the rules checks are in traitAllowance()
    and traitIssues(). Gambit house rule R0008: 2 traits, a third with a drawback (no GM call needed). */
@@ -74,6 +75,7 @@ function traitIssues(i) {
   if (tr.cat === 'Campaign') out.push({ lvl: 'warn', msg: 'Campaign trait: only if your GM runs that adventure (ASK YOUR GM).' });
   if (traitOptions(traitRec(t)) && !chosenOption(traitRec(t), t.opt)) out.push({ lvl: 'warn', msg: 'Choose its benefit.' });
   if (tr.pick && traitPicked(t, tr).length < (tr.pickN || 1)) out.push({ lvl: 'warn', msg: tr.pickN ? 'Choose the skills below.' : 'Choose the skill below.' });
+  out.push(...traitSpellIssues(t));
   return out;
 }
 // For the step list and the tab: counts and problems
@@ -103,7 +105,7 @@ function traitSkillNote(tr, picked) {
 
 /* ---- browser ---- */
 function tbList() {
-  const words = lc(TB.q).split(/\s+/).filter(Boolean); const f = TRAIT_FILTERS.find(x => x[0] === TB.cat) || TRAIT_FILTERS[0];
+  const words = lc(rulesName(TB.q)).split(/\s+/).filter(Boolean); const f = TRAIT_FILTERS.find(x => x[0] === TB.cat) || TRAIT_FILTERS[0];
   const inCat = f[2] || (c => c === f[0]);
   let list = D.traits.filter(t => inCat(t.cat) && techFits(t) && !(C.hide35 && (t.tags || []).includes('3.5e')));
   if (words.length) list = list.filter(t => { const r = rating('trait', t.n); const hay = lc(t.n + ' ' + t.cat + ' ' + (t.req || '') + ' ' + ((r && r.note) || '') + ' ' + traitBody(t.text)); return words.every(w => hay.includes(w)); });
@@ -162,9 +164,9 @@ function chosenTraitsCard() {
   const rows = C.traits.map((t, i) => {
     const tr = traitAsChosen(t); const iss = traitIssues(i);
     const pick = tr && tr.pick ? `<div class="small">${tr.pickN ? 'Skills' : 'Skill'}: ${traitPickSelect(t, tr, i)}</div>` : '';
-    const sk = tr ? traitSkillNote(tr, traitPicked(t, tr).join(' and ')) : '';
+    const sk = tr ? traitSkillNote(tr, traitPicked(t, tr).join(' and ')) : '', sp = traitSpellNote(t);
     return `<tr><td>${sq(rating('trait', t.n))}${tr ? abilityFold(tr.n, traitBody(tr.text), ` <span class="small mut">${esc(tr.cat)}</span> ${tagPills(tr)}`, tr) : `<b>${esc(t.n)}</b> <span class="small mut">custom</span>`}</td>
-      <td class="small">${sk ? `<div><b>Builder applies:</b> ${esc(sk)}</div>` : ''}${traitOptionSelect(t, i)}${pick}${iss.map(x => `<div class="${x.lvl}">${x.lvl === 'bad' ? '✗ ' : x.lvl === 'warn' ? '? ' : ''}${esc(x.msg)}</div>`).join('')}</td>
+      <td class="small">${sk || sp ? `<div><b>Builder applies:</b> ${esc([sk, sp].filter(Boolean).join(' · '))}</div>` : ''}${traitOptionSelect(t, i)}${pick}${traitSpellInputs(t, i)}${iss.map(x => `<div class="${x.lvl}">${x.lvl === 'bad' ? '✗ ' : x.lvl === 'warn' ? '? ' : ''}${esc(x.msg)}</div>`).join('')}</td>
       <td>${inp(`traits.${i}.effect`, 'text', 'style="width:190px" placeholder="e.g. init trait +2"')}</td><td><button class="btn x" data-del="traits" data-i="${i}" title="Remove this trait">×</button></td></tr>`;
   }).join('');
   return `<div class="card"><h2>Your traits</h2>${rows ? `<table><tr><th>Trait</th><th>Applied for you</th><th>Effect used in numbers</th><th></th></tr>${rows}</table>` : '<p class="mut small">No traits yet: take them from the list below.</p>'}

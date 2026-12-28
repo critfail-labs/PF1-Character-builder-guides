@@ -339,8 +339,8 @@ function fvSpell(s, book, K, raw) {
   const saveType = /fort/i.test(s.save) ? 'fort' : /ref/i.test(s.save) ? 'ref' : /will/i.test(s.save) ? 'will' : '';
   const action = { _id: fvId(), name: 'Cast', actionType: s.saves && saveType ? 'spellsave' : 'other', activation: { type: /standard/i.test(s.castTime) ? 'standard' : /swift/i.test(s.castTime) ? 'swift' : /immediate/i.test(s.castTime) ? 'immediate' : /full-round/i.test(s.castTime) ? 'full' : /round/i.test(s.castTime) ? 'round' : /minute/i.test(s.castTime) ? 'minute' : /hour/i.test(s.castTime) ? 'hour' : 'standard', cost: 1 },
     range: { units, value: units === 'ft' ? (/(\d+)/.exec(rng) || [, ''])[1] : units === 'spec' ? S(s.range) : '' }, duration: { value: S(s.duration), units: S(s.duration) ? 'spec' : '' },
-    target: { value: S(s.target) }, area: S(s.area), effect: S(s.effect), save: { type: saveType, description: S(s.save), dc: '' } };
-  return { description: { value: fvHtml(s.desc) }, level: s.lvl, school: FV_SCHOOL[lc(s.school)] || '', subschool: s.subschool ? [s.subschool] : [], descriptors: s.descriptor ? S(s.descriptor).split(/,\s*/) : [],
+    target: { value: S(s.target) }, area: S(s.area), effect: S(s.effect), save: { type: saveType, description: S(s.save), dc: s.dcMore ? S(s.dcMore) : '' } }; // the DC here adds to the book's: a trait that helps this spell
+  return { description: { value: fvHtml(s.desc) }, level: s.lvl, clOffset: s.clMore || 0, school: FV_SCHOOL[lc(s.school)] || '', subschool: s.subschool ? [s.subschool] : [], descriptors: s.descriptor ? S(s.descriptor).split(/,\s*/) : [],
     components: { value: '', verbal: /\bV\b/.test(comp), somatic: /\bS\b/.test(comp), thought: /\bT\b/.test(comp), emotion: /\bE\b/.test(comp), material: /\bM\b/.test(comp), focus: /\bF\b/.test(comp), divineFocus: /\bDF\b/.test(comp) ? 1 : 0 },
     materials: { value: (/M(?:\/DF)? \(([^)]*)\)/.exec(comp) || [, ''])[1], focus: '', gpValue: 0 }, spellbook: book, preparation: { value: times, max: times },
     sr: !/^no/i.test(S(s.sr)), actions: [action], learnedAt: { class: { [fvTag(K.ci.cls)]: s.lvl } } };

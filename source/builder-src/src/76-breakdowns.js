@@ -90,7 +90,7 @@ const BD = {
   conc: i => { const K = R.casterCalc[+(i || 0)]; return K ? bdStat(`Concentration ${sgn(K.conc.total)}`, K.conc) : ''; },
   dc: arg => { const [i, s] = arg.split('.'); const K = R.casterCalc[+i]; if (!K) return ''; const fx = K.dcBase - 10 - R.mod[K.ca];
     return `<h3>Spell DC, level ${s}: ${K.dcBase + +s}</h3>` + bdTableHtml([{ src: 'Base', v: 10 }, { src: 'Spell level', v: +s }, { src: K.ca + ' modifier', v: R.mod[K.ca] }, ...(fx ? [{ src: 'Effects on all spell DCs', v: fx }] : [])], K.dcBase + +s) +
-      (Object.keys(K.dcSchool).length ? `<p class="small">Add for its school: ${Object.entries(K.dcSchool).map(([sc, v]) => esc(sc) + ' ' + sgn(v)).join(', ')} (Spell Focus and the like).</p>` : ''); },
+      (Object.keys(K.dcSchool).length ? `<p class="small">Add for its school or the spell: ${Object.entries(K.dcSchool).map(([sc, v]) => esc(sc) + ' ' + sgn(v)).join(', ')} (Spell Focus, traits and the like).</p>` : ''); },
   spd: arg => { const [i, s] = arg.split('.'); const K = R.casterCalc[+i]; const d = K && K.spd[s]; if (!d) return '';
     if (typeof d.total === 'string') return `<h3>Level ${s} spells: ${esc(d.total)}</h3><p class="small">Cantrips and orisons can be cast at will once known or prepared.</p>`;
     return `<h3>Level ${s} spells per day: ${d.total}</h3>` + bdTableHtml([{ src: `${K.ci.cls} table (caster level ${K.ci.lv})`, v: d.base }, ...(d.bonus ? [{ src: `Bonus spells (${K.ca} ${R.abil[K.ca].total})`, v: d.bonus }] : []), ...(d.dom ? [{ src: cap(K.slotLabel || 'domain') + ' slot', v: d.dom }] : [])], d.total) +

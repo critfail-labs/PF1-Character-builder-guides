@@ -6,6 +6,7 @@
    FEAT_FX_BY_NAME  feat name (lower case) -> effect string (20-effects.js), or (picks, ranksOf) => string
    FEAT_PICKS       what a feat makes the player choose. The choice is written in the feat's name, as everywhere in the
                     builder: "City Born (Hidden Crown City)", "Cosmopolitan (Bluff, Stealth)". { n: how many, of: () => options, what }
+                    Choices that change no number, and what each choice does: 34-feat-choices.js
    FEAT_CLASS_SKILLS feat name -> skills it makes class skills, or picks => skills
    FEAT_WORN        feats that depend on the armor or shield in use, the size of another number or an ability modifier:
                     (R, picks, L) => effects, asked by featBonuses() once ability scores and armor are known
@@ -95,7 +96,9 @@ const FEAT_PICKS = {
   'shield specialization': { n: 1, of: () => ['Buckler', 'Light', 'Heavy', 'Tower shield'], what: 'shield' },
   'slashing grace': { n: 1, of: () => [...new Set(D.equipment.filter(e => /^weapons-(simple|martial|exotic)$/.test(e.g || '') && ['Light', 'One-Handed'].includes(e.cat) && /\bS\b/.test(e.type || '')).map(e => lc(e.n)))], what: 'light or one-handed slashing weapon' },
 };
-const featPickSpec = n => FEAT_PICKS[lc(String(n || '').replace(/\s*\(.*\)$/, ''))] || null;
+const featPickSpec = n => { const k = lc(String(n || '').replace(/\s*\(.*\)$/, '')); return FEAT_PICKS[k] || (/^noble scion \((mathfinder|war for)/i.test(n) ? null : FEAT_CHOICES[k]) || null; }; // 34-feat-choices.js; two feats have brackets in their own name
+/** The choices made so far. One choice may have a comma in its name ("Blades, Heavy"). */
+const featChosen = (n, sp) => sp.n === 1 ? [featParam(n)].filter(Boolean) : featPicked(n);
 /** What was chosen for a feat, from its name: "Scholar (arcana, history)" -> ["arcana", "history"], "Skill Focus (Craft (bows))" -> ["Craft (bows)"]. */
 function featPicked(name) {
   const m = /^[^(]*\((.*)\)\s*$/.exec(name || ''); if (!m) return [];
@@ -104,18 +107,23 @@ function featPicked(name) {
 }
 /** A pick as one of the options: "arcana" is Knowledge (arcana), "Bluff" is Bluff. */
 const pickOption = (p, opts) => opts.find(o => lc(o) === lc(p)) || opts.find(o => lc((/\((.*)\)$/.exec(o) || [])[1]) === lc(p)) || '';
-/** The feats in slots that still need a choice: [{ n, lvl, path, spec }]. */
-const featPicksOpen = () => chosenFeats().filter(f => { const sp = featPickSpec(f.n); return sp && featPicked(f.n).length < sp.n; });
-/** The drop-downs under a feat's name on the Feats tab. */
+/** The feats in slots that still need a choice that changes numbers (FEAT_PICKS): [{ n, lvl, slot }]. */
+const featPicksOpen = () => chosenFeats().filter(f => { const sp = FEAT_PICKS[featBase(f.n)]; return sp && featPicked(f.n).length < sp.n; });
+/** The drop-downs under a feat's name on the Feats tab: with what each choice does where the rules say it (34-feat-choices.js), else plain ones. */
 function featPickBox(s, n, path) {
   const sp = featPickSpec(n); if (!sp || s.fixed) return '';
-  const opts = sp.of(), had = featPicked(n), picks = Array.from({ length: sp.n }, (_, i) => had[i] ? pickOption(had[i], opts) || had[i] : ''), open = picks.includes('');
-  return `<div class="${open ? 'issue ' : ''}small">${open ? `<b>Choose the ${esc(sp.what)}:</b> ` : ''}${picks.map((v, i) => `<select data-fpick="${esc(path)}" data-i="${i}" aria-label="${esc(cap(sp.what))} for ${esc(n)}" style="max-width:200px"><option value="">choose…</option>${(v && !opts.includes(v) ? [v, ...opts] : opts).map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`).join(' ')}</div>`;
+  const had = featChosen(n, sp), at = Array.from({ length: sp.n }, (_, i) => i), must = !!FEAT_PICKS[featBase(n)];
+  if (hasOptionTexts(n)) return `<div class="${must && had.length < sp.n ? 'issue ' : ''}small">${at.map(i => fpDrop(path, i, n, sp, had[i] || '')).join('')}</div>`;
+  if (sp.list) return `<div class="small"><label class="mut">${esc(cap(sp.what))}: <input list="${sp.list}" data-fpick="${esc(path)}" data-i="0" value="${esc(had[0] || '')}" placeholder="type to choose" autocomplete="off"></label>${sp.list === 'weaponList' ? weaponDatalist() : featSpellList()}</div>`;
+  const opts = sp.of(); // none: a skill the character's list doesn't have yet
+  if (!opts.length) return `<div class="small"><label class="mut">${esc(cap(sp.what))}: <input data-fpick="${esc(path)}" data-i="0" value="${esc(had[0] || '')}" placeholder="e.g. Craft (bows)" autocomplete="off"></label></div>`;
+  const picks = at.map(i => had[i] ? pickOption(had[i], opts) || had[i] : ''), open = picks.includes('');
+  return `<div class="${open && must ? 'issue ' : ''}small">${open ? `<b>Choose the ${esc(sp.what)}:</b> ` : ''}${picks.map((v, i) => `<select data-fpick="${esc(path)}" data-i="${i}" aria-label="${esc(cap(sp.what))} for ${esc(n)}" style="max-width:200px"><option value="">choose…</option>${(v && !opts.includes(v) ? [v, ...opts] : opts).map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`).join(' ')}</div>`;
 }
 /** Writes choice i of a feat into its name. */
 function setFeatPick(path, i, v) {
   const p = path.split('.'), row = p[0] === 'bonusFeats' ? C.bonusFeats[+p[1]] : null, n = row ? row.n : C.feats[p[1]]; if (!n) return;
-  const had = featPicked(n); had[i] = v; const next = n.replace(/\s*\(.*\)$/, '') + (had.filter(Boolean).length ? ` (${had.filter(Boolean).join(', ')})` : '');
+  const sp = featPickSpec(n), had = sp ? featChosen(n, sp) : featPicked(n); had[i] = v; const next = n.replace(/\s*\(.*\)$/, '') + (had.filter(Boolean).length ? ` (${had.filter(Boolean).join(', ')})` : '');
   if (C.featFx && C.featFx[n]) { C.featFx[next] = C.featFx[n]; delete C.featFx[n]; }
   if (row) row.n = next; else C.feats[p[1]] = next;
 }

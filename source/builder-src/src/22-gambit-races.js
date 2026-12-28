@@ -6,7 +6,7 @@
        marked "only" that race, with a reminder to ask the GM;
      - its price in race points (RACE_RP_MATCHED), added up from the `rp` of its parts. Change a price here and every total follows.
    Fields: n, only (who may take the parts), size, speed, abil { rp, label, n (the trait), pick (RACE_PICKS entry) },
-     type { n, rp, text, fx, senses }, traits [{ n, rp, text, fx (effect language, 20-effects.js), pick }].
+     type { n, rp, text, fx, senses, sizes: the race builder sizes it qualifies for although they name other types }, traits [{ n, rp, text, fx (effect language, 20-effects.js), pick }].
    `text` is the owner's wording, unchanged. In a type's text the lines from "* " on are its features; "have the X racial
    trait" names a sense it brings (typeInfo, 15-race-rules.js).
    A character that already has such a race or trait keeps it when Gambit is switched off; the Rulings tab says so. */
@@ -14,7 +14,7 @@ const SOUL_WEAK_ASK = /^(Craft|Knowledge|Profession)\b/;
 const GAMBIT_RACES = [{
   n: 'Greater Shade', only: 'greater shades only', size: 'Medium', speed: 30,
   about: 'A greater shade are seen as the holy slaves of summoners though some break away from this fate though most don\'t consider this freedom a positive thing as being stranded without purpose in such an ugly world is something of a downside, many carry "pets" so they may slaughter them for ebon when needed.',
-  type: { n: 'Shadeborne', rp: 8, senses: [SEES_DARK], fx: 'immune:poison =1; immune:disease =1',
+  type: { n: 'Shadeborne', rp: 8, senses: [SEES_DARK], sizes: ['Tiny'], fx: 'immune:poison =1; immune:disease =1',
     text: 'Shadeborne creature type (8 RP), which has the following:\n\n* immunity to poison and disease\n* Shadeborne have the darkvision 60 feet racial trait\n* does not need to eat or breath but must consume a dose of Ebon once per week, you must still rest as normal' },
   abil: { rp: 2, label: 'Flexible', n: '+2 to Two Ability Scores', text: '+2 to any two ability score', pick: { n: 2, abil: {}, of: ABIL, v: 2 } },
   traits: [
@@ -42,7 +42,7 @@ for (const r of GAMBIT_RACES) {
   const rec = { n: r.n, abil: 'picks', size: r.size, speed: r.speed, type: T.n, traits: rows.map(t => t.n), alts: [], fcb: [], only: r.only, about: r.about, ...mark };
   const at = D.races.findIndex(x => x.n.localeCompare(r.n) > 0); D.races.splice(at < 0 ? D.races.length : at, 0, rec); RACE.set(lc(r.n), rec);
   D.racial_traits.push(...rows);
-  RB.types.push({ n: T.n, rp: T.rp, text: T.text, fx: T.fx, only: r.only, pre: gambitPre(r), ...mark });
+  RB.types.push({ n: T.n, rp: T.rp, text: T.text, fx: T.fx, sizes: T.sizes || [], only: r.only, pre: gambitPre(r), ...mark });
   for (const t of r.traits) addGambitTrait(t, { pre: gambitPre(r), cat: gambitCat(r), only: r.only, ...mark });
   RACE_SENSES[`${r.n}|${T.n}`] = T.senses; RACE_FX[`${r.n}|${T.n}`] = T.fx; RACE_PICKS[`${r.n}|${A.n}`] = A.pick;
   RACE_RP_MATCHED[r.n] = { type: [T.rp, T.n], abil: [A.rp, A.label], lang: [0, 'not given'], total: T.rp + A.rp + r.traits.reduce((s, t) => s + t.rp, 0), t: Object.fromEntries(r.traits.map(t => [t.n, `${t.rp} ${t.n}`])) };

@@ -190,6 +190,7 @@ const CLAUSES = [
   [/^(\d+)(?: or more)? (?:hd|hit dice)$/, (m, ctx) => ctx.at >= +m[1]],
   [/^(?:you have )?no levels in a class that (?:has|grants) the (.+?) class feature$/, (m, ctx) => !tableFeatures(ctx.at).has(featureKey(m[1]))],
   [/^cannot be an? (\w+)$/, (m, ctx) => CLS(titled(m[1])) ? !levelsIn(titled(m[1]), ctx.at) : null],
+  [/^hidden sin empire specialization/, () => sinMage() && !!levelsIn('Wizard')],
   [/^cannot have a patron deity$/, () => !C.deity],
   [/^must worship (?:a|a single patron) deity.*$|^must worship and receive spells from a deity$/, () => C.deity ? true : null],
   [/^worship+ers? of (.+)$|^must worship (.+)$|^(.+) as patron deity$|^(.+) worshiper$/, m => { const n = m[1] || m[2] || m[3] || m[4]; return DEITY_NAMES.get().has(n) ? worships(n) : null; }],

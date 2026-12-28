@@ -85,7 +85,7 @@ function spellUses(R) {
   for (const K of R.casterCalc || []) for (const [s, names] of Object.entries(bookWithBonus(K))) { const lv = +s; if (!lv || lv > K.maxSpell) continue;
     for (const full of names || []) { if (!full) continue; const { sp, base: n } = spellParts(full), k = lc(n); if (!sp || seen.has(k)) continue; seen.add(k);
       const use = spellUse(n, sp); if (!use) continue;
-      const save = /^(fort|ref|will)/i.exec(sp.save || ''), dc = save && !/harmless/i.test(sp.save) ? `${{ f: 'Fortitude', r: 'Reflex', w: 'Will' }[lc(save[1])[0]]} DC ${K.dcBase + lv + (K.dcSchool[sp.sch] || 0)}` : '';
+      const save = /^(fort|ref|will)/i.exec(sp.save || ''), dc = save && !/harmless/i.test(sp.save) ? `${{ f: 'Fortitude', r: 'Reflex', w: 'Will' }[lc(save[1])[0]]} DC ${K.dcBase + lv + spellDcMore(K, sp)}` : '';
       const own = SPELL_PLAY[lc(spellPlain(n))], r = rating('spell', n); out[use].push({ n: spellPlain(n), lv, K, dc, why: (own && own[1]) || '', score: lv + (own ? 2 : 0) + (r && !r.removed ? rnum(r) : 0) }); } }
   for (const l of Object.values(out)) l.sort((x, y) => y.score - x.score || x.n.localeCompare(y.n)); return out;
 }

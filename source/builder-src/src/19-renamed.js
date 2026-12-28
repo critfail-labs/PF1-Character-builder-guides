@@ -16,6 +16,12 @@ function renameText(s) {
   }
   return s;
 }
+/** What the player types to find something, in the page's words: an option's own name from the book, or the name of a god, gives the one
+    used here. The searches of feats, traits and everything ask (the feat with a demon lord's name is found by it). */
+function rulesName(q) {
+  const s = String(q || '').replace(/’/g, "'").trim(); if (s.length < 3) return q; const whole = D.renamed[godKey(s)]; if (whole) return whole;
+  const g = deityRec(s); return g && g.as && g.as.length && lc(g.n) !== lc(s) && !g.as.some(a => lc(a) === lc(s)) ? g.as[0] : q;
+}
 function renameOptions(c) {
   const walk = v => typeof v === 'string' ? renameText(v) : Array.isArray(v) ? v.map(walk) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [renameText(k), walk(x)])) : v;
   for (const k of Object.keys(c)) if (!PLAYER_TEXT.includes(k) && k !== 'deity') c[k] = walk(c[k]);

@@ -31,9 +31,9 @@ function r20SpellInfo(name, lvl, K) {
   const saves = !!sp.save && !/^none/i.test(sp.save) && lvl > 0;
   const desc = r20Text(t).split(/\n\n+/).filter(b => !/^(School|Casting Time|Components|Range|Area|Targets?|Effect|Duration|Saving Throw)\b/.test(b)).join('\n\n').trim() || r20Text(t);
   return {
-    name: name.replace(/\s*\(x\d+\)$/, ''), lvl, cl: K.cl, components: line(/\nComponents ([^\n]+)/), castTime: S(sp.ct), range: S(sp.rng), duration: S(sp.dur),
+    name: name.replace(/\s*\(x\d+\)$/, ''), lvl, cl: K.cl + spellClMore(K, sp), clMore: spellClMore(K, sp), dcMore: K.dcSchool[lc(sp.n)] || 0, components: line(/\nComponents ([^\n]+)/), castTime: S(sp.ct), range: S(sp.rng), duration: S(sp.dur),
     area: line(/\nArea ([^\n]+)/), effect: line(/\nEffect ([^\n]+)/), target: line(/\nTargets? ([^\n]+)/),
-    save: S(sp.save || 'none'), saves, dc: saves ? K.dcBase + lvl + (K.dcSchool[sp.sch] || 0) : null, sr: S(sp.sr || 'no'),
+    save: S(sp.save || 'none'), saves, dc: saves ? K.dcBase + lvl + spellDcMore(K, sp) : null, sr: S(sp.sr || 'no'),
     school: r20Cap(sp.sch || sch[1] || ''), subschool: S(sch[2]), descriptor: S(sch[3]), levels: line(/; Level ([^\n]+)/), desc
   };
 }

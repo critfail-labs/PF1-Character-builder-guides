@@ -8,7 +8,7 @@
 <meta name="pf1-builder" content="Lets the MF1 Roll20 Helper extension offer to send characters to Roll20">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="pf1-edition" content="/*__EDITION__*/">
-<title>MathFinder 1e Character Builder v0.55/*__EDITION_NAME__*/</title>
+<title>MathFinder 1e Character Builder v0.56.1/*__EDITION_NAME__*/</title>
 <meta name="claude:search" content="An offline MathFinder 1st Edition character builder for 45 classes, with gestalt, a printable character sheet with a breakdown for every number, and guide star ratings, levels 1 to 20, with multiclass and prestige levels such as wizard and arcane trickster. Custom race builder that explains every option, point buy, talents, feats with ratings, spells with guide ratings by level, druid companion and wild shape, attacks with two-weapon fighting and sneak attack, gear and homebrew items. Every number has a breakdown.">
 <style>
 /* ---------- themes ----------
@@ -306,6 +306,11 @@ details summary{cursor:pointer;font-weight:600}
 @media(max-width:600px){.invrow{gap:4px;padding-right:2px}.invname{padding:7px 2px}.inv .invgp{display:inline}.invcost{display:none}.invwt{min-width:50px;font-size:12px}.invn{min-width:22px}.invstep{gap:0}.invedit{padding:4px 8px 10px}.invqty .kitstep{gap:4px}}
 #mkCard .row .btn.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.mkgrid{display:flex;flex-wrap:wrap;gap:10px 18px;margin:10px 0}.mkgrid label{font-size:12.5px}.mkq{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:4px 8px;margin-top:4px;background:var(--card2)}.mkqr{padding:2px 0}.mkband{font-weight:600;font-size:12px;margin:8px 0 2px;color:var(--acc);border-bottom:1px solid var(--line)}.mkout{margin-top:10px;padding:8px 12px;background:var(--soft);border:1px solid var(--soft-line);border-radius:10px}.mkout .big{font-size:15px;font-weight:600;margin-left:8px;color:var(--acc)}.mkout table td{padding:1px 8px 1px 0}
 details.rbcat td.n{white-space:nowrap}details.archsec,details.rbcat{border:1px solid var(--line);border-radius:10px;margin:6px 0;padding:4px 10px;background:var(--card2)}details.archsec[open],details.rbcat[open]{background:var(--card)}details.archsec summary,details.rbcat summary{cursor:pointer;padding:3px 0}details.rbcat table{margin-top:4px}details.rbcat td{vertical-align:top;padding:2px 6px 2px 0}
+/* feats on a narrow screen (71-feat-list.js; the lines look like the inventory's), and the choices of a feat (34-feat-choices.js) */
+.flist .invrow{gap:6px;padding-right:4px}.flist .invname{padding:10px 4px}.flist .fit,.flist .stars{flex:none;font-size:12px}.flook{margin-top:-6px;padding:0 4px 8px 1.6em}.fotxt.all{white-space:pre-wrap}.flasks{padding:0 4px 8px}.flist .open .flasks{padding:0 12px 8px}.flempty{padding:8px 4px}.flempty.target{background:var(--hl);border-radius:8px}.flpick{display:flex;gap:6px;align-items:center;margin-top:2px}.flpick .fobox{flex:1;min-width:0}.flist .fobox{display:block}.flist .fobox input,.flist .invedit input,.flist .invedit select{width:100%!important;box-sizing:border-box;min-height:40px;font-size:16px}
+.flsay{white-space:pre-wrap;line-height:1.45}.flist .invedit p{margin:8px 0 0}.flbox>span:first-child{display:block;font-size:12px;color:var(--mut)}.eitrfree{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;padding:6px 10px;background:var(--soft);border-radius:8px}@media(pointer:coarse){.eitrfree .btn,.flist .invedit .btn,.flpick .btn{min-height:40px;min-width:40px;padding:3px 14px}.foread{min-height:36px;margin-top:4px}}
+.fpd{margin:4px 0;max-width:560px}.fpb{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:left;min-height:32px}.fpl{border:1px solid var(--acc);border-radius:8px;background:var(--card);margin-top:2px;overflow:hidden}.fpl>input{width:calc(100% - 12px)!important;margin:6px;box-sizing:border-box}.fprows{max-height:min(380px,55vh);overflow:auto;overscroll-behavior:contain}.fpo{display:block;width:100%;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;text-align:left;padding:8px 10px;cursor:pointer}.fpo:first-child{border-top:0}.fpo:hover,.fpo[aria-selected=true]{background:var(--hl)}.fpo b,.fpo span{display:block}.fpo span{color:var(--mut);font-size:12.5px;line-height:1.4}.fpsay{padding:4px 8px;border-left:3px solid var(--soft-line);background:var(--soft);margin-top:3px;white-space:pre-wrap}.fopt{padding:5px 0;border-top:1px solid var(--line);font-size:13px;white-space:pre-wrap}.fopt.on{background:var(--hl)}
+@media(pointer:coarse){.fpb{min-height:44px}.fpl>input{font-size:16px;min-height:40px}}
 /* welcome panel (85-saves.js): shown on opening when there is a character from last time */
 #startBar:not([hidden]){display:grid;place-items:center;backdrop-filter:blur(2px)}
 #startBar .wel{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px #000a;padding:22px 26px;width:min(520px,92vw);text-align:center}
@@ -318,7 +323,7 @@ body>header{padding-right:130px}
 #bSheet{position:fixed;top:6px;right:10px;z-index:30;background:var(--sm);color:#fff;border:1px solid #d8b878;border-radius:16px;padding:5px 14px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 6px #0005}
 #bSheet[aria-pressed=true]{background:#fff;color:var(--sm)}
 #bSheet:focus-visible{outline:3px solid #ffd98a}
-#sheet{position:fixed;top:var(--strip,0px);right:0;bottom:0;width:var(--sw);overflow:auto;background:#d6d0c2;z-index:20;box-shadow:-4px 0 18px #0003;container-type:inline-size;padding:0 12px 24px}
+#sheet{position:fixed;top:var(--strip,0px);right:0;bottom:0;width:var(--sw);overflow:auto;background:#d6d0c2;z-index:20;box-shadow:-4px 0 18px #0003;container:sheet/inline-size;padding:0 12px 24px}
 @media(min-width:1200px){body.sheet-open>header,body.sheet-open>nav,body.sheet-open main{margin-right:var(--sw)}}
 @media(max-width:1199px){#sheet{width:100vw}body.sheet-open #side{z-index:25}}
 /* Narrow windows and phones: the header buttons wrap and scroll away with the page; the tabs stay at the top as one strip
@@ -329,7 +334,9 @@ body>header{padding-right:130px}
   body>header .right{margin-left:0;flex:1 1 auto;flex-wrap:wrap;min-width:0}
   body>nav{top:var(--strip,0px);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 4px}body>nav::-webkit-scrollbar{display:none}body>nav button{flex:none;white-space:nowrap}
   #bSheet{top:auto;bottom:14px;right:14px;padding:9px 18px}
-  #sheet .sbar{padding-right:2px;flex-wrap:wrap}#sheet,main{padding-bottom:64px}
+  #sheet .sbar{padding-right:2px}main{padding-bottom:64px}
+  /* open, the Close button is a strip under the sheet, so it never lies over a number */
+  body.sheet-open:not(.embedded) #sheet{bottom:46px}body.sheet-open #bSheet{left:0;right:0;bottom:0;height:46px;border:0;border-top:1px solid #d8b878;border-radius:0;box-shadow:none;font-size:15px}
 }
 @media(max-width:600px){
   main,main>*,.cols>*{min-width:0}#view{width:100%}
@@ -347,6 +354,7 @@ body>header{padding-right:130px}
   .more{position:static!important}body>header{position:relative}.more .menu{left:10px;right:10px}.more .menu button{padding:10px}
 }
 #sheet .sbar{position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:center;background:#d6d0c2;padding:8px 140px 8px 2px;color:#3a2a20}
+.sbar b{white-space:nowrap}.sbar .small{flex:1}.sbar .btn,.sbot .btn{flex:none}.sbot{display:none;gap:8px;justify-content:center;padding:4px 0 8px}#sheet.nobar .sbar{display:none}#sheet.nobar .sbot{display:flex}
 .pg{background:#faf6ec;color:#111;font:clamp(9px,1.36cqw,13.5px)/1.3 Arial,Helvetica,sans-serif;margin:6px auto 16px;padding:2.2em 2.6em 1.2em;border-top:1.5em solid var(--sm);box-shadow:0 2px 8px #0002;max-width:1100px}
 .pg{color-scheme:light;--ink:#111;--mut:#5b6475;--line:#d9dde5;--card:#fff;--card2:#fafbfc;--link:#4a2c91;--acc:#5a3e8a;--acc-ink:#fff;--ok:#1f7a3d;--bad:#b3261e;--warn:#a35a00;--in:#fff;--in-line:#c5cad4;--star-off:#d5d9e0;--soft:#faf8ff;--soft-line:#e4dcf5;--hl:#f1ecfb}
 .pg .st{display:flex;align-items:baseline;gap:1em;flex-wrap:wrap}
@@ -410,6 +418,28 @@ body.embedded.sheet-open{overflow:hidden}.pg .sayn,.pg .sn.sayn{cursor:pointer;c
 .pg .chart{font-size:.72em}
 .pg .sinset .card{border:0;background:none;padding:0;margin:0 .2em;font-size:.95em}.pg .sinset .card h2{font-size:1.05em}
 .pg .huse,.pg .huse .small{font-size:12px}
+/* The sheet on a phone (or any panel under 600 px): the same pages in one column at a readable size, instead of the paper page made
+   small. Printing is not touched: there #sheet is no container, so none of this applies. */
+@container sheet (max-width:600px){
+  #sheet .sbar{position:static;padding:8px 2px}.sbar b{display:none}
+  .pg{font-size:13px;padding:10px 12px 12px;border-top-width:8px;margin:0 -6px 10px}
+  .pg .sname{font-size:2em}.pg .stag{display:none}.pg .sl{font-size:10px;letter-spacing:0}.pg .note,.pg .snote,.pg p.small{font-size:12px}
+  .pg .g1,.pg .g2,.pg .g3{grid-template-columns:minmax(0,1fr);gap:0}
+  .pg .srow{flex-wrap:wrap}.pg .srow>.sf{min-width:min-content}.pg .srow>.w5,.pg .srow>.wide,.pg .ac>.w3{flex-basis:100%}
+  .pg .ids>.sf{flex-basis:20%}.pg .ids>.w3{flex-basis:40%}.pg .ids>.w2{flex-basis:55%}
+  .pg .acp>.sf{flex-basis:21%}
+  .pg .sixab{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 6px}.pg .sixab>.sh{grid-column:1/-1}.pg .abh{display:none} /* a tile per ability: name, score, modifier */
+  .pg .ab{grid-template-columns:minmax(0,1fr);gap:3px;margin:0}.pg .abl{font-size:1.1em}.pg .bx{font-size:1.3em}
+  .pg .sv5{grid-template-columns:6.6em 1fr 1fr 1.6fr 1fr 1fr}.pg .sv5 .bx{font-size:1.1em;padding:.4em 0;white-space:nowrap}.pg .sv5.hd span{font-size:10px}
+  .pg .atk{grid-template-columns:1fr 1fr;padding-bottom:.5em;border-bottom:1px solid #bbb}.pg .atk>.sf{min-width:0;overflow-wrap:anywhere}.pg .atk>:nth-child(1),.pg .atk>:nth-child(3){grid-column:1/-1}.pg .atk>:nth-child(3){order:1}
+  .pg table.sab,.pg table.sab tbody,.pg table.sab tr,.pg table.sab td{display:block;width:auto!important}.pg table.sab{font-size:1em}.pg table.sab tr{padding:.3em 0;border-bottom:1px solid #ddd}.pg table.sab td{padding:.1em .2em}
+  .pg .scol2,.pg .sstory .sbs{columns:1!important;font-size:1em}.pg .scol2>div{margin:.5em 0}
+  .pg .gear tbody{display:block}.pg .gear tr{display:flex;flex-wrap:wrap;gap:0 12px;border-bottom:1px solid #666;padding:.3em 0}.pg .gear tr:has(th){display:none}.pg .gear td{border:0;padding:.05em .2em}.pg .gear td:first-child,.pg .gear td:last-child{flex:0 0 100%}.pg .gear td:empty{display:none}
+  .pg .gear td:nth-child(2)::before{content:"Market "}.pg .gear td:nth-child(3)::before{content:"Paid "}.pg .gear td:nth-child(4)::before{content:"Sells for "}
+  .pg .spl{grid-template-columns:4em minmax(0,1fr)}.pg .spln{grid-template-columns:1fr;gap:.45em}.pg .splm{gap:.2em 1.2em}
+  .pg .chart{display:block;overflow-x:auto;font-size:11px}.pg .chart td{min-width:3em}.pg .chart td:not(.n){min-width:12em} /* slides on its own */
+  .pg .sstory{flex-direction:column}.pg .sart{flex:none;width:100%}.pg .pf{display:none}
+}
 /* abilities to use: the block on the sheet and in Play (82-abilities-view.js) */
 .pg .shbtn{display:flex;justify-content:space-between;align-items:center;gap:1em}.pg .shbtn .btn{font:600 11px/1.5 Arial,sans-serif;text-transform:none;letter-spacing:0;padding:1px 10px}
 .abuses{container-type:inline-size;font-size:12.5px;line-height:1.35}
@@ -479,7 +509,7 @@ body.embedded #plLog{max-height:88px}body.embedded #plLog .roll{padding:1px 3px}
 </head>
 <body>
 <header>
-  <h1>MF1 Character Builder <span class="mut" style="color:#bfb3e0;font-weight:400">v0.55/*__EDITION_NAME__*/ · <span id="ncls"></span> classes</span></h1>
+  <h1>MF1 Character Builder <span class="mut" style="color:#bfb3e0;font-weight:400">v0.56.1/*__EDITION_NAME__*/ · <span id="ncls"></span> classes</span></h1>
   <div class="sum" id="hsum"></div>
   <div class="right noprint">
     <span id="modeSw" class="modesw" role="group" aria-label="Build or play (P)" title="Build the character, or play it at the table (P)"></span>

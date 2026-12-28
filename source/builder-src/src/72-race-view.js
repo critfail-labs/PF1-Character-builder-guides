@@ -57,8 +57,9 @@ function raceCustomView(R) {
   });
   // Size
   const sz = RB.sizes.find(x => x.n === sizeNow) || {};
-  const sizeReqOk = !sz.pre || (sizeNow === 'Large' ? !(typeNow === 'Humanoid' && !/giant/i.test(r.subtype || '')) : sizeNow === 'Tiny' ? /aberration|construct|dragon|fey|outsider|plant/i.test(typeNow) : true);
-  const sizeRow = qualityInfo({ req: sz.pre || '', reqOk: sizeReqOk, applies: esc(sizeSummary(r.size)) + ' <span class="mut">(applied to your numbers)</span>', text: rbOptText(RB.sizeText, r.size), ruleName: 'Size Quality' });
+  const typeSize = (ti.sizes || []).includes(sizeNow); // a Gambit type that qualifies all the same (22-gambit-races.js)
+  const sizeReqOk = !sz.pre || typeSize || (sizeNow === 'Large' ? !(typeNow === 'Humanoid' && !/giant/i.test(r.subtype || '')) : sizeNow === 'Tiny' ? /aberration|construct|dragon|fey|outsider|plant/i.test(typeNow) : true);
+  const sizeRow = qualityInfo({ req: (sz.pre || '') + (typeSize ? `; ${typeNow} qualifies too (Gambit house rule)` : ''), reqOk: sizeReqOk, applies: esc(sizeSummary(r.size)) + ' <span class="mut">(applied to your numbers)</span>', text: rbOptText(RB.sizeText, r.size), ruleName: 'Size Quality' });
   // Speed
   const ft = speedFeet(r.speed);
   const speedRow = qualityInfo({ applies: `base speed ${ft ?? '?'} ft. <span class="mut">(applied)</span>` + (r.speed === 'Slow Speed' && sizeNow === 'Medium' ? '; Medium + slow: speed is never reduced by armor or encumbrance' : ''), text: rbOptText(RB.speedText, r.speed), ruleName: 'Base Speed Quality' });

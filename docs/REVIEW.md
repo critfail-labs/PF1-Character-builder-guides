@@ -1,6 +1,6 @@
 # MathFinder copy: what to review
 
-**v0.55 (2026-12-28).** Two pages from one source, normal and light, with the same texts. New texts: guides for the 12 builds of one Gambit character (own work). Same rules data and license lines as v0.53. The page files are ISO 8859-15: don't save them again as UTF-8.
+**v0.55 and v0.56.1 (2026-12-28).** Two pages from one source, normal and light, with the same texts. New texts: guides for the 12 builds of one Gambit character (own work). Same rules data and license lines as v0.53. The page files are ISO 8859-15: don't save them again as UTF-8. Searching by a printed name works from fingerprints; the names themselves are not in the source. In `tests/sin-magic.js` the check "a feat by the name in the book" fails here on purpose, because the test holds this edition's name.
 
 **v0.53 (2026-12-27).** New texts: the companion guides (own work; links go to the open rules texts) and two more Gambit house-rule items. Of the rules data only the familiars changed. No new sources, so Section 15 is the same.
 

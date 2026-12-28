@@ -48,10 +48,10 @@ CLASS_RULES.Cleric = {
   key: 'Wis',
   doms() { return domainsOf('Cleric'); },
   companionLevel(n) { return this.doms().some(d => /^(Animal|Fur Subdomain|Feather Subdomain)$/.test(d.n)) && n >= 4 ? n - 3 : 0; },
-  calc(R, M, n) {
+  calc(R, M, n, E) {
     const extra = 2 * chosenFeats().filter(f => /^extra channel$/i.test(f.n)).length + (C.traits.some(t => t.n === 'Exalted of the Society') ? 1 : 0);
     const sermons = hasArch('Evangelist') ? [1, 9, 15].filter(l => l <= n).length : 0; // sermonic performance takes the place of these three dice
-    R.cleric = { n, dice: replacedBy('channel energy') ? 0 : Math.ceil(n / 2) - sermons + channelDice(C.channel === 'negative'), uses: 3 + M.Cha + extra, dc: 10 + Math.floor(n / 2) + M.Cha, neg: C.channel === 'negative',
+    R.cleric = { n, dice: replacedBy('channel energy') ? 0 : Math.ceil(n / 2) - sermons + channelDice(C.channel === 'negative'), uses: 3 + M.Cha + extra, dc: 10 + Math.floor(n / 2) + M.Cha + channelDcMore(E), neg: C.channel === 'negative',
       powers: this.doms().map(d => ({ d, ps: domainPowers(d, M, n) })) };
     if (this.doms().length && !domainRules('Cleric').some(r => r.noSlots)) R.domainSlots = true;
   },
@@ -95,14 +95,14 @@ CLASS_RULES.Warpriest = {
   },
   sacred(base) { const fw = lc(C.focusWeapon || ''); return !!base && (featParamFor('Weapon Focus', base) || (fw && lc(base).replace(/s$/, '') === fw.replace(/s$/, ''))); },
   attackMods(base, w, a, n) { return !replacedBy('sacred weapon') && this.sacred(base) ? [{ src: 'Sacred weapon', dice: sizedDice('Warpriest', 'Sacred Weapon Damage', sacredLevel(n)) }] : []; },
-  calc(R, M, n) {
+  calc(R, M, n, E) {
     const bl = blessingsHeld().map(blessRec).filter(Boolean);
     R.warpriest = { n, fervor: n >= 2 && !replacedBy('fervor') ? Math.max(1, Math.floor(n / 2) + M.Wis) : 0, fdice: lastNum('Warpriest', n, /fervor (\d)d6/i), bless: replacedBy('blessings') ? 0 : Math.min(13, 3 + Math.floor(n / 2)),
       dc: 10 + Math.floor(n / 2) + M.Wis, sw: sizedDice('Warpriest', 'Sacred Weapon Damage', sacredLevel(n)), swEnh: replacedBy('sacred weapon') ? 0 : lastNum('Warpriest', n, /sacred weapon \+(\d)/i), sa: replacedBy('sacred armor') ? 0 : lastNum('Warpriest', n, /sacred armor \+(\d)/i),
       // channel energy (4th): the fervor dice, two fervor uses each; positive or negative is C.channel (class choices card)
       chan: 0,
       powers: bl.map(b => ({ b, ps: powerList(b.text, M, n) })) };
-    const w = R.warpriest; if (n >= 4 && !replacedBy('channel energy') && w.fervor) w.chan = Math.floor(w.fervor / 2);
+    const w = R.warpriest; if (n >= 4 && !replacedBy('channel energy') && w.fervor) w.chan = Math.floor(w.fervor / 2); w.chanDc = w.dc + channelDcMore(E);
   },
   classCard(R, n) {
     const w = R.warpriest, k = domainPicks('Warpriest'), given = !(C.blessings || []).filter(Boolean).length && blessingsHeld().length, bs = given ? blessingsHeld() : C.blessings || [];
@@ -111,11 +111,11 @@ CLASS_RULES.Warpriest = {
       ${domainRuleText('Warpriest') ? `<div class="issue">${esc(domainRuleText('Warpriest'))}</div>` : ''}
       <div class="row">${replacedBy('blessings') ? '' : [0, 1].slice(0, Math.max(k, bs.filter(Boolean).length)).map(i => `<div style="flex:1;min-width:280px"><b>Blessing${k > 1 ? ' ' + (i + 1) : ''}</b>: ${given && bs[i] ? `<b>${esc(bs[i])}</b> <span class="small mut">(from your archetype)</span>` : bs[i] ? `${sq(rating('blessing', bs[i]))}<b>${esc(bs[i])}</b> <button class="btn x" data-act="clrBless" data-i="${i}">×</button>` : optPicker('bl' + i, (D.options.blessing || []).filter(b => !bs.includes(b.n.replace(/ Blessing$/, '')) && domainFits('Warpriest', blessBare(b))), 'blessing', b => { C.blessings = (C.blessings || ['', '']).slice(); C.blessings[i] = b.n.replace(/ Blessing$/, ''); }, 'Search blessings…')}${bs[i] ? optDetails(blessRec(bs[i]), 'blessing') : ''}</div>`).join('')}</div>
       ${w.powers.map(({ b, ps }) => `<h3>${esc(b.n)}</h3><ul class="small abils">${powerHtml(ps, n)}</ul>`).join('')}
-      <p class="small">Blessings ${w.bless}/day (DC ${w.dc}) · Fervor ${w.fervor ? `<b>${w.fervor}/day</b>, ${w.fdice}d6` : '—'} · Sacred weapon <b>${esc(w.sw)}</b>${w.swEnh ? `, +${w.swEnh} for ${n} rounds/day` : ''}${w.sa ? ` · Sacred armor +${w.sa} for ${n} minutes/day` : ''}${w.chan ? ` · Channel ${C.channel === 'negative' ? 'negative' : 'positive'} energy <b>${w.fdice}d6</b>, DC ${w.dc}, ${w.chan}/day (2 fervor each)` : ''}</p>
+      <p class="small">Blessings ${w.bless}/day (DC ${w.dc}) · Fervor ${w.fervor ? `<b>${w.fervor}/day</b>, ${w.fdice}d6` : '—'} · Sacred weapon <b>${esc(w.sw)}</b>${w.swEnh ? `, +${w.swEnh} for ${n} rounds/day` : ''}${w.sa ? ` · Sacred armor +${w.sa} for ${n} minutes/day` : ''}${w.chan ? ` · Channel ${C.channel === 'negative' ? 'negative' : 'positive'} energy <b>${w.fdice}d6</b>, DC ${w.chanDc}, ${w.chan}/day (2 fervor each)` : ''}</p>
       <p class="hint">Sacred weapon dice apply on the Attacks table to the focus weapon and every weapon with Weapon Focus, when larger than the weapon's own. Its enhancement bonus and sacred armor are buffs you switch on (add them under Other bonuses while active). Bonus combat feats use your warpriest level as BAB and fighter level for prerequisites.</p></div>`;
   },
   spellsNote(R) { return '<p class="small">Spontaneous casting: a warpriest can lose a prepared spell to cast a <i>cure</i> (positive) or <i>inflict</i> (negative) spell of the same level, as their deity allows. Fervor can cast a prepared spell that targets only themselves as a swift action.</p>'; },
-  sheetBoxes(R) { const w = R.warpriest; return statBox('', 'Sacred weapon', esc(w.sw) + (w.swEnh ? ` <span class="small">+${w.swEnh}</span>` : ''), null) + (w.fervor ? statBox('', 'Fervor', `${w.fdice}d6`, null, `${w.fervor}/day`) : '') + (w.bless ? statBox('', 'Blessings', w.bless + '/day', null, 'DC ' + w.dc) : '') + (w.chan ? statBox('', 'Channel ' + (C.channel === 'negative' ? 'negative' : 'positive'), `${w.fdice}d6`, null, `DC ${w.dc} · ${w.chan}/day`) : '') + (w.sa ? statBox('', 'Sacred armor', '+' + w.sa, null, R.warpriest.n + ' min/day') : ''); },
+  sheetBoxes(R) { const w = R.warpriest; return statBox('', 'Sacred weapon', esc(w.sw) + (w.swEnh ? ` <span class="small">+${w.swEnh}</span>` : ''), null) + (w.fervor ? statBox('', 'Fervor', `${w.fdice}d6`, null, `${w.fervor}/day`) : '') + (w.bless ? statBox('', 'Blessings', w.bless + '/day', null, 'DC ' + w.dc) : '') + (w.chan ? statBox('', 'Channel ' + (C.channel === 'negative' ? 'negative' : 'positive'), `${w.fdice}d6`, null, `DC ${w.chanDc} · ${w.chan}/day`) : '') + (w.sa ? statBox('', 'Sacred armor', '+' + w.sa, null, R.warpriest.n + ' min/day') : ''); },
   resources(R) { const w = R.warpriest; return [{ key: 'ferv', n: 'Fervor', v: w.fervor, unit: 'times', f: 'fervor' }, { key: 'bless', n: 'Blessings', v: w.bless, unit: 'times', f: 'blessing' }, { key: 'sw', n: 'Sacred weapon', v: w.swEnh ? w.n : 0, unit: 'rounds', f: 'sacred weapon' }]; },
   open(R, O) { if (!replacedBy('blessings') && blessingsHeld().length < domainPicks('Warpriest')) O.push({ id: 'blessings', label: 'CHECK', title: 'Warpriest blessings', body: `Pick ${domainPicks('Warpriest') > 1 ? 'two blessings' : 'a blessing'} from your deity on the Class tab.` }); deityOpen('Warpriest', replacedBy('blessings') ? [] : (C.blessings || []), O); },
   chartCol: { title: 'Sacred wpn', cell: l => { const n = levelsIn('Warpriest', l); return n ? colAt('Warpriest', 'Sacred Weapon Damage', n) : ''; } },

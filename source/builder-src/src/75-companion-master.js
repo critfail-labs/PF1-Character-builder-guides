@@ -92,7 +92,7 @@ const MASTER_RULES = [
   { feat: 'Devotion against the Unnatural', give: G => G.text('+2 morale on saves against spells and abilities of aberrations, outsiders and undead; immune to unnatural aura') },
   { feat: 'Disruptive Companion', give: G => G.text('Enemies within its reach: concentration DC +2, and no taking 10') },
   { feat: 'Evolved Companion', give: (G, n, { param }) => G.text(`Evolution (1 point): ${param || 'your choice'}`) },
-  { feat: 'Totem Beast', give(G, n, { hd, param }) { const k = Object.keys(ANIMAL_FOCI['']).find(x => lc(x) === lc(param)); if (k) giveFocus(G, k, focusFx(ANIMAL_FOCI[''][k], hd)); else G.text('One animal aspect as a hunter of its Hit Dice (write it after the feat: Totem Beast (Bear))'); } },
+  { feat: 'Totem Beast', give(G, n, { hd, param }) { const k = Object.keys(ANIMAL_FOCI['']).find(x => lc(x) === lc(param)); if (k) giveFocus(G, k, focusFx(ANIMAL_FOCI[''][k], hd)); else if (pickSays('Totem Beast', param)) G.text(`${param}: ${pickSays('Totem Beast', param)}`); else G.text('One animal aspect as a hunter of its Hit Dice (choose it on the Feats tab)'); } },
 ];
 /** Hunter tactics: the character's teamwork feats, which the companion has as well. */
 function sharedTeamwork() {

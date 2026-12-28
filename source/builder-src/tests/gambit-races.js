@@ -40,6 +40,11 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     const sum = GAMBIT_RACES.map(r => r.type.rp + r.abil.rp + r.traits.reduce((s, t) => s + t.rp, 0))[0]; C.gambit = true; render(); press('racePointsOn'); is('its price', [rpTotal().tot, rpTotal().open, ownRace(GS).total], [sum, 0, sum]); ok('own traits count as taken', !parts.some(p => buys().includes(p)));
     press('ownDrop', 'Ebon Vampire'); is('points back', rpTotal().tot, sum - 5); press('rbtAdd', 'Ebon Vampire'); is('and spent again', rpTotal().tot, sum); is('nothing to ask for a greater shade', open(), []);
 
+    // Shadeborne qualify for the Tiny size
+    const sizeInfo = () => field('race.points.size').closest('tr').querySelector('.qinfo'), refused = () => !!sizeInfo().querySelector('.bad'); choose('race.points.size', 'Tiny'); is('Tiny costs 4 more', rpTotal().tot, sum + 4);
+    ok('a greater shade may be Tiny', !refused() && /Shadeborne qualifies too \(Gambit house rule\)/.test(sizeInfo().textContent)); is('and is', [sizeNameNow(), raceMods().Dex], ['Tiny', 2]); choose('race.points.type', 'Humanoid'); ok('a humanoid may not', refused()); choose('race.points.type', 'Shadeborne'); ok('nor is the type picked by hand refused', !refused());
+    choose('race.points.size', 'Large'); ok('Large is as before', !/Gambit/.test(sizeInfo().textContent));
+
     // its parts on another race
     start(true, 'Human'); press('racePointsOn'); for (const p of parts) press('rbtAdd', p); const free = rpTotal().tot; choose('race.points.type', 'Shadeborne'); is('the type costs 8', rpTotal().tot - free, 8); is('ask the GM', open(), ['gambit-race:' + GS]);
     ok('note beside each trait', parts.every(p => [...document.querySelectorAll('#view tr[data-s]')].some(tr => tr.querySelector(`[data-rbt="${p}"]`) && /greater shades only/.test(tr.textContent) && /you need to play a greater shade; ask your GM/.test(tr.textContent))));

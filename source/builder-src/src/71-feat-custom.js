@@ -36,12 +36,12 @@ function featBuyCard() {
   return `<div class="row" style="margin-top:6px"><span class="pill p-house">HOUSE RULE</span><b>Buy a feat (Gambit)</b>
     <button class="btn use" data-act="buyFeat">Buy a feat: ${gp(featPrice(n))}</button>
     <span class="small">${n ? `${n} bought for ${gp(boughtTotal())} (counted against wealth)` : 'None bought yet'}</span>
-    <label class="small mut">Prices: ${inp('featPrices', 'text', `style="width:200px" placeholder="${FEAT_PRICES_DEFAULT}"`)}</label></div>
-    <p class="hint">Each bought feat costs the next price in the list; after the list, each keeps growing by its last step. Removing a bought slot (×) moves the later ones down a price.</p>`;
+    </div><details class="hint"><summary>Prices</summary><label>${inp('featPrices', 'text', `style="width:200px" placeholder="${FEAT_PRICES_DEFAULT}" aria-label="Prices of bought feats"`)}</label>
+    <p>Each bought feat costs the next price in the list; after the list, each keeps growing by its last step. Removing a bought slot (×) moves the later ones down a price.</p></details>`;
 }
 /** Rule panel for a feat name: the reference text, or the description of a custom feat. */
 function featRuleHtml(n) {
-  const f = findFeat(n); if (f) return ruleHtml(f, 'feat');
+  const f = findFeat(n); if (f) return ruleHtml(f, 'feat') + featOptionsHtml(n);
   const d = (C.featDesc || {})[n];
   return `<h3>${esc(n)} <span class="pill p-house">CUSTOM</span></h3>${d ? `<pre>${esc(d)}</pre>` : '<p class="mut small">Not in the reference files. Add what it does in the box under it on the Feats tab.</p>'}${(C.featFx || {})[n] ? `<p class="small"><b>Effect used in numbers:</b> ${esc(C.featFx[n])}</p>` : ''}`;
 }

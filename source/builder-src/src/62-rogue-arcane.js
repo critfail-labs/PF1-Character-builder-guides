@@ -101,16 +101,17 @@ CLASS_RULES.Wizard = {
   classCard(R, n) {
     const sc = schoolGone() ? null : (D.options.school || []).find(x => x.n === C.school);
     return `<div class="card"><h2>Wizard: school and bond</h2><div class="row">${schoolGone() ? `<span class="small">No arcane school (${esc(replacedBy('arcane school'))}).</span>` : `<label>Arcane school ${sel('school', [['', '—'], ...schoolOpts()])}</label>`}
-      ${Array.from({ length: oppositionCount() }, (_, i) => `<label>${i ? '' : 'Opposition '}${sel('opp.' + i, [['', '—'], ...oppositionOpts(i)])}</label>`).join('')}<label>Arcane bond ${inp('arcaneBond', 'text', 'list="bondList" style="width:200px" placeholder="familiar or bonded item"')}</label></div>${bondDatalist()}
+      ${sinMagic() ? sinOppHtml(sinMagic()) : Array.from({ length: oppositionCount() }, (_, i) => `<label>${i ? '' : 'Opposition '}${sel('opp.' + i, [['', '—'], ...oppositionOpts(i)])}</label>`).join('')}<label>Arcane bond ${inp('arcaneBond', 'text', 'list="bondList" style="width:200px" placeholder="familiar or bonded item"')}</label></div>${bondDatalist()}
       ${sc ? optDetails(sc, 'school') : ''}
       ${sc && !schoolPowersGone() ? `<h3>Powers</h3><ul class="small abils">${powerHtml(optionPowers(sc, parentRec('school', sc), R.mod).filter(p => p.lvl <= n), n)}</ul>` : ''}
-      <p class="hint">A focused school (listed under its school) replaces some of the school's powers. A specialist gets one extra spell slot per spell level for a spell of the school. Preparing a spell from an opposition school uses two slots.</p></div>`;
+      ${sinMagic() ? `<p class="small">${sinNote(sinMagic())}</p>` : ''}
+      <p class="hint">A focused school (listed under its school) replaces some of the school's powers. ${sinMagic() ? '' : 'A specialist gets one extra spell slot per spell level for a spell of the school. Preparing a spell from an opposition school uses two slots.'}</p></div>`;
   },
-  spellsNote(R) { return C.school && !schoolGone() && !isSchool(/^Universalist/) ? `<p class="small">${esc(C.school)}: one extra slot per spell level for a ${esc(schoolWord())} spell (counted as "+1" above).${(C.opp || []).filter(Boolean).length ? ' Opposition: ' + C.opp.filter(Boolean).map(esc).join(', ') + ' (two slots each).' : ''}</p>` : ''; },
-  open(R, O) { if ((C.opp || []).filter(Boolean).length < oppositionCount()) O.push({ id: 'opp', label: 'CHECK', title: 'Opposition schools', body: 'A specialist wizard picks two opposition schools (one for an elemental school), a familiar adept one more. Set them in the Wizard card on the Class tab.' }); },
+  spellsNote(R) { if (sinMagic()) return `<p class="small">${sinNote(sinMagic())} The two slots are counted as "+2" above.</p>`; return C.school && !schoolGone() && !isSchool(/^Universalist/) ? `<p class="small">${esc(C.school)}: one extra slot per spell level for a ${esc(schoolWord())} spell (counted as "+1" above).${(C.opp || []).filter(Boolean).length ? ' Opposition: ' + C.opp.filter(Boolean).map(esc).join(', ') + ' (two slots each).' : ''}</p>` : ''; },
+  open(R, O) { sinOpen(R, O); if (oppSchools().length < oppositionCount() && !(sinMage() && C.school && !sinMagic())) O.push({ id: 'opp', label: 'CHECK', title: 'Opposition schools', body: 'A specialist wizard picks two opposition schools (one for an elemental school), a familiar adept one more. Set them in the Wizard card on the Class tab.' }); },
 };
 // the drop-down of schools: each school with its focused schools under it
-const schoolOpts = () => (D.options.school || []).filter(x => !x.parent).flatMap(x => [[x.n, x.n], ...D.options.school.filter(y => y.parent === x.n).map(y => [y.n, '\u00a0\u00a0\u00a0' + y.n.replace(/^(Hidden Devil Empire|Hidden Desert Satrapy|Hidden Capital City): /, '')])]);
+const schoolOpts = () => (D.options.school || []).filter(x => !x.parent && (!sinMage() || SIN_SCHOOLS[x.n.replace(/ School$/, '')] || x.n === (optFind('school', C.school) || {}).n)).flatMap(x => [[x.n, x.n], ...D.options.school.filter(y => y.parent === x.n).map(y => [y.n, '\u00a0\u00a0\u00a0' + y.n.replace(/^(Hidden Devil Empire|Hidden Desert Satrapy|Hidden Capital City): /, '')])]);
 // arcane bond suggestions: the bonded objects, then every familiar (builder-ref familiar list)
 const bondDatalist = () => { datalist('bondList', 'bond' + hasArch('Undead Master') + (COPT.get('familiar-wizard-familiars') || []).length, () => [...(hasArch('Undead Master') ? ['Corpse companion'] : []), 'Bonded object: amulet', 'Bonded object: ring', 'Bonded object: staff', 'Bonded object: wand', 'Bonded object: weapon', ...(COPT.get('familiar-wizard-familiars') || []).map(r => 'Familiar: ' + r.n)].map(n => `<option value="${esc(n)}"></option>`).join('')); return ''; };
 
@@ -133,6 +134,6 @@ for (const cls of ['Rogue', 'Rogue (Unchained)']) CLASS_RULES[cls].todo = functi
 CLASS_RULES.Wizard.todo = function () {
   const opp = oppositionCount();
   return [{ tab: 'class', t: 'Choose an arcane school', done: !!C.school || schoolGone(), focus: '[data-p="school"]' },
-    ...(opp ? [{ tab: 'class', t: `Choose ${['', 'one opposition school', 'two opposition schools', 'three opposition schools'][opp]}`, done: (C.opp || []).filter(Boolean).length >= opp, focus: '[data-p="opp.0"]' }] : []),
+    ...(opp ? [{ tab: 'class', t: `Choose ${['', 'one opposition school', 'two opposition schools', 'three opposition schools'][opp]}`, done: oppSchools().length >= opp, focus: sinMagic() && !sinChoice() ? '[data-p="opp.2"]' : '[data-p="opp.0"]' }] : []),
     { tab: 'class', t: 'Choose an arcane bond (familiar or bonded item)', done: !!C.arcaneBond, focus: '[data-p="arcaneBond"]' }];
 };

@@ -60,7 +60,7 @@ function pickerAdd(id) {
 }
 // Exact name first, then the first option that starts with the text, then the first that contains it.
 function pickerMatch(cfg, q) {
-  if (!q) return null; const exact = cfg.find(q); if (exact) return { rec: exact, exact: true };
+  if (!q) return null; q = rulesName(q); const exact = cfg.find(q); if (exact) return { rec: exact, exact: true };
   const l = lc(q); const o = cfg.opts.find(x => lc(x.v).startsWith(l)) || cfg.opts.find(x => lc(x.v).includes(l) || lc(x.label || '').includes(l));
   const rec = o && cfg.find(o.v); return rec ? { rec, exact: false } : null;
 }

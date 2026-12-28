@@ -51,7 +51,7 @@ const STEP_TODO = {
       { t: bad ? `${bad} feat${bad > 1 ? 's' : ''} with prerequisites not met` : 'Feat prerequisites met', done: !bad },
       ...repeatedFeats().map(l => ({ t: `${l.n} is taken ${l.copies.length} times: swap one for another feat`, done: false })),
       ...bareWeaponFeats().map(f => ({ t: `Choose the weapon for ${f.n}`, done: false, focus: '[data-wfeat]' })),
-      ...featPicksOpen().map(f => ({ t: `Make the choice for ${f.n.replace(/\s*\(.*\)$/, '')} (${featPickSpec(f.n).what})`, done: false, focus: '[data-fpick]' })),
+      ...featPicksOpen().map(f => ({ t: `Make the choice for ${f.n.replace(/\s*\(.*\)$/, '')} (${featPickSpec(f.n).what})`, done: false, focus: '.issue [data-fpick],.issue [data-fpopen]' })),
     ];
   },
   traits() {

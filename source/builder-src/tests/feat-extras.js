@@ -17,6 +17,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   for (let i = 0; i < 3; i++) await page.click('[data-act="buyFeat"]');
   console.log('bought', await page.evaluate(() => JSON.stringify(C.bonusFeats)), 'wealth', await page.evaluate(() => JSON.stringify(R.wealth)));
   console.log('next button:', await page.textContent('[data-act="buyFeat"]'), 'featPrice(5)=', await page.evaluate(() => featPrice(5)));
+  await page.click('details:has(> label [data-p="featPrices"]) > summary');
   await page.fill('input[data-p="featPrices"]', '2000, 4000, 16000'); await page.keyboard.press('Tab');
   console.log('x4 prices', await page.evaluate(() => [0,1,2,3,4].map(featPrice).join(',')), 'total', await page.evaluate(() => R.wealth.feats));
   await page.click('[data-act="addBonusFeat"]');

@@ -109,7 +109,7 @@ const SOUL_USES = {
   'soul-commerce': {
     'bring the market': { form: () => { const L = C.gear.map((g, i) => [g, i]).filter(([g]) => marketMagic(g)); return heroSel('swap', [['', 'only sell'], ...L.map(([g, i]) => [i, `swap ${g.item} (${gp(+g.market)})`])], 'Trade in a magic item'); },
       go: ({ f }) => { let said = 'The stall is here for 8 hours. It buys anything, for gold.'; const g = f.swap !== '' && f.swap != null ? C.gear[+f.swap] : null;
-        if (g) { const x = marketSwap(+g.market); if (!x) return { no: `No magic item is worth between ${gp(+g.market * 0.75)} and ${gp(+g.market)}.` }; const was = g.item; C.gear.splice(+f.swap, 1); foundGear(x.n, x.gp, `was ${was} (Bring The Market)`); said += ` ${was} became ${x.n} (${gp(x.gp)}).`; }
+        if (g) { const x = marketSwap(+g.market, g.item); if (!x) return { no: `No magic item is worth between ${gp(+g.market * 0.75)} and ${gp(+g.market)}.` }; const was = g.item; C.gear.splice(+f.swap, 1); foundGear(x.n, x.gp, `was ${was} (Bring The Market)`); said += ` ${was} became ${x.n} (${gp(x.gp)}).`; }
         heroStart({ kind: 'market', n: 'Bring The Market', t: 'A 10 ft. by 10 ft. stall buys your items for gold, with no limit.', dur: '8 hours' }); return said; } },
     'power of coin': { form: () => heroNum('gold', 'gold', 100) + ' ' + heroText('what', 'component, e.g. diamond dust'), go: ({ f }) => { const n = Math.floor(+f.gold || 0); if (n <= 0) return { no: 'How much gold do you crush?' };
       if (n > PLAY_LEFT()) return { no: `You have ${gp(PLAY_LEFT())} left.` }; const what = cap(S(f.what).trim() || 'spell components'); C.gear.push({ item: `${what} (${n.toLocaleString('en-US')} gp worth)`, market: n, how: 'bought', effects: '', note: 'Power of Coin' }); return `${gp(n)} became ${lc(what)} worth ${gp(n)}. It is on your gear list.`; } },
@@ -155,7 +155,7 @@ const PLAY_LEFT = () => R ? Math.max(0, Math.floor(R.wealth.left)) : 0;
 const marketMagic = g => +g.market > 0 && ((findItem(g.item) || {}).cl || /^\+\d/.test(S(g.item)) || /^(wand|scroll|potion|staff) of /i.test(S(g.item)));
 const MARKET = lazyList(() => D.items.filter(x => x.gp > 0 && x.cl && !/^(artifacts|other-|cursed)/.test(x.g || '')));
 /** A random magic item worth 75% to 100% of a price. */
-const marketSwap = v => { const L = MARKET().filter(x => x.gp <= v && x.gp >= v * 0.75); return L[Math.floor(Math.random() * L.length)] || null; };
+const marketSwap = (v, was) => { const L = MARKET().filter(x => x.n !== was && x.gp <= v && x.gp >= v * 0.75); return L[Math.floor(Math.random() * L.length)] || null; };
 
 Object.assign(HERO_ACTS, {
   luck8: a => { waitFor('Prepared Cheat', { add: 8 }); heroEnd(a.id); heroSay('Prepared Cheat: your next d20 roll here gets +8.'); },

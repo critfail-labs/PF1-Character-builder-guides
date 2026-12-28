@@ -1,4 +1,4 @@
-Critical Fail Labs - MF1 Roll20 Helper (v0.6.12)
+Critical Fail Labs - MF1 Roll20 Helper (v0.6.14)
 =============================================
 
 What it does

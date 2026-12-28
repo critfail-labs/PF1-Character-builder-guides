@@ -45,7 +45,7 @@ function sheetPage1(R) {
   <div class="srow">${sbox('Personality / notes', `<input data-p="notes" value="${esc(C.notes)}" placeholder="One line: how this character talks and acts" aria-label="Personality">`, 'wide')}</div>`;
   h += shead('Buffs and conditions') + buffCard('sheet'); // 94-buffs.js
   // abilities | defense
-  h += `<div class="sgrid g1"><div>${shead('Ability scores')}<div class="abh"><span></span><span>Score</span><span>Modifier</span></div>
+  h += `<div class="sgrid g1"><div class="sixab">${shead('Ability scores')}<div class="abh"><span></span><span>Score</span><span>Modifier</span></div>
    ${ABIL.map(a => `<div class="ab"><span class="abl">${a.toUpperCase()}</span>${sn('abil.' + a, abilText(R.abil[a]), 'abil.' + a, 'bx u')}${sn('mod.' + a, sgn(R.mod[a]), 'mod.' + a, 'bx')}</div>`).join('')}</div>
    <div>${shead('Defense')}${sheetDefense(R)}</div></div>`;
   // saves | initiative, speed, combat
@@ -183,16 +183,16 @@ function sheetPage3(R) {
 function sheetSpells(K) {
   const i = K.ci.idx, book = bookWithBonus(K), spont = SB.spont;
   const lvls = Object.keys(K.spd).map(Number).sort((a, b) => a - b);
-  const opp = (C.opp || []).filter(Boolean);
+  const opp = K.ci.cls === 'Wizard' ? oppSchools() : [];
   const bonus = lvls.filter(s => s > 0).map(s => K.spd[s].bonus || 0).join('/');
   let h = shead(`Spells - ${K.ci.cls} ${K.ci.lv}${C.school && /wizard/i.test(K.ci.cls) ? ' (' + C.school.replace(/ School$/, '') + ')' : ''}`);
-  h += `<div class="sline3">CL ${sn('cl' + i, K.cl, 'cl.' + i, 'u')} &nbsp; Concentration ${sn('conc' + i, sgn(K.conc.total), 'conc.' + i)} &nbsp; DC 10 + level ${sgn(R.mod[K.ca])} (${K.ca})${Object.entries(K.dcSchool).map(([k, v]) => ` (+${v} ${esc(k)})`).join('')}${opp.length ? ` &nbsp; Opposition: ${opp.map(esc).join(', ')}` : ''}<br><span class="small">Bonus spells (${K.ca} ${R.abil[K.ca].total}): ${bonus || 'none'}${K.domainSlots ? ` · ${K.slotLabel || 'domain'} slot: +1 each level` : ''} · ${spont ? 'spells known' : 'spells prepared'}</span></div>`;
+  h += `<div class="sline3">CL ${sn('cl' + i, K.cl, 'cl.' + i, 'u')} &nbsp; Concentration ${sn('conc' + i, sgn(K.conc.total), 'conc.' + i)} &nbsp; DC 10 + level ${sgn(R.mod[K.ca])} (${K.ca})${Object.entries(K.dcSchool).map(([k, v]) => ` (+${v} ${esc(k)})`).join('')}${spellClText(K)}${opp.length ? ` &nbsp; Opposition: ${opp.map(esc).join(', ')}` : ''}<br><span class="small">Bonus spells (${K.ca} ${R.abil[K.ca].total}): ${bonus || 'none'}${K.domainSlots ? ` · ${K.slotLabel || 'domain'} slot: +${domainSlotCount(K.ci.cls)} each level` : ''} · ${spont ? 'spells known' : 'spells prepared'}</span></div>`;
   for (const s of lvls) {
     const d = K.spd[s]; const list = (book[s] || []).filter(Boolean); const atWill = typeof d.total === 'string';
     const key = (i ? 'sp' + i + '_' : 'sp') + s; const used = +(C.used[key] || 0);
     const boxAt = j => atWill ? '' : `<span class="box ${j < used ? 'used' : ''}" data-box="${key}" data-i="${j}"></span>`;
-    const names = list.map((n, j) => { const { sp = {}, base, tag } = spellParts(n); const dc = sp.save && !/^none/i.test(sp.save) && s > 0 ? K.dcBase + s + (K.dcSchool[sp.sch] || 0) : null;
-      return `<div>${spont ? '' : boxAt(j)}${sLink('spell', base, base + tag)}${dc ? ` <span class="small mut">(DC ${dc})</span>` : ''}</div>`; }).join('');
+    const names = list.map((n, j) => { const { sp = {}, base, tag } = spellParts(n); const dc = sp.save && !/^none/i.test(sp.save) && s > 0 ? K.dcBase + s + spellDcMore(K, sp) : null;
+      return `<div>${spont ? '' : boxAt(j)}${sLink('spell', base, base + tag)}${dc ? ` <span class="small mut">(DC ${dc})</span>` : ''}${spellClMore(K, sp) ? ` <span class="small mut">(CL ${K.cl + spellClMore(K, sp)})</span>` : ''}</div>`; }).join('');
     const slots = atWill ? (s === 0 ? 'at will' : d.total) : `${d.base}${d.bonus ? '+' + d.bonus : ''}${d.dom ? '+' + d.dom : ''} = ${d.total}`;
     h += `<div class="spl" data-ci="${i}" data-lv="${s}"><div class="splh"><b>${s === 0 ? '0' : s + ordSuffix(s)}</b>${sn('spd' + i + '.' + s, atWill ? 'at will' : d.total + '/day', 'spd.' + i + '.' + s)}</div><div class="splb"><div class="splm">${s > 0 ? `Base DC ${sn('dc' + i + '.' + s, K.dcBase + s, 'dc.' + i + '.' + s)}` : 'Cantrips (at will once prepared)'}<span>Slots: ${slots}</span>${spont && !atWill ? `<span class="slots">${Array.from({ length: d.total }, (_, j) => boxAt(j)).join('')}</span>` : ''}</div><div class="spln">${names || '<span class="mut small">None chosen yet (Spells tab).</span>'}</div></div></div>`;
   }
@@ -231,6 +231,11 @@ function sheetChart() {
 }
 
 /* ----- open, close, draw ----- */
+/** The bar with the reading hint and Print: its X puts it away for good, a button at the end of the sheet brings it back. */
+function toggleSheetBar() {
+  PREFS.noSheetBar = !PREFS.noSheetBar; savePrefs(); const el = document.getElementById('sheet'); el.classList.toggle('nobar', PREFS.noSheetBar);
+  if (!PREFS.noSheetBar) { el.scrollTop = 0; el.querySelector('.sbar [data-act="sheetBar"]').focus(); }
+}
 /** draw = false: the caller draws everything right after. */
 function setSheet(on, draw = true) {
   SHEET.open = !!on; document.body.classList.toggle('sheet-open', SHEET.open);
@@ -246,7 +251,9 @@ function drawSheet(R) {
   const el = document.getElementById('sheet'); if (!el) return;
   if (!SHEET.open) { if (el.contains(document.activeElement)) document.activeElement.blur(); el.hidden = SHEET.quiet = true; return; }
   const html = noting(() => sheetPages(R)), was = SHEET.html; el.hidden = false;
-  if (!was || was.length !== html.length) el.innerHTML = `<div class="sbar"><b>Character sheet</b><span class="small">${EMBEDDED ? 'Click a red number to roll it in Roll20\'s chat · 💬 posts a text there · hover shows where a number comes from' : 'Hover or Tab to any number for its breakdown · click blue names for rules · S opens and closes'}</span><button class="btn noprint" data-act="printSheet">Print</button></div>${html.map(p => `<section class="pg">${p}</section>`).join('')}`;
+  if (!was || was.length !== html.length) el.innerHTML = `<div class="sbar"><b>Character sheet</b><span class="small">${EMBEDDED ? 'Click a red number to roll it in Roll20\'s chat · 💬 posts a text there · hover shows where a number comes from' : 'Hover or Tab to any number for its breakdown · click blue names for rules · S opens and closes'}</span><button class="btn noprint" data-act="printSheet">Print</button><button class="btn noprint" data-act="sheetBar" aria-label="Hide this bar" title="Hide this bar. Print stays at the end of the sheet and in the More menu">✕</button></div>${html.map(p => `<section class="pg">${p}</section>`).join('')}
+    <div class="sbot noprint"><button class="btn" data-act="printSheet">Print</button><button class="btn" data-act="sheetBar">Show the hint bar again</button></div>`;
+  el.classList.toggle('nobar', !!PREFS.noSheetBar);
   const pages = [...el.querySelectorAll('.pg')], fresh = pages.filter((p, i) => { if (!was || was.length !== html.length) return true; if (was[i] === html[i]) return false; p.innerHTML = html[i]; return true; });
   SHEET.html = html; if (EMBEDDED) fresh.forEach(sheetChat); // inside Roll20 the sheet rolls and posts (89-sheet-chat.js)
   paintTokens(el); // token canvases (74-story.js)

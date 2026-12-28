@@ -33,7 +33,7 @@ const PICK_NOTES = [
   ['Ranger', /^combat style/, () => (styleRec() || {}).n || ''],
   ['Rogue (Unchained)', /^finesse training/, n => noteLines(picksUpTo(C.finesse, n).map(([, w]) => w))],
   ['Warpriest', /^focus weapon/, () => C.focusWeapon || ''],
-  ['Wizard', /^arcane school/, () => [C.school, (C.opp || []).filter(Boolean).length ? 'opposed to ' + C.opp.filter(Boolean).join(' and ') : ''].filter(Boolean).join(', ')],
+  ['Wizard', /^arcane school/, () => [C.school, oppSchools().length ? (sinMagic() ? sinMagic().sin + ' magic, prohibited: ' : 'opposed to ') + oppSchools().join(' and ') : ''].filter(Boolean).join(', ')],
   ['Wizard', /^arcane bond/, () => C.arcaneBond || ''],
 ];
 for (const cls of new Set(PICK_NOTES.map(x => x[0]))) { const own = CLASS_RULES[cls].featureNote, mine = PICK_NOTES.filter(x => x[0] === cls);

@@ -231,7 +231,7 @@ function collectEffects() {
   E.push(...raceTypeEffects(), ...racePickEffects()); // 22-gambit-races.js, 19-race-picks.js
   // traits
   for (const t of C.traits) E.push(...parseEffects(t.effect, 'Trait: ' + t.n));
-  E.push(...traitAutoEffects()); // picked-skill trait bonuses (73-traits.js)
+  E.push(...traitAutoEffects(), ...traitSpellEffects()); // picked-skill trait bonuses (73-traits.js), bonuses to certain spells and channel energy (73-trait-spells.js)
   // feats
   for (const f of countedFeats()) { const e = (C.featFx || {})[f.n]; E.push(...parseEffects(e != null && e !== '' ? e : featEffect(f.n, ranksIn), 'Feat: ' + f.n)); }
   E.push(...mythicFeatEffects()); // 34-feat-rules.js
@@ -405,7 +405,7 @@ function calcNow() {
   // spells: from each casting class (two with gestalt), at its caster level (prestige levels that add spellcasting included).
   // The first caster's numbers are also on R itself (R.spd, R.cl, R.dcBase...), as every view expects.
   R.casterCalc = R.casters.map(ci => casterCalc(ci, R, M, E, slotBy));
-  Object.assign(R, R.casterCalc[0] || { spd: {}, known: {}, maxSpell: -1, dcSchool: {}, cl: 0, ca: null, conc: null, bonusKnown: {} });
+  Object.assign(R, R.casterCalc[0] || { spd: {}, known: {}, maxSpell: -1, dcSchool: {}, clSpell: {}, cl: 0, ca: null, conc: null, bonusKnown: {} });
   // skills
   const intPerm = mod(abilAtLevel('Int', L));
   const fcbSk = fcbCount('skill', L);
@@ -450,12 +450,13 @@ function useExpanded(rows, s, n) {
   let got = 0; for (const x of rows) while (got < n && x.top >= s && x.left >= (x.top === s ? 2 : 1)) { x.left -= x.top === s ? 2 : 1; got++; }
   return got;
 }
-/* One caster's spell numbers: { ci, SB, store, cl, clParts, conc, spd, known, maxSpell, dcBase, dcSchool, ca, bonusKnown, slotLabel }.
+/* One caster's spell numbers: { ci, SB, store, cl, clParts, conc, spd, known, maxSpell, dcBase, dcSchool, clSpell, ca, bonusKnown, slotLabel }.
+   dcSchool and clSpell: bonuses for a school or one spell, by name (spellDcMore, spellClMore in 73-trait-spells.js).
    store names the character fields that hold its spells (storeKeys: the second caster uses spells2, prepared2, extraKnown2, the third spells3...). */
 function storeKeys(ci) { const n = ci && ci.idx ? ci.idx + 1 : ''; return { spells: 'spells' + n, prepared: 'prepared' + n, extraKnown: 'extraKnown' + n }; }
 function casterCalc(ci, R, M, E, slotBy) {
   const SBc = ci.SB, TL = ci.lv, CA = SBc.cast, cm = M[CA] + (SBc.castMore || 0), store = storeKeys(ci);
-  const K = { ci, caster: ci, SB: SBc, store, ca: CA, spd: {}, known: {}, maxSpell: -1, dcSchool: {}, domainSlots: !!slotBy[ci.cls] || !!SBc.slotFrom, slotLabel: slotBy[ci.cls] === 'domain' ? undefined : slotBy[ci.cls] }; // the extra slot: a domain's (no label), 'school' or 'spirit magic'
+  const K = { ci, caster: ci, SB: SBc, store, ca: CA, spd: {}, known: {}, maxSpell: -1, dcSchool: {}, clSpell: {}, domainSlots: !!slotBy[ci.cls] || !!SBc.slotFrom, slotLabel: slotBy[ci.cls] === 'domain' ? undefined : slotBy[ci.cls] }; // the extra slot: a domain's (no label), 'school' or 'spirit magic'
   // effects on caster level (e.g. orange prism ioun stone) raise CL and concentration, not spells per day
   const clStat = stat(ci.parts, t => t === 'cl', E);
   K.cl = clStat.total; K.clParts = clStat.parts.filter(p => p.on !== false);
@@ -469,7 +470,8 @@ function casterCalc(ci, R, M, E, slotBy) {
   if (SBc.spont) { K.fcbKnown = { of: fcbSpellsKnown(ci.cls), used: 0 }; for (let s = 0; s < K.maxSpell; s++) if (K.known[s]) { const over = ((C[store.spells] || {})[s] || []).length - K.known[s].base - K.known[s].extra, v = Math.max(0, Math.min(over, K.fcbKnown.of - K.fcbKnown.used)); K.known[s].extra += v; K.fcbKnown.used += v; }
     K.expanded = expandedArcana(ci, R.casters); for (let s = K.maxSpell; s >= 0 && K.expanded.length; s--) if (K.known[s]) K.known[s].extra += useExpanded(K.expanded, s, Math.max(0, ((C[store.spells] || {})[s] || []).length - K.known[s].base - K.known[s].extra)); }
   K.dcBase = 10 + cm + E.filter(e => e.t === 'spelldc' && e.v != null).reduce((s, e) => s + e.v, 0);
-  for (const e of E) if (e.t.startsWith('spelldc:') && e.v != null) K.dcSchool[e.t.slice(8)] = (K.dcSchool[e.t.slice(8)] || 0) + e.v;
+  for (const e of E) if (e.t.startsWith('spellcl:') && e.v != null && (!e.kind || e.kind === ci.kind)) K.clSpell[e.t.slice(8)] = (K.clSpell[e.t.slice(8)] || 0) + e.v;
+  for (const e of E) if (e.t.startsWith('spelldc:') && e.v != null && (!e.kind || e.kind === ci.kind)) K.dcSchool[e.t.slice(8)] = (K.dcSchool[e.t.slice(8)] || 0) + e.v;
   // bloodline, mystery, discipline and patron spells: { spell level: name }, from the caster's own class only. Hooks read R.spd: give them this caster's.
   K.archKnown = archKnownAt(SBc, levelsIn(ci.cls), K.maxSpell);
   const keep = R.spd; R.spd = K.spd; K.bonusKnown = Object.assign({}, Object.fromEntries(Object.entries(SBc.bonusKnown || {}).filter(([s]) => +s <= K.maxSpell)), ...hookAll('bonusKnown', (h, n, c) => c === ci.cls ? h(R, n) : {})); R.spd = keep;
