@@ -7,7 +7,7 @@ const path = require('path'), { chromium } = require(process.env.PW || '/opt/nod
   const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
   const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } }), shots = process.argv[3], errors = [];
   page.on('pageerror', e => errors.push(String(e))); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-  const ready = () => page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button'));
+  const ready = () => page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button') && PSTYLE.counted);
   await page.goto('file://' + path.resolve(process.argv[2])); await ready();
   const out = [], ok = (n, c, more = '') => { out.push(!!c); if (!c || process.env.V) console.log(c ? 'ok  ' : 'FAIL', n, c ? '' : more); }, ev = (f, a) => page.evaluate(f, a), shot = async n => { if (shots) await page.screenshot({ path: path.join(shots, n + '.png') }); };
   const start = more => ev(more => { hideStartBar(); C = blankFor('Paladin'); Object.assign(C, { level: 6 }, more); ensureLevels(); PREFS.mode = 'build'; tab = 'start'; render(); }, more || {});

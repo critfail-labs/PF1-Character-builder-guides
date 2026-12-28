@@ -10,7 +10,7 @@ function fvCreature(b) {
   const c = b.calc, ab = a => c.abil[a].total, si = Math.max(0, FV_SIZE_ORDER.indexOf(FV_SIZE[c.size] || 'med')), items = [], total = v => v.total ?? v;
   const item = (type, name, system) => { const it = { _id: fvId(), name, type, img: FV_IMG[type], system, effects: [], flags: {}, sort: items.length * 100 }; items.push(it); return it; };
   const abilMod = a => ab(a) == null ? 0 : mod(ab(a)), base = (k, a) => { const p = c.save[k].parts[0]; return p && /base save/i.test(p.src) ? p.v : c.save[k].total - abilMod(a); };
-  const race = item('class', b.kind, { description: { value: fvHtml(srcLine(b.src, '')) }, subType: 'racial', tag: fvTag(b.kind), level: c.hd, hd: c.die || 8, hp: total(c.hp.total ?? c.hp.faq) - abilMod('Con') * c.hd, bab: 'custom', babFormula: String(c.bab), skillsPerLevel: 0,
+  item('class', b.kind, { description: { value: fvHtml(srcLine(b.src, '')) }, subType: 'racial', tag: fvTag(b.kind), level: c.hd, hd: c.die || 8, hp: total(c.hp.total ?? c.hp.faq) - abilMod('Con') * c.hd, bab: 'custom', babFormula: String(c.bab), skillsPerLevel: 0,
     savingThrows: Object.fromEntries([['fort', 'Con'], ['ref', 'Dex'], ['will', 'Wis']].map(([k, a]) => [k, { value: 'custom', custom: String(base(k, a)) }])), fc: { hp: { value: 0 }, skill: { value: 0 }, alt: { value: 0, notes: '' } }, classSkills: {}, changes: [], links: { classAssociations: [] } });
   const own = item('feat', b.title, { description: { value: fvHtml(srcLine(b.src, b.text)) }, subType: 'misc', abilityType: 'na', changes: [], tags: [] });
   const natural = c.ac.parts.filter(p => p.type === 'natural' && p.on !== false).reduce((t, p) => t + p.v, 0); if (natural) own.system.changes.push(fvChange('nac', 'base', natural, 'Natural armor'));

@@ -9,7 +9,8 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button'));
   const res = await page.evaluate(() => {
     const out = [], ok = (name, cond, more = '') => out.push([cond ? 'ok  ' : 'FAIL', name, more]), go = t => { tab = t; render(); }, text = () => document.getElementById('view').innerText;
-    const held = () => hbAbilityRows(R).filter(r => r.e.type === 'item'), names = () => held().map(r => r.e.n).join(', '), line = n => (held().find(r => r.e.n === n) || {}).line || '';
+    const inSlot = id => { C.toolSlots = { caster: id }; }, now = () => hbAbilityRows(R).filter(r => r.e.type === 'item'), held = () => ['puppet-hands', 'rendering-diagnosis'].filter(id => ((C.homebrew || {})[id] || {}).on).flatMap(id => { inSlot(id); return now(); }), // one works at a time (tool-slots.js)
+      names = () => held().map(r => r.e.n).join(', '), line = n => (held().find(r => r.e.n === n) || {}).line || '';
     const at = (n, cls) => { const hb = C && C.homebrew; C = blankFor(cls || 'Wizard'); C.name = 'Aristo'; C.gambit = true; C.level = n; ensureLevels(); C.homebrew = JSON.parse(JSON.stringify(hb || {})); go('gear'); };
     localStorage.removeItem(HB_LS); PREFS.hbAs = ''; hbRefresh();
     at(3); ok('not picked: nothing shown', !held().length);
@@ -24,19 +25,19 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
     ok("the character's own Strength, attacks and gold stay", R.abil.Str.total === Str && bare[0] === Str && bare[1] === JSON.stringify(R.attacks || []) && bare[2] === R.wealth.left);
     C.homebrew['puppet-hands'].abil = 'Wis'; go('gear'); ok('another casting stat can be picked', line('Stronger arms').includes(`Strength ${R.abil.Wis.total}:`)); C.homebrew['puppet-hands'].abil = '';
     const can = (n, s) => PICK.spell(s, [], () => {}).opts.some(o => o.v === n); // on the spell list to pick from
-    ok('8th level: spells that inflict bleed are on the list, at their level', can('Litany of the Red Crusader', 1) && can('Black Sword of War', 3)); go('spells'); ok('Spells tab says where they come from', /Rendering Diagnosis, Explosive ripples:/.test(text())); go('gear');
-    at(7); ok('7th level: not yet', !can('Litany of the Red Crusader', 1) && can('Black Sword of War', 3)); at(8, 'Inquisitor'); ok('a class that has the spell keeps its level', can('Litany of the Red Crusader', 2) && !can('Litany of the Red Crusader', 1) && can('Black Sword of War', 3));
+    inSlot('rendering-diagnosis'); go('gear'); ok('8th level: spells that inflict bleed are on the list, at their level', can('Litany of the Red Crusader', 1) && can('Black Sword of War', 3)); go('spells'); ok('Spells tab says where they come from', /Rendering Diagnosis, Explosive ripples:/.test(text())); go('gear');
+    at(7); ok('7th level: not yet', !can('Litany of the Red Crusader', 1) && can('Black Sword of War', 3)); at(8, 'Inquisitor'); inSlot('rendering-diagnosis'); go('gear'); ok('a class that has the spell keeps its level', can('Litany of the Red Crusader', 2) && !can('Litany of the Red Crusader', 1) && can('Black Sword of War', 3));
     at(12); ok('12th level: 4 arms, tether, first choice', /^4 arms/.test(line('Puppet arms')) && line('The Show Master').includes('6 temporary') && /All together now/.test(names()) && /Rivers of blood/.test(names()) && !/Parasite|12th level choice/.test(names()), names());
     const s = document.querySelector('[data-p="homebrew.rendering-diagnosis.pick.zenith"]'); s.value = 'parasite'; s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true }));
     ok('12th level: the other choice', /Harvesting Parasite/.test(names()) && !/Rivers/.test(names()), names());
-    const rows = r20Expect().rows.filter(r => r.sec === 'abilities' && held().some(h => h.e.n === r.n)); ok('Roll20: every power among the abilities, with its text', rows.length === held().length && rows.some(r => /thrust one of your arms/.test(JSON.stringify(r.f))), rows.map(r => r.n).join());
-    const fv = foundryActorDoc(R).items.map(i => i.name); ok('Foundry: tools and powers, once each', ['Puppet hands', 'Rendering Diagnosis', ...held().map(h => h.e.n)].every(n => fv.filter(x => x === n).length === 1));
+    inSlot('puppet-hands'); go('gear'); const mine = now(), rows = r20Expect().rows.filter(r => r.sec === 'abilities' && mine.some(h => h.e.n === r.n)); ok('Roll20: every power of the tool in the slot, with its text', rows.length === 5 && rows.length === mine.length && rows.some(r => /thrust one of your arms/.test(JSON.stringify(r.f))), rows.map(r => r.n).join());
+    const fv = foundryActorDoc(R).items.map(i => i.name); ok('Foundry: tools and powers, once each', ['Puppet hands', 'Rendering Diagnosis', ...mine.map(h => h.e.n)].every(n => fv.filter(x => x === n).length === 1));
     ok('open questions listed', openItems(R).some(o => /Puppet hands: Do the Puppet hands need a free hand/.test(o.title)));
     const c2 = fromSaved(JSON.parse(exportText())); ok('save keeps tools and choice', c2.homebrew['puppet-hands'].on && c2.homebrew['rendering-diagnosis'].pick.zenith === 'parasite');
     at(8, 'Fighter'); ok('without spells: character level and a score to pick', /\+8 and Strength \d+/.test(line('Stronger arms')), line('Stronger arms'));
     at(12); C.gambit = false; go('gear'); ok('Gambit off: gone', !held().length); C.gambit = true;
     const bad = []; for (const [k] of TABS_NOW()) { try { go(k); } catch (e) { bad.push(k + ': ' + e.message); } } ok('all tabs render', !bad.length, bad.join('; '));
-    setSheet(true); return out;
+    inSlot('puppet-hands'); setSheet(true); return out;
   });
   const click = await page.evaluate(() => { const a = [...document.querySelectorAll('a[data-act="hbText"]')].find(x => x.textContent === 'Corpse puppetry'); if (!a) return 'no row'; a.click(); return ''; });
   res.push([!click && await page.evaluate(() => /puppeteering it into becoming/.test(document.body.innerText)) ? 'ok  ' : 'FAIL', 'sheet: a tap on a power opens the text', click]);

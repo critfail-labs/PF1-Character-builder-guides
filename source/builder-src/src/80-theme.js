@@ -43,7 +43,7 @@ const TH_VAR = new Map(THEME_VARS.flatMap(v => [[v[0], v], [v[1], v]]));
 const TH = { list: [], byKey: new Map() };
 const thBuiltin = k => THEMES.some(t => t[0] === k);
 const thStore = () => { try { return Object.assign({ files: [], folder: [] }, JSON.parse(localStorage.getItem(TH_LS) || '{}')); } catch (e) { return { files: [], folder: [] }; } };
-const thStoreSet = s => { try { localStorage.setItem(TH_LS, JSON.stringify(s)); return true; } catch (e) { return false; } };
+const thStoreSet = s => { try { putLocal(TH_LS, JSON.stringify(s)); return true; } catch (e) { return false; } };
 const thSlug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 /** A value is kept only if it can't load anything or end the CSS rule. */
 function thSafeVal(v) {
@@ -87,7 +87,7 @@ function thRefresh(draft) {
 function thCacheCss(key, css) {
   try {
     if (css === undefined) css = (JSON.parse(localStorage.getItem(TH_CSS_LS) || '{}').css) || '';
-    localStorage.setItem(TH_CSS_LS, JSON.stringify({ key: key || '', base: (TH.byKey.get(key) || {}).base || 'tavern', css }));
+    putLocal(TH_CSS_LS, JSON.stringify({ key: key || '', base: (TH.byKey.get(key) || {}).base || 'tavern', css }));
   } catch (e) { }
 }
 /** The header menu: built-ins, "Your themes", then the way to the theme panel. */

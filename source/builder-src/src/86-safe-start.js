@@ -8,18 +8,18 @@
    If not even the sample opens, the start stops with the error. template.html then shows it, with the kept character as a file. */
 const HELD_LS = 'pf1-builder-held';
 const heldList = () => { try { const l = JSON.parse(localStorage.getItem(HELD_LS) || '[]'); return Array.isArray(l) ? l.filter(h => h && typeof h.text === 'string') : []; } catch (e) { return []; } };
-function heldSet(list) { if (list.length) localStorage.setItem(HELD_LS, JSON.stringify(list)); else localStorage.removeItem(HELD_LS); }
+function heldSet(list) { if (list.length) putLocal(HELD_LS, JSON.stringify(list)); else localStorage.removeItem(HELD_LS); }
 const HELD_SAVED = new Set(); // the texts saved as a file since the page opened
 
 /** Opens a character from its text. When a rule fails on it, throws and leaves C and R as they were. */
-function openText(text) { const was = [C, R]; try { C = readSaved(text); if (!D.classes[C.cls]) throw new Error(`this builder has no class "${C.cls}"`); render(); } catch (e) { [C, R] = was; throw e; } }
+function openText(text) { const was = [C, R]; try { C = readSaved(text); if (!D.classes[C.cls]) throw new Error(`this builder has no class "${C.cls}"`); renderNow(); } catch (e) { [C, R] = was; throw e; } }
 
 /** Start-up: opens the kept character and returns it, or opens the sample character and returns null. */
 function openKept() {
   if (EMBEDDED) { C = blankFor('Bard'); useClass(C.cls, C.guide); R = calc(); return null; } // over a Roll20 sheet nothing is kept here: lkBoot draws once it has read that sheet
   const text = savedText(); let error = null; SAVING = false;
-  if (text) try { openText(text); SAVING = true; save(); return C; } catch (e) { console.error(e); error = e; }
-  C = loadTemplate('Bard', 0, 0); render();
+  if (text) try { openText(text); SAVING = true; save(); return C; } catch (e) { if (e.message === TOO_EARLY) throw e; console.error(e); error = e; }
+  C = loadTemplate('Bard', 0, 0); renderNow();
   if (error) try { holdText(text, error); } catch (e) { showRule('<h3>Nothing is being saved</h3><p>Your last character could not be opened, and this browser has no room to keep it beside a new one. Until the page opens it again, nothing you do here is kept by the browser: use Save.</p>'); return null; }
   SAVING = true; save(); return null;
 }
@@ -28,7 +28,7 @@ function holdText(text, error) {
   const list = heldList().filter(h => h.text !== text), key = localStorage.getItem(STORE) ? STORE : OLD_STORE;
   let name = ''; try { name = S(JSON.parse(text).name); } catch (e) { }
   localStorage.removeItem(key); // first, because the browser's space may not be enough for both
-  try { heldSet([...list, { name, text, error: S(error && error.message), builder: BUILDER_VERSION, at: Date.now() }]); } catch (e) { localStorage.setItem(key, text); throw e; }
+  try { heldSet([...list, { name, text, error: S(error && error.message), builder: BUILDER_VERSION, at: Date.now() }]); } catch (e) { putLocal(key, text); throw e; }
 }
 
 function heldShow(note = '') {

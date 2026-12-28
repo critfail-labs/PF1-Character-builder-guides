@@ -18,28 +18,31 @@ function keepTabInView() {
   const strip = document.getElementById('tabs'), on = strip.querySelector('button.on');
   if (on && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = on.offsetLeft - strip.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2;
 }
-function render() {
+/** Works everything out again and draws it. render() (86-safe-steps.js) is the one to call: it calls this, and steps back when a rule fails. */
+function renderNow() {
   ensureLevels(); useClass(C.cls, C.guide);
   const news = profileSync(); // what the character's profile has that it doesn't yet (58-character-profiles.js)
-  R = calc(); save(); profileTell(news); inFrame(paint);
+  R = noting(calc); const text = save(); profileTell(news); inFrame(paint);
   for (const f of AFTER_RENDER) f(R); // side panels that follow the character (level up, play mode, ...)
+  STEP.good = text; keepTexts();
 }
 /** Draws the header, the tabs, the open tab and the sheet for R. Inside Roll20 the sheet covers the rest, which then waits until
     the sheet is closed (setSheet). */
 let VIEW_OWED = false;
 function paint() {
   VIEW_OWED = EMBEDDED && SHEET.open; if (VIEW_OWED) return atTable(drawSheet);
-  const O = openItems(R); const openCount = O.filter(o => !o.done).length;
+  const O = noting(() => openItems(R)); const openCount = O.filter(o => !o.done).length;
   const TABS = TABS_NOW(); if (!TABS.some(t => t[0] === tab)) tab = 'start';
-  const todos = stepTodos(R, O);
+  const todos = noting(() => stepTodos(R, O));
   if (PREFS.mode === 'play') { // play mode (94-play.js): one Play screen, no build tabs
     document.getElementById('tabs').innerHTML = `<span class="playnote">Play mode: hit points, rolls and uses for the table. Switch to <button class="btn small" data-playmode="build">Build</button> to change the character.</span>`;
   } else document.getElementById('tabs').innerHTML = TABS.map(([k, n]) => `<button data-tab="${k}" class="${k === tab ? 'on' : ''}">${n}${k === 'rulings' && openCount ? `<span class="dot">${openCount}</span>` : tabBadge(k, todos)}</button>`).join('');
-  keepTabInView();
-  document.getElementById('hsum').innerHTML = atTable(R => `<span>${esc(C.name)}</span><span>${esc(classSummary())}</span><span>HP <b>${R.hp.main}</b></span><span>AC <b>${R.ac.total}</b></span><span>F/R/W <b>${sgn(R.save.fort.total)}/${sgn(R.save.ref.total)}/${sgn(R.save.will.total)}</b></span><span>Init <b>${sgn(R.init.total)}</b></span>` + (R.atTable ? `<span class="pill p-check" title="${esc(bfActive().map(e => e.n).join(', '))}">${bfActive().length} ON</span>` : '')) + (C.gambit ? '<span class="pill p-house">GAMBIT</span>' : '') + (C.eitr ? '<span class="pill p-3p">EitR ON</span>' : '');
+  if (STARTING) requestAnimationFrame(keepTabInView); else keepTabInView(); // measuring at the start costs a layout of its own
+  document.getElementById('hsum').innerHTML = noting(() => atTable(R => `<span>${esc(C.name)}</span><span>${esc(classSummary())}</span><span>HP <b>${R.hp.main}</b></span><span>AC <b>${R.ac.total}</b></span><span>F/R/W <b>${sgn(R.save.fort.total)}/${sgn(R.save.ref.total)}/${sgn(R.save.will.total)}</b></span><span>Init <b>${sgn(R.init.total)}</b></span>` + (R.atTable ? `<span class="pill p-check" title="${esc(bfActive().map(e => e.n).join(', '))}">${bfActive().length} ON</span>` : ''))) + (C.gambit ? '<span class="pill p-house">GAMBIT</span>' : '') + (C.eitr ? '<span class="pill p-3p">EitR ON</span>' : '');
   const v = document.getElementById('view');
   const place = holdPlace(v); // 65-keep-place.js
-  v.innerHTML = PREFS.mode === 'play' ? VIEWS.play(R) : (tab === 'start' ? campaignCard() + planCard(profileOf()) : '') + stepCard(R, O, todos) + clearTabBar(tab) + (VIEWS[tab] || VIEWS.start)(R, O);
+  const draw = () => PREFS.mode === 'play' ? VIEWS.play(R) : (tab === 'start' ? campaignCard() + planCard(profileOf()) : '') + stepCard(R, O, todos) + clearTabBar(tab) + (VIEWS[tab] || VIEWS.start)(R, O);
+  v.innerHTML = tab === 'start' || PREFS.mode === 'play' ? noting(draw) : draw();
   stackTables(v); place(); restorePickerFocus(); paintTokens(v); // token canvases (Story tab, 74-story.js)
   if (FB.refocus) { FB.refocus = false; const q = document.getElementById('fbq'); if (q) { q.focus({ preventScroll: true }); document.getElementById('featBrowser').scrollIntoView({ block: 'nearest' }); } }
   atTable(drawSheet); // the sheet shows the numbers at the table: buffs, conditions and options that are on (38-table-effects.js)
@@ -124,7 +127,7 @@ function otherGuides() {
 }
 function filterRows(table, q) { const l = lc(q); for (const tr of document.querySelectorAll(table + ' tr[data-q]')) tr.hidden = !!l && !l.split(/\s+/).every(w => tr.dataset.q.includes(w)); }
 /** Its rows come with the play styles the first time (countStyles, 52-play-styles.js). */
-const tplTable = () => `<tr><th></th><th>Build</th><th class="n">Lvl</th><th>Guide</th></tr>${PSTYLE.counted ? tplRows() || '<tr><td colspan="4" class="mut">No guide for this class yet.</td></tr>' : '<tr><td colspan="4" class="mut">Looking up the tested builds…</td></tr>'}`;
+const tplTable = () => `<tr><th></th><th>Build</th><th class="n">Lvl</th><th>Guide</th></tr>${PSTYLE.counted ? unnoted(tplRows) || '<tr><td colspan="4" class="mut">No guide for this class yet.</td></tr>' : '<tr><td colspan="4" class="mut">Looking up the tested builds…</td></tr>'}`;
 const filterTpl = q => filterRows('#tplTable', q);
 function eitrCard() {
   const e = G.eitr || G.elephant_in_the_room; if (!e) return '';
@@ -294,7 +297,7 @@ function fbTarget() { const open = openFeatSlots(); return featSlots().find(x =>
 function fbRows() {
   if (plainMode() && (FB.mode === 'top' || FB.mode === 'build')) FB.mode = 'qualify';
   const slot = fbTarget(); const words = lc(FB.q).split(/\s+/).filter(Boolean);
-  const have = new Set(chosenFeats().map(f => lc(f.n.replace(/\s*\(.*\)$/, ''))));
+  const have = heldFeats(), done = f => { const h = have.get(baseName(f.n)); return !!h && !h.again; }; // 34-feat-repeats.js
   let list = featPool();
   if (words.length) list = list.filter(f => { const r = rating('feat', f.n); const hay = lc(f.n + ' ' + (f.ft || []).join(' ') + ' ' + ((r && r.note) || '')); return words.every(w => hay.includes(w)); });
   const info = new Map(list.map(f => [f, rankInfo('feat', f.n)]));
@@ -304,16 +307,16 @@ function fbRows() {
   const rows = []; let more = false;
   for (const f of list) {
     const ck = slot ? checkFeat(f.n, slot.lvl, slot) : null;
-    if (FB.mode === 'qualify' && (!ck || ck.bad.length || have.has(lc(f.n)))) continue;
+    if (FB.mode === 'qualify' && (!ck || ck.bad.length || done(f))) continue;
     if (rows.length >= FB.shown) { more = true; break; }
     rows.push({ f, x: info.get(f), ck });
   }
   FB.hi = Math.min(FB.hi, Math.max(0, rows.length - 1));
   const body = rows.map(({ f, x, ck }, i) => {
-    const r = x.r; const taken = have.has(lc(f.n));
+    const r = x.r, held = have.get(baseName(f.n));
     const st = !ck ? '' : ck.bad.length ? `<span class="bad" title="${esc(ck.bad.join('; '))}">✗ ${esc(ck.bad[0])}${ck.bad.length > 1 ? ' …' : ''}</span>` : ck.check.length ? `<span class="warn" title="${esc(ck.check.join('; '))}">? check</span>` : '<span class="ok">✓ qualify</span>';
     const note = (r && r.note) || briefText(f.text, 110);
-    return `<tr class="${i === FB.hi ? 'hi' : ''}"><td style="white-space:nowrap">${r ? sq(r) : '<span class="mut small">unrated</span>'} ${fitTag('feat', f.n, x)}</td><td>${ruleLink('feat', f.n)} ${tagPills(f)}<div class="small mut">${esc((f.ft || []).join(', '))}${r && r.min_level ? ' · from level ' + r.min_level : ''}</div></td><td class="small">${esc(note || '')} ${r && r.page ? gLink(r.page, 'p.' + r.page, r.g) : ''}</td><td class="small">${st}</td><td>${taken ? '<span class="ok small">✓ taken</span>' : slot ? `<button class="btn use" data-act="putFeat" data-k="${esc(slot.key)}" data-n="${esc(f.n)}" data-fb="1">Take</button>` : ''}</td></tr>`;
+    return `<tr class="${i === FB.hi ? 'hi' : ''}"><td style="white-space:nowrap">${r ? sq(r) : '<span class="mut small">unrated</span>'} ${fitTag('feat', f.n, x)}</td><td>${ruleLink('feat', f.n)} ${tagPills(f)}<div class="small mut">${esc((f.ft || []).join(', '))}${r && r.min_level ? ' · from level ' + r.min_level : ''}</div></td><td class="small">${esc(note || '')} ${r && r.page ? gLink(r.page, 'p.' + r.page, r.g) : ''}</td><td class="small">${st}</td><td>${done(f) ? '<span class="ok small">✓ taken</span>' : slot ? `<button class="btn use" data-act="putFeat" data-k="${esc(slot.key)}" data-n="${esc(f.n)}" data-fb="1">Take${held ? ' again' : ''}</button>` : ''}${held && !done(f) ? `<div class="ok small">✓ taken${held.times > 1 ? ` ${held.times} times` : ''}</div>` : ''}</td></tr>`;
   }).join('');
   return (body || `<tr><td colspan="5" class="mut small">${FB.mode === 'build' && !focusInfo().fp ? 'No build focus: pick one on the Start tab, or quick start a build path.' : 'Nothing matches. Try another filter or fewer letters.'}</td></tr>`)
     + (more ? `<tr><td colspan="5"><button class="btn" data-act="fbMore">Show more</button></td></tr>` : '');

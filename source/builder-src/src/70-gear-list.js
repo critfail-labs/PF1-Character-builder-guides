@@ -96,10 +96,11 @@ function gearCard(R) {
   if (GL.gone) by.get(backAt).push({ g: GL.gone.g, k: KIND_ORDER.indexOf(gearKind(GL.gone.g)) });
   let h = '';
   for (const [key, title] of GEAR_GROUPS) {
-    const rows = by.get(key).sort((a, b) => a.k - b.k || gearName(a.g).localeCompare(gearName(b.g)) || a.i - b.i), w = rows.reduce((t, x) => t + (x.i == null ? 0 : gearWeight(x.g)), 0); if (!rows.length) continue;
-    h += `<h3 class="invhead"><span>${title}</span><span class="mut">${w ? lb(w) : ''}</span></h3><ul class="invlist">${rows.map(x => x.i == null ? back : gearLine(x.g, x.i, R)).join('')}</ul>`;
+    const rows = by.get(key).sort((a, b) => a.k - b.k || gearName(a.g).localeCompare(gearName(b.g)) || a.i - b.i), w = rows.reduce((t, x) => t + (x.i == null ? 0 : gearWeight(x.g)), 0); if (!rows.length && key !== 'worn') continue;
+    const list = rows.length ? `<ul class="invlist">${rows.map(x => x.i == null ? back : gearLine(x.g, x.i, R)).join('')}</ul>` : '';
+    h += `<h3 class="invhead"><span>${title}</span><span class="mut">${w ? lb(w) : ''}</span></h3>${key === 'worn' ? slotsHtml(list) : list}`; // the equipment slots: 70-gear-slots.js
   }
-  return `<h2>Inventory</h2>${C.gear.length ? `<p class="small">${loadLine(R)}</p>` : ''}${h || '<p class="mut">Nothing yet. Add an item, or take a kit above.</p>'}<p><button class="btn" data-act="addGear">Add item</button></p>`;
+  return `<h2>Inventory</h2>${C.gear.length ? `<p class="small">${loadLine(R)}</p>` : '<p class="mut">Nothing yet. Add an item, or take a kit above.</p>'}${h}<p><button class="btn" data-act="addGear">Add item</button></p>`;
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-gl]'); if (!t) return; const a = t.dataset.gl, g = C.gear[+t.dataset.i];

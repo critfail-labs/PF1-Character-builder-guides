@@ -1,0 +1,43 @@
+= Fallow|Architect
+pitch: They came with four, and there are two. The other two are in a hedge. They will be fine, they will be out in ten minutes, and by then you will have cleaned up.
+how: **You go first.** Improved Initiative is a bought feat here. Walls are only good before the two sides have mixed.
+how: **Your walls don't ask.** Wall of Thorns, Hungry Earth, Rampart and mud give no save and ignore spell resistance.
+how: **You cut the enemy in half.** Fighting two and then two is much easier than fighting four.
+how: **The cat takes the half that is left.** You choose which half.
+@7-8 | First spade
+take: 7 | Totem Beast (Bull) and Improved Initiative, both bought; 4th-level spells (Freedom of Movement, Atavism, Strong Jaw)
+take: 8 | Wisdom +1
+why: With Reactionary and the feat you have +10 on initiative, more than nearly everything you meet. Spike Growth covers a 20-foot square for each level: 1d4 damage for every 5 feet they walk, and whoever fails is slow for a day.
+play: **You know where they come from:** Spike Growth on the road, an hour before. **You don't:** Entangle on the back row only, so that the front row arrives alone. The cat waits for them on your side.
+@9-12 | The hedge
+take: 9 | Quicken Spell; 5th-level spells (Wall of Thorns, Animal Growth, a quickened Entangle; Transmute Rock to Mud from 10th)
+take: 11 | Hellcat Stealth; 6th-level spells (Tar Pool, from 12th Sirocco and a quickened Barkskin)
+take: 12 | Wisdom +1; the hands can tether the cat
+why: Wall of Thorns may be cast on top of people. They are caught without a save. To move 5 feet they need a 25 on a Strength check, as their whole turn. Quicken Spell adds an Entangle over everything in the same turn.
+play: **Round 1:** Wall of Thorns on half of them, a quickened Entangle on everybody. The cat with Freedom of Movement charges somebody in the grass, not in the hedge. **Round 2 and 3:** Animal Growth, Atavism. **When the first half is dead:** dismiss the hedge. The ones inside stand in the grass now and have lost three turns. **Later in the day:** Hungry Earth, which wrestles everyone in a 20-foot radius and pulls them under.
+@13-16 | Heavy building
+take: 13 | Spell Focus (Transmutation); 7th-level spells (Rampart, Heal, later Creeping Doom)
+take: 15 | Greater Spell Focus (Transmutation); 8th-level spells (Earthquake)
+take: 16 | Wisdom +1
+why: Now the spells that do ask for a save get better: Entangle, Tar Pool, Spike Growth, and the cave roof below. Rampart is 5 feet of packed earth with 180 hit points in each section, and it stays forever. That is a door that wasn't there.
+play: **In a cave:** Transmute Rock to Mud on the ceiling. It comes down for 8d6 and leaves a pool of mud, and in mud everybody moves 5 feet. **In a hall:** Rampart across the middle, 10 feet high. **Against casters:** a hedge on top of them. They can still cast at what they see, and through a hedge they see very little.
+@17-20 | Landscaping
+take: 17 | Spell Focus (Conjuration); 9th-level spells (Clashing Rocks, Tsunami)
+take: 19 | Greater Spell Focus (Conjuration)
+take: 20 | Wisdom +1
+why: Clashing Rocks, Tsunami and Creeping Doom are conjurations, and they do have saves. That is why this school comes at 17th and not sooner: your walls never needed it.
+play: **Round 1:** Tsunami through the lot, with your friends behind it, or Clashing Rocks on the leader. From 18th on strong monsters break out of a hedge more often, so put it on casters and archers instead of giants.
+math: How long does the hedge hold? | A creature needs a 25 on a Strength check for 5 feet and a 30 for 10. // The usual monster of 9th level makes the 25 in **13%** of its turns, at 12th in 19%, at 16th in 30%, at 20th in 44%. // If it stands 10 feet deep at 12th, it needs about ten turns. // The fight is over in five.
+math: Is the hedge better than a buff on the cat? | Not for the cat alone. Two monsters of your own level at 12th: with grass and Animal Growth the Gardener wins {{gardener:p.12}}%. With hedge and grass you win {{p.12}}%, because Animal Growth comes a round later. // The hedge pays when friends are fighting too. A usual monster at 12th does about 36 a round to somebody with armor class 24. Two of them in the hedge for four rounds is almost **300 damage that nobody takes**. // So in a party of four you are worth more than these numbers show.
+items: Headband of Inspired Wisdom | more 5th-level slots, and those are your bricks
+items: Pearl of Power | the 5th-level one (25,000 gp) is one more hedge a day
+items: Ring of Chameleon Power | builders like to work undisturbed
+items: Rod of Metamagic, Quicken | the lesser one, late: Spike Growth and Entangle as swift actions
+items: Tome of Understanding | not in a hurry here, as your best spells have no DC
+weak: Flyers go over it. Make the hedge a cube and not a line, then at least the ones inside stay.
+weak: Alone with the cat the Gardener does a little better at every level from 9th.
+weak: Strong giants from 16th on. Give them mud, not hedges.
+weak: Your friends will be on the wrong side of your wall at least once.
+weak: Worked stone. Mud needs natural rock.
+ask: Can somebody inside the thorns be attacked from outside, and what cover do they get?
+ask: Does Freedom of Movement let my cat walk through the hedge? The spell covers magic that hinders movement, the hedge only names creatures that pass through undergrowth. I play it as no.

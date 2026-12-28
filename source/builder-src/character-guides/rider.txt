@@ -1,0 +1,42 @@
+= Fallow|Tiny Rider
+pitch: Two feet of druid on ten feet of tiger. You will be told that this is dangerous. You will be too far away to hear it.
+how: **You are always in touch.** Every touch spell reaches the cat, without a hand, without a step.
+how: **One spell, two bodies.** From 11th Improved Share Spells lets a spell you cast on yourself work on both of you, as long as you stay together. On its back you always do.
+how: **You move for free.** The cat walks, you use your whole turn to cast.
+how: **You are where the teeth are.** That is the price. A monster that can reach the cat can reach you.
+@7-8 | Holding on
+take: 7 | Totem Beast (Bull) and Spell Focus (Transmutation), both bought; 4th-level spells (Freedom of Movement, Strong Jaw, Atavism, Air Walk)
+take: 8 | Wisdom +1; one rank in Ride, then Spellcraft until you have 10 ranks (Improved Share Spells asks for them), then Ride again
+why: The feats are the Gardener's, because the cat and the grass do the same work here. Get a saddle: bareback costs you 5 on Ride. Your Ride is only {{ride.8}} at 8th, and staying on when you get hurt is a check of DC 5. With the saddle you can't miss it.
+play: **Before the fight:** Freedom of Movement on the cat. If you want to ride into your own grass, prepare a second one for yourself, or get off first. **Round 1:** Entangle first, then the cat goes. If you cast before it moves, you need no concentration check. **Round 2:** Atavism or Strong Jaw, by touch. If it gets hot, step off. The cat fights just as well without you.
+@9-12 | Two for one
+take: 9 | Quicken Spell; 5th-level spells (Animal Growth, a quickened Entangle)
+take: 11 | Improved Share Spells; 6th-level spells (Tar Pool, from 12th a quickened Barkskin)
+take: 12 | Wisdom +1; the hands can tether the cat
+why: Improved Share Spells: one casting of Freedom of Movement, Barkskin, Air Walk or Resist Energy on yourself covers you both, for half the time each. It ends for the cat when you are more than 5 feet apart. No other build can use this feat, because no other build stays that close.
+play: **Before the door:** Freedom of Movement and Barkskin, one casting each, 55 to 60 minutes. **Round 1:** quickened Entangle, Animal Growth, and the cat charges into the grass with you on top. It is Huge now, which means 15 feet from the ground is more than most can reach to pull you down. **Round 2:** an extra bite from the tether, Atavism.
+@13-16 | Air cavalry
+take: 13 | Improved Initiative; 7th-level spells (Heal, Creeping Doom)
+take: 15 | Extend Spell; 8th-level spells (a quickened Strong Jaw, Earthquake)
+take: 16 | Wisdom +1
+why: You and the cat act on the same initiative, so Improved Initiative counts for both. Extend Spell gives back the half that Improved Share Spells takes away.
+play: A third of the monsters fly now. **Air Walk** on both of you with one spell, and the cat runs up to them. Its 80 feet of charge work in the air like on the ground, but going up is slower. For crowds stay above your own grass and let it hold the ones who can't fly.
+@17-20 | The parade
+take: 17 | Greater Spell Focus (Transmutation); 9th-level spells (Shapechange, Clashing Rocks)
+take: 19 | Hellcat Stealth
+take: 20 | Wisdom +1
+why: Shapechange is a spell on yourself, so it also covers the cat: two dragons for the price of one, at half the time. Your GM will want to read that sentence twice, so ask first.
+play: As before. By now the monsters do about 80 damage a round to somebody with your armor class. Stay mounted when you hold the first move, and be somewhere else when you don't.
+math: What does riding cost? | The usual monster of 12th level against you, AC 24 with Barkskin. // One round of its attacks does about **36**. You have 99 hit points, so you last not quite three rounds. // Against the cat with its spells the same monster does 13. // Every attack that goes to you is three times as good for the enemy.
+math: Why there is no Mounted Combat here. | The feat lets a Ride check cancel one hit on the cat each round. // With your ranks alone you have {{ride.12}} at 12th. The hit you want to cancel is usually a total of 30 or more, so it works **almost never**. // Even with a magic saddle of +10 on Ride it is about one hit in five. But it takes an immediate action, and that is the swift action your hands and your quickened spells need. // So the slot goes to a spell feat.
+items: Headband of Inspired Wisdom | as always
+items: a military saddle | +2 on Ride to stay on. An exotic one, since a tiger is no horse
+items: Cloak of Resistance | for you. Here you are in every fireball
+items: Belt of Physical Might | Constitution next to your Dexterity. You need the hit points more than the other builds do
+items: Ring of Chameleon Power | for the days when you walk
+weak: Your {{hpf.12}} hit points at 12th, on the front line.
+weak: You can hide, the cat under you can't. Riding and Stealth don't go together.
+weak: Ceilings. With Animal Growth on the cat, you duck in any room below 15 feet.
+weak: The numbers are the Gardener's or a little less. You ride for comfort and for style.
+ask: Does Improved Share Spells also work with Shapechange? It is a spell on myself with a duration.
+ask: May I ride a cat that I have told to pounce, and does it need the combat riding tricks?

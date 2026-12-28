@@ -63,11 +63,11 @@ function playStyleCard() {
   return `<div class="card" id="playStyles"><h2>Play style <span class="small mut">Pick what you want to do, not which class</span></h2>
    <div class="row"><input type="search" id="styleq" value="${esc(PSTYLE.q)}" placeholder="Search play styles and builds…" aria-label="Search play styles and builds" style="width:260px" autocomplete="off">
    ${cls ? `<span class="small">Builds with <b>${name}</b></span> <button class="btn" data-act="styleAll" title="Your character stays as it is">Show every class</button>` : `<span class="small">Builds of every class</span> <button class="btn" data-act="styleAll">Only ${esc(lc(C.cls))}</button>`}</div>
-   <div id="styleBody">${PSTYLE.counted ? styleBody() : countStyles()}</div></div>`;
+   <div id="styleBody">${PSTYLE.counted ? unnoted(styleBody) : countStyles()}</div></div>`;
 }
 /** The first time, going through all the builds is the slowest part of opening the page: everything else is shown before that. */
 function countStyles() {
-  afterPaint(() => { PSTYLE.counted = true; for (const [id, make] of [['styleBody', styleBody], ['tplTable', tplTable]]) { const el = document.getElementById(id); if (el) { el.innerHTML = make(); stackTables(el.parentElement); } } });
+  readAhead(['PLAY_STYLES', 'PLAY_STYLE_BUILDS', 'CLASS_BUILDS', 'LEGACY_CLASS_BUILDS', 'WORKSHOP', 'buildguides'], () => { PSTYLE.counted = true; for (const [id, make] of [['styleBody', styleBody], ['tplTable', tplTable]]) { const el = document.getElementById(id); if (el) { el.innerHTML = make(); stackTables(el.parentElement); } } });
   return '<p class="small mut" style="min-height:11em">Looking up the tested builds…</p>';
 }
 /** The part of the card under the search box. Styles without a build that fits are left out; a search that only finds legacy builds shows their styles. */

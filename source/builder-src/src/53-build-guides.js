@@ -6,24 +6,25 @@
    Everything a class guide already says about the build (feats by level, items, weak points, The Elephant in the Room)
    is read from the class guide's build path, not stored twice. The PDFs are printed from the same buildGuideHtml().
    Links and explained terms: 53-guide-links.js.
-     guide record: { key: 'guide title|build name' 'workshop|name' or 'ready|name', styles: [[id, score]], fun, race, scores, traits,
+     guide record: { key: 'guide title|build name' 'workshop|name' 'ready|name' or, for a build of 58-character-plans.js, 'Fallow|name', styles: [[id, score]], fun, race, scores, traits,
        parts: [{ from, to, t, take: [[level, text]], why, play }], math: [[title, text]], facts: { 5: {}, 8: {}, 12: {} },
        how: [text], setup, items, weak, eitr, ask: only where there is no class guide build path to read them from }
    A guide for an animal companion (75-companion-guides.js) is the same record without a race and scores, with a number
    table of its own (table) and the build and spells that its card uses. */
 const BG_AT = [5, 8, 12, 16, 20]; // the levels a build is measured at
 const BGUIDES = { index: null };
-/** { size: [...], at: { key: [block, place] } }; empty when this page was made without build guides. */
-function bgIndex() { if (!BGUIDES.index) { const el = document.getElementById('buildguides'); BGUIDES.index = el ? JSON.parse(el.textContent) : { size: [], at: {} }; } return BGUIDES.index; }
+/** { at: { key: [block, place] } }; empty when this page was made without build guides. */
+function bgIndex() { if (!BGUIDES.index) { BGUIDES.index = hasBlock('buildguides') ? unpackBlock('buildguides') : { at: {} }; } return BGUIDES.index; }
 /** The key a guide is kept under: a plan and its tuned version share one guide. '' without a guide. */
 const guideKeyOf = key => [key, /, tuned$/.test(key) ? key.slice(0, -7) : key + ', tuned'].find(k => Object.hasOwn(bgIndex().at, k)) || '';
-function buildGuide(key) { const I = bgIndex(), pet = (I.comp || {})[key], k = pet ? key : guideKeyOf(key); if (!k) return null; const [b, i] = pet ? pet.at : I.at[k]; return unpackBlock('bg' + b, I.size[b])[i]; }
+function buildGuide(key) { const I = bgIndex(), pet = (I.comp || {})[key], k = pet ? key : guideKeyOf(key); if (!k) return null; const [b, i] = pet ? pet.at : I.at[k]; return unpackBlock('bg' + b)[i]; }
 /** The key of a build: a class guide's (g its guide, bp its build path), a workshop plan's (53-workshop.js) or a ready-made one's. */
 const buildGuideKey = ({ g, bp, ready, tuned }) => ready ? 'ready|' + ready.n : (S(bp.n).startsWith('workshop:') ? 'workshop|' : g.title + '|') + S(bp.name).replace(/, tuned$/, '') + (tuned || /, tuned$/.test(bp.name) ? ', tuned' : '');
 /** A guide's own number table: { groups: [[title, columns]], head: [column], rows: [[...]] }. */
 const bgOwnTable = t => `<div class="bg-wide"><table class="bg-num bg-own${t.head.length > 11 ? ' bg-many' : ''}"><thead>${t.groups ? `<tr>${t.groups.map(([n, w]) => `<th colspan="${w}">${esc(n)}</th>`).join('')}</tr>` : ''}<tr>${t.head.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((x, i) => i ? `<td>${esc(x)}</td>` : `<th>${esc(x)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 /** The "Guide" button beside a build; '' when it has no guide. */
-const buildGuideBtn = b => { const k = guideKeyOf(buildGuideKey(b)); return k ? `<button class="btn" data-bguide="${esc(k)}" title="Why each pick, how it plays level by level, and the math">Guide</button>` : ''; };
+const buildGuideBtn = b => guideBtn(guideKeyOf(buildGuideKey(b)));
+const guideBtn = key => key ? `<button type="button" class="btn small" data-bguide="${esc(key)}" title="Why each pick, how it plays level by level, and the math">Guide</button>` : '';
 
 /** "a **bold** word and {rolled8}": bold, and the numbers filled in from the facts so a new simulation updates the text. */
 function bgText(s, g, L, where) {

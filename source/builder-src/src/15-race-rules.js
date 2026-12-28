@@ -55,7 +55,7 @@ const ABILQ_SPEC = {
 };
 const GRP = { P: PHYS, M: MENT };
 const GRP_NAME = { P: 'physical', M: 'mental' };
-function slotPool(slot, grp, picks) {
+function slotPool(slot, grp) {
   const other = grp === 'P' ? 'M' : 'P';
   const p = slot.pool === 'X' ? grp : slot.pool === 'Y' ? other : slot.pool;
   return p === 'any' ? ABIL : GRP[p];

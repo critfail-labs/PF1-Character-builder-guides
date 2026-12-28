@@ -1,0 +1,43 @@
+= Fallow|Red Garden
+pitch: The grass holds them close together. The cat opens one of them up. Then your staff hums, and everyone who stood next to them starts bleeding too.
+how: **The cat makes them bleed.** Bloody Claws adds a bleed of half your level to its attacks.
+how: **The staff doubles it.** One creature a turn: a swift action on your own turn, a reaction outside it. The staff takes your one caster tool slot, so swap it in on the Gear tab in the morning. The puppet hands do nothing that day.
+how: **From 8th it spreads.** Everyone you choose within 10 feet of the victim bleeds for half as much.
+how: **The grass keeps them there.** Bleeding only counts if they stay close to each other, and stuck people do.
+@7-8 | The first drop
+take: 7 | Totem Beast (Bull) and Spell Focus (Transmutation), both bought; 4th-level spells (Bloody Claws, Freedom of Movement, Strong Jaw)
+take: 8 | Wisdom +1; Explosive Ripples
+why: These are the Gardener's feats. The staff changes your spells, not your talents. At 8th the main victim loses 8 a round and each neighbor 4, with no attack roll and no save.
+play: **Before the door:** Bloody Claws and Freedom of Movement on the cat. You have no puppet hands on these days, so touch it while it stands beside you. **Round 1:** Entangle on a tight group, the cat charges the one in the middle. Double the bleed as your swift action. **Round 2:** cast Strong Jaw *through* the bleeding victim: the cat is right beside it, so it is in reach.
+@9-12 | Faster and wider
+take: 9 | Quicken Spell; 5th-level spells (Animal Growth, a quickened Entangle)
+take: 11 | Improved Initiative; 6th-level spells (Tar Pool, from 12th Sirocco)
+take: 12 | Wisdom +1; choose Harvesting Parasite
+why: Catch them while they still stand in a heap, that is why Improved Initiative comes early. At 12th take Harvesting Parasite. Whatever the main victim loses, you or the cat get back: 12 hit points a round. Rivers of Blood is for people who throw a lot of dice, and you don't.
+play: **Round 1:** quickened Entangle, Animal Growth or Bloody Claws, whichever isn't on the cat yet. **Round 2:** Atavism, 20 feet around the victim is enough. **Round 3:** send the cat to the next one. The first keeps bleeding by itself. The cat fights on your turn, so doubling its bleed is your swift action. In the round of the quickened Entangle that is already used up: double the first bite of round two.
+@13-16 | Deep red
+take: 13 | Greater Spell Focus (Transmutation); 7th-level spells (Creeping Doom, Heal)
+take: 15 | Extend Spell; 8th-level spells (a quickened Bloody Claws)
+take: 16 | Wisdom +1
+why: The victim now bleeds for 14 to 16 a round, and the neighbors for 7 or 8. Extend Spell makes Bloody Claws last half an hour. The quickened one in an 8th-level slot is for ambushes.
+play: Same turn, larger numbers. **A monster that heals itself?** Magic healing ends a bleed, so kill that one first. **Fungal Infestation** through the staff is the other way in: 1d6 bleed on *every* hit, by anyone, for days. It needs a touch and a failed Fortitude save.
+@17-20 | The last harvest
+take: 17 | Hellcat Stealth; 9th-level spells (Clashing Rocks, Storm of Vengeance)
+take: 19 | Persistent Spell
+take: 20 | Wisdom +1
+why: At 20th the victim loses 20 a round and four neighbors 10 each. That is 60 damage a round from one bite, and 20 of it comes back to the cat.
+play: Against four at once you win {{f.20}}% at 20th, the Gardener {{gardener:f.20}}%. Healing is the reason. Name the cat as the one who is healed (a free action), unless you bleed yourself.
+math: What does the red add up to? | Four monsters at 16th, one bleeding for 16, two close enough for 8 each. // 16 + 8 + 8 = **32 damage a round**, without a roll. // The cat's own later rounds do {{la.16}}, so this is nearly half a cat more. // And it heals 16 a round.
+math: Staff or hands? | One strong monster at 14th: staff {{b.14}}%, hands with zombies and strings {{puppets:b.14}}%. The hands win. // Four at once at 18th: the cat wins {{f.18}}% with the staff and {{puppets:f.18}}% with the hands, and loses about the same: {{h.18}}% and {{puppets:h.18}}% of its hit points. // Neither is clearly better there. Take the staff when you expect many living things, and the hands for everything else.
+items: Headband of Inspired Wisdom | the DC that keeps them together
+items: Amulet of Mighty Fists | later with *wounding* for the cat: that bleed grows with every hit
+items: Ring of Chameleon Power | you stand within reach more often than with the hands
+items: Cloak of Resistance | for the cat
+items: Tome of Understanding | +4 is enough until 16th
+weak: Undead, constructs, plants, oozes and elementals don't bleed. That is one monster in four at 12th. Leave the staff at home then.
+weak: Bleeds don't add up. Only the worst one counts, so one source is enough.
+weak: The staff needs a hand. With a rod in the other one you can't cast.
+weak: No tether, no zombies and no reach of 30 feet on staff days. You have one caster tool slot, so you choose in the morning.
+ask: How far may I be from the bleeding creature when I cast through it?
+ask: Do the ones who bleed through the ripples count as bleeding creatures for the next spell?
+ask: "Add any spell that inflicts bleed to your list whenever you'd gain a new spell": when does a druid gain a new spell?

@@ -7,7 +7,7 @@ function companionCalc(R) {
   const eff = compLevel(); if (!eff || !C.comp.kind) return eff ? { eff, none: true } : null;
   const P = parseComp(COMP.get(lc(C.comp.kind))); if (!P) return { eff, none: true };
   const row = D.companion_table[eff - 1];
-  const [, hd, bab, fb, rb, wb, skills, feats, natBonus, sdBonus, tricks, special] = row;
+  const [, hd, bab, fb, rb, wb, skills, feats, natBonus, sdBonus, tricks] = row;
   const X = compArchCalc(P, eff, hd); // companion archetypes (75-companion-archetypes.js)
   const advd = P.adv && eff >= P.advLevel && X.advKind !== 'all';
   const G = masterGives(P, eff, hd, (advd && P.adv.size) || P.start.size || 'Medium'), size = G.size; G.feats.push(...animalFeats(P, advd).map(f => [f, P.n])); // what the character's classes and feats give it (75-companion-master.js)
@@ -15,7 +15,7 @@ function companionCalc(R) {
   const E = companionGearFx();
   for (const [src, fx] of X.fx) E.push(...parseEffects(fx, src)); E.push(...G.fx);
   const allFeats = [...(C.comp.feats || []), ...X.feats.map(f => f[0]), ...G.feats.map(f => f[0])];
-  for (const f of allFeats) { const fx = compFeatEffect(f, hd); if (fx) E.push(...parseEffects(fx, 'Feat: ' + f)); }
+  for (const f of allFeats) { const fx = compFeatEffect(f); if (fx) E.push(...parseEffects(fx, 'Feat: ' + f)); }
   E.push(...parseEffects(C.comp.effects, 'Other'));
   for (const a of ABIL) {
     const from = a === 'Cha' && G.body === 'Cha' && !G.setAbil.Cha ? 'Con' : a; // an undead mount: its Constitution is its Charisma
@@ -57,7 +57,7 @@ function companionCalc(R) {
 function compSpecials(eff, X, G) {
   return D.companion_table.filter(r => r[0] <= eff && r[11] !== '—').map(r => r[0] + ': ' + r[11].split(/,\s*/).map(f => { const by = X.replaced[lc(f)], no = G.lost[lc(f)]; return by ? `${f} (replaced by ${by})` : no ? `${f} (not for a ${no}'s animal)` : f; }).join(', '));
 }
-function compFeatEffect(f, hd) {
+function compFeatEffect(f) {
   const b = lc(f.replace(/\s*\(.*\)$/, ''));
   if (b === 'improved initiative') return 'init +4'; if (b === 'iron will') return 'will +2'; if (b === 'lightning reflexes') return 'ref +2'; if (b === 'great fortitude') return 'fort +2'; if (b === 'dodge') return 'AC dodge +1';
   return '';

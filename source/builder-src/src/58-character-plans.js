@@ -11,7 +11,7 @@
    So the next build, or the same one after a level-up, first takes out what the last one put in (planTakeOut). What the player has
    changed since is not what the record says any more, so it is the player's and stays. Gear is never touched; the plan's items are
    homebrew that costs no gold, given once and left alone afterwards. The view: 74-character-plans-view.js. */
-const PLAN_META = { quickened: 'Quicken Spell', persistent: 'Persistent Spell', dazing: 'Dazing Spell' };
+const PLAN_META = { quickened: 'Quicken Spell', persistent: 'Persistent Spell', dazing: 'Dazing Spell', extended: 'Extend Spell' };
 const PLAN_ROOTS = new Set(['alignment', 'increases', 'fcb', 'skin', 'feats', 'bonusFeats', 'traits', 'languages', 'skills', 'comp', 'prepared']);
 const planOf = () => (profileOf() || {}).plan || null;
 const planBuild = id => ((planOf() || {}).builds || []).find(b => b.id === id);

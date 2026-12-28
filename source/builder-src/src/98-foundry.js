@@ -86,7 +86,7 @@ function fvSkillKey(n) {
 const fvSkillPath = (k, sub) => sub ? `${k}.${fvSlug(sub)}` : k;
 
 /** Which Foundry change targets one builder effect goes to: [{ target, type }] or [] if Foundry has no such target. */
-function fvTargets(e, subKeys) {
+function fvTargets(e) {
   const t = S(e.t), ty = FV_TYPES[e.type] || 'untyped';
   if (FV_ABIL[t]) return [{ target: FV_ABIL[t], type: ty }];
   if (t === 'ac') {
@@ -133,7 +133,7 @@ function foundryActorDoc(R) {
   // race and racial traits
   const sizeName = sizeNameNow(), custom = C.race.mode === 'custom', rec = custom ? null : RACE.get(lc(C.race.std)) || {};
   const raceName = custom ? C.race.name || 'Custom race' : C.race.std, landBase = (R.speed.parts.find(p => p.type === 'base') || {}).v || 30;
-  const raceIt = own('Race: ' + raceName, item('race', raceName, { description: { value: fvHtml(custom ? C.race.special : '') }, size: FV_SIZE[sizeName] || 'med',
+  own('Race: ' + raceName, item('race', raceName, { description: { value: fvHtml(custom ? C.race.special : '') }, size: FV_SIZE[sizeName] || 'med',
     speeds: { land: landBase }, creatureTypes: [lc(raceQ('type') || (custom ? '' : rec.type) || 'humanoid').replace(/\s+/g, '')], creatureSubtypes: raceQ('subtype') ? [S(raceQ('subtype')).replace(/\s*subtype$/i, '')] : [],
     changes: raceCh }));
   // classes
@@ -186,7 +186,7 @@ function foundryActorDoc(R) {
   for (const r of hbAbilityRows()) { hbNames.add(lc(r20Clean(r.e.n)));
     own('Homebrew: ' + r.e.n, feature(r.e.n, 'misc', srcHtml(homebrewSource(r)) + `<p>${esc(r.line)}</p>` + fvHtml(r20Text(r.e.text)), { tags: ['homebrew'], ...(r.e.type === 'power' ? counter(uses.take('power', r.e.n)) : {}) })); }
   for (const it of hbOn()) own(hbSrc(it), item('equipment', hbName(it), { description: { value: srcHtml('HOMEBREW item' + (it.pack && (it.pack.pack || it.pack.name) ? ' (pack: ' + (it.pack.pack || it.pack.name) + ')' : '')) + fvHtml(r20Text(it.text)) }, subType: 'wondrous', slot: 'slotless',
-    equipped: true, carried: true, quantity: 1, identified: true, changes: [], tags: ['homebrew'] }));
+    equipped: hbInUse().includes(it), carried: true, quantity: 1, identified: true, changes: [], tags: ['homebrew'] }));
   // class features, archetypes, racial traits
   for (const f of r20Features({ uses })) { if (hbNames.has(lc(r20Clean(f.name)))) continue;
     if (f.cls) own(f.name, feature(f.name, 'classFeat', fvHtml(f.desc), { associations: { classes: [r20ClassName(f.cls)] }, ...counter(f.uses) }));
@@ -273,7 +273,7 @@ function fvOwner(bySrc, src) {
   if (bySrc.has(src)) return bySrc.get(src);
   const m = /^Race: (.+?)(?: \(alternate trait\))?$/.exec(src); if (m && bySrc.has('Race: ' + m[1])) return bySrc.get('Race: ' + m[1]);
   let best = null, len = 0; for (const [k, it] of bySrc) if (/^(Homebrew|Race|Size): /.test(k) && src.startsWith(k) && k.length > len) { best = it; len = k.length; }
-  if (!best && /^Size: /.test(src)) for (const [k, it] of bySrc) if (it.type === 'race') return it;
+  if (!best && /^Size: /.test(src)) for (const it of bySrc.values()) if (it.type === 'race') return it;
   return best;
 }
 /** Class skill names -> Foundry keys ("Knowledge (all)", "Craft" and so on). */
@@ -348,7 +348,6 @@ function fvSpell(s, book, K, raw) {
 /** The Attacks table as Foundry attack items: what Foundry adds itself (BAB, ability, size, enhancement, attack and
     damage changes) is left out of the item's own bonus. */
 function fvAttacks(R) {
-  const atkFx = stat([], t => t === 'attack', R.E).total, dmgFx = stat([], t => t === 'damage', R.E).total;
   return R.attacks.filter(x => x.label && x.its[0] !== 'auto').map(x => {
     const a = x.a || {}, w = x.w || {}, abil = lc(x.abil), enh = (x.parts.find(p => p.src === 'Enhancement') || {}).v || 0;
     const auto = new Set(['BAB', 'Size', 'Enhancement', 'Effects', x.abil]);

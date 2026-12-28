@@ -41,7 +41,7 @@ function leadCalc(R) {
   if (m.align) parts.push({ src: 'Cohort of a different alignment', v: -1 });
   if (+m.killed) parts.push({ src: `Caused the death of ${+m.killed} cohort${+m.killed > 1 ? 's' : ''}`, v: -2 * +m.killed });
   if (+m.misc) parts.push({ src: 'Other (GM)', v: +m.misc });
-  const score = parts.reduce((s, p) => s + p.v, 0);
+  const score = Math.floor(parts.reduce((s, p) => s + p.v, 0));
   const row = D.leadership[Math.max(1, Math.min(25, score)) - 1];
   const gap = leadGap(by), tableLevel = by.beast ? BEAST_COHORT[Math.min(20, compLevel())] : by.level ? by.level(row[1], who.level) : row[1], max = Math.max(0, by.beast ? tableLevel : Math.min(tableLevel, who.level - gap));
   return { who, by, gap, pet, score, parts, row, tableLevel, max, followers: by.followers === false ? [] : row.slice(2) };

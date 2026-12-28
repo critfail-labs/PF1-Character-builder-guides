@@ -147,7 +147,7 @@ function rpTotal() {
   return { tot, parts };
 }
 function raceFeatures() { // feat slots and extra ranks from race (feats from racial traits: 16-race-feats.js)
-  const r = C.race, grants = raceFeatGrants(); let ranks = 0;
+  const grants = raceFeatGrants(); let ranks = 0;
   if (builtTraits().some(t => t.n === 'Skilled') || stdTraitsHeld().some(t => /^Skilled$/i.test(t.n) && /additional skill rank|extra skill rank/i.test(t.text))) ranks = 1; // for most races "Skilled" is a bonus on named skills
   for (const g of grants) ranks = Math.max(ranks, g.grant.ranks || 0);
   return { bonusFeat: grants.filter(g => g.grant.open).length, ranks };
@@ -186,15 +186,6 @@ const featsStored = name => [...Object.entries(C.feats || {}).map(([k, n]) => ({
   .filter(f => f.n && f.lvl <= C.level && lc(f.n).replace(/\s*\(.*\)$/, '') === lc(name));
 function chosenFeats(upTo) {
   const out = []; for (const s of featSlots()) { const n = s.bonus != null ? C.bonusFeats[s.bonus].n : (C.feats[s.key] || s.fixed); if (n && (upTo == null || s.lvl <= upTo)) out.push({ n, lvl: s.lvl, slot: s }); } return out;
-}
-/* A feat taken twice counts once unless its own text says the effects stack (Extra Performance). Feats without a record
-   (custom ones, and those whose text isn't in the builder, such as Fleet) are left as the player entered them. repeatedFeats() lists the extra copies the rules don't allow. */
-const featStacks = n => { const f = findFeat(n); return !f || !f.text || /effects stack|increases by another|taken once at 1st level, and again/i.test(f.text || ''); };
-const featRepeats = n => { const f = findFeat(n); return !f || !f.text || (/multiple times|more than once(?! per)|and again at/i.test(String(f.text || '').split(/\n(?:Mythic|Combat Trick)\b/)[0].split(/\bSpecial\b|\bNormal\b/).slice(1).join(' ')) && (featStacks(n) || !featParam(n))); };
-function countedFeats() { const seen = new Set(); return chosenFeats().filter(f => { const k = lc(f.n); if (seen.has(k) && !featStacks(f.n)) return false; seen.add(k); return true; }); }
-function repeatedFeats() {
-  const by = new Map(); for (const f of chosenFeats()) { const k = lc(f.n); by.set(k, [...(by.get(k) || []), f]); }
-  return [...by.values()].filter(l => l.length > 1 && !featRepeats(l[0].n) && l.some(f => !f.slot.fixed));
 }
 const hasFeat = n => chosenFeats().some(f => lc(f.n) === lc(n) || lc(f.n.replace(/\s*\(.*\)$/, '')) === lc(n));
 /** Kinds of Craft, Perform and Profession picked for a trait or racial trait: they get a line of their own. */
@@ -417,7 +408,7 @@ function calcNow() {
   Object.assign(R, R.casterCalc[0] || { spd: {}, known: {}, maxSpell: -1, dcSchool: {}, cl: 0, ca: null, conc: null, bonusKnown: {} });
   // skills
   const intPerm = mod(abilAtLevel('Int', L));
-  const rf = raceFeatures(); const fcbSk = fcbCount('skill', L);
+  const fcbSk = fcbCount('skill', L);
   const raceRanks = extraRanks(L, E);
   let classRanks = 0; const perCls = {};
   for (let l = 1; l <= L; l++) { const v = Math.max(1, skpAt(l) + intPerm); classRanks += v; const c = classesAt(l).find(x => classSkp(x) === skpAt(l)); perCls[c] = v; } // gestalt: the class with more skill points
@@ -443,6 +434,7 @@ function calcNow() {
   // wealth
   let market = 0, paid = 0, sell = 0, largest = null; R.gearIssues = [];
   for (const g of C.gear) { const m = +g.market || 0; market += m; paid += gearPaid(g); sell += gearSell(g); if (!largest || m > (+largest.market || 0)) largest = g; }
+  for (const x of hbBought()) { market += x.market; paid += x.market; sell += x.market / 2; if (!largest || x.market > (+largest.market || 0)) largest = x; } // homebrew items with a price of their own (55-homebrew.js)
   const feats = C.gambit ? boughtTotal() : 0; const budget = +C.wealth || 0; // bought feats: Gambit house rule (71-feat-custom.js)
   R.wealth = { market, paid, sell, budget, largest, feats, spent: paid + feats, left: budget - paid - feats };
   return R;
@@ -632,8 +624,9 @@ function checkFeat(name, atLvl, slot) {
   const f = findFeat(name); const res = { ok: [], bad: [], check: [] };
   if (!f) { res.check.push('Not found in the reference data'); return res; }
   // a feat put in a slot when a racial trait or archetype already grants it (e.g. Improved Initiative with Quick Reactions)
-  const dup = slot && !slot.fixed && featSlots().find(s => s.fixed && !s.eitrFree && lc(s.fixed) === lc(name)); if (dup) { res.bad.push(`Already granted by ${dup.why}: pick another feat here`); return res; }
-  const giver = slot && !slot.fixed && !slot.noPrereq && featGivenBy(name, atLvl); if (giver) { res.bad.push(`Your ${lc(giver)} levels already give you this: pick another feat here`); return res; }
+  const again = featRepeats(name); // a repeatable feat may stand beside the copy a class or race gives (34-feat-repeats.js)
+  const dup = slot && !slot.fixed && !again && featSlots().find(s => s.fixed && !s.eitrFree && lc(s.fixed) === lc(name)); if (dup) { res.bad.push(`Already granted by ${dup.why}: pick another feat here`); return res; }
+  const giver = slot && !slot.fixed && !slot.noPrereq && !again && featGivenBy(name, atLvl); if (giver) { res.bad.push(`Your ${lc(giver)} levels already give you this: pick another feat here`); return res; }
   if (slot && slot.allow && !slot.allow.ok(f, name)) res.bad.push(`Not a ${slot.allow.txt}`);
   const eIssue = !(slot && slot.fixed) && eitrSlotIssue(name); if (eIssue) { res.bad.push(eIssue); return res; }
   if (slot && slot.noPrereq) { res.ok.push(slot.noPrereq === true ? 'Prerequisites waived' : slot.noPrereq); return res; }
@@ -641,7 +634,7 @@ function checkFeat(name, atLvl, slot) {
   const waived = prereqWaivedBy(f, atLvl); if (waived) { res.ok.push('Prerequisites met through ' + waived); return res; }
   const q = f.req || {}, qual = Object.assign({ standIn: c => prereqLevels(f, c, atLvl, featParam(name)) }, slot && slot.qual);
   const abil = a => prereqAbility(f, a, atLvl, slot);
-  const bases = baseAt(atLvl); const bab = Math.max(bases.bab, qual.bab || 0, prereqBab(f, atLvl)); const cis = casterInfos(atLvl); const ci = cis[0] || null; const cl = Math.max(0, ...cis.map(x => x.cl));
+  const bases = baseAt(atLvl); const bab = Math.max(bases.bab, qual.bab || 0, prereqBab(f, atLvl)); const cis = casterInfos(atLvl); const cl = Math.max(0, ...cis.map(x => x.cl));
   const clOf = kind => Math.max(-1, ...cis.filter(x => x.kind === kind).map(x => x.cl));
   const prior = chosenFeats().filter(x => x.lvl <= atLvl && lc(x.n) !== lc(name)).map(x => lc(x.n));
   const hasF = n => prior.includes(lc(n)) || prior.some(p => p.replace(/\s*\(.*\)$/, '') === lc(n)) || profFeatHeld(n) || featCounted(n, atLvl) || prereqFeatHeld(f, n, atLvl) || eitrHeldVia(n, hasF) || eitrGroupHeld(n, prior) || eitrGiven(n, atLvl) || (lc(n) === 'unarmed combatant' && eitrUnarmed(atLvl));

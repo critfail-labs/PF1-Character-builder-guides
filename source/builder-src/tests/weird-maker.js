@@ -108,7 +108,7 @@ window.WEIRD = (() => {
   }
   /** Creatures: the animal, a familiar and a cohort where the character may have them, each with a random ready build and a few odd changes. */
   function creatureThings() {
-    guard('bond', () => { if (chance(.6)) C.bond = 'companion'; for (const [l, f] of [[7, 'Leadership'], [3, 'Animal Ally'], [3, 'Familiar Bond']]) if (C.level >= l && chance(.35)) C.bonusFeats = [...(C.bonusFeats || []), f]; });
+    guard('bond', () => { if (chance(.6)) C.bond = 'companion'; for (const [l, f] of [[7, 'Leadership'], [3, 'Animal Ally'], [3, 'Familiar Bond']]) if (C.level >= l && chance(.35)) C.bonusFeats = [...(C.bonusFeats || []), { n: f, lvl: l, why: 'Bonus feat' }]; });
     guard('creature gear', () => { for (const n of some(['Amulet of Mighty Fists +1', 'Cloak of Resistance +2', 'Belt of Giant Strength +2', 'Leather barding'], 2)) C.gear.push({ item: n, market: 0, how: 'found', effects: gearEffectGuess(n, '') || '', note: '', forComp: true }); });
     for (const [k] of TABS_NOW()) { if (['start', 'rulings', 'story', 'skills'].includes(k)) continue; tab = k; guard('render ' + k, render); const kinds = [...document.querySelectorAll('#view [data-guidepick]')].map(e => e.dataset.guidepick);
       for (const kind of kinds) guard('ready build ' + kind, () => { const box = () => document.querySelector(`#view [data-guidepick="${kind}"]`), before = box(); if (!before) return; before.value = pick([...before.options]).value; before.dispatchEvent(new Event('change', { bubbles: true }));
@@ -140,5 +140,7 @@ window.WEIRD = (() => {
     const open = guard('open items', () => openItems(R).filter(o => o.bad).map(o => o.id + ' | ' + o.title)) || [];
     return { id, log: log.slice(), open, creatures, C: JSON.stringify(C) };
   }
-  return { run };
+  /** Only makes it, for tests/monkey.js. */
+  function only(seed, kind) { table = kind === 'gambit'; zoo = kind === 'creatures'; const id = make(seed); if (zoo) creatureThings(); return id; }
+  return { run, only };
 })();

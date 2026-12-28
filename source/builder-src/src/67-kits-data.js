@@ -46,7 +46,6 @@ const KIT_ARMOR = { // level 1, 4, 8, 12; "@" names the special material
 };
 const KIT_MITHRAL_MAX = { 8: 1 }; // the enhancement a mithral suit gets at a level: the metal already costs as much as the next +1
 const KIT_AMMO = { bow: 'Arrows (20)*2', crossbow: 'Crossbow bolts (10)*2', gun: 'Alchemical cartridge (paper, bullet or pellet)*10', advanced: 'Metal cartridge*10' };
-const ADVANCED_GUN = /^(?:rifle|revolver|(?:double-barreled )?shotgun|pepperbox rifle)\b/i; // these load only metal cartridges
 const KIT_NEEDS = { 'Bane Baldric': 'bane' }; // of no use to who gave that class feature up
 
 /* Prices the page's equipment data leaves out (food and mounts are not packed), copied from the reference files. */

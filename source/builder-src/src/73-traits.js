@@ -119,7 +119,7 @@ function tbRows() {
     const st = taken ? '<span class="ok">✓ taken</span>' : !isDrawback(t) && usedCats.has(t.cat) ? '<span class="warn">category used</span>'
       : t.cat === 'Race' && t.req && race && !lc(t.req).includes(lc(race)) ? `<span class="bad">${esc(t.req)} only</span>` : t.req ? `<span class="mut">${esc(t.req)}</span>` : '';
     const sk = traitSkillNote(t);
-    return `<tr class="${i === TB.hi ? 'hi' : ''}"><td style="white-space:nowrap">${r ? sq(r) : '<span class="mut small">unrated</span>'} ${fitTag('trait', t.n, x)}</td><td>${ruleLink('trait', t.n)} ${tagPills(t)}<div class="small mut">${esc(t.cat)}${sk ? ' · ' + esc(sk) : ''}</div></td><td class="small">${esc((r && r.note) || briefText(traitBody(t.text), 150))}</td><td class="small">${st}</td><td>${taken ? '' : `<button class="btn use" data-act="takeTrait" data-n="${esc(t.n)}">Take</button>`}</td></tr>`;
+    return `<tr class="${i === TB.hi ? 'hi' : ''}"><td style="white-space:nowrap">${r ? sq(r) : '<span class="mut small">unrated</span>'} ${fitTag('trait', t.n, x)}</td><td>${ruleLink('trait', t.n)} ${tagPills(t)}<div class="small mut">${esc(t.cat)}${sk ? ' · ' + esc(sk) : ''}</div></td><td class="small">${r && r.note ? esc(r.note) : lateBrief(t, 150, traitBody)}</td><td class="small">${st}</td><td>${taken ? '' : `<button class="btn use" data-act="takeTrait" data-n="${esc(t.n)}">Take</button>`}</td></tr>`;
   }).join('');
   return (body || '<tr><td colspan="5" class="mut small">Nothing matches. Try another category or fewer letters.</td></tr>')
     + (all.length > rows.length ? `<tr><td colspan="5"><button class="btn" data-act="tbMore">Show more (${all.length - rows.length} left)</button></td></tr>` : '');

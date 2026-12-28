@@ -1,0 +1,42 @@
+= Fallow|Storm Nobody Saw
+pitch: Everyone agrees that it was the weather. The grass was burning, lightning rolled through it like marbles, and the only witness was two feet tall and looked very surprised.
+how: **You do the damage yourself.** Fire and lightning instead of claws. Nearly all of it hits a whole group.
+how: **The grass still holds them.** Burning Entanglement is an Entangle that burns: 4d6 a round for whoever is stuck, 2d6 for whoever isn't.
+how: **From 11th the fire knocks them silly.** Dazing Spell takes away their turns for three rounds.
+how: **The cat is a bodyguard.** It waits outside the fire and takes what comes out.
+@7-8 | Matches
+take: 7 | Spell Focus in Evocation and in Transmutation, both bought; 4th-level spells (Ball Lightning, Flame Strike)
+take: 8 | Wisdom +1
+why: Evocation is the school of fire and lightning, Transmutation keeps plain Entangle good. Burning Entanglement is an evocation, so it gets the better of the two later.
+play: **Round 1:** Burning Entanglement. Tell the cat to guard: Freedom of Movement doesn't stop fire. **Round 2:** Ball Lightning, two globes that you steer. **Round 3:** move action to steer them, and with the standard action Flame Strike on the thickest group. Not in a wooden house, please.
+@9-10 | Bad weather
+take: 9 | Greater Spell Focus (Evocation); 5th-level spells (Call Lightning Storm, Animal Growth)
+why: The DC of your storms is now 2 above the plain one. Call Lightning Storm takes a full round to cast, and then you have up to 15 bolts of 5d6, one a round. In real rain or storm they do 5d10.
+play: **Long fight:** cast Call Lightning Storm while they are still stuck, then one bolt a round, hidden or not. **Short fight:** Burning Entanglement, Flame Strike. **One big monster:** be honest and put Animal Growth on the cat.
+@11-14 | Stunned silence
+take: 11 | Dazing Spell; 6th-level spells (one dazing Burning Entanglement and one Sirocco, from 12th two of each)
+take: 12 | Wisdom +1
+take: 13 | Quicken Spell; 7th-level spells (Creeping Doom, Heal)
+why: This is the level this build waits for. A dazing Burning Entanglement (6th-level slot) burns every creature at the start of its turn, and whoever fails that save is dazed for three rounds. Dazed creatures do nothing at all. At 12th {{dz.12}}% of the crowd loses its very first turn.
+play: **Round 1:** the dazing fire. **Round 2:** Sirocco on top: 4d6 + your level, and whoever fails falls down. **Round 3:** Ball Lightning, or send the cat after the one that got out. The fire lasts a round a level, and those who are still inside when their daze ends roll again.
+@15-20 | Thunder
+take: 15 | Spell Penetration; 8th-level spells (Stormbolts)
+take: 16 | Wisdom +1
+take: 17 | Hellcat Stealth; 9th-level spells (Storm of Vengeance, Clashing Rocks)
+take: 19 | Greater Spell Penetration
+take: 20 | Wisdom +1
+why: More and more monsters have spell resistance, and unlike the plants, your lightning has to get through it. Spell Penetration is +2 and its big sister another +2. Stormbolts hits everyone within 30 feet of you except the ones you like, for a d8 a level, and stuns whoever fails.
+play: **They found you:** Stormbolts. That is about 50 damage each at 16th and they lose a turn, so walk away. **They didn't:** dazing fire, then Clashing Rocks on whoever is left standing. Quicken Spell puts an Entangle under the ones outside the fire.
+math: What does a round of this do? | 12th level, average over all monsters, saves and immunities counted. // Burning Entanglement: 11 to each one that is stuck, every round. // Flame Strike: 37 to each. Sirocco: 20. One bolt of the storm: 14. One globe: 7. // All together about **{{dpr.12}} a round** over a fight with four monsters, cat included. The Gardener's cat reaches {{gardener:dpr.12}}.
+math: Then why play it? | Because of the daze. Four monsters at 16th: you win {{f.16}}%, a little less than others, but the cat loses only {{h.16}}% of its hit points. // Against one strong monster at 16th it is {{b.16}}% to the Gardener's {{gardener:b.16}}%. // A monster that loses three turns is better than one that loses 30 hit points.
+items: Headband of Inspired Wisdom | every DC
+items: Rod of Metamagic, Dazing | the lesser one (14,000 gp) three times a day, long before 11th. The most important item here
+items: Ring of Chameleon Power | storms draw attention
+items: Rod of Metamagic, Quicken | the lesser one, late: Burning Entanglement as a swift action
+items: Belt of Giant Strength | for the cat, which has no bull in this build
+weak: The weakest cat of the twelve: {{ch.16}} on a charge at 16th without the bull, the others {{gardener:ch.16}}. And you spend no spells on it.
+weak: Spell resistance, and about one monster in eight that fire or lightning doesn't hurt, one in five from 18th.
+weak: From 9th to 10th you are plainly behind the other builds.
+weak: Fire in a closed room hurts your friends as well.
+ask: Burning Entanglement needs plants. May my seed pouch grow them, and do they burn in a stone corridor?
+ask: A dazed creature that fails again before its daze is over: does the time start new? I count three rounds from the last failed save.

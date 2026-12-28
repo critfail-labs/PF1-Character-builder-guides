@@ -33,6 +33,11 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   if (shots) await page.screenshot({ path: shots + '-pc.png' });
   await row('Long Ritual').locator('summary').click(); await page.click('#sheet [data-act="rest"]'); ok('New day', /4 a day/.test(await text('Smite evil')) && /2 a day/.test(await text('Dawn Step')) && await ev(() => !Object.keys(C.used).length));
   await ev(() => { heroSet(2); render(); }); await row('Paid Boon').locator('[data-hero="use"]').click(); ok('a hero point is spent from its row', await ev(() => heroHeld()) === 1);
+  // ----- the same ability from a racial trait and an extra power: one row, on the sheet and in the exports -----
+  const same = await ev(() => { const was = C, [, text] = (C = blankFor('Druid'), C.gambit = true, C.level = 7, C.race.mode = 'standard', C.race.std = 'Greater Shade', C.race.points = Object.assign(newRacePoints(25), { traits: [{ n: 'Occult Focus', param: '', effect: '' }] }), ensureLevels(), racialTexts().find(([n]) => n === 'Occult Focus')), names = () => { R = calc(); return resourcesOf(R).filter(r => /occult|meditation/i.test(r.n)).map(r => r.key).join(); }, out = [names()];
+    C.powers = cleanPowers([{ id: 'other', n: 'Another meditation', text: 'Sit down and think about the sea for a while.', uses: 1 }]); out.push(names()); C.powers = cleanPowers([{ id: 'med', n: 'Occult Focus (boon): meditation', text: 'Boon\n\n' + text, uses: 1 }]); out.push(names());
+    out.push(Object.entries(r20OfficialAttrs(R)).filter(([k, v]) => /^repeating_spell-like_.*_spellname$/.test(k) && /occult/i.test(v)).length); C = was; render(); return out; });
+  ok('the same text twice: one box', JSON.stringify(same) === JSON.stringify(['ra:occult focus', 'ra:occult focus,cp:other', 'cp:med', 1]), JSON.stringify(same));
   // ----- on paper: extra powers in full, no buttons -----
   await page.emulateMedia({ media: 'print' }); const print = await page.locator('#sheet .abuses').evaluate(e => ({ full: e.querySelector('.abprint .powtext').getBoundingClientRect().height, brief: [...e.querySelectorAll('.abprint summary')].some(x => x.getBoundingClientRect().height), btn: [...e.querySelectorAll('.btn')].some(b => b.getBoundingClientRect().height) }));
   ok('print', print.full > 20 && !print.brief && !print.btn, JSON.stringify(print)); await page.emulateMedia({ media: null });

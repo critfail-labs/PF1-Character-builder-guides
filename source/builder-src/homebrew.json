@@ -549,11 +549,12 @@
       {
        "id": "price",
        "label": "ASK YOUR GM",
-       "title": "Price and slot",
-       "body": "No price or slot is given, so the item doesn't count against wealth."
+       "title": "Price",
+       "body": "No price is given, so the tool doesn't count against wealth."
       }
      ],
-     "type": "item"
+     "type": "item",
+     "slot": "caster tool"
     },
     {
      "id": "shotgun-hammer",
@@ -994,7 +995,8 @@
        ],
        "note": "ranged touch; needs caster level 1; from 4th: first hit reduces DR or energy resistance by the damage"
       }
-     }
+     },
+     "slot": "caster tool"
     },
     {
      "id": "gambit-pepper-pills",
@@ -1136,7 +1138,11 @@
        "text": "Chemist Belt: two slots for alchemical items \"this does not include potions or any class ability that gives bomb like projectiles\""
       }
      ],
-     "price": 2500
+     "price": 2500,
+     "belt": {
+      "slots": 2,
+      "of": "alchemical items"
+     }
     },
     {
      "id": "gambit-specialty-belt",
@@ -1155,7 +1161,10 @@
        "text": "specialty belts \"2500GP\" unless otherwise specified\nA modified belt that forgos its typical advantages for more specific uses and are much stronger, typically giving two slots instead of one but only for a specific item type."
       }
      ],
-     "price": 2500
+     "price": 2500,
+     "belt": {
+      "slots": 2
+     }
     },
     {
      "id": "gambit-machine-lubricant",
@@ -1336,7 +1345,8 @@
        "n": "Pocket air canister gun",
        "text": "Pocket air canister gun. (pocket tool)\nUnleash a blast of air knocking back a creature. on a failed REFLEX save (Tool DC), the target is launched directly away from you 5ft per 5 they fail the DC \"minimum of 5ft back\" and knock them prone."
       }
-     ]
+     ],
+     "slot": "belt tool"
     },
     {
      "id": "gambit-death-head-trap-jars",
@@ -1473,7 +1483,8 @@
        "hand": "one",
        "note": "5 darts; can carry a dose of poison each"
       }
-     }
+     },
+     "slot": "belt tool"
     },
     {
      "id": "gambit-combat-pouch",
@@ -1492,7 +1503,11 @@
        "text": "combat pouch: 2500GP\nhas two pocket slots but can only be used for pocket tools"
       }
      ],
-     "price": 2500
+     "price": 2500,
+     "belt": {
+      "slots": 2,
+      "of": "pocket tools"
+     }
     },
     {
      "id": "gambit-plague-bomber-kit",
@@ -1640,8 +1655,9 @@
      "group": "caster",
      "summary": "Two arms on your shoulders or back that work like mage hand and deliver your touch spells; later they puppeteer corpses and tether allies.",
      "text": "two large arms that attach themselves to the users shoulders or back, this tool requires more active management from their caster as it’s deceptively simple function gives way to more complex play style.\n\nThe puppet arms have a reach of 15 ft to start, It can interact with objects the same way mage hand can with the same limitations with two exceptions, first the arms are physical as such you could not reach past a wall they could not fit through. Second this effect does not require concentration.\n\nYou can also cast touch spells/spell like abilities through the puppet hands, though enemies may strike or grapple the exposed arms, hitting an arm disables it for the rest of combat.\n\n4th level: corpse puppetry\nThe reach of your arms grows to 30ft and you gain the ability to as a standard action, thrust one of your arms into a corpse or husk skin, puppeteering it into becoming an animated zombie using the typical stat block for said creature except it does not gain the typical sunlight weakness. You may command up to two puppets and attacks to your arms do not instantly disable them when puppeteering, instead gaining 15HP and can only be attacked directly and is not included in AOE effects.\n\nThe creatures make a simple slam attack against the closest enemy and go on the minion turn “end of the round” controlled by the DM. As a swift action you may move all controlled puppets anywhere within 30ft of yourself, this is the only way to move the puppets as they cannot move on their own.\n\nYou cannot move further then 30ft from your puppets.\n\n8th Level: Stronger arms\n\nYour arms now have strength score equal to your casting stat (CHR WIS INT) and can now cling to objects or buildings, allowing its user to climb or carry things. You can also command a zombie to attack as a standard action, zombies now use a base attack bonus equal to your caster level and gain a strength score equal to your arm’s instead of the base creature.\n\nYou cannot make an attack with your arms.\n\n12th Level: The Show Master\n\nGain a portion of the mutated lord of flies power, becoming quite the Vile Showmen.\n\nGain 2 more arms, and can now tether to allies, giving them a strength score equal to your caster stat as per the stronger arms ability, and gain temporary hit points equal to half your caster level. Tethering to an ally is a move action instead of a standard and can only tether two allies at once.\n\nAdditionally you gain the “All together now” ability which as a swift action you can only take at the very start of your turn to command every single creature tethered by an arm to make a single standard action.",
-     "price": null,
-     "slot": null,
+     "price": 0,
+     "price_open": true,
+     "slot": "caster tool, on the shoulders or back",
      "level_basis": "character level",
      "mod_choice": "casting stat (CHR WIS INT)",
      "features": [
@@ -1700,12 +1716,6 @@
        "label": "ASK YOUR GM",
        "title": "A tethered ally who is stronger",
        "body": "A tether gives an ally a Strength score equal to your casting score. Ask whether an ally whose own Strength is higher keeps it."
-      },
-      {
-       "id": "price",
-       "label": "ASK YOUR GM",
-       "title": "Price and slot",
-       "body": "No price or slot is given, so the tool doesn't count against wealth or take up a magic item slot."
       }
      ],
      "applied": "The Strength belongs to the arms, the zombies and tethered allies. Your own Strength doesn't change."
@@ -1720,8 +1730,9 @@
      "group": "caster",
      "summary": "A staff that doubles bleed; later you cast through bleeding creatures, spread their bleed and add to it or heal from it.",
      "text": "This large twisted staff is a visual mix of wood and metal seemingly blending within itself as one material, it pulsates unnervingly in your hand.\nA much more passive caster tool that depends on the actions of others to get the most out of, specifically in this case inflicting bleed, like all caster tools it requires you to hold it in your hand\n\nas a reaction (swift if used on your turn) double the amount of bleed dice a creature takes when a bleed effect is applied, if the bleed is a flat amount instead of dice double this amount instead. You can only double bleed for a single creature during a turn is multiple creatures suffer bleed you can only pick one creature to effect with this ability.\n\n4th level: Bloody Stream\nBleeding targets can be used as a conduit to deliver spells using the victim’s blood as “hands” for the purpose of extending your reach for touch spells, you may deliver a melee or ranged touch spell within 20ft of a bleeding target emanating from the selected bleeding creature.\n\nOther spells have their ranged reduced to 20ft when cast this way and every time you cast through a creature like this they immediately take the minimum bleed damage from their affliction\n2d4 = 2 damage,  4d4 = 4 ect. This does not end their bleed.\n\n8th level: explosive ripples\nThe blood you taint becomes far more potent capable of inflicting and spreading harm on its own, when a target suffering from double bleed takes bleed damage on their turn, Creatures of your choice within 10ft of the target suffer half the main targets bleed, this damage functions identically to bleed meaning they take this damage at the start of their every turn until cured.\nYou may also add any spell that inflicts bleed to your list whenever you’d gain a new spell.\n\n12th level\nYou’ve reached the zenith of this tool’s power and can pick one of two options to dictate how you’ll bleed your enemies dry!\n\nA: Rivers of blood\n\na spell cast through Bloody Stream now inflicts bleed damage equal to 1 per damage dice of the effect “10d6 = 10, 4d4 = 4” to the target inflicted, bleed spells cast through the conduit instead add this to the total bleed inflicted “3d4 bleed becomes 3d4 +3 as an example”\n\nB: Harvesting Parasite\n\nany time a target takes bleed damage you’ve doubled, heal yourself equal to the amount taken by the victim, you may as a free action only on your turn may designate another creature to be healed this way during combat.",
-     "price": null,
-     "slot": "held in the hand",
+     "price": 0,
+     "price_open": true,
+     "slot": "caster tool, held in the hand",
      "level_basis": "character level",
      "choices": [
       {
@@ -1803,12 +1814,6 @@
        "label": "ASK YOUR GM",
        "title": "Is spread bleed doubled bleed?",
        "body": "Explosive ripples hands half the bleed to other creatures. Ask whether that counts as bleed you doubled, so that it spreads again or heals you through Harvesting Parasite."
-      },
-      {
-       "id": "price",
-       "label": "ASK YOUR GM",
-       "title": "Price and slot",
-       "body": "No price or slot is given, so the tool doesn't count against wealth or take up a magic item slot."
       }
      ]
     }

@@ -1,0 +1,41 @@
+= Fallow|Cat's Workshop
+pitch: One monster, one cat, no mercy. You are the mechanic. By the time the door opens, everything you own is already on the animal, and the first round is the only one you need.
+how: **You work before the fight, not in it.** Extended spells last long enough to cast them in the corridor.
+how: **The cat starts at full power.** The other builds need three rounds to put three spells on it. Yours has two of them on at 9th and all three from 11th.
+how: **Every spell counts five times.** After a charge the cat makes five attacks, and each one gets the full bonus.
+how: **The grass is a side job.** Without Spell Focus it catches fewer, so this build likes one strong enemy more than ten weak ones.
+@7-8 | Stocking up
+take: 7 | Totem Beast (Bull) and Extend Spell, both bought; 4th-level spells (Freedom of Movement, Strong Jaw, Atavism)
+take: 8 | Wisdom +1
+why: Your Extend rod already doubles spells up to 3rd level three times a day. The feat does it for bigger ones later, and without a hand on the rod. For now it is a promise. Totem Beast works from today.
+play: **Morning:** Greater Longstrider on you, Greater Magic Fang on the cat, both through the rod. **You hear them behind the door:** Strong Jaw (it lasts a minute a level). **Round 1:** the cat charges, you cast Atavism. **Round 2:** Entangle if there is more than one of them.
+@9-12 | Loaded before the door
+take: 9 | Quicken Spell; 5th-level spells (Animal Growth, extended Strong Jaw and Atavism)
+take: 11 | Reach Spell; 6th-level spells (an extended Animal Growth)
+take: 12 | Wisdom +1; the hands can tether the cat
+why: An extended Strong Jaw lasts 18 minutes at 9th, an extended Animal Growth 22 minutes at 11th. That is two or three rooms of a dungeon. Reach Spell brings a touch spell to 25 feet and more for one slot higher. You want it on days when an arm of the puppet hands is broken, or when you carry the staff. It is also the third metamagic feat you need at 15th.
+play: **Before you go in:** Strong Jaw, then from 11th Animal Growth, and Atavism last, because under Atavism the cat only knows "attack". **At 9th** all three 5th-level slots go to the cat, so round one is Animal Growth and the grass is an ordinary Entangle. **From 10th, round 1:** it charges (for {{ch.12}} at 12th) while you put a quickened Entangle on the rest, and from 12th you tether it. **Round 2:** an extra bite, and your standard action is free: Wall of Thorns, a heal, or nothing at all.
+@13-16 | Faster hands
+take: 13 | Improved Initiative; 7th-level spells (Heal, Legendary Proportions)
+take: 15 | Spell Perfection (Animal Growth); 8th-level spells (a quickened Strong Jaw)
+take: 16 | Wisdom +1
+why: Spell Perfection lets you quicken Animal Growth for free, in its own 5th-level slot. So an ambush hurts you less than anybody: the big spell costs a swift action. Improved Initiative helps the one thing this build can't stand, being second.
+play: **You had time:** as before. **You had none:** quickened Animal Growth and Atavism in round one, Strong Jaw in round two. Never add Legendary Proportions or Frightful Aspect to Animal Growth. All three make it bigger, and only one size counts.
+@17-20 | Ready for giants
+take: 17 | Spell Focus (Transmutation); 9th-level spells (Clashing Rocks, Shapechange)
+take: 19 | Hellcat Stealth
+take: 20 | Wisdom +1
+why: The cat can't get much better, so now you help the grass and your own skin. Hellcat Stealth comes late here. Until then stay in shadows and behind corners.
+play: At 18th the cat wins {{b.18}}% against a monster two to four levels above you. The Gardener's cat wins {{gardener:b.18}}%. Spend your free standard actions on Heal when it is below half, not on more teeth.
+math: What is a head start worth? | One monster two to four above you, 14th level. // The Gardener puts the spells on in the fight: {{gardener:b.14}}% wins, and the cat loses {{gardener:bh.14}}% of its hit points. // You come in ready: **{{b.14}}%**, and it loses {{bh.14}}%. // It is the same cat with the same spells. The difference is two rounds.
+math: How long does it last? | A 4th-level buff lasts a minute a level: 12 minutes at 12th. // Extended: 24 minutes. // A fight takes less than one. Walking and searching eats the rest, so tell your friends not to search every barrel.
+items: Headband of Inspired Wisdom | more and bigger slots
+items: Amulet of Mighty Fists | this cat hits first and often, so buy it earlier than the others
+items: Rod of Metamagic, Extend | you have it. Keep it for the 3rd-level spells
+items: barding for the cat | a mithral chain shirt, about 1,400 gp at its size
+items: Cloak of Resistance | for the cat. Its Will save is the weak spot
+weak: Ambushes until 15th. The head start is gone and you are a weaker Gardener.
+weak: Crowds with good Reflex saves: {{ca.16}}% caught at 16th, the Thorn Maze has {{maze:ca.16}}%.
+weak: Dispel Magic. All your eggs are in one very large, furry basket.
+weak: Narrow corridors. With Animal Growth the cat needs 15 feet. Cast it at the door of the big room.
+ask: How much warning do we usually get before a fight? This build lives on two minutes in the corridor.

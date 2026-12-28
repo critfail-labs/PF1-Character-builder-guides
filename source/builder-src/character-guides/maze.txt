@@ -1,0 +1,42 @@
+= Fallow|Thorn Maze
+pitch: Nobody walks. You take one 1st-level spell and push it until giants, demons and dragons on foot all stand in the same patch of weeds, tugging at their ankles.
+how: **One spell, made as strong as it gets.** Both Spell Focus feats come right now, so your Entangle has the best DC of all twelve builds.
+how: **Everyone saves twice.** Persistent Spell at 9th makes whoever saved roll again.
+how: **Then it is free.** Spell Perfection at 15th doubles the Spell Focus bonus and adds one metamagic feat to Entangle without a higher slot.
+how: **The cat harvests.** It hits a little less until 17th, because Totem Beast comes last. It has more time, too.
+@7-8 | Better weeds
+take: 7 | Spell Focus and Greater Spell Focus (Transmutation), both bought; 4th-level spells (Freedom of Movement, Atavism, Strong Jaw)
+take: 8 | Wisdom +1
+why: At 8th your DC is {{dc.8}}, one better than the Gardener's. That catches {{ca.8}}% of a crowd on the first save instead of {{gardener:ca.8}}%. The cat pays for it with about a tenth of its damage.
+play: **Before the door:** Freedom of Movement on the cat. **Round 1:** Entangle, centered so their front row stands well inside. The cat charges. **Round 2 and 3:** Atavism, then Strong Jaw through a hand. If they are about to run out of the far side, a second Entangle behind the first beats another buff.
+@9-10 | Twice, please
+take: 9 | Persistent Spell; 5th-level spells (Animal Growth, Wall of Thorns)
+why: A persistent Entangle costs a 3rd-level slot, and you have two prepared. {{ca.10}}% of a crowd is caught at 10th. You don't have Quicken Spell yet, so grass and cat take a turn each.
+play: **Round 1:** persistent Entangle, cat charges. **Round 2:** Animal Growth. **Round 3:** Atavism or Strong Jaw. Against one big monster the order turns around: Animal Growth first.
+@11-14 | Both hands full
+take: 11 | Quicken Spell; 6th-level spells (Tar Pool, from 12th Sirocco)
+take: 13 | Extend Spell; 7th-level spells (Creeping Doom, Heal)
+why: Quicken Spell gives you grass and Animal Growth in one turn. Extend Spell doubles whatever the cat wears, and it is the third metamagic feat that Spell Perfection asks for.
+play: **Easy crowd:** quickened Entangle (5th-level slot) and Animal Growth. **Hard crowd:** the persistent one as your standard action. From 13th you can have both in one spell, quickened and persistent, in a 7th-level slot; prepare it by hand in place of a Creeping Doom. **Bare rock or a room of stone:** your Evergreen Seed Pouch brings the plants. Tar Pool needs none and uses the same Spell Focus.
+@15-16 | The perfect lawn
+take: 15 | Spell Perfection (Entangle); 8th-level spells (a quickened Strong Jaw, Earthquake)
+take: 16 | Wisdom +1
+why: Your two Spell Focus feats now count 4 instead of 2 on this spell: DC {{dc.16}} at 16th. And whenever you cast Entangle you may add one metamagic feat for nothing. So take a persistent Entangle from a 3rd-level slot and quicken it for free. Your most important turn costs you a 3rd-level spell and a swift action.
+play: **Round 1:** the persistent Entangle, quickened for free, and Animal Growth on the cat, tether as the move action. {{ca.16}}% are stuck. **Round 2:** "All together now", then Atavism. Do the same in the next fight, and the one after that. You have 3rd-level slots to spare.
+@17-20 | The cat grows up
+take: 17 | Totem Beast (Bull); 9th-level spells (Clashing Rocks, Tsunami, Storm of Vengeance)
+take: 19 | Improved Initiative
+take: 20 | Wisdom +1
+why: The bull gives +6 Strength at once at this level. From now on your cat is as good as anybody's. Improved Initiative at last, because the lawn has to be there before they are elsewhere.
+play: As before, with a better cat. Against flyers the maze is worthless, so Clashing Rocks goes first and Sirocco keeps the others down. At 20th this build still wins {{f.20}}% against four at once, where the Gardener gets {{gardener:f.20}}% with a 7th-level slot each time.
+math: What do the two feats buy? | 16th level, a crowd of small monsters. // Plain Entangle without any of your feats: DC 26, {{workshop:ca.16}}% caught. // Both focus feats, doubled: DC {{dc.16}}, {{on.16}}%. // And with a second save: **{{ca.16}}%**.
+math: What does it cost? | The cat's charge at 12th is {{ch.12}} instead of {{gardener:ch.12}}, its later rounds {{la.12}} instead of {{gardener:la.12}}. // Against one strong monster that shows: {{b.12}}% wins, the Gardener {{gardener:b.12}}%. // Against crowds it doesn't: both win nearly every fight at 12th.
+items: Headband of Inspired Wisdom | +6: every even point is one more on the DC
+items: Rod of Metamagic, Persistent | the lesser one (9,000 gp) lets you play the 9th-level version of this build today. It needs a hand
+items: Ring of Chameleon Power | +10 on Stealth
+items: Tome of Understanding | the same reason as the headband
+items: Belt of Giant Strength | for the cat. Until 17th you have no bull, so here a belt really adds something
+weak: One big monster, all the way. The Puppet Show and the Cat's Workshop are better at that.
+weak: Everything that flies, burrows or stands on bare water.
+weak: Until 11th you need two turns for what the Gardener does in one from 9th.
+ask: Spell Perfection says "without affecting its level or casting time". I read that as: the free feat may be Quicken Spell, and it works as usual. If you say no, I take Persistent Spell for free and pay for Quicken Spell.

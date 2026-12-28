@@ -148,12 +148,12 @@ function shifterMore(M) {
 /* Alchemist bombs: 1d6 per two levels, rounded up, + Int. BOMB_CLASSES: prestige classes that raise them (their class text). */
 const BOMB_CLASSES = {
   'Master Chymist': { dice: (alch, n) => Math.ceil((alch + n) / 2) - Math.ceil(alch / 2) },       // bomb-thrower: levels add together for damage
-  'Hidden Elixir Land Alchemist': { dice: (alch, n) => Math.floor(n / 3), uses: n => Math.floor(n / 3) },    // bombs: +1d6 and one more bomb a day every 3 levels
+  'Hidden Elixir Land Alchemist': { dice: (alch, n) => Math.floor(n / 3) },    // bombs: +1d6 every 3 levels
 };
 function alchemistBombs(M) {
   const wiz = hasArch('Arcane Bomber') ? levelsIn('Wizard', C.level) : 0, alch = replacedBy('bomb') || replacedBy('bombs') ? 0 : levelsIn('Alchemist', C.level), n = alch + wiz; if (!n) return []; // an arcane bomber's levels stack with an alchemist's
-  let dice = Math.ceil(n / 2), uses = n + M.Int;
-  for (const [cls, r] of Object.entries(BOMB_CLASSES)) { const k = levelsIn(cls, C.level); if (k) { dice += r.dice(n, k); uses += r.uses ? r.uses(k) : 0; } }
+  let dice = Math.ceil(n / 2);
+  for (const [cls, r] of Object.entries(BOMB_CLASSES)) { const k = levelsIn(cls, C.level); if (k) dice += r.dice(n, k); }
   const fast = !wiz && hasOption('Alchemist', 'Fast bombs'), energy = lc((wiz && pickedFor('Wizard', 'energy')[0]) || 'fire');
   return [{ weapon: 'Bomb', base: 'Bomb', cls: alch ? 'Alchemist' : 'Wizard', hand: 'one', abil: 'Dex', dmgAbil: 'none', single: !fast, thrown: true, ranged: 20, dmg: dice + 'd6', crit: 'x2', mods: [{ src: 'Int', dmg: M.Int }],
     note: `Ranged touch attack, 20 ft., ${energy}. Splash ${Math.max(0, dice + M.Int)}, Reflex DC ${10 + Math.floor(n / 2) + M.Int} for half.${fast ? ' Fast bombs: one bomb for each attack of a full attack.' : ''}` }];

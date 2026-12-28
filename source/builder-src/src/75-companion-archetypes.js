@@ -56,7 +56,7 @@ function compArchRating(n) {
 /* The picked archetypes worked out for this animal at effective druid level lv:
    { list: [{ n, a, rule, why }], fx: [[source, effects]], noAdv, advAbil, abilSet, nat, speed, speedNote, trickMul,
      feats, lines, featList, replaced: { feature: archetype }, clash: [text] } */
-function compArchCalc(P, lv, hd, M) {
+function compArchCalc(P, lv, hd) {
   const X = { list: [], fx: [], noAdv: '', advKind: '', advAbil: {}, abilSet: {}, nat: 0, speed: 0, speedNote: '', trickMul: 1, feats: [], lines: [], featList: [], replaced: {}, clash: [] };
   for (const n of (C.comp.arch || [])) {
     const a = COMP_ARCH.get(lc(n)); if (!a) continue; const rule = COMP_ARCH_RULES[a.n] || {};

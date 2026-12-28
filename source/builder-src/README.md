@@ -1,4 +1,4 @@
-# MF1 Character Builder v0.53 (50 classes): source
+# MF1 Character Builder v0.55 (50 classes): source
 
 One offline HTML page that builds MathFinder 1st Edition characters, with ratings and build paths from the project's class, prestige and mythic guides. This folder makes that page. Three files go with this one:
 
@@ -29,16 +29,20 @@ The page is built from:
 - `third-party/*.json`: classes and archetypes of other publishers with their options and feats, read by `third_party.py` (the format is at its top) while `build_data.py` runs. Everything in them is labelled THIRD-PARTY and credited with its Section 15 line. A class with rules of its own gets a module in `src/`, like `61-legendary-samurai.js`.
 - `src/*.js`: the app, joined in file-name order by `assemble.py` (which also adds `"use strict"`). Only `.js` files are joined; don't leave stray copies such as `x.js.bak2.js` in `src/`.
 - `gambit-characters.json`: the character profiles of the Gambit table (58-character-profiles.js), packed into the same block as the homebrew. Change it with `tools/character_profile.py`. A character's `plan` in it (builds that fill in what is open: 58-character-plans.js) is edited by hand. Without the file the page has no character menu, so leave it out of an edition that shouldn't have them.
+- `character-guides/`: the guide of each build in a character's `plan`: one text a build (named after its id), `_common.txt` for what all share, `numbers.json` for the measured numbers. After a change, or after changing a build's feats: `python3 -I tools/character_guides.py`, then splice.
 - `homebrew.json`: the built-in homebrew packs (`{ packs: [...] }`), a block of its own.
-- `pack_lib.py`: packing, and joining and shrinking the app code; `page_data.py`: which rules data is packed how, and getting it back out of a page. Both are shared by `assemble.py` and `splice.py`.
+- `pack_lib.py`: packing, and joining and shrinking the app code; `page_data.py`: which rules data is packed how, and getting it back out of a page. Both are shared by `assemble.py` and `splice.py`. `Page(html).text(id)` reads any block of a built page, old pages too.
+- `phrase_book.py`: picks a phrase book, what many small blocks have in common. `pack_texts.js` (Node): packs the blocks with the page's own text model (`src/00-unpack.js`) and unpacks each again to check it. `split_app.js` (Node): cuts the app code into a few scripts, and stops when two top-level names are alike.
 - **Node.js with esbuild 0.28.2**, which takes comments and spare characters out of the app code: `npx --yes esbuild@0.28.2` fetches it, or set `ESBUILD` to its path. `--plain` works without esbuild.
+- **zopfli** (`pip install zopfli`): packs what the start needs 5% smaller. Without it the build works and the page is 0.1 MB bigger.
+- The page file is written in **ISO 8859-15**, not UTF-8 (see below). A tool that reads a built page uses `pack_lib.open_page(path)` and `Page(...)`, which know every older page too. The source files are UTF-8 as ever. A web server that sends the page as UTF-8 does no harm: the page then reads itself again (template.html); a tool that reads it as UTF-8 and writes it again breaks it.
 
 Two ways to make a new page (from this folder; use `python3 -I`):
 
 1. **Full build** when the rules data, a guide or `build_data.py` changed:
 
        python3 -I build_data.py <builder-ref folder> data.json <class guide folder> <prestige guide folder>
-       python3 -I assemble.py "MathFinder 1e Character Builder v0.53 (50 classes).html"     # --plain: unpacked page for debugging
+       python3 -I assemble.py "MathFinder 1e Character Builder v0.55 (50 classes).html"     # --plain: unpacked page for debugging
 
    `build_data.py` takes, in each subfolder of each guide folder, the file with the highest ` vX.Y.json` version, so the guide folders must hold one subfolder per guide (rebuild symlinked folders if the guides sit flat, as in `Guide Data/`). Mini guides that aren't class guides (for example the Warpriest Racial Traits guide in `class-guides/output/`) must be left out of the folder you pass. The guide PDFs on the PC must be the same versions the data was built from, or the "guide p.N" links land on the wrong page.
 
@@ -48,14 +52,20 @@ Two ways to make a new page (from this folder; use `python3 -I`):
 
    It reads the rules data out of the old page (any page from v0.19 on) and builds the new one the same way as `assemble.py`.
 
-Check after either build: splicing the source into its own page must give a byte-identical file, and the page should be about 12.8 MB. The version is `BUILDER_VERSION` in `src/00-core.js` plus the two strings in `template.html` (the `<title>` and the header `<h1>`); change all three together.
+**Two editions, one source.** `--light` with either script makes the edition for slow computers, " light" in its title: everything the same for the player, 18 MB instead of 8, and less than half the work and less memory for the computer. Make both for every version. `splice.py` takes a page of either edition as the old page. Code asks `LIGHT` (00-core.js) only to say which edition it is; nothing else may depend on it.
+
+Check after either build: splicing the source into its own page must give a byte-identical file, and the page should be about 8 MB. The version is `BUILDER_VERSION` in `src/00-core.js` plus the two strings in `template.html` (the `<title>` and the header `<h1>`); change all three together.
 
 ### How the page stays fast
 
-- Packed text is stored as **t125**: compressed bytes written in 125 plain ASCII characters, 7 bits in most of them (`pack_lib.py`, decoder `unpackText()` in template.html). ASCII only on purpose: one character beyond it makes a browser keep the whole text at two bytes a character and read it at half the speed.
-- Core rules data, the built-in homebrew packs and the app code (shrunk by esbuild; top-level names stay as they are) are gzip + t125 in `<script id="data">`, `<script id="homebrew">` and `<script id="app">`. The boot script in template.html has two halves: the first starts unpacking these three with DecompressionStream, then the packed blocks follow, and the second half starts the app.
-- Everything else is LZMA + t125 in blocks (`<script id="pack-N">`), unpacked by `src/00-unlzma.js` when first needed. Guide details lie several to a block (`fullGuide(g)`). Long texts (`LAZY` in page_data.py) have getters, `installLazy()`: code just reads `rec.text`. Reading the texts of a whole list opens many blocks, so a list shows them with `lateBrief()`. Items and feats lie in smaller blocks, because a sheet reads a few here and there.
-- The large tables of the app (`DATA_MODULES` in pack_lib.py: play styles, class builds, workshop plans) are blocks too, opened when the code first names them (`packedConsts()`).
+- **The file.** Compressed bytes are written as text in 245 characters, 7.9 bits each (**t245**; `pack_lib.py`, decoder `unpackText()` in template.html). In ISO 8859-15 each of them is one byte in the file and in memory; in UTF-8 half of them would take two. Everything else in the page is plain ASCII: `plain_ascii()` writes data and code with `\u2019`, `ascii_page()` does the same for the template. Text the builder saves, shares or exports is ordinary Unicode.
+- **What the start needs** is DEFLATE: rules data, built-in homebrew and app code in `<script id="data">`, `"homebrew"` and `"app"`, unpacked by `inflate()` in template.html. The app is a few scripts instead of one (`split_app.js`: all functions first, then the rest in file order), because a browser reads those quicker. Tables of the rules data stand by columns (`to_columns` in page_data.py, `fromColumns` in 00-blocks.js).
+- **Everything else** is in blocks (`<script id="pack-N">`) packed with PPM, a text model: a quarter smaller than LZMA. `src/00-unpack.js` is the model, `src/00-blocks.js` everything around it. Blocks of like texts start from a phrase book (`book-feats`, `book-gear`...), and all know the common words (`words`). Long texts (`LAZY` in page_data.py) have getters: code just reads `rec.text`. Reading the texts of a whole list opens many blocks, so a list shows them with `lateBrief()`. The large tables of the app (`DATA_MODULES` in pack_lib.py) and rules tables few characters need (`WAITING` in page_data.py) are blocks too, opened when the code first names them (`packedConsts()`).
+- **The start doesn't wait for the blocks.** What the open character needs of them is kept in the browser after each change (`keepTexts()`, localStorage `pf1-builder-texts`; `noting(f)` marks what the next start will read too), so the app runs as soon as data and code have been read, while the browser still reads the rest. A first visit can do the same, because the sample character's texts stand in the data (`START` in page_data.py). A click before the page has been read waits for it. When a text is missing after all, the start throws `TOO_EARLY` and template.html starts once more after the whole page. `tests/start.js` checks all of this; code that reads packed texts at the start for a character must run inside `noting()`.
+- **The books are read beforehand** while nothing else happens (`readAhead()`), those a new character needs first. What the books leave behind takes about 45 MB of memory; smaller books take less and make the file bigger (512 KB each: 12 MB less memory, 70 KB more file). Use `hasBlock(n)`, not the script element, to ask whether the page has a block: it goes once it is unpacked.
+- **The light edition** has data, homebrew and app code unpacked in the page, and its blocks in DEFLATE: no text model, no phrase books, nothing to read beforehand (`quick()` in 00-blocks.js knows such a block by its type). The blocks have the same numbers and contents, so what one edition keeps in the browser serves the other too. `tests/editions.js` compares the two.
+- **Inside Roll20** the start doesn't wait for the whole page either; `lkPick()` waits (`pageRead()`) when a text is missing.
+- **The page pattern** (`--bg-img`) is on a layer of its own (`body::before`). As a fixed background it was drawn again at every step of scrolling.
 - **One answer per question:** `inFrame(f)` and `framed(key, make)` in `00-core.js` keep answers such as "how many fighter levels" for one calculation or one drawing. `tests/frames.js` checks every kept answer against a fresh one; run it after changing anything that runs inside `calc()` or a view.
 - The sheet writes only the pages that read differently (`drawSheet`), and stays in the page while it is closed. Inside Roll20 the sheet covers everything, so the tab behind it is drawn when the sheet is closed (`VIEW_OWED`).
 - The first time, the builds on the Start tab are looked up after everything else is on the screen (`countStyles`).
@@ -87,8 +97,10 @@ Character saves are files in the player's characters folder; nothing about a cha
 
 | File | What it holds |
 |---|---|
-| 00-unlzma.js | `unlzma(bytes, size)`: unpacks one packed block (LZMA) |
-| 00-core.js | helpers, `withCaster` (show a second caster's spells through the same views), unpacking (`unpackBlock`, `installLazy`, `fullGuide`), guide links (`guidePdf`, `gLink`), data indexes, guide ratings (`useClass`, `addRatings`: with gestalt the second guide's ratings are merged, higher wins; `RLIST`; `sq`: the rating stars), Elephant in the Room overlay (`RAT_E`, `EITR`) |
+| 00-unpack.js | the text model (PPM) that packed blocks are written with: `textModel()`, `textReader(bytes)`, `wordReader(words)`; pack_texts.js uses the same file, so both sides stay alike |
+| 00-blocks.js | the packed blocks: `unpackBlock`, `hasBlock`, `installLazy`, `fromColumns`, `packedConsts`, reading beforehand (`readAhead`), texts kept for the next start (`keepTexts`, `noting`), `whenRead` |
+| 00-storage.js | the browser's storage: `putLocal`, and an empty storage that is a mistake of the browser (`STORAGE`, `storageCheck`) |
+| 00-core.js | helpers, `withCaster` (show a second caster's spells through the same views), `fullGuide`, guide links (`guidePdf`, `gLink`), data indexes, guide ratings (`useClass`, `addRatings`: with gestalt the second guide's ratings are merged, higher wins; `RLIST`; `sq`: the rating stars), Elephant in the Room overlay (`RAT_E`, `EITR`) |
 | 00-item-tiers.js | items sold in tiers (Pearl of Power, metamagic rods, "X (Greater)"): `tiersOf(record)` reads them from the price line or from entries that differ in one tier word, `variantItem` gives the record of one tier, `startTier` the one a new row begins with; `TIER_JOIN` joins entries whose names don't show it |
 | 10-model.js | the character object (`blank`, `blankFor`), save and load |
 | 12-classes.js | gestalt sides (`gestaltOn`, `SIDES`, `clsAt(l, side)`, `classesAt`, `sideClasses`, `hdAt`, `skpAt`), multiclass levels, casting classes and caster levels (`casterInfos`, one per gestalt side; `casterInfo` is the first), `genericRules` for classes with no module (with `CLASS_FEAT_PICKS`), class hooks across held classes (`hookAll`), shared parsing helpers (`namesIn`, `choiceText`, `powersIn`, weapon groups), proficiencies (`profList`, `profFeatHeld`, `proficientWith`), prestige requirement check |
@@ -162,6 +174,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 52-plan-race.js | a race of 25 race points made for a plan (`givePlanRace`, `PLAN_RACES`); a plan that needs its own race keeps it |
 | 52-play-styles.js, 52-play-style-data.js | the Start tab's Play style card; the data is written by the play style simulator |
 | 53-workshop.js, 53-workshop-data.js | plans that are in no guide (written short, tested like the others) and tuned copies of guide plans |
+| 56-homebrew-slots.js | caster tool slot and belt tool slot of the Gambit, belts with two slots |
 | 56-homebrew-gear.js | homebrew things to buy (type `gear`): price, slot, what is put into them |
 | 55-homebrew.js | homebrew items |
 | 56-homebrew-groups.js | the headings homebrew items stand under (`HB_GROUPS`, `hbGroup`, `hbGrouped`), on the Homebrew tab and the Gear tab |
@@ -204,6 +217,9 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 69-misc-bonuses.js | miscellaneous bonuses card and the effect each row adds (`bonusEffect`) |
 | 69-popups.js | pop-up windows (welcome, search, compare, one-page summary, build guides): `popupHtml` makes and opens one, `popupClose` closes it; a click beside it and Esc close it |
 | 69-spell-alignment.js | spells a divine caster can't cast because of its alignment or its deity's (`spellBarred`) |
+| 70-gear-slots.js | the equipment slots beside "Worn and held": the figure (`WORN_SLOTS`, `slotPicture`), what is where (`slotFill`; `placesOf` reads the spellings of the rules files, `gearPlaces` a row), the box with taking off, putting on and adding, and the Gambit tool slots |
+| 70-gear-figure.js | the figure of the equipment slots, as SVG |
+| 70-gear-changes.js | "What your magic items change": the character without its magic items, worked out on a copy (`gearWhatIf`), all together and item by item |
 | 70-gear-list.js | the inventory on the Gear tab: groups (`GEAR_GROUPS`, `gearGroup`), a line and its editing menu (`gearLine`, `gearEditor`), amounts (`setGearQty`), another item in a row (`renameGear`), weight carried |
 | 70-views.js | tabs: Start (campaign settings first, `campaignCard`; class buttons, guide builds and build paths with a filter, prestige paths that start from the class, other guides, Elephant in the Room card), Abilities, Class, Skills, Feats, Spells, Gear, Rulings; `statBox` for class modules' sheet boxes |
 | 71-feat-custom.js | custom feats (`C.featDesc`), where a bonus slot came from, bought feats (Gambit) |
@@ -258,6 +274,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 83-sources.js | the "Source:" line every export puts on feats, class features, choices, archetypes, racial traits, traits, spells, gear, homebrew and mythic picks (`featSource`, `exportFeats`, `spellSource`, `gearSource`...); one place for the wording |
 | 84-feature-text.js | the rules text of a class-table feature, for exports (`featureText`) |
 | 86-safe-start.js | start-up: opens the kept character; one that can't be opened is set aside with a message, never lost |
+| 86-safe-steps.js | `render()`: when a rule fails on a change, the step is undone and the player told, and a frustration note keeps the error. `renderNow()` (70-views.js) is the same without this, for code that has to know |
 | 85-saves.js | saved characters: characters folder, Save, Open panel, opening bar, drag and drop |
 | 85-share.js | Share panel, the short code of a character for a chat message, the paste box on the Open panel |
 | 85-share-code.js | packs a character's text very small, and back (`packSmall`, `unpackSmall`). Frozen |
@@ -377,6 +394,7 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `character-profiles.js` | character profiles: the menu, saved characters and newer builders, changes and take-backs, new builds, Spell-Like lists |
 | `loaded-files.js` (`--part=1/4` ... `--part=4/4` side by side) | markup in every field of a save, a pack and a powers file shows as text, and pack formulas never run as code |
 | `themes.js` | built-in themes, theme files, theme maker, readability |
+| `tool-slots.js` | caster tool and belt tool slots: what fits, what works, sheet, exports, saves |
 | `caster-tools.js` | Puppet hands and Rendering Diagnosis: powers by level, their numbers, where they show |
 | `homebrew-gear.js` | gear to buy from a pack: price, daily uses, what is put into it, exports |
 | `homebrew-groups.js` | groups of homebrew items: every built-in item has one, packs without groups, owned list, folds, search, old saves, phone width |
@@ -411,6 +429,7 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `nested-choices.js` | choices that belong to another one stand indented below it (card, sheet, level-up panel); no row lost or doubled for any archetype |
 | `popups.js` | pop-up windows: a click beside each closes it, a click or text selection in it doesn't, Esc, focus; the guide's title box, level bar and cover at six window sizes |
 | `build-guides.js` | build guides: every guide opens, no empty number or broken text, parts cover 1 to 20, race costs add up, keyboard and print; nothing is unpacked before a guide is opened |
+| `character-guides.js` | guides of a character's builds: every build has one, its feats stand at the level the plan takes them, it opens, fits, and changes nothing |
 | `companion-guides.js` | the guide made for one character's animal: who sees it, "Use this build" at all 20 levels, the comparison, the guide on small and big screens |
 | `companion-builds.js` | the animal guides for every class: each ready build at every level (legal feats, raises, spells the class has by then, both with and without The Elephant in the Room), who sees which build, the guides at three widths; animals that change at their growth step, mindless vermin |
 | `play-styles.js` (third argument `0/3`, `1/3`, `2/3` to split it) | the 31 play styles: every listed build exists, is strong (top quarter) or a fun pick with its reason, and builds in one click; ready-made builds at every level; the weapon a plan names |
@@ -418,13 +437,19 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `creatures-party.js` (`--count=12 --from=1 --part=1/4`) | random characters with as many creatures as fit (companion, familiar, eidolon, phantom, drake, servant, cohort), each with a ready build of its guides, through every tab, the exports, a short code, saves and levels 1 to 20 |
 | `gambit-party.js` (`--count=12 --from=1 --part=1/4`) | everything of the Gambit table on one character: numbers worked out a second time from the rules, then random characters through every tab, saves, levels 1 to 20 and the exports |
 | `languages.js` (`<page> 3000` for the number of made-up characters) | languages: every race against a table written by hand, made-up characters against a sum worked out apart, single rules, the card, sheet and exports |
+| `start.js` | the start before the whole page has been read: nothing is unpacked for six kinds of characters, missing texts and early clicks wait, no reload loop, every packed text can be read |
+| `storage.js` | an empty storage although a character is kept: nothing is written over it, and the page starts again |
+| `editions.js` (`<normal page> <light page>`) | both editions side by side: every packed text, saves and short codes back and forth, one browser that opens both |
 | `safe-start.js` | every class and ready-made build opens as the first character of a page (no rule may need an earlier calculation), and one that fails is kept (v0.48.1) |
+| `safe-steps.js` | a rule that fails while a character is changed: the step is undone, the page goes on |
+| `monkey.js` (`--count=80 --steps=400 --from=100 --part=1/4`) | random clicks, picks and entries on odd characters, everywhere: no error, no empty screen. Another `--from` gives other characters |
 | `roll20-embed-start.js` | the copy inside Roll20, before anything is drawn: a sheet of every class can be read |
 | `roll20-late-helper.js` | a kept character's Roll20 link is picked up also when Chrome adds the helper after the builder has started (v0.52) |
 | `build-faults.js` | the faults found while writing the build guides (v0.48): prestige entry, feats and ranks that stay when the level goes up, uses a day, eidolon points |
 | `disguise.js` | The Disguise build Rodger at six levels and the rules it leans on: seance boon, luck, kits, No Name, requirements, archetypes of two classes |
 | `legacy-builds.js` (third argument as `play-styles.js`) | builds that left the lists: found, on no list twice, no guide plan lost, shown and hidden by the button, each builds at 5 and 20 |
 | `class-builds.js` (third argument as `play-styles.js`) | the suggested builds of each class: found, strong and fun in balance, legal and within wealth at five levels, corrected guide plans, old saves keep a plan that is no longer suggested |
+| `feat-repeats.js` | feats that can be taken more than once (34-feat-repeats.js): how often by their text, no warning on allowed copies, a warning on the others, both feat lists |
 | `class-exceptions.js` | feat requirements met another way, picks and features an archetype gives or takes, picks from "Extra ..." feats, rage and pool switches, flurry rows, companion's amulet |
 | `attack-rows.js` | what feats and class states do to an attack row (Manyshot, Dragon Style, bane, furious, fast bombs, bigger weapons), armor proficiency in mithral, the Gambit check and Elephant in the Room feats |
 | `spell-names.js` | the spell lookup, however a name is written; every spell of every list opens from the Spells tab, the sheet and Play and is whole in the exports; spells given by bloodlines, domains, mysteries, patrons and archetypes; old saves |

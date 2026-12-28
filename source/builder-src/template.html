@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="tavern">
 <head>
-<meta charset="utf-8">
+<meta charset="iso-8859-15">
+<meta name="pf1-stamp" content="/*__STAMP__*/">
 <!-- Nothing in this page uses onclick="..." and the like, so text from a file that got that far still can't run -->
 <meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'">
 <meta name="pf1-builder" content="Lets the MF1 Roll20 Helper extension offer to send characters to Roll20">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MathFinder 1e Character Builder v0.53</title>
+<meta name="pf1-edition" content="/*__EDITION__*/">
+<title>MathFinder 1e Character Builder v0.55/*__EDITION_NAME__*/</title>
 <meta name="claude:search" content="An offline MathFinder 1st Edition character builder for 45 classes, with gestalt, a printable character sheet with a breakdown for every number, and guide star ratings, levels 1 to 20, with multiclass and prestige levels such as wizard and arcane trickster. Custom race builder that explains every option, point buy, talents, feats with ratings, spells with guide ratings by level, druid companion and wild shape, attacks with two-weapon fighting and sneak attack, gear and homebrew items. Every number has a breakdown.">
 <style>
 /* ---------- themes ----------
    Every colour the app uses (not the character sheet, which stays paper like the Vessa sheet) is a variable, set per
-   theme on <html data-theme="…">. Backgrounds are CSS gradients, so the page stays one offline file. */
+   theme on <html data-theme="...">. Backgrounds are CSS gradients, so the page stays one offline file. */
 :root,[data-theme=tavern]{color-scheme:light;
  --bg:#2a1a10;--bg-img:radial-gradient(ellipse at 50% -10%,#6b3f1f55,transparent 60%),radial-gradient(ellipse at 50% 120%,#00000088,transparent 60%),repeating-linear-gradient(90deg,#00000000 0 23px,#0000001f 23px 25px,#00000000 25px 60px,#ffffff08 60px 61px),repeating-linear-gradient(0deg,#3a2414 0 3px,#33200f 3px 5px,#3d2716 5px 9px,#2f1c0e 9px 12px);
  --card:#f4e9cf;--card2:#ebdcb8;--ink:#2b1d10;--mut:#6b5639;--line:#cfb98a;--in:#fffaf0;--in-line:#bfa575;
@@ -86,7 +88,10 @@
  --head-font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r5:#6a3d9a;--r4:#1f63b5;--r3:#2e8b3e;--r2:#d9822b;--r1:#c0392b;--faq:#fbe4dc;--star-off:#cbd6e2}
 *{box-sizing:border-box}
 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--stars,none);background-size:var(--stars-size,auto)}
-body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);background-image:var(--bg-img);background-attachment:fixed;min-height:100vh}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
+/* The page pattern on a layer of its own: drawn once. As a fixed background of the body it was drawn again at every step of scrolling. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-color:var(--bg);background-image:var(--bg-img);will-change:transform}
+@media print{body{background-image:var(--bg-img);background-attachment:fixed}body::before{display:none}}
 body>header{position:sticky;top:var(--strip,0px);z-index:5;background:var(--hdr);color:var(--hdr-ink);padding:7px 16px;display:flex;gap:14px;align-items:center;flex-wrap:nowrap;height:44px;box-shadow:0 2px 10px #0000004d;border-bottom:1px solid #ffffff14}
 body>header h1{white-space:nowrap;flex:none}
 body>header h1{font:600 17px/1.2 var(--head-font);margin:0;letter-spacing:.2px}
@@ -278,6 +283,17 @@ details summary{cursor:pointer;font-weight:600}
 #kitCard{scroll-margin-top:96px}.kittabs{margin:8px 0;gap:6px}#kitCard .kittabs .btn.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}#kitCard .kittabs .btn.on .mut{color:inherit}.kit{border-top:1px solid var(--line);padding:10px 0}.kit.held{border-left:3px solid var(--acc);padding-left:10px}.kithead{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}.kitcost{margin-left:auto}.kit p{margin:4px 0 8px;max-width:80ch}.kitlist{margin-top:8px;width:100%;max-width:720px}.kitlist td{vertical-align:middle}.kitlist .n{white-space:nowrap}
 .kititem{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.kitname{flex:1 1 150px}.kitout .kitname a,.kitout>.n{opacity:.55;text-decoration:line-through}.kitstep{display:inline-flex;align-items:center;gap:4px;touch-action:manipulation}.kitstep .btn{min-width:32px;min-height:32px;padding:0;font-size:17px;line-height:1;touch-action:manipulation}.kitstep .btn[aria-disabled=true]{opacity:.45}.kitstep input{width:44px;min-height:32px;text-align:center;box-sizing:border-box}
 @media(pointer:coarse){.kitstep .btn{min-width:44px;min-height:44px}.kitstep input{width:52px;min-height:44px;font-size:16px}}
+/* equipment slots on the Gear tab (70-gear-slots.js, 70-gear-changes.js); .slotcol: SLOT_ROW px a slot. The widths go by the card, not the screen: the side panel and the sheet take some */
+.slotwrap{container-type:inline-size;margin:8px 0 4px}.slotgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 18px;align-items:start}@container(min-width:720px){.slotgrid{grid-template-columns:minmax(0,440px) minmax(0,1fr)}}
+.slotpic{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr)}.slotpic svg{display:block}.slotcol{display:grid;grid-auto-rows:48px;align-items:center;min-width:0}
+.slotcell{height:44px;min-width:0;width:100%;display:flex;flex-direction:column;justify-content:center;background:var(--card2);border:1px dashed var(--line);border-radius:8px;color:var(--ink);font:inherit;text-align:left;padding:2px 8px;cursor:pointer}.slotcell span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slotn{font-size:11.5px;color:var(--mut);line-height:1.3}.slotw{font-size:13px;line-height:1.3;color:var(--mut)}.slotcell.full{border:1px solid var(--acc);background:var(--card)}.slotcell.full .slotw{color:var(--ink);font-weight:600}.slotcell.over{border-color:var(--bad)}.slotcell.over .slotw{color:var(--bad)}
+.slotcell:hover{background:var(--hl)}.slotcell[aria-pressed=true]{box-shadow:0 0 0 2px var(--acc)}.slottools{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:4px 8px;margin-top:6px}.slottools>.small{grid-column:1/-1}
+.slotman{fill:var(--line);stroke:var(--mut);stroke-width:1.5;stroke-linejoin:round}.slotlines path{stroke:var(--mut);fill:none;opacity:.4}.slotlines circle{fill:var(--card);stroke:var(--mut);stroke-width:1.5}
+.slotlines .full path{stroke:var(--acc);opacity:.55}.slotlines .full circle{fill:var(--acc);stroke:var(--card)}.slotlines .on path{stroke:var(--acc);stroke-width:2.5;opacity:1}.slotlines .on circle{stroke:var(--acc);stroke-width:4}
+.slotbox{min-height:128px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}.slotbox h4,.gearch h4{margin:0 0 4px}.slotbox p{margin:0 0 4px}.slotthing{margin-bottom:6px}.slotthing .row{margin-top:4px}.slotbox>input{width:100%;max-width:340px;margin-top:4px}
+.gearch{margin:8px 0;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}.gearch h4{margin-top:10px}.chitems{list-style:none;margin:0;padding:0}.chitems li{padding:5px 0;border-bottom:1px solid var(--line)}.chtable tr{display:grid;grid-template-columns:minmax(0,1fr) 66px 66px 58px;border-bottom:1px solid var(--line)}.chtable td,.chtable th{border:0;padding:3px 4px}.chtable td:last-child{grid-column:1/-1;padding-top:0}.chtable th:last-child:not([colspan]){display:none}.chtable th[colspan]{grid-column:1/-1}.chtable .chtext .n{white-space:normal;overflow-wrap:anywhere}#view .chtable,#view .chtable tbody{display:block;width:100%}
+@container(min-width:720px){.chtable tr{grid-template-columns:minmax(0,1.2fr) 86px 86px 62px minmax(0,2fr)}.chtable td:last-child{grid-column:auto;padding-top:4px}.chtable th:last-child:not([colspan]){display:block}}
 /* inventory on the Gear tab (70-gear-list.js) */
 .invhead{display:flex;justify-content:space-between;gap:8px;margin:14px 0 0;padding:5px 8px;background:var(--soft);border-radius:6px;font-family:var(--head-font)}.invhead .mut{font-weight:400}.invlist{list-style:none;margin:0;padding:0}
 .inv{border-bottom:1px solid var(--line)}.inv.open{border:1px solid var(--acc);border-radius:10px;margin:6px 0;background:var(--card2)}.invrow{display:flex;align-items:center;gap:6px 10px;padding:0 8px 0 0}
@@ -463,7 +479,7 @@ body.embedded #plLog{max-height:88px}body.embedded #plLog .roll{padding:1px 3px}
 </head>
 <body>
 <header>
-  <h1>MF1 Character Builder <span class="mut" style="color:#bfb3e0;font-weight:400">v0.53 · <span id="ncls"></span> classes</span></h1>
+  <h1>MF1 Character Builder <span class="mut" style="color:#bfb3e0;font-weight:400">v0.55/*__EDITION_NAME__*/ · <span id="ncls"></span> classes</span></h1>
   <div class="sum" id="hsum"></div>
   <div class="right noprint">
     <span id="modeSw" class="modesw" role="group" aria-label="Build or play (P)" title="Build the character, or play it at the table (P)"></span>
@@ -1111,20 +1127,59 @@ The Elephant in the Room: Feat Taxes in Pathfinder © 2021, Mathew Iantorno and 
 MathFinder Character Builder and MathFinder guides © 2026, Critical Fail Labs.</pre></dialog>
 <script>document.getElementById("bLic").addEventListener("click",()=>document.getElementById("licDlg").showModal());</script>
 
-<script id="data" type="/*__DATA_TYPE__*/">/*__DATA__*/</script>
-<script id="homebrew" type="/*__HOMEBREW_TYPE__*/">/*__HOMEBREW__*/</script>
-<script id="app" type="/*__APP_TYPE__*/">/*__APP__*/</script>
+<!--__DATA__-->
+<!--__HOMEBREW__-->
+<!--__APP__-->
 <script>
-/* Packed text ("t125", see pack_lib.py): a character is one of 125 (1 to 127 without 13 and 60). The first three hold 6 bits, the
-   others 7. Returns the bytes. Used by the boot below and by unpackBlock (00-core.js). One plain loop, because it runs over megabytes. */
+/* Packed text ("t245", see pack_lib.py): a character is one of 245 that the browser keeps in one byte. The first 11 hold 7 bits, the
+   others 8. Returns the bytes. Used by the boot below and by the packed blocks (00-blocks.js). One plain loop, because it runs over megabytes. */
 function unpackText(s) {
-  const n = s.length, out = new Uint8Array(Math.ceil(n * 7 / 8)); let acc = 0, bits = 0, o = 0;
+  const n = s.length, out = new Uint8Array(n), value = new Uint8Array(256); let acc = 0, bits = 0, o = 0, v = 0;
+  for (let c = 1; c < 256; c++) if (!/[\r<\xa4\xa6\xa8\xb4\xb8\xbc-\xbe]/.test(String.fromCharCode(c))) value[c] = v++;
   for (let i = 0; i < n; i++) {
-    const c = s.charCodeAt(i);
-    if (c > 3) { acc = (acc << 7) | (c < 13 ? c + 2 : c < 60 ? c + 1 : c); bits += 7; } else { acc = (acc << 6) | (c - 1); bits += 6; }
+    v = value[s.charCodeAt(i)];
+    if (v < 11) { acc = acc << 7 | v; bits += 7; } else { acc = acc << 8 | v + 11; bits += 8; }
     if (bits > 7) { bits -= 8; out[o++] = acc >> bits; acc &= (1 << bits) - 1; }
   }
   return out.subarray(0, o);
+}
+/* Unpacks DEFLATE (RFC 1951) to `size` bytes. The browser has this too (DecompressionStream), but only bit by bit beside its other
+   work: on a slow computer the start then waits a second for its turn. This takes 0.05 s and is done. */
+function inflate(src, size) {
+  const out = new Uint8Array(size), RUN = new Uint16Array(32), RUN_BITS = new Uint8Array(32), BACK = new Uint16Array(32), BACK_BITS = new Uint8Array(32);
+  for (let i = 0, v = 3; i < 28; i++) { RUN_BITS[i] = i < 8 ? 0 : (i >> 2) - 1; RUN[i] = v; v += 1 << RUN_BITS[i]; } RUN[28] = 258;
+  for (let i = 0, v = 1; i < 30; i++) { BACK_BITS[i] = i < 4 ? 0 : (i >> 1) - 1; BACK[i] = v; v += 1 << BACK_BITS[i]; }
+  /** A code table: the next `bits` bits lead to value << 4 | length of its code. */
+  const table = (lengths, bits) => {
+    const t = new Uint16Array(1 << bits), n = new Uint16Array(17), next = new Uint16Array(17); for (const l of lengths) n[l]++; n[0] = 0; for (let i = 1, c = 0; i < 17; i++) next[i] = c = (c + n[i - 1]) << 1;
+    lengths.forEach((l, v) => { if (!l) return; let c = next[l]++, r = 0; for (let i = 0; i < l; i++) { r = r << 1 | c & 1; c >>= 1; } for (; r < 1 << bits; r += 1 << l) t[r] = v << 4 | l; }); return t; };
+  let pos = 0, buf = 0, have = 0, o = 0, last = 0;
+  const need = n => { while (have < n) { buf |= src[pos++] << have; have += 8; } }, take = n => { need(n); const v = buf & (1 << n) - 1; buf >>>= n; have -= n; return v; };
+  while (!last) {
+    last = take(1); const kind = take(2); let L, B, lBits = 9, bBits = 5;
+    if (kind === 0) { buf >>>= have & 7; have &= ~7; const n = take(16); take(16); for (let i = 0; i < n; i++) out[o++] = take(8); continue; }
+    if (kind === 1) { L = table(new Uint8Array(288).fill(8, 0, 144).fill(9, 144, 256).fill(7, 256, 280).fill(8, 280), lBits); B = table(new Uint8Array(30).fill(5), bBits); }
+    else {
+      const nL = take(5) + 257, nB = take(5) + 1, nC = take(4) + 4, c = new Uint8Array(19), all = new Uint8Array(nL + nB); for (let i = 0; i < nC; i++) c[[16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15][i]] = take(3);
+      const T = table(c, 7); for (let i = 0; i < all.length;) {
+        need(7); const e = T[buf & 127], v = e >> 4; take(e & 15); if (v < 16) { all[i++] = v; continue; }
+        const l = v === 16 ? all[i - 1] : 0; for (let n = v === 16 ? 3 + take(2) : v === 17 ? 3 + take(3) : 11 + take(7); n; n--) all[i++] = l; }
+      const l = all.subarray(0, nL), b = all.subarray(nL); lBits = Math.max(...l); bBits = Math.max(1, ...b); L = table(l, lBits); B = table(b, bBits); }
+    const lMask = (1 << lBits) - 1, bMask = (1 << bBits) - 1;
+    for (;;) { // the longest code and its bits: 15 + 5, then 15, then 13
+      if (have < 16) { buf |= (src[pos] | src[pos + 1] << 8) << have; pos += 2; have += 16; }
+      let e = L[buf & lMask]; buf >>>= e & 15; have -= e & 15;
+      if (e < 4096) { out[o++] = e >> 4; if (have < 16) { buf |= (src[pos] | src[pos + 1] << 8) << have; pos += 2; have += 16; } e = L[buf & lMask]; buf >>>= e & 15; have -= e & 15; if (e < 4096) { out[o++] = e >> 4; continue; } }
+      let v = (e >> 4) - 257; if (v < 0) break;
+      if (have < 16) { buf |= (src[pos] | src[pos + 1] << 8) << have; pos += 2; have += 16; }
+      const n = RUN[v] + (buf & (1 << RUN_BITS[v]) - 1); buf >>>= RUN_BITS[v]; have -= RUN_BITS[v];
+      if (have < 16) { buf |= (src[pos] | src[pos + 1] << 8) << have; pos += 2; have += 16; }
+      e = B[buf & bMask]; v = e >> 4; buf >>>= e & 15; have -= e & 15; if (have < 16) { buf |= (src[pos] | src[pos + 1] << 8) << have; pos += 2; have += 16; }
+      const back = BACK[v] + (buf & (1 << BACK_BITS[v]) - 1), end = o + n; buf >>>= BACK_BITS[v]; have -= BACK_BITS[v];
+      if (n > 40 && back >= n) { out.copyWithin(o, o - back, end - back); o = end; } else for (let from = o - back; o < end;) out[o++] = out[from++];
+    }
+  }
+  return out;
 }
 /* Inside Roll20 the MF1 Roll20 Helper shows this page in a frame of its own that has no storage. The helper hands over the
    settings, themes and homebrew saved by the builder's own tab and which sheet to open; what changes is sent back to it. */
@@ -1135,37 +1190,45 @@ if (location.protocol === 'chrome-extension:' && window.parent !== window) windo
     window.MF1_EMBED_FOR = m.link; try { const t = JSON.parse(box['pf1-builder-prefs'] || '{}').theme; if (t && t.indexOf('c:')) document.documentElement.dataset.theme = t; } catch (x) { } ok(); };
   window.addEventListener('message', on); window.parent.postMessage({ pf1h: 'embedReady' }, host);
 });
-/* Boot, first half: the rules data, the built-in homebrew packs and the app code are stored gzip-compressed to keep the file
-   small. The browser unpacks them beside reading the rest of the page, the packed blocks below, which the app opens one by one
-   when it needs them (unpackBlock in 00-core.js). assemble.py --plain stores everything as it is instead. */
-window.MF1_BOOT = (async () => {
-  const text = async id => { const el = document.getElementById(id), packed = el.textContent; if (el.type !== 'application/gzip-t125') return packed;
-    return new Response(new Blob([unpackText(packed)]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); };
-  const all = Promise.all(['data', 'homebrew', 'app'].map(text)); all.catch(() => { }); if (window.MF1_EMBED) await window.MF1_EMBED; return all;
+/* The start. The rules data, the built-in homebrew packs and the app code are packed to keep the file small; assemble.py --plain
+   stores them as they are instead. The texts that the open character needs were kept at the last start (keepTexts in 00-blocks.js),
+   so the app runs here at once, while the browser still has to read the packed blocks below: only they are left. A click before
+   they are there waits for them. A first visit can do the same, because the page has the sample character's texts unpacked (START in
+   page_data.py). Otherwise, or when a text was missing after all (TOO_EARLY), the app runs once everything has been read. */
+(() => {
+  const view = document.getElementById('view'), el = id => document.getElementById(id), waits = on => { try { history.replaceState(on ? { pf1Wait: 1 } : null, ''); } catch (e) { } }; // the mark goes along with the reload; sessionStorage can come too late for it
+  const read = new Promise(ok => document.addEventListener('DOMContentLoaded', () => ok(), { once: true }));
+  const local = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const text = id => { const s = el(id), t = s.textContent; return s.dataset.size ? new TextDecoder().decode(inflate(unpackText(t), +s.dataset.size)) : t; };
+  /** The texts kept for this very page, or null. */
+  const kept = () => { const stamp = document.querySelector('meta[name="pf1-stamp"]').content, t = local('pf1-builder-texts') || ''; try { return t.startsWith(stamp) ? JSON.parse(t.slice(stamp.length)) : null; } catch (e) { return null; } };
+  const start = () => {
+    // An error in the start itself (86-safe-start.js handles a character that can't be opened): say so, never an empty page
+    const stop = (h, text, small) => { view.innerHTML = '<div class="card"><h2></h2><p></p><p class="small"></p></div>'; [h, text, small].forEach((x, i) => { view.firstChild.children[i].textContent = x; }); };
+    let again = false, bad = false; const failed = e => {
+      bad = true;
+      if (/not been read yet/.test(e.message)) { again = true; waits(true); return location.reload(); }
+      if (view.innerHTML) return;
+      stop('The builder could not start', 'Your characters are still kept in this browser. Nothing was changed.', 'What went wrong, for a report: ' + e.message + ' (line ' + e.lineno + ')');
+      const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Save the last character as a file'; view.firstChild.append(b);
+      b.onclick = () => { const t = local('pf1-builder-v2') || local('pf1-builder-bard-v1'); if (t) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'application/json' })); a.download = 'character.json'; a.click(); } }; };
+    let code;
+    try { window.__DATA = JSON.parse(text('data')); el('data').remove(); el('homebrew').textContent = text('homebrew'); el('homebrew').type = 'application/json'; code = text('app'); el('app').remove(); }
+    catch (e) { return stop('This browser could not unpack the rules data', 'Open the page in a current Chrome, Edge, Firefox or Safari. If it is one, the file may be damaged: get it again.', String(e)); }
+    addEventListener('error', failed); for (const part of code.split('\n//#\n')) if (!bad) { const s = document.createElement('script'); s.textContent = part; document.body.append(s); }
+    removeEventListener('error', failed); if (!again && history.state?.pf1Wait) waits(false);
+  };
+  // A web server that calls the page UTF-8 overrules the page's own mark, and the packed texts are broken: read the file again as what it is
+  if (document.characterSet !== 'ISO-8859-15' && /^http/.test(location.protocol) && !window.MF1_REREAD) { window.MF1_REREAD = true;
+    return Promise.all([fetch(location.href).then(r => r.arrayBuffer()), read]).then(([file]) => { document.open(); document.write(new TextDecoder('iso-8859-15').decode(file)); document.close(); }); }
+  if (window.MF1_EMBED) return Promise.resolve(window.MF1_EMBED).then(() => { window.MF1_KEPT = kept(); return window.MF1_KEPT && !history.state?.pf1Wait ? null : read; }).then(start);
+  window.MF1_KEPT = kept();
+  if (history.state?.pf1Wait || !window.MF1_KEPT && (local('pf1-builder-v2') || local('pf1-builder-bard-v1'))) return read.then(start);
+  let last = null; const hold = e => { if (e.isTrusted) { e.preventDefault(); e.stopImmediatePropagation(); last = e.target; } };
+  addEventListener('click', hold, true); read.then(() => { removeEventListener('click', hold, true); if (last && last.isConnected) last.click(); });
+  start();
 })();
 </script>
 <!--__BLOCKS__-->
-<script>
-/* Boot, second half: every block is in the page now, so the app can start. */
-(async () => {
-  let code; const view = document.getElementById('view');
-  try {
-    const [d, h, a] = await window.MF1_BOOT, hb = document.getElementById('homebrew'); delete window.MF1_BOOT;
-    window.__DATA = JSON.parse(d); hb.textContent = h; hb.type = 'application/json'; code = a;
-  } catch (e) {
-    view.innerHTML = '<div class="card"><h2>This browser could not unpack the rules data</h2><p>Open the page in a current Chrome, Edge, Firefox or Safari.</p><p class="small">' + String(e) + '</p></div>';
-    return;
-  }
-  document.getElementById('data').remove();
-  // An error in the start itself (86-safe-start.js handles a character that can't be opened): say so, never an empty page
-  const failed = e => { if (view.innerHTML) return;
-    view.innerHTML = '<div class="card"><h2>The builder could not start</h2><p>Your characters are still kept in this browser. Nothing was changed.</p><p><button class="btn">Save the last character as a file</button></p><p class="small"></p></div>';
-    view.querySelector('.small').textContent = 'What went wrong, for a report: ' + e.message + ' (line ' + e.lineno + ')';
-    view.querySelector('button').onclick = () => { const t = localStorage.getItem('pf1-builder-v2') || localStorage.getItem('pf1-builder-bard-v1'); if (t) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'application/json' })); a.download = 'character.json'; a.click(); } }; };
-  addEventListener('error', failed);
-  const s = document.createElement('script'); s.textContent = code; document.getElementById('app').remove(); document.body.appendChild(s);
-  removeEventListener('error', failed);
-})();
-</script>
 </body>
 </html>

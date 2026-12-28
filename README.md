@@ -6,7 +6,7 @@ An offline character builder and a set of class, prestige, mythic and general gu
 
 ## Download
 
-**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/raw/main/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest version). Now: **v0.53**, December 2026.
+**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/raw/main/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest version). Now: **v0.55**, December 2026.
 
 1. Unzip it. You get one folder, `MathFinder Character Builder`.
 2. Open `MathFinder Character Builder.html` in Chrome or Edge (Firefox and Safari work too, without the folder features). It works offline.
@@ -15,6 +15,15 @@ An offline character builder and a set of class, prestige, mythic and general gu
 **Updating:** download the same link again, unzip, drag the new folder over your old one and choose Replace. Your saved characters live in your own characters folder, so they stay. If you use the Roll20 Helper, click the round reload arrow on its card in `chrome://extensions` afterwards.
 
 A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.1.pdf`, is in the folder (and at the top of this page).
+
+## New in v0.55
+
+- **A light version for slow computers:** `MathFinder Character Builder (light).html`. Same rules, screens and characters; a bigger file that gives the computer less than half the work. It has its own `Roll20 Helper (light)` folder: install one of the two helpers, not both.
+- **The normal version is smaller and opens sooner:** 8 MB instead of 13, in 40% less time than v0.53.
+- **Equipment slots.** The Gear tab has a figure with the 16 slots of the body: see what is worn where, take it off, or add what fits. "What your magic items change" shows every number with and without them.
+- **Feats that can be taken more than once** no longer give a wrong warning, and the feat lists offer them again.
+- **Safer.** A change that hits a faulty rule is undone instead of stopping the page, and the open character is no longer lost when the browser is very busy.
+- **For the Gambit house rules:** caster tool and belt tool slots, and a guide for each build that fills in a character's blanks.
 
 ## New in v0.53
 
@@ -51,7 +60,7 @@ A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.1.p
 - **Archetypes** give up and keep the right class features in more cases, and two archetypes that can't go together are always reported.
 - **Warnings** for an alignment your class doesn't allow, and for a class taken together with its alternate version.
 - **Feats that share a name** can each be picked, and at least 1 hit point per level always counts.
-- **Roll20 Helper** (now 0.6.10). Reading a sheet back no longer counts some ability score increases twice. Replace your old Roll20 Helper folder.
+- **Roll20 Helper** (now 0.6.12). Reading a sheet back no longer counts some ability score increases twice. Replace your old Roll20 Helper folder.
 
 ## New in v0.48.1, since v0.21
 
@@ -67,8 +76,10 @@ The full list is in [`source/builder-src/CHANGELOG.md`](source/builder-src/CHANG
 ## What's in the folder
 
 - `MathFinder Character Builder.html`: the builder. Every number has a breakdown, the character sheet fills in as you build, and the Start tab has guide build paths, Quick build, Gestalt and Mythic switches, and Plain mode (no guide ratings or suggestions).
+- `MathFinder Character Builder (light).html`: the same builder for slow computers. A character saved in one opens in the other.
 - `Class Guides`, `Prestige Guides`, `Mythic Guides`, `General Guides`: the guides as PDFs, with the data the builder reads in each `Guide Data` folder.
 - `Roll20 Helper`: a small Chrome/Edge add-on (load unpacked in developer mode; steps in its READ ME FIRST) that links a builder character to a Roll20 sheet, live both ways, or sends one over, with a backup of the old sheet first. Also downloadable on its own as [`Roll20 Helper.zip`](Roll20%20Helper.zip).
+- `Roll20 Helper (light)`: the same add-on with the light builder inside. Use one of the two.
 - `Homebrew`: example homebrew packs and colour themes, with HOW TO files for making your own. Link the folder on the builder's Homebrew tab and it reads every pack and theme in it each time it opens. The Homebrew tab also has a form that writes pack files for you.
 - `OGL.txt`: the Open Game License 1.0a, the Open Game Content declaration and the Section 15 copyright notices. The same text is in the builder (License button) and at the end of every guide PDF.
 

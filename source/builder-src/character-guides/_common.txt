@@ -1,0 +1,7 @@
+cls: Druid 20
+setup: Skinshaper | your body gets better instead of turning into an animal. Size Small, +2 Wisdom from 6th and +4 from 10th, for two hours a level each day.
+setup: The Warcat | your animal companion. Attack, come, down, guard and the rest are in the builder, and so are its feats. It has a guide of its own on the Companion tab.
+setup: Wisdom in the Flesh | your trait: Stealth runs on Wisdom. Every Wisdom point pays for your spells and for your hiding.
+eitr: The Elephant in the Room gives the cat Risky Strike for free (10 to 17% of its damage) and makes one Weapon Focus count for bite and claws. Without it, give the cat Power Attack in place of Iron Will. Your own feats, levels and entry requirements are the same without it.
+house: Bought feats, skinshaping that adds to your headband, your soul kind, Occult Focus, Persona Engine, the puppet hands and the staff are all Gambit rules. You can own both caster tools, but only the one in your caster tool slot works. Occult Focus gives one spell of 1st or 2nd level a day: cast it once, and once more after your one meditation of the day.
+simNote: The numbers come from our own fight simulator, 3,000 fights at each level against monsters picked from all the bestiaries in the builder. You stay hidden and the cat fights alone with your spells, so a real party does better. Counted in: headband +6 from 8th, the ring from 10th, the +5 Wisdom book from 13th, Wisdom at every level-up. "Four monsters" are three to five challenge ratings below your level, "a strong one" is two to four above.

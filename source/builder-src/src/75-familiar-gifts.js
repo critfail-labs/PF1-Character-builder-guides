@@ -63,7 +63,7 @@ const FAM_GIFTS = [
 ];
 /** All of it for this familiar: a FamGifts. */
 function famGifts(F) {
-  const G = new FamGifts(F.rec.size), S = C.fam || {};
+  const G = new FamGifts(F.rec.size);
   for (const r of FAM_GIFTS) {
     let n = C.level, param = '';
     if (r.feat) { if (!hasFeat(r.feat) || (r.kept && !famArchNames(F).includes(r.kept))) continue; param = chosenFeats().map(f => f.n).filter(x => lc(x).startsWith(lc(r.feat))).map(featParam).find(Boolean) || ''; }

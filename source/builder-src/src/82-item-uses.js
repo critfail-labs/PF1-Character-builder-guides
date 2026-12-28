@@ -27,7 +27,8 @@ function dailyPowerName(s) {
 }
 const DAILY_LINES = new WeakMap(); // item record -> its sentences that speak of a day
 function dailyLines(rec) {
-  if (!DAILY_LINES.has(rec)) DAILY_LINES.set(rec, useClean(rec.text).split(/(?<=[.;])\s+|\s+\*\s+|\s+\|\s+/).filter(s => /\bday\b|\/day|daily/i.test(s)));
+  const text = rec.text; // read every time, so that it is kept for the next start (noting in 00-blocks.js)
+  if (!DAILY_LINES.has(rec)) DAILY_LINES.set(rec, useClean(text).split(/(?<=[.;])\s+|\s+\*\s+|\s+\|\s+/).filter(s => /\bday\b|\/day|daily/i.test(s)));
   return DAILY_LINES.get(rec);
 }
 /** The daily powers of one record: [{ v, unit, power, text }]. */
@@ -49,6 +50,6 @@ function itemUses(R) {
     const list = parts.flatMap(r => dailyPowers(r, R)), names = new Set();
     for (const p of list) { let power = list.length > 1 ? p.power || 'power' : ''; for (let k = 2; names.has(power); k++) power = `${p.power} ${k}`; names.add(power);
       const key = `it:${lc(name)}${power && '|' + power}`, had = rows.get(key); if (had) { had.v += p.v; had.note = [...new Set([had.note, holdsNote(g)])].filter(Boolean).join('; '); had.holds = [...new Set([had.holds, holdsWhat(g)])].filter(Boolean).join(' / '); continue; } // two of the same item
-      rows.set(key, { key, n: name + (power && `: ${power}`), v: p.v, unit: p.unit, item: name, src: 'Gear', text: p.text, note: [g.off && 'not worn now', holdsNote(g)].filter(Boolean).join('; '), holds: holdsWhat(g), spell: holdsSpell(g) /* 56-homebrew-gear.js */ }); } }
+      rows.set(key, { key, n: name + (power && `: ${power}`), v: p.v, unit: p.unit, item: name, src: 'Gear', text: p.text, note: [g.off && 'not worn now', beltOut(g) && 'not in the belt tool slot', holdsNote(g)].filter(Boolean).join('; '), holds: holdsWhat(g), spell: holdsSpell(g) /* 56-homebrew-gear.js */ }); } }
   return [...rows.values()];
 }

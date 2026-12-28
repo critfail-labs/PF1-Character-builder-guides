@@ -19,16 +19,19 @@ for (const ev of ['pointerover', 'pointerdown', 'focusin']) document.addEventLis
 
 /* The first line of a long text, in lists of many records: a text that is still packed is filled in right after the list is on
    the page, because unpacking those of a whole list takes a slow computer the better part of a second. */
-const LATE_TEXT = new Map(); // id of its place -> () => what to write there
+const LATE_TEXT = new Map(); // id of its place -> [() => what to write there, the record]
 let lateCount = 0;
 function lateBrief(rec, n, clean = t => t, before = '') { // before: stands in front of it, when there is a text
-  const write = () => rec.text ? before + esc(briefText(clean(rec.text), n)) : ''; if (!(Object.getOwnPropertyDescriptor(rec, 'text') || {}).get) return write();
-  const id = 'late' + ++lateCount; if (!LATE_TEXT.size) afterPaint(() => fillTexts(12)); LATE_TEXT.set(id, write); return `<span id="${id}">…</span>`;
+  const write = () => rec.text ? before + esc(briefText(clean(rec.text), n)) : ''; if (!textWaits(rec)) return write();
+  const id = 'late' + ++lateCount; if (!LATE_TEXT.size) afterPaint(() => fillTexts(12)); LATE_TEXT.set(id, [write, rec]); return `<span id="${id}">…</span>`;
 }
 /** Writes them, for `ms` at a time, so that a click in between is answered. */
 function fillTexts(ms = Infinity) {
   const end = performance.now() + ms;
-  for (const [id, write] of LATE_TEXT) { LATE_TEXT.delete(id); const el = document.getElementById(id); if (el) el.outerHTML = write(); if (performance.now() > end) break; }
+  for (const [id, [write, rec]] of LATE_TEXT) {
+    if (!bookReady(rec, ms)) break; // 00-blocks.js
+    LATE_TEXT.delete(id); const el = document.getElementById(id); if (el) el.outerHTML = write(); if (performance.now() > end) break;
+  }
   if (LATE_TEXT.size) setTimeout(() => fillTexts(ms));
 }
 const weaponDatalist = () => datalist('weaponList', techKey(), () => D.equipment.filter(e => /^weapons/.test(e.g || '') && techFits(e)).map(e => e.n).map(w => `<option value="${esc(lc(w))}">`).join(''));
@@ -68,7 +71,8 @@ document.addEventListener('click', e => { const id = e.target.dataset && e.targe
 
 // Short "what it changes" line from an effect string, e.g. "skill:Stealth racial +4" -> "Stealth +4 (racial)"
 function fxSummary(fx) {
-  return parseEffects(fx, '').map(e => e.bad ? `<span class="warn">${esc(e.bad)}</span>` : `${esc(e.t.replace(/^skill:/, ''))} ${e.set != null ? '= ' + e.set : sgn(e.v) + (e.type && e.type !== 'untyped' ? ' (' + esc(e.type) + ')' : '')}`).join(', ');
+  const name = t => (t = t.replace(/^cond:/, '').replace(/^skill:/, ''), COND_NAMES[t] || t); // "cond:saves" is a bonus that counts only sometimes (20-effects.js)
+  return parseEffects(fx, '').map(e => e.bad ? `<span class="warn">${esc(e.bad)}</span>` : `${esc(name(e.t))} ${e.set != null ? '= ' + e.set : sgn(e.v) + (e.type && e.type !== 'untyped' ? ' (' + esc(e.type) + ')' : '')}${e.cond ? ' ' + esc(e.cond) : ''}`).join(', ');
 }
 
 /* Abilities on the Class & levels tab stand there by name, with the short facts beside it ("13/day"); a click or tap opens

@@ -41,8 +41,8 @@ function openItems(R) {
     { const en = C.eitr && EITR() && EITR().note(ff ? ff.n : f.n); if (en) O.push({ id: 'eitr:' + f.n, label: 'THIRD-PARTY', title: `${f.n} under The Elephant in the Room`, body: esc(en) }); }
     if (ff && (ff.tags || []).includes('3.5e')) O.push({ id: '35:' + f.n, label: 'CHECK', title: `${f.n} is 3.5e-era material`, body: 'Not reprinted in an MF1 book. Confirm it is allowed.' });
   }
-  O.push(...thirdPartyIssues(), ...techIssues(), ...metalIssues(), ...armorProfIssues(R), ...implantIssues(R));
-  for (const l of repeatedFeats()) O.push({ id: 'dup:' + l[0].n, label: 'CHECK', bad: true, title: `${l[0].n} is taken ${l.length} times`, body: `Levels ${l.map(f => f.lvl).join(' and ')}. It counts once: this feat can't be taken again${featParam(l[0].n) ? ' for the same choice' : ''}, so a slot is free for another feat.` });
+  O.push(...thirdPartyIssues(), ...techIssues(), ...metalIssues(), ...armorProfIssues(R), ...implantIssues(R), ...toolSlotIssues());
+  for (const l of repeatedFeats()) O.push({ id: 'dup:' + l.n, label: 'CHECK', bad: true, title: `${l.n} is taken ${l.copies.length} times`, body: `Levels ${l.copies.map(f => f.lvl).join(' and ')}. ${l.why}, so a slot is free for another feat.` });
   { const w = mainWeapon(); for (const f of bareWeaponFeats()) O.push({ id: 'wpn:' + f.n, label: 'CHECK', bad: true, title: `${f.n} (level ${f.lvl}): no weapon chosen`, body: w ? `Counted for ${esc(w)}, the first weapon on your Attacks table. Confirm it, or pick another, on the Feats tab.` : 'It gives no bonus until you name the weapon on the Feats tab or add an attack on the Gear tab.' }); }
   for (const a of (G.ask_your_gm || [])) {
     if (a.n === 1 || a.n === 8) continue;

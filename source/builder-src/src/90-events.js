@@ -172,7 +172,7 @@ function addGuide(j, persist) {
   const k = D.guide_list.findIndex(g => g.guide === j.guide); if (k >= 0) D.guide_list[k] = j; else D.guide_list.push(j);
   for (const c of cl) { const list = D.guides[c] = D.guides[c] || []; const i = list.findIndex(g => g.guide === j.guide); if (i >= 0) list[i] = j; else list.push(j); }
   USED = '';
-  if (persist) { try { const st = JSON.parse(localStorage.getItem(GUIDE_STORE) || '{}'); st[j.guide] = j; localStorage.setItem(GUIDE_STORE, JSON.stringify(st)); } catch (e) { } }
+  if (persist) { try { const st = JSON.parse(localStorage.getItem(GUIDE_STORE) || '{}'); st[j.guide] = j; putLocal(GUIDE_STORE, JSON.stringify(st)); } catch (e) { } }
   return j.builds.length;
 }
 try { for (const j of Object.values(JSON.parse(localStorage.getItem(GUIDE_STORE) || '{}'))) addGuide(j, false); } catch (e) { }

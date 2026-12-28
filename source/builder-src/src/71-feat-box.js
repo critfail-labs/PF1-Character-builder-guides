@@ -21,7 +21,7 @@ function foQuery(text) {
 /** Feats for a slot: with nothing typed, the ones it can take now that you don't have; otherwise every feat the slot
     allows whose name has all the typed words: names that start with the text first, then the order of the ratings. */
 function featOptions(s, q, max = FO_MAX) {
-  const have = new Set(chosenFeats().filter(f => f.slot.key !== s.key && !featRepeats(f.n)).map(f => baseName(f.n)));
+  const have = heldFeats(s.key); // 34-feat-repeats.js
   let list = featPool(); if (s.allow) list = list.filter(f => s.allow.ok(f));
   const words = q.split(/\s+/).filter(Boolean), order = rankCmp('feat');
   if (words.length) {
@@ -31,20 +31,20 @@ function featOptions(s, q, max = FO_MAX) {
   } else list = list.sort(order);
   const rows = []; let more = false;
   for (const f of list) {
-    const ck = checkFeat(f.n, s.lvl, s), taken = have.has(lc(f.n));
-    if (!words.length && (taken || ck.bad.length)) continue;
+    const ck = checkFeat(f.n, s.lvl, s), held = have.get(baseName(f.n));
+    if (!words.length && (held && (!held.again || held.choice) || ck.bad.length)) continue;
     if (rows.length >= max) { more = true; break; }
-    rows.push({ n: f.n, f, ck, taken });
+    rows.push({ n: f.n, f, ck, held });
   }
   return { rows, more };
 }
 /** One line of what a feat does: its opening words, or its benefit when the text has none. */
 const foText = f => briefText(f.text, 110) || briefText(String(f.text || '').replace(/^[^]*?Benefits?:\s*/, ''), 110);
-const foRow = ({ n, f, ck, taken, own }, i) => {
+const foRow = ({ n, f, ck, held, own }, i) => {
   const cls = `fo${i === FO.hi ? ' hi' : ''}`, at = `class="${cls}" id="fo-${i}" data-fo="${i}" role="option" aria-selected="${i === FO.hi}"`;
   if (own) return `<div ${at}>Use <b>${esc(n)}</b>${f ? '' : ' as a feat of your own'}</div>`;
-  const st = taken ? '<span class="mut">you have it</span>' : ck.bad.length ? `<span class="bad">✗ ${esc(ck.bad[0])}${ck.bad.length > 1 ? ' …' : ''}</span>` : ck.check.length ? `<span class="warn">? ${esc(ck.check[0])}</span>` : '<span class="ok">✓ qualify</span>';
-  return `<div ${at}>${sq(rating('feat', n))}${fitTag('feat', n)} <b>${esc(n)}</b> <span class="small">${st}</span><div class="fotxt">${esc(foText(f))}</div></div>`;
+  const had = held ? `<span class="mut">${heldFeatText(held)}</span>` : '', st = held && !held.again ? had : ck.bad.length ? `<span class="bad">✗ ${esc(ck.bad[0])}${ck.bad.length > 1 ? ' …' : ''}</span>` : ck.check.length ? `<span class="warn">? ${esc(ck.check[0])}</span>` : '<span class="ok">✓ qualify</span>';
+  return `<div ${at}>${sq(rating('feat', n))}${fitTag('feat', n)} <b>${esc(n)}</b> <span class="small">${st}${held && held.again ? ' ' + had : ''}</span><div class="fotxt">${esc(foText(f))}</div></div>`;
 };
 function foDraw(typing) {
   let el = document.getElementById('featOpts');

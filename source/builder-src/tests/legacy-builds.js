@@ -7,7 +7,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   const page = await browser.newPage({ viewport: { width: 1500, height: 1000 } });
   let n = 0, bad = 0; const ok = (what, pass, got = '') => { n++; if (!pass) { bad++; console.log('FAIL', what, got); } };
   const errors = []; page.on('pageerror', e => errors.push(String(e)));
-  await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button'));
+  await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button') && PSTYLE.counted);
   const shot = process.argv[3], [part, parts] = (process.argv[4] || '0/1').split('/').map(Number);
   if (part === 0) {
     // the data: every build is found, once, and on no list of the same class or style; no plan of a class guide is lost

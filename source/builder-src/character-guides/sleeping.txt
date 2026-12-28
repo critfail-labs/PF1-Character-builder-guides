@@ -1,0 +1,43 @@
+= Fallow|Sleeping Garden
+pitch: The thorns aren't poisonous. They are just very, very boring. Whoever gets scratched forgets what they were doing for eighteen seconds, and then gets scratched again.
+how: **Thorns that hurt.** Thorny Entanglement is an Entangle that deals 2d6 to everyone who ends a turn inside. No save against that.
+how: **Hurt means dazed.** With Dazing Spell, whoever takes damage must save or lose three rounds.
+how: **It repeats itself.** While they stand there dazed they get hurt again, and roll again. Few ever get three good rolls in a row.
+how: **The cat waits outside.** Freedom of Movement doesn't stop thorns, and a dazed cat is no help.
+@7-8 | A normal garden
+take: 7 | Totem Beast (Bull) and Spell Focus (Transmutation), both bought; 4th-level spells (Freedom of Movement, Atavism, Strong Jaw)
+take: 8 | Wisdom +1
+why: Until 11th you play the Quiet Gardener, and that is no bad life. Everything you take helps the thorns later: they are a transmutation too.
+play: **Round 1:** Entangle, the cat with Freedom of Movement goes in. **Round 2 and 3:** Atavism, Strong Jaw. Try Thorny Entanglement once now, without the daze, on something that is already far away: anyone within 15 feet of its edge gets thorns thrown at them.
+@9-10 | Two at once
+take: 9 | Quicken Spell; 5th-level spells (Animal Growth, a quickened Entangle)
+why: Grass as a swift action and Animal Growth as your standard action. Save up for a lesser Dazing rod (14,000 gp) if you can't wait. It does the 11th-level trick with the 3rd-level spell, three times a day.
+play: **Round 1:** quickened Entangle, Animal Growth, cat charges. **With the rod:** a dazing Thorny Entanglement and nobody goes in. Never both, because the cat would take a nap in there.
+@11-16 | Good night
+take: 11 | Dazing Spell; 6th-level spells (two dazing Thorny Entanglements, from 12th Tar Pool)
+take: 12 | Wisdom +1
+take: 13 | Greater Spell Focus (Transmutation); 7th-level spells (Creeping Doom, Heal)
+take: 15 | Persistent Spell; 8th-level spells (a quickened Strong Jaw, Earthquake)
+take: 16 | Wisdom +1
+why: The daze lasts as many rounds as the spell's own level, so three. The DC is that of a 3rd-level spell with your focus feats: 26 at 12th and 30 at 16th. {{dz.12}}% of a crowd is dazed after its first turn at 12th, {{dz.16}}% at 16th.
+play: **Round 1:** the thorns. They get one turn, and at the end of it most of them stop thinking. **Round 2:** Animal Growth on the cat, which stands on the far side of the 15 feet. **Then choose.** *Patient:* do nothing. 7 damage a round adds up while they stand there, for a minute a level. *In a hurry:* dismiss the spell (a standard action). The thorns are gone, the daze isn't, and the cat eats people who can't answer for two more rounds.
+@17-20 | The whole hillside
+take: 17 | Spell Perfection (Thorny Entanglement); 9th-level spells (Clashing Rocks, Tsunami)
+take: 19 | Hellcat Stealth
+take: 20 | Wisdom +1
+why: Spell Perfection adds Dazing Spell for free. Your ordinary Thorny Entanglement from a 3rd-level slot now does it all, and both focus feats count double: DC 32 at 18th. Prepare it four or five times in your 3rd-level slots and use the 6th-level ones for something else.
+play: One in every fight, and two in a big one, side by side. Use a quickened Barkskin or Strong Jaw as your swift action. When something flies over your garden, Clashing Rocks brings it down into the thorns. That is worth the whole evening.
+math: How long do they sleep? | 12th level, Reflex DC 26, a crowd three to five levels below you. // Each round inside, a monster takes 2d6 and fails with 78%. // To walk away it must save three times in a row while the old daze runs out: 0.22 × 0.22 × 0.22 = **about 1%**. // So nearly everybody who went to sleep stays asleep.
+math: And if you just wait? | Four monsters at 16th, thorns and a patient cat at the edge. // You win **{{f.16}}%** and the cat loses {{h.16}}% of its hit points. // But it takes {{r.16}} rounds, where the Gardener needs {{gardener:r.16}}. // Against one strong monster at 16th you win {{b.16}}%, the Gardener {{gardener:b.16}}%. This is the best number of all twelve builds.
+items: Headband of Inspired Wisdom | the DC is the whole build
+items: Rod of Metamagic, Dazing | the lesser one: the build starts two or three levels earlier
+items: Ring of Chameleon Power | you want to be somewhere else while they sleep
+items: Tome of Understanding | +4 does it until 16th
+items: Amulet of Mighty Fists | for the cat, later
+weak: Archers and casters who made their save. They stand in the thorns and shoot at your friends.
+weak: Flyers don't care, and by 17th that is half of them.
+weak: Until 11th nothing here is special.
+weak: Your friends can't go in there either. Agree on a word for "I'm dismissing it now".
+weak: It is slow. If the table wants a quick fight, dismiss the spell in round two.
+ask: Which save stops the daze, Reflex like the spell, or Will because the thorns' damage has no save of its own?
+ask: Does every round in the thorns call for a new save against the daze? The feat says "when a creature takes damage from this spell". If it is once for each creature, I play it with the quick version: dismiss and pounce.

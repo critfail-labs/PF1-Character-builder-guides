@@ -138,7 +138,7 @@ function petBlock(R, cls, n, b) {
   if (!R.comp || R.comp.none) E.push(...companionGearFx()); // with an animal companion too, its gear is the animal's
   const feats = bare ? [] : b.own ? b.feats : [...b.feats, ...petFeats(cls, n)], has = f => feats.some(x => lc(x).replace(/\s*\(.*\)$/, '') === f), count = f => feats.filter(x => lc(x).replace(/\s*\(.*\)$/, '') === f).length;
   const ranks = {}; for (const s of [...b.freeSkills, ...(bare ? [] : byPosition(S.skills).filter(Boolean))]) ranks[s] = hd;
-  for (const f of feats) { const fx = compFeatEffect(f, hd) || featEffect(f, s => ranks[s] || 0); if (fx && !/^improved natural armor/i.test(f)) E.push(...parseEffects(fx, 'Feat: ' + f)); }
+  for (const f of feats) { const fx = compFeatEffect(f) || featEffect(f, s => ranks[s] || 0); if (fx && !/^improved natural armor/i.test(f)) E.push(...parseEffects(fx, 'Feat: ' + f)); }
   const fcb = fcbForCreature(new RegExp(`\\b${PETS[petLike(cls)]}\\b`), cls); // 75-companion-master.js
   const F = petFocus(cls); for (const k of F ? F.picks : []) E.push(...parseEffects(focusFx(ANIMAL_FOCI[''][k], F.n), `Animal focus: ${k}`));
   E.push(...b.fx, ...fcb.fx, ...parseEffects(S.effects, 'Other'));
@@ -211,7 +211,7 @@ function eidolonCalc(R, cls, n0) {
   c.form = form; c.sub = sub; c.speed = move.join(', '); c.evos = evos; c.max = evoMaxAttacks(cls, n0); c.weapon = weapon; c.natural = c.hit + (of('rake').length ? 1 : 0) + (weapon && uc ? c.attacks[0].its.length : 0); c.rake = of('rake').length ? `rake 2 claws (${petDice('1d4', size)} ${sgn(c.M.Str)}) when it grapples` : '';
   c.special = [[1, petArchs(cls).some(a => a.noShare) ? 'Link' : 'Link, share spells'], [2, 'Evasion'], petArchs(cls).some(a => a.noDevotion) ? [6, `Smite chaos ${1 + Math.max(0, Math.floor((n - 6) / 4))}/day`] : [6, 'Devotion (+4 morale on Will saves against enchantment)'], [9, c.hit >= 3 ? 'Multiattack' : 'A second attack with one natural weapon at −5'], [14, 'Improved evasion']].filter(([l]) => l <= n).map(x => x[1]);
   c.lines = petSubtypeLines(sub, n).map(([l, t]) => [l, petArchs(cls).reduce((s, a) => a.text ? s.replace(...a.text) : s, t)]);
-  c.powers = eidolonPowers(c, cls, n, form); c.problems = evoProblems({ cls, n, form, evos, cha: c.abil.Cha.total, sub, defense: c.powers.defense });
+  c.powers = eidolonPowers(c, cls, n); c.problems = evoProblems({ cls, n, form, evos, cha: c.abil.Cha.total, sub, defense: c.powers.defense });
   if (petArchs(cls).some(a => a.bare)) c.fused = fusedNumbers(R, c);
   return c;
 }

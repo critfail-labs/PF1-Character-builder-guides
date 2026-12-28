@@ -1,39 +1,17 @@
 /* The builder's version: shown in saves, frustration notes and the header (template.html says it too). */
-const BUILDER_VERSION = 'v0.53';
+const BUILDER_VERSION = 'v0.55';
+const LIGHT = document.querySelector('meta[name="pf1-edition"]')?.content === 'light'; // the edition for slow computers (pack_lib.py)
 const D = window.__DATA || JSON.parse(document.getElementById('data').textContent); delete window.__DATA;
-/* Packed blocks (pack_lib.py): LZMA stored as text (unpackText, template.html) in <script id="pack-N">. Unpacked once, at
-   once, when first needed (a few ms each), then removed from the page and kept here. */
-const PACKS = {};
-function unpackBlock(n, size) {
-  if (PACKS[n]) return PACKS[n];
-  const el = document.getElementById('pack-' + n), bytes = unpackText(el.textContent); el.remove();
-  return PACKS[n] = JSON.parse(new TextDecoder().decode(unlzma(bytes, size)));
-}
-/** Large tables of the app itself (DATA_MODULES in pack_lib.py), { name: size }: each is unpacked the first time the code names it. */
-function packedConsts(sizes) {
-  for (const [name, size] of Object.entries(sizes)) Object.defineProperty(globalThis, name, { configurable: true, get() {
-    const value = unpackBlock(name, size); Object.defineProperty(globalThis, name, { value, configurable: true }); return value; } });
-}
-/* Big text fields are packed, 100 to 250 KB to a block (D.lazy, from page_data.py). The record holds a number, 10000 * which of the
-   field's blocks + the place in it; a getter unpacks the block on first read and puts the real text in place, so code just reads
-   rec.text as usual. */
-(function installLazy() {
-  for (const { path, field, blocks } of D.lazy || []) {
-    const list = path.split('.').reduce((o, k) => o[k], D), own = (r, value) => { Object.defineProperty(r, field, { value, writable: true, enumerable: true, configurable: true }); return value; };
-    for (const r of Array.isArray(list) ? list : Object.values(list)) {
-      const at = r[field]; if (typeof at !== 'number') continue; const [block, size] = blocks[Math.floor(at / 10000)];
-      Object.defineProperty(r, field, { configurable: true, enumerable: true, get: () => own(r, unpackBlock(block, size)[at % 10000]), set: v => own(r, v) });
-    }
-  }
-})();
+fromColumns(D); let STARTING = true; // until the first character is drawn (zz-boot.js)
+installLazy(D); // 00-blocks.js: long texts are unpacked when they are read
 // Guides are stored once and listed under every class they cover.
 D.guides = {}; for (const g of D.guide_list || []) for (const c of g.classes || []) (D.guides[c] = D.guides[c] || []).push(g);
 /* Guides arrive as an index (titles, build names, path summaries) plus the rest of the guide, either as "src" (a JSON
-   string, see build_data.py) or packed with a few other guides in a compressed block (see assemble.py). fullGuide() parses it the first time the guide is used and merges it into the same object,
+   string, see build_data.py) or packed with a few other guides in a block (see page_data.py). fullGuide() parses it the first time the guide is used and merges it into the same object,
    so every reference to the guide stays valid. Call it before reading ratings, builds or build-path details. */
 function fullGuide(g) {
   if (!g) return g;
-  if (g.z != null) { const b = unpackBlock(g.z, g.zlen); Object.assign(g, b[g.zi]); b[g.zi] = null; delete g.z; delete g.zi; delete g.zlen; } // packed by assemble.py
+  if (g.z != null) { Object.assign(g, guideRest(g)); delete g.z; delete g.zi; } // 00-blocks.js
   if (g.src) { Object.assign(g, JSON.parse(g.src)); delete g.src; }
   if (!g.fixed && g.build_paths) { g.fixed = true; fixPlans(g); } // 53-class-builds.js
   return g;
@@ -46,7 +24,6 @@ const PHYS = ['Str','Dex','Con'], MENT = ['Int','Wis','Cha'];
 const ABIL_FULL = {strength:'Str',dexterity:'Dex',constitution:'Con',intelligence:'Int',wisdom:'Wis',charisma:'Cha'};
 const SIZES = {Fine:[8,-8],Diminutive:[4,-4],Tiny:[2,-2],Small:[1,-1],Medium:[0,0],Large:[-1,1],Huge:[-2,2],Gargantuan:[-4,4],Colossal:[-8,8]}; // [AC/attack, CMB/CMD]
 const STACKING = new Set(['dodge','untyped','circumstance']);
-let B = null;
 let SB = null; // the spellcasting class being shown: the first caster (set by calc), or the one withCaster() sets
 let SK = { spells: 'spells', prepared: 'prepared', extraKnown: 'extraKnown' }; // where that caster's spells are kept on C
 /* Run fn as if caster K (one of R.casterCalc) were the character's caster: R, SB and SK show its numbers. Views and
@@ -87,7 +64,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const sgn = n => (n >= 0 ? '+' : '') + n;
 const mod = s => Math.floor((s - 10) / 2);
 /** Runs f once the browser has shown what is on the page now. A page in the background doesn't draw, so it doesn't wait there. */
-const afterPaint = f => { let done = false; const go = () => { if (!done) { done = true; f(); } }; requestAnimationFrame(() => setTimeout(go)); setTimeout(go, 1500); };
+const afterPaint = f => { let done = false; const go = () => { if (!done) { done = true; whenRead(f); } }; requestAnimationFrame(() => setTimeout(go)); setTimeout(go, 1500); }; // whenRead: 00-blocks.js
 const lc = s => String(s || '').toLowerCase().trim();
 const cap = s => s[0].toUpperCase() + s.slice(1);
 /** Hands the browser a file to download (the user's Downloads folder). */
@@ -174,7 +151,7 @@ function findItem(n) {
 const pounds = s => { const m = /(\d[\d,]*(?:\.\d+)?)?(?:\s*[-–\s]\s*)?(?:(\d+)\/(\d+))?\s*lbs?\b/i.exec(String(s || '')); if (!m) return 0; const t = /^\s*(\d+)\/(\d+)\s*lb/.exec(String(s)); return t ? t[1] / t[2] : (m[1] ? +m[1].replace(/,/g, '') : 0) + (m[2] ? m[2] / m[3] : 0); };
 function itemWeight(rec, name) {
   if (!rec) return 0;
-  const w = rec.wt != null ? pounds(rec.wt) : ITEM.get(lc(rec.n)) === rec || rec.slot ? pounds((/^(?:Slot|Aura|Price)[^\n]*?\bWeight\s+([^\n;]+)/m.exec(rec.text || '') || [])[1]) : 0;
+  const w = rec.wt != null ? pounds(rec.wt) : ITEM.get(lc(rec.n)) === rec || rec.slot ? pounds(rec.tw ?? (textWaits(rec) ? '' : (/^(?:Slot|Aura|Price)[^\n]*?\bWeight\s+([^\n;]+)/m.exec(rec.text || '') || [])[1])) : 0; // tw: read from the text by settle() in page_data.py; homebrew items have only the text
   return /^(armor-|weapons-)/.test(rec.g || '') && !/weapons-(a|f|p|u)-/.test(rec.g) && /\b(mithral|darkwood)\b/i.test(name || '') ? w / 2 : w;
 }
 const oneName = name => String(name || '').replace(/\s*×\s*\d+\s*$/, ''); // "Javelin ×5" -> "Javelin"
@@ -197,7 +174,6 @@ const RLIST = []; let G2 = null;
 function useClass(cls, gi) {
   const cls2 = C && gestaltOn() && C.cls2 !== cls ? C.cls2 : '';
   const key = [cls, +gi || 0, cls2].join('|'); if (USED === key && G) return; USED = key;
-  B = D.classes[cls] || D.classes[CLASSES[0]];
   const gs = D.guides[cls] || [];
   G = fullGuide(gs[Math.min(+gi || 0, gs.length - 1)] || gs[0]) || EMPTY_GUIDE;
   GUIDE_PDF = guidePdf(G);

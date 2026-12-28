@@ -87,7 +87,7 @@ function armsQuote(x) {
   const m = x.mode, e = EQUIP.get(lc(x.base || '')); const P = [];
   if (!e || !mkGroupOk(m, e.g)) return { name: '', total: 0, rows: [], problems: x.base ? [`"${x.base}" isn't a ${m} in the reference files.`] : ['Pick a base ' + m + '.'] };
   const enh = Math.max(0, Math.min(5, +x.enh || 0)); const q = x.abil.map(n => qItem(n, m)).filter(Boolean);
-  const qb = q.reduce((s, it) => s + (qualityPrice(it).bonus || 0), 0), qgp = q.reduce((s, it) => s + (qualityPrice(it).gp || 0), 0);
+  const qb = q.reduce((s, it) => s + (qualityPrice(it).bonus || 0), 0);
   const bonus = enh + qb; const mat = MATERIALS[x.mat]; const other = x.mat === 'other';
   const rows = [[`${e.n} (base${gunPriced(e) && gunRules().rate(e) < 1 ? ', ' + gunRules().why : ''})`, +priceOf(e) || 0]];
   const matGp = mat ? mat.cost(e, m, x) || 0 : other ? +x.matGp || 0 : 0;
@@ -241,7 +241,7 @@ document.addEventListener('change', e => {
   if (k === 'enh' && +v > 0) MK.mw = true;
   render();
 });
-document.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.mkQ === 'aq') { MK.aq = e.target.value; const ql = lc(MK.aq); document.getElementById('mkQList').innerHTML = mkQualityRows(mkShownQualities()); } });
+document.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.mkQ === 'aq') { MK.aq = e.target.value; document.getElementById('mkQList').innerHTML = mkQualityRows(mkShownQualities()); } });
 document.addEventListener('keydown', e => { if (e.target.id === 'mkAq' && e.key === 'Enter') { e.preventDefault(); document.querySelector('#mkQList [data-act="mkAbil"]')?.click(); } });
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]'); if (!t || !/^mk/.test(t.dataset.act)) return; e.preventDefault();

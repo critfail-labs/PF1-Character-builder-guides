@@ -138,12 +138,14 @@ function resourcesNow(R) {
     if (rows.some(r => r.f === featKey(k))) continue; // the class feature is listed
     const u = monk ? stunningUses(monk) : usesIn(ownText(rec.text), { n: L, L, M: R.mod, at: 1 }); if (u) push(Object.assign({ key: 'fe:' + k, n: f.n, f: featKey(k), src: 'Feat', cls: monk && !borrowedMonk() ? 'Monk' : null }, u)); }
   for (const t of C.traits || []) { const u = usesIn((TRAIT.get(lc(t.n)) || {}).text, { n: L, L, M: R.mod, at: 1 }); if (u) push(Object.assign({ key: 'tr:' + lc(t.n), n: t.n, src: 'Trait' }, u)); }
-  for (const [n, text] of racialTexts()) { const u = usesIn(text, { n: L, L, M: R.mod, at: 1 }); if (u) push(Object.assign({ key: 'ra:' + lc(n), n: n.replace(/\s*\(.*\)$/, ''), src: 'Racial trait' }, u)); }
+  for (const [n, text] of racialTexts()) { if (powerSays(text)) continue; const u = usesIn(text, { n: L, L, M: R.mod, at: 1 }); if (u) push(Object.assign({ key: 'ra:' + lc(n), n: n.replace(/\s*\(.*\)$/, ''), src: 'Racial trait' }, u)); }
   raisePools(rows, R);
   for (const r of itemUses(R)) push(r); // 82-item-uses.js
   for (const r of extraResources(R)) push(r); // hero points, mythic power (99-mythic.js)
   return rows;
 }
+/** Whether an extra power with uses per day has this very text (Fallow's Occult Focus boon is the racial trait and more): one ability, so one row, the power's. */
+function powerSays(text) { const plain = t => lc(S(t)).replace(/\W+/g, ' ').trim(), t = plain(text); return t.length > 40 && powersHeld().some(p => powerDaily(p) && plain(p.text).includes(t)); }
 /** The racial traits in use with their rules text: [[name, text]]. */
 function racialTexts() {
   const built = builtNamed().map(({ t, n }) => [n, S((RB.traits.get(lc(t.n.replace(/\s*\(.*\)$/, ''))) || {}).text)]); if (customRace()) return built;

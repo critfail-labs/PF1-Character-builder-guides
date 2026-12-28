@@ -14,7 +14,7 @@ const TAB_CLEAR = {
   feats: { what: 'feats, bonus feat slots (bought ones too), feat descriptions and effects', keys: ['feats', 'bonusFeats', 'featFx', 'featDesc'] },
   traits: { what: 'traits and drawbacks', keys: ['traits'] },
   spells: { what: 'chosen, prepared and extra known spells', keys: ['spells', 'prepared', 'extraKnown', 'spells2', 'prepared2', 'extraKnown2', 'spells3', 'prepared3', 'extraKnown3'] },
-  gear: { what: 'gear and attacks (the wealth budget and misc bonuses stay)', keys: ['gear', 'attacks'] },
+  gear: { what: 'gear and attacks (the wealth budget and misc bonuses stay)', keys: ['gear', 'attacks', 'toolSlots'] },
   rulings: { what: 'recorded rulings', keys: ['rulings'] },
   bond: { what: 'companion', keys: ['comp'] },
   story: { what: 'backstory, picture and token', keys: ['backstory', 'art', 'artW', 'artH', 'token'] },

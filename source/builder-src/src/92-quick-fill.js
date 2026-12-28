@@ -231,15 +231,15 @@ function nextUpgrade(g) {
   const it = findItem(g.item); if (!it || !it.grade || !UPGRADES.test(it.grade)) return null;
   const l = gradesOf(it.grade).filter(x => /\+\d+$/.test(x.n)), up = l[l.findIndex(x => x.n === it.n) + 1]; return up && up.gp != null ? { item: up.n, market: priceOf(up), effects: gearEffectGuess(up.n, '') } : null;
 }
-/** The body slot a gear row takes ("neck"), or ''. A character has one of each and two rings. */
-const wornSlot = g => { const s = lc((findItem(g.item) || {}).slot || '').trim(); return !s || /^(none|—|-|armor|shield|weapon|varies)/.test(s) ? '' : s.replace(/^rings?$/, 'ring'); };
+/** The body slot a gear row takes ("neck"), or '', as one word however the files spell it (placesOf, 70-gear-slots.js). A character has one of each and two rings. */
+const wornSlot = g => { const s = lc((findItem(g.item) || {}).slot || '').trim(); if (!s || /^(none|—|-|varies)/.test(s)) return ''; if (BELT_SLOT.test(s)) return s; const k = (placesOf(s)[0] || [s])[0]; return /^(armor|shield|weapon)/.test(k) ? '' : k; };
 /** Gear rows by the slot they take. An eidolon or a phantom uses its master's slots, other companions have their own. */
 function slotsWorn() {
   const shared = slotsShared(), out = new Map();
   for (const g of C.gear) { if (g.off || g.forComp && !shared) continue; const s = wornSlot(g); if (s) out.set(s, [...(out.get(s) || []), g]); }
   return out;
 }
-const slotRoom = s => s === 'ring' ? 2 : 1;
+const slotRoom = s => s === 'ring' ? 2 : BELT_SLOT.test(s) ? beltNow().slots : 1;
 /** Leaves out items whose slot is already full. */
 const withFreeSlot = recs => { const worn = slotsWorn(); return recs.filter(x => { const s = wornSlot({ item: x.n }); return !s || (worn.get(s) || []).length < slotRoom(s); }); };
 

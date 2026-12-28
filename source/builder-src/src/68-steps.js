@@ -11,7 +11,7 @@
 
 const PREFS_KEY = 'pf1-builder-prefs';
 const PREFS = (() => { try { return Object.assign({ howto: true }, JSON.parse(localStorage.getItem(PREFS_KEY) || '{}')); } catch (e) { return { howto: true }; } })();
-const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(PREFS)); } catch (e) { } };
+const savePrefs = () => { try { putLocal(PREFS_KEY, JSON.stringify(PREFS)); } catch (e) { } };
 
 const pbSpent = pb => ABIL.reduce((t, a) => t + (D.pb_costs[+pb[a]] ?? 0), 0);
 const openFeatSlots = () => featSlots().filter(s => s.bonus == null && !s.fixed && !C.feats[s.key]);
@@ -49,7 +49,7 @@ const STEP_TODO = {
     return [
       { t: open.length ? `Fill ${open.length} feat slot${open.length > 1 ? 's' : ''} (first at level ${open[0].lvl})` : 'Fill the feat slots', done: !open.length },
       { t: bad ? `${bad} feat${bad > 1 ? 's' : ''} with prerequisites not met` : 'Feat prerequisites met', done: !bad },
-      ...repeatedFeats().map(l => ({ t: `${l[0].n} is taken ${l.length} times: swap one for another feat`, done: false })),
+      ...repeatedFeats().map(l => ({ t: `${l.n} is taken ${l.copies.length} times: swap one for another feat`, done: false })),
       ...bareWeaponFeats().map(f => ({ t: `Choose the weapon for ${f.n}`, done: false, focus: '[data-wfeat]' })),
       ...featPicksOpen().map(f => ({ t: `Make the choice for ${f.n.replace(/\s*\(.*\)$/, '')} (${featPickSpec(f.n).what})`, done: false, focus: '[data-fpick]' })),
     ];

@@ -7,6 +7,7 @@
    The choices are in 67-kits-data.js; prices, weights and effects come from the rules data and the item maker.
    Plain mode shows only the travel and supply lists, without stars or advice. */
 const KT = { open: null, group: 'class', cls: '', tier: 0, show: new Set(), msg: '', amounts: new WeakMap() };
+const ADVANCED_GUN = /^(?:rifle|revolver|(?:double-barreled )?shotgun|pepperbox rifle)\b/i; // these load only metal cartridges
 for (const x of KIT_EXTRA_ITEMS) if (!EQUIP.has(lc(x.n))) EQUIP.set(lc(x.n), x);
 
 const KIT_BELT = { Str: 'Belt of Giant Strength', Dex: 'Belt of Incredible Dexterity', Con: 'Belt of Mighty Constitution' };

@@ -1,0 +1,44 @@
+= Fallow|Workshop Owner
+pitch: Other druids talk to trees. You talk to customers. Give you three quiet weeks and a bag of gold, and the cat comes back wearing something that makes giants cry.
+how: **You make magic items at half price.** Headbands, belts, cloaks and amulets from today, rods from 11th.
+how: **So you have twice the equipment.** Not right away, but at every level from 10th on.
+how: **Most of it goes on the cat.** An Amulet of Mighty Fists counts on all five attacks.
+how: **You need days.** One day of work for each 1,000 gp of the price. A party that never rests has no use for you.
+@7-8 | Open for business
+take: 7 | Craft Wondrous Item and Totem Beast (Bull), both bought; 4th-level spells (Freedom of Movement, Atavism, Strong Jaw)
+take: 8 | Wisdom +1; Spellcraft every level, because it makes the items
+why: Your next buy is the headband +6. Turning your +4 into a +6 costs 20,000 gp in a shop and 10,000 gp in your own. The feat cost you 2,000 gp and is paid back five times by the first item.
+play: In a fight you are a Gardener with 1 less on the grass. **Round 1:** Entangle, cat inside with Freedom of Movement. **Round 2 and 3:** Atavism, Strong Jaw. **Between adventures:** 20 days for the headband. You can work while you travel too, but then you only get about 2 hours of real work out of a day.
+@9-10 | The first real profit
+take: 9 | Quicken Spell; 5th-level spells (Animal Growth, a quickened Entangle)
+why: Every druid build wants this one now, and so do you.
+play: **Round 1:** quickened Entangle, Animal Growth, cat charges. **In the workshop:** a Cloak of Resistance for the cat, then Constitution for your belt. A Belt of Physical Might +4 costs you 12,000 gp more than the one you wear, not 24,000.
+@11-14 | Rods and claws
+take: 11 | Craft Rod; 6th-level spells (Tar Pool, from 12th Sirocco)
+take: 12 | Wisdom +1; the hands can tether the cat
+take: 13 | Spell Focus (Transmutation); 7th-level spells (Creeping Doom, Heal)
+why: Three lesser rods change your day: Persistent for 4,500 gp, Dazing for 7,000 gp and Quicken for 17,500 gp. Each works three times. With the Dazing rod you play the Sleeping Garden, with the Persistent rod the Thorn Maze, without their feats.
+play: **Round 1:** rod in hand, a persistent Entangle. The Quicken rod turns an Entangle into a swift action and saves you a 5th-level slot. You can use one rod on a spell, not two. **The cat:** an amulet +2 at 12th and +3 at 14th. It now charges for {{ch.14}}, where the Gardener's does {{gardener:ch.14}}.
+@15-20 | The best-dressed cat in the world
+take: 15 | Greater Spell Focus (Transmutation); 8th-level spells (a quickened Strong Jaw, Earthquake)
+take: 16 | Wisdom +1
+take: 17 | Hellcat Stealth; 9th-level spells (Clashing Rocks, Shapechange)
+take: 19 | Persistent Spell
+take: 20 | Wisdom +1
+why: An amulet +4 costs you 32,000 gp at 16th and a +5 one 50,000 gp at 18th. From +3 on it cuts through cold iron and silver, from +4 adamantine too, and at +5 even the kinds of toughness that only holy or evil weapons break.
+play: The turns stay the same, only the results change: {{ch.18}} on a charge at 18th to the Gardener's {{gardener:ch.18}}. Against one strong monster at 20th your cat wins {{b.20}}%, the Gardener's {{gardener:b.20}}%.
+math: What does the shop earn? | Prices by 14th level: headband from +4 to +6 for 20,000, Constitution on the belt for 24,000, amulet +3 for 36,000, cloak +3 for the cat for 9,000. Together 89,000 gp. // You pay half: 44,500. // The usual total wealth at 14th is 185,000 gp, so you gained **about a quarter of everything you own**. // It took 89 days. With a harder check you may work twice as fast.
+math: And what doesn't it earn? | The Tome of Understanding +5 costs 137,500 gp. // A wish is inside it, and wishes cost diamonds. Making it yourself still takes 131,250. // Buy the book. Make everything else.
+items: Headband of Inspired Wisdom | +6: 10,000 gp and 20 days
+items: Belt of Physical Might | Constitution next to your Dexterity: 12,000 gp more
+items: Amulet of Mighty Fists | +2 for 8,000, +3 for 18,000, +4 for 32,000, +5 for 50,000. An old one can be improved, you only pay the difference
+items: Rod of Metamagic, Persistent | the lesser one for 4,500 gp from 11th
+items: Rod of Metamagic, Dazing | the lesser one for 7,000 gp from 11th
+items: Ring of Chameleon Power | buy it. Rings need another feat
+weak: No days off, no build. Ask first.
+weak: Entangle is 1 or 2 weaker until 15th: {{ca.12}}% caught at 12th.
+weak: Two feats that do nothing in a fight.
+weak: Everybody in the party will want something.
+ask: How many free days will we get, in weeks and not in evenings?
+ask: Does half price count as my own wealth, or do I get treated as if I had paid the full price?
+ask: May I improve the Constitution of the belt that I found, or only items I made?

@@ -8,7 +8,6 @@ const FAM_CLASS_SKILLS = ['Acrobatics', 'Climb', 'Fly', 'Perception', 'Stealth',
 /** What a familiar can do by the master's level: [level, text, except for improved familiars?]. */
 const FAM_SPECIAL = [[1, 'Improved evasion'], [1, 'Share spells'], [1, 'Empathic link (1 mile)'], [3, 'Deliver touch spells'], [5, 'Speak with master'], [7, 'Speak with animals of its kind', true], [11, 'Spell resistance'], [13, 'Scry on familiar']];
 const FAM_SKILL_SIZE = { Stealth: { Fine: 16, Diminutive: 12, Tiny: 8, Small: 4 }, Fly: { Fine: 8, Diminutive: 6, Tiny: 4, Small: 2 } };
-const FAM_REACH = { Fine: 0, Diminutive: 0, Tiny: 0 };
 const sizeAt = s => SIZE_ORDER.indexOf(s), famSmall = s => sizeAt(s) <= 2; // Tiny and smaller: Dexterity for maneuvers, no reach
 
 /** The damage of one attack: printed text with the dice grown and the bonus moved by what changed. */

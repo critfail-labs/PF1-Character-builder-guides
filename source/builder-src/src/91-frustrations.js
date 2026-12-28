@@ -10,12 +10,12 @@ const FRUS_KEY = 'pf1-builder-frustrations', FRUS_IN_KEY = 'pf1-builder-frustrat
 const FRUS_MARK = '=== builder data (leave this part as it is) ===';
 const FRUS_LEVELS = [['minor', 'Minor'], ['annoying', 'Annoying'], ['blocker', 'Stopped me']];
 const frusRead = k => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return []; } };
-const frusWrite = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+const frusWrite = (k, v) => { try { putLocal(k, JSON.stringify(v)); } catch (e) { } };
 const FRUS = { open: false, level: 'annoying', msg: '' };
 
 function frusContext() {
   let summary = ''; try { summary = classSummary(); } catch (e) { }
-  return { tab: tabName(tab), character: C ? C.name : '', classes: summary, version: BUILDER_VERSION, at: new Date().toISOString() };
+  return { tab: tabName(tab), character: C ? C.name : '', classes: summary, version: BUILDER_VERSION + (LIGHT ? ' light' : ''), at: new Date().toISOString() };
 }
 function frusAdd(text, level) {
   text = String(text || '').trim(); if (!text) return false;

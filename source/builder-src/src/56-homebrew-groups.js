@@ -29,4 +29,4 @@ function hbGrouped(list) {
   for (const [, L] of rows) L.sort((a, b) => a.n.localeCompare(b.n));
   return rows;
 }
-const hbPrice = e => e.price == null || e.price === '' ? '' : gp(+e.price);
+const hbPrice = e => { const c = hbCost(e); return c == null ? '' : gp(c); };

@@ -1,11 +1,11 @@
 /* ---------- the builds of a character profile, a card on the Start tab under the campaign settings ----------
-   The rules are in 58-character-plans.js. */
+   The rules are in 58-character-plans.js, the guide of each build in character-guides/ (tools/character_guides.py). */
 let PLANS_OPEN = true;
 const planFeatLine = b => `${b.bought.join(', ')} · ${Object.entries(b.feats).map(([l, n]) => `${l} ${n}`).join(' · ')}`;
 function planCard(p) {
   const P = p && p.plan; if (!P) return ''; const fits = planFits(P), f = C.profile.fill, used = f && planBuild(f.build), who = esc(p.name);
   const row = b => { const on = used === b; return `<div class="issue ${on ? 'ok' : ''}" data-planrow="${esc(b.id)}"><b>${esc(b.n)}</b>${b.best ? ' <span class="small mut">recommended</span>' : ''}${on ? ' <span class="small ok">in use</span>' : ''}
-      <button type="button" class="btn small ${on || used || !b.best ? '' : 'pri'}" data-plan="${esc(b.id)}" ${fits ? '' : 'disabled'}>${on ? 'Fill in again' : used ? 'Switch to this' : 'Fill in the blanks'}</button>
+      <button type="button" class="btn small ${on || used || !b.best ? '' : 'pri'}" data-plan="${esc(b.id)}" ${fits ? '' : 'disabled'}>${on ? 'Fill in again' : used ? 'Switch to this' : 'Fill in the blanks'}</button> ${guideBtn(guideKeyOf(`${p.name}|${b.n}`))}
       <div class="small">${esc(b.text)}</div><div class="small mut">${esc(planFeatLine(b))}</div></div>`; };
   return `<details class="card plans" data-plans ${PLANS_OPEN ? 'open' : ''}><summary><b>Fill in ${who}'s blanks: ${P.builds.length} builds to try</b></summary>
     ${fits ? '' : `<div class="issue">These are for ${who}, a ${esc([P.arch, P.cls].filter(Boolean).join(' '))}. Open ${who}'s character file first.</div>`}

@@ -1,0 +1,43 @@
+= Fallow|Puppet Show
+pitch: Four long arms, two dead gentlemen and a very large cat, and all of them move when you snap your fingers. You are two feet tall and stand behind the curtain. The show is about to begin.
+how: **The hands come first in every plan.** Touch spells reach 30 feet, zombies hold the door, and from 12th the cat borrows your Wisdom as Strength.
+how: **One swift action moves them all.** "All together now" gives everyone on a string a free standard action.
+how: **You must act early.** That command only works at the very start of your turn, so you want your first turn before theirs.
+how: **The rest is the Gardener.** Same grass, same cat, only the order of the feats is different.
+@7-8 | Rehearsal
+take: 7 | Totem Beast (Bull) and Spell Focus (Transmutation), both bought; 4th-level spells (Freedom of Movement, Strong Jaw, Atavism)
+take: 8 | Wisdom +1; the arms and zombies get your Wisdom as Strength
+why: At 7th the hands are long arms for spells. At 8th a zombie swings at +18 for 1d6+15, about 16 a round against a usual monster. Two of them do as much as the cat without spells.
+play: **After the first fight of the day:** an arm into a corpse, a standard action each, two at most. Carry them along. **Round 1:** Entangle. **Round 2:** Atavism, and as a swift action set the zombies where the enemy comes out of the grass. **Round 3:** Strong Jaw through a hand. The zombies only hit what is next to them, and you may not go further than 30 feet from them.
+@9-11 | Curtain up
+take: 9 | Improved Initiative; 5th-level spells (Animal Growth, Wall of Thorns)
+take: 11 | Quicken Spell; 6th-level spells (Tar Pool, from 12th a quickened Barkskin)
+why: This is where you leave the Gardener's road: initiative first, Quicken Spell two levels later. The swift action has a job already, moving the zombies. +10 on initiative also means that the grass grows before they spread out.
+play: **Round 1:** Entangle or Animal Growth, whichever they deserve, and the zombies as your swift action. **Round 2:** the other one. From 11th the quickened Entangle opens the fight and the zombies wait until round two.
+@12-16 | All together now
+take: 12 | Wisdom +1; two more arms, the tether and "All together now"
+take: 13 | Hellcat Stealth; 7th-level spells (Creeping Doom, Heal)
+take: 15 | Greater Spell Focus (Transmutation); 8th-level spells (a quickened Strong Jaw)
+take: 16 | Wisdom +1
+why: Tether the cat with a move action and its Strength becomes your Wisdom, 34 at 12th, 39 and more with the book. Your command then gives it one more bite every round, about 31 to 38 damage. The friend with the biggest weapon gets the other tether.
+play: **Round 1:** quickened Entangle, Animal Growth, tether the cat. **Round 2, first thing:** "All together now": bite and two zombie slams. Then Atavism, and tether your friend. **Round 3:** the command again: bite, slams, and your friend hits once more on your turn. Then Strong Jaw. The command only works before you do anything else, so say it when your turn begins.
+@17-20 | The great finale
+take: 17 | Persistent Spell; 9th-level spells (Shapechange, Shambler, Clashing Rocks)
+take: 19 | Dampen Presence
+take: 20 | Wisdom +1
+why: Persistent Spell for the crowds, as with the Gardener. Dampen Presence for the one monster in five that finds the puppeteer without eyes.
+play: The same turn, with bigger spells. At 18th your cat, zombies and strings do about {{dpr.18}} damage a round in a fight against four; the Gardener's cat alone does {{gardener:dpr.18}}. Against one strong monster at 20th you win {{b.20}}%, the Gardener {{gardener:b.20}}%.
+math: Does the tether help a cat that is strong already? | 16th level. The cat with bull and Animal Growth has about Strength 43, your Wisdom is 40. // If your GM lets the spells count on top of the 40, it gets 48 even without the bull. That is about a quarter more damage. // If nothing counts on top, don't tether it while Animal Growth is on. A fixed 40 is worse than 43. // The free bite is worth it in every case.
+math: What is the command worth? | 14th level, one strong monster. // The Gardener wins {{gardener:b.14}}% and the cat loses {{gardener:bh.14}}% of its hit points. // The same cat on strings, with two zombies: **{{b.14}}%**, and it loses {{bh.14}}%. // That is one swift action a round.
+items: Headband of Inspired Wisdom | it is also the Strength of cat, arms and zombies
+items: Tome of Understanding | the same, so for you the book pays three times
+items: Ring of Chameleon Power | whoever pulls the strings shouldn't be seen
+items: Amulet of Mighty Fists | for the cat: the extra bite uses it too
+items: fresh corpses | free of charge. Large ones hit harder, ask before you use someone's uncle
+weak: A hit on an arm that isn't in a corpse switches it off for the fight. Touch and pull back.
+weak: Until 12th the Gardener is a little ahead, because of Quicken Spell at 9th.
+weak: No corpses, no zombies. The first fight of the day starts without them.
+weak: Townspeople.
+ask: Do Totem Beast, Animal Growth and Bull's Strength count on top of the tether's Strength? The numbers here say: the spells do, the bull doesn't.
+ask: How far may the cat be from me while it is tethered? The text says 30 feet for the puppets and nothing for allies.
+ask: With four arms, may I hold two zombies and two allies at the same time?

@@ -1,0 +1,112 @@
+Critical Fail Labs - MF1 Roll20 Helper, light edition (v0.6.12)
+=============================================
+
+This one is for a slow computer: it opens the light edition of the builder over the
+Roll20 sheet. It does the same as the normal helper. Use one of the two: if both are
+in Chrome's list of extensions, turn the other one off.
+
+What it does
+Puts a character from the MF1 Character Builder onto your Roll20 character sheet
+(the "Roll20 official sheet" sheet), and saves a backup of the old sheet first
+(you can turn that off). It also backs up any Roll20 character you can edit, whenever you like.
+It is a small add-on for Chrome or Edge. It sends nothing anywhere outside your
+browser, and only works on characters Roll20 already lets you edit.
+
+Backup files are named after the sheet, then "Archived", then the time (24-hour)
+and date, for example:   Vessa Archived 0635 21 DEC 2026.json
+
+Install it (one time, about a minute)
+1. Keep this "Roll20 Helper" folder somewhere it can stay (don't delete it later,
+   or the add-on stops working).
+2. In Chrome, type  chrome://extensions  in the address bar and press Enter.
+   (In Edge, type  edge://extensions  instead.)
+3. Turn on "Developer mode" (a switch at the top right; in Edge it's on the left).
+4. Click "Load unpacked" and pick this "Roll20 Helper" folder (the one with
+   manifest.json inside), then click Select Folder.
+5. On the helper's card in that list, click "Details" and turn on
+   "Allow access to file URLs". This lets the builder (a file on your computer)
+   talk to Roll20. Without it the builder can only make a file.
+6. Reload any open Roll20 tab and the builder page.
+Already had an older version loaded? Replace the files in its folder with these, click the
+round "reload" arrow on its card, then do steps 5 and 6.
+Chrome may show a note about developer-mode add-ons when it starts. That's normal
+for add-ons loaded this way; click the X to close it.
+
+Link the builder to a Roll20 sheet
+Both follow each other while you play or build. Try it on a spare character first.
+1. Open your Roll20 game in one tab and wait for the map to show.
+2. Open the builder (a version with a "Link to Roll20" button) in another tab.
+3. Click "Link to Roll20" and pick the sheet. The builder reads the whole sheet,
+   items included, and shows what it found. Nothing is written to Roll20 yet.
+4. Click "Link it". A backup of the sheet is saved first.
+From then on a change in the builder shows on the Roll20 sheet, and the other way round.
+- What the builder doesn't know (macros, your own buffs, home rules) stays on the sheet.
+- Something is only taken off the sheet when you take it off, and "Put back" brings
+  it back. More than three things at once: it asks first.
+- Open the character in Roll20: the builder's character sheet lies over it, on your
+  screen only. "Roll20 sheet" at the top switches to the normal sheet and "My sheet"
+  back. Everybody else sees the ordinary Roll20 sheet.
+- A sheet that isn't linked yet has a "My sheet" button too: it links it right there.
+- If the sheet isn't open, or the button doesn't show on it, use the "My sheet: <name>"
+  button at the bottom left. It opens the same thing in a window of its own.
+
+Finding your way inside Roll20 (new in v0.6)
+----------------------------------------------
+The strip at the top of the builder always has three buttons: "Character
+sheet", "Builder" (class, feats, spells, gear and so on) and "Hit points &
+conditions". "Roll20 sheet" in the window's title bar shows Roll20's own sheet;
+the same button, then called "My sheet", brings the builder back.
+
+Roll from the sheet (new in v0.6)
+- Click a red number or its label to roll it in Roll20's chat: abilities, saves,
+  skills, initiative, CMB, concentration. Click an attack's name for the full attack,
+  one of its numbers for a single attack, its damage for the damage alone.
+- Click the speech mark beside a spell, feat, trait, class ability or item to post its text.
+- Rolls look like the normal sheet's and follow its Configuration tab (whisper to the
+  GM, show the name, ask for a modifier). Conditions and attack options ticked under
+  "Hit points & conditions" count.
+- Hold the mouse over a number to see where it comes from.
+
+Buffs and conditions (new in v0.6)
+- At the top of the sheet, type a few letters of a buff, spell or condition and press
+  Enter. Every number follows, on the real Roll20 sheet too, so everybody sees them.
+  Each buff stands in the sheet's own Buffs section like one you typed yourself.
+- The x ends it, and the old numbers come back. Unticking it on Roll20 ends it too.
+- Damage taken or numbers typed on Roll20 while a buff is on stay.
+- Backups always have the character's own numbers, without buffs.
+- The builder's own tab can keep a file of the character up to date on your computer:
+  click "Linked to Roll20" and pick a folder.
+- Only for the "Roll20 official sheet" sheet.
+
+Send a character to Roll20 (the easy way)
+1. Open your Roll20 game in one tab and wait for the map to show.
+2. In the builder (another tab), click "Export to VTT" at the top, then Roll20.
+3. Pick the Roll20 sheet to replace from the list.
+4. The first time only, pick where old sheets are saved. Easiest: click
+   'Use "Archived" inside <your characters folder>'. The builder remembers it.
+5. Click "Back up and replace". The old sheet is saved first, then replaced.
+6. In Roll20, open the character sheet. On its Configuration tab, click RECALC.
+"Back up only" saves the sheet without changing anything.
+Don't want a backup? Turn off "Save a backup of the old sheet first" there. The old
+sheet can't be brought back then. The panel inside Roll20 has the same tick.
+
+From inside Roll20
+Click "MF1 Helper" at the bottom left (or the helper's icon in Chrome's toolbar).
+- "Back up" saves that character right now. The first time, it asks which folder
+  to use; after that it always goes there.
+- "Load builder file" loads a file made by the builder's Roll20 button (or a
+  backup, to undo). It backs up the old sheet first unless that tick is off.
+
+Good to know
+- Loading replaces what's on that sheet. Who controls the character stays.
+  The picture and token stay too, unless the character has a picture on the
+  builder's Story tab: then the helper puts that picture and its token on the
+  character for you (Roll20 may open the character's Edit window while it does).
+  If Roll20 doesn't take them, the builder says so and shows the one drag step.
+  If a token looks wrong on the map, set it again under Edit > Default Token. With "Keep that sheet's macros, buffs and other extras"
+  ticked (the default), those stay too. To undo, load the backup file.
+- Don't see your character in the list? Your GM needs to let you edit it
+  (Edit character > "Can Be Edited & Controlled By").
+- Remove the old "VTT Enhancement Suite" add-on if you still have it.
+
+Found a problem? Tell the person who sent you this folder.

@@ -35,7 +35,7 @@ function hbFolderLine() {
 const hbCarried = e => (e.type === 'item' || e.type === 'gear') && !hbType(e.type).one;
 /** What the character owns: a line per group, a name opens the text, × takes it off. */
 function hbOwnedList(items) {
-  const own = items.filter(hbIsOn), free = own.filter(e => e.type === 'item' && +e.price);
+  const own = items.filter(hbIsOn), free = own.filter(e => e.type === 'item' && +e.price && !e.price_open);
   if (!own.length) return '<p class="small mut">You own none yet. Tick an item below.</p>';
   const chip = e => `<span class="chip"><a href="#" data-act="hbText" data-id="${esc(e.id)}">${esc(e.n)}</a>${hbPrice(e) ? ` <span class="mut">${hbPrice(e)}</span>` : ''} <button class="btn x" data-act="hbDrop" data-id="${esc(e.id)}" title="Remove ${esc(e.n)}" aria-label="Remove ${esc(e.n)}">×</button></span>`;
   return `<h3>You own</h3><table class="bd hbownlist">${hbGrouped(own).map(([g, L]) => `<tr><td class="small">${esc(g.n)}</td><td>${L.map(chip).join('')}</td></tr>`).join('')}</table>
@@ -54,7 +54,7 @@ function hbItemsCard(items, R) {
     ${hbGrouped(items).filter(([g]) => !HBV.type || HBV.type === 'g:' + g.key).map(fold).join('')}</div>`;
 }
 function hbEntryRow(e, R, showPack) {
-  const t = hbType(e.type), on = hbIsOn(e), st = (C.homebrew || {})[e.id] || {};
+  const t = hbType(e.type), on = hbIsOn(e);
   const box = t.one ? `<input type="radio" name="hbone-${esc(e.type)}" data-hb="${esc(e.id)}" ${on ? 'checked' : ''}>` : `<input type="checkbox" data-hb="${esc(e.id)}" ${on ? 'checked' : ''}>`;
   const who = hbChars(e).length ? `<span class="pill p-check">for ${esc(hbChars(e).join(', '))}</span>` : '';
   const reads = hbReadouts(e);

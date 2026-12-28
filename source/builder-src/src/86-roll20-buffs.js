@@ -100,7 +100,7 @@ function r20BuffLayer(values) {
     for (const x of ABIL) o[r20Abil(x) + '_bonus'] = d(r20Abil(x));
     for (const s of Object.keys(R20_SAVES)) o[s + '_bonus'] = d(s) - m(txt0(s + '_ability'));
     for (const p of R20_AC_PARTS) o[`ac_${p}_bonus`] = d('ac_' + p);
-    const parts = R20_AC_PARTS.reduce((t, p) => t + d('ac_' + p), 0), low = x => Math.min(0, int(x.A.ac_ability_mod)), up = x => Math.max(0, int(x.A.ac_ability_mod));
+    const parts = R20_AC_PARTS.reduce((t, p) => t + d('ac_' + p), 0), low = x => Math.min(0, int(x.A.ac_ability_mod));
     o.ac_bonus = d('ac') - parts - dex; o.touch = d('ac_touch') - o.ac_bonus - dex - d('ac_deflection') - d('ac_dodge'); o.flat = d('ac_flatfooted') - o.ac_bonus - (low(b) - low(a)) - parts + d('ac_dodge');
     Object.assign(o, { initiative_bonus: d('initiative') - m('dexterity'), cmb_bonus: d('cmb_mod') - bab - m(txt0('cmb_ability') || 'strength'), cmd_bonus: d('cmd_mod') - bab - m('strength') - dex - d('ac_dodge') - d('ac_deflection'), speed_bonus: d('speed'), hp_bonus: d('hp_max'), sr_bonus: Math.max(0, d('sr')) });
     for (const p of ['caster1_', 'caster2_']) if (txt0(p + 'ability')) { o[p + 'concentration_bonus'] = d(p + 'concentration') - m(txt0(p + 'ability')); o[p + 'dc_misc'] = d(p + 'dc_misc'); }

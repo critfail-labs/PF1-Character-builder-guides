@@ -10,6 +10,9 @@
      features   the item's text in parts, each with its level "lvl" (and "choice" + "opt" for a picked option). One with a "summary"
                 (a line for play, {braces} allowed) also stands with the character's abilities on the sheet, in Roll20 and in Foundry
                 "spells" ({ spell level: "spell, spell" }) can then be chosen by the character's casting classes
+     price      in gp. With "price_open": true the player can change it on the Gear tab (C.homebrew[id].price), and it comes off the
+                gold; of other items the price is only shown
+     slot       "caster tool" or "belt tool": one of each at a time (56-homebrew-slots.js); belt: a belt with two slots
      attacks    rows for the Attacks table; effects (numbers applied); readouts (lines on the card); rulings
    "when" fields and {braces} in text are small formulas (see hbExpr) over the item's variables (hbVars). */
 const HB = []; // the items of the loaded homebrew packs for the character played (filled by hbInstall, 56-homebrew-packs.js)
@@ -77,15 +80,19 @@ const hbHeldFeatures = it => it.features.filter(f => f.lvl <= C.level && hbHeld(
 /** Spells the items carried put on a class's list, as rows for archSpellRows() (14-archetype-spells.js). A spell the class has already keeps its level. */
 function hbItemSpells(cls) {
   const news = n => { const sp = spellNamed(n); return sp && spellLv(sp, castingRecord(cls)) == null; };
-  return hbOn().flatMap(it => hbHeldFeatures(it).filter(f => f.spells).map(f => ({ cls, arch: `${hbName(it)}, ${f.n}`, add: Object.fromEntries(Object.entries(f.spells).map(([s, l]) => [s, l.split(', ').filter(news).join(', ')]).filter(([, l]) => l)) }))).filter(r => Object.keys(r.add).length);
+  return hbInUse().flatMap(it => hbHeldFeatures(it).filter(f => f.spells).map(f => ({ cls, arch: `${hbName(it)}, ${f.n}`, add: Object.fromEntries(Object.entries(f.spells).map(([s, l]) => [s, l.split(', ').filter(news).join(', ')]).filter(([, l]) => l)) }))).filter(r => Object.keys(r.add).length);
 }
 /** Powers of the items carried, as rows for hbAbilityRows() (56-homebrew-packs.js): those with a summary, from their level on. */
-const hbItemPowers = R => hbOn().flatMap(it => { const V = hbVars(it, R.mod, R.abil);
+const hbItemPowers = R => hbInUse().flatMap(it => { const V = hbVars(it, R.mod, R.abil);
   return hbHeldFeatures(it).filter(f => f.summary).map(f => ({ e: { id: it.id, n: f.n, type: 'item', text: f.text, pack: it.pack }, type: hbName(it), line: hbFill(f.summary, V) })); });
+/** What an item costs this character: the price typed on it when it is open to change, else the pack's (null: none given). */
+const hbCost = it => { const own = it.price_open ? S(((C.homebrew || {})[it.id] || {}).price).trim() : ''; return own ? Math.max(0, +own || 0) : it.price == null || it.price === '' ? null : +it.price; };
+/** The items whose price counts against the gold: [{ item, market }] (30-calc.js, 78-sheet.js). */
+const hbBought = () => hbOn().filter(it => it.price_open && hbCost(it)).map(it => ({ item: hbName(it), market: hbCost(it) }));
 const hbSrc = it => 'Homebrew: ' + hbName(it) + (hbStyle(it) ? ' (' + hbStyle(it).n + ')' : '');
 function homebrewEffects() {
   const E = [];
-  for (const it of hbOn()) { const V = hbVars(it); for (const e of it.effects || []) if (hbWhen(e.when, V)) E.push(...parseEffects(e.fx, hbSrc(it) + (e.src ? ', ' + e.src : ''))); }
+  for (const it of hbInUse()) { const V = hbVars(it); for (const e of it.effects || []) if (hbWhen(e.when, V)) E.push(...parseEffects(e.fx, hbSrc(it) + (e.src ? ', ' + e.src : ''))); }
   E.push(...soulEffects(), ...borrowedEffects()); // soul kinds (57-soul-kinds.js, 57-soul-orthodoxy.js)
   E.push(...hbEntryEffects()); // soul kinds, boons and other picked homebrew (56-homebrew-packs.js)
   E.push(...powerEffects()); // extra powers (57-custom-powers.js)
@@ -93,7 +100,7 @@ function homebrewEffects() {
 }
 function homebrewAttacks(M) {
   const rows = [];
-  for (const it of hbOn()) {
+  for (const it of hbInUse()) {
     const st = hbState(it); const V = hbVars(it, M); const s = hbStyle(it); const ab = hbAbil(it, M);
     for (const [key, d] of Object.entries(it.attacks || {})) {
       if ((s && !s.attacks.includes(key)) || !hbWhen(d.when, V)) continue;
@@ -115,18 +122,19 @@ function homebrewOpen(O) {
 function homebrewCard(R) {
   const all = HB.filter(hbAvail), list = all.filter(it => hbState(it).on); if (!all.length) return '';
   if (!list.length) return `<div class="card small">${all.length} homebrew item${all.length === 1 ? '' : 's'} can be picked on the <a href="#" data-tab="homebrew">Homebrew tab</a>.</div>`;
-  const hints = [list.some(it => it.attacks) && 'Attacks appear in the Attacks table below.', list.some(it => (it.rulings || []).length) && 'Open questions are on the Rulings tab.', list.some(it => +it.price) && 'Prices here are not taken from your gold.'].filter(Boolean);
+  const hints = [list.some(it => it.attacks) && 'Attacks appear in the Attacks table below.', list.some(it => (it.rulings || []).length) && 'Open questions are on the Rulings tab.', list.some(it => +it.price && !it.price_open) && 'Prices here are not taken from your gold.'].filter(Boolean);
   return `<div class="card hbcard"><h2>Homebrew items <span class="pill p-house">HOMEBREW</span> <a class="small" href="#" data-tab="homebrew">more on the Homebrew tab</a></h2>${hbGrouped(list).map(([g, L]) => `<h3>${esc(g.n)}</h3>${L.map(it => `<div class="hbown">
-    <div class="hbhead"><b>${esc(it.n)}</b> <span class="small mut">${hbPrice(it)}</span> <button class="btn x" data-act="hbDrop" data-id="${esc(it.id)}" title="Remove ${esc(it.n)}" aria-label="Remove ${esc(it.n)}">×</button></div>${hbBody(it, R)}</div>`).join('')}`).join('')}
+    <div class="hbhead"><b>${esc(it.n)}</b> <span class="small mut">${hbPrice(it)}</span> <button class="btn x" data-act="hbDrop" data-id="${esc(it.id)}" title="Remove ${esc(it.n)}" aria-label="Remove ${esc(it.n)}">×</button>${isCasterTool(it) && it !== casterToolNow() ? '<div class="small warn">Carried, not in the caster tool slot: its powers wait.</div>' : ''}</div>${hbBody(it, R)}</div>`).join('')}`).join('')}
     ${hints.length ? `<p class="hint">${hints.join(' ')}</p>` : ''}</div>`;
 }
 function hbBody(it, R) {
-  const st = hbState(it); const s = hbStyle(it); const p = 'homebrew.' + it.id; const V = hbVars(it, R.mod, R.abil);
+  const s = hbStyle(it); const p = 'homebrew.' + it.id; const V = hbVars(it, R.mod, R.abil);
   const ctl = [];
   if (it.styles) ctl.push(`<label>Style ${sel(p + '.style', it.styles.map(x => [x.id, x.n + (x.from > C.level ? ` (from level ${x.from})` : '')]))}</label>`);
   for (const ch of it.choices || []) ctl.push(`<label>${esc(ch.n)} ${C.level >= (ch.both_at || 99) ? '<span class="chip">both</span>' : sel(p + '.pick.' + ch.id, ch.opts.map(([o, n]) => [o, n + (ch.lvl > C.level ? ` (from level ${ch.lvl})` : '')]))}</label>`);
   if (it.mod_choice) ctl.push(`<label>"${esc(it.mod_choice)}" uses ${sel(p + '.abil', [['', 'auto (' + hbAbil(it, R.mod) + ')'], ...ABIL.map(a => [a, a])])}</label>`);
   if (it.tracker) ctl.push(`<label>${esc(it.tracker.n)} ${inp(p + '.charge', 'number', `min="0" max="${V.max}" placeholder="${V.max}" style="width:52px"`)} / ${V.max}</label>`);
+  if (it.price_open) ctl.push(`<label>Price ${inp(p + '.price', 'number', `min="0" inputmode="numeric" placeholder="${+it.price || 0}" style="width:90px"`)} gp</label>`);
   if (it.prof_opt) ctl.push(`<label>${inp(p + '.prof', 'checkbox')} ${esc(it.prof_opt)}</label>`);
   if (it.enh_opt) ctl.push(`<label>Enhancement ${sel(p + '.enh', [['', '+0'], ...[1, 2, 3, 4, 5].map(n => [String(n), '+' + n])])}</label>`);
   if (s && s.fly) ctl.push(`<span class="chip">Fly ${R.speed.total} ft. (good)</span>`);

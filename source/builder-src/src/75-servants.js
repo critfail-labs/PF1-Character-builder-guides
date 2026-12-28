@@ -193,5 +193,5 @@ const servantTodo = cls => servantsHeld().filter(s => s.cls === cls && s.kind !=
 function quickServants(put) {
   for (const s of servantsHeld()) { const S = petSet(s.key);
     if (s.kind === 'corpse' && !S.body) { const b = corpseBest(R, s, 1)[0]; if (b) put(`pet.${s.key}.body`, 'Corpse companion', b.body.n); }
-    if (s.kind === 'fiend' && !S.creature) { const list = fiendChoices(s.n), foe = usualFoe(s.n)[0], was = (C.pet || {})[s.key], score = r => servantAverage(fiendCalc(R, s, { creature: r.n }), foe) * Math.sqrt(r.hp); const top = list.reduce((a, r) => !a || score(r) > score(a) ? r : a, null); if (top) put(`pet.${s.key}.creature`, 'Fiendish servant', top.n); } }
+    if (s.kind === 'fiend' && !S.creature) { const list = fiendChoices(s.n), foe = usualFoe(s.n)[0], score = r => servantAverage(fiendCalc(R, s, { creature: r.n }), foe) * Math.sqrt(r.hp); const top = list.reduce((a, r) => !a || score(r) > score(a) ? r : a, null); if (top) put(`pet.${s.key}.creature`, 'Fiendish servant', top.n); } }
 }

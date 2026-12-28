@@ -15,6 +15,7 @@ The checklist for putting a finished builder version on the owner's PC, and in t
 1. All patches for the version are merged into the work copy (`character-builder/v0.NN-work/`).
 2. Version bumped in all three places (README.md, Build).
 3. Built (full build or splice, README.md), and no stray files left in `src/` or the folder (`*.orig`, screenshots, scratch scripts).
+   Then the light edition: `splice.py <the new page> . "<name> light.html" --light`, and `tests/editions.js <page> <light page>`.
 4. Every test suite passes on the final page, and the run.js numbers match the last version or the difference is explained in CHANGELOG.md.
 5. CHANGELOG.md has the version's entry; the README's file table lists any new `src/` file.
 6. Name check: search the page, source, helper and packs for personal names.
@@ -26,7 +27,7 @@ PC folder: `Reference files\Claude\Character Builder\` (inside the folder that i
 
 1. **Archive the old version first.** Copy the previous page into `Archived Character Builder\` with its guide links pointed one folder up (`guidePdf` prefix `../`), and its source folder into `source\Archived Source\`.
 2. Copy the new page to the top level and to `Give to Friends\`, and the source to `source\character-builder-v0.NN\`.
-3. **Every release:** copy the finished page to `Roll20 Helper\builder.html` (the helper shows it over the Roll20 sheet; an old copy there would not match the builder). If the Roll20 Helper changed: archive the old helper folder, then replace `Roll20 Helper\` at the top level and in `Give to Friends\`, and remake `Roll20 Helper.zip`.
+3. **Every release:** the light page goes beside the normal one, and into its own copy of the helper as `builder.html` (folder `Roll20 Helper (light)`; only one of the two helpers may be switched on in Chrome). Copy the finished page to `Roll20 Helper\builder.html` (the helper shows it over the Roll20 sheet; an old copy there would not match the builder). If the Roll20 Helper changed: archive the old helper folder, then replace `Roll20 Helper\` at the top level and in `Give to Friends\`, and remake `Roll20 Helper.zip`.
 4. If the homebrew folder (packs, themes, the two HOW TO files) changed: copy it next to the builder in both places. Players' own pack files are never overwritten.
 5. Update the top-level `README.md` (folder index) and `Give to Friends\READ ME FIRST.txt` with the new version's name and features.
 6. Check every copied file's hash (md5) against project files.

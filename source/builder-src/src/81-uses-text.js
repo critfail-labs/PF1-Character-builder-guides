@@ -46,7 +46,7 @@ function useSum(s, x) {
 }
 /** Growth after the first uses: "At 8th level and every 4 levels thereafter ... an additional time", "twice per day at 10th level". */
 function useGrowth(v, t, x) {
-  const n = x.n, NUM = '(\\d+)(?:st|nd|rd|th)?', W = '(\\d+|one|two|three|four|five|six|seven|eight|nine|ten)', LV = '(?:st|nd|rd|th)?[- ]level';
+  const n = x.n, NUM = '(\\d+)(?:st|nd|rd|th)?', W = '(\\d+|one|two|three|four|five|six|seven|eight|nine|ten)';
   const cap = /(?:maximum of|total of|up to) (\w+)(?: total)?(?: uses| times)?(?: (?:per|a|each) day)?(?: at \d+\w\w level)?/i;
   let m, best = v;
   // "once per day, plus one time per six levels beyond 5th"; "once per day for every five fighter levels he possesses"

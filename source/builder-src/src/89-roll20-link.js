@@ -114,7 +114,7 @@ async function lkTake() {
     const r = await lkAsk('linkOpen'); if (!r.state) { LK.on = false; LK.status = ''; return lkToast('This link was ended elsewhere.'); }
     if (r.state.rev !== LK.state.rev) { // another builder wrote: its character is the newer one
       const mine = lkMine(), page = window.scrollY; LK.state = r.state; if (mine) { if (C.r20.dirty && lkBare(C) !== LK.saved) { confirmReplace(); lkToast('Both builders were changed at the same moment; the other one was first. "Undo replace" has the change from here.'); }
-        C = fromSaved(JSON.parse(JSON.stringify(r.state.save))); LK.saved = lkBare(C); LK.sheet = r.known; render(); window.scrollTo(0, page); }
+        C = fromSaved(JSON.parse(JSON.stringify(r.state.save))); LK.saved = lkBare(C); LK.sheet = r.known; renderNow(); window.scrollTo(0, page); }
     }
     LK.sheet = r.sheet; LK.raw = r.raw; LK.status = 'ok'; LK.bad = '';
     if (lkMine()) { again = lkRemote(r.known || {}, r.sheet); if (r.off) { laySwitchedOff(r.off); again = again || new Set(); } }
@@ -151,7 +151,7 @@ function lkRemote(was, now) {
   R = calc(); const want = {}; for (const k of Object.keys(R20_TOTALS)) { const i = R20_TOTALS[k][4] ? 1 : 0; if (now[k] && was[k] && d(k, i)) want[k] = num(now, k, i); }
   for (const x of r20MatchTotals(want, skills)) tell(`${x.what} is ${x.sheet} on Roll20 (rules: ${x.rules})`);
   R = calc(); LK.news = [...news.map(n => Object.assign({ at: Date.now() }, typeof n === 'string' ? { text: n } : n)), ...LK.news].slice(0, 60);
-  render(); if (keep) document.getElementById(keep)?.focus({ preventScroll: true });
+  renderNow(); if (keep) document.getElementById(keep)?.focus({ preventScroll: true });
   return changed;
 }
 
@@ -174,7 +174,11 @@ async function lkPick(id, tab, name) {
   let r; try { r = await lkAsk('linkOpen'); } catch (e) { return lkFail(e); }
   if (!r.raw) return lkFail(new Error('This needs the MF1 Roll20 Helper v0.6 or newer. Click the reload arrow on its card, then reload this page and Roll20 (F5).'));
   LK.name = r.name; LK.read = r;
-  if (r.state) return lkOpen(r);
+  if (r.state) {
+    const before = C; try { return lkOpen(r); } catch (e) { if (e.message !== TOO_EARLY) throw e; C = before; } // needs a text the page hasn't read yet: a moment later, then
+    await pageRead(); return lkOpen(r);
+  }
+  await pageRead();
   const made = r.built, twin = !EMBEDDED && lc(C.name) === lc(r.name); // made: the character this sheet was sent from (the helper kept it)
   if (made && (!twin || lkSaid(C) === lkSaid(fromSaved(JSON.parse(JSON.stringify(made.save)))))) return lkReview(made.save, made.sheet);
   if (twin) return showRule(`<h3>Is "${esc(C.name)}" here the same character?</h3><p>You have a character with that name open in the builder.</p>
@@ -191,7 +195,7 @@ function lkOpen(r) {
     if (mine && C.r20.dirty) lkToast('This sheet was changed somewhere else since, so that newer version is open. "Undo replace" has the one from here.');
     C = fromSaved(JSON.parse(JSON.stringify(r.state.save))); C.r20 = { id: LK.id, name: LK.name, rev: r.state.rev, at: r.state.at }; ensureLevels(C); LK.saved = lkBare(C);
   }
-  document.getElementById('rule').classList.remove('on'); if (typeof hideStartBar === 'function') hideStartBar(); lkShowSheet(); render(); lkTake();
+  document.getElementById('rule').classList.remove('on'); if (typeof hideStartBar === 'function') hideStartBar(); lkShowSheet(); renderNow(); lkTake();
 }
 const LK_SECS = { feats: 'Feat', abilities: 'Ability', gear: 'Gear', acitems: 'Armor', attacks: 'Attack', buff: 'Buff', metamagic: 'Metamagic', 'spell-like': 'Limited use' };
 const lkSec = s => LK_SECS[s] || (/^spell-/.test(s) ? 'Spell' : /^skill/.test(s) ? 'Skill' : 'Other');
@@ -220,7 +224,8 @@ async function lkGo() {
   LK.state = { rev: 0, E, map: v.map, trash: [], extras: v.rep.extras }; LK.sheet = LK.read.sheet; LK.raw = LK.read.raw;
   try { const r = await lkAsk('linkNew', { state: Object.assign({}, LK.state, { save: C, name: LK.name, builder: BUILDER_VERSION, at: Date.now() }) }); LK.state.rev = C.r20.rev = r.rev; if (!EMBEDDED) await lkSendLook(); }
   catch (e) { LK.review = null; return lkFail(e); }
-  LK.review = null; LK.on = true; LK.saved = add || bfActive().length ? '' : lkBare(C); LK.status = 'ok'; if (typeof hideStartBar === 'function') hideStartBar(); lkShowSheet(); render();
+  LK.review = null; LK.on = true; LK.saved = add || bfActive().length ? '' : lkBare(C); LK.status = 'ok'; if (typeof hideStartBar === 'function') hideStartBar(); lkShowSheet(); renderNow();
+  if (!EMBEDDED) setTimeout(() => { noting(() => sheetPages(R)); keepStep(); lkSendLook().catch(() => { }); }); // now, because the player goes to Roll20 next: the texts of the sheet, so that it opens quickly there
   showRule(`<h3>Linked ✓</h3><p><b>${esc(LK.name)}</b> on Roll20 and this page now follow each other. Backup: ${where}.</p>${lkFileLine()}<p class="small">${EMBEDDED ? 'The builder now covers this sheet for you; "Roll20 sheet" at the top shows the normal one.' : 'Now open the sheet in Roll20: the builder covers it for you, with a button to see the normal sheet. If it isn\'t open or can\'t be covered, use "My sheet" at the bottom left of the game.'} Everyone else sees the normal sheet.</p>`); lkFile();
 }
 /** Themes, homebrew packs and settings of this browser for the copy inside Roll20, which can't read this page's storage. */

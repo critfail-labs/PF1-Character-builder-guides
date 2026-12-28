@@ -22,7 +22,7 @@ function hbmLoad() {
   HBM.cur = Object.assign(HBM_BLANK(), HBM.cur);
   return HBM;
 }
-const hbmSave = () => { try { localStorage.setItem(HBM_LS, JSON.stringify(HBM)); } catch (e) { } };
+const hbmSave = () => { try { putLocal(HBM_LS, JSON.stringify(HBM)); } catch (e) { } };
 const hbmTypes = () => Object.entries(Object.assign({}, HB_TYPES, HBP.types));
 
 /** One form entry -> a pack entry (only the fields that have something in them). */

@@ -94,7 +94,7 @@ document.addEventListener('click', async e => {
   else if (a === 'file') downloadFile(SHARE.file, SHARE.text);
   else if (a === 'copy') { const was = b.textContent, t = SHARE.codes[+b.dataset.i];
     try { await navigator.clipboard.writeText(t); b.textContent = 'Copied ✓'; setTimeout(() => { b.textContent = was; }, 1800); }
-    catch (err) { document.getElementById('shareCode').insertAdjacentHTML('beforeend', `<p class="small">This browser doesn't let the page copy. Select the text and copy it:</p><textarea readonly style="height:30vh">${esc(t)}</textarea>`); } }
+    catch (err) { document.getElementById('shareCode')?.insertAdjacentHTML('beforeend', `<p class="small">This browser doesn't let the page copy. Select the text and copy it:</p><textarea readonly style="height:30vh">${esc(t)}</textarea>`); } }
   else if (a === 'paste') { const box = document.getElementById('pasteBox'); try { box.value += '\n' + await navigator.clipboard.readText(); sharePasted(box); } catch (err) { box.focus(); } }
 });
 

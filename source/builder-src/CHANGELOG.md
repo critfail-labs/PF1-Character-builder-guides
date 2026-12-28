@@ -2,6 +2,60 @@
 
 Newest first. Developer notes written when each version was made: file names, data fields and save-format changes. For how to build, test and release the current version, see README.md and RELEASE.md.
 
+## v0.55 (equipment slots, a light edition for slow computers)
+REV 55, no migration step, no new save field; same rules data as v0.53. Every version now has two pages from one source, the normal and the light one.
+
+### Equipment slots
+- **"Worn and held" has a figure with the 16 slots of the body** (new 70-gear-slots.js). Pointing at a slot, or a tap, shows what is in it; from there it is taken off, put on again, or filled from a list of what fits. Two items in one slot are marked; the numbers still count both. The items' slots are written in some 30 ways in the rules data; `placesOf()` reads them, and `wornSlot()` (quick fill, plans) uses it too.
+- **The Gambit tool slots are in the same picture**: `toolSlotCard()` is `toolSlotControls()` now, shown in the box of a tool slot.
+- **"What your magic items change"** (new 70-gear-changes.js): every number without and with them, and what each item does alone. Magic weapons and armor count against the plain ones.
+- `fxSummary()` writes "AC" and "Fortitude" instead of the short names, and the condition of a bonus.
+- New test `gear-slots.js`.
+
+### Light edition
+- **An edition for slow computers** from the same source: `assemble.py`/`splice.py --light`. Same rules, screens, saves and codes; `LIGHT` in 00-core.js, `quick()` in 00-blocks.js, `Blocks(light)` in pack_lib.py. The version line, the title and frustration notes say "light".
+- Both editions: the page pattern is on a layer of its own (scrolling draws a tenth of what it did, the same picture), and inside Roll20 the start no longer waits for the whole page.
+- New test `editions.js`.
+
+## v0.54 (guides for a character's builds, tool slots, smaller and quicker)
+REV 54, no migration step; same rules data as v0.53.
+
+### Feats that can be taken more than once
+- A playtester was warned about feats that may be repeated. What a feat's text says about it is read in one place now (new 34-feat-repeats.js, `featAgain()`): also "twice", "up to three times", "a second time", and lines in the benefit instead of under "Special" (30 feats more). An Elephant in the Room version that leaves the line out (Extra Rogue Talent, Elemental Spell) follows the original feat.
+- **The feat lists offer such a feat again**: "you have it, can be taken again" under a feat box, "Take again" in the ranked list, also when a copy names a choice (Weapon Focus). A feat with a limit is flagged once it is passed. A copy a race or class gives doesn't block another one.
+- No save field, no migration. New test `feat-repeats.js`.
+
+### Tool slots of the Gambit
+No migration step; `C.toolSlots` is optional.
+- **One caster tool slot, one belt tool slot** (new 56-homebrew-slots.js), as a card on the Gear tab and a line on the sheet. Of several caster tools the one in the slot works; the others are carried and their powers, attacks and spells wait (`hbInUse()`). A Chemist Belt, combat pouch or specialty belt makes two belt slots for one kind of item.
+- Pack items have a `slot` ("caster tool", "belt tool") and a belt has `belt`. A belt tool without a slot is on the Rulings tab.
+- **Puppet hands and Rendering Diagnosis cost 0 gp, and the price can be changed on the Gear tab** (`price_open` in the pack, kept in `C.homebrew[id].price`). It comes off the gold (`hbBought()`); an emptied box is the pack's price again.
+- New test `tool-slots.js`.
+
+### One box for one ability
+- A racial trait with the same text as an extra power with uses per day is counted once, as the power (`powerSays()`, 82-resources.js). Fallow's meditation (racial trait and boon) had two boxes; the owner ruled it is once a day.
+
+### Guides for a character's builds
+- **Each of Fallow's 12 builds has a guide**, "Guide" beside it in the card "Fill in Fallow's blanks", levels 7 to 20. Texts and numbers in character-guides/, made into ordinary records of build-guides.json (key `Fallow|build name`) by the new tools/character_guides.py. No save field, no migration.
+- **Four plans changed** (gambit-characters.json): Cat's Workshop (Extend Spell first, Reach Spell instead of Improved Share Spells, extended buffs prepared, Spell Perfection on Animal Growth), Architect (Improved Initiative first, Spell Focus in Conjuration last), Nobody There (Signature Skill instead of Shadow's Shroud), Tiny Rider (Improved Initiative instead of Mounted Combat, Spellcraft ranks for Improved Share Spells). The Storm prepares its dazing fire before Sirocco. A plan can prepare "(extended)" spells.
+- New test `character-guides.js`.
+
+### The open character is not lost on a busy computer
+- Chrome can hand the page an empty localStorage although everything is kept; the sample character was then saved over the player's. New 00-storage.js (`STORAGE`, `putLocal()` moved there, `storageCheck()`): an empty storage is only believed when the builder's database doesn't know the browser either. New test `storage.js`.
+
+### Smaller, quicker, safer
+Splice from the v0.53 page or a newer one.
+
+- **The file is 8.0 MB instead of 13.2.** Texts are packed with a text model (PPM; new src/00-unpack.js, pack_texts.js) with phrase books per kind of text and a list of common words; compressed bytes are written in 245 one-byte characters (t245), so the page file is ISO 8859-15 now instead of UTF-8; what the start needs is DEFLATE, squeezed with zopfli; tables of the rules data stand by columns.
+- **It opens in 40% less time.** The app runs before the whole file has been read and unpacks no block for it: what the character needs is kept in the browser (localStorage `pf1-builder-texts`, new src/00-blocks.js). The app code is a few scripts instead of one (new split_app.js). See "How the page stays fast" in README.md.
+- Tools read a built page with `pack_lib.Page(pack_lib.open_page(path))`; `pack_lib.unpack()` is gone. `D.lazy` has only block numbers, `unpackBlock(n)` takes no size.
+- The weight printed in an item's text is a field of its own (`tw`, `settle()` in page_data.py).
+- **A step that fails is undone** (new 86-safe-steps.js): `render()` goes back to the last character that was drawn, tells the player and adds a frustration note. Code that must know calls `renderNow()`: opening a kept character, and characters from a linked Roll20 sheet.
+- Leadership: a half point typed under "Other (GM)" no longer stops the Companion tab.
+- Copying a short code no longer fails when its window is closed first.
+- About 25 leftovers removed: unused variables and parameters, `B` (00-core.js), `FAM_REACH`.
+- New tests `start.js`, `safe-steps.js` and `monkey.js` (random clicks and entries on odd characters).
+
 ## v0.53 (companions with ready builds, inventory, sharing a character)
 REV 53, no migration step: every new save field is optional, and older builders drop what they don't know. The rules data differs from v0.52 in the familiars only.
 
@@ -79,7 +133,6 @@ Data in `homebrew.json` (new pack `gambit-caster-tools`); saves need no step.
 - **Puppet hands and Rendering Diagnosis** (Gambit R0053, R0054), text verbatim, with their 4th, 8th and 12th-level powers and the choice at 12th.
 - **Powers of an item stand with the abilities**: a feature with a `summary` is on the sheet, in Roll20 and in Foundry from its level on (`hbItemPowers()`, 55-homebrew.js). A summary may hold formulas; `score` is the casting score itself. Homebrew names among the abilities on the sheet open the text.
 - **An item's power can put spells on the list** (`spells` on a feature, `hbItemSpells()`): Rendering Diagnosis adds the spells that inflict bleed from 8th level.
-- Price and slot of the tools are still open: `price` (a number) and `slot` in the pack.
 - New test `caster-tools.js`.
 
 ### Companion guides

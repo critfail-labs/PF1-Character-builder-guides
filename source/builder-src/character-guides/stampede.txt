@@ -1,0 +1,41 @@
+= Fallow|Stampede
+pitch: Knock knock. Who's there? Three rhinoceroses. You never have the wrong spell prepared, because every spell you prepared can be a herd.
+how: **Any spell turns into animals.** A druid can lose a prepared spell to cast Summon Nature's Ally of the same level or lower.
+how: **You always get more.** Superior Summoning adds one creature whenever a spell calls more than one.
+how: **And stronger ones.** Augment Summoning gives each +4 Strength and Constitution: 2 more to hit, 2 or 3 more damage, 2 hit points a Hit Die.
+how: **Many bodies share the pain.** The enemy hits a wolf instead of your cat or your friend.
+@7-8 | The first herd
+take: 7 | Spell Focus (Conjuration) and Augment Summoning, both bought; 4th-level spells (Summon Nature's Ally IV, Freedom of Movement)
+take: 8 | Wisdom +1
+why: Spell Focus is here because Augment Summoning asks for it. The herd itself has no save. You pay with the bull and with 1 on the DC of your grass.
+play: **Round 1:** start the summoning. It takes a full round, so stand where nobody sees you. Send the cat in. **Round 2:** the animals appear and attack at once, and you have your turn: Strong Jaw on the cat. One tiger or rhinoceros is better than two crocodiles. Don't mix herd and Entangle: the plants grab your animals too.
+@9-10 | Three of everything
+take: 9 | Superior Summoning; 5th-level spells (Summon Nature's Ally V, Animal Growth)
+why: From the 5th-level list you may take one big animal, or 1d3 from the 4th-level list. Now it is 1d3+1, so three on average, never one. That is nearly always the better deal.
+play: **Round 1:** Summon Nature's Ally V for three rhinoceroses. Place them so that they can charge: 10 feet at least, in a straight line. **Round 2:** they charge, gore for about 19 each at +10, and you cast Animal Growth on the cat. It only works on one animal, so the cat gets it. **Flyers?** Call griffons.
+@11-14 | The right animal for the job
+take: 11 | Quicken Spell; 6th-level spells (Summon Nature's Ally VI)
+take: 12 | Wisdom +1; the hands can tether the cat
+take: 13 | Totem Beast (Bull); 7th-level spells (Summon Nature's Ally VII)
+why: With Quicken Spell you can cast a prepared Entangle as a swift action on the enemy's back row, and your herd stays in front of it. Totem Beast puts the cat back where it belongs.
+play: **Round 1:** the herd, plus a quickened Entangle behind their lines. **Round 2:** Animal Growth, tether. Good herds: three ankylosauruses at 11th (their tails stun), three elephants at 13th, Huge earth elementals under a castle wall. **A prisoner to free, a river to cross, a trap to test?** Also three animals.
+@15-20 | Too many teeth
+take: 15 | Starlight Summons; 8th-level spells (Summon Nature's Ally VIII)
+take: 16 | Wisdom +1
+take: 17 | Hellcat Stealth; 9th-level spells (Summon Nature's Ally IX, Shambler)
+take: 19 | Improved Initiative
+take: 20 | Wisdom +1
+why: At 15th the 8th-level spell brings three Tyrannosauruses: about 189 hit points each and a bite at +22 for 39. Their teeth count as cold iron from Starlight Summons, which fey and demons don't enjoy. Shambler isn't a summoning spell and gets no bonus, but its plants stay for a week.
+play: **Round 1:** the herd. **Round 2:** they act, you buff the cat. **Round 3:** a second, smaller herd from a 6th- or 7th-level slot, or Heal. At 17th take three elder earth elementals. Your friends will need a bigger room.
+math: Three small ones or one big one? | 9th level, the usual monster has AC 22. // One dire lion or one ankylosaurus attacks once for a good hit. // Three rhinoceroses gore at +10 for 19: 45% each, 55% on the charge. That is **26 to 31 a round**, and 156 hit points stand between you and the enemy. // You never want fewer legs.
+math: Good against one, worse against many. | One monster far above you at 16th: {{b.16}}% wins, where the Gardener has {{gardener:b.16}}%. It can only bite one of you. // Four at once at 16th: you win {{f.16}}%, but the cat loses {{h.16}}% of its hit points and the Gardener's {{gardener:h.16}}%, because nobody is stuck in the grass. // At 20th four at once is too much: {{f.20}}%.
+items: Headband of Inspired Wisdom | more slots, more animals
+items: Rod of Metamagic, Extend | the herd stays for twice as long. The lesser one only helps up to the 3rd-level spells, so you want the normal one here
+items: Ring of Chameleon Power | a full round of casting is a long time to be seen
+items: index cards | one for each animal, with the +4 already added. Not magic, but the best item in this list
+items: Amulet of Mighty Fists | for the cat
+weak: One round of waiting. If something hits you while you cast, you may lose the spell.
+weak: It is slow at the table. Roll all attacks of the herd together, and decide before your turn.
+weak: Low rooms and narrow halls. A Tyrannosaurus needs 15 feet and has opinions.
+weak: Dispel Magic. One casting can send your animals home.
+ask: May I roll one attack for the whole herd to save time?

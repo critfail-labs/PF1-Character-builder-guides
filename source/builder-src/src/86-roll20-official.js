@@ -87,7 +87,7 @@ function r20OfficialAttrs(R) {
     Object.assign(A, { [k + '_base']: base, [k + '_race']: race, [k + '_bonus']: R.abil[a].total - base - race, [k]: R.abil[a].total, [k + '_mod']: m,
       [k + '_base_mod']: Math.floor((base + race - 10) / 2), [k + '_half_mod']: Math.floor(m / 2), [k + '_oneandahalf_mod']: Math.floor(1.5 * m) }); }
   // classes (3 rows); BAB and base saves as totals on row 1
-  held.forEach(([c, n], i) => { const p = `class${i + 1}_`, cl = CLS(c) || {};
+  held.forEach(([c, n], i) => { const p = `class${i + 1}_`;
     Object.assign(A, { [p + 'name']: r20ClassName(c), [p + 'level']: n, [p + 'hitdietype']: classHd(c) || 8, [p + 'skillranks_base']: classSkp(c) || 2, [p + 'favored']: isFavored(c) ? 1 : 0,
       [p + 'bab']: i ? 0 : R.bab, [p + 'fortitude']: i ? 0 : col('fort', 'base'), [p + 'reflex']: i ? 0 : col('ref', 'base'), [p + 'will']: i ? 0 : col('will', 'base') }); });
   // hit points (current and max on one attribute)

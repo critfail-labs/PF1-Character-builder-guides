@@ -300,18 +300,36 @@
           {
             "id": "workshop",
             "n": "Cat's Workshop",
-            "text": "One monster, one cat. The buffs last all day, the grass is weaker.",
+            "text": "One monster, one cat. From 9th the big spells are on it before the door opens; the grass is weaker.",
             "bought": [
               "Totem Beast (Bull)",
               "Extend Spell"
             ],
             "feats": {
               "9": "Quicken Spell",
-              "11": "Improved Share Spells",
+              "11": "Reach Spell",
               "13": "Improved Initiative",
-              "15": "Reach Spell",
-              "17": "Spell Perfection",
+              "15": "Spell Perfection",
+              "17": "Spell Focus (Transmutation)",
               "19": "Hellcat Stealth"
+            },
+            "spells": {
+              "4": [
+                "Freedom of Movement",
+                "Strong Jaw",
+                "Atavism"
+              ],
+              "5": [
+                "Strong Jaw (extended)",
+                "Atavism (extended)",
+                "Animal Growth",
+                "Entangle (quickened)",
+                "Animal Growth"
+              ],
+              "6": [
+                "Animal Growth (extended)",
+                "Animal Growth (extended)"
+              ]
             }
           },
           {
@@ -323,21 +341,13 @@
               "Dampen Presence"
             ],
             "feats": {
-              "9": "Shadow's Shroud",
-              "11": "Quicken Spell",
-              "13": "Totem Beast (Bull)",
-              "15": "Signature Skill (Stealth)",
-              "17": "Spell Focus (Transmutation)",
-              "19": "Greater Spell Focus (Transmutation)"
-            },
-            "skills": [
-              "Stealth",
-              "Perception",
-              [
-                "Knowledge (planes)",
-                5
-              ]
-            ]
+              "9": "Quicken Spell",
+              "11": "Totem Beast (Bull)",
+              "13": "Signature Skill (Stealth)",
+              "15": "Spell Focus (Transmutation)",
+              "17": "Greater Spell Focus (Transmutation)",
+              "19": "Improved Initiative"
+            }
           },
           {
             "id": "storm",
@@ -364,10 +374,10 @@
                 "Burning Entanglement"
               ],
               "4": [
-                "Freedom of Movement",
                 "Ball Lightning",
-                "Strong Jaw",
                 "Flame Strike",
+                "Strong Jaw",
+                "Freedom of Movement",
                 "Ball Lightning"
               ],
               "5": [
@@ -377,6 +387,7 @@
                 "Call Lightning Storm"
               ],
               "6": [
+                "Burning Entanglement (dazing)",
                 "Sirocco",
                 "Burning Entanglement (dazing)",
                 "Sirocco"
@@ -431,23 +442,32 @@
           {
             "id": "rider",
             "n": "Tiny Rider",
-            "text": "You sit on the cat: always in touch, and your personal spells land on both of you. Also where the teeth are.",
+            "text": "You sit on the cat: always in touch, and spells on yourself work on both of you. Also where the teeth are.",
             "bought": [
               "Totem Beast (Bull)",
               "Spell Focus (Transmutation)"
             ],
             "feats": {
-              "9": "Mounted Combat",
-              "11": "Quicken Spell",
-              "13": "Improved Share Spells",
-              "15": "Hellcat Stealth",
-              "17": "Extend Spell",
-              "19": "Greater Spell Focus (Transmutation)"
+              "9": "Quicken Spell",
+              "11": "Improved Share Spells",
+              "13": "Improved Initiative",
+              "15": "Extend Spell",
+              "17": "Greater Spell Focus (Transmutation)",
+              "19": "Hellcat Stealth"
             },
             "skills": [
               "Stealth",
               "Perception",
-              "Ride"
+              [
+                "Ride",
+                1
+              ],
+              [
+                "Spellcraft",
+                10
+              ],
+              "Ride",
+              "Handle Animal"
             ],
             "spells": {
               "4": [
@@ -461,18 +481,18 @@
           {
             "id": "architect",
             "n": "Architect",
-            "text": "Walls, mud and other spells that ask for no save. You split the enemies, the cat gets half of them.",
+            "text": "Walls, mud and other spells that ask for no save. You act first and split the enemies, the cat gets half of them.",
             "bought": [
               "Totem Beast (Bull)",
-              "Spell Focus (Conjuration)"
+              "Improved Initiative"
             ],
             "feats": {
               "9": "Quicken Spell",
-              "11": "Greater Spell Focus (Conjuration)",
+              "11": "Hellcat Stealth",
               "13": "Spell Focus (Transmutation)",
-              "15": "Extend Spell",
-              "17": "Spell Penetration",
-              "19": "Hellcat Stealth"
+              "15": "Greater Spell Focus (Transmutation)",
+              "17": "Spell Focus (Conjuration)",
+              "19": "Greater Spell Focus (Conjuration)"
             },
             "spells": {
               "3": [
@@ -484,9 +504,9 @@
               "5": [
                 "Wall of Thorns",
                 "Animal Growth",
+                "Entangle (quickened)",
                 "Transmute Rock to Mud",
-                "Hungry Earth",
-                "Entangle (quickened)"
+                "Hungry Earth"
               ],
               "7": [
                 "Rampart",

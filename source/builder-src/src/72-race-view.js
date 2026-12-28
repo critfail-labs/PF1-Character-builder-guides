@@ -70,7 +70,6 @@ function raceCustomView(R) {
   const aqReqOk = r.abilQ === 'Advanced' ? r.power !== 'standard' : r.abilQ === 'Human Heritage' ? /human/i.test(r.subtype || '') : true;
   let guided = '';
   if (spec) {
-    const other = (pk.grp || 'P') === 'P' ? 'M' : 'P';
     guided = `<div class="row small" style="margin-top:4px">${spec.group ? `<label>Type ${sel(P + '.abilPick.grp', [['P', 'Physical (Str, Dex, Con)'], ['M', 'Mental (Int, Wis, Cha)']])}</label>` : ''}${spec.slots.map((sl, i) => {
       if (sl.all === 'X') return `<span class="chip">${sgn(sl.v)} ${GRP[pk.grp || 'P'].join(', ')}</span>`;
       if (sl.all === 'other0') { const a0 = pk.s[0]; return `<span class="chip">${sgn(sl.v)} ${a0 ? GRP[PHYS.includes(a0) ? 'M' : 'P'].join(', ') : 'all of the other type'}</span>`; }
@@ -212,7 +211,7 @@ function stdTraitList(s, rep) {
 }
 /* Alternate racial traits: tick to take one. Each replaces the standard traits it names (stdReplaced, 30-calc.js); its
    effect is read from its text where the wording is simple and can be edited. All are ASK YOUR GM. */
-function raceAltCard(s, rep) {
+function raceAltCard(s) {
   if (!s) return '';
   const alts = raceTraitsOf(s.n).filter(t => t.kind === 'alternate'); const mine = C.race.alts || [];
   if (!alts.length) return `<div class="card"><h2>Alternate racial traits</h2><p class="small mut">None listed for ${esc(s.n)} in the reference files.</p></div>`;
@@ -238,7 +237,7 @@ VIEWS.race = (R) => {
   const auto = stdTraitsHeld().filter(t => t.fx); if (auto.length) h += `<p class="small ok">Counted automatically: ${auto.map(t => `${esc(t.n)} (${fxSummary(t.fx)})`).join(' · ')}</p>`;
   if (!on) h += racePicksHtml();
   h += `<p><label>Other racial effects (mini-format) ${inp('race.stdEffect', 'text', 'style="width:420px" placeholder="nothing else"')}</label></p><p class="hint">For bonuses that depend on something, if you want them counted. Standard races aren't the Vessa default. Hover a trait for what it does; click it for the full text.</p></div>`;
-  return h + (on ? raceCustomView(R) : '') + raceAltCard(s, rep);
+  return h + (on ? raceCustomView(R) : '') + raceAltCard(s);
 };
 /* ----- race points on a standard race ----- */
 function enableRacePoints() {

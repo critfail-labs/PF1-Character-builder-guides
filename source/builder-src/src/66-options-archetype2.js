@@ -75,7 +75,7 @@ const BORROWED_PICKS = [
 ];
 const whisperHexes = () => { const sp = optionNamed('shaman-spirits', pickedFor('Wizard', 'spirit')[0]); return sp ? optionsInText(sp, 'Hexes') : []; };
 for (const [cls, arch, id, at, label, from, more] of BORROWED_PICKS) asPick(cls, arch, id, at, label, Object.assign({ from }, more));
-for (const [cls, , option, sp] of SUB_PICKS.filter(r => r[0] === 'Slayer' && /^Rogue/.test(r[2]))) for (const c of ['Druid', 'Inquisitor']) addSubPick([c, 'talent', option, sp]); // a nature fang's or sanctified slayer's slayer talents
+for (const [, , option, sp] of SUB_PICKS.filter(r => r[0] === 'Slayer' && /^Rogue/.test(r[2]))) for (const c of ['Druid', 'Inquisitor']) addSubPick([c, 'talent', option, sp]); // a nature fang's or sanctified slayer's slayer talents
 addChoices('Magus', [dragonChoice('Magus'), elementChoice('Magus')].map(c => Object.assign(c, { arch: 'Eldritch Scion' })));
 
 /* ----- choices of the archetype's own text ----- */

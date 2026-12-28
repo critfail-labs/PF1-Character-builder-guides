@@ -1,0 +1,40 @@
+= Fallow|Quiet Gardener
+pitch: You are two feet tall and nobody has noticed you. The lawn grabs everyone in the room. Then a tiger with armor plates walks through the grass as if it weren't there, and eats them one at a time.
+how: **The garden holds them.** [[Entangle|spell:Entangle]] covers a circle 80 feet across. Whoever fails the save is stuck, and whoever makes it has to save again at the end of the turn.
+how: **The cat kills them.** Freedom of Movement lets it run through the vines. It fights one monster while the other three are still busy with the plants.
+how: **The hiding keeps you alive.** You have the fewest hit points in the party. Entangle isn't an attack, so it doesn't end your Stealth.
+how: **Wisdom runs all three.** It sets your save DCs, your Stealth and, from 12th, the cat's Strength through your puppet hands.
+@7-8 | One spell, one cat
+take: 7 | Totem Beast (Bull) and Spell Focus (Transmutation), both bought; 4th-level spells (Freedom of Movement, Strong Jaw, Atavism)
+take: 8 | Wisdom +1; the headband +6 if the gold is there
+why: Totem Beast gives the cat +2 Strength all day, and it needs no belt and no gold. Spell Focus adds 1 to the DC of Entangle and nearly everything else you throw at enemies, since most of your battlefield spells are transmutations.
+play: **Before the door:** Freedom of Movement on the cat (10 minutes a level) and Barkskin. **Round 1:** Entangle on the crowd, and the cat charges in. **Round 2:** Atavism on the cat. **Round 3:** Strong Jaw through a puppet hand, 30 feet away. If it is one big monster and no crowd, skip the grass and start with Strong Jaw.
+@9-12 | Two spells in one turn
+take: 9 | Quicken Spell; 5th-level spells (Animal Growth, Wall of Thorns, a quickened Entangle)
+take: 11 | Hellcat Stealth; 6th-level spells (Tar Pool, from 12th Sirocco)
+take: 12 | Wisdom +1; the hands can tether the cat
+why: A quickened Entangle takes a 5th-level slot and only a swift action, so the standard action is free for Animal Growth, the best spell the cat ever gets. That is your whole opening in one turn. Hellcat Stealth lets you hide in bright light while someone looks at you, at -10. From 10th, with the Ring of Chameleon Power, you can afford the 10.
+play: **Round 1:** quickened Entangle, Animal Growth, cat charges. From 12th add the tether as your move action. **Round 2:** from 12th start with "All together now" for one extra bite, then Atavism. **Round 3:** another bite, Strong Jaw. From 12th you have a second quickened Entangle for the next fight.
+@13-16 | Nobody walks out
+take: 13 | Greater Spell Focus (Transmutation); 7th-level spells (Creeping Doom, Heal)
+take: 15 | Persistent Spell; 8th-level spells (a quickened Strong Jaw, Earthquake)
+take: 16 | Wisdom +1
+why: Persistent Spell makes everyone who saved roll again. At 16th that lifts the share you catch from 78% to {{ca.16}}%. It takes a 3rd-level slot, or a 7th-level one if you want it quickened as well.
+play: **Against a crowd:** the quickened persistent Entangle. The card doesn't prepare it, so put it into one of your 7th-level slots by hand. The rest of the turn stays the same. **Against one monster:** a quickened Strong Jaw and Animal Growth in the first turn, Atavism in the second.
+@17-20 | The big storms
+take: 17 | Improved Initiative; 9th-level spells (Clashing Rocks, Storm of Vengeance, Shambler)
+take: 19 | Dampen Presence
+take: 20 | Wisdom +1
+why: Grass works best before they spread out, so you want to go first. Dampen Presence hides you from blindsight and blindsense, which one in five monsters has at 20th.
+play: Half the monsters fly now, and grass is a floor. Open with Clashing Rocks on a flyer that worries you: 20d6 and it falls prone. Shambler lasts a week, so cast it on a quiet day and bring three to six plant monsters along. Against a crowd of 15th to 17th challenge rating the cat alone wins {{f.20}}% at 20th, so this is where your friends and your 9th-level spells have to help.
+math: What does the grass do? | Four monsters at 14th level, all three to five below you. // The cat with its spells and no grass wins 87% of those fights and loses more than half its hit points. // Grass first, cat inside: **{{f.14}}%**, and it loses {{h.14}}%. // The grass deals no damage at all. It only makes them arrive one by one.
+math: Your save DC at 16th. | 10 + 1 for the spell + 15 for Wisdom 40 + 2 for the two Spell Focus feats = **{{dc.16}}**. // The usual small monster needs a 17 or so on the die. // With Persistent Spell it needs that twice.
+items: Headband of Inspired Wisdom | +6, before anything else
+items: a spider-silk bodysuit | light, not metal. Your 80 feet of speed only work out of medium armor
+items: Ring of Chameleon Power | +10 on Stealth
+items: Tome of Understanding | +4 is as good as +5 from 12th to 15th
+items: Amulet of Mighty Fists | for the cat from about 15th
+weak: Flyers. A quarter of the monsters now, more than half at 19th.
+weak: One very strong monster. From 16th the cat alone wins only {{b.16}}% of those fights; bring the party.
+weak: You do little damage yourself.
+ask: Entangle isn't an attack, but I speak out loud to cast it. Do they get a Perception check for the voice?

@@ -50,7 +50,7 @@ const HB_DEST = {
 const HBP = { packs: [], entries: [], byId: new Map(), types: {}, problems: [], gen: 0, dirName: '', at: 0, need: false, reading: false };
 const HB_LS = 'pf1-builder-homebrew';
 const hbStore = () => { try { return Object.assign({ files: [], folder: [], dirName: '', at: 0 }, JSON.parse(localStorage.getItem(HB_LS) || '{}')); } catch (e) { return { files: [], folder: [], dirName: '', at: 0 }; } };
-const hbStoreSet = s => { try { localStorage.setItem(HB_LS, JSON.stringify(s)); } catch (e) { HBP.problems.push({ file: '', msg: 'This browser is out of storage space for homebrew; packs still load from the folder.' }); } };
+const hbStoreSet = s => { try { putLocal(HB_LS, JSON.stringify(s)); } catch (e) { HBP.problems.push({ file: '', msg: 'This browser is out of storage space for homebrew; packs still load from the folder.' }); } };
 const hbSlug = s => lc(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const hbList = v => v == null || v === '' ? [] : [].concat(v).map(String);
 
@@ -166,7 +166,9 @@ function hbToggle(id, on) {
   if (e.type === 'gear') { hbGearToggle(e, on); return; }
   C.homebrew = C.homebrew || {};
   if (on && hbType(e.type).one) for (const o of hbVisible()) if (o.type === e.type && o !== e && C.homebrew[o.id]) C.homebrew[o.id].on = false;
+  const tool = casterToolNow(); // a new caster tool doesn't push out the one in the slot (56-homebrew-slots.js)
   C.homebrew[e.id] = Object.assign({}, C.homebrew[e.id], { on });
+  if (on && tool && casterToolNow() !== tool) C.toolSlots = Object.assign({}, C.toolSlots, { caster: tool.id });
 }
 /** Problems with what is picked: over a pack's limit, two of a pick-one type. */
 function hbPickIssues() {

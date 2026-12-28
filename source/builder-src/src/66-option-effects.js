@@ -317,7 +317,7 @@ const hasOption = (cls, name) => classOptionsHeld().some(o => o.cls === cls && c
 /* Picks that bring a pick of another list: the second pick stands under the first ("Ranger Combat Style" -> which style).
    [class, id of the first pick, its option, { id, label, from | grp, once (one answer for all of them) }] */
 const ROGUE_TALENT_FEATS = { 'combat trick': { feat: 'combat' }, 'feat': { feat: true }, 'weapon training': { feat: WEAPON_FEAT('Weapon Focus') }, 'finesse rogue': { feat: 'Weapon Finesse' }, 'firearm training': { feat: 'Exotic Weapon Proficiency (firearms)' } };
-const optionList = (key, more) => { let l; return () => l || (l = (D.options[key] || []).map(r => Object.assign({}, r, more && more(r)))); };
+const optionList = (key, more) => { let l; return () => l || (l = (D.options[key] || []).map(r => copyRec(r, more && more(r)))); };
 const ROGUE_TALENTS = optionList('talent:Rogue', r => ROGUE_TALENT_FEATS[tkey(r.n)]);
 const isAdvanced = r => (r.min || 1) >= 10;
 /** The rogue talents a slayer may take. Unwitting Ally is an advanced one for a rogue, but the slayer's list names it as a normal one. */

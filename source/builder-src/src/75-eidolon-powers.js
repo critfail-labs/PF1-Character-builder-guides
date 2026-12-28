@@ -45,7 +45,7 @@ function petSubtypeDefense(sub, n, element) {
 const resistEvolution = n => 5 + 5 * Math.min(2, Math.floor(n / 5));
 
 /** Defenses, senses, powers: three lists of short texts for the card, the sheet and the exports. c: the eidolon as calculated so far. */
-function eidolonPowers(c, cls, n, form) {
+function eidolonPowers(c, cls, n) {
   const evos = c.evos, of = k => evos.filter(e => e.k === k), has = k => of(k).length > 0, archs = petArchs(cls), dc = a => 10 + Math.floor(c.hd / 2) + c.M[a], uc = petLike(cls) === 'Summoner (Unchained)';
   const resist = {}, immune = new Set(), dr = [], extra = []; let heal = 0;
   const swapDr = archs.find(a => a.dr), lists = [petSubtypeDefense(c.sub, n, petSet(cls).element), ...archs.map(a => a.defense ? a.defense(n) : [])];

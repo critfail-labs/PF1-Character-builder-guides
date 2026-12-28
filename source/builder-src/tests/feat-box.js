@@ -16,7 +16,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   await page.click('[data-close-rule]'); await page.click(box('c1')); is('again after Close', (await card()).startsWith('Toughness'), true);
   await page.click(box('c3')); is('another feat', (await card()).startsWith('Iron Will'), true);
 
-  await page.click(box('c5')); is('empty box lists feats', (await rows()).length > 10, true); is('none it has, all allowed', await page.evaluate(() => FO.rows.every(r => !r.taken && !r.ck.bad.length)), true);
+  await page.click(box('c5')); is('empty box lists feats', (await rows()).length > 10, true); is('none it has, all allowed', await page.evaluate(() => FO.rows.every(r => !(r.held && !r.held.again) && !r.ck.bad.length)), true);
   await page.keyboard.type('power at'); let r = await rows(); is('typing finds', r[0], 'Power Attack'); is('all fit', r.slice(0, -1).every(x => /power/i.test(x) && /at/i.test(x)), true); is('panel follows', (await card()).startsWith('Power Attack'), true);
   await page.keyboard.press('Escape'); is('Escape closes', [await listed(), await page.inputValue(box('c5')), await feat('c5')], [0, '', '']);
   await page.keyboard.type('dodge'); await page.keyboard.press('Enter'); is('Enter takes the first', await feat('c5'), 'Dodge'); is('box keeps the focus', await page.evaluate(() => document.activeElement.closest('tr').dataset.fbox), 'c5'); is('panel shows it', (await card()).startsWith('Dodge'), true);
