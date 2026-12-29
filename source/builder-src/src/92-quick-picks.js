@@ -181,8 +181,9 @@ const quickDruid = x => {
 const quickDomains = x => {
   const held = () => (C.domains || []).filter(Boolean); if (replacedBy('domains') || domainsOf('Cleric').length > held().length) return; // an archetype sets them
   const told = plannedPicks('Domain').map(lc), at = r => told.includes(lc(r.n)) ? told.indexOf(lc(r.n)) - 99 : -rnum(rating('domain', r.n)), list = clericDomains().filter(r => (!r.parent && r.n !== 'Animal') || told.includes(lc(r.n))).sort((a, b) => at(a) - at(b) || a.n.localeCompare(b.n));
+  const god = deityRec(), granted = l => god ? l.every(n => [...god.dom, ...god.sub].some(d => lc(d) === lc(bareDomain(n)))) : godFor(l, C.alignment); // a prestige class may have brought its god (quickPatron)
   for (let i = 0; i < domainCount(); i++) {
-    if ((C.domains || [])[i]) continue; const r = list.find(r => !held().includes(r.n) && godFor([...held(), r.n], C.alignment)); if (!r) return;
+    if ((C.domains || [])[i]) continue; const r = list.find(r => !held().includes(r.n) && granted([...held(), r.n])); if (!r) return;
     C.domains = [...(C.domains || [])]; x.put(`domains.${i}`, 'Domain', r.n);
   }
 };
@@ -287,8 +288,9 @@ const ARCH_ALIGN = {
 function classAlignments(c, archs = []) { // a prestige class asks for its alignment on the way in
   const own = ARCH_ALIGN[c.replace(/ \(Unchained\)$/, '')] || {}, said = archs.map(a => own[a]).filter(Boolean); if (said.length) return ALIGN_ORDER.filter(a => said.every(l => l.includes(a)));
   const word = { lawful: a => a[0] === 'L', chaotic: a => a[0] === 'C', neutral: a => a.includes('N'), good: a => a.endsWith('G'), evil: a => a.endsWith('E') };
-  const t = lc(((CLS(c) || {}).req || {}).align || (CLS(c) || {}).align || ''), non = /^any non-?(\w+)/.exec(t), any = /^any (lawful|chaotic|neutral|good|evil)\b/.exec(t), one = /^(lawful|chaotic|neutral) (good|neutral|evil)\b/.exec(t);
-  return ALIGN_ORDER.filter(a => non ? !(word[non[1]] || (() => false))(a) : any ? word[any[1]](a) : one ? a === (one[1] === 'neutral' ? 'N' : one[1][0].toUpperCase()) + one[2][0].toUpperCase() : true);
+  const t = lc(((CLS(c) || {}).req || {}).align || (CLS(c) || {}).align || '').split('. ')[0].replace(/\.$/, ''), non = /^any non-?(\w+)/.exec(t), any = /^any (lawful|chaotic|neutral|good|evil)\b/.exec(t);
+  const named = /^neutral$/.test(t) ? ['N'] : /cannot be true neutral/.test(t) ? ALIGN_ORDER.filter(a => a !== 'N') : Object.keys(ALIGN_WORDS).filter(w => t.includes(w)).map(w => ALIGN_WORDS[w]); // "Lawful good, neutral good, or chaotic good"
+  return ALIGN_ORDER.filter(a => non ? !(word[non[1]] || (() => false))(a) : any ? word[any[1]](a) : !named.length || named.includes(a));
 }
 /** The alignments every class held allows (deity rules aside). */
 const allowedAlignments = (classes = heldClasses().map(([c]) => c), archs = []) => { const sets = classes.map(c => classAlignments(c, archs)); return ALIGN_ORDER.filter(a => sets.every(l => l.includes(a))); };
@@ -303,6 +305,17 @@ function quickDeity(x, picks) {
   const god = godFor((picks || []).map(bareDomain).filter(n => known.has(lc(n))), C.alignment, own || (qbKitChoice() || {}).w); if (god) x.put('deity', 'Deity', god);
 }
 const ALIGN_WORDS = { 'lawful good': 'LG', 'neutral good': 'NG', 'chaotic good': 'CG', 'lawful neutral': 'LN', 'true neutral': 'N', 'chaotic neutral': 'CN', 'lawful evil': 'LE', 'neutral evil': 'NE', 'chaotic evil': 'CE' };
+/** A prestige class that serves a god brings it along: the one its requirements name first of all, so the other picks can follow
+    it; with `any` also one that suits the character, for a class that only asks for a patron. */
+function quickPatron(any = false) {
+  const asks = heldClasses().filter(([c]) => CLS(c).kind === 'prestige').map(([c]) => (CLS(c).req || {}).deity || '').filter(t => t && !/^cannot/i.test(t)); if (C.deity || !asks.length) return;
+  const named = asks.map(t => (/hidden .+/i.exec(t.split('. ')[0]) || [])[0]).map(n => n && deityRec(n)).find(Boolean), fp = focusPath();
+  C.deity = named ? named.n : any ? godFor([], C.alignment, (fp && planWeapons(fp.bp) || [])[0]) : '';
+}
+/** "Same as chosen deity": the character takes the god's alignment where its classes allow it. */
+function followPatron() {
+  const a = deityAlign(); if (a && a !== C.alignment && prestigeEntries().some(E => /^(same as|must be identical to)/i.test((CLS(E.cls).req || {}).align || '')) && allowedAlignments(undefined, C.archetypes).includes(a)) C.alignment = a;
+}
 /** Sets an alignment when there is none: what the plan says, the deity's, else a good or neutral one the classes allow. */
 function quickAlignment() {
   if (C.alignment) return ''; const all = allowedAlignments([...new Set((C.classLevels || []).slice(0, 20))], C.archetypes), ok = all.length ? all : allowedAlignments(undefined, C.archetypes), said = planParts()('^alignment'), word = namesIn(said, Object.keys(ALIGN_WORDS))[0];

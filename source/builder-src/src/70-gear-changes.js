@@ -14,7 +14,8 @@ function gearMadePlain(c, g) {
   if (gearKind(g) === 'weapon') {
     const w = weaponOf(g.item).w, same = a => lc(a.weapon) === lc(gearName(g)), like = c.attacks.filter(same); if (!w) return;
     for (const a of like.length ? like : c.attacks.filter(a => (weaponOf(a.weapon).w || {}).n === w.n)) { a.weapon = w.n; a.enh = 0; }
-  } else g.effects = S(g.effects).split(';').map(p => p.trim().replace(/^(ac (?:armor|shield) \+)(\d+)$/i, (x, a, n) => a + Math.max(0, n - enh))).filter(p => /^(ac (armor|shield)|maxdex|acp|asf|speed)\b/i.test(p)).join('; ');
+  } else if (A && A.named) g.effects = armorEffect(['masterwork', lc(A.mat), A.e.n].filter(Boolean).join(' ')); // the named sigil took its changes along
+  else g.effects = S(g.effects).split(';').map(p => p.trim().replace(/^(ac (?:armor|shield) \+)(\d+)$/i, (x, a, n) => a + Math.max(0, n - enh))).filter(p => /^(ac (armor|shield)|maxdex|acp|asf|speed)\b/i.test(p)).join('; ');
   if (A && A.e) g.item = A.e.n; delete g.made;
 }
 /** The numbers of the character without these things. */

@@ -37,6 +37,8 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
     // armor
     fresh(); const H = wear('+2 breastplate'), J = wear('Masterwork leather', { off: true }), ac = num().ac; moveSigils(H, J); ok('armor: the AC goes down by 2', num().ac === ac - 2 && H.effects === gearEffectGuess('masterwork breastplate') && J.effects === gearEffectGuess('+2 leather'), [ac, num().ac, H, J]);
     const Y = wear('+1 breastplate', { effects: 'AC armor +9; maxdex =4' }); setSigils(Y, { mode: 'armor', enh: 3, abil: [] }); ok('typed effects keep, with the plus', Y.effects === 'AC armor +11; maxdex =4', Y.effects);
+    fresh(); const V = wear('+1 heavy steel shield', { market: 1170 }), I = wear('+1 cold iron longsword', { market: 4330 }); moveSigils(V, null); ok('shield sigils keep their price', C.gear[2].item === 'Shield sigils (+1)' && C.gear[2].market === 1000 && V.market === 170, C.gear);
+    moveSigils(I, null); ok('cold iron is still masterwork without them', I.item === 'masterwork cold iron longsword' && sigilReady(sigilArms(I)), I);
     // odd names
     fresh(); const Q = wear('+1 composite longbow (+2 Str)'), was = Q.market; setSigils(Q, { mode: 'weapon', enh: 2, abil: [] }); ok('the rest of the name stays', /^\+2 composite longbow \(\+2 str\)$/i.test(Q.item) && Q.market === was + 6000, Q);
     const D2 = wear('+1 dagger ×2'); D2.market = 2 * 2302; setSigils(D2, { mode: 'weapon', enh: 2, abil: [] }); ok('two of them', D2.item === '+2 dagger ×2' && D2.market === 2 * 8302, D2);
@@ -46,7 +48,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
     same('sigils of a shield', back('+1 heavy steel shield', 1170), ['masterwork heavy steel shield', 1000, true]);
     same('off a cold iron sword', back('+2 cold iron longsword')[0], 'masterwork cold iron longsword');
     same('off darkwood', /masterwork|darkwood/.test(back('+1 darkwood longbow')[0]), true);
-    const N = wear('Celestial Armor'); ok('magic armor with a name takes none', !sigilSet(N) && /magic of its own/.test(sigilMenu(N, 0)), sigilMenu(N, 0)); ok('a potion has no menu', sigilMenu(wear('Potion of Fly'), 0) === '');
+    const N = wear(D.items.find(x => x.kind === 'artifact' && x.gp == null && /^(weapons|armor)/.test(x.g)&& gearKind({ item: x.n, effects: '' }) !== 'pack')?.n || 'Axe of the Dwarvish Lords'); ok('an artifact takes none', !sigilSet(N) && !/data-sig=/.test(sigilMenu(N, 0)), [N, sigilMenu(N, 0)]); ok('a potion has no menu', sigilMenu(wear('Potion of Fly'), 0) === '');
     fresh(); wear('Cloak of Elvenkind', { market: 2500 }); ok('quick fill still adds the resistance cloak', missingBasics().some(x => /^Cloak of Resistance/.test(x.n)));
     fresh(); wear('Cloak of Elvenkind'); wear('Longsword'); hit('Longsword'); render(); return out;
   }));

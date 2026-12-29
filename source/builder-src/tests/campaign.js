@@ -27,6 +27,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
       const l = featSlots().filter(s => !s.fixed).map(s => s.bonus != null ? C.bonusFeats[s.bonus].n : C.feats[s.key]).filter(x => x && eitrSlotIssue(x)); if (l.length) out.push(b.name + ': ' + l); }); } return out; });
   ok('sample builds fitted', !waste.length, waste.join(' | '));
   await start('Brawler'); await page.click('#campaign [data-plain]'); ok('plain mode', await page.evaluate(() => plainMode() && !document.querySelector('#tplTable') && document.getElementById('view').firstElementChild.id === 'campaign')); await page.click('#campaign [data-plain]');
+  await page.click('#campaign [data-help="gambit"]'); ok('"?" opens the explanation', await page.isVisible('#help-gambit')); await page.evaluate(() => render()); ok('and it stays open through a redraw', await page.isVisible('#help-gambit'));
   await page.click('#campaign [data-tab="homebrew"]'); ok('homebrew link', await page.evaluate(() => tab === 'homebrew' && !document.getElementById('campaign')));
   await page.setViewportSize({ width: 390, height: 844 }); await start('Brawler'); await tick();
   ok('phone: no sideways scroll', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));

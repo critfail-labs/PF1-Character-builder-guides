@@ -33,7 +33,8 @@ function powForm() {
 
 /* ----- the card ----- */
 const powLine = p => { const how = [powerLimits(p, R.mod), powerBonusText(p)].filter(Boolean).join('; ');
-  return `<div class="hbrow"><b>${esc(p.n)}</b>${how ? ` <span class="small">(${esc(how)})</span>` : ''} <span class="nowrap"><button type="button" class="btn small" data-powa="edit" data-id="${esc(p.id)}">Change</button> <button type="button" class="btn small" data-powa="drop" data-id="${esc(p.id)}">Remove</button></span>${p.text ? `<div class="small powtext">${esc(p.text)}</div>` : ''}</div>`; };
+  const name = `<b>${esc(p.n)}</b>${how ? ` <span class="small mut">${esc(how)}</span>` : ''}`, key = 'power-' + p.id;
+  return `<div class="hbrow powrow">${p.text ? `<details data-fold="${esc(key)}" ${HELP_OPEN.has(key) ? 'open' : ''}><summary>${name}</summary><div class="small powtext">${esc(p.text)}</div></details>` : `<div>${name}</div>`}<span class="nowrap"><button type="button" class="btn small" data-powa="edit" data-id="${esc(p.id)}">Change</button> <button type="button" class="btn small" data-powa="drop" data-id="${esc(p.id)}">Remove</button></span></div>`; };
 function powersCard() {
   const list = powersHeld(), f = POWV.f;
   return `<div class="card powers"><h2>Extra powers <span class="small mut">from rituals, your GM or the story</span></h2>

@@ -16,9 +16,9 @@ function gearKind(g) {
 }
 /** The abilities a new attack row starts with: "auto", worked out from the weapon and the feats each time (autoAbils, 34-feat-rules.js). */
 const rowAbils = () => ({ abil: '', dmgAbil: '' });
-const wearing = item => C.gear.some(g => !g.off && !g.forComp && lc(g.item) === lc(item));
+const wearing = item => C.gear.some(g => !g.off && !g.forComp && (lc(g.item) === lc(item) || lc((namedOn(g.item) || {}).n) === lc(item)));
 const gearWorn = g => !g.off && gearKind(g) !== 'pack';
-const metalArmor = () => C.gear.filter(g => !g.off && !g.forComp && gearKind(g) === 'armor' && /\b(chain|scale|breastplate|plate|banded|splint|mail|chainmail|steel|mithral|adamantine)\b/i.test(g.item) && !/ironwood|darkwood|wooden|dragonhide|bone|wild\b/i.test(g.item)).map(g => g.item);
+const metalArmor = () => C.gear.filter(g => !g.off && !g.forComp && gearKind(g) === 'armor' && /\b(chain|scale|breastplate|plate|banded|splint|mail|chainmail|steel|mithral|adamantine)\b/i.test(bareArms(g.item)) && !/ironwood|darkwood|wooden|dragonhide|bone|wild\b/i.test(bareArms(g.item))).map(g => g.item);
 const NO_METAL = {
   Druid: 'A druid who does can\'t cast druid spells or use supernatural or spell-like class abilities, then and for 24 hours after.',
   Shifter: 'A shifter who does can\'t use the aspect, claws, wild shape or other supernatural or spell-like abilities, then and for 24 hours after.',
@@ -27,10 +27,18 @@ const NO_METAL = {
 const metalIssues = () => { const worn = metalArmor(); return worn.length ? Object.keys(NO_METAL).filter(c => levelsIn(c, C.level)).map(c => ({ id: 'metal', label: 'CHECK', bad: true, title: 'Metal armor or shield', body: `${esc(worn.join(', '))}: ${c.toLowerCase()}s may not wear metal armor or use metal shields. ${NO_METAL[c]} Hide, leather, wooden shields and dragonhide are fine.` })) : []; };
 /** Body armor or a shield the character isn't proficient with: its check penalty also applies to attack rolls and to every
     Strength and Dexterity skill. Without a check penalty nothing happens, so nothing is said. */
-function armorProfIssues(R) {
-  if (!R.acp) return [];
-  const can = armorHeld(), out = [], worn = armorWorn(true), held = C.gear.filter(g => !g.off && !g.forComp && /\bac shield \+/i.test(g.effects || '')).map(g => lc(g.item));
+function armorNotHeld() {
+  const can = armorHeld(), out = [], worn = armorWorn(true), held = C.gear.filter(g => !g.off && !g.forComp && /\bac shield \+/i.test(g.effects || '')).map(g => lc(bareArms(g.item)));
   if (worn && !can.has(worn + ' armor')) out.push(worn + ' armor');
   for (const n of held) { const kind = /tower/.test(n) ? 'tower shield' : /buckler/.test(n) ? 'buckler' : 'shield'; if (!can.has(kind)) out.push(kind + 's'); }
-  return out.length ? [{ id: 'armorprof', label: 'CHECK', bad: true, title: `Not proficient with ${out.join(' or ')}`, body: `Its armor check penalty (${R.acp}) also applies to attack rolls and to every Strength and Dexterity skill. Wear a kind your class can use, or take the proficiency feat.${worn && worn !== armorWorn() ? ' Mithral makes armor count as lighter, but not for proficiency.' : ''}` }] : [];
+  return [...new Set(out)];
+}
+/** What that costs on attack rolls (0 or less): the check penalties of the pieces worn without proficiency. shield: the shield's own part of R.acp. */
+function armorAttackPenalty(R, shield) {
+  if (!R.acp) return 0; const no = armorNotHeld(), held = Math.min(shield, -R.acp);
+  return -((no.some(n => /armor/.test(n)) ? -R.acp - held : 0) + (no.some(n => !/armor/.test(n)) ? held : 0)) || 0;
+}
+function armorProfIssues(R) {
+  const out = R.acp ? armorNotHeld() : [], worn = armorWorn(true);
+  return out.length ? [{ id: 'armorprof', label: 'CHECK', bad: true, title: `Not proficient with ${out.join(' or ')}`, body: `Its armor check penalty (${R.acpAttack}) also applies to attack rolls, which the builder counts, and to every Strength and Dexterity skill. Wear a kind your class can use, or take the proficiency feat.${worn && worn !== armorWorn() ? ' Mithral makes armor count as lighter, but not for proficiency.' : ''}` }] : [];
 }

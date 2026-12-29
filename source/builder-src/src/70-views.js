@@ -41,9 +41,9 @@ function paint() {
   document.getElementById('hsum').innerHTML = noting(() => atTable(R => `<span>${esc(C.name)}</span><span>${esc(classSummary())}</span><span>HP <b>${R.hp.main}</b></span><span>AC <b>${R.ac.total}</b></span><span>F/R/W <b>${sgn(R.save.fort.total)}/${sgn(R.save.ref.total)}/${sgn(R.save.will.total)}</b></span><span>Init <b>${sgn(R.init.total)}</b></span>` + (R.atTable ? `<span class="pill p-check" title="${esc(bfActive().map(e => e.n).join(', '))}">${bfActive().length} ON</span>` : ''))) + (C.gambit ? '<span class="pill p-house">GAMBIT</span>' : '') + (C.eitr ? '<span class="pill p-3p">EitR ON</span>' : '');
   const v = document.getElementById('view');
   const place = holdPlace(v); // 65-keep-place.js
-  const draw = () => PREFS.mode === 'play' ? VIEWS.play(R) : (tab === 'start' ? campaignCard() + planCard(profileOf()) : '') + stepCard(R, O, todos) + clearTabBar(tab) + (VIEWS[tab] || VIEWS.start)(R, O);
+  const draw = () => PREFS.mode === 'play' ? VIEWS.play(R) : (tab === 'start' ? campaignCard() + planCard(profileOf()) : '') + stepCard(R, O, todos) + (VIEWS[tab] || VIEWS.start)(R, O);
   v.innerHTML = tab === 'start' || PREFS.mode === 'play' ? noting(draw) : draw();
-  stackTables(v); place(); restorePickerFocus(); paintTokens(v); // token canvases (Story tab, 74-story.js)
+  foldHints(v); stackTables(v); place(); restorePickerFocus(); paintTokens(v); // token canvases (Story tab, 74-story.js)
   if (FB.refocus) { FB.refocus = false; const q = document.getElementById('fbq'); if (q) { q.focus({ preventScroll: true }); document.getElementById('featBrowser').scrollIntoView({ block: 'nearest' }); } }
   atTable(drawSheet); // the sheet shows the numbers at the table: buffs, conditions and options that are on (38-table-effects.js)
 }
@@ -140,20 +140,25 @@ function eitrCard() {
 /* Campaign settings: first on the Start tab, above the steps, because they decide what every later list shows. They
    belong to the table, not to one character: newCharacter() and both ways to load a preset keep them (keepHouseRules). */
 function campaignCard() {
-  const opt = (on, box, name, hint) => `<div class="campopt ${on ? 'on' : ''}"><label>${box} <b>${name}</b></label><div class="hint">${hint}</div></div>`;
-  const packs = HBP.packs.length;
-  return `<div class="card" id="campaign"><h2>Campaign settings <span class="small mut">Set these first. They stay on for new characters and preset builds.</span></h2>
-   <div class="campopts">
-   ${opt(C.gambit, inp('gambit', 'checkbox'), 'Gambit house rules <span class="pill p-house">HOUSE RULE</span>', `Background skills, extra spell known per level (spontaneous casters), any favored class bonus, hero points and <a href="#" data-tab="soulkind">SoulKinds</a> (a tab of their own). Open Gambit questions show on the Rulings tab. <a href="#" data-tab="homebrew">Homebrew tab</a>: ${packs} pack${packs === 1 ? '' : 's'} loaded.`)}
-   ${profileCard()}
-   ${opt(C.eitr, inp('eitr', 'checkbox'), 'The Elephant in the Room <span class="pill p-3p">THIRD-PARTY</span>', 'Fewer feat taxes. Off by default. Changes show in their own labelled notes, never in official rules text.')}
-   ${opt(C.thirdParty, inp('thirdParty', 'checkbox'), 'Third-party material <span class="pill p-3p">THIRD-PARTY</span>', thirdPartyHint())}
-   ${opt(C.hide35, inp('hide35', 'checkbox'), 'Hide 3.5e-era material', 'Leaves out what was never reprinted in MF1.')}
-   ${opt(plainMode(), `<input type="checkbox" data-plain ${plainMode() ? 'checked' : ''}>`, 'Plain mode: no guide suggestions', 'Hides star ratings, the guides\' build paths and pre-made builds, Quick build plans and the "How to decide" advice, for players who want to build on their own. Kept in this browser.')}
-   </div>
-   ${optionalRulesCard(opt)}
+  const packs = HBP.packs.length, tab = (id, t) => `<a href="#" data-tab="${id}">${t}</a>`;
+  const packsLink = tab('homebrew', `Homebrew tab (${packs} pack${packs === 1 ? '' : 's'})`);
+  return `<div class="card" id="campaign"><h2>Campaign settings <span class="small mut">Kept for new characters and preset builds</span></h2>
+   <div class="setcols"><div>
+   ${settingRow({ id: 'gambit', on: C.gambit, box: inp('gambit', 'checkbox', SW), name: 'Gambit house rules', pill: '<span class="pill p-house">HOUSE RULE</span>', short: 'The house rules of the Gambit table.',
+    help: `Background skills, an extra spell known per level (spontaneous casters), any favored class bonus, hero points and SoulKinds. Open Gambit questions show on the Rulings tab. House items and packs are on the ${packsLink}.`,
+    more: C.gambit ? `${profileCard()}<div class="setlinks">${tab('soulkind', 'SoulKind tab')}${packsLink}</div>` : '' })}
+   ${settingRow({ id: 'eitr', on: C.eitr, box: inp('eitr', 'checkbox', SW), name: 'The Elephant in the Room', pill: '<span class="pill p-3p">THIRD-PARTY</span>', short: 'Fewer feat taxes.',
+    help: 'Power Attack, Deadly Aim, Combat Expertise and Weapon Finesse come free, and some feats are merged or changed. It changes the feat list, prerequisites and slots, and the guide ratings that depend on it. Changes show in their own labelled notes, never in official rules text.' })}
+   ${settingRow({ id: 'thirdParty', on: C.thirdParty, box: inp('thirdParty', 'checkbox', SW), name: 'Third-party material', pill: '<span class="pill p-3p">THIRD-PARTY</span>', short: 'Classes and archetypes from other publishers. Ask your GM first.', help: thirdPartyHint() })}
+   ${optionalRulesCard()}
+   </div><div>
+   ${settingRow({ id: 'hide35', on: C.hide35, box: inp('hide35', 'checkbox', SW), name: 'Hide 3.5e-era material', short: 'Leaves out what was never reprinted in MF1.' })}
+   ${settingRow({ id: 'plain', on: plainMode(), box: `<input type="checkbox" ${SW} data-plain ${plainMode() ? 'checked' : ''}>`, name: 'Plain mode', short: 'No guide suggestions, for building on your own.',
+    help: 'Hides star ratings, the guides\' build paths and pre-made builds, Quick build plans and the "How to decide" advice. Kept in this browser.' })}
    ${techCard()}
-   <p class="small">Point buy, race points and wealth start at a common table standard: 25-point buy (8 to 18 before race), 25 RP for a custom race, the usual wealth for the level (largest item at most half of it). Change any of them to what your GM uses. Wealth for this character: ${inp('wealth', 'number', 'style="width:100px"')} gp (the usual wealth for your level until you type your own).</p>
+   ${settingRow({ id: 'wealth', name: 'Wealth', box: '', short: 'The usual amount for the level until you type your own.', end: `<label class="setnum">${inp('wealth', 'number', 'aria-label="Wealth in gp"')} gp</label>`,
+    help: `Largest item: at most half of it. Point buy (now ${esc(C.pbBudget)} points, scores ${esc(C.pbMin)} to ${esc(C.pbMax)} before race) is set on the ${tab('abil', 'Abilities tab')}, and the race point limit of a custom race on the ${tab('race', 'Race tab')}. They start at a common table standard; change them to what your GM uses.` })}
+   </div></div>
   </div>`;
 }
 VIEWS.start = (R) => {
@@ -163,8 +168,8 @@ VIEWS.start = (R) => {
   const plans = (G.feat_plans && G.feat_plans.plans) || {};
   return `<div class="cols"><div>
   <div class="card"><h2>Character</h2>
-   <div class="row clsbar">${CLASSES.filter(classOffered).map(c => `<button class="btn ${c === C.cls ? (plainMode() || styleClass() ? 'pri' : 'mine') : ''} ${techClassState(c) === 'out' ? 'techout' : ''}" ${techClassState(c) === 'out' ? `title="Not in this campaign (${esc(techWhy(TECH_CLASSES[c]))})"` : ''} data-act="cls" data-cls="${esc(c)}"${c === C.cls ? ` aria-pressed="${!!styleClass()}"` : ''}>${esc(c)}</button>`).join('')}</div>
    <div class="row"><label>Name ${inp('name', 'text', 'style="width:220px"')}</label><label>Level ${sel('level', Array.from({ length: 20 }, (_, i) => i + 1))}</label><label>Alignment ${inp('alignment', 'text', 'style="width:60px"')}</label><button class="btn" data-act="new">New blank ${esc(lc(C.cls))}</button></div>
+   <div class="row clsbar">${CLASSES.filter(classOffered).map(c => `<button class="btn ${c === C.cls ? (plainMode() || styleClass() ? 'pri' : 'mine') : ''} ${techClassState(c) === 'out' ? 'techout' : ''}" ${techClassState(c) === 'out' ? `title="Not in this campaign (${esc(techWhy(TECH_CLASSES[c]))})"` : ''} data-act="cls" data-cls="${esc(c)}"${c === C.cls ? ` aria-pressed="${!!styleClass()}"` : ''}>${esc(c)}</button>`).join('')}</div>
    <p class="hint">A class button changes class and keeps race, abilities, feats and gear (class-only picks are cleared; Undo in the header goes back). New blank starts over at the chosen level.${plainMode() ? '' : ' The picked class also filters the play styles below; click it again to see the styles of every class. That changes nothing on your character.'}</p>
    ${gestaltCard()}
    ${mythicSwitch()}
@@ -193,9 +198,9 @@ VIEWS.start = (R) => {
 document.addEventListener('change', e => { if (e.target.dataset && 'plain' in e.target.dataset) { PREFS.plain = e.target.checked; savePrefs(); document.body.classList.toggle('plain', PREFS.plain); render(); } });
 function gestaltCard() {
   const on = !!C.gestalt;
-  return `<div class="gestalt ${on ? 'on' : ''}"><label><input type="checkbox" data-p="gestalt" ${on ? 'checked' : ''}> <b>Gestalt</b> <span class="pill p-house">VARIANT RULE</span> two classes at every level</label>
-   ${on ? `<label class="small" style="margin-left:10px">Second class ${sel('cls2', [['', '— choose —'], ...CLASSES.filter(c => c !== C.cls && classOffered(c)).map(c => [c, c + techClassName(c)])])}</label>` : ''}
-   ${on ? `<p class="hint">Each level you gain both classes' features. BAB, each save and the Hit Die use the better of the two; skill points use the class with more; class skills and proficiencies combine; each class casts its own spells. Feats, traits and ability increases come at the normal levels. Change single levels of either side on the Class tab. ${C.cls2 ? '' : '<b class="warn">Choose the second class.</b>'}</p>` : ''}</div>`;
+  return settingRow({ id: 'gestalt', on, box: inp('gestalt', 'checkbox', SW), name: 'Gestalt', pill: '<span class="pill p-house">VARIANT RULE</span>', short: 'Two classes at every level.',
+   help: "Each level you gain both classes' features. BAB, each save and the Hit Die use the better of the two; skill points use the class with more; class skills and proficiencies combine; each class casts its own spells. Feats, traits and ability increases come at the normal levels. Change single levels of either side on the Class tab.",
+   more: on ? `<label class="small">Second class ${sel('cls2', [['', '— choose —'], ...CLASSES.filter(c => c !== C.cls && classOffered(c)).map(c => [c, c + techClassName(c)])])}</label>${C.cls2 ? '' : ' <b class="warn small">Choose the second class.</b>'}` : '' });
 }
 VIEWS.abil = (R) => {
   const costs = D.pb_costs; let spent = 0; const bad = [];
@@ -203,15 +208,15 @@ VIEWS.abil = (R) => {
   const rm = raceMods();
   let h = `<div class="card"><h2>Point buy <span class="${spent > C.pbBudget || bad.length ? 'bad' : spent === C.pbBudget ? 'ok' : 'warn'}">${spent} / ${C.pbBudget}</span> ${ruleLink('rule', 'Generating Ability Scores', 'rule')}</h2>
   <div class="row small"><label>Budget ${inp('pbBudget', 'number')}</label><label>Min ${inp('pbMin', 'number')}</label><label>Max ${inp('pbMax', 'number')}</label><span class="mut">Set what your GM uses: 15, 20 or 25 points are common. The rules allow 7 as the lowest score.</span></div>
-  <table><tr><th>Ability</th><th class="n">Bought</th><th class="n">Cost</th><th class="n">Race</th><th class="n">Level ups</th><th class="n" title="Manuals and tomes; the highest applies, up to +5">Inherent</th><th class="n">Gear / other</th><th class="n">Score</th><th class="n">Mod</th></tr>`;
+  <table class="mid"><tr><th>Ability</th><th class="n">Bought</th><th class="n">Cost</th><th class="n">Race</th><th class="n">Level ups</th><th class="n" title="Manuals and tomes; the highest applies, up to +5">Inherent</th><th class="n">Gear / other</th><th class="n">Score</th><th class="n">Mod</th></tr>`;
   for (const a of ABIL) {
     const s = R.abil[a]; const inc = Object.entries(C.increases).filter(([l, ab]) => +l <= C.level && l % 4 === 0 && ab === a).length + abilityBoost(a, C.level);
     const other = s.none ? 0 : s.total - (+C.pointBuy[a]) - rm[a] - inc - ageMod(a) - inherentBonus(a);
     h += `<tr><td><b>${a}</b></td><td class="n">${sel('pointBuy.' + a, Object.keys(costs).map(Number))}</td><td class="n ${bad.includes(a) ? 'bad' : ''}">${costs[+C.pointBuy[a]] ?? '?'}</td><td class="n">${sgn(rm[a])}</td><td class="n">${inc ? '+' + inc : ''}</td><td class="n">${inp('inherent.' + a, 'number', 'min="0" max="5" style="width:46px" placeholder="0"')}</td><td class="n"><a class="rl" data-bd="abil.${a}">${other ? sgn(other) : '—'}</a></td><td class="n"><b>${abilText(s)}</b></td><td class="n">${sgn(R.mod[a])}</td></tr>`;
   }
-  h += `</table>${R.abil.Con.none ? `<p class="hint">${esc(R.abil.Con.none)} races have no Constitution score: points bought there do nothing.${bodyAbility() === 'Con' ? '' : ' Charisma counts for hit points and Fortitude instead.'}</p>` : ''}</div><div class="card"><h2>Ability increases (every 4th level)</h2><div class="row">${[4, 8, 12, 16, 20].filter(l => l <= C.level).map(l => `<label>Level ${l} ${sel('increases.' + l, ABIL)}</label>`).join('') || '<span class="mut">None before 4th level.</span>'}</div>
+  h += `</table>${R.abil.Con.none ? `<p class="hint">${esc(R.abil.Con.none)} races have no Constitution score: points bought there do nothing.${bodyAbility() === 'Con' ? '' : ' Charisma counts for hit points and Fortitude instead.'}</p>` : ''}</div><div class="cols"><div><div class="card"><h2>Ability increases (every 4th level)</h2><div class="row">${[4, 8, 12, 16, 20].filter(l => l <= C.level).map(l => `<label>Level ${l} ${sel('increases.' + l, ABIL)}</label>`).join('') || '<span class="mut">None before 4th level.</span>'}</div>
   <p class="hint">Feat prerequisites use the permanent score at the level the feat is taken (point buy + race + increases), not gear or inherent bonuses, since the level they were gained isn't recorded.</p></div>`;
-  return h + abpCard() + lookCard(); // 38-optional-rules.js
+  return h + `</div><div>${lookCard()}</div></div>` + abpCard(); // 38-optional-rules.js
 };
 /* Archetypes, one collapsible section per class the character has (multiclass and gestalt), each with its own
    search box. Archetypes that fit none of the classes (class dropped later) are listed at the end to remove. */
@@ -272,14 +277,17 @@ function skillAbilCell(n, s) {
 VIEWS.skills = (R) => {
   const A = R.ranksAvail; const L = C.level;
   let h = `<div class="card"><h2>Skill ranks: <span class="${R.ranksUsed > A.total ? 'bad' : R.ranksUsed === A.total ? 'ok' : 'warn'}">${R.ranksUsed} / ${A.total}</span>${bgOn() ? ` · Background: <span class="${R.bgUsed === A.bg ? 'ok' : 'warn'}">${R.bgUsed} / ${A.bg}</span> ${C.gambit ? '<span class="pill p-house">HOUSE RULE</span>' : ''}<span class="pill p-ask">ASK YOUR GM</span>` : ''}</h2>
-  <p class="small">Class skill points + Int modifier per level (${esc(String(A.perLevel))}) × ${L}${A.fcb ? ` + ${A.fcb} favored class` : ''}${A.race ? ` + ${A.race} race` : ''}. Max ${L} ranks per skill. The Abil column picks the ability a skill uses (for Wisdom in the Flesh and the like). ${bgOn() ? `Skills marked ⓑ are background skills: their ranks come from your ${A.bg} background ranks (2 per level) first, and from the normal ones once those are gone.` : ''}</p>
-  <table><tr><th>Skill</th><th class="n">Ranks</th><th>Abil</th><th class="n">Total</th><th>Versatile performance</th><th>Guide</th></tr>`;
-  for (const n of allSkillNames()) {
+  <p class="hint">Class skill points + Int modifier per level (${esc(String(A.perLevel))}) × ${L}${A.fcb ? ` + ${A.fcb} favored class` : ''}${A.race ? ` + ${A.race} race` : ''}. Max ${L} ranks per skill. The Abil column picks the ability a skill uses (for Wisdom in the Flesh and the like). ${bgOn() ? `Skills marked ⓑ are background skills: their ranks come from your ${A.bg} background ranks (2 per level) first, and from the normal ones once those are gone.` : ''}</p>
+  <div class="skhalves">`;
+  const names = allSkillNames(), vp = names.some(n => R.vpSub[n]), rated = names.some(n => rating('perform', n)); // the last two columns stand there only for a class that fills them
+  const row = n => {
     const s = R.skill[n]; const over = ranksIn(n) > L; const vs = R.vpSub[n];
-    h += `<tr><td>${s.cs ? '<b>' + esc(n) + '</b>' : esc(n)} ${s.cs ? '<span class="small mut">class</span>' : ''}${bgOn() && isBgSkill(n) ? ' <span class="small" title="Background skill (Unchained)">ⓑ</span>' : ''}</td><td class="n">${inp('skills.' + n, 'number', `min="0" max="${L}" style="width:52px" class="${over ? 'bad' : ''}"`)}</td><td class="small">${skillAbilCell(n, s)}</td><td class="n"><a class="rl" data-bd="skill.${esc(n)}"><b>${sgn(s.total)}</b></a></td><td class="small">${vs ? `uses ${esc(vs.perf)}: <b>${sgn(vs.v)}</b>` : ''}</td><td>${sq(rating('perform', n))}</td></tr>`;
-  }
-  h += `</table>${datalist('skillKinds', 'v1', () => Object.values(SKILL_KINDS).flat().map(k => `<option value="${esc(k)}">`).join(''))}<div class="row" style="margin-top:8px"><input id="addSkill" list="skillKinds" placeholder="Add skill, e.g. Perform (sing), Craft (alchemy)" style="width:300px"><button class="btn" data-act="addSkill">Add</button></div>
-  ${R.acp ? `<p class="small warn">Armor check penalty ${R.acp} applies to Str and Dex skills.</p>` : ''}</div>`;
+    return `<tr><td>${s.cs ? '<b>' + esc(n) + '</b>' : esc(n)} ${s.cs ? '<span class="small mut">class</span>' : ''}${bgOn() && isBgSkill(n) ? ' <span class="small" title="Background skill (Unchained)">ⓑ</span>' : ''}</td><td class="n">${inp('skills.' + n, 'number', `min="0" max="${L}" style="width:52px" class="${over ? 'bad' : ''}"`)}</td><td class="small">${skillAbilCell(n, s)}</td><td class="n"><a class="rl" data-bd="skill.${esc(n)}"><b>${sgn(s.total)}</b></a></td>${vp ? `<td class="small">${vs ? `uses ${esc(vs.perf)}: <b>${sgn(vs.v)}</b>` : ''}</td>` : ''}${rated ? `<td>${sq(rating('perform', n))}</td>` : ''}</tr>`;
+  };
+  const half = Math.ceil(names.length / 2);
+  for (const list of [names.slice(0, half), names.slice(half)]) h += `<table class="mid"><tr><th>Skill</th><th class="n">Ranks</th><th>Abil</th><th class="n">Total</th>${vp ? '<th>Versatile performance</th>' : ''}${rated ? '<th>Guide</th>' : ''}</tr>${list.map(row).join('')}</table>`;
+  h += `</div>${datalist('skillKinds', 'v1', () => Object.values(SKILL_KINDS).flat().map(k => `<option value="${esc(k)}">`).join(''))}<div class="row" style="margin-top:8px"><input id="addSkill" list="skillKinds" placeholder="Add skill, e.g. Perform (sing), Craft (alchemy)" style="width:300px"><button class="btn" data-act="addSkill">Add</button></div>
+  ${R.acp ? `<p class="small warn">Armor check penalty ${R.acp} applies to Str and Dex skills${R.acpAttack ? `, and ${R.acpAttack} to attack rolls: you aren't proficient with ${esc(armorNotHeld().join(' or '))}` : ''}.</p>` : ''}</div>`;
   h += hookAll('skillsCard', (f, n) => f(R, n)).join('');
   h += miscBonusCard('skills');
   h += itemSkillCard(); // 36-gear-skills.js
@@ -316,7 +324,7 @@ function fbRows() {
     const r = x.r, held = have.get(baseName(f.n));
     const st = !ck ? '' : ck.bad.length ? `<span class="bad" title="${esc(ck.bad.join('; '))}">✗ ${esc(ck.bad[0])}${ck.bad.length > 1 ? ' …' : ''}</span>` : ck.check.length ? `<span class="warn" title="${esc(ck.check.join('; '))}">? check</span>` : '<span class="ok">✓ qualify</span>';
     const note = (r && r.note) || briefText(f.text, 110);
-    return `<tr class="${i === FB.hi ? 'hi' : ''}"><td style="white-space:nowrap">${r ? sq(r) : '<span class="mut small">unrated</span>'} ${fitTag('feat', f.n, x)}</td><td>${ruleLink('feat', f.n)} ${tagPills(f)}<div class="small mut">${esc((f.ft || []).join(', '))}${r && r.min_level ? ' · from level ' + r.min_level : ''}</div></td><td class="small">${esc(note || '')} ${r && r.page ? gLink(r.page, 'p.' + r.page, r.g) : ''}</td><td class="small">${st}</td><td>${done(f) ? '<span class="ok small">✓ taken</span>' : slot ? `<button class="btn use" data-act="putFeat" data-k="${esc(slot.key)}" data-n="${esc(f.n)}" data-fb="1">Take${held ? ' again' : ''}</button>` : ''}${held && !done(f) ? `<div class="ok small">✓ taken${held.times > 1 ? ` ${held.times} times` : ''}</div>` : ''}</td></tr>`;
+    return `<tr class="${i === FB.hi ? 'hi' : ''}"><td style="white-space:nowrap">${r ? sq(r) : '<span class="mut small">unrated</span>'} ${fitTag('feat', f.n, x)}</td><td>${ruleLink('feat', f.n)} ${tagPills(f)}<div class="small mut">${[esc((f.ft || []).join(', ')), r && r.min_level ? 'from level ' + r.min_level : ''].filter(Boolean).join(' · ')}</div></td><td class="small">${esc(note || '')} ${r && r.page ? gLink(r.page, 'p.' + r.page, r.g) : ''}</td><td class="small">${st}</td><td>${done(f) ? '<span class="ok small">✓ taken</span>' : slot ? `<button class="btn use" data-act="putFeat" data-k="${esc(slot.key)}" data-n="${esc(f.n)}" data-fb="1">Take${held ? ' again' : ''}</button>` : ''}${held && !done(f) ? `<div class="ok small">✓ taken${held.times > 1 ? ` ${held.times} times` : ''}</div>` : ''}</td></tr>`;
   }).join('');
   return (body || `<tr><td colspan="5" class="mut small">${FB.mode === 'build' && !focusInfo().fp ? 'No build focus: pick one on the Start tab, or quick start a build path.' : 'Nothing matches. Try another filter or fewer letters.'}</td></tr>`)
     + (more ? `<tr><td colspan="5"><button class="btn" data-act="fbMore">Show more</button></td></tr>` : '');
@@ -385,8 +393,8 @@ function spellLv(sp, sb = SB) {
 const listSpells = s => D.spells.filter(x => spellLv(x) === s && techFits(x) && !(C.hide35 && (x.tags || []).includes('3.5e')));
 function spellChip(n, s, i, path) {
   const { sp, base, tag } = spellParts(n); const rt = rating('spell', base); const lv = spellLv(sp);
-  const off = sp && lv != null && lv !== s && !tag;
-  return `<span class="chip">${sq(rt)}${sp ? ruleLink('spell', sp.n, base + tag) : esc(n) + ' <span class="warn small">not found</span>'}${tagPills(sp)}${spellBarred(sp, R.ci.cls) ? ` <span class="bad small" title="${esc(spellBarred(sp, R.ci.cls))}">${sinBarred(sp, R.ci.cls) ? 'prohibited school' : 'opposed alignment'}</span>` : ''}${off ? ` <span class="${lv > s ? 'bad' : 'mut'} small">${SB.list} ${lv}</span>` : ''}${spellDcMore(R, sp) ? ` <span class="small mut">DC ${R.dcBase + s + spellDcMore(R, sp)}</span>` : ''}${spellClMore(R, sp) ? ` <span class="small mut">CL ${R.cl + spellClMore(R, sp)}</span>` : ''}<button class="btn x" data-del="${path}" data-i="${i}">×</button></span>`;
+  const off = sp && lv != null && lv !== s && !tag, no = lv == null && offListWhy(sp, s, R, tag); // 69-spells-off-list.js
+  return `<span class="chip">${sq(rt)}${sp ? ruleLink('spell', sp.n, base + tag) : esc(n) + ' <span class="warn small">not found</span>'}${tagPills(sp)}${spellBarred(sp, R.ci.cls) ? ` <span class="bad small" title="${esc(spellBarred(sp, R.ci.cls))}">${sinBarred(sp, R.ci.cls) ? 'prohibited school' : 'opposed alignment'}</span>` : ''}${no ? ` <span class="bad small">${esc(no)}</span>` : ''}${off ? ` <span class="${lv > s ? 'bad' : 'mut'} small">${SB.list} ${lv}</span>` : ''}${spellDcMore(R, sp) ? ` <span class="small mut">DC ${R.dcBase + s + spellDcMore(R, sp)}</span>` : ''}${spellClMore(R, sp) ? ` <span class="small mut">CL ${R.cl + spellClMore(R, sp)}</span>` : ''}<button class="btn x" data-del="${path}" data-i="${i}">×</button></span>`;
 }
 // Guide spell ratings (both guides with gestalt), grouped by spell level on this caster's list, one collapsible
 // section per level, in list order: build-path spells first, then by stars.
@@ -422,7 +430,7 @@ function casterBlock(many) { // reads the global R, which withCaster() set to th
   const here = (f, n, c) => c === R.ci.cls ? f(R, n) : ''; // class notes for this caster's class only
   let h = `<div class="card" id="caster-${idx}"><h2>${many ? esc(R.ci.cls) + ': s' : 'S'}pells per day and DCs</h2><table class="slide"><tr><th>Spell level</th>${lvls.map(s => `<th class="n">${s}</th>`).join('')}</tr>
   <tr><td>Per day (class + ${CA} bonus${R.domainSlots ? ' + ' + (R.slotLabel || 'domain') : ''})</td>${lvls.map(s => typeof R.spd[s].total === 'string' ? '<td class="n">at will</td>' : `<td class="n"><b>${R.spd[s].total}</b> <span class="small mut">${R.spd[s].base}+${R.spd[s].bonus}${R.spd[s].dom ? `+${R.spd[s].dom}d` : ''}</span></td>`).join('')}</tr>
-  ${SB.spont ? `<tr><td>Known</td>${lvls.map(s => R.known[s] ? `<td class="n">${(book[s] || []).length} / ${R.known[s].base + R.known[s].extra}</td>` : '<td class="n mut">—</td>').join('')}</tr>` : `<tr><td>Prepared</td>${lvls.map(s => `<td class="n">${(book[s] || []).length} / ${R.spd[s].total - (R.slotLabel === 'school' ? 0 : (R.spd[s].dom || 0))}</td>`).join('')}</tr>`}
+  ${SB.spont ? `<tr><td>Known</td>${lvls.map(s => R.known[s] ? `<td class="n">${(book[s] || []).length} / ${R.known[s].base + R.known[s].extra}</td>` : '<td class="n mut">—</td>').join('')}</tr>` : `<tr><td title="A prepared list may repeat a spell">Prepared</td>${lvls.map(s => `<td class="n">${(book[s] || []).length} / ${R.spd[s].total - (R.slotLabel === 'school' ? 0 : (R.spd[s].dom || 0))}</td>`).join('')}</tr>`}
   <tr><td>Save DC</td>${lvls.map(s => `<td class="n">${R.dcBase + s}</td>`).join('')}</tr></table>
   <p class="small">Caster level ${R.cl}${R.clParts && R.clParts.length > 1 ? ' (' + R.clParts.map(p => esc(p.src) + ' ' + p.v).join(' + ') + ')' : ''} · Concentration <a class="rl" data-bd="conc${idx ? idx : ''}">${sgn(R.conc.total)}</a> · DC = 10 + spell level + ${CA} ${sgn(R.mod[CA])}${Object.entries(R.dcSchool).map(([k, v]) => ` · ${esc(k)} +${v}`).join('')}${spellClText(R)} ${ruleLink('rule', 'Bonus Spells from a High Ability Score', '(bonus spells FAQ)')}</p>
   ${lvls.some(s => !scoreAllows(R, s)) ? `<p class="small bad">✗ ${CA} ${castScore(R)} is too low for ${nth(lvls.find(s => !scoreAllows(R, s)))}-level spells${lvls.filter(s => !scoreAllows(R, s)).length > 1 ? ' and higher' : ''}: a spell takes ${CA} 10 + its level.</p>` : ''}
@@ -431,7 +439,7 @@ function casterBlock(many) { // reads the global R, which withCaster() set to th
   ${R.expanded && R.expanded.length ? `<p class="small">Expanded Arcana: one more spell known of the highest level you could cast when you took the feat, or two of lower levels. Add them; the limit there goes up by itself.${R.expanded.some(x => x.left) ? ' <span class="warn">Not all used yet.</span>' : ''}</p>` : ''}
   ${hookAll('spellsNote', here).join('')}${archSpellsNote(R.ci.cls)}
   ${C.gambit && !SB.spont ? '<p class="small"><span class="pill p-house">HOUSE RULE</span> Gambit R0005: a prepared caster may elect sorcerer spell progression instead. Not modelled here; record it under Rulings if you use it.</p>' : ''}</div>`;
-  const doms = slotSpells(R);
+  const doms = slotSpells(R); h += '<div class="splevels">';
   for (const s of lvls) {
     const path = bk + '.' + s; const list = book[s] || [];
     const max = SB.spont ? R.known[s] ? R.known[s].base + R.known[s].extra : 0 : (typeof R.spd[s].total === 'number' ? R.spd[s].total - (R.slotLabel === 'school' ? 0 : (R.spd[s].dom || 0)) : 0);
@@ -440,9 +448,9 @@ function casterBlock(many) { // reads the global R, which withCaster() set to th
       + (R.bonusKnown && R.bonusKnown[s] ? `<div class="small" style="margin-bottom:4px">${bonusSpellLabel(R.ci.cls)} spell (${SB.spont ? 'known, not counted' : 'added to your list and stored by your familiar'}): ${spellLink(R.bonusKnown[s])}</div>` : '')
       + (R.archKnown && R.archKnown[s] ? `<div class="small" style="margin-bottom:4px">From your class or archetype (${SB.spont ? 'known, not counted' : 'yours without learning it; prepare it as usual'}): ${R.archKnown[s].map(n => ruleLink('spell', n)).join(', ')}</div>` : '');
     h += `<div class="card"><h2>${many ? esc(R.ci.cls) + ' l' : 'L'}evel ${s} <span class="${list.length > max ? 'bad' : list.length === max ? 'ok' : 'warn'} small">${list.length} / ${max} ${SB.spont ? 'known' : 'prepared'}</span></h2>${dom}<div>${list.map((n, i) => spellChip(n, s, i, path)).join('')}</div>
-    ${picker('sp' + (idx ? idx + '_' : '') + s, PICK.spell(s, list, n => { const o = C[bk] = C[bk] || {}; (o[s] = o[s] || []).push(n); }))}${SB.spont ? '' : '<span class="hint">Prepared lists may repeat a spell.</span>'}</div></div>`;
+    ${picker('sp' + (idx ? idx + '_' : '') + s, PICK.spell(s, list, n => { const o = C[bk] = C[bk] || {}; (o[s] = o[s] || []).push(n); }))}</div>`;
   }
-  return h + spellRatingsCard(R);
+  return h + '</div>' + spellRatingsCard(R);
 }
 // Under an item: what it is (slot, caster level, first lines of its text; click for all of it), the reference price
 // if the market price differs, and what the builder applies.
@@ -480,7 +488,7 @@ VIEWS.gear = (R) => {
   ${makerCard()}${homebrewCard(R)}<div class="card"><h2>Attacks</h2><table><tr><th>Weapon</th><th>Attack</th><th>Damage</th><th>Hand / type</th><th class="n">Enh.</th><th>Attack bonus</th><th>Damage</th><th>Crit</th><th></th></tr>`;
   R.attacks.forEach((x, i) => { if (x.a.homebrew || x.a.cls) { h += `<tr><td>${esc(x.label)} ${x.a.cls ? `<span class="pill p-raw">${esc(x.a.cls)}</span>` : '<span class="pill p-house">HOMEBREW</span>'}<div class="small mut">${esc(x.a.note || '')}</div></td><td class="small">${esc(x.abil)}</td><td class="small">${esc(x.a.dmgAbil)}${x.a.mult ? ' ×' + x.a.mult : ''}</td><td class="small">${x.a.hand === 'nat1' ? 'natural, primary' : x.a.hand === 'nat2' ? 'natural, secondary' : x.a.single ? 'single attack' : ''}</td><td></td><td>${x.its[0] === 'auto' ? 'hits automatically' : `<a class="rl" data-bd="atk.${i}"><b>${x.its.map(sgn).join('/')}</b></a>`}</td><td>${esc(x.dmg)}${optionLines(x).map(t => `<div class="small mut">${esc(t)}</div>`).join('')}${R.sneak.total && !x.a.noSneak ? `<div class="small mut">+${R.sneak.total}d6 sneak</div>` : ''}</td><td>${esc(x.crit)}</td><td></td></tr>`; return; }
 h += `<tr><td><input list="itemList" data-p="attacks.${i}.weapon" value="${esc(x.a.weapon || x.a.name || '')}" style="width:170px">${x.prof === false ? ' <span class="bad small">not proficient (−4)</span>' : ''}${x.a.homebrew ? ' <span class="pill p-house">HOMEBREW</span>' : ''}</td><td>${sel(`attacks.${i}.abil`, [['', 'auto: ' + x.abil], 'Str', 'Dex'])}${x.a.row && !x.a.row.abil ? '' : x.abil !== (x.a.abil || 'Str') ? `<div class="small ok">${esc(x.abil)} used</div>` : ''}</td><td>${sel(`attacks.${i}.dmgAbil`, [['', 'auto: ' + x.dmgAbil], 'Str', 'Dex', 'none'])}</td>
-    <td>${sel(`attacks.${i}.hand`, [['one', 'one hand'], ['two', 'two hands (1.5× Str)'], ['main', 'main hand (TWF)'], ['off', 'off hand (TWF)'], ['nat1', 'natural, primary'], ['nat2', 'natural, secondary']].map(o => o), 'style="max-width:130px"')}</td><td class="n">${inp(`attacks.${i}.enh`, 'number', 'style="width:46px" placeholder="auto"')}</td>
+    <td>${sel(`attacks.${i}.hand`, [['one', 'one hand'], ['two', isRangedWeapon(x.w) ? 'two hands' : 'two hands (1.5× Str)'], ['main', 'main hand (TWF)'], ['off', 'off hand (TWF)'], ['nat1', 'natural, primary'], ['nat2', 'natural, secondary']].map(o => o), 'style="max-width:130px"')}</td><td class="n">${inp(`attacks.${i}.enh`, 'number', 'style="width:46px" placeholder="auto"')}</td>
     <td><a class="rl" data-bd="atk.${i}"><b>${x.its.map(sgn).join('/')}</b></a>${R.courage ? `<div class="small mut">inspire courage: ${x.its.map(v => sgn(v + R.courage)).join('/')}</div>` : ''}</td><td>${esc(x.dmg)}${optionLines(x).map(t => `<div class="small mut">${esc(t)}</div>`).join('')}${R.sneak.total && !x.a.noSneak ? `<div class="small mut">+${R.sneak.total}d6 sneak</div>` : ''}</td><td>${esc(x.crit)}</td><td><button class="btn x" data-del="attacks" data-i="${i}">×</button></td></tr>`; });
   h += `</table><p><button class="btn" data-act="addAttack">Add attack</button> <span class="hint">"auto" picks Strength or Dexterity from the weapon and your feats. Click an attack bonus for its breakdown. Weapon Focus, Weapon Specialization, Improved Critical and two-weapon penalties come from your feats; enhancement is read from a "+N" weapon name unless you type one.</span></p></div>
   ${miscBonusCard('gear')}`;
@@ -497,11 +505,11 @@ function statBox(k, label, v, guideKey, sub) {
 VIEWS.rulings = (R, O) => {
   let h = `<div class="card"><h2>Open items</h2><p class="hint">Things the builder won't decide for you. Record a ruling and it moves to the list below.</p>`;
   for (const o of O) {
-    h += `<div class="issue ${o.bad ? 'bad' : o.done ? 'ok' : ''}">${pill(o.label)}<b>${esc(o.title)}</b>${o.done ? ' <span class="ok small">✓ ruling recorded</span>' : ''}<div class="small">${o.body}</div>${o.done ? '' : `<div class="row small noprint" style="margin-top:4px"><select data-rl-label="${esc(o.id)}">${['RAW', 'FAQ', 'HOUSE RULE', 'GM RULING', 'ASK YOUR GM'].map(l => `<option>${l}</option>`).join('')}</select><input data-rl-text="${esc(o.id)}" placeholder="Your ruling" style="width:340px"><button class="btn" data-rl-save="${esc(o.id)}" data-title="${esc(o.title)}">Record</button></div>`}</div>`;
+    h += `<div class="issue ruling ${o.bad ? 'bad' : o.done ? 'ok' : ''}">${pill(o.label)}<b>${esc(o.title)}</b>${o.done ? ' <span class="ok small">✓ ruling recorded</span>' : ''}<div class="small">${o.body}</div>${o.done ? '' : `<div class="row small noprint rulefor"><select data-rl-label="${esc(o.id)}">${['RAW', 'FAQ', 'HOUSE RULE', 'GM RULING', 'ASK YOUR GM'].map(l => `<option>${l}</option>`).join('')}</select><input data-rl-text="${esc(o.id)}" placeholder="Your ruling"><button class="btn" data-rl-save="${esc(o.id)}" data-title="${esc(o.title)}">Record</button></div>`}</div>`;
   }
   h += `</div><div class="card"><h2>Rulings on this character</h2><table><tr><th>Label</th><th>Ruling</th><th>Date</th><th></th></tr>${C.rulings.map((r, i) => `<tr><td>${sel(`rulings.${i}.label`, ['RAW', 'FAQ', 'HOUSE RULE', 'GM RULING', 'ASK YOUR GM'])}</td><td><input data-p="rulings.${i}.text" value="${esc(r.text)}" style="width:100%"></td><td>${inp(`rulings.${i}.date`, 'text', 'style="width:100px"')}</td><td><button class="btn x" data-del="rulings" data-i="${i}">×</button></td></tr>`).join('')}</table><p><button class="btn" data-act="addRuling">Add ruling</button></p></div>`;
   const gr = (G.ask_your_gm || []).map(a => `<li><b>${esc(a.title)}</b>: ${esc(a.text)}</li>`).join('');
   h += `<div class="card"><h2>Ask-your-GM list from the guide</h2><ul class="small">${gr}</ul>${gLink((G.sections || {})['Ask Your GM'], 'Guide section')}</div>`;
-  if (C.gambit) h += `<div class="card"><h2>Gambit house rules used here <span class="pill p-house">HOUSE RULE</span></h2><ul class="small"><li>R0001: hero points, The Elephant in the Room, background skills; race points limited to 25.</li><li>R0002: third-party banned until asked; extra spell known per level; any favored class bonus "within reason".</li>${hasArch(SKIN_ARCH) ? '<li>Skinshaper: you improve your own body, no other race; ability bonuses are untyped; one ability at a time from each of the 8th, 12th and 16th-level lists.</li>' : ''}<li>R0006: 25-point buy. R0008: 2 traits, a third with a drawback.</li><li>Sigils (runes) replace enhancement bonuses and special abilities on weapons and armor and go on any masterwork one. The resistance cloak and the belts and headbands that raise ability scores are sigils too and lie on top of another item in their slot.</li><li>R0122 (UNRESOLVED): HP on level-up.</li></ul><p class="hint">From Gambit-Home-Rules.pdf. GM identity is still marked unconfirmed in that handbook.</p></div>`;
+  if (C.gambit) h += `<div class="card"><h2>Gambit house rules used here <span class="pill p-house">HOUSE RULE</span></h2><ul class="small"><li>R0001: hero points, The Elephant in the Room, background skills; race points limited to 25.</li><li>R0002: third-party banned until asked; extra spell known per level; any favored class bonus "within reason".</li>${hasArch(SKIN_ARCH) ? '<li>Skinshaper: you improve your own body, no other race; ability bonuses are untyped; one ability at a time from each of the 8th, 12th and 16th-level lists.</li>' : ''}<li>R0006: 25-point buy. R0008: 2 traits, a third with a drawback.</li><li>Sigils (runes) replace enhancement bonuses and special abilities on weapons and armor and go on any masterwork one. Magic weapons and armor with a name of their own (Celestial Armor, Flame Tongue) are sigils too: all they do goes along, as a change to the item they are put on. The resistance cloak and the belts and headbands that raise ability scores are sigils too and lie on top of another item in their slot.</li><li>R0122 (UNRESOLVED): HP on level-up.</li></ul><p class="hint">From Gambit-Home-Rules.pdf. GM identity is still marked unconfirmed in that handbook.</p></div>`;
   return h;
 };

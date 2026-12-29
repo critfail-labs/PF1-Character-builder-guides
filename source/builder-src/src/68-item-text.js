@@ -22,15 +22,15 @@ function armsBase(name) {
   }
   return null;
 }
-/** "+1 reliable pistol" -> { mode, e, enh, mw, mat, abil: [records], size, left: words not understood }, or null when it is no weapon or armor. */
+/** "+1 reliable pistol" -> { mode, e, enh, mw, mat, abil: [records], size, left: words not understood, named: the item whose sigil is on it }, or null when it is no weapon or armor. */
 function readArms(name) {
-  let s = lc(String(name || '')).replace(/’/g, "'").replace(/\s*×\s*\d+$/, '').trim(), size = '';
+  let s = lc(bareArms(name)).replace(/’/g, "'").replace(/\s*×\s*\d+$/, '').trim(), size = '';
   const sizeOf = /\((fine|diminutive|tiny|small|medium|large|huge|gargantuan|colossal)\)$/.exec(s); if (sizeOf) size = sizeOf[1];
   let enh = 0; s = s.replace(/^\+(\d+)(?:\/\+\d+)?\s+/, (x, n) => { enh = +n; return ''; });
   if (!enh) s = s.replace(/\s\+(\d)$/, (x, n) => { enh = +n; return ''; }); // "Longsword +1"
   const B = armsBase(s) || armsBase(s.replace(/(?:\s*\([^()]*\))+$/, '').replace(/,\s*(masterwork|mwk)$/, (x, w) => { s = w; return ''; }));
   if (!B) return null;
-  const out = { mode: B.mode, e: B.e, enh, mw: enh > 0 || s === 'masterwork' || s === 'mwk', mat: '', abil: [], size, left: '' };
+  const out = { mode: B.mode, e: B.e, enh, mw: enh > 0 || s === 'masterwork' || s === 'mwk', mat: '', abil: [], size, left: '', named: namedOn(name) };
   let rest = ` ${B.before} `;
   const take = (w, f) => { const at = rest.indexOf(` ${w} `); if (at < 0) return false; rest = rest.slice(0, at) + ' ' + rest.slice(at + w.length + 1); f(); return true; };
   for (const [w, it] of armsWords(B.mode)) take(w, () => { if (!out.abil.some(a => a.it === it)) out.abil.push({ it, at: s.indexOf(w) }); });
@@ -49,7 +49,7 @@ const isSpecialArms = A => !!A && !!(A.enh || A.mw || A.mat || A.abil.length);
 /** Its price by the magic item rules, or null when a part of the name wasn't understood. */
 function armsPrice(A) {
   if (A.left || A.size && !/^(small|medium)$/.test(A.size) || !mkGroupOk(A.mode, A.e.g)) return null;
-  const Q = armsQuote({ mode: A.mode, base: A.e.n, enh: A.enh, mw: A.mw, mat: A.mat, abil: A.abil.map(it => it.n) }); return Q.problems.length ? null : Q.total;
+  const Q = sigilQuote({ mode: A.mode, base: A.e.n, enh: A.enh, mw: A.mw, mat: A.mat, abil: A.abil.map(it => it.n), named: A.named && A.named.n }); return Q.problems.length ? null : Q.total;
 }
 
 /* ---- the description ---- */
@@ -65,7 +65,7 @@ function plusText(A) {
 }
 /** Its numbers as [label, value] rows, with the bonus and the material worked in. */
 function armsNumbers(A, name) {
-  const e = A.e, has = v => v != null && !/^[—-]?$/.test(String(v).trim()), rows = [], add = (l, v) => { if (has(v)) rows.push([l, v]); };
+  const e = changedWeapon(A.e, A.named), has = v => v != null && !/^[—-]?$/.test(String(v).trim()), rows = [], add = (l, v) => { if (has(v)) rows.push([l, v]); };
   if (A.mode === 'weapon') {
     const dbl = /\d\/\d*d?\d/.test(e.dmg || '') || /double/i.test(e.spec || ''), n = dbl ? 0 : A.enh;
     add('Attack bonus', A.enh ? `+${A.enh}` : A.mw ? '+1' : '');
@@ -75,10 +75,10 @@ function armsNumbers(A, name) {
     add('Kind', [e.prof, lc(e.cat || '')].filter(Boolean).join(', '));
     if (dbl && A.enh) add('Double weapon', 'each end is enchanted and paid for separately');
   } else {
-    const fx = armorEffect([A.enh ? '+' + A.enh : A.mw ? 'masterwork' : '', lc(A.mat), e.n].filter(Boolean).join(' ')), num = re => (re.exec(fx) || [])[1];
+    const fx = (A.named ? gearEffectGuess : armorEffect)([A.enh ? '+' + A.enh : A.mw ? 'masterwork' : '', lc(A.mat), e.n, A.named && `(${namedLabel(A.named)} sigil)`].filter(Boolean).join(' ')), num = re => (re.exec(fx) || [])[1];
     add(A.mode === 'shield' ? 'Shield bonus' : 'Armor bonus', num(/^AC \w+ (\+\d+)/)); const dex = num(/maxdex =(\d+)/); add('Maximum Dex bonus', dex && '+' + dex);
     add('Armor check penalty', num(/acp =(-\d+)/) || '0'); add('Arcane spell failure', (num(/asf =(\d+)/) || 0) + '%');
-    if (A.mode === 'armor') add('Kind', armorWeight(e) + ' armor');
+    if (A.mode === 'armor') add('Kind', ((A.named && armorTypeOf({ item: name })) || armorWeight(e)) + ' armor');
   }
   const wt = itemWeight(e, `${name} ${A.mat}`); add('Weight', wt ? lb(wt) : '');
   const cl = Math.max(A.enh * 3, ...A.abil.map(it => parseInt(it.cl) || 0)); if (cl) add('Caster level', cl);
@@ -97,6 +97,7 @@ function armsHtml(name, A) {
   const mat = A.mat && MATERIALS[A.mat], e = A.e, own = armsProse(e.text);
   return `<h3>${esc(cap(name))} ${tagPills(e)}</h3><table class="small itemnums">${armsNumbers(A, name).map(([l, v]) => `<tr><td class="mut">${esc(l)}</td><td>${esc(v)}</td></tr>`).join('')}</table>`
     + (A.size && !/^(small|medium)$/.test(A.size) ? `<p class="hint">Made for a ${esc(cap(A.size))} creature. The numbers above are those of the normal sizes.</p>` : '')
+    + (A.named ? part(`${A.named.n}, as a sigil`, 'its own text; the numbers above are worked in', namedLines(name).length ? `<pre>${esc(namedLines(name).map(s => s.slice(A.named.n.length + 2)).join('\n'))}</pre>` : '', null) + ruleHtml(A.named) : '')
     + (A.enh || A.mw && !A.mat ? part(A.enh ? `+${A.enh} enhancement bonus` : 'Masterwork', '', `<pre>${esc(plusText(A))}</pre>`) : '')
     + A.abil.map(it => { const under = abilityUnder(it, A.mode); return part(it.n, priceLabel(it), tagPills(it.base || it) + ruleText(armsProse(it.text)), it.base || it)
       + (under && !A.abil.includes(under) ? part(under.n, `what ${it.n} builds on`, ruleText(armsProse(under.text)), under) : ''); }).join('')
@@ -109,6 +110,7 @@ function namedPlus(name) { const m = /^\+(\d+)\s+(.+)$/.exec(String(name || '').
 /** The record of any item name for its text only: findItem, else without a remark at the end, "Belt of physical might +2 (Dex, Con)" or
     "(read)", and rods as guides write them, "lesser rod of extend metamagic". The numbers keep using findItem, which is stricter. */
 function itemRecord(name) {
+  const sigil = namedSigil(name); if (sigil) return sigil; // 56-sigils-named.js
   const rec = findItem(name); if (rec || !name) return rec;
   const bare = String(name).replace(/\s*×\s*\d+$/, '').replace(/(\s*\([^()]*\))+$/, ''), rod = /^(?:(lesser|greater) )?rod of (\w+) metamagic$/i.exec(bare);
   return rod ? findItem(`Rod of Metamagic, ${cap(lc(rod[2]))} (${lc(rod[1] || 'normal')})`) : bare !== name ? findItem(bare) : null;
@@ -125,7 +127,7 @@ function itemHtml(name, mode) {
   const row = C.gear.find(g => g.item === name && g.made), made = row && recipeArms(row.made); if (made) return armsHtml(name, made);
   const own = ITEM.get(lc(name)); if (own) return ruleHtml(findItem(name)); // an item with a name of its own
   const N = namedPlus(name); if (N) return ruleHtml(N.it) + `<p class="hint">Yours has a +${N.plus} enhancement bonus. The text above gives the usual one.</p>`;
-  const A = readArms(name), rec = itemRecord(name);
+  const A = readArms(name), rec = itemRecord(name); if (A && A.named) return armsHtml(name, A);
   if (isSpecialArms(A) && !(rec && ITEM.get(lc(rec.n)) === rec)) return armsHtml(name, A);
   const sp = !rec && !A && storedSpell(name); if (sp) return `<h3>${esc(cap(name))}</h3><p class="hint">Holds this spell:</p>` + ruleHtml(sp, 'spell');
   return ruleHtml(rec || (A && A.e));

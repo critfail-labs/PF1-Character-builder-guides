@@ -11,6 +11,7 @@ const path = require('path'), { chromium } = require(process.env.PW || '/opt/nod
   ok('has plans', plans.length > 0);
   for (const p of plans) {
     await ev(({ id, cls }) => { hideStartBar(); C = blankFor(cls); C.gambit = true; C.level = 7; ensureLevels(); profileChoose(id); tab = 'start'; render(); }, p);
+    await ev(() => { document.querySelector('[data-plans]').open = true; }); // shut while the open character is another one
     ok(p.name + ': one button a build', await page.locator(`[data-bguide^="${p.name}|"]`).count() === p.builds.length);
     if (shots) for (const width of [390, 1280]) { await page.setViewportSize({ width, height: 900 }); await ev(() => document.querySelector('[data-bguide*="|"][data-bguide^="Fallow"]').closest('table, .card').scrollIntoView()); await page.screenshot({ path: `${shots}-card-${width}.png` }); }
     for (const b of p.builds) {

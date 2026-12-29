@@ -236,6 +236,7 @@ const ARMOR_NAMES = (() => { const m = new Map(); for (const e of D.equipment) i
     but not for proficiency: asMade gives the weight it was made in, which is what the wearer has to be proficient with. */
 function armorTypeOf(g, asMade) {
   const own = armorOfItem(g.item); if (!own) return armorTypeNamed(g.item, g.effects, asMade);
+  if (asMade && own.made) return own.made; // a named item's sigil on it
   if (asMade && /mithral/i.test(own.b) && !/elven chain/i.test(g.item)) return armorTypeNamed(own.b, '', true); // elven chain is light armor in all ways
   return own.cat || armorTypeNamed(own.b, '');
 }
@@ -243,7 +244,7 @@ function armorTypeOf(g, asMade) {
     "Adamantine Breastplate" is an adamantine breastplate, so it would go round for ever. */
 function armorTypeNamed(item, effects, asMade) {
   const lighter = (w, txt) => !asMade && /mithral/i.test(txt) ? (w === 'heavy' ? 'medium' : 'light') : w;
-  const words = lc(item).replace(/\s*\(.*\)$/, '').replace(/ armor$/, '').replace(/^\+\d\s+/, '').replace(/^(mithral|darkwood|masterwork|adamantine) /, '').split(/\s+/);
+  const words = (/^(.* )?lamellar \(/i.test(item) ? lc(item) : lc(item).replace(/\s*\(.*\)$/, '')).replace(/ armor$/, '').replace(/^\+\d\s+/, '').replace(/^(mithral|darkwood|masterwork|adamantine) /, '').split(/\s+/);
   let w = ARMOR_NAMES.get(words.join(' ')); if (w) return lighter(w, item);
   if (!/\bac armor\b/i.test(effects || '')) return null; // no armor bonus: "boots of elven leather" isn't leather armor
   for (let i = 1; i < words.length; i++) { w = ARMOR_NAMES.get(words.slice(i).join(' ')); if (w) return lighter(w, item); }
@@ -311,16 +312,3 @@ function proficientWith(x, hasF) {
   return knows === false && levelsIn('Medium') ? null : knows; // a champion spirit knows every martial weapon
 }
 const classSummary = () => gestaltOn() ? [0, 1].map(s => sideClasses(s).map(([c, n]) => `${c} ${n}`).join(' / ')).join(' // ') : heldClasses().map(([c, n]) => `${c} ${n}`).join(' / ');
-// Prestige class requirements, checked at the character level before entering. Returns small HTML.
-function prestigeCheck(cls, before) {
-  const req = CLS(cls).reqs || {}; const out = [];
-  for (const [k, txt] of Object.entries(req)) {
-    let ok = null;
-    if (k === 'Skills') { const parts = [...String(txt).matchAll(/([A-Z][\w ()]+?) (\d+) ranks/g)]; if (parts.length) ok = parts.every(m => Math.min(before, ranksIn(m[1].trim())) >= +m[2]); }
-    else if (k === 'Alignment' && /nonlawful/i.test(txt)) ok = C.alignment ? !/^L/i.test(C.alignment) : null;
-    else if (k === 'Special' && /sneak attack \+(\d)d6/i.test(txt)) { const need = +/sneak attack \+(\d)d6/i.exec(txt)[1]; ok = sneakDice(before, collectEffects()).total >= need; }
-    else if (k === 'Spells' && /arcane spell of (\d)\w\w level/i.test(txt)) { const need = +/arcane spell of (\d)/i.exec(txt)[1]; const ci = casterInfo(before); const top = ci ? (ci.SB.spd[ci.lv] || []).reduce((m, x, i) => x != null ? i + ci.SB.spd_from : m, -1) : -1; ok = ci && ci.kind === 'arcane' && top >= need ? (/mage hand/i.test(txt) ? null : true) : false; }
-    out.push(`<div class="${ok === true ? 'ok' : ok === false ? 'bad' : 'warn'}">${ok === true ? '✓' : ok === false ? '✗' : '?'} ${esc(k)}: ${esc(txt)}</div>`);
-  }
-  return out.length ? `<details class="small"><summary>Requirements</summary>${out.join('')}</details>` : '';
-}

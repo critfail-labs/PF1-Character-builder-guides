@@ -20,7 +20,7 @@ const TAB_CLEAR = {
   story: { what: 'backstory, picture and token', keys: ['backstory', 'art', 'artW', 'artH', 'token'] },
 };
 const tabName = t => (TABS_NOW().find(x => x[0] === t) || [t, t])[1];
-const clearTabBar = t => TAB_CLEAR[t] ? `<div class="tabclear"><button class="btn" data-act="clearTab" data-t="${t}" title="Clears ${esc(TAB_CLEAR[t].what)}. "Undo replace" in the top bar brings it back.">Clear this tab</button></div>` : '';
+const clearTabBtn = t => TAB_CLEAR[t] ? `<button class="btn quiet" data-act="clearTab" data-t="${t}" title="Clears ${esc(TAB_CLEAR[t].what)}. "Undo replace" in the top bar brings it back.">Clear this tab</button>` : '';
 function clearTab(t) {
   const spec = TAB_CLEAR[t]; if (!spec) return false;
   confirmReplace(); const b = blankFor(C.cls);

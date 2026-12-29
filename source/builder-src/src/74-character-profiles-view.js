@@ -4,10 +4,14 @@ function profileCard() {
   const list = profileList(), held = C.profile && C.profile.id, p = profileOf(); if (!C.gambit || !(list.length || held)) return '';
   const items = p ? profileItems(p) : [], on = items.filter(x => x.has()), off = items.filter(x => !x.has()), named = !held && list.find(x => lc(x.name) === lc((C.name || '').trim()));
   const unknown = held && !p ? `<option value="${esc(held)}" selected>A character this builder doesn't have</option>` : '';
-  return `<div class="profile"><label><b>Your character at this table</b> <select id="profilePick"><option value="">Someone else</option>${unknown}${list.map(x => `<option value="${esc(x.id)}" ${x.id === held ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
-    ${named ? ` <button type="button" class="btn small pri" data-prof="take" data-id="${esc(named.id)}">Use ${esc(named.name)}'s profile</button>` : ''}
-    ${p ? `<div class="small">${items.length ? `<b>From ${esc(p.name)}'s profile:</b> ${on.map(x => esc(x.n)).join(', ') || 'nothing is on'}.` : `Nothing is in ${esc(p.name)}'s profile yet.`}${off.length ? ` <span class="mut">Taken off: ${off.map(x => esc(x.n)).join(', ')}.</span> <button type="button" class="btn small" data-prof="back">Put back</button>` : ''}</div>${companionGuidesHere('animal').some(g => g.profile) ? `<div class="small">Written for ${esc(p.name)}: ${companionGuidesHere('animal').filter(g => g.profile).map(g => `${esc(guideName(g))} <button type="button" class="btn small" data-bguide="${esc(g.key)}">Guide</button>`).join(', ')}</div>` : ''}` : ''}
-    <div class="hint">${unknown ? "What it already has stays. A newer builder has the rest." : 'Brings in the rituals, boons and other things only this character has. When a new version of the builder adds something, it goes on your saved character by itself when you open it.'}</div></div>`;
+  const guides = p ? companionGuidesHere('animal').filter(g => g.profile) : [];
+  return `<div class="profile"><div class="profpick"><label for="profilePick">Your character</label> <select id="profilePick"><option value="">Someone else</option>${unknown}${list.map(x => `<option value="${esc(x.id)}" ${x.id === held ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
+    ${named ? `<button type="button" class="btn small pri" data-prof="take" data-id="${esc(named.id)}">Use ${esc(named.name)}'s profile</button>` : ''}
+    ${guides.map(g => `<button type="button" class="btn small" data-bguide="${esc(g.key)}">${esc(guideName(g))} guide</button>`).join('')}${helpBtn('profile', 'the character menu')}</div>
+    ${helpText('profile', unknown ? 'What it already has stays. A newer builder has the rest.' : 'Brings in the rituals, boons and other things only this character has. When a new version of the builder adds something, it goes on your saved character by itself when you open it.')}
+    ${unknown ? '<div class="small mut">What it already has stays.</div>' : ''}
+    ${p ? (on.length ? `<details class="profhas" data-fold="profhas" ${HELP_OPEN.has('profhas') ? 'open' : ''}><summary>${on.length} from ${esc(p.name)}'s profile</summary>${on.map(x => esc(x.n)).join(', ')}</details>` : `<div class="small mut">${items.length ? 'Nothing is on.' : `Nothing is in ${esc(p.name)}'s profile yet.`}</div>`) : ''}
+    ${off.length ? `<div class="small"><span class="mut">Taken off: ${off.map(x => esc(x.n)).join(', ')}.</span> <button type="button" class="btn small" data-prof="back">Put back</button></div>` : ''}</div>`;
 }
 /** Says what profileSync() did, in the rules panel. After the current work, so that the message of a build just loaded isn't lost. */
 function profileTell(news) {

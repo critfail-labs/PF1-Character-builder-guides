@@ -14,7 +14,14 @@ const PREFS = (() => { try { return Object.assign({ howto: true }, JSON.parse(lo
 const savePrefs = () => { try { putLocal(PREFS_KEY, JSON.stringify(PREFS)); } catch (e) { } };
 
 const pbSpent = pb => ABIL.reduce((t, a) => t + (D.pb_costs[+pb[a]] ?? 0), 0);
+/** The point buy as it stands: { spent, over (points above the budget; below 0: still to spend), outside: abilities with a score no points can buy }. */
+function pointBuyNow() {
+  const spent = pbSpent(C.pointBuy), v = a => +C.pointBuy[a];
+  return { spent, over: spent - C.pbBudget, outside: ABIL.filter(a => D.pb_costs[v(a)] == null) };
+}
 const openFeatSlots = () => featSlots().filter(s => s.bonus == null && !s.fixed && !C.feats[s.key]);
+/** No attack at all: no weapon row, no fists or claws of its own, no blast. Who casts spells can do without. */
+const unarmed = R => !R.attacks.length && !(R.casterCalc || []).length;
 const nth = n => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
 // spell levels that still have open "known" (spontaneous) or "prepared" places: [{ s, have, of }]
 function openSpellLevels(R) {
@@ -42,7 +49,9 @@ const STEP_TODO = {
     const rp = rpTotal().tot, lim = +r.rpLimit || 25;
     return [{ t: 'Choose a standard race, or build a custom one', done: r.traits.length > 0 || rp > 0 }, ...skills, { t: `Stay within ${lim} RP (now ${rp})`, done: rp <= lim }];
   },
-  abil(R) { const sp = pbSpent(C.pointBuy); return [{ t: `Spend the point buy (${sp} of ${C.pbBudget})`, done: sp === C.pbBudget }]; },
+  abil() { const pb = pointBuyNow(); return [{ t: pb.over > 0 ? `Too many points spent: ${pb.over} over the budget (${pb.spent} of ${C.pbBudget})` : `Spend the point buy (${pb.spent} of ${C.pbBudget})`, done: !pb.over },
+    ...(pb.outside.length ? [{ t: `Not a score points can buy: ${pb.outside.join(', ')} (7 to 18 before race)`, done: false }] : [])]; },
+  class() { return prestigeEntries().filter(E => E.bad.length).map(E => ({ t: `${E.cls}: you don't qualify yet (${E.bad.length} requirement${E.bad.length > 1 ? 's' : ''} missing)`, done: false })); },
   skills(R) { const left = ranksLeftText(R); return [{ t: `Spend skill ranks (${left || '0 left'})`, done: !left }, languageTodo()]; },
   feats(R, O) {
     const open = openFeatSlots(); const bad = O.filter(o => o.bad && /^feat:/.test(o.id)).length;
@@ -59,10 +68,12 @@ const STEP_TODO = {
     return [{ t: S.over ? `${S.n - S.of} trait${S.n - S.of > 1 ? 's' : ''} too many (${S.of} allowed)` : `Pick ${S.of} traits (${S.n} chosen)`, done: S.n === S.of, focus: '#tbq' },
       { t: S.bad ? `${S.bad} trait problem${S.bad > 1 ? 's' : ''} (category, race or repeat)` : 'Trait rules met', done: !S.bad }];
   },
-  spells(R) { const open = openSpellLevels(R); return [{ t: open.length ? `Choose spells: ${open.map(o => `${o.cls}${nth(o.s)}-level ${o.have}/${o.of}`).join(', ')}` : 'Choose spells for each level', done: !open.length }]; },
+  spells(R) { const open = openSpellLevels(R); return [{ t: open.length ? `Choose spells: ${open.map(o => `${o.cls}${nth(o.s)}-level ${o.have}/${o.of}`).join(', ')}` : 'Choose spells for each level', done: !open.length },
+    ...(R.casterCalc || []).map(K => [K, offListSpells(K)]).filter(([, l]) => l.length).map(([K, l]) => ({ t: `${l.map(([n]) => n).join(', ')}: not a spell your ${lc(K.ci.cls)} can have there`, done: false }))]; },
   gear(R) {
     const w = R.wealth, left = w.left;
-    return [{ t: left < 0 ? `Over budget by ${gp(-left)}` : `Spend wealth (${gp(left)} left)`, done: left >= 0 && left <= Math.max(1000, w.budget * 0.05) }, ...itemSkillTodo()];
+    return [{ t: left < 0 ? `Over budget by ${gp(-left)}` : `Spend wealth (${gp(left)} left)`, done: left >= 0 && left <= Math.max(1000, w.budget * 0.05) },
+      ...(unarmed(R) ? [{ t: 'Choose a weapon: there is no attack on the sheet yet', done: false }] : []), ...itemSkillTodo()];
   },
   bond() { return []; },
   rulings(R, O) { const n = O.filter(o => !o.done).length; return [{ t: n ? `Record a decision for ${n} open item${n > 1 ? 's' : ''}` : 'Every open item has a decision', done: !n }]; },
@@ -94,7 +105,7 @@ function topRated(kinds, { n = 5, skip = () => false } = {}) {
   const sc = new Map(out.map(x => [x, rankInfo(x.kind, x.n).score]));
   return out.sort((a, b) => sc.get(a) - sc.get(b) || a.n.localeCompare(b.n)).slice(0, n);
 }
-const ratedList = (list, btn) => list.length ? `<ul class="small tight">${list.map(x => `<li>${sq(x.r)} ${abilityFold(x.n, x.r.note, ' ' + fitTag(x.kind, x.n))} ${btn ? btn(x) : ''}</li>`).join('')}</ul>` : '';
+const ratedList = (list, btn) => list.length ? `<ul class="small picksrow">${list.map(x => `<li>${sq(x.r)} ${abilityFold(x.n, x.r.note, ' ' + fitTag(x.kind, x.n))} ${btn ? btn(x) : ''}</li>`).join('')}</ul>` : '';
 const useBtn = (act, attrs) => `<button class="btn use" data-act="${act}" ${Object.entries(attrs).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ')}>Use</button>`;
 
 // best-rated feats the character qualifies for at a slot, not already taken
@@ -162,7 +173,7 @@ function stepCard(R, O, todos) {
   const items = todos[tab] || []; const left = items.filter(x => !x.done).length;
   const prev = T[i - 1], next = T[i + 1];
   let h = `<div class="card steps"><div class="row"><b>Step ${i + 1} of ${T.length}: ${esc(T[i][1])}</b> <span class="${left ? 'warn' : 'ok'}">${left ? left + ' to do' : '✓ done'}</span>
-    <span style="margin-left:auto"></span>${fillButton(tab, left)}${prev ? `<button class="btn" data-tab="${prev[0]}" title="Previous step ( [ )">← ${esc(prev[1])}</button>` : ''}${next ? `<button class="btn ${left ? '' : 'pri'}" data-tab="${next[0]}" title="Next step ( ] )">Next: ${esc(next[1])} →</button>` : ''}</div>`;
+    <span style="margin-left:auto"></span>${clearTabBtn(tab)}${fillButton(tab, left)}${prev ? `<button class="btn" data-tab="${prev[0]}" title="Previous step ( [ )">← ${esc(prev[1])}</button>` : ''}${next ? `<button class="btn ${left ? '' : 'pri'}" data-tab="${next[0]}" title="Next step ( ] )">Next: ${esc(next[1])} →</button>` : ''}</div>`;
   if (tab === 'start') h += overview(todos);
   else if (items.length) h += `<ul class="todo">${items.map(x => `<li class="${x.done ? 'done' : ''}">${x.done ? '✓' : '○'} ${x.focus && !x.done ? `<a href="#" data-focus="${esc(x.focus)}">${esc(x.t)}</a>` : esc(x.t)}</li>`).join('')}</ul>`;
   const adv = STEP_ADVICE[tab] && !plainMode() ? STEP_ADVICE[tab](R, items) : '';
@@ -172,6 +183,6 @@ function stepCard(R, O, todos) {
 // the Start tab lists every step with what is left
 function overview(todos) {
   const T = TABS_NOW().filter(t => t[0] !== 'start');
-  return `<ul class="todo cols">${T.map(([k, n]) => { const l = (todos[k] || []).filter(x => !x.done); return `<li class="${l.length ? '' : 'done'}">${l.length ? '○' : '✓'} <a href="#" data-tab="${k}">${esc(n)}</a>${l.length ? ': <span class="small">' + l.map(x => esc(x.t)).join('; ') + '</span>' : ''}</li>`; }).join('')}</ul>`;
+  return `<ul class="todo stepgrid">${T.map(([k, n]) => { const l = (todos[k] || []).filter(x => !x.done); return `<li class="${l.length ? '' : 'done'}"><a href="#" data-tab="${k}">${l.length ? '○' : '✓'} ${esc(n)}</a>${l.length ? `<span class="small">${l.map(x => esc(x.t)).join('; ')}</span>` : ''}</li>`; }).join('')}</ul>`;
 }
 const tabBadge = (k, todos) => { if (k === 'start' || k === 'rulings') return ''; const l = (todos[k] || []).filter(x => !x.done).length; return l ? `<span class="dot warn">${l}</span>` : (todos[k] || []).length ? '<span class="tick">✓</span>' : ''; };

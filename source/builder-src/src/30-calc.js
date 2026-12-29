@@ -199,7 +199,8 @@ function allSkillNames() {
 }
 /** Skill ranks from race, feats and the like by level L. ranks: per level; oneranks: once. */
 const extraRanks = (L, E = collectEffects()) => E.reduce((t, e) => t + (e.v == null ? 0 : e.t === 'ranks' ? e.v * L : e.t === 'oneranks' ? e.v : 0), raceFeatures().ranks * L);
-function ranksIn(n) { return (+C.skills[n] || 0) + (bgOn() ? (+C.bgRanks[n] || 0) : 0); }
+const wholeRanks = v => Math.max(0, Math.floor(+v || 0)); // ranks come one at a time
+function ranksIn(n) { return wholeRanks(C.skills[n]) + (bgOn() ? wholeRanks(C.bgRanks[n]) : 0); }
 /** Background ranks a character of level l has. */
 const bgPool = l => bgOn() ? 2 * l : 0;
 /** Which ranks pay for the skills: { bg, normal }. Background skills take background ranks while there are any (bg), and normal ones for the rest. */
@@ -329,7 +330,8 @@ function calcNow() {
   R.acp = -armorPlusShield('acp') || 0; R.asf = armorPlusShield('asf');
   R.armor = formMelds() || oozeBody() ? '' : armorWorn();
   hookAll('armorLimits', (h, n) => h(R, n)); borrowedArmorTraining(R); // fighter armor training changes max Dex and check penalty (39-borrowed-features.js: archetypes that gain it)
-  featArmorLimits(R, { acp: limitOf('acp', true), asf: limitOf('asf', true) });
+  const shieldLimits = { acp: limitOf('acp', true), asf: limitOf('asf', true) }; featArmorLimits(R, shieldLimits);
+  R.acpAttack = armorAttackPenalty(R, shieldLimits.acp); // 36-gear-kinds.js
   const forAC = dexInstead('ac', M); // an oracle's Charisma in place of Dexterity (66-option-effects.js)
   const noDex = tableFlag('noDex'), dexUp = R.maxdex == null ? M[forAC.a] : Math.min(M[forAC.a], R.maxdex), dexAC = noDex ? tableFlag('dex0') ? -5 : Math.min(0, dexUp) : dexUp; // helpless: Dexterity 0
   const size = SIZES[sizeNameNow()] || [0, 0];
@@ -360,7 +362,7 @@ function calcNow() {
   R.mythic = mythicCalc();
   E.push(...maneuverTraining(bs), ...featBonuses(R, L), ...featWorn(R)); // 34-feat-bonuses.js, 34-feat-rules.js
   const cmbA = maneuverAbil(R, size);
-  R.cmb = stat([{ src: 'BAB', v: R.bab }, { src: cmbA.src, v: M[cmbA.a] }, ...(size[1] ? [{ src: 'Size', v: size[1] }] : [])], t => t === 'cmb' || t === 'attack', E); // bonuses on attack rolls also apply to CMB
+  R.cmb = stat([{ src: 'BAB', v: R.bab }, { src: cmbA.src, v: M[cmbA.a] }, ...(size[1] ? [{ src: 'Size', v: size[1] }] : []), ...(R.acpAttack ? [{ src: ARMOR_UNTRAINED, v: R.acpAttack }] : [])], t => t === 'cmb' || t === 'attack', E); // bonuses on attack rolls also apply to CMB
   const cmdAC = fx.filter(raisesCmd);
   R.cmd = stat([{ src: '10', v: 10 }, { src: 'BAB', v: R.bab }, { src: 'Str', v: M.Str }, { src: forCmd.src, v: noDex ? dexAC : M[forCmd.a] }, ...(size[1] ? [{ src: 'Size', v: size[1] }] : []), ...cmdAC.map(p => ({ src: p.src + ' (' + p.type + ')', v: p.v }))], t => t === 'cmd', E);
   // speed
@@ -480,7 +482,7 @@ function casterCalc(ci, R, M, E, slotBy) {
 /* Attacks. Row fields: weapon, abil (Str/Dex), dmgAbil (Str/Dex/none), enh, hand (one/two/main/off),
    natural (''/primary/secondary), atk and dmgBonus (extra), dmg and crit (override). */
 function weaponOf(name) {
-  name = oneName(name);
+  name = oneName(name); if (SIGIL_TAIL.test(name)) { const x = weaponOf(bareArms(name)); return { ...x, w: changedWeapon(x.w, namedOn(name)) }; } // 56-sigils-named.js
   const m = /^\+(\d)\s+(.+)$/.exec(String(name || '').trim()); const full = (m ? m[2] : String(name || '')).replace(/\s*\((off hand|main hand|offhand)\)\s*$/i, '').trim();
   // "+2 holy cold iron greatsword": drop leading words (special abilities, materials, masterwork) until a weapon matches
   const words = full.split(/\s+/); let base = full.replace(/^(masterwork|mithral|cold iron|adamantine|silver(ed)?)\s+/i, ''), w = null;
@@ -512,6 +514,7 @@ function weaponDice(w) {
   if (k < SIZE_ORDER.indexOf('Small')) { d = (at('small') || DIE_DOWN[d] || d).trim(); for (let i = SIZE_ORDER.indexOf('Small'); i > k; i--) d = DIE_DOWN[d] || d; }
   return d;
 }
+const ARMOR_UNTRAINED = 'Not proficient with the armor or shield (check penalty)';
 function attackRows(R, M, E, size) {
   const atkFx = stat([], t => t === 'attack', E).total, dmgFx = stat([], t => t === 'damage', E).total;
   const twf = C.attacks.some(a => a.hand === 'off');
@@ -537,6 +540,7 @@ function attackRows(R, M, E, size) {
     if (+a.atk) parts.push({ src: 'Other', v: +a.atk });
     const prof = a.prof === true || nat ? true : w ? weaponProf(w, a.hand, held) : a.cls ? true : null;
     if (prof === false) parts.push({ src: 'Not proficient', v: -4 });
+    if (R.acpAttack) parts.push({ src: ARMOR_UNTRAINED, v: R.acpAttack });
     if (twf && (a.hand === 'main' || a.hand === 'off')) { const pen = a.hand === 'main' ? (hasTWF ? -2 : -4) - (offLight ? 0 : 2) : (hasTWF ? -2 : -8) - (offLight ? 0 : 2); parts.push({ src: 'Two-weapon fighting' + (offLight ? ' (light off-hand)' : ''), v: pen }); }
     if (w && w.n === 'Double hackbut') parts.push({ src: 'Not on its carriage', v: -4 }); // 38-table-effects.js has the switch
     if (nat === 'secondary') parts.push(hasFeat('Multiattack') ? { src: 'Secondary natural attack (Multiattack)', v: -2 } : { src: 'Secondary natural attack', v: -5 });
@@ -550,7 +554,7 @@ function attackRows(R, M, E, size) {
     const dexDmg = a.dmgAbil !== 'none' && (hookAll('dexDamage', (f, n) => f(base, n)).some(Boolean) ? 'finesse training' : !isRangedWeapon(w) && (dexDamageFeat(w, base, a) || agileFor(w, base, a)));
     const dexBy = M.Dex > M.Str ? dexDmg : '', dmA = dexBy ? 'Dex' : (a.dmgAbil || 'Str');
     const dm = dmA === 'Dex' ? M.Dex : dmA === 'none' ? 0 : a.dmgCap != null ? Math.min(M.Str, a.dmgCap) : M[dmA] ?? M.Str;
-    const mult = a.mult ? a.mult : dexBy === AGILE && a.hand === 'two' ? 1 : a.hand === 'off' && doubleSlice && dmA === 'Str' ? 1 : a.hand === 'off' || nat === 'secondary' ? 0.5 : a.hand === 'two' || (nat === 'primary' && a.only) ? 1.5 : 1;
+    const mult = a.mult ? a.mult : dexBy === AGILE && a.hand === 'two' ? 1 : a.hand === 'off' && doubleSlice && dmA === 'Str' ? 1 : a.hand === 'off' || nat === 'secondary' ? 0.5 : (a.hand === 'two' && !isRangedWeapon(w)) || (nat === 'primary' && a.only) ? 1.5 : 1;
     const dmgParts = [{ src: dmA + (dexBy ? ` (${dexBy})` : '') + (mult !== 1 ? ' ×' + mult : a.hand === 'off' && doubleSlice && !a.mult && dmA === 'Str' ? ' (Double Slice)' : ''), v: dm > 0 ? Math.floor(dm * mult) : dm }];
     if (enh) dmgParts.push({ src: 'Enhancement', v: enh });
     if (featParamFor('Weapon Specialization', base)) dmgParts.push({ src: 'Weapon Specialization', v: 2 });
@@ -620,6 +624,17 @@ function classReq(c, n, atLvl, qual = {}) {
   const known = k || as || qual.fighter;
   return [known ? have >= n : null, `${c} level ${n}` + (known ? ` (have ${have})` : '')];
 }
+/** What a character has at level atLvl towards the requirements of f, a feat or a prestige class (35-prestige-entry.js):
+    ability scores, base attack bonus, feats, casting and skill ranks. */
+function prereqCtx(f, name, atLvl, slot, qual = {}) {
+  const abil = a => prereqAbility(f, a, atLvl, slot);
+  const bases = baseAt(atLvl); const bab = Math.max(bases.bab, qual.bab || 0, prereqBab(f, atLvl)); const cis = casterInfos(atLvl); const cl = Math.max(0, ...cis.map(x => x.cl));
+  const clOf = kind => Math.max(-1, ...cis.filter(x => x.kind === kind).map(x => x.cl));
+  const prior = chosenFeats().filter(x => x.lvl <= atLvl && lc(x.n) !== lc(name)).map(x => lc(x.n));
+  const hasF = n => prior.includes(lc(n)) || prior.some(p => p.replace(/\s*\(.*\)$/, '') === lc(n)) || profFeatHeld(n) || featCounted(n, atLvl) || prereqFeatHeld(f, n, atLvl) || eitrHeldVia(n, hasF) || eitrGroupHeld(n, prior) || eitrGiven(n, atLvl) || (lc(n) === 'unarmed combatant' && eitrUnarmed(atLvl));
+  const ranksAt = s => { if (ANY_PERFORM.test(s)) return Math.min(atLvl, Math.max(0, ...allSkillNames().filter(n => n.startsWith('Perform')).map(ranksIn))); const opts = s.split(/ or /); let best = 0; for (const o of opts) { let n = o.trim(); const mm = /^(\w[\w ]*?) \(([^)]+)\)$/.exec(s); if (mm && mm[2].includes(' or ')) { for (const t of mm[2].split(/ or /)) best = Math.max(best, Math.min(atLvl, ranksIn(mm[1] + ' (' + t.trim() + ')'))); continue; } const exact = allSkillNames().find(x => lc(x) === lc(n)); best = Math.max(best, Math.min(atLvl, exact ? ranksIn(exact) : 0)); } return best; };
+  return { at: atLvl, bases, bab, abil, hasF, prior, casters: cis, cl, clOf, ranks: ranksAt };
+}
 // slot (optional): the feat slot, for class slots that waive prerequisites (ranger combat style) or
 // qualify with other numbers (warpriest bonus feats use warpriest level as BAB and fighter level).
 function checkFeat(name, atLvl, slot) {
@@ -635,13 +650,7 @@ function checkFeat(name, atLvl, slot) {
   if (slot && slot.fixed && lc(slot.fixed.replace(/\s*\(.*\)$/, '')) === lc(f.n)) { res.ok.push('Granted by ' + slot.why); return res; }
   const waived = prereqWaivedBy(f, atLvl); if (waived) { res.ok.push('Prerequisites met through ' + waived); return res; }
   const q = f.req || {}, qual = Object.assign({ standIn: c => prereqLevels(f, c, atLvl, featParam(name)) }, slot && slot.qual);
-  const abil = a => prereqAbility(f, a, atLvl, slot);
-  const bases = baseAt(atLvl); const bab = Math.max(bases.bab, qual.bab || 0, prereqBab(f, atLvl)); const cis = casterInfos(atLvl); const cl = Math.max(0, ...cis.map(x => x.cl));
-  const clOf = kind => Math.max(-1, ...cis.filter(x => x.kind === kind).map(x => x.cl));
-  const prior = chosenFeats().filter(x => x.lvl <= atLvl && lc(x.n) !== lc(name)).map(x => lc(x.n));
-  const hasF = n => prior.includes(lc(n)) || prior.some(p => p.replace(/\s*\(.*\)$/, '') === lc(n)) || profFeatHeld(n) || featCounted(n, atLvl) || prereqFeatHeld(f, n, atLvl) || eitrHeldVia(n, hasF) || eitrGroupHeld(n, prior) || eitrGiven(n, atLvl) || (lc(n) === 'unarmed combatant' && eitrUnarmed(atLvl));
-  const ranksAt = s => { if (ANY_PERFORM.test(s)) return Math.min(atLvl, Math.max(0, ...allSkillNames().filter(n => n.startsWith('Perform')).map(ranksIn))); const opts = s.split(/ or /); let best = 0; for (const o of opts) { let n = o.trim(); const mm = /^(\w[\w ]*?) \(([^)]+)\)$/.exec(s); if (mm && mm[2].includes(' or ')) { for (const t of mm[2].split(/ or /)) best = Math.max(best, Math.min(atLvl, ranksIn(mm[1] + ' (' + t.trim() + ')'))); continue; } const exact = allSkillNames().find(x => lc(x) === lc(n)); best = Math.max(best, Math.min(atLvl, exact ? ranksIn(exact) : 0)); } return best; };
-  const ctx = { at: atLvl, bab, hasF, casters: cis, ranks: ranksAt }; // for 35-prereq-checks.js
+  const ctx = prereqCtx(f, name, atLvl, slot, qual), { bases, bab, abil, hasF, prior, cl, clOf, ranks: ranksAt } = ctx; // ctx: for 35-prereq-checks.js too
   const one = (k, v) => {
     switch (k) {
       case 'abil': return Object.entries(v).map(([a, n]) => [abil(a) >= n, `${a} ${n} (have ${abil(a)})`]);

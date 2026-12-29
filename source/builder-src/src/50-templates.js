@@ -32,7 +32,7 @@ const GEAR_FX = [
     (36-gear-rows.js) and the abilities in an armor's name (36-armor-abilities.js). An item with a choice (36-gear-options.js)
     starts with the one that suits c, the character; c = null: without it. before43: as v0.42 filled it in, for older saves. */
 function gearEffectGuess(item, note, c = C, before43 = false) {
-  item = oneName(item);
+  item = oneName(item); if (namedOn(item)) return namedEffects(item); // 56-sigils-named.js
   for (const [re, f] of GEAR_FX) { const m = re.exec(item); if (m) return f(m); }
   const start = c && gearOptionStart(item, c); if (start) return start.fx;
   const rec = findItem(item) || {}, named = armorOfItem(item), row = before43 && SPECIAL_GEAR_ROWS[rec.n] ? '' : GEAR_ROWS[rec.n] ?? GEAR_ROWS[(rec.tierOf || rec).n] ?? '', suit = named ? namedArmorEffect(named) : /^armor-and/.test(rec.g || '') && !rec.arm ? '' : armorEffect(item);
@@ -49,6 +49,7 @@ function gearBefore42(item) {
 /* A magic armor with a name of its own: rec.arm = { b: "+3 chainmail", and the limits its text sets: maxdex, acp, asf, cat }.
    armorOfItem also knows "+2 elven chain": the named armor with a higher enhancement bonus. */
 function armorOfItem(item) {
+  if (SIGIL_TAIL.test(item)) return sigilArmor(item);
   const m = /^\+(\d)\s+(.+)$/.exec(String(item).trim()), own = ITEM.get(lc(item)) || findItem(item); if (own && own.arm) return own.arm;
   const base = m && ITEM.get(lc(m[2])); return base && base.arm ? Object.assign({}, base.arm, { b: `+${m[1]} ` + base.arm.b.replace(/^\+\d /, '') }) : null;
 }
@@ -69,12 +70,13 @@ const armorRec = n => ARMOR_RECS.get(lc(n));
 // "+2 leather armor", "Studded leather", "+1 heavy wooden shield": base numbers from the equipment table plus enhancement
 function armorEffect(item) {
   const m = /^(?:\+(\d)\s+)?(.+?)$/.exec(String(item).trim().replace(/\b(shadow|slick|energy resistance), (improved|greater)\b/gi, '$2 $1')); if (!m) return '';
-  const enh = +(m[1] || 0); const base = m[2].replace(/\s*\(.*\)$/, '').replace(/\b(Fine|Diminutive|Tiny|Small|Medium|Large|Huge)\s+/g, '');
+  const enh = +(m[1] || 0), all = /\(/.test(m[2]) ? m[2].split(/\s+/) : [], full = all.map((x, i) => armorRec(all.slice(i).join(' '))).find(Boolean); // "Lamellar (steel)": the bracket is part of its name
+  const base = m[2].replace(/\s*\(.*\)$/, '').replace(/\b(Fine|Diminutive|Tiny|Small|Medium|Large|Huge)\s+/g, '');
   // The name itself, or its first part ("Studded leather, masterwork"); then "+1 brawling mithral chain shirt" by dropping
   // leading words (special abilities, materials). Not when the whole name is another item ("Eel hide") or the armor word
   // comes after a comma ("Holy symbol, wooden").
   const main = base.split(', ')[0], words = main.split(/\s+/), own = EQUIP.get(lc(base));
-  let e = armorRec(base) || (own && !/^armor|^shield/.test(own.g || '') ? null : armorRec(main));
+  let e = full || armorRec(base) || (own && !/^armor|^shield/.test(own.g || '') ? null : armorRec(main));
   if (!own && !e) for (let i = 1; i < words.length && !e; i++) e = armorRec(words.slice(i).join(' '));
   if (!e) return '';
   const isShield = /shield/.test(e.g); const ac = +String(e.ac).replace('+', '') || 0;
@@ -273,6 +275,7 @@ function fromBuildPath(g, bp) {
   // scores: "Str 20 (18 + 2)" is bought 18. Otherwise the numbers are either bought or final; take the reading that fits the budget
   const st = part('^scores|^abilit'); const fin = {}, paren = {};
   for (const m of st.matchAll(/\b(Str|Dex|Con|Int|Wis|Cha) (\d+)(?: \((\d+) \+ \d+\))?/g)) { if (m[1] in fin) continue; fin[m[1]] = +m[2]; if (m[3]) paren[m[1]] = +m[3]; } // the first number: "Int 13 or more" may follow
+  const bought = /\((\d+(?:, \d+){5})(?: \+ \d+ \w+)*\)/.exec(st); if (bought) bought[1].split(', ').forEach((v, i) => { paren[ABIL[i]] = +v; }); // "Cha 17 (8, 16, 12, 12, 10, 17 + 2 Dex)": all six as bought, in order
   if (Object.keys(fin).length === 6) {
     const rm = withChar(c, raceMods); const cost = pb => ABIL.reduce((t, a) => t + (D.pb_costs[pb[a]] ?? 99), 0);
     const A = {}, Bv = {}; for (const a of ABIL) { A[a] = paren[a] || fin[a]; Bv[a] = paren[a] || fin[a] - rm[a]; }
@@ -302,7 +305,7 @@ function fromBuildPath(g, bp) {
   // feats by level (a level line can go on after the feat: "Fighter 6: Vital Strike (bonus). BAB +6"): class bonus slots that accept the feat first, then character slots, then the race slot
   const slots = withChar(Object.assign(c, { level: 20 }), featSlots); c.level = (C && C.level) || 12;
   const taken = new Map(); // feat -> the level line it stands on: one that can be taken again (Extra Hex) counts again on a later line
-  for (const lv of bp.levels || []) for (const frag of String(lv.text).split(/[;,]|\.\s+(?=[A-Z])/)) for (const name of pathFeats(frag)) {
+  for (const lv of bp.levels || []) for (const frag of String(lv.text).split(/[;,]|\.\s+(?=[A-Z0-9])/)) for (const name of pathFeats(frag)) {
     const f = findFeat(name); if (!f || taken.has(lc(name)) && (taken.get(lc(name)) === lv.lvl || !/^(Extra|Expanded|Evolved) /.test(f.n) || !featRepeats(f.n))) continue; taken.set(lc(name), lv.lvl);
     if (withChar(c, () => featGivenBy(f.n, lv.lvl))) continue; // the plan mentions a feat the class gives (skald Scribe Scroll)
     const fixed = slots.find(s => s.fixed && lc(s.fixed.replace(/\s*\(.*\)$/, '')) === lc(f.n) && !s.used); if (fixed) { fixed.used = true; continue; }

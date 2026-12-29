@@ -2,9 +2,14 @@
 // Usage: node run.js "<page.html>" [--quick] [--part=1/4]
 // --part=i/n runs every n-th case, so n copies side by side cover everything in a fraction of the time (add up their counts).
 // Prints: load time and errors; every class blank at levels 1, 4, 12, 20 with every tab rendered and the sheet open;
-// full sample builds vs the guide's numbers; build paths loaded by quick start with feats flagged.
+// full sample builds vs the guide's numbers; build paths loaded at 20, and the ones with a feat whose requirements aren't
+// met (class choices, that may give it, are still open there) once more through Quick build, where every feat has to stand.
+// Exit code 1 when anything is wrong that isn't in the list of reviewed exceptions below.
 const path = require('path');
 const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/playwright');
+/** Sample builds whose numbers differ from their guide, with exactly this difference. The builder is right in both: the guide's
+    block leaves out the +1 competence bonus of the pale green prism ioun stone on initiative and combat maneuvers. */
+const GUIDE_OFF = { 'Nix Vantal at 20th level': 'init +20 vs 19', 'Brannoc Ironvow at 20th level': 'init +8 vs 7, cmb +31 vs 30' };
 (async () => {
   const file = path.resolve(process.argv[2]); const quick = process.argv.includes('--quick');
   const [part, parts] = ((process.argv.find(a => a.startsWith('--part=')) || '--part=1/1').slice(7)).split('/').map(Number);
@@ -15,7 +20,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   console.log('load', ((Date.now() - t0) / 1000).toFixed(2), 's; errors', errors.length, errors.slice(0, 3));
   const res = await page.evaluate(async ({ quick, part, parts }) => {
     let cases = 0; const mine = () => cases++ % parts === part - 1;
-    const out = { tabFails: [], builds: [], paths: { total: 0, clean: 0 }, ms: 0 };
+    const out = { tabFails: [], builds: [], paths: { total: 0, clean: 0, still: [], err: [] }, ms: 0 };
     const t = performance.now();
     const levels = quick ? [1, 12] : [1, 4, 12, 20];
     setSheet(true); // the sheet is drawn on every render while open, so every case below also checks it
@@ -40,14 +45,18 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
         out.builds.push(`${b.name}: ${bad.length ? bad.join(', ') : 'match'}`); } catch (e) { out.builds.push(`${b.name}: ERROR ${e.message}`); } }); }
     // build paths
     for (const g0 of D.guide_list) { const g = fullGuide(g0); for (const bp of g.build_paths || []) { if (!mine()) continue; out.paths.total++;
-      try { C = fromBuildPath(g, bp); C.level = 20; ensureLevels(); tab = 'feats'; render(); const sh = document.querySelector('#sheet .pg'); if (!sh) throw new Error('sheet not drawn'); const O = openItems(R); if (!O.some(o => o.bad && /^feat:/.test(o.id))) out.paths.clean++; } catch (e) { (out.paths.err = out.paths.err || []).push(`${g.title} ${bp.name}: ${e.message}`); } } }
+      try { C = fromBuildPath(g, bp); C.level = 20; ensureLevels(); tab = 'feats'; render(); const sh = document.querySelector('#sheet .pg'); if (!sh) throw new Error('sheet not drawn'); const unmet = () => openItems(R).filter(o => o.bad && /^feat:/.test(o.id)).map(o => o.title.replace(/<[^>]*>/g, '')); if (!unmet().length) { out.paths.clean++; continue; }
+        const cls = pathClass(bp, (g.classes || [])[0] || 'Fighter'); C = blankFor(cls); C.level = 20; Object.assign(QB, { cls, race: '', level: 20, path: '', align: '', eitr: null, skills: true, picks: true, kit: false }); qbBuildFrom({ g, bp }, cls);
+        if (unmet().length) out.paths.still.push([bp.name, unmet().join('; '), g.title]); } catch (e) { out.paths.err.push(`${g.title} ${bp.name}: ${e.message}`); } } }
     out.ms = Math.round(performance.now() - t);
     return out;
   }, { quick, part, parts });
   console.log('tab render failures', res.tabFails.length, res.tabFails.slice(0, 10));
-  console.log('full builds', res.builds.length); for (const b of res.builds) if (!/: match$/.test(b)) console.log('  ', b);
-  console.log('build paths clean', res.paths.clean, 'of', res.paths.total, res.paths.err ? 'errors ' + res.paths.err.length + ' ' + res.paths.err.slice(0, 5).join(' | ') : '');
+  const off = res.builds.filter(b => !/: match$/.test(b)), known = b => { const k = Object.keys(GUIDE_OFF).find(k => b.startsWith(k)); return k && b.endsWith(': ' + GUIDE_OFF[k]); }, fixed = Object.keys(GUIDE_OFF).filter(k => res.builds.some(b => b.startsWith(k) && / match$/.test(b)));
+  console.log('full builds', res.builds.length, 'differing from their guide', off.length); for (const b of off) console.log(known(b) ? '   reviewed:' : '   FAIL', b); for (const k of fixed) console.log('   FAIL', k, 'matches now: take it out of GUIDE_OFF');
+  console.log('build paths', res.paths.total, 'clean as written', res.paths.clean, 'a feat not allowed after Quick build', res.paths.still.length, 'errors', res.paths.err.length); for (const x of res.paths.still) console.log('   FAIL', x.join(' | ')); for (const x of res.paths.err) console.log('   FAIL', x);
   console.log('page errors during run', errors.length, errors.slice(0, 5));
   console.log('run took', res.ms, 'ms');
   await browser.close();
-})();
+  const wrong = res.tabFails.length + off.filter(b => !known(b)).length + fixed.length + res.paths.still.length + res.paths.err.length + errors.length; console.log(wrong ? `FAIL: ${wrong} problems` : 'all good'); process.exit(wrong ? 1 : 0);
+})().catch(e => { console.log('FAIL', e.message); process.exit(1); });

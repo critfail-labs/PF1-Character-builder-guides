@@ -67,7 +67,7 @@ function playStyleCard() {
 }
 /** The first time, going through all the builds is the slowest part of opening the page: everything else is shown before that. */
 function countStyles() {
-  readAhead(['PLAY_STYLES', 'PLAY_STYLE_BUILDS', 'CLASS_BUILDS', 'LEGACY_CLASS_BUILDS', 'WORKSHOP', 'buildguides'], () => { PSTYLE.counted = true; for (const [id, make] of [['styleBody', styleBody], ['tplTable', tplTable]]) { const el = document.getElementById(id); if (el) { el.innerHTML = make(); stackTables(el.parentElement); } } });
+  readAhead(['PLAY_STYLES', 'PLAY_STYLE_BUILDS', 'CLASS_BUILDS', 'LEGACY_CLASS_BUILDS', 'WORKSHOP', 'buildguides'], () => { PSTYLE.counted = true; for (const [id, make] of [['styleBody', styleBody], ['tplTable', tplTable]]) { const el = document.getElementById(id); if (el) { el.innerHTML = make(); foldHints(document.getElementById('view')); stackTables(el.parentElement); } } });
   return '<p class="small mut" style="min-height:11em">Looking up the tested builds…</p>';
 }
 /** The part of the card under the search box. Styles without a build that fits are left out; a search that only finds legacy builds shows their styles. */
@@ -82,7 +82,7 @@ function styleBody() {
    <p class="hint">First the strong ones, best first: the top quarter of the builds tried for this style. Then about as many fun picks from the rest: unusual ideas that still work. The score is the share of that style's builds it did as well as or better than, over levels 5, 8, 12, 16 and 20 (100 = the best); the small graph button beside a name shows it level by level. Each build comes with a race made for it from 25 race points; a plan that needs its own race keeps it. "Build it" uses level ${C.level} from above and replaces the current character (Undo in the header).</p>` : ''}`;
 }
 /** Typing in the search box: only the part under it is written anew, so the box keeps its cursor. */
-function styleSearch(q) { PSTYLE.q = q; const body = document.getElementById('styleBody'); body.innerHTML = styleBody(); stackTables(body); }
+function styleSearch(q) { PSTYLE.q = q; const body = document.getElementById('styleBody'); body.innerHTML = styleBody(); foldHints(body.parentElement); stackTables(body); }
 /** Clicks on the card (90-events.js). styleAll: pick or unpick the class. */
 function playStyleAct(a, t) {
   if (a === 'styleAll') { setStyleClass(!styleClass()); render(); const b = document.querySelector(t.closest('#playStyles') ? '#playStyles [data-act="styleAll"]' : `[data-act="cls"][data-cls="${CSS.escape(C.cls)}"]`); if (b) b.focus({ preventScroll: true }); return; }

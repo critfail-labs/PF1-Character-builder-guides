@@ -26,7 +26,7 @@ function ritualCard() {
     <p class="hint">Click a square for the last ritual you finished; click it again to take it back. Every third ritual is a major one.${s.paths.every(p => p.kind) ? ' Both paths look at the same souls, and each soul can be spent only once.' : ''}</p>
     <h3>Soul jars</h3><div class="row"><span class="ritpips" role="group" aria-label="How many soul jars you have">${s.slots.map((_, j) => `<button type="button" class="ritsq${j < s.jars ? ' on' : ''}" data-rit="jars" data-n="${j + 1}" aria-pressed="${j < s.jars}" title="${j + 1} soul jar${j ? 's' : ''}">${j + 1}</button>`).join('')}</span> <span><b>${s.jars}</b> soul jar${s.jars > 1 ? 's' : ''}, <b>${soulsStored().length}</b> of ${s.jars * JAR_SLOTS} slots full</span></div>
     <div class="souljars">${s.slots.slice(0, s.jars).map(jar).join('')}</div>
-    <p class="hint">Click a slot, or Tab to it, and type the first letters of the soul.${aside ? ` ${souls(aside)} in jars you took away ${aside > 1 ? 'are' : 'is'} kept, and back when you add the jar again.` : ''}</p></div>`;
+    <p class="hint">Click a slot, or Tab to it, and type the first letters of the soul.</p>${aside ? `<p class="small mut">${souls(aside)} in jars you took away ${aside > 1 ? 'are' : 'is'} kept, and back when you add the jar again.</p>` : ''}</div>`;
 }
 /** On the sheet, once there is something to show. */
 function sheetRituals() {

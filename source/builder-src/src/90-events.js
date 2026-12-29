@@ -87,6 +87,7 @@ document.addEventListener('change', e => {
     if (p === 'level') { v = +v; if (wealthIsUsual(C.cls, C.level)) C.wealth = usualWealth(C.cls, v); } // a budget nobody changed follows the level
     if (p === 'opt.abp' && wealthIsUsual(C.cls, C.level)) { set(p, v); C.wealth = usualWealth(C.cls, C.level); } // the same with automatic bonus progression, which halves it
     if (/^pointBuy\./.test(p)) v = +v;
+    if (/^skills\./.test(p) && v !== '') v = wholeRanks(v);
     if (p === 'cls') { confirmReplace(); switchClass(v); render(); return; }
     if (p === 'guide') v = +v;
     if (p === 'cls2') { const old = C.cls2; C.classLevels2 = (C.classLevels2 || []).map(x => x === old || !x ? v : x); dropStaleArchetypes(); }

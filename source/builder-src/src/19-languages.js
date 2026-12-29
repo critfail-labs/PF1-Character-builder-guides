@@ -168,10 +168,10 @@ const languagesKnown = () => languagesNow().known;
 /** Every name to offer: the open list, and what this character's race and traits name. */
 const languageChoices = L => uniqueLangs([...LANGUAGES.keys(), ...L.slots.flatMap(s => s.from || [])]).filter(n => !hasLang(L.known, n) && (langKey(n) !== langKey(SECRET_LANGUAGE) || L.slots.some(s => s.secret)));
 const LANGUAGE_ORDER = ['Common', 'Draconic', 'Undercommon', 'Elven', 'Dwarven', 'Goblin', 'Giant', 'Infernal', 'Abyssal', 'Celestial', 'Sylvan', 'Aklo', 'Orc', 'Gnome', 'Halfling', 'Aquan', 'Auran', 'Terran', 'Ignan', 'Gnoll'];
-/** Fills the open places with the most widely spoken languages; returns those added. */
+/** Fills the open places, first with what a prestige class asks for, then with the most widely spoken languages; returns those added. */
 function fillLanguages() {
   const added = []; for (let i = 0; i < 60; i++) { const L = languagesNow(), s = L.slots.find(s => !s.opt && !s.n); if (!s) break;
-    const n = uniqueLangs([...LANGUAGE_ORDER, ...(s.from || []), ...LANGUAGES.keys()]).find(n => n !== SIGN_LANGUAGE && !hasLang(L.known, n) && langFits(s, n)); if (!n) break; // the rest is for the player: a regional language to type
+    const n = uniqueLangs([...entryLanguages(), ...LANGUAGE_ORDER, ...(s.from || []), ...LANGUAGES.keys()]).find(n => n !== SIGN_LANGUAGE && !hasLang(L.known, n) && langFits(s, n)); if (!n) break; // the rest is for the player: a regional language to type
     C.languages = [...languagePicks(), n]; added.push(n); }
   return added;
 }

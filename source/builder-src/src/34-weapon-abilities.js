@@ -33,8 +33,8 @@ const WEAPON_EXTRAS = {
   'Merciful': '+1d6 damage, all of it nonlethal', 'Vicious': '+2d6 damage, and 1d6 to you', 'Wounding': '1 bleed damage per hit, which adds up',
   'Speed': 'one more attack at the highest bonus in a full attack',
 };
-/** "Flaming: +1d6 fire damage" for each ability of the row's weapon that adds something at the table. */
-const weaponExtras = row => weaponAbilities(row.weapon || row.name).filter(n => WEAPON_EXTRAS[n] && !(n === 'Furious' && raging())).map(n => `${n}: ${WEAPON_EXTRAS[n]}`);
+/** "Flaming: +1d6 fire damage" for each ability of the row's weapon that adds something at the table, and what a named sigil on it does (56-sigils-named.js). */
+const weaponExtras = row => [...weaponAbilities(row.weapon || row.name).filter(n => WEAPON_EXTRAS[n] && !(n === 'Furious' && raging())).map(n => `${n}: ${WEAPON_EXTRAS[n]}`), ...namedLines(row.weapon || row.name)];
 /** What some abilities give the wielder. All of it depends on the moment, so it is listed under "Only sometimes" on the sheet. */
 const WIELDER_FX = {
   'Dueling': 'init enhancement +4 when the dueling weapon is in your hand; cmb +2 when using the dueling weapon to disarm; skill:Bluff +2 when feinting with the dueling weapon; cmd +2 vs being disarmed of the dueling weapon',

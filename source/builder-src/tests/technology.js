@@ -25,7 +25,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   ok('an older save opens without limits', await E(() => { const c = blankFor('Bard'); delete c.tech; const s = fromSaved(JSON.parse(JSON.stringify(c))); return JSON.stringify(s.tech) === '{}'; }));
 
   // the section, with real clicks
-  await E(() => { TECH_UI.open = false; make('Fighter', 5); });
+  await E(() => { HELP_OPEN.delete('tech'); make('Fighter', 5); });
   ok('closed at first, inside campaign settings', await E(() => !!document.querySelector('#campaign #tech') && !document.getElementById('tech').open));
   await page.click('#tech > summary'); await page.click('#tech [data-tech-preset="medieval"]');
   ok('preset sets every line and stays open', await E(() => document.getElementById('tech').open && techAt('guns') === 'none' && techAt('siege') === 'engines' && document.querySelector('.technow').textContent === 'Medieval'));
@@ -87,7 +87,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   await E(() => { for (const [id] of TECH_PRESETS) for (const cls of ['Gunslinger', 'Alchemist', 'Wizard']) { make(cls, 10); techUsePreset(id); for (const [t] of TABS_NOW()) { tab = t; render(); } } });
   const ms = await E(() => { make('Wizard', 12, Object.assign({}, TECH_PRESETS[4][2])); let worst = 0; for (const [t] of TABS_NOW()) { tab = t; render(); const a = performance.now(); render(); worst = Math.max(worst, performance.now() - a); } return Math.round(worst); }); ok('still quick', ms < 250, ms);
 
-  await page.setViewportSize({ width: 390, height: 844 }); await E(() => { TECH_UI.open = true; make('Brawler', 5, { guns: 'every', metal: 'bronze' }); });
+  await page.setViewportSize({ width: 390, height: 844 }); await E(() => { HELP_OPEN.add('tech'); make('Brawler', 5, { guns: 'every', metal: 'bronze' }); });
   ok('phone: no sideways scroll', await E(() => document.documentElement.scrollWidth <= innerWidth + 1)); if (shot) await page.locator('#tech').screenshot({ path: shot + '-phone.png' });
   ok('no page errors', !errors.length, errors);
   console.log(`technology level: ${n - bad} of ${n} checks pass (slowest redraw ${ms} ms)`); await browser.close(); process.exit(bad ? 1 : 0);

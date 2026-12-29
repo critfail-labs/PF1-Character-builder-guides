@@ -5,7 +5,7 @@ const path = require('path'), { chromium } = require(process.env.PW || '/opt/nod
   const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] }), page = await browser.newPage({ viewport: { width: 1400, height: 1000 } }), errors = [];
   page.on('pageerror', e => errors.push(String(e))); await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && !STARTING && document.querySelector('#tabs button'));
   const res = await page.evaluate(() => {
-    const out = [], ok = (name, good, got) => out.push([name, !!good, good ? '' : JSON.stringify(got)]), text = t => { tab = t; render(); return document.getElementById('view').textContent; };
+    const out = [], ok = (name, good, got) => out.push([name, !!good, good ? '' : JSON.stringify(got) || '']), text = t => { tab = t; render(); return document.getElementById('view').textContent; };
     const wiz = (school, lv = 5, arch = ['Hidden Sin Empire Specialist']) => { C = blankFor('Wizard'); C.level = lv; C.pointBuy.Int = 18; C.race = Object.assign(C.race, { mode: 'standard', std: 'Elf' }); C.archetypes = arch; C.school = school ? school + ' School' : ''; ensureLevels(); render(); return R.casterCalc[0]; }, open = id => openItems(R).some(o => o.id.startsWith(id));
     // the seven sins as the book prints them (Hidden Middle Sea Magic pg. 17, Rise of the Hidden Sin-Wizards pg. 417-418)
     const BOOK = { Abjuration: 'Evocation,Necromancy', Necromancy: 'Abjuration,Enchantment', Transmutation: 'Enchantment,Illusion', Enchantment: 'Necromancy,Transmutation', Illusion: 'Conjuration,Transmutation', Conjuration: 'Evocation,Illusion', Evocation: 'Abjuration,Conjuration' };

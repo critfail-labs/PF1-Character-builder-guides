@@ -1,4 +1,4 @@
-# MF1 Character Builder v0.56.1 (50 classes): source
+# MF1 Character Builder v0.57 (50 classes): source
 
 One offline HTML page that builds MathFinder 1st Edition characters, with ratings and build paths from the project's class, prestige and mythic guides. This folder makes that page. Three files go with this one:
 
@@ -42,7 +42,7 @@ Two ways to make a new page (from this folder; use `python3 -I`):
 1. **Full build** when the rules data, a guide or `build_data.py` changed:
 
        python3 -I build_data.py <builder-ref folder> data.json <class guide folder> <prestige guide folder>
-       python3 -I assemble.py "MathFinder 1e Character Builder v0.56.1 (50 classes).html"     # --plain: unpacked page for debugging
+       python3 -I assemble.py "MathFinder 1e Character Builder v0.57 (50 classes).html"     # --plain: unpacked page for debugging
 
    `build_data.py` takes, in each subfolder of each guide folder, the file with the highest ` vX.Y.json` version, so the guide folders must hold one subfolder per guide (rebuild symlinked folders if the guides sit flat, as in `Guide Data/`). Mini guides that aren't class guides (for example the Warpriest Racial Traits guide in `class-guides/output/`) must be left out of the folder you pass. The guide PDFs on the PC must be the same versions the data was built from, or the "guide p.N" links land on the wrong page.
 
@@ -55,6 +55,12 @@ Two ways to make a new page (from this folder; use `python3 -I`):
 **Two editions, one source.** `--light` with either script makes the edition for slow computers, " light" in its title: everything the same for the player, 18 MB instead of 8, and less than half the work and less memory for the computer. Make both for every version. `splice.py` takes a page of either edition as the old page. Code asks `LIGHT` (00-core.js) only to say which edition it is; nothing else may depend on it.
 
 Check after either build: splicing the source into its own page must give a byte-identical file, and the page should be about 8 MB. The version is `BUILDER_VERSION` in `src/00-core.js` plus the two strings in `template.html` (the `<title>` and the header `<h1>`); change all three together.
+
+### How the page stays calm
+
+- A setting is one line: `settingRow()` (switch, name, label, one short sentence); more settings under one line: `settingFold()`. Both in 65-ui-kit.js, look in template.html ("settings lines").
+- Explanations longer than a line stand behind "?". In a card with a heading just write `<p class="hint">`: `foldHints()` folds the long ones after each drawing. A message about this character (what is wrong, what is kept) is not a hint: give it another class, or it is hidden too.
+- Labels keep their words and are tinted on the builder's screens (`#view .pill`); notes (`.issue`) have a coloured edge, not a coloured box.
 
 ### How the page stays fast
 
@@ -143,6 +149,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 35-bloodlines.js | a sorcerer's bloodlines with crossblooded and archetypes (`bloodlines`, `bloodPowers`, `bloodSpells`) |
 | 35-class-bonus-feats.js | which feats a class's bonus feats may be |
 | 35-prereq-checks.js | prerequisites that are not numbers: race, deity, class features, spells, sentences |
+| 35-prestige-entry.js | what each prestige class asks for before its first level, as checks (`ENTRY_ROWS`, in the short wording explained at its top; `ENTRY_WORDS` reads it) and what the character is missing (`prestigeEntries`). It never stops anybody from taking the class: the Class tab, the steps and Rulings say what is missing |
 | 35-prestige-choices.js | prestige class picks that change the numbers (`PRESTIGE_CHOICES`): secrets, domains, terrain mastery, field training... |
 | 35-prestige-feats.js | bonus feats of prestige classes (`PRESTIGE_FEATS`) |
 | 35-prestige-picks.js | prestige class picks read from the class text (`TEXT_PICKS`) |
@@ -176,6 +183,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 52-play-styles.js, 52-play-style-data.js | the Start tab's Play style card; the data is written by the play style simulator |
 | 53-workshop.js, 53-workshop-data.js | plans that are in no guide (written short, tested like the others) and tuned copies of guide plans |
 | 56-homebrew-slots.js | caster tool slot and belt tool slot of the Gambit, belts with two slots |
+| 56-sigils-named.js | named magic armor, shields and weapons (Celestial Armor, Flame Tongue) as sigils on other items: what each is made on (`NAMED_BASE`), what it changes on armor (`armorChange()`, worked out) and on a weapon (`NAMED_WEAPON`, by hand: range, reach, damage type...) |
 | 56-sigils.js | sigils of the Gambit: resistance cloak, stat belts and headbands on top of other items; sigils on weapons, armor and shields that can be added, moved and taken off. Which items are sigils: `SIGIL_ITEMS` |
 | 56-homebrew-gear.js | homebrew things to buy (type `gear`): price, slot, what is put into them |
 | 55-homebrew.js | homebrew items |
@@ -220,6 +228,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 69-misc-bonuses.js | miscellaneous bonuses card and the effect each row adds (`bonusEffect`) |
 | 69-popups.js | pop-up windows (welcome, search, compare, one-page summary, build guides): `popupHtml` makes and opens one, `popupClose` closes it; a click beside it and Esc close it |
 | 69-spell-alignment.js | spells a divine caster can't cast because of its alignment or its deity's (`spellBarred`) |
+| 69-spells-off-list.js | spells typed on a list that the class can't have there (`offListSpells`), marked on the Spells tab, in the steps and in Rulings |
 | 70-gear-slots.js | the equipment slots beside "Worn and held": the figure (`WORN_SLOTS`, `slotPicture`), what is where (`slotFill`; `placesOf` reads the spellings of the rules files, `gearPlaces` a row), the box with taking off, putting on and adding, and the Gambit tool slots |
 | 70-gear-figure.js | the figure of the equipment slots, as SVG |
 | 70-gear-changes.js | "What your magic items change": the character without its magic items, worked out on a copy (`gearWhatIf`), all together and item by item |
@@ -232,7 +241,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 71-suggest.js | touch screens: the builder's own list of suggestions for every `<input list="...">` in place of the browser's (`SUG`), and where an open list stands: solid, between the box and the keyboard (`dropUnder`, `DROP`; the feat box uses it too) |
 | 71-feat-moves.js | drag a feat by its name or handle, Alt+↑/↓, clear a slot |
 | 71-feat-refit.js | fits a guide's feat plan to The Elephant in the Room (`eitrRefit`), used by Quick build, Quick start and the Feats tab |
-| 71-tab-clear.js | "Clear this tab" (`TAB_CLEAR`: which fields each tab owns) |
+| 71-tab-clear.js | "Clear this tab", a quiet button in the step card (`TAB_CLEAR`: which fields each tab owns) |
 | 72-race-view.js | Race tab |
 | 73-trait-options.js | traits with a choice of benefits (`C.traits[i].opt`) |
 | 73-traits.js | Traits tab: trait rules, chosen traits, trait browser, skill effects |
@@ -280,6 +289,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 84-feature-text.js | the rules text of a class-table feature, for exports (`featureText`) |
 | 86-safe-start.js | start-up: opens the kept character; one that can't be opened is set aside with a message, never lost |
 | 86-safe-steps.js | `render()`: when a rule fails on a change, the step is undone and the player told, and a frustration note keeps the error. `renderNow()` (70-views.js) is the same without this, for code that has to know |
+| 86-two-tabs.js | the builder open in two tabs: a tab doesn't write over what another one saved, it asks which character to go on with (`otherTabSaved`, asked by `save()`) |
 | 85-saves.js | saved characters: characters folder, Save, Open panel, opening bar, drag and drop |
 | 85-share.js | Share panel, the short code of a character for a chat message, the paste box on the Open panel |
 | 85-share-code.js | packs a character's text very small, and back (`packSmall`, `unpackSmall`). Frozen |
@@ -389,7 +399,11 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 
 | Suite | Checks |
 |---|---|
-| `run.js` (`--quick` for fewer levels; `--part=1/4` ... `--part=4/4` side by side to split it, then add up the counts) | load time and errors; every class blank at levels 1, 4, 12, 20, as gestalt and multiclass pairs, every tab with the sheet open; full sample builds vs the guides' numbers; every build path by quick start, with feats flagged |
+| `run.js` (`--quick` for fewer levels; `--part=1/4` ... `--part=4/4` side by side to split it) | load time and errors; every class blank at levels 1, 4, 12, 20, as gestalt and multiclass pairs, every tab with the sheet open; full sample builds vs the guides' numbers; every build path as written, and those with a feat that isn't allowed there once more through Quick build, where all have to be |
+| `guide-plans.js` (also `--part=`) | suggested plans by Quick build at levels 1 and 3: an attack on the sheet, gold enough; plans of prestige guides at 20: they qualify for their class |
+| `prestige-entry.js` | requirements of all prestige classes: taking one is always possible, what is missing is said in three places |
+| `rule-warnings.js` | armor and shields without proficiency on attacks, Strength on bows, point buy, spells of another class, whole skill ranks, a character without a weapon |
+| `two-tabs.js` | the builder in two tabs: nothing is written over, both characters can be had back |
 | `roll20.js` | both Roll20 files for 124 characters, against the importer and the official sheet's own formulas |
 | `foundry.js` | the Foundry actor file for 129 characters (gestalt, mythic, homebrew, favored class bonuses included) |
 | `homebrew.js`, `homebrew-packs.js`, `homebrew-maker.js` | homebrew items, packs and the homebrew folder, the pack maker |
@@ -403,6 +417,7 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `caster-tools.js` | Puppet hands and Rendering Diagnosis: powers by level, their numbers, where they show |
 | `homebrew-gear.js` | gear to buy from a pack: price, daily uses, what is put into it, exports |
 | `homebrew-groups.js` | groups of homebrew items: every built-in item has one, packs without groups, owned list, folds, search, old saves, phone width |
+| `named-sigils.js` | named magic items as sigils: every one off and on again with name, price and effects unchanged; armor weight, max Dex, reach, range and damage type on other items; the add list, attacks, exports |
 | `sigils.js` | sigils of the Gambit: two things in one slot, moving, swapping and taking off with the gold unchanged, attacks and AC, odd names, both ways of paying; nothing changes without the Gambit; phone width |
 | `story.js` | Story tab, art, token, sheet page 5 |
 | `gambit-races.js` | the greater shade and the Gambit racial traits: when offered, picks, prices, notes, exports |
@@ -430,6 +445,7 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `technology.js` | technology level: the section, presets, what every list leaves out, the five gun levels, gun prices, gun training in place of gunsmith, Rulings items, metals, kits and Quick build in every preset, phone width |
 | `proficiencies.js` | proficiencies on the sheet and the one-page summary: classes, archetypes, races, traits, feats, Gambit and technology level guns, agreement with the attack rows for every class, phone width |
 | `tactics.js` | automatic summary and tactics: every guide build path at three levels and every archetype without broken text, text follows choices, own text kept, older saves, Plain mode, exports |
+| `clean-look.js` | the calm look: every campaign setting on its card once, folds and "?", no long hint lost, five widths from 360 to 1920 px, the header clear of the Sheet button |
 | `campaign.js` | campaign settings: first on the Start tab, kept by every way to start a character or load a preset, sample builds fitted to the Elephant in the Room, phone width |
 | `favored-class.js` | the favored class follows the main class, one picked on purpose stays, older saves with a leftover Bard; racial bonuses: Use button, house rule list, single levels, totals, sheet, exports (`--show` prints the options that change a number) |
 | `build-ranks.js` | rank graphs: every listed build has one with its own numbers, mouse and keyboard, contrast in every theme, on a phone |
@@ -480,6 +496,6 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 
 The Roll20 Helper has its own tests next to it (project files `roll20-helper/<version>/tests/`, `send.js <helper folder> <page>` loads the extension in Chrome against a mock Roll20 game).
 
-**Numbers to compare between versions** (run.js): 0 page errors; every tab renders for every class; the full sample builds match their guides except Brannoc at 20th level (CMB 31 vs 30: the pale green ioun stone's competence bonus counts on CMB by RAW); clean build paths 522 of 656 in v0.19 (477 from v0.10 to v0.18; the v0.19 prerequisite fixes raised it). The flagged paths left are mostly the guides' own errors, listed in project files `character-builder/notes/prereq-misreads/v0.19/`. A change in any of these numbers is either a fix to note in CHANGELOG.md or a bug.
+**Numbers to compare between versions** (run.js): 0 page errors; every tab renders for every class; the full sample builds match their guides except Brannoc and Nix at 20th level (the pale green ioun stone's competence bonus, listed with the reason in `GUIDE_OFF`); build paths clean as written: 607 of 669 (the rest have feats that a class choice gives, or slips of the guide); after Quick build all are. Reviewed exceptions stand in lists at the top of `run.js` and `guide-plans.js` with their reason; `run.js` fails when one of its own changes. A change in any of these numbers is either a fix to note in CHANGELOG.md or a bug.
 
 The MathFinder (OGL) edition fails `race-feats.js` on one scrubbed trait id; that is a test-data name, not a builder fault.

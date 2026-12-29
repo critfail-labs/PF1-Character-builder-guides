@@ -99,7 +99,7 @@ function tierNow(g, rec, list) {
   const named = list.find(t => lc(t.n) === lc(rec.n)); if (named) return named;
   const same = list.filter(t => Math.abs(t.gp * gearQty(g) - +g.market) < 0.005); return same.length === 1 ? same[0] : null;
 }
-const rowTiers = g => { if (g.made) return null; const rec = itemRecord(g.item); return rec && !(rec.gp == null && (gearOptions(rec.n) || []).some(o => o.gp != null)) && tiersOf(rec); };
+const rowTiers = g => { if (g.made || namedSigil(g.item)) return null; const rec = itemRecord(g.item); return rec && !(rec.gp == null && (gearOptions(rec.n) || []).some(o => o.gp != null)) && tiersOf(rec); };
 /** The drop-down on a gear row, and what the chosen tier does. */
 function gearTierSelect(g, i) {
   const list = rowTiers(g); if (!list) return ''; const rec = itemRecord(g.item), now = tierNow(g, rec, list);

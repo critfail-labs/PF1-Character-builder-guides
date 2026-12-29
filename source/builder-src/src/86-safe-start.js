@@ -17,7 +17,7 @@ function openText(text) { const was = [C, R]; try { C = readSaved(text); if (!D.
 /** Start-up: opens the kept character and returns it, or opens the sample character and returns null. */
 function openKept() {
   if (EMBEDDED) { C = blankFor('Bard'); useClass(C.cls, C.guide); R = calc(); return null; } // over a Roll20 sheet nothing is kept here: lkBoot draws once it has read that sheet
-  const text = savedText(); let error = null; SAVING = false;
+  const text = savedText(); let error = null; SAVING = false; KEPT_TEXT = keptNow();
   if (text) try { openText(text); SAVING = true; save(); return C; } catch (e) { if (e.message === TOO_EARLY) throw e; console.error(e); error = e; }
   C = loadTemplate('Bard', 0, 0); renderNow();
   if (error) try { holdText(text, error); } catch (e) { showRule('<h3>Nothing is being saved</h3><p>Your last character could not be opened, and this browser has no room to keep it beside a new one. Until the page opens it again, nothing you do here is kept by the browser: use Save.</p>'); return null; }

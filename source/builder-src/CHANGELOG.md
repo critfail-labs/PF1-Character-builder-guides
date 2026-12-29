@@ -2,6 +2,36 @@
 
 Newest first. Developer notes written when each version was made: file names, data fields and save-format changes. For how to build, test and release the current version, see README.md and RELEASE.md.
 
+## v0.57 (a calmer look, named sigils, faults a review found)
+REV 58, no migration step, no new save field; same rules data as v0.56.1.
+
+### A calmer look
+- **Campaign settings** are two columns of switches with one short sentence each; the explanation is behind "?". Optional official rules and Technology level open in place. New `settingRow()`, `settingFold()`, `helpBtn()`, `helpText()` in 65-ui-kit.js; what is open is remembered while the page is (`HELP_OPEN`, instead of `TECH_UI`). Gestalt and Mythic use the same lines.
+- **Long hints fold** behind a "?" beside the card's heading (`foldHints()`), on every tab.
+- **The step card** is shorter: what the guide rates stands side by side, "Clear this tab" is a quiet button in it, the overview on the Start tab is a grid.
+- **Skills** in two columns on a wide screen, without the columns no class fills; **spell levels** side by side; a **ruling** has its boxes beside it; **extra powers** open on a click; "How traits work" is folded; the builds of a character profile are neutral boxes, shut while the open character isn't theirs.
+- **Header**: the theme menu and the frustration note are in "More", so nothing lies under the Sheet button any more.
+- Labels are tinted in the theme's colours, notes have a coloured edge instead of a coloured box. The paper sheet is as it was.
+- New test `clean-look.js`.
+
+### Named magic armor and weapons as sigils (Gambit)
+- **Celestial Armor, Flame Tongue and 600 others are sigils** (new 56-sigils-named.js) that go onto any masterwork armor, shield or weapon. All they do goes along as a change against the plain item they are made on: Celestial Armor turns full plate into medium armor with +6 max Dex, Spine Flail adds 5 ft. of reach to any weapon. The row is then called "+3 full plate (Celestial Armor sigil)", taken off "Celestial Armor sigil"; back on its own base it is "Celestial Armor" again. Everything is read from the name, so older characters are as they were.
+- Armor changes are worked out from the item's record. Weapon changes are a table by hand, `NAMED_WEAPON`; what the 400 or so items are made on that the rules data doesn't say is `NAMED_BASE`. New named items need a line there.
+- `weaponOf()` gives the changed weapon, so finesse, damage dice, range and the exports follow. Reach, range and what works only at times are lines beside the attack.
+- Only the plus and abilities of a named sigil can go up; more abilities can be added. Artifacts, ammunition and items without a price take or are none.
+- Fixed: shield sigils taken off were worth 0 gp; an item of cold iron, silver or darkwood lost its "masterwork" with its sigils and took none after that (`armsQuote()` leaves the word out only for materials that are always masterwork). Lamellar (steel) and other armor with brackets in its name now gives its AC.
+
+### Faults a review found
+- **Prestige classes** say what is missing: every requirement is a check with an answer (new 35-prestige-entry.js: base attack, feats, ranks, casting, languages, alignment...). The class stays selected; the Class tab lists what is missing under the level, the steps and Rulings name it. Quick build takes care of what the class of its plan asks for: patron, alignment, languages (with a rank in Linguistics where no other place is open), and a feat that stood before "5 ranks in ..." in a plan is no longer lost (`fromBuildPath`).
+- **Quick build** starts every plan with an attack: a gunslinger, and archetypes with Gunsmith, get their free battered gun with the kit (`startingGun()`, 67-kits.js); others a weapon they can pay for. The Gear step says when there is no attack on the sheet.
+- **Two tabs** of the builder no longer write over each other (new 86-two-tabs.js).
+- **Armor and shields without proficiency**: the check penalty is on attack rolls and combat maneuvers (`R.acpAttack`). Foundry takes it off by itself, so its file leaves it out (`fvUntrained()`); the file also knows armor proficiency from feats now.
+- **Ranged weapons** set to "two hands" add Strength once, not 1.5 times.
+- **Point buy** over the budget is a mistake in Rulings and in the Abilities step (`pointBuyNow()`). Six scores in brackets in a plan are read as the ones bought.
+- **Spells of another class**, or in a row too low for them, are marked (new 69-spells-off-list.js).
+- **Skill ranks** are whole numbers from 0 up, in old saves too (`wholeRanks()`).
+- **Tests**: `run.js`, `roll20.js`, `homebrew.js`, `homebrew-maker.js`, `feat-eitr.js`, `feat-extras.js`, `feat-moves.js` and `tab-clear.js` only printed what they found; now they check it and exit 1. New: `guide-plans.js`, `prestige-entry.js`, `rule-warnings.js`, `two-tabs.js`.
+
 ## v0.56.1 (sin magic, campaign traits, names as printed)
 REV 57, no migration step; same rules data as v0.55. Two versions were made from v0.55 under the number v0.56; this one joins them. The part below was made for a Rise of the Hidden Sin-Wizards campaign.
 

@@ -60,9 +60,9 @@ const traitProfSource = t => { const text = String((TRAIT.get(lc(t.n)) || {}).te
 /** Everything that makes the character proficient with something, one entry per class, racial trait, trait, feat and house
     rule: { src, simple, martial, firearms, monk, deity, unsure, names, asMartial, words, groups, fits, armor }. The
     favored weapon of a core deity is known (66-deities.js); that of another deity and a weapon the player picks aren't
-    (deity, unsure): "can't tell", not "not proficient". */
-function profSources() {
-  const out = [...heldClasses().map(([c]) => classProfSource(c)), ...raceProfSources(), ...(C.traits || []).filter(t => t.n).map(traitProfSource), ...chosenFeats().map(f => featProfSource(f.n)), ...choiceProfs(), ...optionProfs()];
+    (deity, unsure): "can't tell", not "not proficient". at: with the classes and feats of that character level. */
+function profSources(at) {
+  const out = [...heldClasses(at).map(([c]) => classProfSource(c)), ...raceProfSources(), ...(C.traits || []).filter(t => t.n).map(traitProfSource), ...chosenFeats(at).map(f => featProfSource(f.n)), ...choiceProfs(), ...optionProfs()];
   if (C.focusWeapon) out.push(profSource('Focus weapon', { names: [weaponKey(C.focusWeapon)] }));
   if (C.gambit) out.push(profSource('Gambit house rule R0002: firearms are simple weapons', { firearms: true, house: true }));
   return out.filter(s => s && Object.keys(EMPTY_PROF).some(k => Array.isArray(s[k]) ? s[k].length : s[k]));

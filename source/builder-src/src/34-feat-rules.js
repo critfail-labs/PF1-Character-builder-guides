@@ -209,7 +209,7 @@ const DEX_DAMAGE = {
 function finesseFits(w, base, row = {}) {
   if (row.natural || /^nat/.test(row.hand || '') || /unarmed|\b(claw|bite|slam|gore|talon|tail|hoof|wing)s?\b/i.test(base)) return true;
   if (!w || !isMelee(w, 'Light', 'One-Handed', 'Two-Handed')) return false;
-  return w.cat === 'Light' || /weapon finesse/i.test(w.text || '') || (hasFeat('Bladed Brush') && sameWeapon('glaive', base)) || (hasArch('Warrior Poet') && ['glaive', 'katana', 'naginata'].some(n => sameWeapon(n, base)))
+  return w.cat === 'Light' || w.finesse || /weapon finesse/i.test(w.text || '') || (hasFeat('Bladed Brush') && sameWeapon('glaive', base)) || (hasArch('Warrior Poet') && ['glaive', 'katana', 'naginata'].some(n => sameWeapon(n, base)))
     || (hasArch("Alternate feature: Samurai's Finesse") && (['longspear', 'naginata', 'spear'].some(n => sameWeapon(n, base)) || (w.cat === 'One-Handed' && /[SP]/.test(w.type || ''))));
 }
 /* Class features that give Weapon Finesse's benefit with some weapons only. fits(weapon, base). Slashing Grace's weapon counts as piercing here. */

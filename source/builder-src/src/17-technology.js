@@ -190,7 +190,6 @@ function techIssues() {
 }
 
 /* ---- the section on the Start tab ---- */
-const TECH_UI = { open: false };
 /** Sets one kind ('' = no limit) or a whole preset, and brings gun prices on the gear list along. */
 function techSet(id, level) { const t = Object.assign({}, C.tech); if (level) t[id] = level; else delete t[id]; C.tech = t; repriceGuns(); }
 function techUsePreset(id) { const p = TECH_PRESETS.find(x => x[0] === id); if (p) { C.tech = Object.assign({}, p[2]); repriceGuns(); } }
@@ -202,14 +201,13 @@ function techCard() {
     return `<div class="techrow ${v ? 'on' : ''}" role="radiogroup" aria-label="${esc(k.n)}"><div class="techname"><b>${esc(k.n)}</b><span class="hint">${esc(k.sub)}</span></div><div><div class="techopts">${opts.map(([id, n]) =>
       `<label><input type="radio" name="tech-${k.id}" data-tech="${k.id}" value="${id}" ${id === v ? 'checked' : ''}><span>${esc(n)}</span></label>`).join('')}</div><div class="hint">${esc(hint)}${gambit}</div></div></div>`;
   };
-  return `<details id="tech" class="campopt ${on ? 'on' : ''}" ${TECH_UI.open ? 'open' : ''}><summary>Technology level: <span class="technow">${esc(now)}</span>${!P ? ` <span class="small mut">${TECH_KINDS.filter(k => techAt(k.id)).map(k => `${esc(k.n)}: ${esc(techLevelName(k.id))}`).join(' · ')}</span>` : on ? '' : ' <span class="small mut">Open to choose which guns, clockwork, metals and other technology the world has.</span>'}</summary>
-   <div class="hint">Pick what the world has. Lists leave out the rest; anything already on the character stays and is marked on the Rulings tab.</div>
+  const mix = TECH_KINDS.filter(k => techAt(k.id)).map(k => `${esc(k.n)}: ${esc(techLevelName(k.id))}`).join(' · ');
+  return settingFold({ id: 'tech', on, name: 'Technology level', now: `<span class="technow">${esc(now)}</span>${P ? '' : ` · ${mix}`}`, body: `<div class="hint">Pick what the world has. Lists leave out the rest; anything already on the character stays and is marked on the Rulings tab.</div>
    <div class="row techpresets"><span class="small"><b>Whole campaign</b></span>${TECH_PRESETS.map(([id, n]) => `<button class="btn ${P && P[0] === id ? 'on' : ''}" data-tech-preset="${id}" aria-pressed="${!!P && P[0] === id}">${esc(n)}</button>`).join('')}</div>
    <div class="hint">Then change any single line.</div>
-   ${TECH_KINDS.map(row).join('')}</details>`;
+   ${TECH_KINDS.map(row).join('')}` });
 }
 /** Redraws after a change and puts the keyboard back where it was, so the arrow keys keep working. */
-function techRedraw(sel) { TECH_UI.open = true; render(); const el = document.querySelector(sel); if (el) el.focus({ preventScroll: true }); }
+function techRedraw(sel) { HELP_OPEN.add('tech'); render(); const el = document.querySelector(sel); if (el) el.focus({ preventScroll: true }); }
 document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.tech; if (k) { techSet(k, e.target.value); techRedraw(`#tech input[data-tech="${k}"]:checked`); } });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tech-preset]'); if (b) { techUsePreset(b.dataset.techPreset); techRedraw(`#tech [data-tech-preset="${b.dataset.techPreset}"]`); } });
-document.addEventListener('toggle', e => { if (e.target.id === 'tech') TECH_UI.open = e.target.open; }, true);

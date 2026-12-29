@@ -29,11 +29,11 @@ function foldBgRanks(c) {
   for (const [n, v] of Object.entries(c.bgRanks)) c.skills[n] = (+c.skills[n] || 0) + (+v || 0);
   c.bgRanks = {};
 }
-/** The folded part of the campaign settings card (70-views.js): open while one of them is on. */
-function optionalRulesCard(opt) {
+/** The folded part of the campaign settings card (70-views.js); its line names the rules that are on. */
+function optionalRulesCard() {
   const on = OPTIONAL_RULES.filter(([k]) => optOn(k));
-  return `<details ${on.length ? 'open' : ''}><summary><b>Optional official rules</b> <span class="pill p-ask">ASK YOUR GM</span> <span class="small mut">${on.length ? on.map(r => esc(r[1])).join(', ') : 'none on'}</span></summary>
-   <div class="campopts">${OPTIONAL_RULES.map(([k, name, src, hint]) => opt(optOn(k), inp('opt.' + k, 'checkbox'), esc(name), `${esc(hint)} <span class="mut">(${esc(src)})</span>`)).join('')}</div></details>`;
+  return settingFold({ id: 'optRules', on: on.length, name: 'Optional official rules', pill: '<span class="pill p-ask">ASK YOUR GM</span>', now: on.length ? on.map(r => esc(r[1])).join(', ') : 'None on',
+    body: OPTIONAL_RULES.map(([k, name, src, hint]) => settingRow({ id: 'opt-' + k, on: optOn(k), box: inp('opt.' + k, 'checkbox', SW), name: esc(name), short: `${esc(hint)} <span class="nowrap">(${esc(src)})</span>` })).join('') });
 }
 
 /* ---- fractional base bonuses ---- */

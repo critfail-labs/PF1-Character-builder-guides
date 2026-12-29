@@ -86,10 +86,11 @@ function qbBuildFrom(pick, cls) {
   quickScores();
   if (QB.align) C.alignment = QB.align;
   const feats = eitrRefit(); // after the race: a human's bonus feat is a slot too (71-feat-refit.js)
-  if (!plainMode() && !QB.align && (planParts()('^alignment') || heldClasses().some(([c]) => /^(Summoner|Cleric)/.test(c)))) quickAlignment(); // a deity, an eidolon's subtype are picked to fit it
+  if (!plainMode()) quickPatron();
+  if (!plainMode() && !QB.align && (C.deity || planParts()('^alignment') || heldClasses().some(([c]) => /^(Summoner|Cleric)/.test(c)))) quickAlignment(); // a deity, an eidolon's subtype are picked to fit it
   const picks = QB.picks && !plainMode() ? quickPicks() : []; // before the skills: a companion or a mount asks for ranks
   const fixed = pick ? planRepair() : null; // after the picks: a talent can give a feat the plan has in a slot
-  const chose = QB.align || plainMode() ? '' : quickAlignment(); if (C.alignment) alignChannel();
+  const chose = QB.align || plainMode() ? '' : quickAlignment(); if (!plainMode()) { quickPatron(true); if (!QB.align) followPatron(); } if (C.alignment) alignChannel();
   const spend = () => QB.skills ? qbSpendSkills(pick ? (pick.bp.build || []).map(x => x.text).join(' ') : '', true) : 0; let spent = spend(); // 92-quick-skills.js
   const kit = QB.kit && !plainMode() ? qbKit(pick && pick.bp) : null, ups = kit ? quickUpgrades() : []; if (kit) lighterSuit();
   // feats after the gear: Weapon Focus takes the weapon carried. Traits and spells last: they need the final scores (92-quick-fill.js)

@@ -149,3 +149,38 @@ function domMatch(a, b) {
   if (x.length !== y.length || x.some((n, i) => n.nodeName !== y[i].nodeName)) { a.innerHTML = b.innerHTML; return; }
   x.forEach((n, i) => { if (n.nodeType === 1) domMatch(n, y[i]); else if (n.data !== y[i].data) n.data = y[i].data; });
 }
+
+/* ---------- settings and help ----------
+   settingRow() is one line of a settings card: a switch, the name, one short sentence, and the whole explanation behind "?".
+   settingFold() is a line that opens to more settings, with what is chosen now in the place of the sentence.
+   helpBtn(id) and helpText(id, html) are the two halves of "?": use them anywhere an explanation is longer than a line.
+   What is open stays open while the page is (HELP_OPEN), also through a redraw. */
+const SW = 'class="switch" role="switch"'; // a check box that looks like a switch
+const HELP_OPEN = new Set();
+const helpBtn = (id, what = 'this') => `<button type="button" class="helpq" data-help="${esc(id)}" aria-expanded="${HELP_OPEN.has(id)}" aria-controls="help-${esc(id)}" aria-label="Explain ${esc(what)}" title="Explain">?</button>`;
+const helpText = (id, html) => `<div class="helptext" id="help-${esc(id)}" ${HELP_OPEN.has(id) ? '' : 'hidden'}>${html}</div>`;
+function settingRow({ id, on, box, name, pill = '', short, help = '', more = '', end = '' }) {
+  const tag = box ? 'label' : 'div';
+  return `<div class="setrow ${on ? 'on' : ''}"><${tag} class="setmain">${box}<span class="settext"><b>${name}</b>${pill}<span class="setsub">${short}</span></span></${tag}>${end}${help ? helpBtn(id, name) + helpText(id, help) : ''}${more ? `<div class="setmore">${more}</div>` : ''}</div>`;
+}
+const settingFold = ({ id, on, name, pill = '', now, body }) => `<details class="setrow setfold ${on ? 'on' : ''}" id="${esc(id)}" data-fold="${esc(id)}" ${HELP_OPEN.has(id) ? 'open' : ''}><summary class="setmain"><span class="settext"><b>${name}</b>${pill}<span class="setsub">${now}</span></span></summary><div class="setbody">${body}</div></details>`;
+/** Long explanations of a card go behind one "?" beside its heading, so views just write <p class="hint">. Short ones, warnings and
+    hints with a control in them stay where they are, and so do those inside a fold. Runs on what was just drawn, like stackTables(). */
+const HINT_LONG = 110;
+function foldHints(root) {
+  for (const card of root.querySelectorAll('.card')) {
+    const head = card.querySelector(':scope>h2'); if (!head) continue;
+    const long = [...card.querySelectorAll('.hint')].filter(p => p.closest('.card') === card && p.textContent.length > HINT_LONG && !p.closest('details,.helptext,.setrow,td') && !p.querySelector('input,select,button,.warn,.bad'));
+    if (!long.length) continue; let box = head.nextElementSibling;
+    if (!(box && box.classList.contains('cardhelp'))) {
+      const id = 'card-' + lc(head.childNodes[0].textContent).replace(/[^a-z]+/g, '-'); box = document.createElement('div'); box.className = 'cardhelp'; box.innerHTML = helpText(id, ''); head.insertAdjacentHTML('beforeend', helpBtn(id, head.childNodes[0].textContent.trim())); head.after(box);
+    }
+    for (const p of long) { const d = document.createElement('p'); d.append(...p.childNodes); p.remove(); box.firstChild.append(d); }
+  }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-help]'); if (!b) return; const id = b.dataset.help, open = !HELP_OPEN.has(id);
+  if (open) HELP_OPEN.add(id); else HELP_OPEN.delete(id);
+  b.setAttribute('aria-expanded', open); const t = document.getElementById('help-' + id); if (t) t.hidden = !open;
+});
+document.addEventListener('toggle', e => { const id = e.target.dataset && e.target.dataset.fold; if (id) { if (e.target.open) HELP_OPEN.add(id); else HELP_OPEN.delete(id); } }, true);

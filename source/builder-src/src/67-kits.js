@@ -79,6 +79,23 @@ const KIT_SIDE = { 4: 0, 8: 1, 12: 2 }; // the bonus of a weapon worn at the sid
 const LIGHT_ARMOR_ONLY = ['Blood Conduit'], lightOnly = () => LIGHT_ARMOR_ONLY.some(hasArch);
 /** A summoner or spiritualist whose archetype gives the eidolon or phantom up: the kit's belt for it goes to the character, the rest isn't bought. */
 const noCreature = cls => !!PETS[petLike(cls)] && !!petGone(cls);
+const STARTING_GUNS = ['Pistol', 'Musket', 'Blunderbuss', 'Dragon pistol'], GUN_UNTIL = 'Light crossbow';
+/** Archetypes that begin with a gunslinger's battered gun, beside the gunsmith feature itself. */
+const GUN_ARCHETYPES = ['Gun Chemist', 'Musketeer', 'Hidden Scarred Desert Drifter', 'Steel Hound', 'Holy Gun'];
+/** The gun the class gives at 1st level: the one chosen on the Class tab, else the one closest to the weapon wanted; '' without the feature. */
+function startingGun(cls, want) {
+  if (!(cls === 'Gunslinger' && levelsIn(cls) && !replacedBy('gunsmith')) && !GUN_ARCHETYPES.some(hasArch)) return '';
+  const w = weaponOf(want).w || {};
+  return pickedFor('Gunslinger', 'gun')[0] || STARTING_GUNS.find(n => n === w.n) || (/two-handed/i.test(w.cat || '') ? 'Musket' : 'Pistol');
+}
+/** The weapons of a kit with guns at 1st level: { names, free }. The class's own gun costs nothing; else the gun is bought when the
+    starting money covers it, and a crossbow takes its place until it does. A second gun waits as well. */
+function firstGun(cls, names) {
+  const main = names.find(n => isGun(weaponOf(n).w || {})), own = startingGun(cls, main), price = n => kitItem(n).gp, can = n => !isGun(weaponOf(n).w || {}) || price(n) <= kitBudget(cls, 1) / names.length;
+  if (own) return { names: [own, ...names.filter((n, i) => i && !isGun(weaponOf(n).w || {}))], free: true };
+  const now = names.filter(can); return { names: now.length ? now : [GUN_UNTIL], free: false };
+}
+const classGun = n => { const l = kitItem(n); return Object.assign(l, { gp: 0, arms: 'weapon', row: Object.assign(l.row, { market: 0, note: 'Battered: the gun your class starts with. It works for you alone and has no price.' }) }); };
 function classKitLines(cls, T, lv) {
   const i = KIT_TIERS.indexOf(lv), S = Object.assign({}, (KIT_STYLES[T.st] || {})[lv], (T.o || {})[lv]), L = [], first = lv === 1;
   const headTaken = l => l.some(n => (kitFind(n) || {}).slot === 'headband'), kept = lv === 12 && !(S.head && T.h) && !headTaken((T.x || {})[12] || []) && ((T.x || {})[8] || []).filter(n => /^Headband/.test(n));
@@ -87,8 +104,9 @@ function classKitLines(cls, T, lv) {
   if (kept) extra.push(...kept);
   const aid = kitSpellAid(cls); if (aid) extra.forEach((n, j) => { extra[j] = n.replace(/^(Boro Bead|Pearl of Power)(?= \()/, aid); });
   if (first) L.push(kitItem(CLASS_KIT_NAMES[cls] || `${cls.replace(/ \(Unchained\)$/, '')}'s kit`));
-  const [w, w2] = [].concat(T.w || []).map(n => kitBowName(first && T.w1 || n, T.qf === 'Adaptive' && S.w > 1)), hasGun = T.st === 'gun';
-  if (w && !(first && hasGun)) L.push(Object.assign(first ? kitArms('weapon', w) : kitRatedBow(kitArms('weapon', w, S.w, T.q, T.qf)), { weapon: 'main' })); // a gunslinger starts with a gun
+  const names = [].concat(T.w || []).map(n => kitBowName(first && T.w1 || n, T.qf === 'Adaptive' && S.w > 1)), gun0 = first && names.some(n => isGun(weaponOf(n).w || {})) ? firstGun(cls, names) : null;
+  const [w, w2] = gun0 ? gun0.names : names, hasGun = isGun(weaponOf(w || '').w || {});
+  if (w) L.push(Object.assign(gun0 && gun0.free ? classGun(w) : first ? kitArms('weapon', w) : kitRatedBow(kitArms('weapon', w, S.w, T.q, T.qf)), { weapon: 'main' }));
   if (w2) L.push(Object.assign(kitArms('weapon', w2, first ? null : S.w2, T.q), { weapon: 'off' }));
   if (T.side) L.push(Object.assign(kitArms('weapon', T.side, first ? null : KIT_SIDE[lv]), { weapon: 'side' }));
   if (w && (hasGun || /bow$/i.test(w))) L.push(kitItem(KIT_AMMO[hasGun ? (ADVANCED_GUN.test(w) ? 'advanced' : 'gun') : /crossbow/i.test(w) ? 'crossbow' : 'bow']));
@@ -110,7 +128,7 @@ function kitTotals(lines) {
 }
 const KIT_CACHE = new Map();
 function kitDone(k, make, changes) { // totals, worked out once per kit and per set of changes a plan makes to it (92-plan-weapon.js)
-  const key = k.id + '|' + techKey() + kitSpellAid(k.id.split(':')[1]) + kitBowStr() + (healedByNegative() ? 'n' : '') + (lightOnly() ? 'l' : '') + (noCreature(k.id.split(':')[1]) ? 'c' : '') + (changes ? '|' + JSON.stringify(changes) : ''); // gun prices and what exists
+  const key = k.id + '|' + techKey() + kitSpellAid(k.id.split(':')[1]) + kitBowStr() + (healedByNegative() ? 'n' : '') + (lightOnly() ? 'l' : '') + (noCreature(k.id.split(':')[1]) ? 'c' : '') + startingGun(k.id.split(':')[1], '') + (changes ? '|' + JSON.stringify(changes) : ''); // gun prices and what exists
   if (!KIT_CACHE.has(key)) {
     KIT_CACHE.set(key, kitTotals(make()));
   }

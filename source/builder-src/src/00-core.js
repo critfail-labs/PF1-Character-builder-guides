@@ -1,5 +1,5 @@
 /* The builder's version: shown in saves, frustration notes and the header (template.html says it too). */
-const BUILDER_VERSION = 'v0.56.1';
+const BUILDER_VERSION = 'v0.57';
 const LIGHT = document.querySelector('meta[name="pf1-edition"]')?.content === 'light'; // the edition for slow computers (pack_lib.py)
 const D = window.__DATA || JSON.parse(document.getElementById('data').textContent); delete window.__DATA;
 fromColumns(D); let STARTING = true; // until the first character is drawn (zz-boot.js)
@@ -139,9 +139,11 @@ const FEAT_E = byName((D.eitr && D.eitr.feats) || []);
 function findFeat(n) { if (!n) return null; if (C && C.eitr) { const e = FEAT_E.get(lc(n)) || FEAT_E.get(lc(n.replace(/\s*\(.*\)\s*$/, ''))); if (e) return e; } let f = FEAT.get(lc(n)); if (f) return f; const b = n.replace(/\s*\(.*\)\s*$/, ''); return FEAT.get(lc(b)) || FEAT.get(lc(D.renamed[godKey(b.replace(/’/g, "'"))] || '')) || null; } // the last: a name as the book has it (19-renamed.js)
 /** The choice in a feat's name, brackets inside it included: "Skill Focus (Perform (sing))" -> "Perform (sing)". */
 function featParam(n) { const m = /\(((?:[^()]|\([^()]*\))*)\)\s*$/.exec(n || ''); return m ? m[1] : ''; }
+/** "+1 breastplate (Celestial Armor sigil)": a named item's sigil on something else (56-sigils-named.js). bareArms: the name without it. */
+const SIGIL_TAIL = /\s*\(([^()]*) sigil\)/i, bareArms = name => S(name).replace(SIGIL_TAIL, '');
 function findItem(n) {
   if (!n) return null; const k = lc(n); const hit = ITEM.get(k) || EQUIP.get(k); if (hit) return hit.gp == null && variantItem(k) || hit;
-  const b = k.replace(/\s*×\s*\d+$/, '').replace(/\s*\((off hand|main hand|[^)]*charges)\)$/, '').trim();
+  const b = bareArms(k).replace(/\s*×\s*\d+$/, '').replace(/\s*\((off hand|main hand|[^)]*charges)\)$/, '').trim();
   const ioun = /^(.+?) ioun stone$/.exec(b); // "pale green prism ioun stone" is listed as "Pale Green Prism (Normal) Ioun Stone"
   return ITEM.get(b) || ITEM.get(b.replace(/\s*\+\d+$/, '')) || (ioun && ITEM.get(ioun[1] + ' (normal) ioun stone')) || EQUIP.get(b.replace(/^\+\d\s+/, '').replace(/^(masterwork|mithral|darkwood|cold iron|adamantine)\s+/, '')) || variantItem(b) || null;
 }
@@ -152,7 +154,7 @@ const pounds = s => { const m = /(\d[\d,]*(?:\.\d+)?)?(?:\s*[-–\s]\s*)?(?:(\d+
 function itemWeight(rec, name) {
   if (!rec) return 0;
   const w = rec.wt != null ? pounds(rec.wt) : ITEM.get(lc(rec.n)) === rec || rec.slot ? pounds(rec.tw ?? (textWaits(rec) ? '' : (/^(?:Slot|Aura|Price)[^\n]*?\bWeight\s+([^\n;]+)/m.exec(rec.text || '') || [])[1])) : 0; // tw: read from the text by settle() in page_data.py; homebrew items have only the text
-  return /^(armor-|weapons-)/.test(rec.g || '') && !/weapons-(a|f|p|u)-/.test(rec.g) && /\b(mithral|darkwood)\b/i.test(name || '') ? w / 2 : w;
+  return /^(armor-|weapons-)/.test(rec.g || '') && !/weapons-(a|f|p|u)-/.test(rec.g) && /\b(mithral|darkwood)\b/i.test(bareArms(name)) ? w / 2 : w;
 }
 const oneName = name => String(name || '').replace(/\s*×\s*\d+\s*$/, ''); // "Javelin ×5" -> "Javelin"
 const gearName = g => oneName(g.item);

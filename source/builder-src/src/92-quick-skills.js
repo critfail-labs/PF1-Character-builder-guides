@@ -61,6 +61,10 @@ function entryRanks(wanted) {
     if (!i || done.has(c) || !D.classes[c] || CLS(c).kind !== 'prestige') return; done.add(c); const q = D.classes[c].req || {}, either = (q.text || []).map(t => /^Skills: (\D+) (\d+) ranks or \D+ \d+ ranks$/.exec(t)).find(Boolean);
     for (const [sk, v] of either ? [[either[1], +either[2]]] : Object.entries(q.skills || {})) for (const n of skillsAsked(sk, wanted)) { const had = out.find(x => x.n === n); if (had) had.v = Math.max(had.v, v); else out.push({ n, v, by: i }); }
   });
+  const L = languagesNow(), rest = [...new Set(entryLanguages(L.auto.map(a => a.n)))]; // a language no other place takes: a rank in Linguistics
+  const open = L.slots.filter(s => !s.opt && s.src !== 'Linguistics' && (!s.n || hasLang(rest, s.n)));
+  for (const n of rest.slice()) { const k = open.findIndex(s => langFits(s, n)); if (k >= 0) { open.splice(k, 1); rest.splice(rest.indexOf(n), 1); } }
+  if (rest.length) { const by = C.classLevels.findIndex(c => (CLS(c) || {}).kind === 'prestige'), had = out.find(x => x.n === 'Linguistics'); if (had) had.v = Math.max(had.v, rest.length); else out.push({ n: 'Linguistics', v: rest.length, by }); }
   return out;
 }
 /** The ranks the feats of all 20 planned levels ask for, by the feat's level: [{ n, v, by }]. */

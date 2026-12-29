@@ -79,5 +79,5 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   if (process.argv[3]) { await page.evaluate(() => { HBM.open = true; render(); document.querySelector('details.hbm').scrollIntoView(); }); await page.screenshot({ path: process.argv[3], fullPage: false }); }
   for (const r of out) console.log(r.join(' '));
   console.log(`${out.filter(r => r[0] === 'FAIL').length} failed of ${out.length}; errors ${JSON.stringify(errors)}`);
-  await browser.close();
-})();
+  await browser.close(); process.exit(out.some(r => r[0] === 'FAIL') || errors.length ? 1 : 0);
+})().catch(e => { console.log('FAIL', e.message); process.exit(1); });

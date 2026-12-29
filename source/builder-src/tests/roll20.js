@@ -1,6 +1,7 @@
 // Roll20 export check: builds the Roll20 text for many characters and checks it against what the Community sheet
 // sheet's Hero Lab importer (HLImport.js in Roll20/roll20-character-sheets) reads, and against the builder's numbers.
 // Usage: node roll20.js "<page.html>"
+// Exit code 1 when a file is wrong or the page has an error.
 // Cases: every class blank at levels 1 and 12, every sample build from the guides, multiclass and gestalt pairs.
 const path = require('path'), fs = require('fs');
 const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/playwright');
@@ -189,5 +190,5 @@ function checkOfficial(doc, want, c) {
   }
   console.log(`${cases.length} characters, ${cases.length - bad} import cleanly and match; largest text ${Math.max(...sizes)} chars; page errors ${errors.length}`, errors.slice(0, 3));
   console.log(`Roll20 official sheet files: ${cases.length - offBad} of ${cases.length} check out; largest ${Math.max(...offSizes)} chars`);
-  await browser.close();
-})();
+  await browser.close(); process.exit(bad || offBad || errors.length || !cases.length ? 1 : 0);
+})().catch(e => { console.log('FAIL', e.message); process.exit(1); });

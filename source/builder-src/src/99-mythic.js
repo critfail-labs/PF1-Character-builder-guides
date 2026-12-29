@@ -38,7 +38,7 @@ const mythAbilOpts = k => (D.mythic_abilities || []).filter(a => [C.mythic.path,
 // Start tab switch, beside Gestalt
 function mythicSwitch() {
   const on = !!(C.mythic && C.mythic.on);
-  return `<div class="gestalt ${on ? 'on' : ''}"><label><input type="checkbox" data-p="mythic.on" ${on ? 'checked' : ''}> <b>Mythic</b> <span class="pill p-raw">MYTHIC ADVENTURES</span> mythic tiers on top of class levels (Wrath of the Righteous and other mythic games)</label>${on ? ` <a data-tab="mythic" href="#mythic">Go to the Mythic tab</a>` : ''}</div>`;
+  return settingRow({ id: 'mythic', on, box: inp('mythic.on', 'checkbox', SW), name: 'Mythic', pill: '<span class="pill p-raw">MYTHIC ADVENTURES</span>', short: 'Mythic tiers on top of class levels, for Wrath of the Righteous and other mythic games.', more: on ? '<a data-tab="mythic" href="#mythic">Go to the Mythic tab</a>' : '' });
 }
 VIEWS.mythic = R => {
   const m = C.mythic; const t = mythicTier(); const P = D.mythic_paths || {};

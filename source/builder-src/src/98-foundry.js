@@ -229,7 +229,8 @@ function foundryActorDoc(R) {
       const it = fvOwner(bySrc, e.src) || other; it.system.changes.push(fvChange(tg.target, tg.type, e.v, e.src)); } }
   if (!other.system.changes.length) items.splice(items.indexOf(other), 1);
   // attacks (Combat tab)
-  for (const a of fvAttacks(R)) item('attack', a.name, a.system);
+  const armorProf = [...new Set([...Object.values(clsItems).flatMap(i => i.system.armorProf), ...fvArmorProf({ armor: [...profHeld().armor] })])]; // from classes, and from feats and traits
+  for (const a of fvAttacks(R, fvUntrained(items, armorProf))) item('attack', a.name, a.system);
   // spells
   const books = {};
   const BOOKS = ['primary', 'secondary', 'tertiary'];
@@ -252,7 +253,7 @@ function foundryActorDoc(R) {
     details: { ...Object.fromEntries(['age', 'gender', 'height', 'weight'].map(k => [k, S(looks()[k])])), deity: S(C.deity), alignment: FV_ALIGN[C.alignment] || 'tn', xp: { value: 0 }, biography: { value: (story ? '<h3>Backstory</h3>' + fvHtml(story) : '') + [C.notes, ...tacticsExport(R)].filter(Boolean).map(t => fvHtml(t)).join('') },
       notes: { value: '' }, bonusFeatFormula: '', bonusSkillRankFormula: '', carryCapacity: { bonus: { user: 0 }, multiplier: { base: 1, user: 0 } } },
     skills,
-    traits: { size: FV_SIZE[sizeName] || 'med', senses, armorProf: [...new Set(Object.values(clsItems).flatMap(i => i.system.armorProf))], weaponProf: [...new Set(Object.values(clsItems).flatMap(i => i.system.weaponProf))], languages: languagesKnown().map(fvLanguage), dr: { value: [], custom: DF.dr.join('; ') }, eres: { value: [], custom: DF.resist.join('; ') }, ...fvImmune(DF.immune) },
+    traits: { size: FV_SIZE[sizeName] || 'med', senses, armorProf, weaponProf: [...new Set(Object.values(clsItems).flatMap(i => i.system.weaponProf))], languages: languagesKnown().map(fvLanguage), dr: { value: [], custom: DF.dr.join('; ') }, eres: { value: [], custom: DF.resist.join('; ') }, ...fvImmune(DF.immune) },
     currency: { pp: 0, gp: Math.max(0, Math.floor(R.wealth.left)), sp: 0, cp: 0 }, altCurrency: { pp: 0, gp: 0, sp: 0, cp: 0 },
   };
   for (const i of Object.values(clsItems)) { delete i.system.armorProf; delete i.system.weaponProf; }
@@ -283,6 +284,9 @@ function fvClassSkills(list) {
   return [...out];
 }
 const fvArmorProf = p => !p ? [] : [...new Set((p.armor || []).map(a => /light/i.test(a) ? 'lgt' : /medium/i.test(a) ? 'med' : /heavy/i.test(a) ? 'hvy' : /tower/i.test(a) ? 'twr' : /shield|buckler/i.test(a) ? 'shl' : '').filter(Boolean))];
+/** What Foundry itself takes off attack rolls and CMB for armor and shields the actor isn't proficient with (0 or less). */
+const FV_ARMOR_PROF = { lightArmor: 'lgt', mediumArmor: 'med', heavyArmor: 'hvy', lightShield: 'shl', heavyShield: 'shl', towerShield: 'twr' };
+const fvUntrained = (items, prof) => items.filter(i => i.type === 'equipment' && i.system.equipped !== false && ['armor', 'shield'].includes(i.system.subType) && !prof.includes(FV_ARMOR_PROF[i.system.equipmentSubtype])).reduce((t, i) => t - Math.abs(i.system.armor.acp || 0), 0);
 const fvWeaponProf = p => !p ? [] : [...(p.simple ? ['sim'] : []), ...(p.martial ? ['mar'] : [])];
 /** Hit points from hit dice per class (maximum at 1st level, then the way picked on the Class tab). */
 function fvClassHp(R) {
@@ -347,11 +351,11 @@ function fvSpell(s, book, K, raw) {
 }
 /** The Attacks table as Foundry attack items: what Foundry adds itself (BAB, ability, size, enhancement, attack and
     damage changes) is left out of the item's own bonus. */
-function fvAttacks(R) {
+function fvAttacks(R, untrained = 0) {
   return R.attacks.filter(x => x.label && x.its[0] !== 'auto').map(x => {
     const a = x.a || {}, w = x.w || {}, abil = lc(x.abil), enh = (x.parts.find(p => p.src === 'Enhancement') || {}).v || 0;
-    const auto = new Set(['BAB', 'Size', 'Enhancement', 'Effects', x.abil]);
-    const extra = x.parts.filter(p => !auto.has(p.src)).reduce((t, p) => t + p.v, 0) + (a.its ? x.its[0] - x.parts.reduce((t, p) => t + p.v, 0) : 0); // a flurry starts above or below the usual bonus
+    const auto = new Set(['BAB', 'Size', 'Enhancement', 'Effects', ARMOR_UNTRAINED, x.abil]);
+    const extra = x.parts.filter(p => !auto.has(p.src)).reduce((t, p) => t + p.v, 0) + (a.its ? x.its[0] - x.parts.reduce((t, p) => t + p.v, 0) : 0) + R.acpAttack - untrained; // a flurry starts above or below the usual bonus
     const d0 = x.dmgParts[0] || { v: 0 }, dmA = /^Dex/.test(d0.src) ? 'dex' : /^none/.test(d0.src) ? '' : 'str';
     const mult = a.mult ? a.mult : x.mult || 1;
     const dmgExtra = x.dmgParts.slice(1).filter(p => !['Enhancement', 'Effects'].includes(p.src)).reduce((t, p) => t + p.v, 0);
@@ -404,7 +408,7 @@ function fvTotals(doc) {
   T.ac = 10 + armor + shield + natural + dex + FV_SIZE_MOD[si] + fvStack(acAll);
   T.touch = 10 + dex + FV_SIZE_MOD[si] + fvStack(acAll) + fvStack(of('tac'));
   T.ff = 10 + armor + shield + natural + Math.min(0, dex) + FV_SIZE_MOD[si] + fvStack(acAll.filter(c => c.type !== 'dodge' && c.type !== 'haste')) + fvStack(of('ffac'));
-  T.cmb = T.bab + T.mod.str + FV_SIZE_SPECIAL[si] + fvStack(of('attack')) + fvStack(of('cmb')); // prepareCMB: attack bonuses count too
+  T.cmb = T.bab + T.mod.str + FV_SIZE_SPECIAL[si] + fvStack(of('attack')) + fvStack(of('cmb')) + fvUntrained(its, sys.traits.armorProf); // prepareCMB: attack bonuses count too
   T.cmd = 10 + T.bab + T.mod.str + T.mod.dex + FV_SIZE_SPECIAL[si] + fvStack([...of('cmd'), ...acAll.filter(c => c.type === 'dodge' || c.type === 'haste' || FF_TYPES.has(c.type) || c.v < 0)]);
   T.init = T.mod.dex + fvStack(of('init'));
   const flag = f => its.some(i => (i.system.changeFlags || {})[f]), body = slot('armor').map(i => i.system.equipmentSubtype);

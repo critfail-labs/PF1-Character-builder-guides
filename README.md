@@ -6,7 +6,7 @@ An offline character builder and a set of class, prestige, mythic and general gu
 
 ## Download
 
-**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/raw/main/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest version). Now: **v0.56.1**, December 2026.
+**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/raw/main/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest version). Now: **v0.57**, December 2026.
 
 1. Unzip it. You get one folder, `MathFinder Character Builder`.
 2. Open `MathFinder Character Builder.html` in Chrome or Edge (Firefox and Safari work too, without the folder features). It works offline.
@@ -15,6 +15,15 @@ An offline character builder and a set of class, prestige, mythic and general gu
 **Updating:** download the same link again, unzip, drag the new folder over your old one and choose Replace. Your saved characters live in your own characters folder, so they stay. If you use the Roll20 Helper, click the round reload arrow on its card in `chrome://extensions` afterwards.
 
 A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.1.pdf`, is in the folder (and at the top of this page).
+
+## New in v0.57
+
+- **A calmer look.** Settings are short lines, and longer explanations wait behind a "?". Skills stand in two columns on a wide screen, and the theme menu moved into More.
+- **Prestige classes say what is missing.** The Class tab lists every requirement you don't meet yet, and Quick build takes care of what its plan asks for.
+- **Quick build** starts every plan with an attack; gunslingers get their free battered gun.
+- **More warnings:** too many points spent on ability scores, and spells that aren't on your class's list or are in a row too low for them.
+- **Fixes:** armor and shields you aren't trained in count against attack rolls; ranged weapons set to two hands add Strength once; two open tabs of the builder no longer write over each other.
+- **For the Gambit house rules:** about 600 named magic armors, shields and weapons are sigils that move to any other masterwork item, with everything they do.
 
 ## New in v0.56.1
 
@@ -69,7 +78,7 @@ A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.1.p
 - **Archetypes** give up and keep the right class features in more cases, and two archetypes that can't go together are always reported.
 - **Warnings** for an alignment your class doesn't allow, and for a class taken together with its alternate version.
 - **Feats that share a name** can each be picked, and at least 1 hit point per level always counts.
-- **Roll20 Helper** (now 0.6.14). Reading a sheet back no longer counts some ability score increases twice. Replace your old Roll20 Helper folder.
+- **Roll20 Helper** (now 0.6.15). Reading a sheet back no longer counts some ability score increases twice. Replace your old Roll20 Helper folder.
 
 ## New in v0.48.1, since v0.21
 
@@ -94,7 +103,7 @@ The full list is in [`source/builder-src/CHANGELOG.md`](source/builder-src/CHANG
 
 **Virtual tabletops:** the builder's Export to VTT menu writes a Roll20 character (with the Roll20 Helper) or a Forge / Foundry VTT actor file for the 1st-edition system (import it on Foundry's Actors tab: right-click, Import Data).
 
-**Feedback:** click Frustration in the builder (or press F) whenever something annoys you, then Export my notes and send the file to whoever shared the builder with you, or open an issue here.
+**Feedback:** open More in the builder and pick Note a frustration (or press F) whenever something annoys you, then Export my notes and send the file to whoever shared the builder with you, or open an issue here.
 
 ## Open Game Content
 

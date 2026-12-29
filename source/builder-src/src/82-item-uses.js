@@ -45,7 +45,7 @@ function dailyPowers(rec, R) {
 }
 function itemUses(R) {
   const rows = new Map();
-  for (const g of C.gear) { const name = S(g.item).trim(); if (!name || g.forComp || usedUpItem(name)) continue;
+  for (const g of C.gear) { const name = S(g.item).trim(); if (!name || g.forComp || usedUpItem(name) || looseSigils(g)) continue;
     const rec = (namedPlus(name) || {}).it || itemRecord(name), arms = g.made ? recipeArms(g.made) : readArms(name), parts = [...new Set([rec, ...(arms ? arms.abil.map(a => a.base || a) : [])])].filter(r => r && !ITEM_NOT_DAILY.test(S(r.g)));
     const list = parts.flatMap(r => dailyPowers(r, R)), names = new Set();
     for (const p of list) { let power = list.length > 1 ? p.power || 'power' : ''; for (let k = 2; names.has(power); k++) power = `${p.power} ${k}`; names.add(power);

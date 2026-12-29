@@ -140,15 +140,15 @@ function traitRefocus() { if (!TB.refocus) return; TB.refocus = false; const q =
 /* ---- the tab ---- */
 function traitRulesCard(S) {
   const g = C.gambit;
-  return `<div class="card"><h2>How traits work</h2><ul class="small tight">
+  return `<div class="card traitrules"><p>Allowed: <b>${S.of}</b> (${S.al.parts.map(p => `${esc(p.src)} ${sgn(p.v)}`).join(', ')}). Chosen: <b class="${S.over ? 'bad' : S.n === S.of ? 'ok' : 'warn'}">${S.n}</b>${C.traits.length > S.n ? ` + ${C.traits.length - S.n} drawback` : ''}.</p>
+   <details data-fold="traitRules" ${HELP_OPEN.has('traitRules') ? 'open' : ''}><summary>How traits work</summary><ul class="small tight">
    <li>At 1st level you choose <b>2 traits</b>, each from a <b>different category</b> (Combat, Faith, Magic, Social, Race, Region, Religion, Campaign, and the smaller ones: Equipment, Family, Faction, Mount...).</li>
    <li><b>Requirements:</b> race traits are only for that race, region traits for characters from that place, religion traits for worshippers of that deity. Campaign traits come from an adventure's player's guide, so take them only when your GM runs it.</li>
    <li><b>Trait bonuses don't stack</b> with other trait bonuses on the same roll (the builder keeps only the highest).</li>
    <li>A trait that makes a skill a class skill gives the +3 once you have a rank in it. If the skill is already a class skill it does nothing more.</li>
    <li><b>Drawbacks</b> (Ultimate Campaign): take one drawback to get one extra trait. More drawbacks give nothing more. ${g ? '<span class="pill p-house">HOUSE RULE</span> Allowed in the Gambit.' : '<span class="pill p-ask">ASK YOUR GM</span> It is an optional rule.'}</li>
    <li>The <b>Additional Traits</b> feat gives 2 more traits.</li>
-  </ul>${g ? `<div class="issue"><span class="pill p-house">HOUSE RULE</span> <b>Gambit R0008 (adopted):</b> "you can start with 2 traits, a third if you take a drawback." The Gambit rules say nothing else about traits, so the standard rules above still apply.</div>` : `<p class="hint">Playing in the Gambit? Turn on Gambit house rules under Campaign settings (Start tab) to use its trait rule.</p>`}
-  <p class="small">Allowed: <b>${S.of}</b> (${S.al.parts.map(p => `${esc(p.src)} ${sgn(p.v)}`).join(', ')}). Chosen: <b class="${S.over ? 'bad' : S.n === S.of ? 'ok' : 'warn'}">${S.n}</b>${C.traits.length > S.n ? ` + ${C.traits.length - S.n} drawback` : ''}.</p></div>`;
+  </ul>${g ? `<div class="issue"><span class="pill p-house">HOUSE RULE</span> <b>Gambit R0008 (adopted):</b> "you can start with 2 traits, a third if you take a drawback." The Gambit rules say nothing else about traits, so the standard rules above still apply.</div>` : `<p class="hint">Playing in the Gambit? Turn on Gambit house rules under Campaign settings (Start tab) to use its trait rule.</p>`}</details></div>`;
 }
 /* The skill a "choose one skill" trait applies to (Wisdom in the Flesh: Stealth...): a drop-down of the trait's skills.
    A generic Craft / Knowledge / Perform / Profession in the list offers its usual kinds and the ones the character has (other kinds:
