@@ -44,7 +44,6 @@ const CLASS_FX_MORE = {
     ['Armored Hulk', 'resilience of steel', 3, armoredIn('heavy', n => `ac +${UP(3, 3, 6)(n)} vs rolls to confirm a critical hit`)],
     ['Beastkin Berserker', 'savage rapport', 1, skillWhen('Handle Animal, Intimidate, Sense Motive', halfLevel, 'with your kind of animal')],
     ['Breaker', 'destructive', 1, n => `damage +${halfLevel(n)} when sundering or hitting an unattended object`], ['Breaker', 'battle scavenger', 6, n => `damage +${UP(6, 3)(n)} when using an improvised or broken weapon`],
-    ['Brutal Pugilist', 'pit fighter', 3, (n, M, R) => (v => `cmb insight +${v} when using a maneuver you picked; cmd insight +${v} vs a maneuver you picked`)(R.armor ? 1 : 2)],
     ['Brutish Swamper', 'home', 2, inTerrain(n => n < 5 ? 2 : 3 + Math.floor((n - 5) / 3)), terrainState('swamp')], ['Brutish Swamper', "wrastlin'", 6, 'cmd +2 vs grapple', 'Rage'],
     ['Cave Dweller', 'tunnel vision', 3, n => `${seesDark() ? '' : 'sense:darkvision =60; '}skill:Perception +${UP(3, 3)(n)} when in darkness`], ['Cave Dweller', 'sun walker', 7, n => (v => `ac dodge +${v}; saves +${v} vs bright light`)(UP(7, 3)(n))],
     ['Dreadnought', 'rage', 1, n => (v => `Str morale +${v}; Con morale +${v}; will morale +${Math.floor(v / 2)}`)(RAGE_UP(n) / 2), 'Rage'], ['Dreadnought', 'stead gait', 1, n => `saves +${rageStep(n)} vs being slowed or held; cmd +${rageStep(n)} vs being slowed or held`], ['Dreadnought', 'fearless killer', 14, 'immune:fear =1', 'Rage'],

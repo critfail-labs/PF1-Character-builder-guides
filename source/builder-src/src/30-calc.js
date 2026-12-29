@@ -535,7 +535,10 @@ function attackRows(R, M, E, size) {
     if (featParamFor('Greater Weapon Focus', base)) parts.push({ src: 'Greater Weapon Focus', v: 1 });
     if (atkFx) parts.push({ src: 'Effects', v: atkFx });
     const kinds = attackKinds(w, base, a.ranged), kindFx = stat([], t => t.startsWith('attack:') && kinds.has(t.slice(7)), E).total, kindDmg = stat([], t => t.startsWith('damage:') && kinds.has(t.slice(7)), E).total; if (kindFx) parts.push({ src: 'Effects', v: kindFx });
-    const xm = [...hookAll('attackMods', (h, n) => h(base, w, a, n)).flat(), ...classWeaponMods(w, base, a, M), ...featWeaponMods(w, base, a, M), ...weaponAbilityMods(w, a), ...abpWeapon(a), ...(a.mods || [])].filter(Boolean); // [{ src, atk, dmg, dice, crit, multi }]; a.mods: homebrew
+    // the ability on damage: some class features ask for it
+    const dexDmg = a.dmgAbil !== 'none' && (hookAll('dexDamage', (f, n) => f(base, n)).some(Boolean) ? 'finesse training' : !isRangedWeapon(w) && (dexDamageFeat(w, base, a) || agileFor(w, base, a)));
+    const dexBy = M.Dex > M.Str ? dexDmg : '', dmA = dexBy ? 'Dex' : (a.dmgAbil || 'Str');
+    const xm = [...hookAll('attackMods', (h, n) => h(base, w, a, n)).flat(), ...classWeaponMods(w, base, a, M, dmA), ...featWeaponMods(w, base, a, M), ...weaponAbilityMods(w, a), ...abpWeapon(a), ...(a.mods || [])].filter(Boolean); // [{ src, atk, dmg, dice, crit, multi }]; a.mods: homebrew
     for (const x of xm) if (x.atk) parts.push({ src: x.src, v: x.atk });
     if (+a.atk) parts.push({ src: 'Other', v: +a.atk });
     const prof = a.prof === true || nat ? true : w ? weaponProf(w, a.hand, held) : a.cls ? true : null;
@@ -551,8 +554,6 @@ function attackRows(R, M, E, size) {
     else if (!nat) { if (a.hand === 'off') count = offHandAttacks(R.bab); else for (let b = R.bab - 5; b > 0; b -= 5) count++; }
     const its = a.its ? a.its.map(d => first + d) : Array.from({ length: count }, (_, i) => first - 5 * i); // a.its: class rows give offsets (brawler's flurry)
     // damage
-    const dexDmg = a.dmgAbil !== 'none' && (hookAll('dexDamage', (f, n) => f(base, n)).some(Boolean) ? 'finesse training' : !isRangedWeapon(w) && (dexDamageFeat(w, base, a) || agileFor(w, base, a)));
-    const dexBy = M.Dex > M.Str ? dexDmg : '', dmA = dexBy ? 'Dex' : (a.dmgAbil || 'Str');
     const dm = dmA === 'Dex' ? M.Dex : dmA === 'none' ? 0 : a.dmgCap != null ? Math.min(M.Str, a.dmgCap) : M[dmA] ?? M.Str;
     const mult = a.mult ? a.mult : dexBy === AGILE && a.hand === 'two' ? 1 : a.hand === 'off' && doubleSlice && dmA === 'Str' ? 1 : a.hand === 'off' || nat === 'secondary' ? 0.5 : (a.hand === 'two' && !isRangedWeapon(w)) || (nat === 'primary' && a.only) ? 1.5 : 1;
     const dmgParts = [{ src: dmA + (dexBy ? ` (${dexBy})` : '') + (mult !== 1 ? ' ×' + mult : a.hand === 'off' && doubleSlice && !a.mult && dmA === 'Str' ? ' (Double Slice)' : ''), v: dm > 0 ? Math.floor(dm * mult) : dm }];
@@ -565,6 +566,7 @@ function attackRows(R, M, E, size) {
     const dsum = dmgParts.reduce((t, p) => t + p.v, 0);
     let dice = a.dmg; if (!dice && w && w.dmg) { dice = weaponDice(w); }
     if (!dice && sameWeapon('unarmed strike', base)) dice = unarmedDice();
+    for (const x of xm) for (let i = 0; i < (x.grow || 0); i++) dice = DIE_UP[dice] || dice; // butterfly's kiss
     dice = impactDice(w, a, dice);
     for (const x of xm) if (x.dice && dieAvg(x.dice) > dieAvg(dice)) dice = x.dice; // sacred weapon: the larger die
     if (a.plus) dice = (dice || '?') + ' + ' + a.plus; // extra dice on top of the weapon's (homebrew shotgun hammer)

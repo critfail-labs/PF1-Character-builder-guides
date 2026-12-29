@@ -3,8 +3,8 @@
 // Usage: node tests/guide-plans.js <page> [--part=1/4]   (--part: every n-th case, so n copies side by side share the work)
 const path = require('path');
 const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/playwright');
-/** Prestige plans that don't qualify the way they are written, and what is missing: a feat or ranks the plan never mentions. */
-const PLAN_OFF = { 'Shadowdancer': /Mobility/, 'Hidden Mantis Order Assassin': /sawtooth sab/i, 'Student of War': /Dodge/, 'Champion of the Hidden Perfection God': /Linguistics|Knowledge/ };
+/** Prestige plans that can't qualify, by class, and what is missing. None since v0.58. */
+const PLAN_OFF = {};
 (async () => {
   const [part, parts] = (process.argv.find(a => a.startsWith('--part=')) || '--part=1/1').slice(7).split('/').map(Number);
   const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] }); let n = 0, bad = 0; const errors = [];
@@ -20,6 +20,14 @@ const PLAN_OFF = { 'Shadowdancer': /Mobility/, 'Hidden Mantis Order Assassin': /
     return res; }, [part, parts]);
   for (const [name, rows, left, todo] of out.early) ok(name + ': an attack, and the gold is enough', rows > 0 && left >= 0 && todo === false, [rows, left, todo]);
   for (const [name, miss] of out.prestige) { const odd = miss.filter(m => { const k = PLAN_OFF[m.split(':')[0]]; return !k || !k.test(m); }); ok(name + ': qualifies', !odd.length, miss); if (miss.length && !odd.length) console.log('reviewed:', name, miss.join('; ')); }
+  // how a level line can be written: where a feat comes from, two feats with "and", a class with its edition in brackets
+  const read = await page.evaluate(() => ['Weapon Focus (sawtooth sabre) (bonus) from fighter.', 'Stunning Fist and Dodge (bonus).', 'Monk (Unchained) 2: Toughness', 'Power Attack (free: eidolon\'s feat)'].map(t => pathFeats(t).join(' + ')));
+  ok('level lines read', JSON.stringify(read) === '["Weapon Focus (sawtooth sabre)","Stunning Fist + Dodge","Toughness",""]', read);
+  // the prestige guides whose plan was once read with a hole: feats at the level the guide gives them
+  const as = await page.evaluate(() => [['Hidden Mantis Order Assassin', 'Twin sabres'], ['Student of War', 'Scholar of the blade'], ['Champion of Hidden Perfection God', 'Iron palm'], ['Ninja', 'The Shadowdancer']].map(([file, name]) => { const g = fullGuide(D.guide_list.find(x => x.guide.includes(` ${file} Guide`))), bp = g.build_paths.find(b => b.name === name), cls = pathClass(bp, (g.classes || [])[0]);
+    return [name, ...[6, 12, 20].map(L => { C = blankFor(cls); C.level = L; Object.assign(QB, { cls, race: '', level: L, path: '', align: '', eitr: null, skills: true, picks: true, kit: true }); qbBuildFrom({ g, bp }, cls);
+      const said = bp.levels.filter(l => l.lvl <= L).flatMap(l => l.text.split(/[;,]|\.\s+(?=[A-Z0-9])/).flatMap(pathFeats)).filter(n => !hasFeat(n)); return [...said, ...prestigeEntries().flatMap(e => e.bad), ...(R.wealth.left < 0 ? ['over budget'] : [])].join(', '); })]; }));
+  for (const [name, ...miss] of as) ok(name + ': every feat of the guide, and it qualifies, at 6, 12 and 20', miss.every(m => !m), miss);
   ok('there are plans to check', out.early.length > 100 / parts && out.prestige.length > 20 / parts, [out.early.length, out.prestige.length]); ok('no page errors', !errors.length, errors);
   console.log(`guide-plans: ${n - bad} of ${n} checks pass (${out.early.length} starts, ${out.prestige.length} prestige plans)`); await browser.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('FAIL', e.message); process.exit(1); });

@@ -6,6 +6,7 @@
 """
 import json, re, zlib
 import pack_lib as P
+from archetype_powers import split_powers
 
 # Raw bytes per packed block. Thanks to the phrase books small blocks cost little, and the page then unpacks only little more than it shows.
 GUIDE_CHUNK = 32 * 1024  # guides: most have a block of their own
@@ -157,7 +158,7 @@ TEXT_WEIGHT = re.compile(r'^(?:Slot|Aura|Price)[^\n]*?\bWeight\s+([^\n;]+)', re.
 def settle(D):
     for r in D['items'] + D['equipment']:
         if r.get('wt') is None and (m := TEXT_WEIGHT.search(r.get('text') or '')) and re.search(r'\d', m[1]): r['tw'] = m[1].strip()
-    feat_names(D)
+    feat_names(D); split_powers(D)
     k = D['classes'].get('Esoteric Knight')
     if k and k['text'].endswith('defending, frost'): k['text'] = k['text'][:-len('frost')] + ESOTERIC_KNIGHT
     # masterful tricks come with mesmerist level 12, major amplifications with psychic level 11: only their text says which they are

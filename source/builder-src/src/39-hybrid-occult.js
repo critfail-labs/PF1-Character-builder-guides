@@ -35,7 +35,7 @@ addClassFx({
     ['Hidden Viking Beast-Wrestler', 'beast training', 3, n => `cmb +${beastBonus(n)}; cmd +${beastBonus(n)}`, 'Against your best-known beasts'], ['Hidden Viking Beast-Wrestler', 'beast defenses', 4, n => `ac +${beastBonus(n) / 2}`, 'Against your best-known beasts'],
   ],
   'Skald': [
-    ['Augur', 'monster insight', 2, (n, M) => M.Cha > 0 ? `skill:Knowledge +${M.Cha} when identifying creatures` : ''], ['Hidden Orc Hold War Drummer', 'deadly rhythm', 3, n => `damage +${UP(3, 4, 5)(n)} when using a club or greatclub`],
+    ['Augur', 'monster insight', 2, (n, M) => M.Cha > 0 ? `skill:Knowledge +${M.Cha} when identifying creatures` : ''],
     ['Bold Schemer', 'skald of twists and turns', 4, n => skillsTo('Bluff, Disable Device, Disguise, Sleight of Hand, Stealth', `insight +${2 * UP(4, 4, 5)(n)}`), 'In the place you studied'],
     ['Court Poet', 'raging song', 1, n => { const v = n >= 16 ? 6 : n >= 8 ? 4 : 2; return `Int morale +${v}; Cha morale +${v}; will morale +${1 + Math.floor(n / 4)}; ac contemplation -1`; }, 'Insightful contemplation'],
     ['Twilight Speaker', 'raging song', 1, n => (v => `attack competence +${v}; saves morale +${v}`)(1 + Math.floor(n / 6)), 'Inspired devotion'], ['Fated Champion', 'shield of foresight', 10, 'immune:fear =1', 'Rage'],

@@ -92,6 +92,12 @@ for (const cls of Object.keys(RENOWNED)) addChoices(cls, [
   { id: 'renowned', at: RENOWNED[cls].map(r => r[1]), optional: true, from: s => (COPT.get(lc(cls) + '-deeds') || []).filter(o => RENOWNED[cls].some(r => r[1] === s.k && coptKey(r[0]) === coptKey(o.n))), fit: (r, s) => coptKey(r.n) !== 'vengeful soul' || /vengeful heart/i.test(pickedAt(cls, 'renowned', 1)), label: 'Renowned deed (optional, in place of two deeds)' },
   { id: 'renownedFor', at: RENOWNED[cls].map(r => r[1]), hide: s => !renownedRow(cls, s.k), under: { id: 'renowned' }, from: s => { const row = renownedRow(cls, s.k); return row ? deedsAt(cls, s.k).filter(n => !row[2].includes(lc(n))).map(n => ({ n: cap(n), text: '' })) : []; }, label: 'The other deed it replaces' }]);
 
+/* ----- capstones that ask for a pick: metakinetic master, remade self ----- */
+const METAKINESIS = [['Empower', 1], ['Maximize', 2], ['Quicken', 3], ['Twice', 4]].map(([n, burn]) => ({ n, text: `This metakinesis costs ${burn - 1} burn in place of ${burn}.` }));
+addChoices('Kineticist', [{ id: 'metakinetic', at: 19, repl: 'metakinetic master', from: () => METAKINESIS, label: 'Metakinetic master: metakinesis' }]);
+const REMADE = { 'Arcane Sight': '', 'Fly': () => `speed:fly =${['medium', 'heavy'].includes(armorWorn()) ? 40 : 60}; skill:Fly +${halfLevel(levelsIn('Psychic'))}`, 'Haste': 'attack +1; ac dodge +1; ref dodge +1; speed enhancement +30', 'Heroism': 'attack morale +2; saves morale +2; skills morale +2', 'Nondetection': '', 'Tongues': '' };
+addChoices('Psychic', [{ id: 'remade', at: 20, repl: 'remade self', from: () => Object.entries(REMADE).map(([n, fx]) => ({ n, fx, text: `Always on you. ${fx ? 'Counted in your numbers. ' : ''}${(spellNamed(n) || {}).text || ''}` })), label: 'Remade self: constant spell' }]);
+
 /* ----- cavalier and samurai: a battle standard in place of the banner (Chronicle of Legends) ----- */
 for (const cls of ['Cavalier', 'Samurai']) addChoices(cls, [{ id: 'standard', at: () => hasArch('Standard Bearer') ? 1 : 5, optional: true, hide: () => !hasArch('Standard Bearer') && !!archetypeLoses('banner'), grp: 'cavalier-banners', label: 'Battle standard (optional, in place of banner and greater banner)' }]);
 
@@ -122,6 +128,9 @@ addChoices('Monk', QINGGONG_SWAPS.map(([at, f]) => ({ id: qinggongId(f), arch: '
 /* ----- anointings outside the alchemist's list (Arcane Anthology) ----- */
 addChoices('Cleric', [{ id: 'anoint', at: 8, optional: true, grp: 'alchemist-annointings', hide: () => !domainsOf('Cleric').some(d => /^artifice\b/i.test(d.n)), label: "Anointing (optional, in place of the Artifice domain's 8th-level power)" }]);
 addChoices('Wizard', [{ id: 'anoint', at: [5, 10, 15, 20], optional: true, grp: 'alchemist-annointings', hide: () => !/^transmutation\b/i.test(pickedFor('Wizard', 'school')[0] || C.school || ''), label: 'Anointing (optional: leave the wizard bonus feat of this level blank)' }]);
+
+/* ----- the class a sacred sentinel's renewed bonds add to (35-prestige-levels.js) ----- */
+addChoices('Sacred Sentinel', [{ id: 'renewed', at: 2, optional: true, hide: () => renewable().length < 2, from: () => renewable().map(n => ({ n, text: `Half your sacred sentinel levels add to this class for its ${{ Cavalier: 'challenge', Paladin: 'smite evil', Warpriest: 'blessings per day' }[n]}.` })), label: 'Renewed bonds: class (the one with most levels, if left open)' }]);
 
 /* ----- the curse a soulbound summoner has ----- */
 addChoices('Summoner (Unchained)', [{ id: 'curse', arch: 'Soulbound Summoner', at: 1, grp: 'oracle-curses', label: 'Pactbond curse' }]);

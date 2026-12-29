@@ -1,5 +1,7 @@
 # MathFinder copy: what to review
 
+**v0.58 (2026-12-29).** Same rules texts and license lines; 489 archetype powers are split out of the archetypes' own texts, as many as in the original edition, under the replaced names.
+
 **v0.57 (2026-12-28).** Same rules data and license lines. The new tables by hand (named magic items, prestige class requirements) have the replaced names of the item and class records, and leave out three items whose only source is not Open Game Content (`REMOVED-NOT-OGC.txt`).
 
 **v0.55 and v0.56.1 (2026-12-28).** Two pages from one source, normal and light, with the same texts. New texts: guides for the 12 builds of one Gambit character (own work). Same rules data and license lines as v0.53. The page files are ISO 8859-15: don't save them again as UTF-8. Searching by a printed name works from fingerprints; the names themselves are not in the source. In `tests/sin-magic.js` the check "a feat by the name in the book" fails here on purpose, because the test holds this edition's name.

@@ -1,5 +1,5 @@
 /* The builder's version: shown in saves, frustration notes and the header (template.html says it too). */
-const BUILDER_VERSION = 'v0.57';
+const BUILDER_VERSION = 'v0.58';
 const LIGHT = document.querySelector('meta[name="pf1-edition"]')?.content === 'light'; // the edition for slow computers (pack_lib.py)
 const D = window.__DATA || JSON.parse(document.getElementById('data').textContent); delete window.__DATA;
 fromColumns(D); let STARTING = true; // until the first character is drawn (zz-boot.js)

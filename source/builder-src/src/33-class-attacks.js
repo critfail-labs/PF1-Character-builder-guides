@@ -2,10 +2,11 @@
    WEAPON_BONUS lists features that add to attack and damage with some weapons all the time. attackRows (30-calc.js) asks
    classWeaponMods() for every row. Row fields:
      cls, arch, repl  as in CLASS_AC (32-class-bonuses.js)      n     the feature's name        at   class level it starts
-     fits             (weapon, base name) => whether it applies  up    (class level, base name) => the bonus to attack and damage
+     fits             (weapon, base name, row, ability on damage) => whether it applies  up    (class level, base name) => the bonus to attack and damage
      dmg              extra damage on top of that (a number, or class level => number)
      abil             ability whose modifier adds to damage      crit  true: works as Improved Critical with the weapon
-     multi            added to the weapon's critical multiplier
+     multi            added to the weapon's critical multiplier       atk   bonus to attack only (class level, modifiers => number)
+     grow             class level => steps the damage die goes up     when  () => whether the feature is held (a talent, say)
    Class attacks (the shifter's claws) are rows added to the table by classAttacks(). Fighter, brawler and warpriest
    weapon features are in their own modules (63, 64). */
 const isMelee = (w, ...cats) => /^weapons-(?!firearm)/.test(w.g || '') && cats.includes(w.cat);
@@ -26,6 +27,9 @@ const naturalWeapon = (w, base) => groupsOf(base).includes('Natural') || /\b(bit
 /** Weapon groups picked for a class choice, at a level each: the first keeps growing (fighter weapon training, given to another class). */
 const pickedGroups = (cls, id) => choiceSlots(cls, levelsIn(cls)).filter(s => s.sp.id === id);
 const pickedGroupUp = (cls, id) => (n, base) => { const all = pickedGroups(cls, id), gs = groupsOf(base); return Math.max(0, ...all.map((s, i) => gs.includes(choiceVal(s)) ? all.length - i : 0)); };
+/** Savage hurl: +1, and more with level and Strength together. */
+const savageHurl = (n, M) => 1 + (n >= 4 && M.Str >= 4) + (n >= 8 && M.Str >= 6) + (n >= 12 && M.Str >= 8);
+const madeAtRange = (w, row) => !!(row.ranged || row.thrown || isRangedWeapon(w));
 const WEAPON_BONUS = [
   { cls: 'Swashbuckler', n: 'swashbuckler weapon training', repl: 'swashbuckler weapon training', at: 5, fits: piercingFinesse, up: everyFrom(5, 4, 4), crit: true },
   { cls: 'Swashbuckler', arch: 'Inspired Blade', n: 'rapier training', at: 5, fits: named('rapier'), up: everyFrom(5, 4, 4), dmg: 1, crit: true },
@@ -53,16 +57,21 @@ const WEAPON_BONUS = [
   { cls: 'Magus', arch: 'Myrmidarch', n: 'weapon training', at: 6, fits: (w, base) => pickedGroupUp('Magus', 'mwt')(0, base) > 0, up: pickedGroupUp('Magus', 'mwt') },
   { cls: 'Gunslinger', arch: 'Musket Master', n: 'musket training', at: 5, fits: w => W_IS.firearm(w) && w.cat === 'Two-Handed', abil: 'Dex', dmg: everyFrom(9, 4, 3) },
   { cls: 'Gunslinger', arch: 'Pistolero', n: 'pistol training', at: 5, fits: w => W_IS.firearm(w) && w.cat === 'One-Handed', abil: 'Dex', dmg: everyFrom(9, 4, 3) },
+  { cls: 'Vigilante', n: 'lethal grace', at: 2, when: () => hasOption('Vigilante', 'Lethal Grace'), fits: (w, base, row, dmgAbil) => row.abil === 'Dex' && dmgAbil === 'Str' && !madeAtRange(w, row), dmg: halfLevel },
+  { cls: 'Vigilante', n: 'fist of the avenger', at: 2, when: () => hasOption('Vigilante', 'Fist of the Avenger'), fits: named('unarmed strike', 'gauntlet'), dmg: n => Math.min(5, halfLevel(n)) },
+  ...['Barbarian', 'Barbarian (Unchained)'].map(cls => ({ cls, n: 'savage hurl', at: 2, when: () => hasOption(cls, 'Savage Hurl'), fits: (w, base, row) => row.abil === 'Dex' && madeAtRange(w, row) && thrownWeapon(w), atk: savageHurl })),
+  { cls: 'Slayer', arch: 'Butterfly Blade', n: "butterfly's kiss", at: 3, fits: named('butterfly sword'), atk: everyFrom(3, 6, 3), grow: everyFrom(3, 6, 3) },
+  { cls: 'Skald', arch: 'Hidden Orc Hold War Drummer', n: 'deadly rhythm', at: 3, fits: named('club', 'greatclub'), dmg: everyFrom(3, 4, 5) },
 ];
 /** Those features for one attack row: [{ src, atk, dmg, crit, multi }]. A weapon that is not in the equipment table (technological
     weapons) still counts by its name. */
 /** An iron tyrant's gauntlets and armor spikes hit as a warpriest's sacred weapon does. */
 const ironFist = base => { const n = levelsIn('Antipaladin', C.level); return n >= 2 && hasArch('Iron Tyrant') && /^(?:spiked )?gauntlets?$|^armor spikes$/i.test(base || '') ? [{ src: 'Iron fist', dice: sizedDice('Warpriest', 'Sacred Weapon Damage', n) }] : []; };
-function classWeaponMods(weapon, base, row, M) {
+function classWeaponMods(weapon, base, row, M, dmgAbil) {
   const w = weapon || { n: base };
-  return ironFist(base).concat(WEAPON_BONUS.map(r => ({ r, n: levelsIn(r.cls, C.level) })).filter(({ r, n }) => n >= r.at && classRowOn(r) && r.fits(w, base, row))
+  return ironFist(base).concat(WEAPON_BONUS.map(r => ({ r, n: levelsIn(r.cls, C.level) })).filter(({ r, n }) => n >= r.at && classRowOn(r) && r.fits(w, base, row, dmgAbil))
     .map(({ r, n }) => { const up = r.up ? r.up(n, base) : 0, more = typeof r.dmg === 'function' ? r.dmg(n) : r.dmg || 0, abil = r.abil && row.dmgAbil !== r.abil ? M[r.abil] : 0; // a row already set to add Dex to damage has it
-      return { src: `${r.arch || r.cls}: ${r.n}${abil ? ` (${r.abil}${more ? ' +' + more : ''})` : ''}`, atk: up, dmg: up + more + abil, crit: r.crit, multi: r.multi }; }));
+      return { src: `${r.arch || r.cls}: ${r.n}${abil ? ` (${r.abil}${more ? ' +' + more : ''})` : ''}`, atk: up + (r.atk ? r.atk(n, M) : 0), dmg: up + more + abil, grow: r.grow ? r.grow(n) : 0, crit: r.crit, multi: r.multi }; }));
 }
 
 /** The ability a row attacks with: the one set on it, or Wisdom where a zen archer or the feat of the hidden hunt's god allows it for a bow and it is better. */

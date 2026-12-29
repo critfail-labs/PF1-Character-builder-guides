@@ -2,6 +2,44 @@
 
 Newest first. Developer notes written when each version was made: file names, data fields and save-format changes. For how to build, test and release the current version, see README.md and RELEASE.md.
 
+## v0.58 (class and archetype faults, archetype powers on their own, plans read whole, Legacy builds removed)
+REV 59, no migration step; same rules data as v0.57. New class picks are saved like all others (`C.choices`).
+
+### Class and archetype faults
+New class picks are saved like all others (`C.choices`): `Magus.mastered`, `Barbarian.pit`, `Kineticist.metakinetic`, `Psychic.remade`, `Sacred Sentinel.renewed`.
+
+- **Daily uses**: Shadow Call ("levels attained beyond 4th" is read right, 81-uses-text.js); **Wild Link** of the Green Faith Acolyte gives wild shape more uses and a higher level, and wild shape itself to one without it (`wildLink()`, 37-wild-shape.js); **Renewed Bonds** of the Sacred Sentinel count for smite evil, challenge or blessings and the divine bond (new 35-prestige-levels.js: a prestige class whose levels count for a feature of another class is one row there). Who has two such classes picks one.
+- **Crossblooded** sorcerers have only the powers they chose; those of the second bloodline were counted from the choice again (`counted` on a pick).
+- **Armor class**: Eldritch Armor (Esoteric Knight), Quarterstaff Defense (Staff Magus, with the staff first on the Attacks table), Shield-Hand (Strong-Side Boxer: always on, off with an off-hand or two-handed attack; it was a Play switch). Where the weapon in hand decides, the other case is a situational line.
+- **Attack rows** (`WEAPON_BONUS`, 33-class-attacks.js, has `atk`, `grow` and `when` now): Lethal Grace, Fist of the Avenger, Savage Hurl, Butterfly's Kiss, Deadly Rhythm. Savage Hurl took its Strength from the calculation before, so a character just opened could show another one's.
+- **Choices** that could not be made: Maneuver Mastery (a pick inside the arcana), Pit Fighter (both barbarians), Metakinetic Master, Remade Self (Fly, Haste and Heroism count). The suggested builds that have them name what they take (`PLAN_PICKS`).
+- **Mounts**: a Steed Lord's noble steed grows, with measured gait and rider's bond; the Asavir's blessings have their names, and the janni's roll-twice is there.
+- New test `class-faults.js`.
+
+### Archetype powers on their own
+The rules data gets it on every build, code-only builds too.
+
+- **489 powers of 181 archetypes** that stood only inside a longer text (deeds, bardic performances, raging songs, oath powers, revelations an oracle must take, black blade and phantom blade powers...) are features of their own, each with its level and text: class table, sheet, level-up panel, search, tactics and every export. New `archetype_powers.py`, run by `page_data.settle()`; it adds to `abil` and `gives` and keeps the new names in `split`.
+- Not split: lists the player picks from, effects of one single power, and what a homunculus or phantom has (on its own card). The tables in that file say which.
+- Where an entry only said "gains the following deeds", the class's own feature keeps its line and text.
+- **Daily uses** of 33 of these powers are counted now (Loyal Oath, Fade from Memory, Unravel...). Rows in `ARCH_POOL` (82-resources.js) where the text can't be read right.
+- Gone from the list of features: the columns of the Mirror Witch's table, the heading "Black Blade Ability Descriptions", and all four animals of a Wildsoul at once (the one picked still stands there).
+- New test `archetype-powers.js`.
+
+### Plans read whole
+The guides were right; `fromBuildPath()` (50-templates.js) dropped pieces of their plans.
+
+- **Level lines**: "Weapon Focus (sawtooth sabre) (bonus) from fighter", "Stunning Fist and Dodge (bonus)" and lines that start "Monk (Unchained) 2:" lost their feats (`pathFeats()`). 34 of 669 plans come out closer to their guide, 26 more feats as written, none fewer.
+- **Race**: a plan with a prestige class that writes "(human)" at a feat and offers a human is built as one, else that feat has no slot (the ninja and rogue shadowdancers).
+- **Skill ranks for a prestige class** follow the reviewed requirements ("5 ranks in all in Linguistics or Knowledge") and train the skills the plan's level lines name (`entrySkillPicks()`, 92-quick-skills.js).
+- Every prestige plan qualifies for its class now; `PLAN_OFF` in `tests/guide-plans.js` is empty, and the test checks four plans feat by feat.
+
+### Legacy builds removed
+- **The 514 "Legacy" builds and their button are gone** from the class lists and the play styles, and the search no longer finds them. Removed: 53-legacy.js, 53-legacy-data.js, tools/legacy_builds.js, `legacy-builds.js`, `--legacy` of tools/check_plans.js, the `note` of a listed build.
+- **Characters made from one stay whole**: their plan is a guide's build path or a row in 53-workshop-data.js, and those stay. After a new cut of the lists, leave the rows of builds that drop out where they are and add their names to `tests/off-list-builds.json`.
+- 231 of the 514 are still suggested on another list. "Every class, every plan" on the Start tab shows every build path of the guides, as before.
+- New test `off-list-builds.js`.
+
 ## v0.57 (a calmer look, named sigils, faults a review found)
 REV 58, no migration step, no new save field; same rules data as v0.56.1.
 

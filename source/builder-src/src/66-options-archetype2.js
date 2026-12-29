@@ -93,6 +93,9 @@ const terrainFx = bonus => (t, n) => { const v = bonus(n), w = `when in favored 
 const terrains = bonus => () => eachName(FAVORED_TERRAINS, terrainFx(bonus));
 const saveStep = (from, by = 4) => n => 1 + Math.floor((n - from) / by);
 const maneuvers = (names, fx) => () => eachName(names, fx);
+/** Pit fighter: a maneuver and whether its CMB or CMD goes up, each once. */
+const pitFighter = s => MANEUVER_KINDS.flatMap(m => [['CMB', `cmb insight +# when using ${lc(m)}`], ['CMD', `cmd insight +# vs ${lc(m)}`]].map(([to, fx]) => opt(`${m} (${to})`, () => fx.replace('#', armorWorn() ? 1 : 2), `+1 insight bonus on your ${to} ${to === 'CMB' ? 'for' : 'against'} this maneuver, +2 while you wear no armor.`)))
+  .filter(o => !s || !Object.entries(((C.choices || {})[s.cls] || {}).pit || {}).some(([k, v]) => v === o.n && +k !== s.k));
 const KNOWLEDGE_LIST = () => D.skills.filter(s => /^Knowledge/.test(s.n)).map(s => s.n);
 const picksAt = (levels, n) => levels.filter(l => l <= n).length;
 const SPECIAL_SCHOOLS = ['Abjuration', 'Conjuration', 'Divination', 'Enchantment', 'Evocation', 'Illusion', 'Necromancy', 'Transmutation'], ENERGIES = ['Acid', 'Cold', 'Electricity', 'Fire'];
@@ -103,6 +106,7 @@ const ROGUE_SKILLS = 'Acrobatics, Appraise, Bluff, Climb, Craft, Diplomacy, Disa
 const OWN_TEXT_PICKS = [
   // alchemist, barbarian
   ['Alchemist', 'Energist', 'energy', 1, 'Energy', { names: ['Positive energy', 'Negative energy'] }],
+  ...['Barbarian', 'Barbarian (Unchained)'].map(cls => [cls, 'Brutal Pugilist', 'pit', everyN(3, 3), 'Pit fighter: maneuver and bonus', { from: pitFighter }]),
   ['Barbarian', 'Hateful Rager', 'enemy', [2, 8, 14, 20], 'Favored enemy', { from: enemies('Barbarian', true) }], ['Barbarian', 'Hateful Rager', 'enemyUp', [8, 14, 20], 'Favored enemy whose bonus rises by 2', { names: FAVORED_TYPES }],
   ['Barbarian', 'Jungle Rager', 'terrain', 2, 'Home ground', { names: FAVORED_TERRAINS }], ['Barbarian', 'Invulnerable Rager', 'climate', 3, 'Extreme endurance', { from: () => ['cold', 'fire'].map(e => opt(`${e === 'cold' ? 'Cold' : 'Hot'} climate`, n => n >= 6 ? `resist:${e} =${Math.floor((n - 3) / 3)}` : '', 'As if using endure elements, for this climate.')) }],
   // favored terrains as a ranger's: another at each step, and one of them rises by 2

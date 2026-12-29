@@ -8,7 +8,8 @@
      PLAN_FIXES   { guide file: { plan: { levels: { 9: text }, build: { Race: text }, say: [[was, now]] } } }: picks and sentences
                     of a guide's plan that the rules don't allow, set right when the guide is opened (fullGuide): levels and build rows are replaced, say swaps a wording in the
                     build rows, items and running text. The PDF stays as printed.
-   Plans that are on the list no more are its legacy builds (53-legacy.js); a character made from one still opens with its plan. A class without a list shows its guide's plans, as before. */
+   A plan that leaves the lists is suggested no more, but its row in 53-workshop-data.js and its picks in 54-plan-picks-data.js stay: a
+   character made from it still opens with its plan (followedPath(), 68-steps.js; tests/off-list-builds.js). A class without a list shows its guide's plans, as before. */
 
 /** The class a list is written under: the versions of one class share it (Barbarian, Barbarian (Unchained)). */
 function listClass(cls) {
@@ -17,11 +18,11 @@ function listClass(cls) {
 }
 /** The list for a class. */
 const classList = cls => CLASS_BUILDS[listClass(cls)] || [];
-/** Its builds as this copy has them: [{ key, n, mix, why, note, score, ranks, race, g, bp } or the same with ready]; one that is missing is
-    left out. list: other rows of the same format (legacyList). */
-function classPlans(cls, list = classList(cls)) {
-  return list.flatMap(b => {
-    const own = { key: 'class|' + b.n, n: b.n, mix: b.mix, why: b.why || '', note: b.note || '', score: b.score, ranks: b.ranks, race: b.race || '', r: 0 };
+/** Its builds as this copy has them: [{ key, n, mix, why, score, ranks, race, g, bp } or the same with ready]; one that is missing is
+    left out. */
+function classPlans(cls) {
+  return classList(cls).flatMap(b => {
+    const own = { key: 'class|' + b.n, n: b.n, mix: b.mix, why: b.why || '', score: b.score, ranks: b.ranks, race: b.race || '', r: 0 };
     if (b.from === 'ready') { const ready = readyBuild(b.n); return ready ? [{ ...own, ready, bp: { name: ready.n, pitch: ready.pitch } }] : []; }
     const w = b.from === 'workshop' && WORKSHOP.find(x => x.n === b.n), g = w ? workshopGuide(w) : D.guide_list.find(x => x.guide === b.from); if (!g || (b.from === 'workshop' && !w)) return [];
     const plan = w ? workshopPlan(w) : (fullGuide(g).build_paths || []).find(p => p.name === b.n); if (!plan) return [];
@@ -29,16 +30,16 @@ function classPlans(cls, list = classList(cls)) {
   });
 }
 const planClasses = (bp, cls) => Array.isArray(bp.classes) && bp.classes.length ? classTally(bp.classes) : cls;
-/** Rows for the Start tab's list: strong ones, then fun ones, then the legacy builds if they are shown. */
+/** Rows for the Start tab's list: strong ones, then fun ones. */
 function classBuildRows(cls) {
   const row = p => { const text = p.why || p.bp.pitch || '', what = p.ready ? classTally(p.ready.pick.classLevels) : planClasses(p.bp, cls), rank = [`class|${cls}|${p.n}`, p.ranks, cls]; // 53-build-ranks.js
-    return `<tr data-q="${esc(lc([p.n, p.mix || 'legacy', what, text, p.bp.pitch, (p.bp.tags || []).join(' ')].join(' ')))}"><td><button class="btn pri" style="white-space:nowrap" data-act="classBuild" data-cls="${esc(cls)}" data-n="${esc(p.n)}" title="Build it at level ${C.level}, ready to play">Build it</button></td><td><b>${esc(p.n)}</b> <span class="small mut">${p.mix || ''}</span>${p.mix ? '' : LEGACY_CHIP}${rankBtn(...rank)}<div class="small mut">${esc(what)} · ${esc(text)}</div>${legacyNote(p)}${rankBox(...rank)}</td><td class="n">1–20</td><td class="small">${buildGuideBtn(p)} ${p.g && p.bp.page ? gLink(p.bp.page, p.g.title.replace(/ \(MF1\)$/, '') + ' p.' + p.bp.page, p.g) : 'Tested build'}</td></tr>`; };
-  const all = classPlans(cls); return [...['strong', 'fun'].flatMap(m => all.filter(p => p.mix === m).map(row)), legacyRows((LEGACY_CLASS_BUILDS[listClass(cls)] || []).length, () => legacyPlans(cls).map(row))];
+    return `<tr data-q="${esc(lc([p.n, p.mix, what, text, p.bp.pitch, (p.bp.tags || []).join(' ')].join(' ')))}"><td><button class="btn pri" style="white-space:nowrap" data-act="classBuild" data-cls="${esc(cls)}" data-n="${esc(p.n)}" title="Build it at level ${C.level}, ready to play">Build it</button></td><td><b>${esc(p.n)}</b> <span class="small mut">${p.mix}</span>${rankBtn(...rank)}<div class="small mut">${esc(what)} · ${esc(text)}</div>${rankBox(...rank)}</td><td class="n">1–20</td><td class="small">${buildGuideBtn(p)} ${p.g && p.bp.page ? gLink(p.bp.page, p.g.title.replace(/ \(MF1\)$/, '') + ' p.' + p.bp.page, p.g) : 'Tested build'}</td></tr>`; };
+  const all = classPlans(cls); return ['strong', 'fun'].flatMap(m => all.filter(p => p.mix === m).map(row));
 }
 /** The class's own plans in the "Start from a guide" list are replaced by its class builds, unless every plan is asked for. */
 const classBuildsShown = cls => !TPL_ALL && classList(cls).length > 0;
 function classBuildAct(t) {
-  const p = [...classPlans(t.dataset.cls), ...legacyPlans(t.dataset.cls)].find(x => x.n === t.dataset.n); if (!p) return;
+  const p = classPlans(t.dataset.cls).find(x => x.n === t.dataset.n); if (!p) return;
   if (p.ready) loadReady(p.ready); else qbBuildPlan(p.g, p.bp, PLAN_RACE + p.race);
 }
 /** A guide's plans with PLAN_FIXES put in; called once per guide, when its full text is unpacked. */

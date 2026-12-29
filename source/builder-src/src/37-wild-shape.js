@@ -153,25 +153,29 @@ const ELEMENT_ASPECTS = {
 const majorForm = aspect => ASPECT_FORMS[aspect] || ELEMENT_ASPECTS[aspect];
 const NO_SCENT = new Set(['Crocodile', 'Dolphin', 'Electric Eel', 'Falcon', 'Octopus', 'Peafowl']);
 
+/** Levels a green faith acolyte's wild link adds to the effective druid level of wild shape. */
+const wildLink = () => WILD_LINK_AT.filter(l => l <= levelsIn('Green Faith Acolyte', C.level)).length, WILD_LINK_AT = [2, 4, 6, 8, 9, 10];
 /** How the character uses wild shape: { cls, n, kind: 'druid' | 'shifter', rows, uses, says } or { none: why }; null without the class feature. */
 function wildSource() {
-  for (const r of WILD_OTHER) { const n = levelsIn(r.cls, C.level); if (n >= r.from && (!r.arch || hasArch(r.arch))) return { cls: r.cls, n, kind: 'druid', rule: Object.assign({}, r, { fixed: typeof r.fixed === 'function' ? r.fixed(n) : r.fixed }), uses: r.uses ? r.uses(n) : druidShapes(n, {}), says: [r.says].filter(Boolean), base: r.lvl(n) }; }
+  const link = wildLink();
+  for (const r of WILD_OTHER) { const n = levelsIn(r.cls, C.level); if (n >= r.from && (!r.arch || hasArch(r.arch))) { const more = r.cls === 'Shifter' ? 0 : link; return { cls: r.cls, n, kind: 'druid', rule: Object.assign({}, r, { fixed: typeof r.fixed === 'function' ? r.fixed(n) : r.fixed }), uses: r.uses ? r.uses(n + more) : druidShapes(n, {}, more), says: [r.says].filter(Boolean), base: r.lvl(n) + more }; } }
   const skin = skinSource(); if (skin) return skin; // 37-skinshaper.js
   const d = levelsIn('Druid', C.level);
   if (d) {
     const own = C.archetypes.filter(a => DRUID_ARCH.includes(a)).map(a => WILD_ARCH[a]), rule = Object.assign({}, ...own, { less: own.flatMap(r => r.less || []) });
     if (rule.none) return { cls: 'Druid', none: rule.none };
     if (!own.length && replacedBy('wild shape')) return null;
-    if (d >= (rule.from || 4)) return { cls: 'Druid', n: d, kind: 'druid', rule, uses: druidShapes(d, rule), says: own.map(r => r.says).filter(Boolean), base: d + (rule.by || 0) };
+    if (d >= (rule.from || 4)) return { cls: 'Druid', n: d, kind: 'druid', rule, uses: druidShapes(d, rule, link), says: own.map(r => r.says).filter(Boolean), base: d + (rule.by || 0) + link };
   }
   const s = levelsIn('Shifter', C.level), later = WILD_OTHER.find(r => r.cls === 'Shifter' && hasArch(r.arch));
   if (s >= 4 && later) return { cls: 'Shifter', none: `Your archetype changes shape from ${ordinalOf(later.from)} level.` };
   if (s >= 4) return { cls: 'Shifter', n: s, kind: 'shifter', says: hasArch('Feyform Shifter') ? ['A fey form lasts 1 minute for each hour of wild shape you spend. Read the fey for what it adds, and tell your GM which one it is.'] : [], rule: hasArch('Feyform Shifter') ? { fixed: feyForms(s) } : {}, base: s };
-  return vmcWild(); // 66-variant-multiclass.js
+  const other = vmcWild(); if (other) return other; // 66-variant-multiclass.js
+  return link >= 4 ? { cls: 'Green Faith Acolyte', n: link, kind: 'druid', rule: {}, uses: druidShapes(link, {}), says: ['Wild link gives you the wild shape of a druid of that level.'], base: link } : null;
 }
-/** A druid's uses a day: a number, or 'at will'. */
-function druidShapes(n, rule) {
-  const e = n + (rule.usesBy || rule.by || 0); if (n < (rule.from || 4)) return 0;
+/** A druid's uses a day: a number, or 'at will'. more: levels of other classes that add to it. */
+function druidShapes(n, rule, more = 0) {
+  const e = n + more + (rule.usesBy || rule.by || 0); if (n < (rule.from || 4)) return 0;
   return e >= 20 ? 'at will' : Math.max(1, Math.min(8, Math.floor(e / 2) - 1) - (rule.less || []).filter(l => l <= n).length);
 }
 const druidWildUses = () => { const w = wildSource(); return w && w.cls === 'Druid' ? w.uses : 0; };

@@ -24,6 +24,7 @@ const POOL_RULES = {
   'Kineticist|burn': x => ({ v: 3 + x.M.Con, unit: 'points', note: `the most burn you can accept in a day; each point deals ${x.L} nonlethal damage` }),
   'Kineticist|internal buffer': x => ({ v: x.n >= 16 ? 3 : x.n >= 11 ? 2 : 1, unit: 'points', day: false, note: "kept until spent; a new day doesn't refill it" }),
   'Alchemist|mutagen': () => BREW_DOSE, 'Cavalier|tactician': x => ({ v: 1 + Math.floor((x.n + levelsIn('Battle Herald')) / 5), unit: 'times' }), // a battle herald's levels stack with it
+  'Green Faith Acolyte|wild link': () => { const w = wildSource(); return w && w.cls === 'Green Faith Acolyte' ? { v: w.uses, unit: 'times', n: 'Wild shape' } : null; },
   'Battle Herald|inspiring command': x => ({ v: 4 + x.M.Cha + 2 * (x.n - 1), unit: 'rounds', n: 'Inspiring command' }),
   'Wizard|arcane bond': () => /familiar/i.test(S(C.arcaneBond)) || !/object/i.test(S(C.arcaneBond)) ? null : { v: 1, unit: 'times', n: 'Bonded object', note: 'cast one spell from your spellbook' },
   'Hunter|animal companion': () => null, 'Hunter|second animal focus': () => null, 'Medium|spirit mastery': () => ({ v: 2, unit: 'times', n: 'Spirit surge without influence' }),
@@ -59,6 +60,7 @@ const ARCH_MORE = [
 ];
 /** Archetypes with their own numbers, where the archetype's text only says what differs: [archetype, feature key, unit, x => amount, note]. */
 const ARCH_POOL = [
+  ['Butterfly Blade', "butterfly's kis", 'times', x => everyFrom(6, 6, 3)(x.n), 'the knockout class feature of a brawler two levels lower'],
   ['Eldritch Scrapper', 'martial flexibility', 'times', x => 3 + half(x.n)],
   ...[['Mutation Warrior', 'mutagen'], ['Mutagenic Mauler', 'mutagen'], ['Mindchemist', 'cognatogen']].map(([a, k]) => [a, k, BREW_DOSE.unit, () => BREW_DOSE.v, BREW_DOSE.note]),
   ['Mad Dog', 'rage', 'rounds', x => x.n >= 4 ? rageRounds(x.n - 3, x.M) : 0], ['Arcane Bomber', 'bomb', 'times', x => atLeast1(x.n + x.M.Int)],
@@ -69,6 +71,9 @@ const ARCH_POOL = [
   ['Spellbreaker', 'teamwork feat', 'times', () => 0], ['Sworn of the Eldest', 'teamwork feat', 'times', () => 0], ['Courtly Hunter', 'teamwork feat', 'times', () => 0], // no bonus teamwork feats to change
   ['Hidden Name 94 Swashbuckler', 'charmed life', 'times', x => everyFrom(10, 4, 3)(x.n)], ['Inspired Blade', 'inspired panache', 'points', x => atLeast1(x.M.Cha) + atLeast1(x.M.Int)],
   ['Mastermind', 'a quiet word', 'times', x => 1 + everyFrom(3, 3)(x.n)], ['Storyteller', "storyteller's performance", 'rounds', x => x.n >= 2 ? 4 + x.M.Cha + 2 * (x.n - 1) : 0], // as a bard of the same level
+  ['Watersinger', 'lifewater', 'times', () => 0], ['Tatterdemalion', 'moth-eaten', 'times', x => x.n], // costs a round of performance (its text counts lore master); once a day per level
+  ['Fiendish Vessel', 'fiendish divination', 'times', x => x.n >= 13 ? 3 : 1], ['Fiendish Vessel', 'extra divination', 'times', () => 0], ['Triadic Priest', 'bonded ritual', 'times', x => x.n >= 8 ? 1 : 0], ['Possessed Oracle', 'two mind', 'times', x => x.n >= 7 ? 1 : 0],
+  ['Hermit', "recluse's stride", 'times', x => x.n >= 10 ? 3 + x.M.Cha : 0], ['Witchguard', 'defend charge', 'times', x => 1 + everyFrom(4, 3)(x.n)],
   ['Mindblade', 'psychic pool', 'points', x => atLeast1(half(x.n)) + x.M.Int],
 ];
 /** Favored class bonuses to a pool: [class, words of the option, feature key]. The amount is the option's own fraction. */
@@ -120,14 +125,14 @@ function resourcesNow(R) {
   for (const f of list) {
     const k = featKey(f.n), id = f.cls + '|' + k; if (taken.has(id) || (/^(summon monster|gate$)/.test(k) && k !== 'summon monster i' && archKey(f.cls) === 'summoner')) continue; // one pool for every summon monster
     if (f.cls === SOUL_CLASS) continue; // borrowedUses (57-soul-orthodoxy.js)
-    const x = Object.assign(xOf(f.cls, levelsIn(f.cls, L)), { at: f.n0 }), swap = POOL_ABIL.find(([a, , , re]) => hasArch(a) && re.test(k)); if (swap) x.M = Object.assign({}, x.M, { [swap[1]]: x.M[swap[2]] });
+    const x = Object.assign(xOf(f.cls, featureLevel(f.cls, k, L)), { at: f.n0 }), swap = POOL_ABIL.find(([a, , , re]) => hasArch(a) && re.test(k)); if (swap) x.M = Object.assign({}, x.M, { [swap[1]]: x.M[swap[2]] });
     const own = ARCH_POOL.find(([a, key]) => key === k && hasArch(a)), rule = POOL_RULES[id], read = t => { const o = ownText(t); if (!o || texts.has(f.cls + o)) return null; texts.add(f.cls + o); const u = usesIn(o, x) || (POOL_NAME.test(k) ? poolIn(o, x) : null); return u && u.unit === 'times' && /^(grit|panache)$|\bpool$/.test(k) ? Object.assign(u, { unit: 'points' }) : u; };
     const u = own ? { v: own[3](x), unit: own[2], note: own[4] } : (f.arch && read(archFeatureText(f.arch, f.archName || f.n))) || (f.arch && !f.archName ? null : rule ? rule(x) : read(featureText(f.cls, f.n)));
     if (u) push(Object.assign({ key: 'ft:' + id, n: resourceName(f.n), cls: f.cls, f: k, src: classFeatureSource(f) }, u));
   }
   const instead = new Set(rows.map(r => POOL_INSTEAD[r.f]).filter(Boolean)); if (instead.size) rows.splice(0, rows.length, ...rows.filter(r => !instead.has(r.f)));
-  // 3. class choices: the powers a bloodline, school or order holds, or the pick itself
-  for (const p of choicePicks()) { if (!p.rec || !p.rec.text || p.held) continue; const n = levelsIn(p.cls, L), x = xOf(p.cls, n);
+  // 3. class choices: the powers a bloodline, school or order holds, or the pick itself (counted: the class module has them already)
+  for (const p of choicePicks()) { if (!p.rec || !p.rec.text || p.held || p.counted) continue; const n = featureLevel(p.cls, featKey(p.label), L), x = xOf(p.cls, n);
     if (/^mysteries|mystery/i.test(p.label)) continue; // its revelations are picks of their own
     const ps = HOLDS_POWERS.test(p.grp + ' ' + p.label) || /Spirit Ability:/.test(p.rec.text) ? heldPowers(p.rec, x.M, n) : [];
     if (ps.length) { powerResources(ps, x).forEach(r => push(Object.assign(r, { src: choiceSource(p) }))); continue; }

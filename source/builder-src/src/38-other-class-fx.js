@@ -103,8 +103,16 @@ const studiedCombat = (n, more = 0) => { const v = halfLevel(n), far = hasOption
 const unchainedRage = n => { const v = n >= 20 ? 4 : n >= 11 ? 3 : 2; return `attack:melee +${v}; damage:melee +${v}; will +${v}; ac rage -2; hp +${v * C.level}`; };
 const inspiredRage = n => { const v = n >= 16 ? 6 : n >= 8 ? 4 : 2; return `Str morale +${v}; Con morale +${v}; will morale +${1 + Math.floor(n / 4)}; ac rage -1`; };
 const shieldAlly = n => { const v = n >= 12 && !replacedBy('greater shield ally') ? 4 : 2; return `ac shield +${v}; saves circumstance +${v}`; };
+/** The enhancement bonus of the armor or shield worn. */
+const ownEnhancement = kind => Math.max(0, ...C.gear.filter(g => !g.off && !g.forComp && gearKind(g) === kind).map(g => +g.enh || +(/\+(\d)/.exec(g.item || '') || [])[1] || 0));
 /** Enhancement a class adds to worn armor or a shield: with its own, at most +5. */
-const upToFive = (v, kind) => { const own = Math.max(0, ...C.gear.filter(g => !g.off && !g.forComp && gearKind(g) === kind).map(g => +g.enh || +(/\+(\d)/.exec(g.item || '') || [])[1] || 0)); return Math.max(0, Math.min(v, 5 - own)); };
+const upToFive = (v, kind) => Math.max(0, Math.min(v, 5 - ownEnhancement(kind)));
+/** Eldritch armor: an enhancement bonus on the armor or the shield, whichever gains more. It doesn't add to their own. */
+function eldritchArmor(n, M, R) {
+  if (!hasOption('Esoteric Knight', 'Eldritch Armor')) return '';
+  const v = Math.min(5, n, Math.max(M.Int, M.Cha)), armor = R.armor ? v - ownEnhancement('armor') : 0, shield = shieldInUse(R.E) ? v - ownEnhancement('shield') : 0;
+  return armor > 0 && armor >= shield ? `ac armor +${armor} stacks` : shield > 0 ? `ac shield +${shield} stacks` : '';
+}
 const elementalOverflow = (n, abils, type) => { // the size bonuses a kineticist has while at 3, 5 and 7 points of burn: [[effects, state]]
   if (n < 6) return [];
   const out = [], burn = n >= 16 ? 7 : n >= 11 ? 5 : 3, add = (...l) => out.push([l.map(([a, v]) => `${a} ${type} +${v}`).join('; '), `Overflow (${burn}+ burn): ${l.map(x => x[0]).join(', ')}`]);
@@ -124,6 +132,8 @@ const RESONANT = {
   'Transmutation Implements': n => { const v = 2 + 2 * Math.floor(n / 6); return PHYSICAL.map(a => [1.5 * v, `${a} enhancement +${v}`, a]); },
 };
 const inIdentity = 'Vigilante identity';
+/** Whether the Attacks table has an attack that takes the off hand. */
+const offHandAttacking = () => C.attacks.some(a => a.hand === 'off' || a.hand === 'two');
 
 const OTHER_CLASS_FX = {
   'Barbarian (Unchained)': [
@@ -150,7 +160,7 @@ const OTHER_CLASS_FX = {
     ['Mutagenic Mauler', 'beastmorph', 4, n => `speed enhancement +${n >= 18 ? 20 : n >= 13 ? 15 : 10}${n >= 9 ? `; sense:darkvision =30; speed:climb =${n >= 18 ? 30 : 15}` : ''}`, 'In mutagenic form'],
     ['Steel-Breaker', 'exploit weakness', 5, 'attack +2', 'Exploit weakness'],
     ['Steel-Breaker', 'sunder training', 3, n => { const v = n >= 7 ? 2 + Math.floor((n - 3) / 4) : 0; return `cmb +${v ? v : 2} when sundering; cmd +${v ? v : 2} vs sunder${v ? `; cmb +${v - 1} when disarming; cmd +${v - 1} vs disarm` : ''}`; }],
-    ['Strong-Side Boxer', 'shield-hand', 1, n => `ac natural +${Math.min(5, 1 + Math.floor(n / 5))}`, 'Shield-hand'],
+    ['Strong-Side Boxer', 'shield-hand', 1, n => `ac natural +${Math.min(5, 1 + Math.floor(n / 5))}${offHandAttacking() ? ' when your off hand makes no attacks' : ''}`],
     ['Turfer', 'favored turf', 3, 'init +2; cmb +1; cmd +1', 'On your turf'],
     ['Verdant Grappler', 'phytological anatomy', 11, 'saves +2 vs mind-affecting, paralysis, poison, polymorph, sleep and stunning effects'],
   ],
@@ -292,6 +302,7 @@ const OTHER_CLASS_FX = {
     ['', 'elaborate defense', 7, n => `ac dodge +${Math.floor(n / 3)} when fighting defensively`],
   ],
   'Feysworn': perAbility(MENTAL, '', 'alien mind', 5, a => `${a} sacred +4; saves sacred +4 vs mind-affecting effects`, 'Alien mind'),
+  'Esoteric Knight': [['', 'eldritch armor', 2, eldritchArmor]],
   'Hidden Golden Legionnaire': [['', 'intercept', 2, n => `cmb +${halfLevel(n)} when using Stand Still; cmd +${halfLevel(n)} vs moving through your squares`]],
   'Gray Corsair': [['', 'favored port', 1, `init +2; will +2; ${skillsTo('Bluff, Diplomacy, Intimidate, Knowledge (local)', 2)}`, 'In a favored port'], ['', 'know the ropes', 2, 'skill:Climb circumstance +4 when climbing ropes'], ['', 'slaver slayer', 3, n => `attack +${2 * Math.floor(n / 3)}; damage +${2 * Math.floor(n / 3)}`, 'Against slavers']],
   'Hidden Revolution Executioner': [['', 'anonymity', 1, n => skillsTo('Bluff, Disguise', `morale +${n}`, 'when hiding your identity')]],

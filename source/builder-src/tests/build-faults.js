@@ -9,10 +9,11 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   let n = 0, bad = 0; const ok = (what, pass, got = '') => { n++; if (!pass) { bad++; console.log('FAIL', what, JSON.stringify(got)); } };
   const errors = []; page.on('pageerror', e => errors.push(String(e)));
   await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button'));
-  /** Makes a listed build with Quick build; more: an expression on the made character. */
+  /** Makes a build with Quick build, a listed one or one that is on no list any more ("plan" or "plan|class"); more: an expression on the made character. */
   const make = (name, level, more = '0') => page.evaluate(([name, level, more]) => {
-    for (const lists of [PLAY_STYLE_BUILDS, CLASS_BUILDS, LEGACY_STYLE_BUILDS, LEGACY_CLASS_BUILDS]) for (const [key, list] of Object.entries(lists)) for (const x of list) {
-      const from = x.from || x[0], m = x.n ? x : x[4] || {}, [want, cls] = name.split('|'); if ((x.n || x[1]) !== want || cls && key !== cls) continue;
+    const off = { off: WORKSHOP.map(w => ({ from: 'workshop', n: w.n, cls: w.cls })).concat(D.guide_list.flatMap(g => (g.build_paths || []).map(p => ({ from: g.guide, n: p.name, cls: (g.classes || [])[0] })))) };
+    for (const lists of [PLAY_STYLE_BUILDS, CLASS_BUILDS, off]) for (const [key, list] of Object.entries(lists)) for (const x of list) {
+      const from = x.from || x[0], m = x.n ? x : x[4] || {}, [want, cls] = name.split('|'); if ((x.n || x[1]) !== want || cls && (x.cls || key) !== cls) continue;
       const s = styleSource(from, want), g = fullGuide(s.g), bp = from === 'workshop' ? s.bp : g.build_paths.find(q => q.name === want), style = PLAY_STYLES.find(z => z.id === key) || {}, show = showRule; showRule = () => {};
       C = Object.assign(blankFor('Bard'), { gambit: true, eitr: true, level }); qbBuildPlan(g, bp, PLAN_RACE + (m.race ?? s.race ?? style.race ?? '')); showRule = show; R = calc();
       return { bad: openItems(R).filter(o => o.bad && !/^Gambit: Summoner/.test(o.title)).map(o => o.title), feats: featSlots().filter(f => !f.fixed).map(f => ({ lvl: f.lvl, n: lc((f.bonus != null ? C.bonusFeats[f.bonus].n : C.feats[f.key]) || '') })),

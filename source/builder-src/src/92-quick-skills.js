@@ -46,20 +46,31 @@ function performSkills(written) {
 }
 /** The skills versatile performance already covers with a Perform skill: ranks there are wasted. */
 const performedSkills = sings => versatilePicks().filter(p => sings.includes(p)).flatMap(vpSkills);
+/** Which of two skills stands earlier among those wanted. */
+const firstWanted = (wanted, a, b) => { const at = n => { const i = wanted.indexOf(n); return i < 0 ? wanted.length : i; }; return at(a) - at(b); };
 /** One requirement ("Perform (act) or Perform (dance)", "Knowledge (any two)") as skills: those the plan names anyway, or the first. */
 function skillsAsked(text, wanted) {
   text = text.replace(ANY_PERFORM, 'Perform'); const two = /\(any two\)/.test(text), kind = /^(\w+)/.exec(text)[1], names = allSkillNames().filter(n => n.startsWith(kind + ' ('));
   const inner = /^\w+ \(([^)]+)\)$/.exec(text), listed = / or /.test(text) ? (inner ? inner[1].split(' or ').map(x => `${kind} (${x})`) : text.split(' or ')) : [];
   const from = listed.length ? listed : /\(any/.test(text) || text === kind && /^(Perform|Knowledge|Craft|Profession)$/.test(kind) ? names : [text], cs = classSkillList();
-  const best = [...from].sort((a, b) => wanted.includes(b) - wanted.includes(a) || inClassSkills(cs, b) - inClassSkills(cs, a));
+  const best = [...from].sort((a, b) => firstWanted(wanted, a, b) || inClassSkills(cs, b) - inClassSkills(cs, a));
   return best.slice(0, two ? 2 : 1).map(n => OLD_SKILLS[n] ?? n).filter(Boolean);
+}
+/** A row of ENTRY_ROWS (35-prestige-entry.js) as skills to train: "ranks 4 ×2 Knowledge" two of them, "total 5 Linguistics/Knowledge" all in one. */
+function entrySkillPicks(row, wanted) {
+  const m = /^(ranks|total) (\d+)(?: ×(\d))? ([^,]+)(?:, not (.+))?$/.exec(row); if (!m) return [];
+  const cs = classSkillList(), names = entryNames(m[4]), from = [...new Set(entrySkills(names, m[5]))], missing = names.filter(n => /^(Perform|Craft|Profession) \(/.test(n) && !from.includes(n)); // not on the list until someone adds it
+  return [...from, ...missing].sort((a, b) => firstWanted(wanted, a, b) || inClassSkills(cs, b) - inClassSkills(cs, a)).slice(0, +m[3] || 1).map(n => ({ n, v: +m[2] }));
 }
 /** What the prestige classes of all 20 planned levels ask for: [{ n, v, by }], v ranks in place by character level "by". */
 function entryRanks(wanted) {
-  const out = [], done = new Set();
+  const out = [], done = new Set(), path = followedPath(), lines = (path && path.levels || []).map(x => x.text).filter(t => /\d ranks?\b/.test(t)).flatMap(t => t.split(/\. |; /)).filter(t => /\d ranks?\b/.test(t));
+  wanted = [...skillsWritten(lines.join('; ')), ...wanted]; // "5 ranks each in Knowledge (religion) and Knowledge (history)" on a level line of the plan
   C.classLevels.forEach((c, i) => {
-    if (!i || done.has(c) || !D.classes[c] || CLS(c).kind !== 'prestige') return; done.add(c); const q = D.classes[c].req || {}, either = (q.text || []).map(t => /^Skills: (\D+) (\d+) ranks or \D+ \d+ ranks$/.exec(t)).find(Boolean);
-    for (const [sk, v] of either ? [[either[1], +either[2]]] : Object.entries(q.skills || {})) for (const n of skillsAsked(sk, wanted)) { const had = out.find(x => x.n === n); if (had) had.v = Math.max(had.v, v); else out.push({ n, v, by: i }); }
+    if (!i || done.has(c) || !D.classes[c] || CLS(c).kind !== 'prestige') return; done.add(c); const need = (n, v) => { const had = out.find(x => x.n === n); if (had) had.v = Math.max(had.v, v); else out.push({ n, v, by: i }); };
+    const own = (ENTRY_ROWS[c] || {}).skills; if (own) { for (const x of own.flatMap(row => entrySkillPicks(row, wanted))) need(x.n, x.v); return; }
+    const q = D.classes[c].req || {}, either = (q.text || []).map(t => /^Skills: (\D+) (\d+) ranks or \D+ \d+ ranks$/.exec(t)).find(Boolean);
+    for (const [sk, v] of either ? [[either[1], +either[2]]] : Object.entries(q.skills || {})) for (const n of skillsAsked(sk, wanted)) need(n, v);
   });
   const L = languagesNow(), rest = [...new Set(entryLanguages(L.auto.map(a => a.n)))]; // a language no other place takes: a rank in Linguistics
   const open = L.slots.filter(s => !s.opt && s.src !== 'Linguistics' && (!s.n || hasLang(rest, s.n)));

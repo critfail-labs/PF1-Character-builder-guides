@@ -1,9 +1,8 @@
 // How far is a build planned? Makes builds at high levels and lists what their plan names nowhere (Quick build picked it), what
 // doesn't work of what it names, and every rule problem. Format of the picks: src/54-plan-picks.js.
-// Usage: node check_plans.js <page.html> <out folder> [--only=<text or file>] [--picks=<file.json>] [--levels=16,20] [--draft] [--legacy] [--workers=4]
+// Usage: node check_plans.js <page.html> <out folder> [--only=<text or file>] [--picks=<file.json>] [--levels=16,20] [--draft] [--workers=4]
 //   --only    builds with this text in their name, class or play style, or a file with one build name a line; left out: every listed build
 //   --picks   try { "workshop" or guide file: { plan name: {...} } } without building the page again; it takes the place of those entries
-//   --legacy  the legacy builds (53-legacy.js) instead of the listed ones
 //   --draft   also writes draft.json: the plan's entry with everything Quick build picks today filled in, to correct by hand
 // Writes open.md (to read) and open.json: one row a build and level. Ends with 1 when a pick doesn't work or a rule is broken.
 const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/playwright'), fs = require('fs'), path = require('path');
@@ -13,10 +12,10 @@ const picks = opt('picks', '') ? JSON.parse(fs.readFileSync(opt('picks'), 'utf8'
 const made = [...new Set(draft ? [5, 8, 12, 16, 20, ...levels] : levels)].sort((a, b) => a - b);
 
 /** In the page: every listed build once, { from, name, race, w, sharp, says }. */
-function listedBuilds(legacy) {
+function listedBuilds() {
   const out = new Map(), add = (from, name, more, says) => { if (from === 'ready') return; const k = [from, name, more.w || '', !!more.sharp, more.race || ''].join('|'); const had = out.get(k); if (had) had.says += ' ' + says; else out.set(k, { from, name, race: more.race || '', w: more.w, sharp: more.sharp, says }); };
-  for (const s of PLAY_STYLES) for (const [from, name, , , more = {}] of (legacy ? LEGACY_STYLE_BUILDS : PLAY_STYLE_BUILDS)[s.id] || []) { const src = styleSource(from, name); if (src) add(from, name, { w: more.w, sharp: more.sharp, race: more.race ?? src.race ?? s.race ?? '' }, `${s.id} ${s.n} ${src.cls}`); }
-  for (const [cls, l] of Object.entries(legacy ? LEGACY_CLASS_BUILDS : CLASS_BUILDS)) for (const b of l) add(b.from, b.n, b, cls);
+  for (const s of PLAY_STYLES) for (const [from, name, , , more = {}] of PLAY_STYLE_BUILDS[s.id] || []) { const src = styleSource(from, name); if (src) add(from, name, { w: more.w, sharp: more.sharp, race: more.race ?? src.race ?? s.race ?? '' }, `${s.id} ${s.n} ${src.cls}`); }
+  for (const [cls, l] of Object.entries(CLASS_BUILDS)) for (const b of l) add(b.from, b.n, b, cls);
   return [...out.values()];
 }
 /** In the page: listens to the quick steps, so it is known what they picked. */
@@ -63,7 +62,7 @@ async function openPage(browser) {
   await page.evaluate(listen); await page.evaluate(picks => { if (picks.sets) { Object.assign(SPELL_SETS, picks.sets); } for (const [from, l] of Object.entries(picks)) if (from !== 'sets') PLAN_PICKS[from] = Object.assign({}, PLAN_PICKS[from], l); }, picks); return page;
 }
 (async () => {
-  const start = () => chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] }), first = await start(), page = await openPage(first), every = await page.evaluate(listedBuilds, opt('legacy', false)); await first.close();
+  const start = () => chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] }), first = await start(), page = await openPage(first), every = await page.evaluate(listedBuilds); await first.close();
   const wanted = every.filter(b => !only || (names ? names.includes(b.name) : lc(`${b.name} ${b.says}`).includes(lc(only)))), seen = new Set(), builds = wanted.filter(b => { const k = b.from + '|' + b.name + '|' + (b.w || '') + '|' + !!b.sharp; return !seen.has(k) && seen.add(k); }); // the race changes no pick worth a second look
   const done = []; let errors = 0;
   await Promise.all(Array.from({ length: Math.min(workers, builds.length) }, async (_, w) => { const browser = await start(), p = await openPage(browser);

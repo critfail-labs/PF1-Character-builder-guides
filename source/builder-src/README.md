@@ -1,4 +1,4 @@
-# MF1 Character Builder v0.57 (50 classes): source
+# MF1 Character Builder v0.58 (50 classes): source
 
 One offline HTML page that builds MathFinder 1st Edition characters, with ratings and build paths from the project's class, prestige and mythic guides. This folder makes that page. Three files go with this one:
 
@@ -42,7 +42,7 @@ Two ways to make a new page (from this folder; use `python3 -I`):
 1. **Full build** when the rules data, a guide or `build_data.py` changed:
 
        python3 -I build_data.py <builder-ref folder> data.json <class guide folder> <prestige guide folder>
-       python3 -I assemble.py "MathFinder 1e Character Builder v0.57 (50 classes).html"     # --plain: unpacked page for debugging
+       python3 -I assemble.py "MathFinder 1e Character Builder v0.58 (50 classes).html"     # --plain: unpacked page for debugging
 
    `build_data.py` takes, in each subfolder of each guide folder, the file with the highest ` vX.Y.json` version, so the guide folders must hold one subfolder per guide (rebuild symlinked folders if the guides sit flat, as in `Guide Data/`). Mini guides that aren't class guides (for example the Warpriest Racial Traits guide in `class-guides/output/`) must be left out of the folder you pass. The guide PDFs on the PC must be the same versions the data was built from, or the "guide p.N" links land on the wrong page.
 
@@ -91,6 +91,7 @@ Check after either build: splicing the source into its own page must give a byte
 - official options missing from the rules data, in `paizo-extra/` (gods, technology, archetypes; made by the importers in `tools/`, which the build doesn't need);
 - god names and their stand-ins: `paizo-extra/god-names.json`, `unnamed.py` (last step). Run `python3 -I tools/unname_source.py` after any change that brings a name into `src/`;
 - option lists of their own: `paladin_oaths.py`, `variant_multiclass.py`, `drakes.py`, `deities.py`;
+- powers inside a longer archetype entry (the deeds under "Deeds", the powers of an oath): `archetype_powers.py`. It runs from `page_data.settle()`, so a code-only build is enough after a change; what is a choice, an effect or a level the text doesn't give stands in its tables;
 - plain bonuses in racial traits, skill feats and magic items (`flat_bonuses.py`), class skills of classes, archetypes and choices (`class_skills.py`), speeds and class skills of racial traits (`race_moves.py`), what an archetype takes away and gives, picks at single levels included (`archetype_features.py`), bonus spells of mysteries, bloodlines, patrons, disciplines and spirits (`bonus_spells.py`), wild shape forms and familiars from the creature list (`forms.py`, `familiars.py`). Each has its list of reviewed exceptions at the top.
 
 The guide JSON is the source of every rating. Guide links open `<guide folder>/<guide file>.pdf` next to the page, so the PDFs in Character Builder must be the same versions the data was built from. Ratings keep `rating`, `note`, `page`, `min_level` and the Elephant in the Room (`eitr`) overlay.
@@ -152,10 +153,11 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 35-prestige-entry.js | what each prestige class asks for before its first level, as checks (`ENTRY_ROWS`, in the short wording explained at its top; `ENTRY_WORDS` reads it) and what the character is missing (`prestigeEntries`). It never stops anybody from taking the class: the Class tab, the steps and Rulings say what is missing |
 | 35-prestige-choices.js | prestige class picks that change the numbers (`PRESTIGE_CHOICES`): secrets, domains, terrain mastery, field training... |
 | 35-prestige-feats.js | bonus feats of prestige classes (`PRESTIGE_FEATS`) |
+| 35-prestige-levels.js | prestige class levels that count for a feature of another class (`LEVELS_COUNT`: Renewed Bonds); `featureLevel(cls, feature)` is the level to ask for |
 | 35-prestige-picks.js | prestige class picks read from the class text (`TEXT_PICKS`) |
 | 35-prestige.js | what prestige classes add: plain bonuses (`PRESTIGE_EFFECTS`), ability scores (`ABILITY_BOOSTS`), aligned classes (`ALIGNED`: Evangelist...) |
 | 36-archetype-bonds.js | companions, mounts, bonds and domains an archetype limits, changes or gives up (`BOND_RULES`, `DOMAIN_RULES`), and which class levels count for them |
-| 36-archetype-features.js | the features an archetype gives, by class level, and the text of each (`archFeatures`, `archFeatureText`) |
+| 36-archetype-features.js | the features an archetype gives, by class level, and the text of each (`archFeatures`, `archFeatureText`); cuts the text the way `entries()` in archetype_features.py does, so change both together |
 | 36-armor-abilities.js | armor and shield abilities that change a number |
 | 36-gear-kinds.js | weapon, armor, worn or in the pack (`gearKind`, `gearWorn`; also in saves), metal armor for druids and shifters |
 | 36-gear-charges.js | charges of wands and staves: bought (`made.charges`, in the name and the price) and left (`g.charges`); `chargesLeft` and `chargesMax` are the only readers |
@@ -314,7 +316,6 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 94-buffs.js | buff search and the Buffs card (B) |
 | 94-play.js | Build/Play mode, trackers, dice roller (P) |
 | 95-compare.js | compare two characters (C) |
-| 53-legacy.js, 53-legacy-data.js | builds that left the lists, behind a button; the data is written by `tools/legacy_builds.js` after every new cut |
 | 53-build-ranks.js | the graph button of a listed build: its rank at each of `RANK_LEVELS` as a line graph (`rankBtn`, `rankBox`, `rankGraph`); the numbers come with the lists |
 | 53-build-guides.js | the two or three page guide of one build ("Guide" beside it): layout, race costs, number table, print; texts from build-guides.json |
 | 75-companion-guides.js | tested builds and guides for a class's creature: the box "Ready builds" (drop-down, "Use this build", what to cast now, yours beside the guide's), a guide of one Gambit character. `GUIDE_KINDS` has one row per kind of creature. Texts in companion-guides/, made into companion-guides.json by tools/companion_guides.py (text format at its top) |
@@ -400,7 +401,7 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | Suite | Checks |
 |---|---|
 | `run.js` (`--quick` for fewer levels; `--part=1/4` ... `--part=4/4` side by side to split it) | load time and errors; every class blank at levels 1, 4, 12, 20, as gestalt and multiclass pairs, every tab with the sheet open; full sample builds vs the guides' numbers; every build path as written, and those with a feat that isn't allowed there once more through Quick build, where all have to be |
-| `guide-plans.js` (also `--part=`) | suggested plans by Quick build at levels 1 and 3: an attack on the sheet, gold enough; plans of prestige guides at 20: they qualify for their class |
+| `guide-plans.js` (also `--part=`) | suggested plans by Quick build at levels 1 and 3: an attack on the sheet, gold enough; plans of prestige guides at 20: they qualify for their class; how level lines are read |
 | `prestige-entry.js` | requirements of all prestige classes: taking one is always possible, what is missing is said in three places |
 | `rule-warnings.js` | armor and shields without proficiency on attacks, Strength on bows, point buy, spells of another class, whole skill ranks, a character without a weapon |
 | `two-tabs.js` | the builder in two tabs: nothing is written over, both characters can be had back |
@@ -433,6 +434,7 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `sin-magic.js` | Hidden Sin Empire Specialist and the New Hidden Sin Empire Magic choice for all seven sins (slots, opposition schools, forbidden spells, Rulings), the spells and channel DCs of the Hidden Sin-Wizards campaign traits, options found under the book's own names |
 | `table-issues.js` | the problems the table simulations logged: speed, feature text, weapon feats, phone width, class order, repeated feats, class AC and saves, Shield Focus, holy symbol, weapon proficiency, caster level, bombs, damage reduction, worn or in the pack, metal armor |
 | `archetypes.js` | the Goliath Druid by hand (spell, wild shape, companion, domains), samples of every kind of archetype change, and every row of the archetype tables: archetype, spells, domains, companions, skills and feats exist and apply once |
+| `archetype-powers.js` | powers that stand inside a longer archetype entry (deeds, performances, oath powers): each has a level and a text of its own and comes at that level; samples and daily uses by hand; lists to pick from stay choices |
 | `background-skills.js` | background skills: ranks typed in one box, who pays, saves up to v0.47, rule on and off, Quick build, sheet, level-up panel, phone width |
 | `familiar.js` | familiars against numbers worked out by hand, every class and archetype that gives one, improved familiars, the familiar adept, quick build |
 | `phantoms.js` | every emotional focus, the phantom archetypes, the ready phantom builds at all 20 levels and their guides |
@@ -470,7 +472,7 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `roll20-late-helper.js` | a kept character's Roll20 link is picked up also when Chrome adds the helper after the builder has started (v0.52) |
 | `build-faults.js` | the faults found while writing the build guides (v0.48): prestige entry, feats and ranks that stay when the level goes up, uses a day, eidolon points |
 | `disguise.js` | The Disguise build Rodger at six levels and the rules it leans on: seance boon, luck, kits, No Name, requirements, archetypes of two classes |
-| `legacy-builds.js` (third argument as `play-styles.js`) | builds that left the lists: found, on no list twice, no guide plan lost, shown and hidden by the button, each builds at 5 and 20 |
+| `off-list-builds.js` | builds that left the lists (`off-list-builds.json` names them): a character that follows one still opens with its whole plan; no button or label for them is left |
 | `class-builds.js` (third argument as `play-styles.js`) | the suggested builds of each class: found, strong and fun in balance, legal and within wealth at five levels, corrected guide plans, old saves keep a plan that is no longer suggested |
 | `feat-repeats.js` | feats that can be taken more than once (34-feat-repeats.js): how often by their text, no warning on allowed copies, a warning on the others, both feat lists |
 | `feat-list.js` | the Feats tab at 320 to 780 px (read, move, clear, choose, nothing wider than the screen), the free feats switch, and every feat with a choice inside: each choice has its text and can be written into the feat and read again |
@@ -485,6 +487,7 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `quick-fill.js` | Quick build leaves nothing illegal or open for every class, the fill buttons, level-up panel, hit point methods, class switching, calculation speed |
 | `buffs.js`, `buffs-roll20.js` | every buff's effects, stacking, switching off, search and keyboard, hit points; the layer for a Roll20 sheet against the sheet's own sums, every class |
 | `core-classes.js`, `other-classes.js`, `other-class-states.js` | class powers, options, bonus feats and Play switches of core and base classes; of hybrid, occult, unchained, vigilante and prestige classes and every archetype |
+| `class-faults.js` | abilities that were missing or miscounted when the builder's characters were played on a virtual table: uses, armor class, attack rows, mounts, choices that must survive saving |
 | `missing-options.js` | familiar archetypes, oaths, vows, masterpieces, NPC classes, optional rules, variant multiclassing, drakes, deities, left-out items |
 | `feats-races-gear.js` | feat, trait, racial and item bonuses, picks inside them, Play switches, prerequisites |
 | `natural-attacks.js`, `shifter-forms.js`, `companion-master.js`, `hybrid-occult.js`, `bloodrager-bloodlines.js` | natural attacks by source; rare shifter shapes; what a master's features give a companion; hybrid and occult archetypes |

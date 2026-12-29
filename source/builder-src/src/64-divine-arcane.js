@@ -97,7 +97,7 @@ CLASS_RULES.Warpriest = {
   attackMods(base, w, a, n) { return !replacedBy('sacred weapon') && this.sacred(base) ? [{ src: 'Sacred weapon', dice: sizedDice('Warpriest', 'Sacred Weapon Damage', sacredLevel(n)) }] : []; },
   calc(R, M, n, E) {
     const bl = blessingsHeld().map(blessRec).filter(Boolean);
-    R.warpriest = { n, fervor: n >= 2 && !replacedBy('fervor') ? Math.max(1, Math.floor(n / 2) + M.Wis) : 0, fdice: lastNum('Warpriest', n, /fervor (\d)d6/i), bless: replacedBy('blessings') ? 0 : Math.min(13, 3 + Math.floor(n / 2)),
+    R.warpriest = { n, fervor: n >= 2 && !replacedBy('fervor') ? Math.max(1, Math.floor(n / 2) + M.Wis) : 0, fdice: lastNum('Warpriest', n, /fervor (\d)d6/i), bless: replacedBy('blessings') ? 0 : Math.min(13, 3 + Math.floor(featureLevel('Warpriest', 'blessing') / 2)),
       dc: 10 + Math.floor(n / 2) + M.Wis, sw: sizedDice('Warpriest', 'Sacred Weapon Damage', sacredLevel(n)), swEnh: replacedBy('sacred weapon') ? 0 : lastNum('Warpriest', n, /sacred weapon \+(\d)/i), sa: replacedBy('sacred armor') ? 0 : lastNum('Warpriest', n, /sacred armor \+(\d)/i),
       // channel energy (4th): the fervor dice, two fervor uses each; positive or negative is C.channel (class choices card)
       chan: 0,

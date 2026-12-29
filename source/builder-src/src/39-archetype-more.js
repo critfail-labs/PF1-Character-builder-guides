@@ -6,6 +6,12 @@ const maneuverUp = (v, what) => n => (x => `cmb +${x} when ${what[0]}; cmd +${x}
 const lightOrNone = fx => armoredIn(['', 'light', null, undefined], fx);
 const hitAndHurt = v => n => (x => `attack +${x}; damage +${x}`)(v(n));
 const withShield = fx => (n, M, R) => shieldInUse(R.E) ? typeof fx === 'function' ? fx(n, M, R) : fx : '';
+/** Quarterstaff defense: the staff's enhancement bonus as a shield bonus, 3 more from 13th level. In hand when it leads the Attacks table. */
+function staffDefense(n) {
+  const rows = C.attacks.map(a => ({ a, x: weaponOf(a.base || a.weapon || a.name) })), i = rows.findIndex(({ x }) => sameWeapon('quarterstaff', x.base)); if (i < 0) return '';
+  const { a, x } = rows[i], own = a.enh !== '' && a.enh != null ? +a.enh : x.enh || 0, enh = tableState('Arcane pool: weapon') ? Math.max(own, Math.min(5, own + UP(1, 4, 5)(n))) : own, v = enh + (n >= 13 ? 3 : 0);
+  return v > 0 ? `ac shield +${v}${i ? ' when wielding your quarterstaff' : ''}` : '';
+}
 Object.assign(CLASS_FX_MORE, {
   'Fighter': [
     ['Airborne Ambusher', 'plummeting charge', 13, n => `attack:melee racial +${n >= 17 ? 4 : 2}`, 'Flying charge'],
@@ -63,7 +69,7 @@ Object.assign(CLASS_FX_MORE, {
     ['Greensting Slayer', 'arcane pool', 1, '', 'Arcane pool: weapon'], ['Greensting Slayer', 'arcane pool', 1, n => `sneak +${1 + Math.min(4, Math.floor((n - 1) / 4))}`, 'Arcane pool: sneak attack'], // sneak attack dice instead of a better weapon
     ['Eldritch Scion', 'eldritch pool', 4, n => `attack:melee +${everyFrom(1, 4, 5)(n)}; damage:melee +${everyFrom(1, 4, 5)(n)}`, 'Eldritch pool: weapon'],
     ['Armored Battlemage', 'medium armor', 1, armoredIn(['medium', 'heavy'], 'concentration +4 when casting defensively')], ['Armored Battlemage', 'arcane pool', 1, n => `ac armor +${UP(1, 4, 5)(n)} stacks`, 'Arcane pool: armor'],
-    ['Esoteric', 'ac bonus', 7, (n, M, R) => shieldInUse(R.E) || !['', 'light'].includes(R.armor || '') ? '' : `ac dodge +${n >= 13 ? 2 : 1}`], ['Magic Warrior', 'nameless mask', 1, saveVs(2, 'scrying')],
+    ['Staff Magus', 'quarterstaff defense', 7, staffDefense], ['Esoteric', 'ac bonus', 7, (n, M, R) => shieldInUse(R.E) || !['', 'light'].includes(R.armor || '') ? '' : `ac dodge +${n >= 13 ? 2 : 1}`], ['Magic Warrior', 'nameless mask', 1, saveVs(2, 'scrying')],
     ['Myrmidarch', 'armor mastery', 20, (n, M, R) => R.armor ? 'dr =5 vs —' : ''], ['Spell Dancer', 'spell dance', 1, n => (v => `speed enhancement +${10 * v}; ac dodge +${2 * v} vs attacks of opportunity for moving`)(up4(1)(n)), 'Spell dance'],
     ['Spell Dancer', 'dance of avoidance', 7, lightOrNone(n => `ac insight +${n >= 13 ? 4 : 2}`)],
   ],

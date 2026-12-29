@@ -59,8 +59,8 @@ const OF_BLOODLINE = { name: () => (bloodline() || { rec: {} }).rec.n }, OF_SCHO
 /** What the bloodline asks (rows of CLASS_CHOICES, 66-class-choices.js). */
 const SORCERER_CHOICES = [
   mutationChoice('Sorcerer'),
-  { id: 'second', arch: 'Crossblooded', at: 1, from: () => D.options.bloodline.filter(b => b.n !== (bloodline() || { rec: {} }).rec.n).map(b => ({ n: b.n, text: b.text })), label: 'Second bloodline' },
-  { id: 'power', arch: 'Crossblooded', at: BLOOD_STEPS, from: powerOffer, hide: s => bloodlines().length < 2 || bloodLost('powers').includes(s.k), label: 'Bloodline power' },
+  { id: 'second', arch: 'Crossblooded', at: 1, counted: true, from: () => D.options.bloodline.filter(b => b.n !== (bloodline() || { rec: {} }).rec.n).map(b => ({ n: b.n, text: b.text })), label: 'Second bloodline' },
+  { id: 'power', arch: 'Crossblooded', at: BLOOD_STEPS, counted: true, from: powerOffer, hide: s => bloodlines().length < 2 || bloodLost('powers').includes(s.k), label: 'Bloodline power' },
   { id: 'spell', arch: 'Crossblooded', at: SPELL_STEPS, from: spellOffer, hide: s => bloodlines().length < 2 || bloodLost('spells').some(x => x === true || x === s.k), label: 'Bloodline spell' },
   { id: 'dragon', at: 1, from: () => DRAGON_TYPES(), hide: () => !isBlood(/^Draconic/), under: OF_BLOODLINE, label: 'Dragon type' },
   { id: 'element', at: 1, opts: Object.entries(ELEMENT_TYPES).map(([k, [e]]) => [k, `${k}: ${e}`]), hide: () => !isBlood(/^Elemental/) || hasWild('Lifewater'), under: OF_BLOODLINE, label: 'Element' },

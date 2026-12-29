@@ -204,13 +204,14 @@ function isFeatureName(said, feat) {
   return /^[a-z]/.test(said) || FEATURE_NAMES.get().has(featureKey(said));
 }
 function pathFeats(frag) {
-  let s = String(frag).trim().replace(/^[A-Za-z][A-Za-z' -]*? \d+(?:st|nd|rd|th)?:\s*/, '').replace(/^(?:(?:bonus )?teamwork|style|bonus feat|bloodline feat|combat feat|feat|human|race|racial)\s*:\s*/i, '').replace(/\.$/, '');
+  let s = String(frag).trim().replace(/^[A-Za-z][A-Za-z' -]*?(?: \([A-Za-z ]+\))? \d+(?:st|nd|rd|th)?:\s*/, '').replace(/^(?:(?:bonus )?teamwork|style|bonus feat|bloodline feat|combat feat|feat|human|race|racial)\s*:\s*/i, '').replace(/\.$/, '');
   // where the feat came from, written around it: "(B) Rapid Shot", "Weapon Focus (katana) (human)", "Weapon Focus (wakizashi) (bonus: weapon training trick)"
   if (/\((?:free: )?(?:the )?(?:eidolon|companion|animal companion|familiar|mount|phantom|cohort)'?s? (?:feat|bonus feat)\)$/i.test(s)) return []; // the eidolon's or companion's own feat, not the character's
-  s = s.replace(/^\((?:B|bonus)\)\s*/i, ''); for (let k = 0; k < 2; k++) s = s.replace(/^(.+?)\s*\((?:B|bonus(?:[:;,][^)]*)?|human|race|racial|bonus feat)\)$/i, '$1');
+  s = s.replace(/(\(bonus\)) from .+$/i, '$1').replace(/^\((?:B|bonus)\)\s*/i, ''); for (let k = 0; k < 2; k++) s = s.replace(/^(.+?)\s*\((?:B|bonus(?:[:;,][^)]*)?|human|race|racial|bonus feat)\)$/i, '$1');
   s = s.replace(/\(([A-Z]\w+) \(([^()]+)\)\)$/, '($1 [$2])'); // "Skill Focus (Knowledge (arcana))"
   const exact = FEAT.get(lc(s)); if (exact) return isFeatureName(s, exact.n) ? [] : [exact.n];
   if (!findFeat(s.replace(/\s*\(.*$/, '')) && / or /.test(s)) s = s.split(/ or /)[0].trim(); // first of two choices
+  const both = s.split(/ and /); if (both.length > 1 && !findFeat(s.replace(/\s*\(.*$/, '')) && both.every(x => findFeat(x.replace(/\s*\(.*$/, '')))) return both.flatMap(pathFeats); // "Stunning Fist and Dodge (bonus)"
   const m = /^(.+?)\s*\(([^)]*)\)$/.exec(s);
   if (m && !/^Knowledge \[/.test(m[2]) && NOT_FEAT.test(m[2])) return []; // "Quick Study (talent)": a class talent, trick or power that shares a feat's name
   const f = findFeat(m ? m[1] : s); if (!f || isFeatureName(m ? m[1] : s, f.n)) return [];
@@ -270,7 +271,8 @@ function fromBuildPath(g, bp) {
   const part = re => (bp.build || []).filter(x => new RegExp(re, 'i').test(x.what)).map(x => x.text).join(' ');
   part.levels = (bp.levels || []).map(l => l.text).join('; ');
   // race: the first standard race named
-  const rt = part('^race'); const race = namesIn(rt, D.races.map(r => r.n))[0];
+  // or the human when a prestige class has to be entered with the human's bonus feat: "Fetchling or Human", "Dodge (human)"
+  const rt = part('^race'), races = namesIn(rt, D.races.map(r => r.n)); const race = seq.some(n => CLS(n).kind === 'prestige') && /\(human\)/i.test(part.levels) && races.includes('Human') ? 'Human' : races[0];
   if (race) { const r = c.race; r.mode = 'standard'; r.std = race; r.name = race; const m = /\+2 (Str|Dex|Con|Int|Wis|Cha)/.exec(rt); r.stdChoice = m ? m[1] : keyAbil(cls); }
   // scores: "Str 20 (18 + 2)" is bought 18. Otherwise the numbers are either bought or final; take the reading that fits the budget
   const st = part('^scores|^abilit'); const fin = {}, paren = {};

@@ -31,7 +31,6 @@ document.addEventListener('click', e => {
   else if (a === 'classBuild') return classBuildAct(t);
   else if (a === 'ready') return loadReady(readyBuild(t.dataset.n));
   else if (a === 'rank') return rankAct(t);
-  else if (a === 'legacy') return legacyAct(t);
   else if (a === 'style' || a === 'styleAll' || a === 'styleBuild') return playStyleAct(a, t);
   else if (a === 'eitrRefit') { confirmReplace(); const m = eitrRefitText(eitrRefit()); render(); return showRule(`<h3>Feats adjusted</h3><p>${esc(m || 'Nothing to change.')}</p><p class="small">Undo replace (top bar) brings the old feats back.</p>`); }
   else if (a === 'cls') { if (t.dataset.cls === C.cls) return playStyleAct('styleAll', t); setStyleClass(true); confirmReplace(); switchClass(t.dataset.cls); }

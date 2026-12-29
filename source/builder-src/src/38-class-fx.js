@@ -21,6 +21,8 @@ const courageAt = n => stepHeld('Bard', 'inspire courage')(Math.min(20, n + leve
 const bannerFx = lv => (n => (v => `saves morale +${v + 1} vs fear; attack morale +${v} when charging`)(n >= 10 ? Math.floor(n / 5) : 1))(lv + levelsIn('Battle Herald'));
 const challengeFx = n => `damage:melee +${n + gearLevels('challenge')}`;
 const smiteFx = (n, M) => [M.Cha > 0 && `attack +${M.Cha}; ac deflection +${M.Cha}`, `damage +${n + gearLevels('smite')}`].filter(Boolean).join('; ');
+/** The rage power savage hurl for a melee weapon when it is thrown; thrown weapons have it on the Attacks table (WEAPON_BONUS, 33-class-attacks.js). */
+const savageHurlThrown = (n, M) => `attack:ranged +${savageHurl(n, M)} when throwing a melee weapon`;
 const CLASS_FX = {
   'Alchemist': [
     ['', 'poison resistance', 2, poisonSteps('Alchemist', 10)],
@@ -95,7 +97,9 @@ const opposedAlignment = () => { const a = String(C.alignment || '').toUpperCase
 
 /* ----- states that depend on what was picked ----- */
 /** More functions like stateRows(), from other files (38-other-class-fx.js). */
-const STATE_ROWS = [];
+const STATE_ROWS = [
+  () => ['Barbarian', 'Barbarian (Unchained)'].filter(cls => levelsIn(cls) && hasOption(cls, 'Savage Hurl')).map(cls => [cls, 'savage hurl', savageHurlThrown]),
+];
 /** [[class, feature, class level, effects, state]] for the picks held: favored enemies and terrains, the mutagens an alchemist can brew. */
 function stateRows() {
   const out = [], n = levelsIn('Ranger'), r = CLASS_RULES.Ranger;
@@ -183,7 +187,7 @@ function classFxRows() {
   for (const [cls, n] of featureClasses()) {
     const all = [...(CLASS_FX[cls] || []), ...((typeof CLASS_FX_MORE !== 'undefined' && CLASS_FX_MORE[cls]) || [])];
     const mine = all.filter(r => r[0] && names.has(lc(r[0])) && hasArch(r[0])), same = r => mine.some(m => m[1] === r[1] && !m[4] === !r[4]);
-    for (const r of [...all.filter(r => !r[0] && !same(r) && !replacedBy(r[5] || r[1])), ...mine]) if (n >= r[2]) out.push({ cls, n, src: `${r[0] || cls}: ${r[1]}`, fx: r[3], state: r[4] });
+    for (const r of [...all.filter(r => !r[0] && !same(r) && !replacedBy(r[5] || r[1])), ...mine]) if (n >= r[2]) out.push({ cls, n, src: `${r[0] || cls}: ${r[1]}`, fx: r[3], state: r[4], lv: featureLevel(cls, featKey(r[1])) });
   }
   for (const [cls, name, fx, state] of [stateRows, ...STATE_ROWS].flatMap(f => f())) out.push({ cls, n: levelsIn(cls), src: `${cls}: ${name}`, fx, state });
   out.push(...borrowedRows()); // the Orthodoxy Soul's class ability (57-soul-orthodoxy.js)
@@ -196,7 +200,7 @@ function sharedRage(rows) {
   return rows.flatMap(r => r.state === 'Rage' ? versions.map(state => ({ ...r, state })) : [r]);
 }
 const EARLY = t => ABIL.includes(t) || /^(maxdex|acp|asf)$/.test(t); // calc() needs these before the ability modifiers
-const readFx = (r, M, R) => parseEffects(typeof r.fx === 'function' ? r.fx(r.n, r.cls ? modsFor(r.cls, M) : M, R) : r.fx, r.src);
+const readFx = (r, M, R) => parseEffects(typeof r.fx === 'function' ? r.fx(r.lv || r.n, r.cls ? modsFor(r.cls, M) : M, R) : r.fx, r.src);
 const NO_MODS = Object.fromEntries(ABIL.map(a => [a, 0]));
 /** Effects of class features. early: those on ability scores (collectEffects); then, with the modifiers known, all others (calc). */
 function classFx(early, R) {

@@ -24,14 +24,12 @@ function styleSource(from, name) {
   const base = w ? w.cls : (g.classes || []).find(c => D.classes[c] && D.classes[c].pick), cls = Array.isArray(bp.classes) && bp.classes.length ? classTally(bp.classes) : base || '';
   return { n: bp.name, cls, pitch: bp.pitch || '', page: w ? 0 : bp.page, g, bp, race: w ? w.race : undefined };
 }
-/** A style's builds that this copy has: [{ score, ranks, fun, race, note, ...styleSource }]. The lists never change, so they are made
-    once. legacy: those that were listed before (53-legacy.js). */
-function styleBuilds(id, legacy = false) {
-  const key = id + (legacy ? ' legacy' : '');
-  return PSTYLE.lists[key] = PSTYLE.lists[key] || ((legacy ? LEGACY_STYLE_BUILDS : PLAY_STYLE_BUILDS)[id] || []).flatMap(([from, name, score, ranks, more = {}]) => {
+/** A style's builds that this copy has: [{ score, ranks, fun, race, ...styleSource }]. The lists never change, so they are made once. */
+function styleBuilds(id) {
+  return PSTYLE.lists[id] = PSTYLE.lists[id] || (PLAY_STYLE_BUILDS[id] || []).flatMap(([from, name, score, ranks, more = {}]) => {
     const b = styleSource(from, name); if (!b) return [];
     const kind = more.race ?? b.race ?? ((PLAY_STYLES.find(s => s.id === id) || {}).race || ''); // the race it was tested with
-    return [Object.assign(b, { score, ranks, fun: more.fun || '', race: kind, note: more.note || '' }, (more.w || more.sharp) && { bp: Object.assign(tunedPlan(b.bp, more), { name: b.n }), tuned: [more.w && `with ${lc(more.w)}`, more.sharp && 'sharper ability scores'].filter(Boolean).join(', ') })]; });
+    return [Object.assign(b, { score, ranks, fun: more.fun || '', race: kind }, (more.w || more.sharp) && { bp: Object.assign(tunedPlan(b.bp, more), { name: b.n }), tuned: [more.w && `with ${lc(more.w)}`, more.sharp && 'sharper ability scores'].filter(Boolean).join(', ') })]; });
 }
 /** The class the card is filtered by, or '' for every class (until a class button is clicked, and after it is unpicked). */
 const styleClass = () => PREFS.styleCls ? C.cls : '';
@@ -47,15 +45,15 @@ function styleFits(id) {
   const s = PLAY_STYLES.find(x => x.id === id), cls = styleClass(), key = cls && archKey(cls), words = lc(PSTYLE.q).split(/\s+/).filter(Boolean);
   return b => styleOffered(b) && (!key || styleKeys(b).includes(key)) && words.every(w => styleText(s, b).includes(w));
 }
-function styleRow(b, id, i, legacy = false) {
-  const from = b.g && b.page ? gLink(b.page, b.g.title.replace(/ \(MF1\)$/, '') + ' p.' + b.page, b.g) : 'Tested build', rank = [`style|${id}|${legacy ? 'L' : ''}${i}`, b.ranks, (PLAY_STYLES.find(s => s.id === id) || {}).n]; // 53-build-ranks.js
-  return `<tr><td><button class="btn pri" style="white-space:nowrap" data-act="styleBuild" data-s="${id}" data-i="${i}"${legacy ? ' data-legacy="1"' : ''} title="Build it at level ${C.level}, ready to play">Build it</button></td><td><b>${esc(b.n)}</b>${b.fun ? ' <span class="chip">Fun pick</span>' : ''}${legacy ? LEGACY_CHIP : ''}${rankBtn(...rank)}<div class="small mut">${esc(b.cls)}${b.tuned ? `, ${esc(b.tuned)}` : ''} · ${esc(b.pitch)}</div>${typeof b.fun === 'string' && b.fun ? `<div class="small">${esc(b.fun)}</div>` : ''}${legacyNote(b)}${rankBox(...rank)}</td>${b.score == null ? '<td class="n" title="Not in the latest tests">–</td>' : `<td class="n" title="Better at this style's test than ${Math.min(99, b.score)}% of the builds tried">${b.score}</td>`}<td class="small">${buildGuideBtn(b)} ${from}</td></tr>`;
+function styleRow(b, id, i) {
+  const from = b.g && b.page ? gLink(b.page, b.g.title.replace(/ \(MF1\)$/, '') + ' p.' + b.page, b.g) : 'Tested build', rank = [`style|${id}|${i}`, b.ranks, (PLAY_STYLES.find(s => s.id === id) || {}).n]; // 53-build-ranks.js
+  return `<tr><td><button class="btn pri" style="white-space:nowrap" data-act="styleBuild" data-s="${id}" data-i="${i}" title="Build it at level ${C.level}, ready to play">Build it</button></td><td><b>${esc(b.n)}</b>${b.fun ? ' <span class="chip">Fun pick</span>' : ''}${rankBtn(...rank)}<div class="small mut">${esc(b.cls)}${b.tuned ? `, ${esc(b.tuned)}` : ''} · ${esc(b.pitch)}</div>${typeof b.fun === 'string' && b.fun ? `<div class="small">${esc(b.fun)}</div>` : ''}${rankBox(...rank)}</td>${b.score == null ? '<td class="n" title="Not in the latest tests">–</td>' : `<td class="n" title="Better at this style's test than ${Math.min(99, b.score)}% of the builds tried">${b.score}</td>`}<td class="small">${buildGuideBtn(b)} ${from}</td></tr>`;
 }
-/** The list of the open style: the strong half, then the fun half under its own heading, then the legacy builds if they are shown. */
+/** The list of the open style: the strong half, then the fun half under its own heading. */
 function styleRows(id) {
-  const fits = styleFits(id), listed = old => styleBuilds(id, old).map((b, i) => [b, i]).filter(([b]) => fits(b)); // i: its place in the whole list, which "Build it" uses
-  const rows = listed(false).map(([b, i]) => [b, styleRow(b, id, i)]), part = fun => rows.filter(([b]) => !!b.fun === fun).map(x => x[1]).join(''), fun = part(true);
-  return part(false) + (fun ? `<tr class="styleFun"><th colspan="4">Fun picks: less powerful, more unusual</th></tr>${fun}` : '') + legacyRows(listed(true).length, () => listed(true).map(([b, i]) => styleRow(b, id, i, true)));
+  const fits = styleFits(id), rows = styleBuilds(id).map((b, i) => [b, i]).filter(([b]) => fits(b)).map(([b, i]) => [b, styleRow(b, id, i)]), // i: its place in the whole list, which "Build it" uses
+    part = fun => rows.filter(([b]) => !!b.fun === fun).map(x => x[1]).join(''), fun = part(true);
+  return part(false) + (fun ? `<tr class="styleFun"><th colspan="4">Fun picks: less powerful, more unusual</th></tr>${fun}` : '');
 }
 /** The Start tab's card: whose builds it shows, the search box, the style buttons, and the builds of the one that is open. */
 function playStyleCard() {
@@ -67,16 +65,14 @@ function playStyleCard() {
 }
 /** The first time, going through all the builds is the slowest part of opening the page: everything else is shown before that. */
 function countStyles() {
-  readAhead(['PLAY_STYLES', 'PLAY_STYLE_BUILDS', 'CLASS_BUILDS', 'LEGACY_CLASS_BUILDS', 'WORKSHOP', 'buildguides'], () => { PSTYLE.counted = true; for (const [id, make] of [['styleBody', styleBody], ['tplTable', tplTable]]) { const el = document.getElementById(id); if (el) { el.innerHTML = make(); foldHints(document.getElementById('view')); stackTables(el.parentElement); } } });
+  readAhead(['PLAY_STYLES', 'PLAY_STYLE_BUILDS', 'CLASS_BUILDS', 'WORKSHOP', 'buildguides'], () => { PSTYLE.counted = true; for (const [id, make] of [['styleBody', styleBody], ['tplTable', tplTable]]) { const el = document.getElementById(id); if (el) { el.innerHTML = make(); foldHints(document.getElementById('view')); stackTables(el.parentElement); } } });
   return '<p class="small mut" style="min-height:11em">Looking up the tested builds…</p>';
 }
-/** The part of the card under the search box. Styles without a build that fits are left out; a search that only finds legacy builds shows their styles. */
+/** The part of the card under the search box. Styles without a build that fits are left out. */
 function styleBody() {
-  const count = old => PLAY_STYLES.map(s => [s, styleBuilds(s.id, old).filter(styleFits(s.id)).length, old]).filter(([, n]) => n);
-  let shown = count(false); if (!shown.length && PSTYLE.q.trim()) shown = count(true);
-  const open = (shown.find(([s]) => s.id === PSTYLE.open) || [])[0];
+  const shown = PLAY_STYLES.map(s => [s, styleBuilds(s.id).filter(styleFits(s.id)).length]).filter(([, n]) => n), open = (shown.find(([s]) => s.id === PSTYLE.open) || [])[0];
   if (!shown.length) return `<p class="small mut">${PSTYLE.q.trim() ? `Nothing found for "${esc(PSTYLE.q.trim())}"${styleClass() ? ` among the ${esc(lc(C.cls))} builds. "Show every class" looks through all of them` : ''}.` : `No tested build with ${esc(lc(C.cls))} yet.`}</p>`;
-  return `<div class="row clsbar">${shown.map(([s, n, old]) => `<button class="btn ${s === open ? 'pri' : ''}" data-act="style" data-s="${s.id}" aria-expanded="${s === open}" title="${esc(s.hint)}">${esc(s.n)} <span class="small">${n}${old ? ' legacy' : ''}</span></button>`).join('')}</div>
+  return `<div class="row clsbar">${shown.map(([s, n]) => `<button class="btn ${s === open ? 'pri' : ''}" data-act="style" data-s="${s.id}" aria-expanded="${s === open}" title="${esc(s.hint)}">${esc(s.n)} <span class="small">${n}</span></button>`).join('')}</div>
    ${open ? `<p class="small"><b>${esc(open.n)}:</b> ${esc(open.hint)} <span class="mut">Tested on: ${esc(open.test)}.</span></p>
    <table id="styleTable"><tr><th></th><th>Build</th><th class="n">Score</th><th>Guides</th></tr>${styleRows(open.id)}</table>
    <p class="hint">First the strong ones, best first: the top quarter of the builds tried for this style. Then about as many fun picks from the rest: unusual ideas that still work. The score is the share of that style's builds it did as well as or better than, over levels 5, 8, 12, 16 and 20 (100 = the best); the small graph button beside a name shows it level by level. Each build comes with a race made for it from 25 race points; a plan that needs its own race keeps it. "Build it" uses level ${C.level} from above and replaces the current character (Undo in the header).</p>` : ''}`;
@@ -87,6 +83,6 @@ function styleSearch(q) { PSTYLE.q = q; const body = document.getElementById('st
 function playStyleAct(a, t) {
   if (a === 'styleAll') { setStyleClass(!styleClass()); render(); const b = document.querySelector(t.closest('#playStyles') ? '#playStyles [data-act="styleAll"]' : `[data-act="cls"][data-cls="${CSS.escape(C.cls)}"]`); if (b) b.focus({ preventScroll: true }); return; }
   if (a === 'style') { PSTYLE.open = PSTYLE.open === t.dataset.s ? '' : t.dataset.s; render(); const b = document.querySelector(`#playStyles [data-act="style"][data-s="${t.dataset.s}"]`); if (b) b.focus({ preventScroll: true }); return; }
-  const b = styleBuilds(t.dataset.s, !!t.dataset.legacy)[+t.dataset.i]; if (!b) return;
+  const b = styleBuilds(t.dataset.s)[+t.dataset.i]; if (!b) return;
   if (b.ready) loadReady(b.ready); else qbBuildPlan(b.g, b.bp, PLAN_RACE + b.race);
 }

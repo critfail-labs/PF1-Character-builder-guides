@@ -19,7 +19,7 @@
            given (class level => names of the same kind the class gives by itself, for options that require one),
            optional (not counted as a to-do), repl (the class feature an archetype may replace; the pick is hidden then),
            info(R, n, value, slot) (HTML for the "What it does" column, e.g. channel dice), vp (a versatile performance pick),
-           sheet: false (the sheet shows it elsewhere), under (the choice this one belongs to; it is shown indented below it: 66-nested-choices.js),
+           sheet: false (the sheet shows it elsewhere), counted (the class module counts the uses of what it holds), under (the choice this one belongs to; it is shown indented below it: 66-nested-choices.js),
            lv (class level => the level an option's "min" is held against, for levels that stack with another class),
            eff (class level => the level the option's numbers count from), instead (66-options-archetype2.js),
            comp ('companion' | 'mount', or (value) => one of them: this pick gives an animal companion that uses the class
@@ -208,7 +208,7 @@ const choiceVal = s => s.sp.field ? (get(s.sp.field) || '') : ((((C.choices || {
 const choiceGrp = rec => rec && COPT.has(rec.grp) ? rec.grp : '';
 /** Every pick made: { cls, k (class level), depth (1 = belongs to the pick before it), label, n, rec, grp }, and held (66-module-picks.js) for a class module's own. */
 function choicePicks() {
-  const out = hookAll('chosen', (f, n, cls) => f(n).map(p => Object.assign({ cls, grp: '' }, p))).flat(); for (const [cls, n] of pickClasses()) for (const { s, depth } of nestSlots(choiceSlots(cls, n))) { const v = choiceVal(s); if (v && s.sp.sheet !== false) out.push({ cls, k: s.k, depth, label: s.sp.label.replace(/\s*\(.*\)$/, ''), n: s.sp.opts ? ((s.sp.opts.find(o => o[0] === v) || [v, v])[1].split(':')[0]) : v, rec: choiceRec(s.sp, v, s), grp: choiceGrp(choiceRec(s.sp, v, s)) }); }
+  const out = hookAll('chosen', (f, n, cls) => f(n).map(p => Object.assign({ cls, grp: '' }, p))).flat(); for (const [cls, n] of pickClasses()) for (const { s, depth } of nestSlots(choiceSlots(cls, n))) { const v = choiceVal(s); if (v && s.sp.sheet !== false) out.push({ cls, k: s.k, depth, counted: !!s.sp.counted, label: s.sp.label.replace(/\s*\(.*\)$/, ''), n: s.sp.opts ? ((s.sp.opts.find(o => o[0] === v) || [v, v])[1].split(':')[0]) : v, rec: choiceRec(s.sp, v, s), grp: choiceGrp(choiceRec(s.sp, v, s)) }); }
   return out;
 }
 function choiceCard(cls, n, R) {

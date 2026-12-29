@@ -16,6 +16,9 @@ PARTS = {"bardic performance": PERFORMANCES, "raging song": SONGS}
 NOT_FEATURES = re.compile(r"(class )?skills?\b|.*\bproficienc|alignment|code of conduct|ex-|languages?$|bonus languages|favored class|role$|(bonus )?feats?$|hit d|recommended|associated|parent class|deity|race$|requirements?$|starting statistics|\d+th-level advancement", re.I)
 LISTED = re.compile(r"(?:the )?following .{0,90}\b(?:complement|compl[ei]ment|fit|suit|are)\b|.{0,80}\bcomplement", re.I)
 HEADING = r"(?:^|\n)[ \t]*%s(?: ?\((?:Ex|Su|Sp|Ps)[^)\n]*\))? ?:"
+KIND = r"\((?:\w+, )?(?:Ex|Su|Sp|Ps)\b[^)\n]*\)"
+HEADING_LOOSE = r"(?:(?:^|\n)[ \t]*|(?<=[.!?] ))%s(?:\*? ?" + KIND + r"\*? ?:?(?=\s)|\*:)"  # "Umbral Shroud (Su) When ...", "Opening Shot (Ex)*: ...", or in the middle of a line
+FOLLOWS = r"\n(?:Code of Conduct|Oath Spells|Deities|Mercy \(Su\)|Recommended [A-Z][a-z]+|Phantom Weapon Ability Descriptions|Table[^\n]*):?(?=\s|$)"
 LEVEL = re.compile(r"\b(?:at|starting at|beginning at|upon reaching|by|when \w+ reaches) (\d+)(?:st|nd|rd|th)[ -]level", re.I)
 GROWS = re.compile(r"\b(?:increases?|improves?|additional|further|thereafter)\b", re.I)
 def key(s):
@@ -56,15 +59,20 @@ def lost(rec, text, repl):
     for whole, parts in PARTS.items():
         if any(key(x) == whole for x in out): out += [x for x in parts if x not in out]
     return out
-def gained(rec, a, text):
-    feats, names = class_features(rec), list(dict.fromkeys(re.sub(r"\s*\([^)]*\)\s*$", "", n) for n in a.get("abil") or []))
+def entries(a, text):
+    """[(name, text)] of the archetype's features (abil) in the order of its text. archSpots() in src/36-archetype-features.js cuts the same way."""
     spots = []
-    for n in names:
-        m = re.search(HEADING % re.escape(n), text)
+    for n in dict.fromkeys(re.sub(r"\s*\([^)]*\)\s*$", "", n) for n in a.get("abil") or []):
+        m = next(filter(None, (re.search(h % re.escape(n), text) for h in (HEADING, HEADING_LOOSE))), None)
         if m: spots.append((m.start(), m.end(), n))
-    spots.sort(); out = []
-    for i, (_, at, n) in enumerate(spots):
-        body = text[at:spots[i + 1][0] if i + 1 < len(spots) else len(text)].strip()
+    spots.sort()
+    return [(n, after(text[at:spots[i + 1][0] if i + 1 < len(spots) else len(text)])) for i, (_, at, n) in enumerate(spots)]
+def after(body):
+    """The text of one feature without what follows it: the oath's spells and code, and "At 5th level she gains the following ..." before the next."""
+    return re.sub(r"\n[^\n]*\b(?:gains?|learns|use) the following [^\n.]*\.$", "", re.split(FOLLOWS, body, maxsplit=1)[0].strip()).strip()
+def gained(rec, a, text):
+    feats, out = class_features(rec), []
+    for n, body in entries(a, text):
         if NOT_FEATURES.match(n) or len(body) < 10 or LISTED.match(body): continue
         if re.match(r"[^.]*\b(?:do|does) not (?:gain|have|receive|get)\b[^.]*\.?\s*$", body.split("\n")[0]) and "\n" not in body: continue
         first = LEVEL.match(re.sub(r"^A (?=\d)", "At ", body)); lvl = int(first[1]) if first else 0  # "At 9th level, ..."

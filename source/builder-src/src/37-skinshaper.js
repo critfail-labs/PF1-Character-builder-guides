@@ -103,7 +103,7 @@ function skinForm(s, n) {
 function skinSource() {
   const n = levelsIn('Druid', C.level); if (!n || !hasArch(SKIN_ARCH)) return null;
   if (n < 4) return { cls: 'Druid', none: 'Skinshaping starts at 4th level.', title: 'Skinshaping' };
-  return { cls: 'Druid', n, kind: 'druid', uses: druidShapes(n, {}), base: n, says: [], rule: { title: 'Skinshaping', skin: true, kinds: [], fixed: skinHouse() ? [skinSelf(n)] : skinShapes().map(s => skinForm(s, n)) } };
+  return { cls: 'Druid', n, kind: 'druid', uses: druidShapes(n, {}, wildLink()), base: n + wildLink(), says: [], rule: { title: 'Skinshaping', skin: true, kinds: [], fixed: skinHouse() ? [skinSelf(n)] : skinShapes().map(s => skinForm(s, n)) } };
 }
 /** The monk level a shape's unarmed strike counts as; 0 outside one. */
 const skinMonk = () => FORM && FORM.monk || 0;
