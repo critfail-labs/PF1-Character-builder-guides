@@ -19,6 +19,7 @@ const NO_PICKS = {};
 /** The entry of the plan being followed, or an empty one. */
 function planPicks() {
   const fp = focusPath(); if (!fp) return NO_PICKS; const own = /^workshop:(.*)$/.exec(fp.bp.n);
+  const row = own && GESTALT_PLANS.find(x => x.n === own[1]); if (row) return row.pk || NO_PICKS; // 53-gestalt.js
   return (PLAN_PICKS[own ? 'workshop' : fp.g.guide] || NO_PICKS)[own ? own[1] : fp.bp.name] || NO_PICKS;
 }
 const pickNames = text => S(text).split(';').map(s => s.trim()).filter(Boolean);

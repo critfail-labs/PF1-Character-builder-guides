@@ -41,6 +41,7 @@ function castIncreases() {
 const QUICK_FEATS = ['Toughness', 'Improved Initiative', 'Iron Will', 'Dodge', 'Lightning Reflexes', 'Great Fortitude', 'Power Attack', 'Combat Reflexes', 'Weapon Focus', 'Blind-Fight', 'Extend Spell', 'Empower Spell', 'Reach Spell', 'Silent Spell', 'Still Spell', 'Scribe Scroll', 'Run', 'Endurance', 'Skill Focus (Perception)', 'Alertness'];
 /** Fits the followed plan's feats to this character: another race or level order can leave prerequisites open. */
 function planRepair() {
+  const toCome = new Set(C.bonusFeats.filter(b => b.why === FROM_PLAN && b.lvl > C.level).map(b => b.n));
   return atFullLevel(() => {
     const out = { swapped: [], freed: [], moved: 0, added: [], dropped: [] }, open = () => featSlots().filter(s => !s.fixed).sort((a, b) => a.lvl - b.lvl);
     const nameIn = s => s.bonus != null ? C.bonusFeats[s.bonus].n : C.feats[s.key] || '', own = s => s.bonus != null && C.bonusFeats[s.bonus].why !== FROM_PLAN;
@@ -56,6 +57,15 @@ function planRepair() {
     }
     // whatever is still not allowed goes; quickFeats() fills the slot
     for (let guard = 0; guard < 20; guard++) { const s = open().find(s => nameIn(s) && !own(s) && checkFeat(nameIn(s), s.lvl, s).bad.length); if (!s) break; out.dropped.push(nameIn(s)); put(s, ''); }
+    // a prerequisite added only for feats of levels to come that got no slot (a class option gives them then, prerequisite
+    // and all) hands its slot back to the feat the plan's picks name for it
+    const wrong = () => open().filter(s => nameIn(s) && checkFeat(nameIn(s), s.lvl, s).bad.length).length;
+    const needs = (d, n) => { const s = open().find(s => nameIn(s) === n); if (!s) return false; put(s, ''); const b = checkFeat(d, 20).bad.flatMap(feasible).includes(n); put(s, n); return b; };
+    for (const n of out.added) {
+      const s = open().find(s => nameIn(s) === n && !own(s)), users = out.dropped.filter(d => needs(d, n));
+      if (!s || !plannedFeats(s.lvl).some(m => !hasFeat(m)) || !users.length || !users.every(d => toCome.has(d))) continue;
+      const before = wrong(); put(s, ''); if (wrong() > before) put(s, n); else out.dropped.push(n);
+    }
     C.bonusFeats = C.bonusFeats.filter(b => b.n || b.why !== FROM_PLAN); settleNarrowSlots(true); takeEarlier(); // with all levels in sight, so the result is the same at each of them
     return out;
   });
@@ -85,9 +95,9 @@ const fightsWithTwo = () => C.attacks.some(a => a.hand === 'off');
 const FEAT_USE = { 'Slashing Grace': () => !hasFeat('Fencing Grace') && R.mod.Dex > R.mod.Str, 'Fencing Grace': () => !hasFeat('Slashing Grace') && R.mod.Dex > R.mod.Str,
   'Two-Weapon Fighting': fightsWithTwo, 'Improved Two-Weapon Fighting': fightsWithTwo, 'Greater Two-Weapon Fighting': fightsWithTwo, 'Elemental Spell': () => false,
   'Shield Focus': () => C.gear.some(g => !g.forComp && ((g.made || {}).mode === 'shield' || /\b(?:shield|buckler)\b/i.test(g.item))) };
-/** Does the plan's own weapon shoot? null without one, and for full casters, who aim rays with Precise Shot. */
+/** Does the plan's own weapon shoot? null without one, and for full casters, who aim rays with Precise Shot; a gestalt caster's named weapon is what it fights with. */
 function planShoots() {
-  const fp = focusPath(), w = fp ? weaponOf(planWeapons(fp.bp)[0] || '').w : null; if (!w || (R.casterCalc || []).some(K => K.maxSpell > C.level * 0.4 + 0.5 && K.maxSpell > 1)) return null; return isRangedWeapon(w);
+  const fp = focusPath(), w = fp ? weaponOf(planWeapons(fp.bp)[0] || '').w : null; if (!w || !gestaltOn() && (R.casterCalc || []).some(K => K.maxSpell > C.level * 0.4 + 0.5 && K.maxSpell > 1)) return null; return isRangedWeapon(w);
 }
 /** A feat that PLAN_PICKS names for an open slot of an earlier level than the plan's own list: it is taken there, and its later slot opens. */
 function takeEarlier() {
@@ -147,8 +157,10 @@ function quickFeatPicks() {
 const proficientUnarmed = () => hasFeat('Improved Unarmed Strike') || heldClasses().some(([c]) => /^(Monk|Brawler)/.test(c));
 
 /* ----- traits ----- */
-/** Traits that do nothing for some characters: Intelligence in place of Charisma has to be the better of the two, concentration needs spells (extracts ask for none). */
-const TRAIT_USE = { 'Clever Wordplay': () => R.mod.Int > R.mod.Cha, 'Pragmatic Activator': () => R.mod.Int > R.mod.Cha, 'Focused Mind': () => (R.casterCalc || []).some(k => !/^(Alchemist|Investigator)$/.test(k.ci.cls)) };
+/** Whether the character has a metamagic feat or the plan takes one at some level. */
+const plansMetamagic = () => { const text = planParts().levels, meta = f => !!f && (f.ft || []).includes('Metamagic'); return chosenFeats().some(f => meta(findFeat(f.n))) || D.feats.some(f => meta(f) && text.includes(f.n)); };
+/** Traits that do nothing for some characters: Intelligence in place of Charisma has to be the better of the two, concentration needs spells (extracts ask for none), better bombs need bombs, a cheaper metamagic spell a metamagic feat (one the plan takes later will do), a synthesist has no life link. */
+const TRAIT_USE = { 'Greater Link': () => !hasArch('Synthesist'), 'Magical Lineage': plansMetamagic, 'Wayang Spellhunter': plansMetamagic, 'Focused Burn': () => !levelsIn('Alchemist') || !replacedBy('bomb', 'Alchemist'), 'Clever Wordplay': () => R.mod.Int > R.mod.Cha, 'Pragmatic Activator': () => R.mod.Int > R.mod.Cha, 'Focused Mind': () => (R.casterCalc || []).some(k => !/^(Alchemist|Investigator)$/.test(k.ci.cls)) };
 const QUICK_TRAITS = ['Reactionary', 'Resilient', 'Indomitable Faith', 'Deft Dodger', 'Fate\'s Favored', 'Magical Knack', 'Focused Mind', 'Armor Expert', 'Dangerously Curious', 'Seeker'];
 function quickTraits() {
   const out = [], of = traitAllowance().n, count = () => C.traits.filter(t => !isDrawback(traitRec(t))).length;

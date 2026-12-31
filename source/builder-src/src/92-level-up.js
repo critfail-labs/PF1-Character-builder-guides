@@ -13,8 +13,12 @@ function usualWealth(cls, lv) {
   const m = lv > 1 ? null : /Starting Wealth[^\n]*?average ([\d,]+)/i.exec((D.classes[cls] || {}).text || '');
   return m ? +m[1].replace(/,/g, '') : Math.floor(WBL[Math.max(1, lv)] / (lv > 1 && optOn('abp') ? 2 : 1)); // automatic bonus progression halves it (38-optional-rules.js)
 }
-/** Whose starting money a 1st-level character has: the class of its first level (a wizard who began as a fighter starts with a fighter's purse). */
-const purseClass = (cls, lv) => lv === 1 && C && C.classLevels && C.classLevels[0] || cls;
+/** Whose starting money a 1st-level character has: the class of its first level (a wizard who began as a fighter starts with a fighter's purse).
+    With gestalt the richer of its two classes: the better of both, as with everything else. */
+const purseClass = (cls, lv) => {
+  if (lv !== 1 || !C) return cls; const own = (C.classLevels || [])[0] || cls, other = gestaltOn() ? (C.classLevels2 || [])[0] || C.cls2 : '';
+  return other && usualWealth(other, 1) > usualWealth(own, 1) ? other : own;
+};
 /** Does the budget still say the usual gold for this level (or 150 gp, what every 1st-level character got before v0.28)? */
 const wealthIsUsual = (cls, lv) => [usualWealth(cls, lv), usualWealth(purseClass(cls, lv), lv), WBL[lv]].includes(+C.wealth);
 
@@ -46,7 +50,7 @@ function luHtml(R) {
   h += line(!left, 'Skill ranks', `${skpAt(L)} + Int${bgOn() ? ' and 2 background' : ''} this level · ${left || 'all spent'} ${left ? go('skills', 'Spend') : ''}`);
   const sp = openSpellLevels(R); if (casterInfo()) h += line(!sp.length, 'Spells', `${sp.length ? sp.map(o => `${o.cls}${nth(o.s)} ${o.have}/${o.of}`).join(', ') + ' ' + go('spells', 'Choose') : 'all chosen'}`);
   for (const x of sides) { // what an archetype takes away is left out, what it gives is in
-    const own = String(x.row[5] || '').split(/,\s*/).filter(f => f && !/^—$/.test(f) && !replacedBy(f)), arch = archFeatures().filter(f => f.cls === x.cls && f.n0 === x.n).map(f => `${f.n} (${f.arch})`);
+    const own = String(x.row[5] || '').split(/,\s*/).filter(f => f && !/^—$/.test(f) && !replacedBy(f, x.cls)), arch = archFeatures().filter(f => f.cls === x.cls && f.n0 === x.n).map(f => `${f.n} (${f.arch})`);
     if (own.length + arch.length) h += line(true, `New ${gst ? lc(x.cls) : 'class'} features`, esc([...own, ...arch].join(', '))); }
   const todo = slots.some(s => !C.feats[s.key]) || left || sp.length;
   h += `<div class="row" style="margin-top:8px"><button class="btn ${todo ? '' : 'pri'}" data-lu="save">Save</button><button class="btn" data-act="r20">Send to Roll20</button>${L < 20 ? `<button class="btn" data-lu="again">Level up again</button>` : ''}<button class="btn" data-lu="close">Close</button></div></div>`;

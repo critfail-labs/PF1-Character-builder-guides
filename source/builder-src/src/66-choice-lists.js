@@ -23,6 +23,12 @@ const optionNamed = (grp, n) => n ? (COPT.get(grp) || []).find(r => coptKey(r.n)
 /** What a class picked for one of its choices up to class level k, in level order. */
 const pickedFor = (cls, id, k = 20) => Object.entries(((C.choices || {})[cls] || {})[id] || {}).filter(([key, v]) => v && parseInt(key, 10) <= k)
   .sort((a, b) => parseInt(a[0], 10) - parseInt(b[0], 10) || a[0].length - b[0].length).map(([, v]) => v);
+/** Order of the Star, from cavalier 2: half the cavalier levels count for the effects (dice and DC, not uses) of channel energy and lay on hands. */
+const starLevels = () => ['Cavalier', 'Samurai'].reduce((t, c) => t + (levelsIn(c) >= 2 && pickedFor(c, 'order')[0] === 'Order of the Star' ? Math.floor(levelsIn(c) / 2) : 0), 0);
+/** The bloodrager bloodline of an eldritch scion, or ''. A bloodline from another class must be the same one (Advanced Class Guide). */
+const scionBlood = () => hasArch('Eldritch Scion') && levelsIn('Magus') ? S(pickedFor('Magus', 'bloodline')[0]).replace(/ \(.*$/, '') : '';
+/** The bloodlines of other classes that don't fit the scion's: [[class, bloodline]]. */
+const scionClash = () => { const own = scionBlood(), plain = n => lc(n).replace(/ bloodline$| \(.*$/g, '').trim(); return !own ? [] : [['Sorcerer', levelsIn('Sorcerer') ? C.bloodline : ''], ['Bloodrager', pickedFor('Bloodrager', 'bloodline')[0]]].filter(([c, b]) => b && levelsIn(c) && plain(b) !== plain(own)); };
 const revelations = () => { const m = optionNamed('oracle-mysteries', pickedFor('Oracle', 'mystery')[0]); return [...(m ? optionsInText(m, 'Revelations') : []), ...(hasArch('Dual-Cursed Oracle') ? DUAL_REVELATIONS : [])]; };
 const DUAL_REVELATIONS = [{ n: 'Misfortune', text: 'Immediate action: a creature within 30 feet rerolls a d20 it has just rolled, before the result is known, and takes the second roll. Each creature once a day.' }, { n: 'Fortune', min: 5, text: 'Immediate action: reroll a d20 you have just rolled, before the result is known, and take the second roll. Once a day at 5th level, one more time for every six levels after.' }];
 /** Implement schools in the order a guide's plan names them ("Necromancy and illusion at 1st; conjuration at 2nd"): the slot's turn by level. */

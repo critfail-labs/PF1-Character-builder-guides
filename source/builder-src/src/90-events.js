@@ -29,6 +29,8 @@ document.addEventListener('click', e => {
   else if (a === 'path') { const g = fullGuide(D.guide_list[+t.dataset.g]); confirmReplace(); C = keepStory(keepGestalt(fromBuildPath(g, g.build_paths[+t.dataset.i]), C), C); eitrRefit(); }
   else if (a === 'packAdd' || a === 'packFirst') packAct(a, +t.dataset.i);
   else if (a === 'classBuild') return classBuildAct(t);
+  else if (a === 'gestaltBuild') return gestaltAct(t);
+  else if (a === 'gestaltAll') gestaltAct(t);
   else if (a === 'ready') return loadReady(readyBuild(t.dataset.n));
   else if (a === 'rank') return rankAct(t);
   else if (a === 'style' || a === 'styleAll' || a === 'styleBuild') return playStyleAct(a, t);

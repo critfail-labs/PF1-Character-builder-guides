@@ -33,6 +33,8 @@ function bgText(s, g, L, where) {
   const h = esc(s).replace(/\{([a-zA-Z]+)(\d+)\}/g, (_, k, L) => { const v = (f[L] || {})[k]; return v == null ? '(no number)' : /^(hit|held|left)$/.test(k) ? num.pct(v) : typeof v === 'number' ? num.one(v) : v; }).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
   return L ? L.html(h) : h;
 }
+/** What a build was compared with: gestalt builds (two classes in its class line) have their own ladder, 53-gestalt.js. */
+const bgLadder = g => / \/\/ /.test(g.cls) ? 'gestalt builds' : 'builds';
 const bgLevels = p => p.from === p.to ? `Level ${p.from}` : `Levels ${p.from} to ${p.to}`;
 /** The class guide's build path behind a build guide, or null. */
 function bgPath(g) {
@@ -71,7 +73,7 @@ function bgMath(g) {
   let h = `<div class="bg-wide"><table class="bg-num"><tr><th></th>${Ls.map(L => `<th>Level ${L}</th>`).join('')}</tr>`;
   if (fights && !g.sim) h += row('Attack routine', x => x.atk.length ? bgAtk(x) : '') + row('Average damage per hit', x => x.atk.length ? x.atk.map(a => a.avg).join(' / ') : '')
     + row('First attack hits', x => x.hit && r(x.hit * 100) + '%') + row('Damage a round, on paper', x => x.paper && `<b>${r(x.paper)}</b>`) + row('Damage a round, simulated', x => x.rolled && `<b>${r(x.rolled)}</b>`)
-    + row('The middle build of this style', x => x.usual && r(x.usual)) + row('Rounds to drop a usual monster', x => x.rolled && (x.foe[2] / x.rolled).toFixed(1));
+    + row(bgLadder(g) === 'builds' ? 'The middle build of this style' : 'The middle build of one class in this style', x => x.usual && r(x.usual)) + row('Rounds to drop a usual monster', x => x.rolled && (x.foe[2] / x.rolled).toFixed(1));
   for (const [n, v] of Object.entries(sim)) h += `<tr><th>${bgText(n, g)}</th>${Ls.map((L, i) => v[i] == null ? '<td>–</td>' : `<td><b>${esc(v[i])}</b></td>`).join('')}</tr>`; // a simulation of its own may stop at 12
   h += row('Companion adds a round', x => x.pets.length ? r(x.pets.reduce((t, p) => t + p.rolled, 0)) : '');
   h += row('Best spell level and save DC', x => x.cast.length ? x.cast.map(c => `${c.mx}${['', 'st', 'nd', 'rd'][c.mx] || 'th'}, DC ${c.dc}`).join('; ') : '');
@@ -86,7 +88,7 @@ function bgMath(g) {
 function buildGuideHtml(key, g = buildGuide(key)) {
   if (!g) return ''; const bp = bgPath(g) || {}, L = bgLinker(g), T = (s, where) => bgText(s, g, L, where), name = key.split('|')[1];
   const style = id => (PLAY_STYLES.find(s => s.id === id) || {}).n || id, best = g.styles[0], S = g.scores || {};
-  let h = `<article class="bg"><header><div><span class="bg-kick">${T(g.cls, 'class')}</span><h1>${esc(name)}</h1></div><div class="bg-tags">${g.styles.map(([id, v]) => `<span title="Did as well as or better than ${v}% of the builds tested for this style">${esc(style(id))} <b>${v}</b></span>`).join('')}</div></header>
+  let h = `<article class="bg"><header><div><span class="bg-kick">${T(g.cls, 'class')}</span><h1>${esc(name)}</h1></div><div class="bg-tags">${g.styles.map(([id, v]) => `<span title="Did as well as or better than ${v}% of the ${bgLadder(g)} tested for this style">${esc(style(id))} <b>${v}</b></span>`).join('')}</div></header>
    <p class="bg-pitch">${T(g.pitch || bp.pitch || '')}</p>`;
   if (g.fun) h += `<p class="bg-fun"><b>A build for fun.</b> ${T(g.fun)}</p>`;
   if ((g.how || []).length) h += `<section class="bg-how"><h2>How it works</h2><ol>${g.how.map(x => `<li>${T(x)}</li>`).join('')}</ol></section>`;
@@ -97,7 +99,7 @@ function buildGuideHtml(key, g = buildGuide(key)) {
   h += g.parts.map((p, i) => { L.section(); const take = p.take || (bp.levels || []).filter(l => l.lvl >= p.from && l.lvl <= p.to).map(l => [l.lvl, l.text]);
     return `<section class="bg-part s${i % 5}"><h2><span>${bgLevels(p)}</span> ${bgText(p.t, g)}</h2><div class="bg-take">${take.map(([l, t]) => `<div><b>${l}</b><span>${T(t, 'take')}</span></div>`).join('')}</div>${p.why ? `<p><b>Why.</b> ${T(p.why)}</p>` : ''}<p><b>At the table.</b> ${T(p.play)}</p></section>`; }).join('');
   L.section(); h += `<h2>The math</h2>${(g.math || []).map(([t, x]) => { const [say, ...steps] = x.split(/ *(?<!:)\/\/ */); return `<p><b>${bgText(t, g)}</b> ${T(say)}</p>${steps.length ? `<ol class="bg-steps">${steps.map(x => `<li>${T(x)}</li>`).join('')}</ol>` : ''}`; }).join('')}${bgMath(g)}`;
-  const score = best && best[1] ? ` <b>The number beside each style</b> at the top is its place among all builds tested for that style: ${best[1]} means it did as well as or better than ${best[1]}% of them at ${esc((PLAY_STYLES.find(s => s.id === best[0]) || {}).test || 'the style\'s own job')}. It is not a win rate.` : '';
+  const score = best && best[1] ? ` <b>The number beside each style</b> at the top is its place among all ${bgLadder(g)} tested for that style: ${best[1]} means it did as well as or better than ${best[1]}% of them at ${esc((PLAY_STYLES.find(s => s.id === best[0]) || {}).test || 'the style\'s own job')}. It is not a win rate.` : '';
   h += `<div class="bg-test"><h3>How the test works</h3><p>${g.simNote ? T(g.simNote) + score : `We built this character in the builder at levels ${BG_AT.join(', ').replace(/, (?=\d+$)/, ' and ')}, with Gambit house rules and The Elephant in the Room on, and let a simulator play it against the published numbers of every monster of its level. <b>On paper</b> is the chance to hit times the damage, added up for all attacks. <b>Simulated</b> is what 20,000 rounds of rolled dice gave. <b>Stands</b> is how many of six rounds it stays up with two such monsters attacking it.${score} Monsters only attack, and nobody hides behind terrain or flies away.`} Use the numbers to compare builds, not to predict a fight.</p></div>`;
   const items = g.items || (bp.items || []).map(x => [x.item, x.why]), weak = g.weak || bp.weak_points || [];
   h += '<div class="bg-two">'; L.section(); if (items.length) h += `<div><h2>What to buy, in order</h2><ol class="bg-items">${items.map(([a, b]) => `<li><b>${T(a, 'item')}</b>${b ? ': ' + T(b) : ''}</li>`).join('')}</ol></div>`;

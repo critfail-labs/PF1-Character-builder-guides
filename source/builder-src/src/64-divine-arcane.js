@@ -51,7 +51,7 @@ CLASS_RULES.Cleric = {
   calc(R, M, n, E) {
     const extra = 2 * chosenFeats().filter(f => /^extra channel$/i.test(f.n)).length + (C.traits.some(t => t.n === 'Exalted of the Society') ? 1 : 0);
     const sermons = hasArch('Evangelist') ? [1, 9, 15].filter(l => l <= n).length : 0; // sermonic performance takes the place of these three dice
-    R.cleric = { n, dice: replacedBy('channel energy') ? 0 : Math.ceil(n / 2) - sermons + channelDice(C.channel === 'negative'), uses: 3 + M.Cha + extra, dc: 10 + Math.floor(n / 2) + M.Cha + channelDcMore(E), neg: C.channel === 'negative',
+    R.cleric = { n, dice: replacedBy('channel energy') ? 0 : Math.ceil((n + starLevels()) / 2) - sermons + channelDice(C.channel === 'negative'), uses: 3 + M.Cha + extra, dc: 10 + Math.floor((n + starLevels()) / 2) + M.Cha + channelDcMore(E), neg: C.channel === 'negative',
       powers: this.doms().map(d => ({ d, ps: domainPowers(d, M, n) })) };
     if (this.doms().length && !domainRules('Cleric').some(r => r.noSlots)) R.domainSlots = true;
   },

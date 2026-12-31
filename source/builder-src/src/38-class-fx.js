@@ -187,7 +187,7 @@ function classFxRows() {
   for (const [cls, n] of featureClasses()) {
     const all = [...(CLASS_FX[cls] || []), ...((typeof CLASS_FX_MORE !== 'undefined' && CLASS_FX_MORE[cls]) || [])];
     const mine = all.filter(r => r[0] && names.has(lc(r[0])) && hasArch(r[0])), same = r => mine.some(m => m[1] === r[1] && !m[4] === !r[4]);
-    for (const r of [...all.filter(r => !r[0] && !same(r) && !replacedBy(r[5] || r[1])), ...mine]) if (n >= r[2]) out.push({ cls, n, src: `${r[0] || cls}: ${r[1]}`, fx: r[3], state: r[4], lv: featureLevel(cls, featKey(r[1])) });
+    for (const r of [...all.filter(r => !r[0] && !same(r) && !replacedBy(r[5] || r[1], cls)), ...mine]) if (n >= r[2]) out.push({ cls, n, src: `${r[0] || cls}: ${r[1]}`, fx: r[3], state: r[4], lv: featureLevel(cls, featKey(r[1])) });
   }
   for (const [cls, name, fx, state] of [stateRows, ...STATE_ROWS].flatMap(f => f())) out.push({ cls, n: levelsIn(cls), src: `${cls}: ${name}`, fx, state });
   out.push(...borrowedRows()); // the Orthodoxy Soul's class ability (57-soul-orthodoxy.js)
@@ -200,7 +200,7 @@ function sharedRage(rows) {
   return rows.flatMap(r => r.state === 'Rage' ? versions.map(state => ({ ...r, state })) : [r]);
 }
 const EARLY = t => ABIL.includes(t) || /^(maxdex|acp|asf)$/.test(t); // calc() needs these before the ability modifiers
-const readFx = (r, M, R) => parseEffects(typeof r.fx === 'function' ? r.fx(r.lv || r.n, r.cls ? modsFor(r.cls, M) : M, R) : r.fx, r.src);
+const readFx = (r, M, R) => parseEffects(typeof r.fx === 'function' ? ofClass(r.cls || '', () => r.fx(r.lv || r.n, r.cls ? modsFor(r.cls, M) : M, R)) : r.fx, r.src);
 const NO_MODS = Object.fromEntries(ABIL.map(a => [a, 0]));
 /** Effects of class features. early: those on ability scores (collectEffects); then, with the modifiers known, all others (calc). */
 function classFx(early, R) {

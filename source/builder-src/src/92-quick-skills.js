@@ -66,7 +66,7 @@ function entrySkillPicks(row, wanted) {
 function entryRanks(wanted) {
   const out = [], done = new Set(), path = followedPath(), lines = (path && path.levels || []).map(x => x.text).filter(t => /\d ranks?\b/.test(t)).flatMap(t => t.split(/\. |; /)).filter(t => /\d ranks?\b/.test(t));
   wanted = [...skillsWritten(lines.join('; ')), ...wanted]; // "5 ranks each in Knowledge (religion) and Knowledge (history)" on a level line of the plan
-  C.classLevels.forEach((c, i) => {
+  for (const side of SIDES()) (side ? C.classLevels2 : C.classLevels).forEach((c, i) => {
     if (!i || done.has(c) || !D.classes[c] || CLS(c).kind !== 'prestige') return; done.add(c); const need = (n, v) => { const had = out.find(x => x.n === n); if (had) had.v = Math.max(had.v, v); else out.push({ n, v, by: i }); };
     const own = (ENTRY_ROWS[c] || {}).skills; if (own) { for (const x of own.flatMap(row => entrySkillPicks(row, wanted))) need(x.n, x.v); return; }
     const q = D.classes[c].req || {}, either = (q.text || []).map(t => /^Skills: (\D+) (\d+) ranks or \D+ \d+ ranks$/.exec(t)).find(Boolean);
@@ -75,7 +75,7 @@ function entryRanks(wanted) {
   const L = languagesNow(), rest = [...new Set(entryLanguages(L.auto.map(a => a.n)))]; // a language no other place takes: a rank in Linguistics
   const open = L.slots.filter(s => !s.opt && s.src !== 'Linguistics' && (!s.n || hasLang(rest, s.n)));
   for (const n of rest.slice()) { const k = open.findIndex(s => langFits(s, n)); if (k >= 0) { open.splice(k, 1); rest.splice(rest.indexOf(n), 1); } }
-  if (rest.length) { const by = C.classLevels.findIndex(c => (CLS(c) || {}).kind === 'prestige'), had = out.find(x => x.n === 'Linguistics'); if (had) had.v = Math.max(had.v, rest.length); else out.push({ n: 'Linguistics', v: rest.length, by }); }
+  if (rest.length) { const by = Math.min(...SIDES().map(s => (s ? C.classLevels2 : C.classLevels).findIndex(c => (CLS(c) || {}).kind === 'prestige')).filter(i => i >= 0)), had = out.find(x => x.n === 'Linguistics'); if (had) had.v = Math.max(had.v, rest.length); else out.push({ n: 'Linguistics', v: rest.length, by }); }
   return out;
 }
 /** The ranks the feats of all 20 planned levels ask for, by the feat's level: [{ n, v, by }]. */

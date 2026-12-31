@@ -197,7 +197,7 @@ function byClassLevel(slots) {
 /* A build path names its one-time picks from a fixed list in its text ("Avenger specialization", "Order of the Lion"):
    fill those in when the path loads (fromBuildPath), so numbers that depend on them (avenger BAB) are right at once. */
 function choicesFromPath(c, text) {
-  for (const cls of new Set(c.classLevels)) for (const sp of CLASS_CHOICES[cls] || []) {
+  for (const cls of new Set(plannedClasses(c))) for (const sp of CLASS_CHOICES[cls] || []) {
     if (!sp.once || !sp.names || sp.field) continue;
     const hit = sp.names.filter(n => new RegExp('\\b' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(text)); if (hit.length !== 1) continue;
     const slot = withChar(c, () => choiceSlots(cls, 20)).find(x => x.sp === sp);

@@ -16,6 +16,7 @@ function piercingFinesse(w, base, row) {
   if (hasArch('Hidden Name 153 Corsair')) return groupsOf(base).includes('Monk'); // monk weapons, and only those
   const as = { 'Whirling Dervish': 'scimitar', 'Hidden Name 94 Swashbuckler': 'falcata' }, oneHanded = !['two', 'main', 'off'].includes(row.hand);
   return /\bP\b/.test(w.type || '') || Object.entries(as).some(([arch, n]) => hasArch(arch) && sameWeapon(n, base))
+    || (oneHanded && hasFeat('Dervish Dance') && sameWeapon('scimitar', base)) // "for all feats and class abilities that require such a weapon"
     || (oneHanded && /\bS\b/.test(w.type || '') && featParamFor('Slashing Grace', base));
 }
 /** Whether a weapon type picked for this class choice (CLASS_CHOICES id) is this weapon. */
@@ -69,8 +70,9 @@ const WEAPON_BONUS = [
 const ironFist = base => { const n = levelsIn('Antipaladin', C.level); return n >= 2 && hasArch('Iron Tyrant') && /^(?:spiked )?gauntlets?$|^armor spikes$/i.test(base || '') ? [{ src: 'Iron fist', dice: sizedDice('Warpriest', 'Sacred Weapon Damage', n) }] : []; };
 function classWeaponMods(weapon, base, row, M, dmgAbil) {
   const w = weapon || { n: base };
+  const added = new Set([row.dmgAbil]); // an ability adds to one attack's damage once, however many features name it
   return ironFist(base).concat(WEAPON_BONUS.map(r => ({ r, n: levelsIn(r.cls, C.level) })).filter(({ r, n }) => n >= r.at && classRowOn(r) && r.fits(w, base, row, dmgAbil))
-    .map(({ r, n }) => { const up = r.up ? r.up(n, base) : 0, more = typeof r.dmg === 'function' ? r.dmg(n) : r.dmg || 0, abil = r.abil && row.dmgAbil !== r.abil ? M[r.abil] : 0; // a row already set to add Dex to damage has it
+    .map(({ r, n }) => { const up = r.up ? r.up(n, base) : 0, more = typeof r.dmg === 'function' ? r.dmg(n) : r.dmg || 0, abil = r.abil && !added.has(r.abil) ? M[r.abil] : 0; if (r.abil) added.add(r.abil);
       return { src: `${r.arch || r.cls}: ${r.n}${abil ? ` (${r.abil}${more ? ' +' + more : ''})` : ''}`, atk: up + (r.atk ? r.atk(n, M) : 0), dmg: up + more + abil, grow: r.grow ? r.grow(n) : 0, crit: r.crit, multi: r.multi }; }));
 }
 
@@ -86,7 +88,7 @@ const unarmedEnh = () => Math.max(+C.unarmedEnh || 0, amuletOfFists());
 const UNARMED_AS_MONK = [['Legendary Samurai', 'Master Striker'], ['Magus', 'Iron-Ring Striker'], ['Magus', 'Esoteric'], ['Samurai', 'Brawling Blademaster'],
   ['Paladin', 'Hidden Perfection God Paladin', n => Math.max(1, Math.floor(n / 2))]]; // [class, archetype, class level => monk level]: a monk's unarmed damage, at class level unless it says otherwise, without the flurry
 const unarmedLevels = () => monkLevels() + vmcMonk() + UNARMED_AS_MONK.filter(([, a]) => hasArch(a)).reduce((t, [c, , as = n => n]) => { const n = levelsIn(c, C.level); return t + (n && as(n)); }, 0);
-const monkLevels = () => replacedBy('unarmed strike') ? 0 : levelsIn('Monk', C.level) + levelsIn('Monk (Unchained)', C.level) + (hasArch('Sacred Fist') ? levelsIn('Warpriest', C.level) : 0);
+const monkLevels = () => replacedBy('unarmed strike') ? 0 : sharedSum(['Monk', 'Monk (Unchained)', ...(hasArch('Sacred Fist') ? ['Warpriest'] : [])].map(c => [c, levelsIn(c, C.level)]));
 /** Damage dice of an unarmed strike for this character: the class (or Unarmed Combatant) that hits hardest, else 1d3 (Medium). */
 function unarmedDice() {
   const monk = Math.min(20, Math.max(skinMonk(), unarmedLevels()) + (hasOption('Vigilante', 'Heavy Punches') ? levelsIn('Vigilante', C.level) : 0) + gearLevels('monk')), brawler = replacedBy('unarmed strike') ? 0 : levelsIn('Brawler', C.level);

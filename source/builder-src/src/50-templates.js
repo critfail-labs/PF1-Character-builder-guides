@@ -266,13 +266,14 @@ function fromBuildPath(g, bp) {
   const c = keepHouseRules(blankFor(cls), C), eitr = c.eitr; c.eitr = false; // the plan is laid out as written; eitrRefit (71-feat-refit.js) then fits it to the house rules
   c.guide = gi; c.level = (C && C.level) || 12; c.name = bp.name; c.wealth = usualWealth(cls, c.level);
   c.classLevels = seq.slice(0, 20); while (c.classLevels.length < 20) c.classLevels.push(cls);
+  if (bp.classes2) { const two = pathClassOrder({ classes: bp.classes2 }, bp.classes2[0][0]); Object.assign(c, { gestalt: true, cls2: two.find(isBase) || two[0], classLevels2: two.slice(0, 20) }); } // 53-gestalt.js
   for (let l = 1; l <= 20; l++) c.fcb[l] = 'hp';
   c.template = { cls, guide: g.guide, guideTitle: g.title + ' v' + g.version, build: 'Build path ' + bp.n + ': ' + bp.name, path: bp.n, page: bp.page, skeleton: true };
   const part = re => (bp.build || []).filter(x => new RegExp(re, 'i').test(x.what)).map(x => x.text).join(' ');
   part.levels = (bp.levels || []).map(l => l.text).join('; ');
   // race: the first standard race named
   // or the human when a prestige class has to be entered with the human's bonus feat: "Fetchling or Human", "Dodge (human)"
-  const rt = part('^race'), races = namesIn(rt, D.races.map(r => r.n)); const race = seq.some(n => CLS(n).kind === 'prestige') && /\(human\)/i.test(part.levels) && races.includes('Human') ? 'Human' : races[0];
+  const rt = part('^race'), races = namesIn(rt, D.races.map(r => r.n)); const race = plannedClasses(c).some(n => CLS(n).kind === 'prestige') && /\(human\)/i.test(part.levels) && races.includes('Human') ? 'Human' : races[0];
   if (race) { const r = c.race; r.mode = 'standard'; r.std = race; r.name = race; const m = /\+2 (Str|Dex|Con|Int|Wis|Cha)/.exec(rt); r.stdChoice = m ? m[1] : keyAbil(cls); }
   // scores: "Str 20 (18 + 2)" is bought 18. Otherwise the numbers are either bought or final; take the reading that fits the budget
   const st = part('^scores|^abilit'); const fin = {}, paren = {};
@@ -297,12 +298,12 @@ function fromBuildPath(g, bp) {
   // the Classes and Specialization entries may name one too: "Swashbuckler (Inspired Blade) 6 / Duelist 10", "Stalker, with the Wildsoul archetype"
   const inClasses = [...part('^class|^specialization').matchAll(/\(([A-Z][\w' -]+)\) \d|with the ([A-Z][\w' -]+) archetype/g)].map(m => m[1] || m[2]).join(', ');
   const written = part('^archetype|^alternate feature'), at = written.replace(/ \([^)]*\)/g, '').split(/(?<!\bAlternate feature):|[.;(]| or | instead/)[0];
-  const heldKeys = new Set(seq.slice(0, 20).map(archKey)); // a second class's archetype too: fighter 5 / slayer (Sniper)
+  const heldKeys = new Set(plannedClasses(c).map(archKey)); // a second class's archetype too: fighter 5 / slayer (Sniper)
   if (!/^\s*(none|no archetype|core)/i.test(at)) c.archetypes = [...namesIn(at, D.archetypes.filter(a => heldKeys.has(a.cls)).map(a => a.n)),
     ...D.archetypes.filter(a => heldKeys.has(a.cls) && / \(/.test(a.n) && written.startsWith(a.n)).map(a => a.n)]; // "Wild Caller (ARG)": the book is part of the name
   c.archetypes = [...new Set([...(c.archetypes || []), ...namesIn(inClasses, D.archetypes.filter(a => heldKeys.has(a.cls)).map(a => a.n))])];
   c.traits = namesIn(part('^traits'), D.traits.map(t => t.n)).slice(0, 3).map(n => { const t = TRAIT.get(lc(n)), said = t.pick && part('^traits').split(n)[1], skill = said && (/^ \(([^)]+)\)/.exec(said) || [])[1]; return { n: t.n, effect: traitFx(t, ''), ...(skill && allSkillNames().some(x => lc(x) === lc(skill)) ? { [PICK_FIELDS[0]]: allSkillNames().find(x => lc(x) === lc(skill)) } : {}) }; }); // "Clever Wordplay (Diplomacy)"
-  for (const cn of new Set(c.classLevels)) { const r = rulesFor(cn); if (r.fromPath) r.fromPath(bp, c, part); }
+  for (const cn of new Set(plannedClasses(c))) { const r = rulesFor(cn); if (r.fromPath) r.fromPath(bp, c, part); }
   choicesFromPath(c, [part.levels, ...(bp.build || []).map(x => x.text), bp.pitch || ''].join(' '));
   // feats by level (a level line can go on after the feat: "Fighter 6: Vital Strike (bonus). BAB +6"): class bonus slots that accept the feat first, then character slots, then the race slot
   const slots = withChar(Object.assign(c, { level: 20 }), featSlots); c.level = (C && C.level) || 12;

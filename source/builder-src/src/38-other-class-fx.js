@@ -355,7 +355,7 @@ STATE_ROWS.push(
     return [...new Set(pickedFor('Shifter', 'aspect', n))].filter(a => ASPECTS[a]).map(a => ['Shifter', 'minor form', focusFx(ASPECTS[a], n), `Aspect: ${a}`]);
   },
   function overflow() {
-    const n = levelsIn('Kineticist'); if (n < 6 || replacedBy('elemental overflow') || hasArch('Blighted Defiler')) return [];
+    const n = levelsIn('Kineticist'); if (n < 6 || replacedBy('elemental overflow') || ['Blighted Defiler', 'Dark Elementalist'].some(a => hasArch(a))) return [];
     const mind = hasArch('Psychokineticist'); return elementalOverflow(n, mind ? MENTAL : PHYSICAL, mind ? 'alchemical' : 'size').map(([fx, state]) => ['Kineticist', 'elemental overflow', fx, state]);
   },
   function mediumSpirits() { // a spirit picked as the usual one already counts (66-option-effects.js); without it, the one channeled today

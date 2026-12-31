@@ -47,6 +47,9 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     mk('Shaman', 20, 'Unsworn Shaman', { wspirit: { 2: 'Flame Spirit', 6: 'Battle Spirit' } }); want('unsworn picks', ['hex', 'wspirit', 'animal', 'whex', 'spirit'].map(id => keys('Shaman', id)).join('|'), '1,4,8,12,16,20|2,6|1||'); want('spirit magic of both', slotSpells(R.casterCalc[0]).map(s => s[0].n), 'Flame (wandering),Battle (wandering)');
     want('minor spirits', [may('Shaman', 'hex', '1', 'Slumber'), may('Shaman', 'hex', '1', 'Ice Tomb'), may('Shaman', 'hex', '4', 'Flame Curse'), may('Shaman', 'hex', '1', 'Flame Curse')], 'true,false,true,false');
     const flame = l => { mk('Shaman', l, 'Unsworn Shaman', { wspirit: { 2: 'Flame Spirit' } }); return R.E.some(e => e.t === 'resist:fire'); }; want('greater spirit at 10th', [flame(9), flame(10)], 'false,true'); mk('Shaman', 1, 'Unsworn Shaman'); want('spirit magic from 2nd', !!R.domainSlots, false); mk('Shaman', 2, 'Unsworn Shaman'); want('spirit magic at 2nd', R.spd[1].dom, 1);
+    // kineticists who use a mental score
+    const blast = (arch, abil) => { mk('Kineticist', 8, arch, { element: { 1: 'Fire' } }); Object.assign(C.pointBuy, { Con: 10, Int: 10, Wis: 10, [abil]: 18 }); R = calc(); const m = kineticBlastRows(R.mod)[0].mods[0]; return [m.src, m.dmg, resourcesOf(R).find(r => r.n === 'Burn').v].join(' '); };
+    want('blast and burn by archetype', [['', 'Con'], ['Psychokineticist', 'Wis'], ['Dark Elementalist', 'Int']].map(([a, b]) => blast(a, b)), '½ Con 2 7,½ Wis 2 4,½ Int 2 3');
     return { fails, n };
   });
   await browser.close(); for (const f of [...fails, ...errors]) console.log('FAIL ' + f);

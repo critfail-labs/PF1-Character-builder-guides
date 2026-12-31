@@ -69,13 +69,13 @@ function skillUnlockAt(text, ranks) { const parts = String(text).split(/\n\n(?=\
 CLASS_RULES['Rogue (Unchained)'] = rogueRules('Rogue (Unchained)');
 CLASS_RULES.Rogue = rogueRules('Rogue');
 
-/** How many opposition schools a wizard names: two for a specialist, one for an elemental school (the opposed element), none for a universalist, and one more for a familiar adept. */
+/** How many opposition schools a wizard names: two for a specialist, one for an elemental school (the opposed element), none for a universalist, and one more for a familiar adept. A spellslinger has no school of magic but gives up four. */
 const isElemental = () => isSchool(/Elemental School/);
 /** The archetype gives up the arcane school: no extra slot, powers or opposition schools (a runesage is still treated as a specialist). */
 const schoolGone = () => !!replacedBy('arcane school') && !hasArch('Runesage');
 /** ... or only the powers of it. */
 const schoolPowersGone = () => !!replacedBy('arcane school') || hasArch('Clocksmith');
-const oppositionCount = () => C.school && !schoolGone() ? (isSchool(/^Universalist/) ? 0 : isElemental() ? 1 : 2) + (hasArch('Familiar Adept') ? 1 : 0) : 0;
+const oppositionCount = () => hasArch('Spellslinger') ? 4 : C.school && !schoolGone() ? (isSchool(/^Universalist/) ? 0 : isElemental() ? 1 : 2) + (hasArch('Familiar Adept') ? 1 : 0) : 0;
 // the element an elemental school must oppose; Aether, Metal, Void and Wood name theirs in their text
 const OPPOSED_ELEMENTS = { Air: 'Earth', Earth: 'Air', Fire: 'Water', Water: 'Fire' };
 const elementOpts = () => { const own = /^(\w+) \(Elemental|\((\w+)\)$/.exec(C.school || ''), e = own && (own[1] || own[2]); return OPPOSED_ELEMENTS[e] ? [OPPOSED_ELEMENTS[e]] : ['Aether', 'Air', 'Earth', 'Fire', 'Metal', 'Void', 'Water', 'Wood'].filter(x => x !== e); };
@@ -108,7 +108,7 @@ CLASS_RULES.Wizard = {
       <p class="hint">A focused school (listed under its school) replaces some of the school's powers. ${sinMagic() ? '' : 'A specialist gets one extra spell slot per spell level for a spell of the school. Preparing a spell from an opposition school uses two slots.'}</p></div>`;
   },
   spellsNote(R) { if (sinMagic()) return `<p class="small">${sinNote(sinMagic())} The two slots are counted as "+2" above.</p>`; return C.school && !schoolGone() && !isSchool(/^Universalist/) ? `<p class="small">${esc(C.school)}: one extra slot per spell level for a ${esc(schoolWord())} spell (counted as "+1" above).${(C.opp || []).filter(Boolean).length ? ' Opposition: ' + C.opp.filter(Boolean).map(esc).join(', ') + ' (two slots each).' : ''}</p>` : ''; },
-  open(R, O) { sinOpen(R, O); if (oppSchools().length < oppositionCount() && !(sinMage() && C.school && !sinMagic())) O.push({ id: 'opp', label: 'CHECK', title: 'Opposition schools', body: 'A specialist wizard picks two opposition schools (one for an elemental school), a familiar adept one more. Set them in the Wizard card on the Class tab.' }); },
+  open(R, O) { sinOpen(R, O); if (oppSchools().length < oppositionCount() && !(sinMage() && C.school && !sinMagic())) O.push({ id: 'opp', label: 'CHECK', title: 'Opposition schools', body: 'A specialist wizard picks two opposition schools (one for an elemental school), a familiar adept one more, a spellslinger four. Set them in the Wizard card on the Class tab.' }); },
 };
 // the drop-down of schools: each school with its focused schools under it
 const schoolOpts = () => (D.options.school || []).filter(x => !x.parent && (!sinMage() || SIN_SCHOOLS[x.n.replace(/ School$/, '')] || x.n === (optFind('school', C.school) || {}).n)).flatMap(x => [[x.n, x.n], ...D.options.school.filter(y => y.parent === x.n).map(y => [y.n, '\u00a0\u00a0\u00a0' + y.n.replace(/^(Hidden Devil Empire|Hidden Desert Satrapy|Hidden Capital City): /, '')])]);
@@ -134,6 +134,6 @@ for (const cls of ['Rogue', 'Rogue (Unchained)']) CLASS_RULES[cls].todo = functi
 CLASS_RULES.Wizard.todo = function () {
   const opp = oppositionCount();
   return [{ tab: 'class', t: 'Choose an arcane school', done: !!C.school || schoolGone(), focus: '[data-p="school"]' },
-    ...(opp ? [{ tab: 'class', t: `Choose ${['', 'one opposition school', 'two opposition schools', 'three opposition schools'][opp]}`, done: oppSchools().length >= opp, focus: sinMagic() && !sinChoice() ? '[data-p="opp.2"]' : '[data-p="opp.0"]' }] : []),
+    ...(opp ? [{ tab: 'class', t: `Choose ${['', 'one opposition school', 'two opposition schools', 'three opposition schools', 'four opposition schools'][opp]}`, done: oppSchools().length >= opp, focus: sinMagic() && !sinChoice() ? '[data-p="opp.2"]' : '[data-p="opp.0"]' }] : []),
     { tab: 'class', t: 'Choose an arcane bond (familiar or bonded item)', done: !!C.arcaneBond, focus: '[data-p="arcaneBond"]' }];
 };

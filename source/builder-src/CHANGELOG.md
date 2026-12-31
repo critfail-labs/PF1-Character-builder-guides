@@ -2,6 +2,33 @@
 
 Newest first. Developer notes written when each version was made: file names, data fields and save-format changes. For how to build, test and release the current version, see README.md and RELEASE.md.
 
+## v0.59 (gestalt builds)
+REV 60, no migration step, no new save field; same rules data as v0.58.
+
+### Gestalt builds
+
+- **Suggested gestalt builds** (53-gestalt.js, data in 53-gestalt-data.js, written by tools/gestalt_builds.py): full characters of two classes to 20th level, on a card of the Start tab that is there only while Gestalt is on. Stored once, listed under both classes. 323 builds (169 strong, 154 fun) out of 454 candidates, each simulated at 5, 8, 12, 16 and 20.
+- **Build guides**: one for each of the 323, shared by both classes, and 143 of the 813 one-class guides renewed (73 with corrected sentences). build-guides.json has 1,148 records.
+- **Feats of later levels that need skill ranks** (Discordant Voice, Spell Perfection, Trick Riding) stay in a plan built at a low level. They were left out because the
+  ranks were counted at today's level; while `atFullLevel()` looks ahead (`PLAN_FROM`), a skill at its maximum is taken to stay there. One-class plans had the same fault.
+- **Starting gold** of a 1st-level gestalt character is that of the richer of its two classes (`purseClass()`).
+- **Quick build makes both sides**: `bp.classes2` in `fromBuildPath()`; archetypes, class choices, alignment, deity and skills look at `plannedClasses()`, the classes of both sides. One-class plans leave the Gestalt switch as it was.
+- **Gear of two classes**: armor that lets every casting side cast (`castingArmor()`), a shield only when both can (`castsWithShield()`), the kit of the plan's own side (`kit`).
+- **Sneak attack** of both gestalt sides was added up. The rule lets a feature both classes have go at the rate of the faster one, so the better side counts (`fasterSide()`, 30-calc.js); feats and items still add.
+- The same for companion, familiar and monk levels, Nimble, and levels that count as fighter levels (`sharedSum()`): a druid beside a ranger had a companion of twice its level. Levels on one side still stack.
+- **Archetypes** take away the features of their own class only (`replacedBy(feature, cls)`, and `ofClass()` around a class's own rules): a Zen Archer's "replaces bonus feats" also took the fighter's.
+- Quick build buys the second weapon of a ranger with the two-weapon style, and no agile weapon that Dexterity can't swing.
+- Fixed: Quick build stopped with an error for a cleric who fights unarmed (`quickDeity()`).
+- A Steelblood casts in heavy armor with gestalt too; Snakebite Striker, Nature Fang, Greensting Slayer and Zealot add their sneak attack to the other side's, as their texts say; a shaman's Witch Hex isn't filled with a hex the shaman has.
+- **Order of the Star**: half the cavalier levels count for the dice and DC of channel energy and lay on hands. **Gravewalker** keeps the patron and replaces only the five spells its text names. A **spellslinger** is asked for four opposition schools. An **eldritch scion** with another bloodline beside it gets a warning.
+- **Dexterity to a bullet's damage** counts once, however many features give it (`classWeaponMods()`): gun training and Crack Shot added it twice.
+- **Archetypes of the barbarian** change the unchained barbarian's numbers too (39-borrowed-features.js); a savage technologist's rage raises Dexterity for both. The rage of the other archetypes stays the unchained one.
+- **Quick build** gives an eidolon or phantom the character's teamwork feats it qualifies for, up to half of its feats (`quickPetTeamwork()`); no keen rapier for an Inspired Blade, whose training already widens the critical range; no Focused Burn without bombs.
+- **Dervish Dance** makes the scimitar a piercing weapon for class features as well (`piercingFinesse()`): precise strike, swashbuckler weapon training. A gestalt **kensai** wears a haramaki, the armor without spell failure.
+- A **psychokineticist** adds Wisdom to blasts, and Wisdom is also the limit of burn; a **dark elementalist** adds Intelligence, holds 3 points of burn at most and gets no ability bonuses from elemental overflow. No Greater Link for a synthesist.
+- Quick build: a prerequisite added for a feat that finds no slot is taken out again (`planRepair()`): The Shadow Stalker has Combat Reflexes at every level.
+- New test `gestalt-builds.js`.
+
 ## v0.58 (class and archetype faults, archetype powers on their own, plans read whole, Legacy builds removed)
 REV 59, no migration step; same rules data as v0.57. New class picks are saved like all others (`C.choices`).
 

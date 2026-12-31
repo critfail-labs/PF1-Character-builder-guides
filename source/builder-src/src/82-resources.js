@@ -21,7 +21,9 @@ const POOL_RULES = {
   'Investigator|inspiration': x => ({ v: atLeast1(half(x.n) + x.M.Int), unit: 'points' }),
   'Arcanist|arcane reservoir': x => ({ v: 3 + x.n + (hasArch('Hidden Jungle Academy Initiate') ? levelsIn('Hidden Jungle Academy Arcanist') : 0), unit: 'points', note: `holds at most this many; each day starts with ${3 + half(x.n)}` }),
   'Occultist|mental focus': x => ({ v: x.n + x.M.Int, unit: 'points' }),
-  'Kineticist|burn': x => ({ v: 3 + x.M.Con, unit: 'points', note: `the most burn you can accept in a day; each point deals ${x.L} nonlethal damage` }),
+  'Kineticist|burn': x => hasArch('Psychokineticist') ? { v: Math.max(0, x.M.Wis), unit: 'points', note: 'the most burn you can accept in a day; each point is a -2 penalty on Will saves, Wisdom checks and Wisdom skills' }
+    : hasArch('Dark Elementalist') ? { v: 3, unit: 'points', note: `you can't accept burn beyond 3 points; soul power takes a point away; each point deals ${x.L} nonlethal damage` }
+    : { v: 3 + x.M.Con, unit: 'points', note: `the most burn you can accept in a day; each point deals ${x.L} nonlethal damage` },
   'Kineticist|internal buffer': x => ({ v: x.n >= 16 ? 3 : x.n >= 11 ? 2 : 1, unit: 'points', day: false, note: "kept until spent; a new day doesn't refill it" }),
   'Alchemist|mutagen': () => BREW_DOSE, 'Cavalier|tactician': x => ({ v: 1 + Math.floor((x.n + levelsIn('Battle Herald')) / 5), unit: 'times' }), // a battle herald's levels stack with it
   'Green Faith Acolyte|wild link': () => { const w = wildSource(); return w && w.cls === 'Green Faith Acolyte' ? { v: w.uses, unit: 'times', n: 'Wild shape' } : null; },

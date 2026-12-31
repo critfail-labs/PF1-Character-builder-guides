@@ -106,9 +106,9 @@ function sheetAttacks(R) {
 function sheetFeatures() {
   const byKey = new Map();
   for (const ft of featuresUpTo()) for (const raw of ft.text.split(/,\s*(?![^(]*\))/)) { // commas inside brackets don't split
-    const x = ownSneak(ft.cls, ft.n, raw.trim().replace(/^\d+(st|nd|rd|th) (?=favored )/i, '')); if (!x || x === '—' || (takenAt(ft.cls, x, ft.n) && !replacedBy(x))) continue; // a pick an archetype takes away
+    const x = ownSneak(ft.cls, ft.n, raw.trim().replace(/^\d+(st|nd|rd|th) (?=favored )/i, '')); if (!x || x === '—' || (takenAt(ft.cls, x, ft.n) && !replacedBy(x, ft.cls))) continue; // a pick an archetype takes away
     const key = ft.cls + '|' + lc(x).replace(/\s*[+(]?\d.*$/, '').replace(/\s+\d+\/day$/, '');
-    byKey.set(key, { n: x, cls: ft.cls, n0: (byKey.get(key) || {}).n0 || ft.n, l: (byKey.get(key) || {}).l || ft.l, last: ft.n, rep: replacedBy(x) });
+    byKey.set(key, { n: x, cls: ft.cls, n0: (byKey.get(key) || {}).n0 || ft.n, l: (byKey.get(key) || {}).l || ft.l, last: ft.n, rep: replacedBy(x, ft.cls) });
   }
   const own = archFeatures(), same = f => own.findIndex(o => o.cls === f.cls && featKey(o.n) === featKey(f.n)), list = [];
   for (const f of byKey.values()) {
@@ -222,7 +222,7 @@ function sheetChart() {
   let h = `<table class="stb chart"><tr><th class="n">Lvl</th>${multiC ? '<th>Class</th>' : ''}<th class="n">BAB</th><th class="n">F/R/W</th><th class="n">HP RAW/HR</th><th>Features</th><th>Feats</th><th class="n">Spells/day</th>${cc ? `<th class="n">${cc.title}</th>` : ''}</tr>`;
   for (let l = 1; l <= C.level; l++) {
     const bs = baseAt(l), per = x => hpPerm(l, x) - (l > 1 ? hpPerm(l - 1, x) : 0), sides = SIDES().map(sd => classLevelAt(l, sd));
-    const ftxt = sides.map(([c2, n2]) => { const t = String(progRow(c2, n2)[5]).split(/,\s*/).filter(x => x && x !== '—').map(x => replacedBy(x) || takenAt(c2, x, n2) ? `<span class="strike">${esc(x)}</span>` : esc(x)).join(', '); return gst && t ? `<b>${esc(c2)}:</b> ${t}` : t; }).filter(Boolean).join(gst ? '<br>' : '');
+    const ftxt = sides.map(([c2, n2]) => { const t = String(progRow(c2, n2)[5]).split(/,\s*/).filter(x => x && x !== '—').map(x => replacedBy(x, c2) || takenAt(c2, x, n2) ? `<span class="strike">${esc(x)}</span>` : esc(x)).join(', '); return gst && t ? `<b>${esc(c2)}:</b> ${t}` : t; }).filter(Boolean).join(gst ? '<br>' : '');
     const fs = chosenFeats().filter(f => f.lvl === l).map(f => esc(f.n)).join(', ');
     const spd = casterInfos(l).map(ci => (casterInfos().length > 1 ? ci.cls.slice(0, 3) + ' ' : '') + (ci.SB.spd[ci.lv] || []).filter(x => x != null).join('/')).join('<br>');
     h += `<tr><td class="n">${l}</td>${multiC ? `<td>${sides.map(([a, b]) => esc(a) + ' ' + b).join(' // ')}</td>` : ''}<td class="n">+${bs.bab}</td><td class="n">+${bs.fort}/+${bs.ref}/+${bs.will}</td><td class="n">${per(false)}/${per(true)}</td><td>${ftxt}${l % 4 === 0 ? ` · +1 ${esc(C.increases[l] || '')}` : ''}</td><td>${fs}</td><td class="n">${spd}</td>${cc ? `<td class="n">${cc.cell(l)}</td>` : ''}</tr>`;

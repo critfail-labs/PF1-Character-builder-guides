@@ -43,7 +43,7 @@ FULL_SPEED.push({ cls: 'Slayer', armor: 'heavy', at: 10, when: () => hasOption('
   { cls: 'Vigilante', armor: 'heavy', at: 16, when: () => hasOption('Vigilante', 'Armor Skin') && hasOption('Vigilante', 'Heavy Training') }, ...['medium', 'heavy'].map(armor => ({ cls: 'Oracle', armor, at: 10, when: () => hasOption('Oracle', 'Lame') })));
 const hasArch = n => (C.archetypes || []).some(a => lc(a) === lc(n));
 // a row of these lists (and of CLASS_AC, 32-class-bonuses.js) applies: its archetype is taken, or (class feature) no archetype replaces it; when: () => a further condition
-const classRowOn = r => (!r.when || r.when()) && (r.arch ? hasArch(r.arch) : !(r.repl && replacedBy(r.repl)));
+const classRowOn = (r, cls) => (!r.when || r.when()) && (r.arch ? hasArch(r.arch) : !(r.repl && replacedBy(r.repl, cls)));
 
 const shieldInUse = E => E.some(e => e.t === 'ac' && e.type === 'shield' && e.v > 0 && /^Gear: /.test(e.src));
 

@@ -127,7 +127,7 @@ const CLASS_PLAY = {
   ],
   Paladin: [
     { f: 'smite evil', at: 1, when: 'open', t: (n, R, M, U) => `Smite evil${aside('swift action', U('smite evil'))} on the most dangerous evil foe: +${posMod(M.Cha)} to hit, +${n} damage, and it ignores damage reduction.` },
-    { f: 'lay on hands', at: 2, when: 'round', t: (n, R, M, U) => `Lay on hands${aside(Math.floor(n / 2) + 'd6', U('lay on hands'))} is a swift action on yourself, so you can heal and still full attack.` },
+    { f: 'lay on hands', at: 2, when: 'round', t: (n, R, M, U) => `Lay on hands${aside(Math.floor((n + starLevels()) / 2) + 'd6', U('lay on hands'))} is a swift action on yourself, so you can heal and still full attack.` },
     { f: 'aura of courage', at: 3, when: 'keep', t: 'Allies within 10 feet get +4 on saves against fear. Stay close to the ones who need it.' },
   ],
   Psychic: [

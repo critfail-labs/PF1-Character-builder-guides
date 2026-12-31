@@ -72,7 +72,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     for (const [exp, ...a] of [[false, 'Investigator', 'Longsword'], [true, 'Monk', '+1 kama'], [false, 'Monk', 'Greatsword'], [true, 'Monk (Unchained)', 'Temple sword'], [true, 'Samurai', 'Katana'], [true, 'Gunslinger', 'Musket'], [true, 'Brawler', 'Cestus'],
       [true, 'Spiritualist', 'Scythe'], [true, 'Wizard', 'Longsword', 'Elf'], [false, 'Wizard', 'Longsword'], [true, 'Fighter', 'Dwarven waraxe', 'Dwarf'], [false, 'Fighter', 'Dwarven waraxe'], [true, 'Fighter', 'Bastard sword', '', ['Exotic Weapon Proficiency (bastard sword)']],
       [true, 'Fighter', 'Bastard sword', '', [], [], 'two'], [false, 'Fighter', 'Bastard sword'], [true, 'Monk', 'Longbow', '', [], ['Zen Archer']], [null, 'Cleric', 'Longsword']]) want(a.filter(Boolean).join(' '), prof(...a), exp);
-    want('save rev', blankFor('Monk').rev, 59);
+    want('save rev', blankFor('Monk').rev, 60);
     // CB16 prestige classes that name the class they advance: "caster level/highest spell level" of each casting class
     const spells = (lvl, ...order) => { const r = make(order[0][0], lvl, null, c => { c.classLevels = order.flatMap(([cls, n]) => Array(n).fill(cls)); }); return casterInfos(lvl).map(x => `${x.cls} ${x.cl}`).join(', '); };
     const topSpell = () => (casterInfo().SB.spd[casterInfo().lv] || []).reduce((t, x, i) => x != null ? i : t, 0);

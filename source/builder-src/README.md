@@ -1,4 +1,4 @@
-# MF1 Character Builder v0.58 (50 classes): source
+# MF1 Character Builder v0.59 (50 classes): source
 
 One offline HTML page that builds MathFinder 1st Edition characters, with ratings and build paths from the project's class, prestige and mythic guides. This folder makes that page. Three files go with this one:
 
@@ -42,7 +42,7 @@ Two ways to make a new page (from this folder; use `python3 -I`):
 1. **Full build** when the rules data, a guide or `build_data.py` changed:
 
        python3 -I build_data.py <builder-ref folder> data.json <class guide folder> <prestige guide folder>
-       python3 -I assemble.py "MathFinder 1e Character Builder v0.58 (50 classes).html"     # --plain: unpacked page for debugging
+       python3 -I assemble.py "MathFinder 1e Character Builder v0.59 (50 classes).html"     # --plain: unpacked page for debugging
 
    `build_data.py` takes, in each subfolder of each guide folder, the file with the highest ` vX.Y.json` version, so the guide folders must hold one subfolder per guide (rebuild symlinked folders if the guides sit flat, as in `Guide Data/`). Mini guides that aren't class guides (for example the Warpriest Racial Traits guide in `class-guides/output/`) must be left out of the folder you pass. The guide PDFs on the PC must be the same versions the data was built from, or the "guide p.N" links land on the wrong page.
 
@@ -184,6 +184,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 52-plan-race.js | a race of 25 race points made for a plan (`givePlanRace`, `PLAN_RACES`); a plan that needs its own race keeps it |
 | 52-play-styles.js, 52-play-style-data.js | the Start tab's Play style card; the data is written by the play style simulator |
 | 53-workshop.js, 53-workshop-data.js | plans that are in no guide (written short, tested like the others) and tuned copies of guide plans |
+| 53-gestalt.js, 53-gestalt-data.js | the suggested gestalt builds: plans of two classes (`GESTALT_PLANS`, `GESTALT_LIST`; the fields are explained at the top), their card on the Start tab, and what two casting classes can wear (`castingArmor`). The data is written by tools/gestalt_builds.py |
 | 56-homebrew-slots.js | caster tool slot and belt tool slot of the Gambit, belts with two slots |
 | 56-sigils-named.js | named magic armor, shields and weapons (Celestial Armor, Flame Tongue) as sigils on other items: what each is made on (`NAMED_BASE`), what it changes on armor (`armorChange()`, worked out) and on a weapon (`NAMED_WEAPON`, by hand: range, reach, damage type...) |
 | 56-sigils.js | sigils of the Gambit: resistance cloak, stat belts and headbands on top of other items; sigils on weapons, armor and shields that can be added, moved and taken off. Which items are sigils: `SIGIL_ITEMS` |
@@ -337,6 +338,7 @@ Gestalt is the variant rule from the d20 System Reference Document (Unearthed Ar
 - Spells: one caster per side with a casting class (`casterInfos`), each with its own spells per day, caster level, DCs, domain or school slot and spells. `R.casterCalc` holds both; the first is also copied onto `R`. Side 2 keeps its spells in `spells2`, `prepared2` and `extraKnown2` (`storeKeys`). The Spells tab and the Sheet draw each caster through `withCaster`. A prestige class on a side with no caster of its own adds to the other side's caster.
 - Checks (Rulings tab): the same class on both sides, two prestige classes at one level, and class-combining prestige classes.
 - Loading a sample build or quick-starting a build path keeps the second side (`keepGestalt`); switching the first class keeps the second side's class choices (`CLASS_PICKS`).
+- Suggested builds of two classes (53-gestalt.js) make a whole character like any other plan: `workshopPlan()` gives the path `classes2`, `fromBuildPath()` sets both sides, and `plannedClasses()` (12-classes.js) is every class of the plan, for archetypes, class choices and skills. Each build is stored once and listed under both classes, and only while the switch is on. Armor is what every casting side can wear without spell failure.
 - Ratings: the second class's guide is merged into the rating lookups (`addRatings`); where both rate an option the higher rating counts, and its link opens its own guide.
 
 ## Ratings and build focus (v0.8)
@@ -474,6 +476,7 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `disguise.js` | The Disguise build Rodger at six levels and the rules it leans on: seance boon, luck, kits, No Name, requirements, archetypes of two classes |
 | `off-list-builds.js` | builds that left the lists (`off-list-builds.json` names them): a character that follows one still opens with its whole plan; no button or label for them is left |
 | `class-builds.js` (third argument as `play-styles.js`) | the suggested builds of each class: found, strong and fun in balance, legal and within wealth at five levels, corrected guide plans, old saves keep a plan that is no longer suggested |
+| `gestalt-builds.js` (third argument: a slice such as `0/3` of the builds, after the screenshot prefix) | the suggested gestalt builds: hidden while the switch is off, listed under both classes, made in one click, saved and opened again; each one legal and within its wealth at levels 1, 5, 8, 12, 16 and 20 |
 | `feat-repeats.js` | feats that can be taken more than once (34-feat-repeats.js): how often by their text, no warning on allowed copies, a warning on the others, both feat lists |
 | `feat-list.js` | the Feats tab at 320 to 780 px (read, move, clear, choose, nothing wider than the screen), the free feats switch, and every feat with a choice inside: each choice has its text and can be written into the feat and read again |
 | `class-exceptions.js` | feat requirements met another way, picks and features an archetype gives or takes, picks from "Extra ..." feats, rage and pool switches, flurry rows, companion's amulet |

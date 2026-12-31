@@ -91,7 +91,7 @@ function familiarOf() {
   const src = familiarTaken(familiarSources()); if (!src.length || familiarOffer(src)) return null;
   const change = famChanges().find(x => x.cls && src.some(s => s.cls === x.cls) && famOnly(x, levelsIn(x.cls))), limited = src.filter(s => s.only).pop(), only = change ? famOnly(change, levelsIn(change.cls)) : limited ? limited.only : null;
   const main = src.find(s => s.kind) || src[0], picked = main.kind, kind = only && only.length === 1 ? only[0] : picked, tumor = src.some(s => s.tumor), changes = famChanges();
-  const own = Math.max(1, src.reduce((t, s) => t + (s.whole ? 0 : s.lv), 0) + (hasArch('Beast-Bonded') && levelsIn('Witch') >= 4 ? 1 : 0), ...src.filter(s => s.whole).map(s => s.lv)), caster = Math.min(20, familiarLevel(own));
+  const own = Math.max(1, sharedSum(src.filter(s => !s.whole).map(s => [s.cls, s.lv])) + (hasArch('Beast-Bonded') && levelsIn('Witch') >= 4 ? 1 : 0), ...src.filter(s => s.whole).map(s => s.lv)), caster = Math.min(20, familiarLevel(own));
   return { sources: src, cls: src[0].cls, caster, lv: Math.min(20, caster + famRaceLevels()), path: main.path, bond: main.bond, kind, rec: famRec(kind), only, fixed: !!(only && only.length === 1), tumor, voice: src.length === 1 && !!src[0].voice,
     plain: tumor || changes.some(x => x.plain), early: src.some(s => s.early) || changes.some(x => x.early), improved: !tumor && !changes.some(x => x.plain) && (src.some(s => s.improved) || changes.some(x => x.improved && famImproved(x, x.cls ? levelsIn(x.cls) : C.level)) || hasFeat('Improved Familiar')), lacks: src.length === 1 ? src[0].lacks || [] : [], weak: src.length === 1 && !!src[0].weak };
 }

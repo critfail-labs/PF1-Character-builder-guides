@@ -151,7 +151,7 @@ def save_page(path, html): open(path, 'wb').write(html.encode('latin-1'))
 # ---------- the app code ----------
 # Large tables the app only needs now and then: each const in these files becomes a packed block, and the code gets a
 # stand-in that unpacks it on first use (packedConsts in 00-core.js). The files may hold plain data only.
-DATA_MODULES = ['52-play-style-data.js', '53-class-builds-data.js', '53-workshop-data.js', '54-plan-picks-data.js',
+DATA_MODULES = ['52-play-style-data.js', '53-class-builds-data.js', '53-workshop-data.js', '53-gestalt-data.js', '54-plan-picks-data.js',
                 '75-servants-data.js', '85-share-data.js', '67-kits-data.js']
 
 AT_START = {'PLAN_FIXES', 'KIT_EXTRA_ITEMS'}  # every guide that is opened reads the first; the second joins the equipment list

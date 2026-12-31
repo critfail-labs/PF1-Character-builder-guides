@@ -65,17 +65,22 @@ const tableSteps = f => featureClasses().flatMap(([cls]) => stepsIn(cls, f).map(
 /** The highest step of a feature that the class table has given by class level n and no archetype took. */
 const stepHeld = (cls, f) => n => stepsIn(cls, f).filter(([k, v]) => k <= n && !replacedBy(`${f} +${v}`)).map(x => x[1]).pop() || 0;
 const FEATURE_SWAPS = [], PICK_SWAPS = []; // what class choices take away: normalized feature => name or null; (class, table text, class level) => name or null (66-more-choices.js)
-/** What takes a class feature away: an archetype, or a choice made in its place. null: nothing. */
-function replacedBy(feature) {
-  const gone = archetypeLoses(feature); if (gone) return gone;
+/** Whose feature is meant while a class's own rules run (ofClass): a monk's archetype that replaces "bonus feats" leaves the fighter's alone. */
+const FEATURE_OF = { cls: '' };
+function ofClass(cls, run) { const was = FEATURE_OF.cls; FEATURE_OF.cls = cls; try { return run(); } finally { FEATURE_OF.cls = was; } }
+/** Is this an archetype of that class? Yes too when no class is meant. */
+const archOfClass = (an, cls) => { const own = cls && levelsIn(cls) ? archClassOf(ARCH.get(lc(an))) : ''; return !own || own === cls; };
+/** What takes a class feature away: an archetype, or a choice made in its place. null: nothing. cls: whose feature it is, where two classes can have one of the same name. */
+function replacedBy(feature, cls = FEATURE_OF.cls) {
+  const gone = archetypeLoses(feature, C.archetypes, cls); if (gone) return gone;
   const f = normFeature(feature.replace(/\s*(?:\d+\/day|\d+d\d+)$/, '')); for (const swap of FEATURE_SWAPS) { const by = swap(f); if (by) return by; }
   return null;
 }
 /** The archetype (or "guns everywhere") that replaces a class feature, or null. */
-function archetypeLoses(feature, list = C.archetypes) {
+function archetypeLoses(feature, list = C.archetypes, cls = '') {
   const f = normFeature(feature.replace(/\s*(?:\d+\/day|\d+d\d+)$/, '')); // "Bomb 5d6" is the bomb feature
   if (f === 'gunsmith' && gunsmithTraded()) return 'Guns everywhere';
-  const step = stepOf(feature), by = list.find(an => archReplaces(an, f, step)); return by ? ARCH.get(lc(by)).n : null;
+  const step = stepOf(feature), by = list.find(an => archReplaces(an, f, step) && archOfClass(an, cls)); return by ? ARCH.get(lc(by)).n : null;
 }
 /** The archetype that takes away the pick a class table row gives at class level k ("mercy", "major hex", "bonus feat"), or null. */
 function takenAt(cls, text, k) {
@@ -93,7 +98,7 @@ function archetypeTakes(cls, text, k, list = C.archetypes) {
 function hasFeature(name, lvl) {
   const f = normFeature(name);
   if (/bardic performance/.test(lc(name)) && levelsIn('Bard', lvl)) return !C.archetypes.some(an => (ARCH.get(lc(an))?.repl || []).some(r => normFeature(r) === 'bardic performance' || lc(r) === 'bardic performance'));
-  for (const ft of featuresUpTo(lvl)) for (const x of ft.text.split(/,\s*(?![^(]*\))/)) if ((normFeature(x) === f || normFeature(x.replace(/\s*\([^)]*\)/g, '')) === f) && !replacedBy(x)) return true; // "brawler's flurry (Two-Weapon Fighting)"
+  for (const ft of featuresUpTo(lvl)) for (const x of ft.text.split(/,\s*(?![^(]*\))/)) if ((normFeature(x) === f || normFeature(x.replace(/\s*\([^)]*\)/g, '')) === f) && !replacedBy(x, ft.cls)) return true; // "brawler's flurry (Two-Weapon Fighting)"
   return vmcFeatures(lvl).some(x => normFeature(x.n) === f); // 66-variant-multiclass.js
 }
 
@@ -200,6 +205,8 @@ function allSkillNames() {
 /** Skill ranks from race, feats and the like by level L. ranks: per level; oneranks: once. */
 const extraRanks = (L, E = collectEffects()) => E.reduce((t, e) => t + (e.v == null ? 0 : e.t === 'ranks' ? e.v * L : e.t === 'oneranks' ? e.v : 0), raceFeatures().ranks * L);
 const wholeRanks = v => Math.max(0, Math.floor(+v || 0)); // ranks come one at a time
+/** The character's real level while atFullLevel() looks at all 20 levels of the plan, else 0. */
+let PLAN_FROM = 0;
 function ranksIn(n) { return wholeRanks(C.skills[n]) + (bgOn() ? wholeRanks(C.bgRanks[n]) : 0); }
 /** Background ranks a character of level l has. */
 const bgPool = l => bgOn() ? 2 * l : 0;
@@ -595,11 +602,21 @@ const ARCH_SNEAK = { 'Eldritch Scoundrel': n => everyFrom(3, 4)(n), 'Carnivalist
 const slowSneak = cls => { const own = Object.keys(ARCH_SNEAK).find(hasArch); return own && archClassOf(ARCH.get(lc(own))) === cls ? ARCH_SNEAK[own] : null; };
 /** The class table's "sneak attack +5d6" as the archetype has it ('' while it has none). */
 const ownSneak = (cls, n, x) => { const own = /^sneak attack \+\d+d6$/i.test(x) && slowSneak(cls); return own ? own(n) ? `Sneak attack +${own(n)}d6` : '' : x; };
+/** Gestalt: a feature both sides have goes at the rate of the faster one, so only the better side's parts count. A part without a class (a feat, an item) always does. */
+function fasterSide(parts, upTo) {
+  if (!gestaltOn()) return parts;
+  const on = [0, 1].map(s => new Set(sideClasses(s, upTo).map(([c]) => c))), sum = on.map(set => parts.reduce((t, p) => t + (set.has(p.cls) ? p.v : 0), 0)), side = on[sum[1] > sum[0] ? 1 : 0];
+  return parts.filter(p => !p.cls || side.has(p.cls));
+}
+/** The sum of rows [[class, amount]], with gestalt that of the faster side. A class on neither side (variant multiclassing) counts beside both. */
+const sharedSum = (rows, upTo = C.level) => { const held = heldClasses(upTo).map(([c]) => c); return fasterSide(rows.map(([c, v]) => ({ cls: held.includes(c) ? c : '', v })), upTo).reduce((t, p) => t + p.v, 0); };
+/** Archetypes whose sneak attack says that it stacks with sneak attack from another source: with gestalt it adds to the other side's. */
+const SNEAK_ADDS = new Set(['Snakebite Striker', 'Nature Fang', 'Greensting Slayer', 'Zealot']);
 function sneakDice(upTo, E) {
   const parts = [];
-  for (const [c, n] of featureClasses(upTo)) { let best = 0; for (let k = 1; k <= n; k++) { const m = /sneak attack \+(\d+)d6/i.exec(progRow(c, k)[5]); if (m) best = Math.max(best, +m[1]); } const own = slowSneak(c); if (own) best = own(n); if (best && !replacedBy('sneak attack')) parts.push({ src: c, v: best }); }
-  for (const e of (E || [])) if (e.t === 'sneak' && e.v != null) parts.push({ src: e.src, v: e.v });
-  return { total: parts.reduce((t, p) => t + p.v, 0), parts };
+  for (const [c, n] of featureClasses(upTo)) { let best = 0; for (let k = 1; k <= n; k++) { const m = /sneak attack \+(\d+)d6/i.exec(progRow(c, k)[5]); if (m) best = Math.max(best, +m[1]); } const own = slowSneak(c); if (own) best = own(n); if (best && !replacedBy('sneak attack', c)) parts.push({ src: c, cls: c, v: best }); }
+  for (const e of (E || [])) if (e.t === 'sneak' && e.v != null) { const arch = S(e.src).split(':')[0]; parts.push({ src: e.src, cls: hasArch(arch) && !SNEAK_ADDS.has(arch) ? archClassOf(ARCH.get(lc(arch))) : '', v: e.v }); }
+  const best = fasterSide(parts, upTo); return { total: best.reduce((t, p) => t + p.v, 0), parts: best, all: parts };
 }
 // Selling an item gives half its market price (Core Rulebook), however it was paid for, a used wand the share of its charges left, and more with a Commerce Soul in the party (57-soul-kinds.js).
 const gearSell = g => Math.floor((+g.market || 0) / 2 * chargesWorth(g) * (1 + tradeBonus()) + 1e-9);
@@ -623,6 +640,7 @@ function classReq(c, n, atLvl, qual = {}) {
   for (const an of C.archetypes || []) { const a = ARCH.get(lc(an)); const cls = archClassOf(a); const ca = a && cls && (a.counts_as || {})[lc(c)];
     if (ca) { const lv = levelsIn(cls, atLvl); if (lv >= ca.from) as = Math.max(as, Math.floor(lv * ca.frac)); } }
   have = Math.max(have + as, lc(c) === 'fighter' ? qual.fighter || 0 : 0, qual.standIn ? qual.standIn(c) : 0); // standIn: 35-prereq-exceptions.js
+  if (gestaltOn()) have = Math.min(have, Math.max(atLvl || C.level, qual.fighter || 0)); // two sides that count as one class don't add up past the character's level
   const known = k || as || qual.fighter;
   return [known ? have >= n : null, `${c} level ${n}` + (known ? ` (have ${have})` : '')];
 }
@@ -634,7 +652,8 @@ function prereqCtx(f, name, atLvl, slot, qual = {}) {
   const clOf = kind => Math.max(-1, ...cis.filter(x => x.kind === kind).map(x => x.cl));
   const prior = chosenFeats().filter(x => x.lvl <= atLvl && lc(x.n) !== lc(name)).map(x => lc(x.n));
   const hasF = n => prior.includes(lc(n)) || prior.some(p => p.replace(/\s*\(.*\)$/, '') === lc(n)) || profFeatHeld(n) || featCounted(n, atLvl) || prereqFeatHeld(f, n, atLvl) || eitrHeldVia(n, hasF) || eitrGroupHeld(n, prior) || eitrGiven(n, atLvl) || (lc(n) === 'unarmed combatant' && eitrUnarmed(atLvl));
-  const ranksAt = s => { if (ANY_PERFORM.test(s)) return Math.min(atLvl, Math.max(0, ...allSkillNames().filter(n => n.startsWith('Perform')).map(ranksIn))); const opts = s.split(/ or /); let best = 0; for (const o of opts) { let n = o.trim(); const mm = /^(\w[\w ]*?) \(([^)]+)\)$/.exec(s); if (mm && mm[2].includes(' or ')) { for (const t of mm[2].split(/ or /)) best = Math.max(best, Math.min(atLvl, ranksIn(mm[1] + ' (' + t.trim() + ')'))); continue; } const exact = allSkillNames().find(x => lc(x) === lc(n)); best = Math.max(best, Math.min(atLvl, exact ? ranksIn(exact) : 0)); } return best; };
+  const ranksBy = n => { const r = ranksIn(n); return PLAN_FROM && r >= PLAN_FROM ? atLvl : Math.min(atLvl, r); }; // while planning ahead, a skill at its maximum stays there
+  const ranksAt = s => { if (ANY_PERFORM.test(s)) return Math.max(0, ...allSkillNames().filter(n => n.startsWith('Perform')).map(ranksBy)); const opts = s.split(/ or /); let best = 0; for (const o of opts) { let n = o.trim(); const mm = /^(\w[\w ]*?) \(([^)]+)\)$/.exec(s); if (mm && mm[2].includes(' or ')) { for (const t of mm[2].split(/ or /)) best = Math.max(best, ranksBy(mm[1] + ' (' + t.trim() + ')')); continue; } const exact = allSkillNames().find(x => lc(x) === lc(n)); best = Math.max(best, exact ? ranksBy(exact) : 0); } return best; };
   return { at: atLvl, bases, bab, abil, hasF, prior, casters: cis, cl, clOf, ranks: ranksAt };
 }
 // slot (optional): the feat slot, for class slots that waive prerequisites (ranger combat style) or

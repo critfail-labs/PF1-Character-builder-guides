@@ -27,12 +27,14 @@ function tunedPlan(bp, tune) {
   return Object.assign({}, bp, { name: `${bp.name}, tuned`, build, levels });
 }
 const workshopGuide = w => (D.guides[w.cls] || []).find(g => g.kind !== 'prestige') || D.guides[w.cls][0];
+/** A plan of our own by its name: a workshop plan or a gestalt one (53-gestalt.js). */
+const ownPlan = n => WORKSHOP.find(x => x.n === n) || GESTALT_PLANS.find(x => x.n === n);
 /** A workshop plan by its key ("workshop:The Puddle", what C.template.path remembers), or null. */
-const workshopByKey = key => { const w = WORKSHOP.find(x => 'workshop:' + x.n === key); return w ? workshopPlan(w) : null; };
+const workshopByKey = key => { const w = ownPlan(S(key).replace(/^workshop:/, '')); return w && S(key).startsWith('workshop:') ? workshopPlan(w) : null; };
 /** A workshop plan written out as a guide's build path. */
 function workshopPlan(w) {
   const order = w.s.split(' '), spread = w.even ? [16, 16, 14, 12, 10, 8] : [18, 14, 14, 12, 8, 8], buy = w.buy || Object.fromEntries(order.map((a, i) => [a, spread[i]]));
-  return { n: 'workshop:' + w.n, name: w.n, rating: 0, pitch: w.p, online: '', round: w.r, tags: w.st, multiclass: null, items: [], weak_points: [], eitr: '', ask_your_gm: [], page: 0, classes: w.lv || [[w.cls, 20]],
+  return { n: 'workshop:' + w.n, name: w.n, rating: 0, pitch: w.p, online: '', round: w.r, tags: w.st, multiclass: null, items: [], weak_points: [], eitr: '', ask_your_gm: [], page: 0, classes: w.lv || [[w.cls, 20]], ...(w.cls2 ? { classes2: w.lv2 || [[w.cls2, 20]], kitClass: w.kit || '' } : {}),
     build: [{ what: 'Race', text: w.std || 'Human' }, { what: 'Scores', text: `${ABIL.map(a => `${a} ${buy[a]}`).join(', ')} before racial changes. Every increase to ${order[0]}.` }, w.arch && { what: 'Archetype', text: w.arch }, w.w && { what: 'Weapon', text: w.w },
       { what: 'Traits', text: w.t || 'Reactionary' }, ...Object.entries(w.o || {}).map(([what, text]) => ({ what, text }))].filter(Boolean),
     levels: Object.entries(w.f).map(([lvl, text]) => ({ lvl: +lvl, text })) };

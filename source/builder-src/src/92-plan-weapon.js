@@ -38,6 +38,7 @@ const UNARMORED = ['Synthesist', 'Warrior Poet', 'Elemental Ascetic', 'Alternate
 /** The armor set of a kit when the character can't wear the kit's own (an archetype took the training away): the heaviest
     one it can, leather where the kit is hide (druids and shifters wear no metal), '' for none. null: the kit's is fine. */
 function wearableArmor(kit) {
+  const cast = gestaltOn() ? castingArmor(kit) : null; if (cast != null) return cast; // 53-gestalt.js
   if (UNARMORED.some(hasArch) || (monkLevels() && !hasArch('Sohei') && Math.max(R.abil.Wis.total, R.abil.Cha.total) >= 14 && bareHanded(followedPath()))) return ''; // a monk of two classes: Wisdom, and bracers
   const suit = kit.lines.find(l => l.arms === 'armor' && l.rec), kind = suit && (/^armor-(light|medium|heavy)/.exec(suit.rec.g) || [])[1], can = k => proficientWith(`${k} armor`, hasFeat) !== false;
   if (suit && Object.keys(NO_METAL).some(c => levelsIn(c, C.level)) && !/hide|leather|padded|quilted|wood/i.test(suit.rec.n)) return Array(4).fill('Leather'); // a druid of two classes
@@ -50,7 +51,7 @@ const plateArmor = (kit, bp) => bp && (bp.levels || []).some(l => l.lvl <= C.lev
 /** Light armor for a plan that lives on Dexterity, where the class's kit is heavier: full plate caps the bonus at +1. */
 const nimbleArmor = (kit, bp) => bp && planBest(bp) === 'Dex' && !Object.keys(NO_METAL).some(c => levelsIn(c, C.level)) && kit.lines.some(l => l.arms === 'armor' && l.rec && /^armor-(medium|heavy)/.test(l.rec.g)) ? 'light' : null;
 /** Can the character use the kit's shield, and does the plan leave room for it? A Dexterity fighter carries one only when the plan says so, a cape on the arm takes its place. */
-const shieldFits = (sh, bp) => { if ((bp && bp.levels || []).some(l => l.lvl <= C.level && /Dueling Cape Deed/.test(l.text))) return false; const can = k => proficientWith(k, hasFeat) !== false; return (/buckler/i.test(sh) ? can('buckler') : can('shield')) && !(bp && planBest(bp) === 'Dex' && !/buckler/i.test(sh) && !planShield(bp)); };
+const shieldFits = (sh, bp) => { if (gestaltOn() && !castsWithShield()) return false; if ((bp && bp.levels || []).some(l => l.lvl <= C.level && /Dueling Cape Deed/.test(l.text))) return false; const can = k => proficientWith(k, hasFeat) !== false; return (/buckler/i.test(sh) ? can('buckler') : can('shield')) && !(bp && planBest(bp) === 'Dex' && !/buckler/i.test(sh) && !planShield(bp)); };
 /** The kit theme's belt and headband, for the score the plan raises: { b } where the kit's belt is for another score, and for a
     plan that lives on Int, Wis or Cha the belt's price in a headband instead. null: the kit's are right already. */
 function planBelt(T, b, bp) {
@@ -93,8 +94,8 @@ function planKit(kit, bp, cls) {
   if (!kit) return kit;
   const [, , theme, lv] = kit.id.split(':'), T = (CLASS_KITS[cls] || []).find(x => x.n === theme); if (!T) return kit;
   const own = bp && T.st !== 'kinetic' ? planArms(T, bp) : null, a = wearableArmor(kit) ?? nimbleArmor(kit, bp) ?? plateArmor(kit, bp), noShield = T.sh && !(own && own.sh === '') && !shieldFits(T.sh, bp), shield = shieldToo(Object.assign({}, T, own, noShield && { sh: '' }), bp), U = Object.assign({}, T, own), belt = planBelt(U, U.b, bp);
-  const head = (belt && belt.h ? null : planHead(Object.assign({}, U, belt), cls, bp)) || planDiadem(Object.assign({}, U, belt)), blunt = /keen/i.test(U.q || '') && (chosenFeats().some(f => f.lvl <= C.level && /^Improved Critical/i.test(f.n)) || (levelsIn('Swashbuckler') >= 5 && !replacedBy('swashbuckler weapon training'))); // the two don't add up
-  const nimble = /agile/i.test(U.q || '') && dexByFeat([].concat(U.w || [])[0]); // Dexterity to damage twice is no use
+  const head = (belt && belt.h ? null : planHead(Object.assign({}, U, belt), cls, bp)) || planDiadem(Object.assign({}, U, belt)), blunt = /keen/i.test(U.q || '') && (chosenFeats().some(f => f.lvl <= C.level && /^Improved Critical/i.test(f.n)) || (levelsIn('Swashbuckler') >= 5 && (hasArch('Inspired Blade') || !replacedBy('swashbuckler weapon training')))); // the two don't add up
+  const blade = weaponOf([].concat(U.w || [])[0] || '').w, nimble = /agile/i.test(U.q || '') && (dexByFeat([].concat(U.w || [])[0]) || (!!blade && !finesseBy(blade, blade.n, { weapon: blade.n, abil: '', hand: 'two' }))); // Dexterity to damage twice is no use, nor is agile on a blade Dexterity can't swing
   if (!own && a == null && !noShield && !shield && !belt && !head && !blunt && !nimble) return kit;
   const change = Object.assign({}, own, a == null ? null : { a, a1: '' }, noShield && { sh: '' }, shield, belt, head, (blunt || nimble) && { q: '' });
   return kitDone(Object.assign({}, kit, { id: [kit.id, own ? own.w : '', a == null ? '' : a || 'no armor', noShield ? 'no shield' : '', shield ? shield.sh : '', belt ? planBest(bp) : '', head ? head.h || 'head' : '', blunt ? 'not keen' : nimble ? 'not agile' : ''].join(':') }, own && { n: `${T.n}, ${own.w ? 'with ' + lc([].concat(own.w).filter((x, i, l) => l.indexOf(x) === i).join(' and ')) : 'bare hands'}`, w: [].concat(own.w)[0], fits: true }), () => affordable(cls, +lv, classKitLines(cls, Object.assign({}, T, change), +lv)), change);
@@ -122,7 +123,7 @@ function bareHandRows(bp) {
   const fist = hand => ({ weapon: 'Unarmed strike', abil: '', dmgAbil: '', hand, enh: '' }); // the amulet of mighty fists worn counts by itself
   C.attacks = [fist('main'), ...(chosenFeats().some(f => /^Two-Weapon Fighting/i.test(f.n)) ? [fist('off')] : [])];
 }
-const twoWeapons = () => chosenFeats().some(f => /^Two-Weapon Fighting/i.test(f.n));
+const twoWeapons = () => chosenFeats().some(f => /^Two-Weapon Fighting/i.test(f.n)) || (levelsIn('Ranger', C.level) >= 2 && /^Two-Weapon Combat/i.test((styleRec() || {}).n || '')); // a ranger's style slots are filled after the gear is bought
 /** A plan that raises Strength or Dexterity fights with its weapon: a caster's kit would leave that weapon plain. */
 const planFights = bp => /^(Str|Dex)$/.test(planBest(bp)), isMartial = w => !!w.n && !isRangedWeapon(w) && /^weapons-(martial|exotic)/.test(w.g || '');
 /** Two different weapons in the plan's Weapon entry. "Rapier and a Pistol": one in each hand; "Composite Longbow and a Rapier": the bow,

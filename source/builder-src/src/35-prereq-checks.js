@@ -80,7 +80,7 @@ function worships(x) {
 
 /* ---------- class features ---------- */
 const DICE_FEATURES = [ // features whose dice count: [name, dice at this level]
-  [/^sneak attack$/, at => sneakDice(at, null).total + archetypeSneak(at)], [/^channel (?:positive |negative )?energy$/, at => channelDiceAt(at)]];
+  [/^sneak attack$/, at => sneakAt(at)], [/^channel (?:positive |negative )?energy$/, at => channelDiceAt(at)]];
 function channelDiceAt(at) {
   let best = 0;
   for (const [c, n] of heldClasses(at)) for (let k = 1; k <= n; k++) for (const m of String((progRow(c, k) || [])[5] || '').matchAll(/channel (?:positive |negative )?energy (\d+)d6/gi)) best = Math.max(best, +m[1]);
@@ -114,7 +114,7 @@ const featureKey = x => normFeature(lc(x).replace(/\s*\([^)]*\)/g, '').replace(/
 /** The features the class tables have given by this level, archetypes taken into account. */
 function tableFeatures(at) {
   const out = new Set();
-  for (const ft of featuresUpTo(at)) for (const x of ft.text.split(/,\s*(?![^(]*\))/)) if (!replacedBy(x) && !takenAt(ft.cls, x, ft.n) && !(featureKey(x) === 'bardic performance' && !hasFeature(x, at))) out.add(featureKey(x));
+  for (const ft of featuresUpTo(at)) for (const x of ft.text.split(/,\s*(?![^(]*\))/)) if (!replacedBy(x, ft.cls) && !takenAt(ft.cls, x, ft.n) && !(featureKey(x) === 'bardic performance' && !hasFeature(x, at))) out.add(featureKey(x));
   for (const f of archFeatures()) if (f.l <= at) out.add(featureKey(f.n));
   for (const f of vmcFeatures(at)) out.add(featureKey(f.n)); // variant multiclassing
   return out;
@@ -127,7 +127,7 @@ const DEEDS = {
 /** true or false for a deed ("pistol-whip deed", "gunslinger's dodge deed"), undefined for anything else. Amateur feats give one deed: null. */
 function deedHeld(name, at) {
   const key = normFeature(name.replace(/ deed$/, '')).replace(/^(gunslinger|swashbuckler) /, ''); let found;
-  for (const [cls, by] of Object.entries(DEEDS)) for (const [lv, list] of Object.entries(by)) if (list.split(',').includes(key) && !(cls === 'Gunslinger' && /^swashbuckler/.test(name)) && !(cls === 'Swashbuckler' && /^gunslinger/.test(name))) found = found || (levelsIn(cls, at) >= +lv && !replacedBy(name));
+  for (const [cls, by] of Object.entries(DEEDS)) for (const [lv, list] of Object.entries(by)) if (list.split(',').includes(key) && !(cls === 'Gunslinger' && /^swashbuckler/.test(name)) && !(cls === 'Swashbuckler' && /^gunslinger/.test(name))) found = found || (levelsIn(cls, at) >= +lv && !replacedBy(name, cls));
   return found === false && chosenFeats().some(f => /^amateur (gunslinger|swashbuckler)/i.test(f.n)) ? null : found;
 }
 /** Every feature name some class table gives. */

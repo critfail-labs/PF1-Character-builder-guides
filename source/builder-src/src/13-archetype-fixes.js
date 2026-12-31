@@ -15,6 +15,7 @@ const ARCH_FIXES = {
   'Aeromancer|arcanist': { less: { 'arcanist exploit': [1, 5, 11] } }, 'Monk of the Mantis|monk': { less: { 'ki power': [6, 10, 12] } }, // ki powers: the unchained monk's table
   'Possessed Shaman|shaman': { less: { 'wandering hex': [6] } }, // the one of 14th level stays
   'Eldritch Scoundrel|rogue': { less: { 'rogue talent': [2, 6, 10, 14, 18] } }, // its slower sneak attack: ARCH_SNEAK (30-calc.js)
+  'Gravewalker|witch': { not: ['patron spells'] }, // "some of her patron spells": the others stay
   'Alley Witch|witch': { repl: ['patron'] }, 'Rhetorician|witch': { repl: ['patron'] }, 'Havocker|witch': { repl: ['patron'] }, 'Hidden Slaver Tribes Demon Dancer|skald': { less: { 'rage power': [3, 6, 9] } }, // the totems it gets instead: GIVEN_OPTIONS (66-option-effects.js)
   'Hidden Orc Hold War Drummer|skald': { less: { 'versatile performance': [7] } }, 'Psychic Duelist|psychic': { less: { 'discipline spell': [4] } },
   'Psychic Searcher|oracle': { not: ['normal mystery bonus spells at these levels'] }, // the mystery itself stays

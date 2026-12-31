@@ -129,6 +129,11 @@ const pickLabel = sp => sp.label.replace(/\s*\(.*\)$/, '');
     outside the picks with this id, so that no class takes one a second time. */
 const rogueTalentsTaken = (label, id) => label !== 'Rogue talent' ? [] : [...(id ? Object.values(C.talents || {}) : []),
   ...pickClasses().flatMap(([cls, n]) => choiceSlots(cls, n)).filter(x => x.sp.id !== id && pickLabel(x.sp) === label).map(choiceVal)].filter(Boolean);
+/** Schools of magic, the ones the plan's wizard spells use least first: what a spellslinger gives up. */
+function leastPlanned(schools) {
+  const used = [1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap(l => plannedSpells('Wizard', l)).map(n => lc((spellNamed(n) || {}).sch)), first = ['Necromancy', 'Enchantment', 'Divination', 'Abjuration'];
+  const rank = n => used.filter(u => u.startsWith(lc(n))).length * 10 + (first.includes(n) ? first.indexOf(n) : 9); return [...schools].sort((a, b) => rank(a) - rank(b));
+}
 /** Fills every open class choice of the character C. Returns [{ label, n }]. */
 function quickPicks() {
   const out = [], part = planParts(), stars = optionStars(), plan = [part.levels, part.rest];
@@ -140,9 +145,10 @@ function quickPicks() {
       skip.add(s.path); const sp = s.sp, all = choiceOptions(s), opts = sp.spell && all.some(r => r.lvl) ? all.filter(r => r.lvl) : sp.comp === 'mount' ? all.filter(r => mountFits(animalSize(r, n))) : all; const fit = /combat style/i.test(sp.label) ? stylesFor(opts, part) : opts; if (!opts.length) continue; // a mount must be big enough to ride
       const label = pickLabel(sp), byFeat = extraNamed(s, opts), told = byFeat.length ? byFeat : plannedPicks(label), named = part(`^${label.split(' ').slice(-1)[0]}|^${label.split(' ')[0]}`) || (sp.id === 'gun' ? [...C.archetypes, part('^gun|^weapon')].join('; ') : ''); // a Musket Master starts with a musket
       const known = sp.spell && sp.known && !told.some(n => fit.some(r => planName(r.n) === planName(n))) ? fit.filter(r => !plannedSpells(cls, r.lvl).some(n => lc(n) === lc(r.n))) : [], from = known.length ? known : fit; // a spell the plan learns anyway is no gain
+      const hexes = cls === 'Shaman' && /\bhex$/i.test(label); // Witch Hex shouldn't give a hex the shaman has under the same name
       const given = (sp.given ? sp.given(s.k) : []).map(n => ({ n })); // of the same kind, from the class itself
       const pick = (!told.length || sp.exact) && sp.plan && sp.plan(part, s), rec = (pick && opts.find(r => r.n === pick)) || bestOption(from, { told, stars: sp.spell ? spellStars() : stars, first: QUICK_FIRST[sp.id], group: [...choiceRecs(sp, s), ...given], others: slots.map(choiceVal).filter(Boolean),
-        have: slots.filter(x => x !== s && (x.sp.id === sp.id || sp.grp === 'kineticist-talents')).map(choiceVal).filter(Boolean).concat(cls === 'Kineticist' ? kinHas(s.k) : [], Object.entries(C.choices || {}).flatMap(([c, o]) => c === cls ? [] : (sp.grp === 'kineticist-talents' ? ['infusion', 'utility'] : [sp.id]).flatMap(id => Object.values((o || {})[id] || {}))).filter(Boolean), rogueTalentsTaken(label, sp.id), given.map(r => r.n)), plan: sp.once ? [named] : [...(s.feat ? extraText(s.feat, part) : []), withoutExtras(part.levels), named, part.rest] });
+        have: slots.filter(x => x !== s && (x.sp.id === sp.id || sp.grp === 'kineticist-talents' || hexes && /\bhex$/i.test(pickLabel(x.sp)))).map(choiceVal).filter(Boolean).concat(cls === 'Kineticist' ? kinHas(s.k) : [], Object.entries(C.choices || {}).flatMap(([c, o]) => c === cls ? [] : (sp.grp === 'kineticist-talents' ? ['infusion', 'utility'] : [sp.id]).flatMap(id => Object.values((o || {})[id] || {}))).filter(Boolean), rogueTalentsTaken(label, sp.id), given.map(r => r.n)), plan: sp.once ? [named] : [...(s.feat ? extraText(s.feat, part) : []), withoutExtras(part.levels), named, part.rest] });
       if (rec) put(s.path, label, sp.opts ? rec.n : rec.n.replace(/\s*\((Ex|Su|Sp)[^)]*\)/g, ''));
     }
     const own = QUICK_CLASS[cls]; if (own) own({ cls, n, part, plan, stars, put });
@@ -202,7 +208,7 @@ const QUICK_CLASS = {
   'Fighter': x => fillLevels(x, CLASS_RULES.Fighter.wtLevels(x.n), 'wt', 'Weapon training', Object.keys(WGROUPS), [...groupsOf(mainWeapon()), ...QUICK_FIRST.wt], [x.part('training')]),
   'Sorcerer': x => {
     if (hasArch('Wildblooded') && !C.wildblooded) { const said = namesInOrder(x.part('bloodline'), (D.options.wildblooded || []).map(r => lc(r.n))), r = D.options.wildblooded.find(r => lc(r.n) === said[0]); if (r) x.put('wildblooded', 'Mutated bloodline', r.n); }
-    if (C.bloodline) return; const r = bestOption(D.options.bloodline || [], { told: plannedPicks('Bloodline'), stars: x.stars, first: ['Arcane Bloodline'], plan: [x.part('bloodline')] }); if (r) x.put('bloodline', 'Bloodline', r.n);
+    if (C.bloodline) return; const scion = scionBlood(); const r = bestOption(D.options.bloodline || [], { told: plannedPicks('Bloodline'), stars: x.stars, first: [scion ? scion + ' Bloodline' : 'Arcane Bloodline'], plan: [x.part('bloodline')] }); if (r) x.put('bloodline', 'Bloodline', r.n);
   }, // most plans name it (fromPath)
   'Bard': x => { if (replacedBy('versatile performance')) return; const said = lc(x.part('versatile')), order = Object.values(PERFORM_TYPES).map(p => [said.indexOf(lc(p).replace(/^perform \(|\)$/g, '')), p]).filter(y => y[0] >= 0).sort((a, b) => a[0] - b[0]).map(y => y[1]);
     fillLevels(x, [2, 6, 10, 14, 18].filter(l => l <= x.n), 'vp', 'Versatile performance', Object.values(PERFORM_TYPES), [...order, ...QUICK_FIRST.vp], []); },
@@ -214,7 +220,7 @@ const QUICK_CLASS = {
   'Wizard': x => {
     const list = D.options.school || [], base = r => r.n.replace(/ School$/, ''), said = x.part('^school');
     const noSchool = schoolGone(); if (!C.school && !noSchool) { const head = said.split(/[;,.]/)[0], m = /\((\w+)\)/.exec(head), plain = lc(head).trim(), r = list.find(r => m && lc(base(r)) === lc(m[1]) || lc(base(r)) === plain) || bestOption(list, { told: plannedPicks('Arcane school'), stars: x.stars, first: ['Conjuration School'], plan: [said] }); if (r) x.put('school', 'Arcane school', r.n); }
-    const want = noSchool ? 0 : oppositionCount(); if ((C.opp || []).filter(Boolean).length < want) { const names = oppositionOpts(0), opp = namesIn((/oppos[^.]*/i.exec(said) || [''])[0], names); C.opp = [...new Set([...opp, ...(isElemental() ? names : ['Necromancy', 'Enchantment', 'Evocation'])])].filter(n => names.includes(n)).slice(0, want); }
+    const want = oppositionCount(); if ((C.opp || []).filter(Boolean).length < want) { const names = oppositionOpts(0), opp = namesIn((/oppos[^.]*/i.exec(said) || [''])[0], names); C.opp = [...new Set([...opp, ...(isElemental() ? names : want > 3 ? leastPlanned(names) : ['Necromancy', 'Enchantment', 'Evocation'])])].filter(n => names.includes(n)).slice(0, want); }
     if (!C.arcaneBond && !familiarOf() && !replacedBy('arcane bond')) { if (/familiar/i.test(x.part('bond'))) C.arcaneBond = 'Familiar'; else x.put('arcaneBond', 'Arcane bond', 'Bonded object: amulet'); } // the animal: quickFamiliar
   },
 };
@@ -225,6 +231,24 @@ function quickEvoChoice(cls, k, form) {
   const main = (form.evos.find(e => PET_ATTACKS[e.k]) || { k: 'bite' }).k, large = evoRows(cls).some(r => evoKey(r.n) === 'large');
   return { 'ability increase': large ? 'Dex' : 'Str', limbs: 'arms', large: 'Large', flight: 'wings', 'weapon training': 'simple', skilled: 'Perception', poison: 'bite', 'damage reduction': /G/.test(C.alignment || '') ? 'DR 5/evil' : 'DR 5/good',
     ...Object.fromEntries(['resistance', 'immunity', 'energy attacks', 'breath weapon'].map(x => [x, 'fire'])), ...Object.fromEntries(['reach', 'grab', 'improved damage', 'bleed', 'pull', 'push'].map(x => [x, main])) }[k] || '';
+}
+/** Teamwork feats need two: those of the character that an eidolon or phantom qualifies for take up to half of its feats, in
+    place of the ones quickPet() gives every creature. After the character's own feats (93-quick-build.js). */
+const PET_TEAMWORK = ['Outflank', 'Paired Opportunists', 'Precise Strike']; // the most useful of them first
+function quickPetTeamwork() {
+  const out = [], own = [...new Set(chosenFeats().map(f => f.n))].filter(n => ((findFeat(n) || {}).ft || []).includes('Teamwork')); if (!own.length) return out;
+  const rank = n => (PET_TEAMWORK.indexOf(n) + 1) || 9; own.sort((a, b) => rank(a) - rank(b));
+  for (const [cls, n] of pickClasses()) {
+    if (!PETS[petLike(cls)] || petGone(cls) || petArchs(cls).some(a => a.sub === 'Twinned')) continue; // a twinned eidolon has them all anyway
+    const feats = byPosition((C.petFeats || {})[cls]), c = PET_CALC[PETS[petLike(cls)]]({ comp: null }, cls, n), max = Math.ceil(petFeatSlots(cls, n) / 2); if (c.none) continue;
+    const fits = f => { const { bab = 0, abil = {}, feats: needs = [], ...other } = f.req || {}; return !Object.keys(other).length && c.bab >= bab && Object.entries(abil).every(([a, v]) => (c.abil[a].total || 0) >= v) && needs.every(x => feats.some(y => lc(y) === lc(x))); };
+    for (const name of own.filter(x => !feats.some(y => y && lc(x) === lc(y)) && fits(findFeat(x))).slice(0, max)) {
+      const at = feats.findLastIndex(f => QUICK_FIRST.pet.includes(f)); if (at < 0) break;
+      feats[at] = name; out.push({ label: `${cap(PETS[petLike(cls)])} feat`, n: name });
+    }
+    (C.petFeats = C.petFeats || {})[cls] = feats;
+  }
+  return out;
 }
 /** An eidolon's evolutions up to the pool, the feats of an eidolon or phantom, its ability increases and skills. */
 function quickPet(cls, n, part, put) {
@@ -301,7 +325,7 @@ const deityAlign = () => { const a = (deityRec() || {}).align || ''; return /^[L
 /** Picks a god that grants the domains or blessings already chosen and favors the weapon Quick build is about to buy (godFor, 66-deities.js); an inquisition is no domain and is left out. */
 function quickDeity(x, picks) {
   if (C.deity) return; const known = new Set(D.deities.flatMap(d => [...d.dom, ...d.sub]).map(lc));
-  const fp = focusPath(), own = ((fp && planWeapons(fp.bp)) || []).find(n => D.deities.some(d => lc(d.weapon) === lc(n)) && weaponProf(weaponOf(n).w) !== true); // the plan's weapon, when only a god can teach it
+  const fp = focusPath(), own = ((fp && planWeapons(fp.bp)) || []).find(n => D.deities.some(d => lc(d.weapon) === lc(n)) && weaponOf(n).w && weaponProf(weaponOf(n).w) !== true); // the plan's weapon, when only a god can teach it
   const god = godFor((picks || []).map(bareDomain).filter(n => known.has(lc(n))), C.alignment, own || (qbKitChoice() || {}).w); if (god) x.put('deity', 'Deity', god);
 }
 const ALIGN_WORDS = { 'lawful good': 'LG', 'neutral good': 'NG', 'chaotic good': 'CG', 'lawful neutral': 'LN', 'true neutral': 'N', 'chaotic neutral': 'CN', 'lawful evil': 'LE', 'neutral evil': 'NE', 'chaotic evil': 'CE' };
@@ -318,7 +342,7 @@ function followPatron() {
 }
 /** Sets an alignment when there is none: what the plan says, the deity's, else a good or neutral one the classes allow. */
 function quickAlignment() {
-  if (C.alignment) return ''; const all = allowedAlignments([...new Set((C.classLevels || []).slice(0, 20))], C.archetypes), ok = all.length ? all : allowedAlignments(undefined, C.archetypes), said = planParts()('^alignment'), word = namesIn(said, Object.keys(ALIGN_WORDS))[0];
+  if (C.alignment) return ''; const all = allowedAlignments([...new Set(plannedClasses())], C.archetypes), ok = all.length ? all : allowedAlignments(undefined, C.archetypes), said = planParts()('^alignment'), word = namesIn(said, Object.keys(ALIGN_WORDS))[0];
   C.alignment = [word && ALIGN_WORDS[word], deityAlign(), ...ok].find(a => a && ok.includes(a)) || 'N';
   return C.alignment;
 }

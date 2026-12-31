@@ -110,7 +110,7 @@ const ENTRY_WORDS = [
     const round = s => s.replace(/\[/g, '(').replace(/\]/g, ')'), want = lc(m[1]), prior = X.prior.map(round), inner = /\)$/.test(want); // "Skill Focus (Knowledge [arcana])"
     const held = X.hasF(m[1]) || prior.includes(want) || (inner && prior.some(p => p.startsWith(want.slice(0, -1) + ' ('))), bare = inner && prior.includes(want.replace(/\s*\(.*\)$/, '')); // bare: taken, the choice still open
     if (held || bare) return [held || null, `Feat: ${m[1]}`]; return entryRemoved(m[1], X) || [false, `Feat: ${m[1]}`]; }],
-  [/^sneak (\d)$/, (m, X) => { const have = sneakDice(X.at, null).total + archetypeSneak(X.at); return [have >= +m[1] || (sneakDice(X.at, collectEffects()).total >= +m[1] ? null : false), `Sneak attack +${m[1]}d6 (you have ${have ? `+${have}d6` : 'none'})`]; }],
+  [/^sneak (\d)$/, (m, X) => { const have = sneakAt(X.at); return [have >= +m[1] || (sneakDice(X.at, collectEffects()).total >= +m[1] ? null : false), `Sneak attack +${m[1]}d6 (you have ${have ? `+${have}d6` : 'none'})`]; }],
   [/^feature (.+)$/, (m, X) => [featureHeld(m[1], X.at), `Class feature: ${m[1]}`]],
   [/^picked (.+)$/, m => [entryNames(m[1]).some(n => pickedWords().includes(n)), cap(entryNames(m[1]).join(EITHER))]],
   [/^racial (.+)$/, m => [hasRacialTrait(m[1]), `Racial trait: ${m[1]}`]],

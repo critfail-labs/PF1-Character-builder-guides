@@ -8,6 +8,8 @@ const CLS = n => D.classes[n] || null;
    proficiencies of both sides add up; each side's spellcasting is kept separately. Off: one side, as before. */
 const gestaltOn = (c = C) => !!(c && c.gestalt && c.cls2 && D.classes[c.cls2]);
 const SIDES = () => gestaltOn() ? [0, 1] : [0];
+/** The class of every planned level, both sides of a gestalt character after each other. */
+const plannedClasses = (c = C) => [...(c.classLevels || []).slice(0, 20), ...(gestaltOn(c) ? (c.classLevels2 || []).slice(0, 20) : [])];
 /* Alternate classes are versions of another class. A character can have only one version (Ultimate Combat, "Alternate Classes"). */
 const VERSION_OF = { Antipaladin: 'Paladin', Ninja: 'Rogue', Samurai: 'Cavalier' };
 const classRoot = c => { const base = c.replace(/ \(Unchained\)$/, ''); return VERSION_OF[base] || base; };
@@ -159,7 +161,7 @@ const pickClasses = (upTo = C.level) => vmcClass() ? [...featureClasses(upTo), [
 function CRS() { return pickClasses().map(([c, n]) => [rulesFor(c), n, c]); }
 // Calls a hook on every class held: the class module's own, then the class choices layer (CHOICE_HOOKS, 66-class-choices.js)
 function hookAll(name, call) {
-  const out = []; for (const [r, n, c] of CRS()) { if (typeof r[name] === 'function') out.push(call(r[name].bind(r), n, c)); if (CHOICE_HOOKS[name]) out.push(call(CHOICE_HOOKS[name](c), n, c)); }
+  const out = []; for (const [r, n, c] of CRS()) { ofClass(c, () => { if (typeof r[name] === 'function') out.push(call(r[name].bind(r), n, c)); if (CHOICE_HOOKS[name]) out.push(call(CHOICE_HOOKS[name](c), n, c)); }); }
   return out;
 }
 
@@ -286,7 +288,7 @@ const archBorrowed = a => { const c = archClassOf(a); return !!c && lc(c) !== (a
 function featCounted(n, atLvl) {
   const k = lc(n); const hit = (x, cls) => lc(x.feat) === k && levelsIn(cls, atLvl) >= x.from;
   // counts_feats: "counts as having X"; grants_feats: "gains X as a bonus feat" (monk Improved Unarmed Strike, ...)
-  for (const [cls] of heldClasses()) for (const x of [...(D.classes[cls].counts_feats || []), ...(D.classes[cls].grants_feats || [])]) if (hit(x, cls) && !(x.feature && replacedBy(x.feature))) return true;
+  for (const [cls] of heldClasses()) for (const x of [...(D.classes[cls].counts_feats || []), ...(D.classes[cls].grants_feats || [])]) if (hit(x, cls) && !(x.feature && replacedBy(x.feature, cls))) return true;
   for (const an of C.archetypes) { const a = ARCH.get(lc(an)); const cls = archClassOf(a);
     if (cls) for (const x of a.counts_feats || []) if (hit(x, cls)) return true; }
   return false;
@@ -295,7 +297,7 @@ function featCounted(n, atLvl) {
     Room on, Improved Unarmed Strike from a class is Unarmed Combatant. */
 function featGivenBy(n, atLvl) {
   const names = [lc(n)]; if (eitrOn() && names[0] === 'unarmed combatant') names.push('improved unarmed strike');
-  const hit = heldClasses().find(([cls]) => D.classes[cls].kind !== 'prestige' && (D.classes[cls].grants_feats || []).some(x => names.includes(lc(x.feat)) && levelsIn(cls, atLvl) >= x.from && !(x.feature && replacedBy(x.feature))));
+  const hit = heldClasses().find(([cls]) => D.classes[cls].kind !== 'prestige' && (D.classes[cls].grants_feats || []).some(x => names.includes(lc(x.feat)) && levelsIn(cls, atLvl) >= x.from && !(x.feature && replacedBy(x.feature, cls))));
   return hit ? hit[0] : '';
 }
 // A feat's "Proficient with X" prerequisite (X is an armor, a weapon, or "the selected weapon" already replaced by the

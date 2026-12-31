@@ -75,6 +75,6 @@ const archetypeBonusLevels = (cls, n) => Object.entries((CLASS_BONUS_FEATS[cls] 
 /** Feats the class itself gives ("gains Scribe Scroll as a bonus feat"), each in a filled slot of its own. */
 function classGivenFeats(cls, n, had) {
   if (D.classes[cls].kind === 'prestige') return [];
-  return (D.classes[cls].grants_feats || []).filter(g => n >= g.from && !had.some(h => lc(h) === lc(g.feat)) && !(g.feature && replacedBy(g.feature)) && !replacedBy(g.feat))
+  return (D.classes[cls].grants_feats || []).filter(g => n >= g.from && !had.some(h => lc(h) === lc(g.feat)) && !(g.feature && replacedBy(g.feature, cls)) && !replacedBy(g.feat, cls))
     .map(g => ({ key: `gv${cls.replace(/\W/g, '')}_${g.feat.replace(/\W/g, '')}`, lvl: charLevelOf(cls, g.from), why: `${cls} ${g.from}`, fixed: g.feat }));
 }

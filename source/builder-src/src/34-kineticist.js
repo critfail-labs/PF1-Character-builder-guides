@@ -88,10 +88,10 @@ function planBlast(part, s) {
   return namesIn(s.k === 1 ? part('^simple blast') + ' ; ' + beside : beside, names)[0] || null;
 }
 /* Attack rows. Simple: 1d6 (+1 if physical) per two levels, rounded up; composite: twice the dice. Physical blasts add the
-   Con modifier and hit normal AC; energy blasts add half of it and are touch attacks. */
+   Con modifier (Cha for an overwhelming soul, Wis for a psychokineticist, Int for a dark elementalist) and hit normal AC; energy blasts add half of it and are touch attacks. */
 function kineticBlastRows(M) {
   const n = levelsIn('Kineticist', C.level); if (!n || replacedBy('kinetic blast')) return [];
-  const { simple, composite } = knownBlasts(n), half = Math.ceil(n / 2), soul = hasArch('Overwhelming Soul'), by = soul ? 'Cha' : 'Con', power = soul && n >= 3 ? Math.floor(n / 3) : 0; // mind over matter; overwhelming power
+  const { simple, composite } = knownBlasts(n), half = Math.ceil(n / 2), soul = hasArch('Overwhelming Soul'), by = soul ? 'Cha' : hasArch('Psychokineticist') ? 'Wis' : hasArch('Dark Elementalist') ? 'Int' : 'Con', power = soul && n >= 3 ? Math.floor(n / 3) : 0; // mind over matter; overwhelming power
   return [...simple, ...composite].map(r => {
     const [, type, kind] = /Blast Type (\w+); Damage ([^\n]+)/.exec(r.text || '') || ['', 'physical', ''], energy = type === 'energy', comp = r.ty === 'composite blast';
     const dice = half * (comp && r.n !== 'Force Blast' ? 2 : 1), con = energy ? Math.floor(M[by] / 2) : M[by]; // a force blast deals a simple blast's damage

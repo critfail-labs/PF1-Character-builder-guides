@@ -175,6 +175,7 @@ VIEWS.start = (R) => {
    ${mythicSwitch()}
    ${C.template ? `<p class="small">${C.template.skeleton ? 'Quick start from' : 'Loaded from'} ${gLink(C.template.page, (C.template.guideTitle || G.title) + ': ' + C.template.build)}.${C.template.skeleton ? ' <span class="warn">Skeleton: race, scores, archetype, class choices and feats were matched by name from the build path. Check the Rulings tab, then add skills, spells and gear.</span>' : ''} Every field is editable.</p>` : ''}
   </div>
+  ${gestaltBuildsCard()}
   ${plainMode() ? '' : playStyleCard()}
   ${plainMode() ? '' : `  <div class="card" id="classBuilds"><h2>Start from a guide</h2>
    <div class="row"><input id="tplq" placeholder="Filter, e.g. archer, grapple, summoner…" style="width:260px" autocomplete="off"><label class="small"><input type="checkbox" data-act="tplAll" ${TPL_ALL ? 'checked' : ''}> every class, every plan</label></div>
@@ -252,7 +253,7 @@ VIEWS.class = (R) => {
   ${everyLevelFavored() ? '<p class="small" id="favEvery"><span class="pill p-house">HOUSE RULE</span> Gambit gestalt: every level gives a favored class bonus, whichever classes you take. Pick each level\'s bonus in the table, or "Use" one below for all of them.</p>' : ''}<p class="small">Favored class ${sel('favored', [['', 'Main class (' + C.cls + ')'], ...Object.keys(D.classes).filter(c => CLS(c).kind !== 'prestige' && c !== C.cls && classOffered(c)).map(c => [c, c])])}${twoFavored() ? ` and ${sel('favored2', [['', favored2() && !C.favored2 ? `Next class (${favored2()})` : 'Next class you take'], ...Object.keys(D.classes).filter(c => CLS(c).kind !== 'prestige' && c !== favored()).map(c => [c, c])])} <span class="mut">(Multitalented)</span>` : ''} · Pick a different class on any level to multiclass or take a prestige class.</p>
   ${C.favored && !everyLevelFavored() && !heldClasses().some(([c]) => c === C.favored) ? `<p class="small" id="favNone"><span class="pill p-check">CHECK</span> You have no ${esc(C.favored)} levels yet, so your levels get no bonus from it. <button class="btn small" data-act="favMain">Use main class (${esc(C.cls)})</button></p>` : ''}
   <table><tr><th class="n">Lvl</th><th>Class</th>${gst ? '<th>Gestalt class</th>' : ''}<th class="n">BAB</th><th class="n">F/R/W</th><th>Features</th><th>Favored class</th><th class="n">HP roll</th></tr>`;
-  const featTxt = (c, p) => String(p[5]).split(/,\s*/).filter(x => x && x !== '—').map(x => { const by = replacedBy(x); return by ? `<span class="strike" title="Replaced by ${esc(by)}">${esc(x)}</span>` : featureLink(c, x); }).join(', ');
+  const featTxt = (c, p) => String(p[5]).split(/,\s*/).filter(x => x && x !== '—').map(x => { const by = replacedBy(x, c); return by ? `<span class="strike" title="Replaced by ${esc(by)}">${esc(x)}</span>` : featureLink(c, x); }).join(', ');
   const given = archFeatures(), archTxt = (c, n) => given.filter(f => f.cls === c && f.n0 === n).map(f => `<a class="rl" data-arch="${esc(f.arch)}" title="From ${esc(f.arch)}">${esc(f.n)}</a>`).join(', ');
   for (let l = 1; l <= L; l++) {
     const sides = SIDES().map(s => { const [c, n] = classLevelAt(l, s); return { s, c, n, p: progRow(c, n) }; });

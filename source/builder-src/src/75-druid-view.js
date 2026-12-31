@@ -1,7 +1,7 @@
 /* ---------- druid: nature bond and companion (wild shape: 75-wild-shape-view.js) ---------- */
 // Effective druid level for the animal companion: each class's companionLevel hook (druid nature bond,
 // ranger hunter's bond, cleric Animal domain), added together (levels that grant a companion stack).
-const bondLevels = () => hookAll('companionLevel', (h, n) => h(n) || 0).reduce((a, b) => a + b, 0);
+const bondLevels = () => sharedSum(hookAll('companionLevel', (h, n, cls) => [cls, h(n) || 0])); // druid and ranger levels stack, two sides of a gestalt character don't
 function compLevel() { const own = bondLevels(); return Math.min(20, bondFeats(own).reduce((t, x) => t + x.v, own)); } // Boon Companion and the like: 75-companion-master.js
 function companionCalc(R) {
   const eff = compLevel(); if (!eff || !C.comp.kind) return eff ? { eff, none: true } : null;
@@ -100,7 +100,7 @@ function companionCard(R) {
   const cl = compLevel();
   if (cl) {
     const c = R.comp;
-    const mount = cl === Math.min(20, heldClasses().reduce((t, [k, n]) => t + (choiceComp(k, n) === 'mount' ? n : 0), 0)); // all of it from mount picks
+    const mount = cl === Math.min(20, sharedSum(heldClasses().filter(([k, n]) => choiceComp(k, n) === 'mount'))); // all of it from mount picks
     h += `<div class="card"><h2>${mount ? 'Mount' : 'Animal companion'} <span class="small mut">effective druid level ${cl}${bondFeats(bondLevels()).map(x => `, ${esc(x.src)} +${x.v}`).join('')}</span> ${gLink((G.sections || {})['Animal Companions'])}</h2><div class="row"><label>Name ${inp('comp.name')}</label><label>Animal <select data-p="comp.kind"><option value="">Choose…</option>${C.comp.kind && COMP.get(lc(C.comp.kind)) && compBarred(COMP.get(lc(C.comp.kind))) ? `<option value="${esc(C.comp.kind)}" selected>${esc(C.comp.kind)} (not allowed by your archetype)</option>` : ''}${companionOptions()}</select></label>${compSplits() ? `<label>Druid levels this one has ${inp('comp.levels', 'number', 'min="1" max="20" style="width:56px" placeholder="all"')}</label>` : ''}</div>${compLimitText() ? `<div class="issue">${esc(compLimitText())}</div>` : ''}${compSplits() ? '<p class="hint">Your archetype can keep several companions that share your effective druid level. The first one is shown in full, the others under "The rest of the pack".</p>' : ''}`;
     h += guideCards('animal', R); // 75-companion-guides.js
     if (c && !c.none) {

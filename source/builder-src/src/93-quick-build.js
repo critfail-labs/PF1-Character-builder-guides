@@ -47,7 +47,7 @@ function qbKitChoice(bp) {
   return can.map(k => [fit(k), k]).sort((a, b) => b[0] - a[0])[0][1]; // the kit nearest to the plan; the best rated one when none is
 }
 /** The class most of the levels are in, the first one of equals: one level of oracle doesn't make a paladin's kit an oracle's. */
-const qbKitClass = () => (heldClasses().filter(([c]) => CLASS_KITS[c]).sort((a, b) => b[1] - a[1])[0] || [C.cls])[0];
+const qbKitClass = () => gestaltKitClass() || (heldClasses().filter(([c]) => CLASS_KITS[c]).sort((a, b) => b[1] - a[1])[0] || [C.cls])[0];
 /** Buys that kit, with the plan's own weapon, and returns it. */
 function qbKit(bp) {
   const kit = planKit(qbKitChoice(bp), bp, qbKitClass()); // 92-plan-weapon.js
@@ -72,7 +72,7 @@ function qbBuildPlan(g, bp, race = '') { Object.assign(QB, { race, level: 0, ali
 /** Builds a character from a plan ({ g, bp }), or a blank one of the class without a plan, with the panel's ticks. */
 function qbBuildFrom(pick, cls) {
   const level = +(QB.level || C.level);
-  confirmReplace(); const eitr = QB.eitr, rules = () => { if (eitr != null) C.eitr = eitr; }; QB.eitr = null; rules();
+  confirmReplace(); const twoClasses = !!C.gestalt, eitr = QB.eitr, rules = () => { if (eitr != null) C.eitr = eitr; }; QB.eitr = null; rules();
   if (pick) { C.level = level; C = keepStory(fromBuildPath(pick.g, pick.bp), C); C.level = level; } // fromBuildPath takes the level from C
   else { C = keepStory(keepHouseRules(blankFor(cls), C), C); C.level = level; }
   rules(); if (!QB.race && !pick) QB.race = 'Human'; // no plan to bring a race
@@ -81,6 +81,7 @@ function qbBuildFrom(pick, cls) {
   for (let l = 1; l <= C.level; l++) if (!C.fcb[l]) C.fcb[l] = 'hp';
   C.name = QB.name.trim() || `New ${lc(C.cls)}`; QB.name = ''; // a character isn't called after its plan
   C.wealth = usualWealth(purseClass(C.cls, C.level), C.level);
+  if (twoClasses) C.gestalt = true; // the table's rule stays on; a plan for one class leaves the second one to pick
   ensureLevels(); useClass(C.cls, C.guide);
   plannedIncreases(); // 54-plan-picks.js
   quickScores();
@@ -94,7 +95,7 @@ function qbBuildFrom(pick, cls) {
   const spend = () => QB.skills ? qbSpendSkills(pick ? (pick.bp.build || []).map(x => x.text).join(' ') : '', true) : 0; let spent = spend(); // 92-quick-skills.js
   const kit = QB.kit && !plainMode() ? qbKit(pick && pick.bp) : null, ups = kit ? quickUpgrades() : []; if (kit) lighterSuit();
   // feats after the gear: Weapon Focus takes the weapon carried. Traits and spells last: they need the final scores (92-quick-fill.js)
-  if (QB.picks && !plainMode()) { picks.push(...castIncreases()); R = calc(); picks.push(...quickFeats(), ...quickTraits()); R = calc(); picks.push(...quickPicks(), ...quickSpells()); quickFeatPicks(); }
+  if (QB.picks && !plainMode()) { picks.push(...castIncreases()); R = calc(); picks.push(...quickFeats(), ...quickTraits()); R = calc(); picks.push(...quickPicks(), ...quickSpells()); quickFeatPicks(); picks.push(...quickPetTeamwork()); }
   spent = spend(); // a tome's Intelligence, a feat that adds ranks
   tab = 'start'; location.hash = tab; render();
   showRule(`<h3>Built: ${esc(C.name)}</h3><p>${esc(classSummary())}, level ${C.level}${pick ? `, from the plan <b>${esc(pick.bp.name)}</b>` : ''}${QB.race ? `, race: ${esc(C.race.mode === 'custom' ? C.race.name : C.race.std)}` : ''}.${spent ? ` ${spent} skill ranks spent on class skills.` : ''}${kit ? ` Gear: the kit <b>${esc(kit.n)}</b> ${ups.length ? ' with better versions of ' + ups.length + ' item' + (ups.length > 1 ? 's' : '') : ''} (${gp(R.wealth.spent)} of ${gp(+C.wealth)}); change it on the Gear tab.` : ''}${C.alignment ? ` Alignment: ${esc(C.alignment)}${chose ? ' (picked for you)' : ''}.` : ''}</p>${picks.length ? `<details><summary class="small">${picks.length} choices filled in: see which</summary><ul class="small">${picksList(picks)}</ul></details>` : ''}${fixed && (fixed.added.length || fixed.dropped.length) ? `<p class="small">Some of the plan's feats needed something this character lacks:${fixed.added.length ? ` added ${esc(fixed.added.join(', '))}.` : ''}${fixed.dropped.length ? ` Left out ${esc(fixed.dropped.join(', '))}.` : ''}</p>` : ''}${eitrRefitText(feats) ? `<p class="small">${esc(eitrRefitText(feats))}</p>` : ''}<p class="small">The step list at the top shows what is left (usually a few choices). Undo replace (top bar) brings back the character you had.</p>`);

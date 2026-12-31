@@ -39,8 +39,8 @@ const CLASS_AC = [
 /** Those features as effects. The same ability bonus of the same type counts once (two classes that both add Wisdom). */
 function classAC(R, E) {
   const worn = ARMOR_RANK[R.armor || 'none'], shield = shieldInUse(E), out = [], seen = new Set();
-  const rows = CLASS_AC.flatMap(r => r.cls.map(c => ({ r, c, n: levelsIn(c, C.level) }))).filter(({ r, n }) => n >= (r.at || 1) && classRowOn(r));
-  const robe = gearLevels('monk'), monkLevels = rows.filter(x => x.r.monk).reduce((t, x) => t + x.n, 0) + robe; let monkDone = false; // 36-gear-levels.js
+  const rows = CLASS_AC.flatMap(r => r.cls.map(c => ({ r, c, n: levelsIn(c, C.level) }))).filter(({ r, c, n }) => n >= (r.at || 1) && classRowOn(r, c));
+  const robe = gearLevels('monk'), monkLevels = sharedSum(rows.filter(x => x.r.monk).map(x => [x.c, x.n])) + robe; let monkDone = false; // 36-gear-levels.js
   if (robe && monkLevels === robe && worn <= ARMOR_RANK.none && !shield) out.push({ t: 'ac', type: 'untyped', v: everyFrom(4, 4, 5)(robe), src: "Monk's robe: AC bonus of a 5th-level monk" });
   for (const { r, c, n } of rows) {
     const off = worn > ARMOR_RANK[r.armor || 'none'] || (shield && !r.shield);
@@ -49,9 +49,10 @@ function classAC(R, E) {
     const src = `${r.arch || c}: ${r.n}`, up = r.up ? r.up(r.monk ? monkLevels : n) : 0;
     if (r.abil) { const a = typeof r.abil === 'function' ? r.abil() : r.abil, type = r.type || 'untyped', v = off ? (r.half() ? Math.floor(R.mod[a] / 2) : 0) : r.cap ? Math.min(n, R.mod[a]) : R.mod[a];
       if (v > 0 && !seen.has(a + type)) { seen.add(a + type); out.push({ t: 'ac', type, v, src: `${src} (${off ? 'half ' : ''}${a})`, noCmd: off }); } }
-    if (up) out.push({ t: 'ac', type: r.upType || 'dodge', v: up, src });
+    if (up) out.push({ t: 'ac', type: r.upType || 'dodge', v: up, src, nimble: r.repl === 'nimble' });
   }
-  return out;
+  const nimble = gestaltOn() ? out.filter(e => e.nimble).sort((a, b) => b.v - a.v).slice(1) : []; // nimble on both sides: the faster one
+  return out.filter(e => !nimble.includes(e));
 }
 /* Class features that add an ability bonus (if any) to saves, initiative or a skill, from class level 2 on (or at). */
 const CLASS_SAVES = [

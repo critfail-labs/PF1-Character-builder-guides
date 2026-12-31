@@ -22,7 +22,10 @@ function focusByGroup(n, s) {
   return groupsOf(featParam(n)).map(g => `${n.replace(/\s*\(.*$/, '')} (${lc(g)})`).find(x => !checkFeat(x, s.lvl, s).bad.some(y => /^Proficient/.test(y))) || n;
 }
 /** Runs f on the whole 20-level plan of the character, whatever its level. */
-function atFullLevel(f) { const l = C.level; C.level = 20; try { ensureLevels(); return f(); } finally { C.level = l; } }
+function atFullLevel(f) {
+  const l = C.level, outer = PLAN_FROM; C.level = 20; PLAN_FROM = outer || l;
+  try { ensureLevels(); return f(); } finally { C.level = l; PLAN_FROM = outer; }
+}
 /** Returns { swapped: [[was, now]], freed: [names], moved: count, added, dropped: [names] }, or null when EitR is off. */
 function eitrRefit() { return eitrOn() ? atFullLevel(eitrRefitPlan) : null; }
 function eitrRefitPlan() {

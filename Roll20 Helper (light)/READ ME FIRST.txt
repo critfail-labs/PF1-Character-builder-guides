@@ -1,4 +1,4 @@
-Critical Fail Labs - MF1 Roll20 Helper, light edition (v0.6.16)
+Critical Fail Labs - MF1 Roll20 Helper, light edition (v0.6.17)
 =============================================
 
 This one is for a slow computer: it opens the light edition of the builder over the

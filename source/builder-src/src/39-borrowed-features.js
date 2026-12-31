@@ -16,10 +16,16 @@ for (const [cls, rows] of Object.entries({
   'Ranger': [['Wild Stalker', 'rage of the wild', 4, rageAs(n => n - 3), 'Rage'], ['Poison Darter', 'precise dart', 4, n => `sneak +${UP(4, 2)(n)}`, 'With a blowgun']],
   'Vigilante': [['Serial Killer', 'studied target', 4, studyAs(n => n - 3), 'Studied target']],
 })) CLASS_FX_MORE[cls] = [...(CLASS_FX_MORE[cls] || []), ...rows];
+/* The barbarian's archetypes count for the unchained one too. Its rage works differently, so of the archetypes that change
+   rage only the one whose text names other abilities for it takes the unchained rage's place. */
+CLASS_FX_MORE['Barbarian (Unchained)'] = [...(CLASS_FX_MORE['Barbarian (Unchained)'] || []), ...CLASS_FX_MORE['Barbarian'].filter(([arch, n]) => n !== 'rage' || arch === 'Savage Technologist')];
 
 /** Sneak attack dice an archetype gives at a character level, those of a switch left out: for feat requirements (35-prereq-checks.js). */
-const archetypeSneak = at => heldClasses(at).reduce((sum, [cls, n]) => sum + Math.max(0, ...(CLASS_FX_MORE[cls] || []).filter(([a, , from, , state]) => a && !state && n >= from && hasArch(a))
-  .map(([, , , fx]) => +(/^sneak \+(\d+)/.exec(typeof fx === 'function' ? fx(n, NO_MODS, { armor: '', E: [] }) : fx) || [0, 0])[1])), 0);
+const archetypeSneak = at => heldClasses(at).flatMap(([cls, n]) => { // the best row of a class, those that stack with the other side's apart
+  const rows = (CLASS_FX_MORE[cls] || []).filter(([a, , from, , state]) => a && !state && n >= from && hasArch(a)).map(([a, , , fx]) => ({ adds: SNEAK_ADDS.has(a), v: +(/^sneak \+(\d+)/.exec(typeof fx === 'function' ? fx(n, NO_MODS, { armor: '', E: [] }) : fx) || [0, 0])[1] }));
+  return [false, true].map(adds => ({ cls: adds ? '' : cls, v: Math.max(0, ...rows.filter(r => r.adds === adds).map(r => r.v)) })).filter(p => p.v); });
+/** Sneak attack dice of classes and archetypes at a level, without effects. */
+const sneakAt = at => fasterSide([...sneakDice(at, null).all, ...archetypeSneak(at)], at).reduce((t, p) => t + p.v, 0);
 
 /* Armor training, given to another class: +1 maximum Dexterity bonus and 1 less armor check penalty at each of these class
    levels. The first lets the wearer move at full speed in medium armor, the second in heavy armor. */
