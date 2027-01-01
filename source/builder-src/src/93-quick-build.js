@@ -15,7 +15,7 @@ const qbPaths = cls => { const out = []; if (plainMode()) return out; (D.guides[
 const qbPlans = cls => plainMode() ? [] : [...(classList(cls).length ? classPlans(cls) : qbPaths(cls)), ...readyFor(cls).filter(r => !classList(cls).some(b => b.n === r.n)).map(ready => ({ ready, bp: { name: ready.n, pitch: ready.pitch + ' Turns on the Gambit house rules and The Elephant in the Room.' }, key: 'ready|' + ready.n, r: 0 }))];
 /** The plans as options: a class with class builds has them in two groups, strong and fun. */
 function qbPlanOptions(paths, cls) {
-  const row = p => `<option value="${esc(p.key)}" ${p.key === QB.path ? 'selected' : ''}>${'★'.repeat(p.r)} ${esc(p.n || p.bp.name)}${pathClass(p.bp, cls) !== cls ? ` (${esc(pathClass(p.bp, cls))})` : ''}</option>`;
+  const row = p => `<option value="${esc(p.key)}" ${p.key === QB.path ? 'selected' : ''}>${'★'.repeat(p.r)} ${esc(p.n || p.bp.name)}${pathClass(p.bp, cls) !== cls ? ` (${esc(pathClass(p.bp, cls))})` : ''}${p.score == null ? '' : ` · ${p.score}`}</option>`;
   const group = (label, l) => l.length ? `<optgroup label="${label}">${l.map(row).join('')}</optgroup>` : '', rest = paths.filter(p => !p.mix);
   return paths.some(p => p.mix) ? group('Strongest', paths.filter(p => p.mix === 'strong')) + group('Fun and unusual', paths.filter(p => p.mix === 'fun')) + group('Ready-made', rest) : rest.map(row).join('');
 }

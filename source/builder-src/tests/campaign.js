@@ -7,7 +7,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   const page = await browser.newPage({ viewport: { width: 1500, height: 1000 } });
   let n = 0, bad = 0; const ok = (what, pass, got = '') => { n++; if (!pass) { bad++; console.log('FAIL', what, got); } };
   const errors = []; page.on('pageerror', e => errors.push(String(e)));
-  await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button'));
+  await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button')); await require('./open-folds.js')(page);
   const start = cls => page.evaluate(cls => { hideStartBar(); C = blankFor(cls); C.gambit = C.eitr = false; C.hide35 = true; tab = 'start'; render(); scrollTo(0, 0); const shut = document.querySelector('#side [data-close-rule]'); if (shut) shut.click(); }, cls);
   const rules = () => page.evaluate(() => [C.gambit, C.eitr, C.hide35].join());
   const tick = async () => { for (const k of ['gambit', 'eitr', 'hide35']) await page.click(`#campaign [data-p="${k}"]`); };

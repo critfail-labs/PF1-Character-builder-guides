@@ -21,7 +21,7 @@ function rogueRules(cls) {
   const unchained = cls === 'Rogue (Unchained)';
   return {
     key: 'Dex',
-    effects(n) { return replacedBy('trapfinding') ? [] : [{ t: 'skill:Disable Device', type: 'untyped', v: Math.max(1, Math.floor(n / 2)), src: 'Trapfinding (half rogue level)' }]; },
+    effects(n) { return replacedBy('trapfinding') ? [] : [{ t: 'skill:Disable Device', type: 'untyped', v: Math.max(1, Math.floor(n / 2)), src: 'Trapfinding (half rogue level)', feat: 'trapfinding' }]; },
     calc(R, M, n) {
       const sense = stepHeld(cls, unchained ? 'danger sense' : 'trap sense')(n);
       R.rogue = { n, sense, senseName: unchained ? 'Danger sense' : 'Trap sense', trap: Math.max(1, Math.floor(n / 2)) };

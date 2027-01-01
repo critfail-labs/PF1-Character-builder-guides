@@ -1,4 +1,4 @@
-# MF1 Character Builder v0.59 (50 classes): source
+# MF1 Character Builder v0.60 (50 classes): source
 
 One offline HTML page that builds MathFinder 1st Edition characters, with ratings and build paths from the project's class, prestige and mythic guides. This folder makes that page. Three files go with this one:
 
@@ -8,13 +8,13 @@ One offline HTML page that builds MathFinder 1st Edition characters, with rating
 
 ## What the builder covers
 
-45 base classes, all covered by the 41 class guides, and the 5 NPC classes (the Unchained versions count as their own classes; the Legendary Samurai is third-party). Classes with a class module (Bard, Brawler, Cleric, Druid, Fighter, Ranger, Rogue, Unchained Rogue, Sorcerer, Warpriest, Wizard) get their special choices and numbers; every other class uses the general class rules plus the class choices card (`66-class-choices.js`). The 119 prestige class guides add their classes as level options and their build paths as quick starts. Gestalt and Mythic are switches on the Start tab.
+45 base classes, all covered by the 41 class guides, and the 5 NPC classes (the Unchained versions count as their own classes; the Legendary Samurai is third-party). Classes with a class module (Bard, Brawler, Cleric, Druid, Fighter, Ranger, Rogue, Unchained Rogue, Sorcerer, Warpriest, Wizard) get their special choices and numbers; every other class uses the general class rules plus the class choices card (`66-class-choices.js`). The 119 prestige class guides add their classes as level options and their build paths as quick starts. Gestalt and Mythic are on the Start tab under Variant and optional rules.
 
 Around the build itself: saved characters in a folder the player picks, a character sheet with a breakdown behind every number, Level up, Quick build, Play mode, Compare, a one-page summary, search over everything, frustration notes, homebrew packs and theme files read from a folder, a Story tab with art and token, and exports to Roll20 (through the Roll20 Helper add-on) and to Forge / Foundry VTT.
 
 ### Labels (every one stays visible in the page and on the sheet)
 
-- **ELEPHANT IN THE ROOM / THIRD-PARTY**: The Elephant in the Room feat-tax rules. Off by default (Start tab switch). While on, feats use EitR's own versions and prerequisites, removed feats are satisfied by the feat that took them over, and Power Attack, Deadly Aim, Combat Expertise and Weapon Finesse come free. What depends on it: the feat list and browser, feat prerequisites and slots, the guides' EitR rating overlay (`eitr` in guide JSON), and the build paths that were written with it. Data: builder-ref `eitr.json` → `D.eitr` (build_data.py).
+- **ELEPHANT IN THE ROOM / THIRD-PARTY**: The Elephant in the Room feat-tax rules. Off by default (Start tab, House rules and other publishers). While on, feats use EitR's own versions and prerequisites, removed feats are satisfied by the feat that took them over, and Power Attack, Deadly Aim, Combat Expertise and Weapon Finesse come free. What depends on it: the feat list and browser, feat prerequisites and slots, the guides' EitR rating overlay (`eitr` in guide JSON), and the build paths that were written with it. Data: builder-ref `eitr.json` → `D.eitr` (build_data.py).
 - **HOUSE RULE**: Gambit house rules (Start tab switch). Includes the trait rule R0008, feat buying, soul kinds and the Gambit item packs, and the rule warnings in `41-gambit-check.js`.
 - **HOMEBREW**: anything from a homebrew pack.
 - **VARIANT RULE** (gestalt) and **ASK YOUR GM** (open rulings, alternate racial traits, unchained archetypes, optional rules).
@@ -42,7 +42,7 @@ Two ways to make a new page (from this folder; use `python3 -I`):
 1. **Full build** when the rules data, a guide or `build_data.py` changed:
 
        python3 -I build_data.py <builder-ref folder> data.json <class guide folder> <prestige guide folder>
-       python3 -I assemble.py "MathFinder 1e Character Builder v0.59 (50 classes).html"     # --plain: unpacked page for debugging
+       python3 -I assemble.py "MathFinder 1e Character Builder v0.60 (50 classes).html"     # --plain: unpacked page for debugging
 
    `build_data.py` takes, in each subfolder of each guide folder, the file with the highest ` vX.Y.json` version, so the guide folders must hold one subfolder per guide (rebuild symlinked folders if the guides sit flat, as in `Guide Data/`). Mini guides that aren't class guides (for example the Warpriest Racial Traits guide in `class-guides/output/`) must be left out of the folder you pass. The guide PDFs on the PC must be the same versions the data was built from, or the "guide p.N" links land on the wrong page.
 
@@ -58,7 +58,10 @@ Check after either build: splicing the source into its own page must give a byte
 
 ### How the page stays calm
 
-- A setting is one line: `settingRow()` (switch, name, label, one short sentence); more settings under one line: `settingFold()`. Both in 65-ui-kit.js, look in template.html ("settings lines").
+- A setting is one line: `settingRow()` (a box to tick, name, label, one short sentence); more settings under one line: `settingFold()`. Both in 65-ui-kit.js, look in template.html ("settings lines").
+- The Start tab is drop-downs by kind (70-views.js): `campaignCard()` holds House rules and other publishers, Variant and optional rules, What the lists show and Technology level; under the character stand Ready-made builds and Guide, whose lists are `section()`. A shut line names what is on or what is inside. A new setting or list goes into the group it belongs to, never loose on the tab.
+- What a player leaves open is open again on the next visit (`data-keep`, `PREFS.folds`, `keepFold()` in 68-steps.js). The first time only the class buttons are. Code that puts the cursor somewhere calls `reveal(el)` first, so the folds around it open.
+- Tests that click on the Start tab open its drop-downs first: `await require('./open-folds.js')(page)`.
 - Explanations longer than a line stand behind "?". In a card with a heading just write `<p class="hint">`: `foldHints()` folds the long ones after each drawing. A message about this character (what is wrong, what is kept) is not a hint: give it another class, or it is hidden too.
 - Labels keep their words and are tinted on the builder's screens (`#view .pill`); notes (`.issue`) have a coloured edge, not a coloured box.
 
@@ -331,7 +334,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 
 ## Gestalt (v0.8)
 
-Gestalt is the variant rule from the d20 System Reference Document (Unearthed Arcana); it is not in an official book, so the page marks it VARIANT RULE and lists it under ASK YOUR GM. Turn it on on the Start tab and pick the second class.
+Gestalt is the variant rule from the d20 System Reference Document (Unearthed Arcana); it is not in an official book, so the page marks it VARIANT RULE and lists it under ASK YOUR GM. Turn it on on the Start tab (Variant and optional rules) and pick the second class beside the name.
 
 - Model: `C.gestalt`, `C.cls2` and `C.classLevels2` (side 2, one class per level). Side 1 is `C.cls` and `C.classLevels`, as before. `gestaltOn()` is true only when a second class is chosen.
 - Numbers: each side adds up its own BAB and base saves (`sideClasses`), then the better side counts for each (`baseAt` keeps both in `sides` for breakdowns). Each level uses the larger Hit Die (`hdAt`) and the higher skill points (`skpAt`). Features, class skills, proficiencies and class hooks cover both sides (`heldClasses`, `classesAt`); a class's level counts each character level once.
@@ -449,10 +452,11 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `technology.js` | technology level: the section, presets, what every list leaves out, the five gun levels, gun prices, gun training in place of gunsmith, Rulings items, metals, kits and Quick build in every preset, phone width |
 | `proficiencies.js` | proficiencies on the sheet and the one-page summary: classes, archetypes, races, traits, feats, Gambit and technology level guns, agreement with the attack rows for every class, phone width |
 | `tactics.js` | automatic summary and tactics: every guide build path at three levels and every archetype without broken text, text follows choices, own text kept, older saves, Plain mode, exports |
-| `clean-look.js` | the calm look: every campaign setting on its card once, folds and "?", no long hint lost, five widths from 360 to 1920 px, the header clear of the Sheet button |
+| `clean-look.js` | the calm look: every campaign setting on its card once, the Start tab's drop-downs (shut at first, remembered, by keyboard), folds and "?", no long hint lost, five widths from 360 to 1920 px, the header clear of the Sheet button |
 | `campaign.js` | campaign settings: first on the Start tab, kept by every way to start a character or load a preset, sample builds fitted to the Elephant in the Room, phone width |
 | `favored-class.js` | the favored class follows the main class, one picked on purpose stays, older saves with a leftover Bard; racial bonuses: Use button, house rule list, single levels, totals, sheet, exports (`--show` prints the options that change a number) |
 | `build-ranks.js` | rank graphs: every listed build has one with its own numbers, mouse and keyboard, contrast in every theme, on a phone |
+| `build-order.js` | every list of tested builds runs from the highest score down: classes, Quick build, play styles, gestalt; guides' plans by stars; computer and phone width |
 | `nested-choices.js` | choices that belong to another one stand indented below it (card, sheet, level-up panel); no row lost or doubled for any archetype |
 | `popups.js` | pop-up windows: a click beside each closes it, a click or text selection in it doesn't, Esc, focus; the guide's title box, level bar and cover at six window sizes |
 | `build-guides.js` | build guides: every guide opens, no empty number or broken text, parts cover 1 to 20, race costs add up, keyboard and print; nothing is unpacked before a guide is opened |
@@ -477,6 +481,7 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `off-list-builds.js` | builds that left the lists (`off-list-builds.json` names them): a character that follows one still opens with its whole plan; no button or label for them is left |
 | `class-builds.js` (third argument as `play-styles.js`) | the suggested builds of each class: found, strong and fun in balance, legal and within wealth at five levels, corrected guide plans, old saves keep a plan that is no longer suggested |
 | `gestalt-builds.js` (third argument: a slice such as `0/3` of the builds, after the screenshot prefix) | the suggested gestalt builds: hidden while the switch is off, listed under both classes, made in one click, saved and opened again; each one legal and within its wealth at levels 1, 5, 8, 12, 16 and 20 |
+| `shared-features.js` | features two classes share count once with gestalt (track, trapfinding, bardic knowledge...), one ki pool with the vows' points, monk and shifter AC; a plan built at 6th level keeps its later feats |
 | `feat-repeats.js` | feats that can be taken more than once (34-feat-repeats.js): how often by their text, no warning on allowed copies, a warning on the others, both feat lists |
 | `feat-list.js` | the Feats tab at 320 to 780 px (read, move, clear, choose, nothing wider than the screen), the free feats switch, and every feat with a choice inside: each choice has its text and can be written into the feat and read again |
 | `class-exceptions.js` | feat requirements met another way, picks and features an archetype gives or takes, picks from "Extra ..." feats, rage and pool switches, flurry rows, companion's amulet |

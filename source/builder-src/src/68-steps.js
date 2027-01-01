@@ -12,6 +12,10 @@
 const PREFS_KEY = 'pf1-builder-prefs';
 const PREFS = (() => { try { return Object.assign({ howto: true }, JSON.parse(localStorage.getItem(PREFS_KEY) || '{}')); } catch (e) { return { howto: true }; } })();
 const savePrefs = () => { try { putLocal(PREFS_KEY, JSON.stringify(PREFS)); } catch (e) { } };
+/* The folds with data-keep that are open (65-ui-kit.js); the first time only the class buttons are. */
+if (!Array.isArray(PREFS.folds)) PREFS.folds = ['classPick'];
+for (const id of PREFS.folds) HELP_OPEN.add(id);
+function keepFold(id, open) { if (PREFS.folds.includes(id) === open) return; PREFS.folds = open ? [...PREFS.folds, id] : PREFS.folds.filter(x => x !== id); savePrefs(); }
 
 const pbSpent = pb => ABIL.reduce((t, a) => t + (D.pb_costs[+pb[a]] ?? 0), 0);
 /** The point buy as it stands: { spent, over (points above the budget; below 0: still to spend), outside: abilities with a score no points can buy }. */
@@ -123,7 +127,7 @@ function featSuggestions(slot, n = 5) {
 const buyable = n => { const f = findItem(n); return f && lc(f.n) === lc(n) && !/quality/.test(f.slot || '') && !/special material/i.test(f.cat || '') ? f : null; };
 
 const STEP_ADVICE = {
-  start() { return `<p class="small">Fastest: tick the rules your table uses at the top, pick a class, then <b>Quick start</b> a guide build path below. It fills race, scores, archetype, traits, class choices and feats, and every later step shows that path's plan. Or press <b>New blank</b> and go through the steps.</p>`; },
+  start() { return `<p class="small">Fastest: open the campaign settings and tick the rules your table uses, pick a class, then open a list under <b>Ready-made builds</b> and press <b>Build it</b>. Every later step shows that build's plan. Or press <b>New blank</b> and go through the steps.</p>`; },
   race() {
     return pathSays(/^race/i) + `<p class="small">Look for a +2 to your key ability (${keyAbil(C.cls)}) and a bonus that matches your role. The guide rates:</p>`
       + ratedList(topRated(['race']), x => D.races.some(r => r.n === x.n) ? useBtn('useRace', { n: x.n }) : '');
@@ -174,13 +178,18 @@ function stepCard(R, O, todos) {
   const prev = T[i - 1], next = T[i + 1];
   let h = `<div class="card steps"><div class="row"><b>Step ${i + 1} of ${T.length}: ${esc(T[i][1])}</b> <span class="${left ? 'warn' : 'ok'}">${left ? left + ' to do' : '✓ done'}</span>
     <span style="margin-left:auto"></span>${clearTabBtn(tab)}${fillButton(tab, left)}${prev ? `<button class="btn" data-tab="${prev[0]}" title="Previous step ( [ )">← ${esc(prev[1])}</button>` : ''}${next ? `<button class="btn ${left ? '' : 'pri'}" data-tab="${next[0]}" title="Next step ( ] )">Next: ${esc(next[1])} →</button>` : ''}</div>`;
-  if (tab === 'start') h += overview(todos);
+  if (tab === 'start') return h + startSteps(todos, items.filter(x => !x.done)) + '</div>';
   else if (items.length) h += `<ul class="todo">${items.map(x => `<li class="${x.done ? 'done' : ''}">${x.done ? '✓' : '○'} ${x.focus && !x.done ? `<a href="#" data-focus="${esc(x.focus)}">${esc(x.t)}</a>` : esc(x.t)}</li>`).join('')}</ul>`;
   const adv = STEP_ADVICE[tab] && !plainMode() ? STEP_ADVICE[tab](R, items) : '';
   if (adv) h += `<details class="howto" ${PREFS.howto ? 'open' : ''}><summary>How to decide</summary>${adv}</details>`;
   return h + '</div>';
 }
-// the Start tab lists every step with what is left
+// the Start tab names the steps that are open, each a link; what is left in them and how to go about it is in a fold
+function startSteps(todos, here) {
+  const left = TABS_NOW().filter(([k]) => k !== 'start' && (todos[k] || []).some(x => !x.done)), adv = plainMode() ? '' : STEP_ADVICE.start();
+  return `<p class="small stepline">${here.length + left.length ? `<b>Still open:</b> ${here.map(x => `<a href="#" data-focus="${esc(x.focus)}">${esc(x.t)}</a>`).join('')}${left.map(([k, n]) => `<a href="#" data-tab="${k}">${esc(n)}</a>`).join('')}` : '<span class="ok">✓ Every step is done.</span>'}</p>
+   <details class="howto" data-fold="allSteps" data-keep ${HELP_OPEN.has('allSteps') ? 'open' : ''}><summary>What is left in each step</summary>${overview(todos)}${adv}</details>`;
+}
 function overview(todos) {
   const T = TABS_NOW().filter(t => t[0] !== 'start');
   return `<ul class="todo stepgrid">${T.map(([k, n]) => { const l = (todos[k] || []).filter(x => !x.done); return `<li class="${l.length ? '' : 'done'}"><a href="#" data-tab="${k}">${l.length ? '○' : '✓'} ${esc(n)}</a>${l.length ? `<span class="small">${l.map(x => esc(x.t)).join('; ')}</span>` : ''}</li>`; }).join('')}</ul>`;

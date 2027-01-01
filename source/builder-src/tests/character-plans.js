@@ -7,7 +7,7 @@ const path = require('path'), fs = require('fs'), { chromium } = require(process
   const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
   const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } }), shots = process.argv[4], errors = [];
   page.on('pageerror', e => errors.push(String(e))); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button'));
+  await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button')); await require('./open-folds.js')(page);
   const out = [], ok = (n, c, more = '') => { out.push(!!c); if (!c || process.env.V) console.log(c ? 'ok  ' : 'FAIL', n, c ? '' : more); }, ev = (f, a) => page.evaluate(f, a);
   const file = process.argv[3] ? fs.readFileSync(process.argv[3], 'utf8') : '';
   await ev(file => { hideStartBar(); PREFS.mode = 'build';
@@ -20,8 +20,8 @@ const path = require('path'), fs = require('fs'), { chromium } = require(process
   const plans = await ev(() => profileList().filter(p => p.plan).map(p => ({ id: p.id, builds: p.plan.builds.map(b => b.id) })));
   ok('there is a plan', plans.length);
   for (const { id, builds } of plans) {
-    await ev(id => T.start(id, 7), id); const card = await page.textContent('[data-plans]');
-    ok(id + ': every build is listed', await page.locator('[data-planrow]').count() === builds.length && builds.length === new Set(builds).size); ok('one is recommended', await page.locator('[data-plans] .btn.pri').count() === 1, card.slice(0, 200));
+    await ev(id => T.start(id, 7), id); const card = await page.textContent('#plans');
+    ok(id + ': every build is listed', await page.locator('[data-planrow]').count() === builds.length && builds.length === new Set(builds).size); ok('one is recommended', await page.locator('#plans .btn.pri').count() === 1, card.slice(0, 200));
     ok('known names', await ev(id => { const P = profileList().find(p => p.id === id).plan; return P.items.every(i => HBP.byId.get(i)) && P.traits.every(n => TRAIT.get(lc(n))) && companionGuides().some(g => g.key === P.comp.guide) && P.builds.every(b => [...b.bought, ...Object.values(b.feats)].every(n => findFeat(n))); }, id));
     for (let level = 7; level <= 20; level++) { const bad = await ev(([id, level]) => { const bad = [];
       for (const b of profileList().find(p => p.id === id).plan.builds) { T.start(id, level); const gear = JSON.stringify(C.gear), x = planFill(b.id); R = calc(); const say = t => bad.push(b.id + ': ' + t);
@@ -42,13 +42,13 @@ const path = require('path'), fs = require('fs'), { chromium } = require(process
     ok('what the player changed stays', await ev(() => [C.feats.c9, C.alignment, C.prepared[1].includes('Longstrider')].join()) === 'Toughness,LN,true');
     await page.click('#bUndo'); ok('undo brings the build before back', await ev(() => C.profile.fill.build) === A);
     await ev(id => { T.start(id, 9); }, id); await press(A); await ev(() => { C = fromSaved(JSON.parse(exportText())); render(); }); ok('save and load keep the record', await ev(() => C.profile.fill.set.length > 5 && C.profile.fill.add.length > 5));
-    await ev(() => { hbToggle('rendering-diagnosis', false); C.level = 11; C.classLevels.push('Druid', 'Druid'); render(); }); await page.locator('[data-plans] .issue .btn.pri').click();
+    await ev(() => { hbToggle('rendering-diagnosis', false); C.level = 11; C.classLevels.push('Druid', 'Druid'); render(); }); await page.locator('#plans .issue .btn.pri').click();
     ok('after a level-up the new blanks are filled', await ev(b => C.feats.c11 === planBuild(b).feats[11] && C.profile.fill.level === 11, A)); ok('an item taken off stays off', await ev(() => !hbPicked().some(e => e.id === 'rendering-diagnosis')));
     await ev(() => { C.level = 9; C.classLevels.length = 9; render(); }); await page.locator('[data-plan=""]').click(); const back = await ev(() => T.bare()); ok('taken out: as before', back === empty, diff(empty, back));
     await ev(id => { T.start(id, 9); C.comp = { ...C.comp, kind: 'Wolf' }; planFill(planOf().builds[0].id); }, id); ok('another companion stays', await ev(() => C.comp.kind === 'Wolf' && !C.comp.feats.length));
-    await ev(id => { C = blankFor('Fighter'); C.gambit = true; C.profile = { id, got: {} }; tab = 'start'; render(); }, id); ok('not for another character', await page.locator('[data-planrow] .btn:not([disabled]):not([data-bguide])').count() === 0 && /character file first/.test(await page.textContent('[data-plans]')));
-    await page.selectOption('#profilePick', ''); ok('only while the profile is picked', await page.locator('[data-plans]').count() === 0);
-    if (shots) for (const [n, w] of [['pc', 1400], ['phone', 390]]) { await page.setViewportSize({ width: w, height: 1000 }); await ev(id => { T.start(id, 7); }, id); await press(A); await page.locator('[data-plans]').scrollIntoViewIfNeeded(); ok(n + ': nothing sticks out', await ev(() => document.documentElement.scrollWidth <= innerWidth + 1)); await page.locator('[data-plans]').screenshot({ path: path.join(shots, n + '.png') }); }
+    await ev(id => { C = blankFor('Fighter'); C.gambit = true; C.profile = { id, got: {} }; tab = 'start'; render(); }, id); ok('not for another character', await page.locator('[data-planrow] .btn:not([disabled]):not([data-bguide])').count() === 0 && /character file first/.test(await page.textContent('#plans')));
+    await page.selectOption('#profilePick', ''); ok('only while the profile is picked', await page.locator('#plans').count() === 0);
+    if (shots) for (const [n, w] of [['pc', 1400], ['phone', 390]]) { await page.setViewportSize({ width: w, height: 1000 }); await ev(id => { T.start(id, 7); }, id); await press(A); await page.locator('#plans').scrollIntoViewIfNeeded(); ok(n + ': nothing sticks out', await ev(() => document.documentElement.scrollWidth <= innerWidth + 1)); await page.locator('#plans').screenshot({ path: path.join(shots, n + '.png') }); }
   }
   ok('a damaged record is dropped', await ev(() => { const c = cleanProfile({ id: 'fallow', got: {}, fill: { build: 'x', level: 'q', set: [[['__proto__', 'a'], null, 'b'], [['gear', '0'], null, 'b'], [['feats', 'c9'], null, {}], 5], add: 'no' } }); return !c.fill.set.length && !c.fill.add.length; }));
   ok('no errors on the page', !errors.length, errors.join('\n'));

@@ -1,5 +1,5 @@
 /* ---------- Mythic (Mythic Adventures) ----------
-   A "Mythic" switch beside Gestalt on the Start tab (C.mythic.on) adds a Mythic tab after Class & levels. There the
+   A "Mythic" box beside Gestalt in the campaign settings (Start tab) (C.mythic.on) adds a Mythic tab after Class & levels. There the
    player picks a path (Archmage, Champion, Guardian, Hierophant, Marshal, Trickster; a second path optional for dual
    path), a tier (1-10), and for each tier: a path ability (from the path's list, plus Universal and Godling, only the
    ones open at that tier), a mythic feat at tiers 1, 3, 5, 7 and 9, and the +2 ability score at tiers 2, 4, 6, 8, 10.
@@ -35,10 +35,10 @@ const mythFeatRec = n => (D.mythic_feats || []).find(a => lc(a.n) === lc(n));
 // path abilities open at tier k: the path(s) chosen, Universal and Godling, lowest tier <= k
 const mythAbilOpts = k => (D.mythic_abilities || []).filter(a => [C.mythic.path, C.mythic.path2, 'Universal', 'Godling'].includes(a.path) && (+a.tier || 1) <= k);
 
-// Start tab switch, beside Gestalt
-function mythicSwitch() {
+// Its line under Variant and optional rules (38-optional-rules.js), beside Gestalt
+function mythicRow() {
   const on = !!(C.mythic && C.mythic.on);
-  return settingRow({ id: 'mythic', on, box: inp('mythic.on', 'checkbox', SW), name: 'Mythic', pill: '<span class="pill p-raw">MYTHIC ADVENTURES</span>', short: 'Mythic tiers on top of class levels, for Wrath of the Righteous and other mythic games.', more: on ? '<a data-tab="mythic" href="#mythic">Go to the Mythic tab</a>' : '' });
+  return settingRow({ id: 'mythic', on, box: inp('mythic.on', 'checkbox', TICK), name: 'Mythic', pill: '<span class="pill p-raw">MYTHIC ADVENTURES</span>', short: 'For this character. Tiers on top of class levels, for Wrath of the Righteous and other mythic games.', more: on ? '<a data-tab="mythic" href="#mythic">Go to the Mythic tab</a>' : '' });
 }
 VIEWS.mythic = R => {
   const m = C.mythic; const t = mythicTier(); const P = D.mythic_paths || {};

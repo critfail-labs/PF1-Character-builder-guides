@@ -25,7 +25,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   ok('an older save opens without limits', await E(() => { const c = blankFor('Bard'); delete c.tech; const s = fromSaved(JSON.parse(JSON.stringify(c))); return JSON.stringify(s.tech) === '{}'; }));
 
   // the section, with real clicks
-  await E(() => { HELP_OPEN.delete('tech'); make('Fighter', 5); });
+  await require('./open-folds.js')(page); await E(() => { HELP_OPEN.delete('tech'); make('Fighter', 5); });
   ok('closed at first, inside campaign settings', await E(() => !!document.querySelector('#campaign #tech') && !document.getElementById('tech').open));
   await page.click('#tech > summary'); await page.click('#tech [data-tech-preset="medieval"]');
   ok('preset sets every line and stays open', await E(() => document.getElementById('tech').open && techAt('guns') === 'none' && techAt('siege') === 'engines' && document.querySelector('.technow').textContent === 'Medieval'));

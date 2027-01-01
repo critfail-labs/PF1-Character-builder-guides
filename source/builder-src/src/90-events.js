@@ -2,7 +2,7 @@
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-rtrait],[data-cfeat],[data-item],[data-copt],[data-focus],[data-tab],[data-act],[data-del],[data-feat],[data-spell],[data-trait],[data-arch],[data-rule],[data-rb],[data-rbt],[data-bd],[data-close-rule],[data-box],[data-rl-save]');
   if (!t) return;
-  if (t.dataset.focus) { e.preventDefault(); const el = document.querySelector(t.dataset.focus) || gearReveal(t.dataset.focus) || featReveal(t.dataset.focus); if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); } return; }
+  if (t.dataset.focus) { e.preventDefault(); const el = document.querySelector(t.dataset.focus) || gearReveal(t.dataset.focus) || featReveal(t.dataset.focus); if (el) { reveal(el).scrollIntoView({ block: 'center' }); el.focus(); } return; }
   if (t.dataset.tab) { e.preventDefault(); if (PREFS.mode === 'play') setMode('build'); uncoverTabs(); tab = t.dataset.tab; location.hash = tab; render(); window.scrollTo(0, 0); return; }
   if (t.hasAttribute('data-close-rule')) { document.getElementById('rule').classList.remove('on'); return; }
   if (t.dataset.rtrait) { const [race, n] = t.dataset.rtrait.split('|'); const r = raceTraitsOf(race).find(x => x.n === n); return showRule(r ? `<h3>${esc(r.n)} <span class="small mut">${esc(race)} ${r.kind} racial trait</span></h3>${r.repl ? `<p class="small"><b>Replaces:</b> ${esc(r.repl.join(', '))}</p>` : ''}<pre>${esc(r.text)}</pre>` : 'Not in reference files.'); }
@@ -134,12 +134,12 @@ document.addEventListener('keydown', e => {
   if (e.key === '[' || e.key === ']') { const T = TABS_NOW(); const i = T.findIndex(x => x[0] === tab); const n = T[i + (e.key === ']' ? 1 : -1)]; if (n) { tab = n[0]; location.hash = tab; render(); window.scrollTo(0, 0); } return; }
   if (e.key === 's' || e.key === 'S') { setSheet(!SHEET.open); return; }
   if (e.key !== '/') return;
-  const el = document.getElementById('tplq') || document.querySelector('[data-picker]'); if (el) { e.preventDefault(); el.focus(); }
+  const el = document.getElementById('tplq') || document.querySelector('[data-picker]'); if (el) { e.preventDefault(); reveal(el).focus(); }
 });
 document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('howto')) { PREFS.howto = e.target.open; savePrefs(); } }, true);
 document.getElementById('bSheet').onclick = () => setSheet(!SHEET.open);
 document.getElementById('bNew').onclick = () => { newCharacter(C.cls); render(); };
-document.getElementById('bTpl').onclick = () => { tab = 'start'; render(); document.querySelector('[data-act="tpl"]')?.focus(); };
+document.getElementById('bTpl').onclick = () => { tab = 'start'; render(); reveal(document.querySelector('#classBuilds [data-act="tpl"]') || document.getElementById('tplq'))?.focus(); };
 function printSheet() { if (!SHEET.open) setSheet(true); setTimeout(() => { try { window.print(); } catch (e) { } }, 50); }
 document.getElementById('bPrint').onclick = printSheet;
 addEventListener('beforeprint', () => { if (!SHEET.open) setSheet(true); }); // Ctrl+P prints the sheet too

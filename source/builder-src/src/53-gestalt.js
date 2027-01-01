@@ -13,28 +13,28 @@
                     all gestalt builds, ranks the same at each of RANK_LEVELS.
    A plan that leaves the list stays in GESTALT_PLANS, so that characters made from it still open. */
 
-/** The gestalt builds a class is part of; every one without a class. */
+/** The gestalt builds a class is part of, the strongest first; every one without a class. */
 function gestaltPlans(cls = '') {
   const root = c => classRoot(c), want = cls && root(cls);
-  return GESTALT_LIST.flatMap(b => {
+  return strongestFirst(GESTALT_LIST.flatMap(b => {
     const w = GESTALT_PLANS.find(x => x.n === b.n); if (!w || want && root(w.cls) !== want && root(w.cls2) !== want) return [];
     return [{ key: 'gestalt|' + b.n, n: b.n, mix: b.mix, why: b.why || '', score: b.score, ranks: b.ranks, race: b.race || '', r: 0, g: workshopGuide(w), bp: workshopPlan(w), w }];
-  });
+  }));
 }
 const gestaltTally = w => [w.lv || [[w.cls, 20]], w.lv2 || [[w.cls2, 20]]].map(classTally).join(' // ');
-/** The card on the Start tab: builds with the class on screen first, then the button for all the others. */
+/** The card on the Start tab: builds with the class on screen, the button for all the others. Those of both classes held are marked, and found by "your two classes". */
 const GSHOW = { all: false };
 function gestaltBuildsCard() {
   if (!C.gestalt || plainMode() || !GESTALT_LIST.length) return '';
   const mine = gestaltPlans(C.cls), shown = GSHOW.all ? gestaltPlans() : mine, other = c => classRoot(c) === classRoot(C.cls);
   const row = p => { const text = p.why || p.bp.pitch || '', what = gestaltTally(p.w), fits = gestaltOn() && [p.w.cls, p.w.cls2].some(other) && [p.w.cls, p.w.cls2].some(c => classRoot(c) === classRoot(C.cls2));
     const rank = [`gestalt|${p.n}`, p.ranks, 'gestalt']; // 53-build-ranks.js
-    return [fits, `<tr data-q="${esc(lc([p.n, p.mix, what, p.w.arch, text, p.bp.pitch, (p.bp.tags || []).join(' ')].join(' ')))}"><td><button class="btn pri" style="white-space:nowrap" data-act="gestaltBuild" data-n="${esc(p.n)}" title="Build it at level ${C.level}, ready to play">Build it</button></td><td><b>${esc(p.n)}</b> <span class="small mut">${p.mix}</span>${fits ? ' <span class="pill p-check">YOUR TWO CLASSES</span>' : ''}${rankBtn(...rank)}<div class="small mut">${esc(what)}${p.w.arch ? ` (${esc(p.w.arch)})` : ''} · ${esc(text)}</div>${rankBox(...rank)}</td><td class="small">${buildGuideBtn(p)}</td></tr>`]; };
-  const rows = shown.map(row).sort((a, b) => b[0] - a[0]).map(x => x[1]);
-  return `<div class="card" id="gestaltBuilds"><h2>Gestalt builds ${GSHOW.all ? '' : `with ${esc(lc(C.cls))}`} <span class="pill p-house">VARIANT RULE</span></h2>
-   <p class="small">Two classes at every level, tested against each other. ${GSHOW.all ? `<button class="btn" data-act="gestaltAll">Only with ${esc(lc(C.cls))} (${mine.length})</button>` : `<button class="btn" data-act="gestaltAll">All classes (${GESTALT_LIST.length})</button>`}</p>
+    return `<tr data-q="${esc(lc([p.n, p.mix, what, p.w.arch, text, p.bp.pitch, (p.bp.tags || []).join(' '), fits ? 'your two classes' : ''].join(' ')))}"><td><button class="btn pri" style="white-space:nowrap" data-act="gestaltBuild" data-n="${esc(p.n)}" title="Build it at level ${C.level}, ready to play">Build it</button></td><td><b>${esc(p.n)}</b> <span class="small mut">${p.mix}</span>${scoreText(p, 'gestalt')}${fits ? ' <span class="pill p-check">YOUR TWO CLASSES</span>' : ''}${rankBtn(...rank)}<div class="small mut">${esc(what)}${p.w.arch ? ` (${esc(p.w.arch)})` : ''} · ${esc(text)}</div>${rankBox(...rank)}</td><td class="small">${buildGuideBtn(p)}</td></tr>`; };
+  const rows = shown.map(row);
+  return section({ id: 'gestaltBuilds', name: `Gestalt builds ${GSHOW.all ? '' : `with ${esc(lc(C.cls))}`}`, pill: '<span class="pill p-house">VARIANT RULE</span>', now: `${shown.length} tested builds of two classes`, body: `
+   <p class="small">Two classes at every level, tested against each other, the strongest first. ${GSHOW.all ? `<button class="btn" data-act="gestaltAll">Only with ${esc(lc(C.cls))} (${mine.length})</button>` : `<button class="btn" data-act="gestaltAll">All classes (${GESTALT_LIST.length})</button>`}</p>
    ${rows.length > 8 ? '<input type="search" data-gfilter placeholder="Search: a class, an archetype, archer, healer..." autocomplete="off" aria-label="Search the gestalt builds">' : ''}
-   ${rows.length ? `<table>${rows.join('')}</table>` : `<p class="small">None with ${esc(lc(C.cls))} yet.</p>`}</div>`;
+   ${rows.length ? `<table>${rows.join('')}</table>` : `<p class="small">None with ${esc(lc(C.cls))} yet.</p>`}` });
 }
 function gestaltAct(t) {
   if (t.dataset.act === 'gestaltAll') { GSHOW.all = !GSHOW.all; return; }

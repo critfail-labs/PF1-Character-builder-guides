@@ -2,6 +2,35 @@
 
 Newest first. Developer notes written when each version was made: file names, data fields and save-format changes. For how to build, test and release the current version, see README.md and RELEASE.md.
 
+## v0.60 (calmer Start tab, strongest builds first, shared features)
+REV 61, no migration step, no new save field; same rules data as v0.58.
+
+### Strongest builds first
+
+- **Every list of tested builds runs from the highest score down** (`strongestFirst()`, 53-build-ranks.js): play styles, a class's builds, gestalt builds. The gestalt list put all "strong" ones before all "fun" ones and the builds of both your classes on top, so a 68 could stand under a 49; those of your two classes are only marked now.
+- **The score stands beside the name** in the class and gestalt lists and in Quick build's list of plans (`scoreText()`). It is the one over levels 5 to 20; the graph button shows each level.
+- Plans of the guides that were never tested have no score: they follow, best rated first.
+
+### The Start tab in drop-downs
+- **Campaign settings** are four drop-downs by kind: House rules and other publishers, Variant and optional rules (Gestalt and Mythic are here now, beside the optional official rules), What the lists show, Technology level. Options are boxes to tick (`TICK`; the switch look is gone). A shut line names what is on.
+- **Character**: wealth stands with name, level and alignment, the second class of a gestalt too (`secondClass()`). The class buttons stand by kind of book (`CLASS_GROUPS`).
+- **Ready-made builds** (a profile's builds, gestalt, class, play style) and **Guide** (the class guide, build focus, the Elephant in the Room) are two cards of drop-downs, made with `section()`.
+- The step card names the open steps as links; the overview and the advice are in a fold.
+- What is open is remembered in this browser (`PREFS.folds`), a new field of the preferences, not of a character. `reveal()` opens the folds around what a link or "/" goes to.
+- Tests: `clean-look.js` has the drop-downs; helper `open-folds.js`.
+
+### Features two classes share, prestige classes, later feats
+
+- **Gestalt, a feature both sides have** now counts once, at the faster side's rate, for every class feature: `sharedFx()` (30-calc.js) beside `fasterSide()`. Track, trapfinding, trap sense,
+  danger sense, well-versed, bardic knowledge and poison resistance were added up. Effects carry `cls` and `feat`; a class module's own `effects()` gives `feat` itself. Shared uses per day: `sharePools()` (82-resources.js).
+- **Ki** of several classes is one pool: their levels together (gestalt: the faster side), with one ability modifier. Monk and ninja, Student of Perfection and the like had two pools.
+- **Monk vows** add their ki to the pool. The number stood beside the vow only.
+- **Shifter's defensive instinct** doesn't stack with the monk's AC bonus, as its text says (`notMonk` in CLASS_AC).
+- **Prestige requirements** that the data had lost: Hidden Arcane Lord of Hidden Wizard Nation, Hidden Tarot Reader, MathFinder Field Agent, Mystery Cultist (`more` in ENTRY_ROWS).
+- **Quick build below 20th level** puts the plan's own feats into the slots of levels to come (`laterPlanFeats()`), bonus and teamwork feats too, and names the weapon of Weapon Focus and its kin there (`nameWeapons()`).
+- Guides corrected: The Heron and the Bear, The Answer Is Upstairs, Nine Steps of Smoke.
+- New test `shared-features.js`.
+
 ## v0.59 (gestalt builds)
 REV 60, no migration step, no new save field; same rules data as v0.58.
 

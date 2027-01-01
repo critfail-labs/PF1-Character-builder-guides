@@ -8,7 +8,7 @@
 <meta name="pf1-builder" content="Lets the MF1 Roll20 Helper extension offer to send characters to Roll20">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="pf1-edition" content="/*__EDITION__*/">
-<title>MathFinder 1e Character Builder v0.59/*__EDITION_NAME__*/</title>
+<title>MathFinder 1e Character Builder v0.60/*__EDITION_NAME__*/</title>
 <meta name="claude:search" content="An offline MathFinder 1st Edition character builder for 45 classes, with gestalt, a printable character sheet with a breakdown for every number, and guide star ratings, levels 1 to 20, with multiclass and prestige levels such as wizard and arcane trickster. Custom race builder that explains every option, point buy, talents, feats with ratings, spells with guide ratings by level, druid companion and wild shape, attacks with two-weapon fighting and sneak attack, gear and homebrew items. Every number has a breakdown.">
 <style>
 /* ---------- themes ----------
@@ -165,17 +165,19 @@ input.fmove:not(:focus){cursor:grab}body.fdrag-on,body.fdrag-on *{cursor:grabbin
 .powb{display:flex;flex-wrap:wrap;gap:6px;align-items:center!important;margin:4px 0}.powb select{max-width:13em}.powform{border:1px solid var(--acc);border-radius:8px;padding:2px 10px 6px;margin:8px 0}.powform .row{display:flex;flex-wrap:wrap}.powtext{white-space:pre-wrap;margin-top:2px}.powers .row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
 body.plain #bTpl{display:none}
 .hbm .row{align-items:flex-end;gap:8px;margin:6px 0}.hbm-f{display:flex;flex-direction:column;gap:2px}.hbm-f.wide{flex:1 1 100%}.hbm-f.wide input,.hbm-f textarea{width:100%;box-sizing:border-box}.hbm h3{margin:12px 0 4px}.hbm-list li{margin:2px 0}
-/* settings lines, switches and "?" (settingRow, settingFold, helpBtn in 65-ui-kit.js) */
+/* settings lines, boxes, sections and "?" (settingRow, settingFold, helpBtn in 65-ui-kit.js) */
 .setcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 36px;align-items:start}
 .setrow{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;padding:9px 0;border-top:1px solid var(--line)}.setcols>div>.setrow:first-child,.setbody>.setrow:first-child{border-top:0}
-.setmain{display:flex;align-items:center;gap:12px;flex:1 1 0;min-width:0}label.setmain,summary.setmain{cursor:pointer}.setmain>.switchitch{align-self:flex-start;margin-top:1px}.settext{min-width:0;line-height:1.35}.settext>b{font-size:14px;font-weight:600;margin-right:3px}.setsub{display:block;font-weight:400;font-size:12.5px;color:var(--mut)}.setrow.on>.setmain b{color:var(--ink)}
-.switch{appearance:none;-webkit-appearance:none;flex:none;width:34px;height:20px;margin:0;padding:0;border:1px solid var(--in-line);border-radius:20px;background:var(--in);cursor:pointer;position:relative;transition:background .15s,border-color .15s}.switch::before{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--mut);transition:transform .15s,background .15s}.switch:checked{background:var(--acc);border-color:var(--acc)}.switch:checked::before{transform:translateX(14px);background:var(--acc-ink)}.switch:focus{outline:0}.switch:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.helpq{flex:none;width:22px;height:22px;padding:0;border:1px solid transparent;border-radius:50%;background:none;color:var(--mut);font:600 12.5px/1 inherit;font-family:inherit;cursor:pointer}.helpq:hover,.helpq[aria-expanded=true]{border-color:var(--acc);color:var(--link)}.helptext{flex:0 0 100%;font-size:12.5px;color:var(--mut);margin:6px 0 2px;padding:7px 11px;border-radius:8px;background:var(--soft)}.setrow>.helptext{margin-left:46px;flex-basis:calc(100% - 46px)}.helptext[hidden]{display:none}
-.setmore{flex:0 0 calc(100% - 46px);margin:8px 0 2px 46px;min-width:0}.setlinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:12.5px}.setnum{font-size:13px;color:var(--mut)}.setnum input{width:96px;text-align:right}
-.setfold{display:block}.setfold>summary{list-style:none}.setfold>summary::-webkit-details-marker{display:none}.setfold>summary::before{content:"";flex:none;width:8px;height:8px;margin:0 14px 0 12px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}.setfold[open]>summary::before{transform:rotate(45deg)}.setfold>summary:hover b{color:var(--link)}.setbody{margin:6px 0 2px 46px}
+.setmain{display:flex;align-items:center;gap:12px;flex:1 1 0;min-width:0}label.setmain,summary.setmain{cursor:pointer}.settext{min-width:0;line-height:1.35}.settext>b{font-size:14px;font-weight:600;margin-right:3px}.setsub{display:block;font-weight:400;font-size:12.5px;color:var(--mut)}.setrow.on>.setmain b{color:var(--ink)}
+.tickbox{flex:none;width:19px;height:19px;margin:0;cursor:pointer}
+.helpq{flex:none;width:22px;height:22px;padding:0;border:1px solid transparent;border-radius:50%;background:none;color:var(--mut);font:600 12.5px/1 inherit;font-family:inherit;cursor:pointer}.helpq:hover,.helpq[aria-expanded=true]{border-color:var(--acc);color:var(--link)}.helptext{flex:0 0 100%;font-size:12.5px;color:var(--mut);margin:6px 0 2px;padding:7px 11px;border-radius:8px;background:var(--soft)}.setrow>.helptext{margin-left:31px;flex-basis:calc(100% - 31px)}.helptext[hidden]{display:none}
+.setmore{flex:0 0 calc(100% - 31px);margin:8px 0 2px 31px;min-width:0}.setlinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:12.5px}.setnum{font-size:13px;color:var(--mut)}.setnum input{width:96px;text-align:right}
+.setfold{display:block}.setfold>summary{list-style:none}.setfold>summary::-webkit-details-marker{display:none}.setfold>summary::before{content:"";flex:none;width:8px;height:8px;margin:0 6px 0 5px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}.setfold[open]>summary::before{transform:rotate(45deg)}.setfold>summary:hover b{color:var(--link)}.setbody{margin:6px 0 2px 31px}.setcols>div>.setfold>.setbody{padding:2px 12px;border-radius:8px;background:var(--soft)}
+.sec{background:var(--card)}.secbody{padding:8px 0 4px}#guideCard>.setrow:not(.setfold)>.setmain{padding-left:31px}h2+.setfold,h2+.cardhelp+.setfold{border-top:0}#character .setrow{border-top:0;padding:4px 0;margin-top:8px}#character .setbody{margin-left:0}#character>.row+.helptext{margin-bottom:8px}.setnum{display:inline-flex;align-items:center;gap:4px}.setnum label{color:var(--ink)}
+.clsgroup{display:grid;grid-template-columns:84px 1fr;gap:0 8px;padding:3px 0}.clskind{font-size:12.5px;color:var(--mut);padding-top:4px}.clsgroup .clsbar{margin:0}.stepline{display:flex;flex-wrap:wrap;gap:2px 12px}
 .profile{font-size:13px}.profpick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.profile select{max-width:100%}.profhas{margin-top:6px;font-size:12.5px;color:var(--mut)}.profhas summary{cursor:pointer}
 @media(max-width:940px){.setcols>div+div>.setrow:first-child{border-top:1px solid var(--line)}}
-@media(max-width:600px){.setbody{margin-left:0}.setrow{padding:11px 0}.setmore,.setrow>.helptext{margin-left:0;flex-basis:100%}.helpq{width:36px;height:36px;font-size:14px}}
+@media(max-width:600px){.clsgroup{grid-template-columns:1fr}.setbody{margin-left:0}.setrow{padding:11px 0}.setmore,.setrow>.helptext{margin-left:0;flex-basis:100%}.helpq{width:36px;height:36px;font-size:14px}}
 /* the calmer look of the tabs: one line for the step, short lists side by side, notes with a coloured edge instead of a coloured box */
 .card{padding:14px 18px}.card h2>.small{font-weight:400}.card h2 .helpq{margin-left:4px;vertical-align:1px}#view th{background:none}#view .card>p{margin:8px 0}.cardhelp p{margin:0 0 6px}.cardhelp p:last-child{margin:0}.cardhelp .helptext{margin:0 0 10px}
 .btn.quiet{background:none;border-color:transparent;color:var(--mut)}.btn.quiet:hover{color:var(--ink);border-color:var(--btn-line)}
@@ -541,7 +543,7 @@ body.embedded #plLog{max-height:88px}body.embedded #plLog .roll{padding:1px 3px}
 </head>
 <body>
 <header>
-  <h1>MF1 Character Builder <span class="mut" style="color:#bfb3e0;font-weight:400">v0.59/*__EDITION_NAME__*/ · <span id="ncls"></span> classes</span></h1>
+  <h1>MF1 Character Builder <span class="mut" style="color:#bfb3e0;font-weight:400">v0.60/*__EDITION_NAME__*/ · <span id="ncls"></span> classes</span></h1>
   <div class="sum" id="hsum"></div>
   <div class="right noprint">
     <span id="modeSw" class="modesw" role="group" aria-label="Build or play (P)" title="Build the character, or play it at the table (P)"></span>

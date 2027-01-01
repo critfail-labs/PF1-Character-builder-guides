@@ -5,7 +5,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
 (async () => {
   const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] }), page = await browser.newPage({ viewport: { width: 1500, height: 1000 } });
   let n = 0, bad = 0; const ok = (what, pass, got = '') => { n++; if (!pass) { bad++; console.log('FAIL', what, got); } }, errors = []; page.on('pageerror', e => errors.push(String(e)));
-  await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button') && PSTYLE.counted);
+  await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button') && PSTYLE.counted); await require('./open-folds.js')(page);
   const shot = process.argv[3], [part, parts] = (process.argv[4] || '0/1').split('/').map(Number);
   if (part === 0) {
     const data = await page.evaluate(() => ({ names: GESTALT_PLANS.map(w => w.n), listed: GESTALT_LIST.map(b => b.n), taken: GESTALT_PLANS.filter(w => WORKSHOP.some(x => x.n === w.n)).map(w => w.n), found: gestaltPlans().length,

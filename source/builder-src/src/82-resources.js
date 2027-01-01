@@ -133,6 +133,7 @@ function resourcesNow(R) {
     if (u) push(Object.assign({ key: 'ft:' + id, n: resourceName(f.n), cls: f.cls, f: k, src: classFeatureSource(f) }, u));
   }
   const instead = new Set(rows.map(r => POOL_INSTEAD[r.f]).filter(Boolean)); if (instead.size) rows.splice(0, rows.length, ...rows.filter(r => !instead.has(r.f)));
+  rows.splice(0, rows.length, ...sharePools(rows));
   // 3. class choices: the powers a bloodline, school or order holds, or the pick itself (counted: the class module has them already)
   for (const p of choicePicks()) { if (!p.rec || !p.rec.text || p.held || p.counted) continue; const n = featureLevel(p.cls, featKey(p.label), L), x = xOf(p.cls, n);
     if (/^mysteries|mystery/i.test(p.label)) continue; // its revelations are picks of their own
@@ -151,6 +152,21 @@ function resourcesNow(R) {
   for (const r of extraResources(R)) push(r); // hero points, mythic power (99-mythic.js)
   return rows;
 }
+/** What two classes both count. Ki: the levels of all of them make one pool, with one ability modifier, the better one (ninja: "ninja levels stack
+    with the levels of that class to determine the total number of ki points in the combined pool, but only one ability score modifier is added").
+    Any other class feature two sides of a gestalt character share goes at the faster side's rate; changing a teamwork feat is each class's own. */
+const KI_LEVELS = [['Sacred Fist', n => n - 3], ['Shigenjo', n => n * 2 / 3]]; // archetypes whose pool isn't half the class level
+function sharePools(rows) {
+  const drop = new Set(), ki = rows.filter(r => r.f === 'ki pool');
+  if (ki.length > 1) {
+    const lv = r => (KI_LEVELS.find(([a]) => hasArch(a) && archClassOf(ARCH.get(lc(a))) === r.cls) || [0, n => n])[1](levelsIn(r.cls, C.level)), rest = r => r.v - Math.floor(lv(r) / 2);
+    ki[0].v = Math.floor(sharedSum(ki.map(r => [r.cls, lv(r)])) / 2) + Math.max(...ki.map(rest)); ki[0].note = [ki[0].note, `one pool for ${ki.map(r => r.cls).join(' and ')}`].filter(Boolean).join('; ');
+    ki[0].with = ki.map(r => r.cls); ki.slice(1).forEach(r => drop.add(r));
+  }
+  if (gestaltOn()) { const held = new Set(heldClasses().map(([c]) => c)), mine = rows.filter(r => r.f && held.has(r.cls) && !r.power && r.f !== 'ki pool' && r.f !== 'teamwork feat');
+    for (const r of mine) { const same = mine.filter(o => o.f === r.f && o.unit === r.unit), kept = same.length > 1 ? fasterSide(same) : same; if (!kept.includes(r)) drop.add(r); } }
+  return rows.filter(r => !drop.has(r));
+}
 /** Whether an extra power with uses per day has this very text (Fallow's Occult Focus boon is the racial trait and more): one ability, so one row, the power's. */
 function powerSays(text) { const plain = t => lc(S(t)).replace(/\W+/g, ' ').trim(), t = plain(text); return t.length > 40 && powersHeld().some(p => powerDaily(p) && plain(p.text).includes(t)); }
 /** The racial traits in use with their rules text: [[name, text]]. */
@@ -161,11 +177,12 @@ function racialTexts() {
 }
 /** Feats, archetypes and favored class bonuses on top. A module's row marked full has them already. */
 function raisePools(rows, R) {
-  const feats = chosenFeats(), count = n => feats.filter(f => lc(f.n.replace(/ \((?:second|third|fourth|fifth|\d+)[^)]*\)$/i, '')) === lc(n)).length, on = (re, cls) => rows.filter(r => r.f && re.test(r.f) && !r.full && (!cls || archKey(r.cls) === archKey(cls)));
+  const feats = chosenFeats(), count = n => feats.filter(f => lc(f.n.replace(/ \((?:second|third|fourth|fifth|\d+)[^)]*\)$/i, '')) === lc(n)).length, on = (re, cls) => rows.filter(r => r.f && re.test(r.f) && !r.full && (!cls || (r.with || [r.cls]).some(c => archKey(c) === archKey(cls)))); // with: the classes that share a pool
   const add = (r, v) => { r.v = Math.max(0, r.v + v); }, say = (r, t) => { r.note = [r.note, t].filter(Boolean).join('; '); };
   for (const [feat, re, by, note] of FEAT_MORE) { const n = count(feat); if (n) for (const r of on(re).slice(0, 1)) if (note) say(r, note); else add(r, n * by(modsFor(r.cls, R.mod))); }
   for (const [item, re, by, note] of GEAR_USES) if (wearing(item)) for (const r of on(re).slice(0, 1)) { add(r, by); if (note) say(r, note); } // 36-gear-levels.js
   for (const [arch, re, by] of ARCH_MORE) if (hasArch(arch)) for (const r of on(re)) add(r, by(levelsIn(r.cls, C.level), R.mod));
+  for (const cls of ['Monk', 'Monk (Unchained)']) { const v = levelsIn(cls) && vowKiTotal(cls, levelsIn(cls)); if (v) for (const r of on(/^ki pool$/, cls).slice(0, 1)) { add(r, v); say(r, `includes ${v} from your vows`); } } // 66-more-choices.js
   for (const r of rows) if (r.key === 'fe:godless healing') r.v = count(r.n); // once a day for each time it is taken
   const breath = levelsIn('Dragon Disciple') >= 3 && levelsIn('Sorcerer') && bloodLevel(levelsIn('Sorcerer')) >= 9 && rows.find(r => r.key === 'pw:Breath Weapon'); if (breath) add(breath, 1); // the disciple's own use beside the bloodline's
   for (const p of fcbPicks()) { const text = p.text.replace(/’/g, "'"), v = Math.floor(p.n * fcbShare(text) + 1e-9); if (!v) continue;

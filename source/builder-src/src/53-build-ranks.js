@@ -4,6 +4,10 @@
    RANK_LEVELS (0 last, 50 the middle, 100 the best). The numbers come with the lists, so a new cut of the lists or one more
    build needs no work here; a build without ranks has no button.
    The button carries all the graph needs (data-ranks, data-in), so a click draws it in place, without a render(). */
+/** A list of builds with the highest score on top, whatever else is said about them; those without a score come last, equals keep their order. */
+const strongestFirst = list => list.slice().sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+/** The score beside a build's name: its place among the builds tried, over all of RANK_LEVELS. */
+const scoreText = (b, where) => b.score == null ? '' : ` <span class="small mut" title="As good as or better than ${Math.min(99, b.score)}% of the ${esc(where)} builds tried, over levels ${RANK_LEVELS[0]} to ${RANK_LEVELS[RANK_LEVELS.length - 1]}">· score <b>${b.score}</b></span>`;
 const RANKS_OPEN = new Set(); // keys of the graphs that are open, so that they stay open when the page is drawn again
 
 /** What the line does, in words. */

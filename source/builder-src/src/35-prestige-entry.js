@@ -8,11 +8,11 @@
    Every answer is [true | false | null, text]. As in 35-prereq-checks.js, false means certainly missing: when in doubt, null. */
 
 /** class => the part of its requirements => what that part asks for. An empty list: the numbers in req say it all. The key
-    `feats` or `skills` takes the place of req's own list; "ask: ..." is for the player and the GM to say. */
+    `feats` or `skills` takes the place of req's own list; `more` adds what req lacks; "ask: ..." is for the player and the GM to say. */
 const ENTRY_ROWS = {
   'Agent of the Grave': { Spells: ['spell Animate Dead'] },
   'Arcane Trickster': { Spells: ['cast arcane 2', 'spell Mage Hand'], Special: ['sneak 2'] },
-  'Hidden Arcane Lord of Hidden Wizard Nation': { Special: ['feature arcane school', 'ask: a school power usable 3 + Intelligence modifier times per day'] },
+  'Hidden Arcane Lord of Hidden Wizard Nation': { Special: ['feature arcane school', 'ask: a school power usable 3 + Intelligence modifier times per day'], more: ['spell Arcane Sight', 'ask: at least two spells from every school in your spellbook'] },
   'Argent Dramaturge': { Spells: ['cast any 2', 'ask: a 2nd-level spell that is language-dependent or sonic'] },
   'Hidden Consortium Agent': { Special: ['prof whip', 'feature trap sense | spell Detect Secret Doors'] },
   'Balanced Scale of the Hidden Coin God': { Spellcasting: ['cast divine 3'] },
@@ -40,6 +40,7 @@ const ENTRY_ROWS = {
   'Feysworn': { Languages: ['speak Aklo/First Speech/Sylvan'] },
   'Genie Binder': { align: 'any nongood', feats: ['feat Persuasive', 'feat Spell Focus (conjuration)'], Special: ['spell Planar Ally | spell Planar Binding | spell Summon Monster VI'] },
   'Hidden Golden Legionnaire': { 'Armor Proficiency': ['prof heavy armor'] },
+  'Hidden Tarot Reader': { more: ['cast any 3', 'ask: at least three divination spells'] },
   'Hidden Order Knight': { 'Armor Proficiency': ['prof heavy armor'] },
   'Hidden Order Knight Signifer': { 'Armor Proficiency': ['prof medium armor'], Feats: ['feat Arcane Armor Training | feat Warrior Priest'] },
   'Holy Vindicator': { Special: ['feature channel energy'], Feats: ['feat Alignment Channel | feat Elemental Channel'] },
@@ -53,9 +54,10 @@ const ENTRY_ROWS = {
   'Hidden Jungle Academy Arcanist': { Spells: ['prepares arcane 3'] },
   'Mammoth Rider': { Special: ['feature animal companion', 'ask: a companion with 6 Hit Dice or more'] },
   'Master Chymist': { Spells: ['cast extracts 3'], Special: ['feature mutagen', 'picked feral mutagen/infuse mutagen'] },
-  'Mystery Cultist': { Language: ['speak Celestial'] },
+  'Mystery Cultist': { Language: ['speak Celestial'], Special: ['ask: spiritually awakened by the presence of a celestial being: rescued from the brink of death by a good outsider of CR 5 or higher, or given a helpful spell by one of CR 10 or higher'], more: ['ask: worships an empyreal lord'] },
   'Nature Warden': { Special: ['feature animal companion', 'feature favored terrain', 'feature wild empathy'] },
   'Noble Scion': { Feats: ['feat Noble Scion | feat Skill Focus'] },
+  'MathFinder Field Agent': { skills: ['ranks 5 Knowledge', 'ranks 1 Linguistics', 'ranks 1 Perception'], Special: ['ask: an active member of the MathFinder Society who owns a wayfinder'] },
   'MathFinder Savant': { feats: ['feat Magical Aptitude', 'kind 1 item creation'], Special: ['cast any 2'] },
   'Pit Fighter': { skills: ['ranks 5 Intimidate', 'ranks 3 Perform (act)/Perform (comedy)/Perform (dance)'], Special: ['racial orc ferocity | feature rage'] },
   'Proctor': { Spells: ['cast any 1', 'ask: two abjuration spells of different levels'] },
@@ -183,6 +185,7 @@ function prestigeEntry(cls, before) {
   for (const [kind, lv] of Object.entries(q.casts || {})) rows([`cast ${kind} ${lv}`]);
   for (const line of q.text || []) { const [, part, text] = /^([^:]+): ([^]*)$/.exec(line) || [null, '', line];
     if (own[part]) rows(own[part]); else if (part !== 'Skills' || !own.skills) add([null, text]); }
+  rows(own.more || []);
   return res;
 }
 /** The prestige classes held, each with the level it began at and what entering it lacked: [{ cls, lvl, ok, bad, check }]. */

@@ -121,7 +121,7 @@ function quickFeats() {
     const legal = f => { const c = checkFeat(armed(f), s.lvl, s); return !c.bad.length && !c.check.length; };
     const fits = f => { if (WEAPON_CHOICE.test(quickFeatName(f)) && !mainWeapon() && !C.focusWeapon) return false; // no weapon to name yet
       if (!usefulFeat(f, s.lvl, shoots) || FEAT_USE[f.n] && !FEAT_USE[f.n]() || planned.has(lc(quickFeatName(f))) && !featRepeats(f.n)) return false; return legal(f); };
-    const told = plannedFeats(s.lvl).find(n => (!hasFeat(n) || !/\(/.test(n) && featRepeats((findFeat(n) || {}).n || n)) && findFeat(n) && !checkFeat(n, s.lvl, s).bad.length); if (told) { C.feats[s.key] = told; out.push({ label: 'Feat', n: told, key: s.key }); continue; } // 54-plan-picks.js
+    const told = plannedFor(s); if (told) { C.feats[s.key] = told; out.push({ label: 'Feat', n: told, key: s.key }); continue; } // 54-plan-picks.js
     const best = featSuggestions(s, 8).map(x => findFeat(x.n)).find(f => f && fits(f)) || QUICK_FEATS.map(n => findFeat(n)).filter(f => f && !hasFeat(f.n) && techFits(f)).find(fits)
       || (s.allow && ['Weapon Focus', 'Improved Critical', 'Greater Weapon Focus'].map(n => findFeat(n)).find(f => f && s.allow.ok(f) && fits(f))) // a slot for that feat alone: with a second weapon
       || (s.allow && D.feats.find(f => s.allow.ok(f, f.n) && !hasFeat(f.n) && techFits(f) && legal(f))); // a style's short list with nothing useful left: any feat on it rather than none
@@ -129,8 +129,13 @@ function quickFeats() {
     if (best) C.feats[s.key] = listed || armed(best);
     out.push({ label: best ? 'Feat' : '', n: best ? C.feats[s.key] : '', key: s.key });
   }
-  return out.filter(o => o.n);
+  nameWeapons(); laterPlanFeats(); return out.filter(o => o.n);
 }
+/** The feat the plan's picks (54-plan-picks.js) name for an open slot, if it may stand there. */
+const plannedFor = s => plannedFeats(s.lvl).find(n => (!hasFeat(n) || !/\(/.test(n) && featRepeats((findFeat(n) || {}).n || n)) && findFeat(n) && !checkFeat(n, s.lvl, s).bad.length);
+/** The plan's own feats for slots of levels to come that planRepair() left open, so that a character made at 5th level grows
+    into the one made at 20th. Slots the plan has nothing for stay open: the player is asked for them at that level. */
+const laterPlanFeats = () => atFullLevel(() => { for (const s of openFeatSlots().sort((a, b) => a.lvl - b.lvl)) { const n = s.lvl > PLAN_FROM && !C.feats[s.key] && plannedFor(s); if (n) C.feats[s.key] = n; } });
 /** The usual pick of a feat whose choice is free text and that a plan leaves open; the first one that isn't taken and does something here. */
 const QUICK_OPTIONS = {
   'Advanced Weapon Training': () => [braveryBonus() && 'Armed Bravery', 'Focused Weapon', 'Trained Grace'], 'Advanced Armor Training': () => ['Armored Juggernaut', 'Adaptable Training'], 'Elemental Spell': () => ['Cold', 'Electricity', 'Acid', 'Fire'],
@@ -150,10 +155,15 @@ function quickFeatPicks() {
     const opts = sp.of(), taken = new Set(chosenFeats().filter(f => FEAT_PICKS[featBase(f.n)] === sp).flatMap(f => featPicked(f.n)).map(lc)); const w = mainWeapon(), mine = w && opts.find(o => lc(o) === lc(w)); if (mine && !taken.has(lc(mine))) { setFeatPick(path, 0, mine); continue; } // Slashing Grace
     if (opts.length && SCHOOLS.includes(opts[0])) { const said = opts.filter(x => bpText.includes(`${lc(n)} (${lc(x)}`)), o = [...said, ...bySpells(opts)].find(x => !taken.has(lc(x))); if (o) setFeatPick(path, 0, o); }
     if (/^Skill Focus/.test(n)) { const o = quickSkillFocus(opts.filter(x => !taken.has(lc(x)))); if (o) setFeatPick(path, 0, o); } }
-  // Weapon Focus and its kin without a weapon: the one carried (before it is bought: the one another feat or the plan names), unless the same feat has it already
-  const focus = chosenFeats().map(f => (/^weapon focus \((.+)\)$/i.exec(f.n) || [])[1]).find(Boolean), bp = followedPath(), w = lc(mainWeapon() || focus || (bp && planWeapons(bp)[0]) || ''); if (!w) return;
-  for (const s of featSlots()) { const own = s.bonus != null ? C.bonusFeats[s.bonus] : null, n = own ? own.n : C.feats[s.key]; if (!n || !WEAPON_CHOICE.test(n)) continue; const free = [w, 'dagger', 'light crossbow'].find(x => !hasFeat(`${n} (${x})`)); if (!free) continue; if (own) own.n = `${n} (${free})`; else C.feats[s.key] = `${n} (${free})`; }
+  nameWeapons();
 }
+/** Weapon Focus and its kin without a weapon: the one carried (before it is bought: the one another feat or the plan names), unless the
+    same feat has it already. For the feats of levels to come too: Greater Weapon Focus asks for the same weapon. */
+const nameWeapons = () => atFullLevel(() => {
+  const focus = chosenFeats().map(f => (/^weapon focus \((.+)\)$/i.exec(f.n) || [])[1]).find(Boolean), bp = followedPath(), w = lc(mainWeapon() || focus || (bp && planWeapons(bp)[0]) || ''); if (!w) return;
+  const names = [eitrOn() && lc(groupsOf(w)[0] || '') || w, 'dagger', 'light crossbow'];
+  for (const s of featSlots()) { const own = s.bonus != null ? C.bonusFeats[s.bonus] : null, n = own ? own.n : C.feats[s.key]; if (!n || !WEAPON_CHOICE.test(n)) continue; const free = names.find(x => !hasFeat(`${n} (${x})`)); if (!free) continue; if (own) own.n = `${n} (${free})`; else C.feats[s.key] = `${n} (${free})`; }
+});
 const proficientUnarmed = () => hasFeat('Improved Unarmed Strike') || heldClasses().some(([c]) => /^(Monk|Brawler)/.test(c));
 
 /* ----- traits ----- */

@@ -29,11 +29,11 @@ function foldBgRanks(c) {
   for (const [n, v] of Object.entries(c.bgRanks)) c.skills[n] = (+c.skills[n] || 0) + (+v || 0);
   c.bgRanks = {};
 }
-/** The folded part of the campaign settings card (70-views.js); its line names the rules that are on. */
+/** One of the drop-downs of the campaign settings card (70-views.js): gestalt, mythic and the rules above. Its line names what is on. */
 function optionalRulesCard() {
-  const on = OPTIONAL_RULES.filter(([k]) => optOn(k));
-  return settingFold({ id: 'optRules', on: on.length, name: 'Optional official rules', pill: '<span class="pill p-ask">ASK YOUR GM</span>', now: on.length ? on.map(r => esc(r[1])).join(', ') : 'None on',
-    body: OPTIONAL_RULES.map(([k, name, src, hint]) => settingRow({ id: 'opt-' + k, on: optOn(k), box: inp('opt.' + k, 'checkbox', SW), name: esc(name), short: `${esc(hint)} <span class="nowrap">(${esc(src)})</span>` })).join('') });
+  const on = [...(C.gestalt ? ['Gestalt'] : []), ...(C.mythic && C.mythic.on ? ['Mythic'] : []), ...optionalNames()];
+  return settingFold({ id: 'optRules', on: on.length, name: 'Variant and optional rules', pill: '<span class="pill p-ask">ASK YOUR GM</span>', now: esc(on.join(', ')) || 'None on',
+    body: gestaltRow() + mythicRow() + OPTIONAL_RULES.map(([k, name, src, hint]) => settingRow({ id: 'opt-' + k, on: optOn(k), box: inp('opt.' + k, 'checkbox', TICK), name: esc(name), short: `${esc(hint)} <span class="nowrap">(${esc(src)})</span>` })).join('') });
 }
 
 /* ---- fractional base bonuses ---- */

@@ -187,7 +187,7 @@ function classFxRows() {
   for (const [cls, n] of featureClasses()) {
     const all = [...(CLASS_FX[cls] || []), ...((typeof CLASS_FX_MORE !== 'undefined' && CLASS_FX_MORE[cls]) || [])];
     const mine = all.filter(r => r[0] && names.has(lc(r[0])) && hasArch(r[0])), same = r => mine.some(m => m[1] === r[1] && !m[4] === !r[4]);
-    for (const r of [...all.filter(r => !r[0] && !same(r) && !replacedBy(r[5] || r[1], cls)), ...mine]) if (n >= r[2]) out.push({ cls, n, src: `${r[0] || cls}: ${r[1]}`, fx: r[3], state: r[4], lv: featureLevel(cls, featKey(r[1])) });
+    for (const r of [...all.filter(r => !r[0] && !same(r) && !replacedBy(r[5] || r[1], cls)), ...mine]) if (n >= r[2]) out.push({ cls, n, feat: r[1], src: `${r[0] || cls}: ${r[1]}`, fx: r[3], state: r[4], lv: featureLevel(cls, featKey(r[1])) });
   }
   for (const [cls, name, fx, state] of [stateRows, ...STATE_ROWS].flatMap(f => f())) out.push({ cls, n: levelsIn(cls), src: `${cls}: ${name}`, fx, state });
   out.push(...borrowedRows()); // the Orthodoxy Soul's class ability (57-soul-orthodoxy.js)
@@ -200,7 +200,7 @@ function sharedRage(rows) {
   return rows.flatMap(r => r.state === 'Rage' ? versions.map(state => ({ ...r, state })) : [r]);
 }
 const EARLY = t => ABIL.includes(t) || /^(maxdex|acp|asf)$/.test(t); // calc() needs these before the ability modifiers
-const readFx = (r, M, R) => parseEffects(typeof r.fx === 'function' ? ofClass(r.cls || '', () => r.fx(r.lv || r.n, r.cls ? modsFor(r.cls, M) : M, R)) : r.fx, r.src);
+const readFx = (r, M, R) => parseEffects(typeof r.fx === 'function' ? ofClass(r.cls || '', () => r.fx(r.lv || r.n, r.cls ? modsFor(r.cls, M) : M, R)) : r.fx, r.src).map(e => r.feat ? Object.assign(e, { cls: r.cls, feat: r.feat }) : e);
 const NO_MODS = Object.fromEntries(ABIL.map(a => [a, 0]));
 /** Effects of class features. early: those on ability scores (collectEffects); then, with the modifiers known, all others (calc). */
 function classFx(early, R) {
@@ -210,7 +210,7 @@ function classFx(early, R) {
   const n = levelsIn('Fighter');
   if (n) for (const t of trainingHeld()) { const fx = TRAINING_FX[t]; if (fx) out.push(...parseEffects(fx(n, M, now), `Advanced training: ${t}`)); }
   for (const cls of ['Rogue', 'Rogue (Unchained)']) if (levelsIn(cls)) out.push(...talentEffects(cls, levelsIn(cls)));
-  return out.filter(e => EARLY(e.t) === !!early);
+  return sharedFx(out.filter(e => EARLY(e.t) === !!early));
 }
 /** "+4 Str, +4 Con, +2 Will, -2 AC" */
 const fxWords = E => E.filter(e => e.v || e.set || /^(cond:)?sense:/.test(e.t)).map(e => { const [t, k] = e.t.replace(/^cond:/, '').split(/:(.*)/); const v = e.set != null ? e.set : sgn(e.v);
@@ -220,11 +220,11 @@ const STATE_ROW = {
   'Bane': { plus: () => levelsIn('Inquisitor') >= 12 && !replacedBy('greater bane') ? '4d6' : '2d6', note: () => "Bane's extra dice are not multiplied on a critical hit" },
   'Precise strike': { fits: x => !!x.w && x.a.hand !== 'two' && piercingFinesse(x.w, weaponOf(x.a.base || x.a.weapon || x.a.name).base, x.a), note: v => `Precise strike: ${v} of this damage is precision damage, not multiplied on a critical hit` },
 };
-const stateFx = rows => rows.flatMap(r => readFx(r, R ? R.mod : NO_MODS, R || { armor: '', E: [] }));
+const stateFx = (rows, now = R || { mod: NO_MODS, armor: '', E: [] }) => sharedFx(rows.flatMap(r => readFx(r, now.mod, now)));
 /** The states on offer (one that changes nothing now, such as sacred armor without armor, isn't), in the shape of the Play screen's switches (ATTACK_OPTIONS in 38-table-effects.js). */
 function classStates() {
   const by = new Map(); for (const r of classFxRows()) if (r.state) by.set(r.state, [...(by.get(r.state) || []), r]);
   return [...by].filter(([, rows]) => !R || stateFx(rows).length).map(([n, rows]) => ({ n, cls: true, has: () => true, get t() { return fxWords(stateFx(rows)) || 'raises your base attack bonus'; },
-    row: (x, R) => { const kind = rowMelee(x) ? 'melee' : rowRanged(x) ? 'ranged' : ''; const more = STATE_ROW[n] || {}; if (!kind || (more.fits && !more.fits(x))) return null; const E = rows.flatMap(r => readFx(r, R.mod, R)), sum = t => E.filter(e => e.t === `${t}:${kind}`).reduce((s, e) => s + e.v, 0);
+    row: (x, R) => { const kind = rowMelee(x) ? 'melee' : rowRanged(x) ? 'ranged' : ''; const more = STATE_ROW[n] || {}; if (!kind || (more.fits && !more.fits(x))) return null; const E = stateFx(rows, R), sum = t => E.filter(e => e.t === `${t}:${kind}`).reduce((s, e) => s + e.v, 0);
       const atk = sum('attack'), dmg = sum('damage'); return atk || dmg || more.plus ? { atk, dmg, plus: more.plus && more.plus(R), note: more.note && more.note(dmg) } : null; } }));
 }

@@ -1,5 +1,7 @@
 # MathFinder copy: what to review
 
+**v0.60 (2027-01-01).** Same rules data and license lines; three guides corrected, four prestige classes with more of their requirements, under the replaced names.
+
 **v0.59 (2026-12-31).** Same rules data and license lines. New texts (323 gestalt builds and their guides, 143 renewed guides) are own work; names replaced and checked like the others.
 
 **v0.58 (2026-12-29).** Same rules texts and license lines; 489 archetype powers are split out of the archetypes' own texts, as many as in the original edition, under the replaced names.

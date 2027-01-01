@@ -9,7 +9,8 @@
      abil   ability whose bonus counts (a function when it depends on the build)     cap    true: at most the class level
      type   bonus type of the ability part (default untyped)                         up     class level => the growing part
      half   () => true: outside that armor it still gives half the ability bonus, to AC only (not CMD)
-     upType its bonus type (default dodge)   monk   levels of all rows marked monk count together, and only one of them applies */
+     upType its bonus type (default dodge)   monk   levels of all rows marked monk count together, and only one of them applies
+     notMonk its growing part doesn't stack with that of the monk rows: the higher one counts */
 const everyFrom = (first, each, max) => n => n < first ? 0 : Math.min(max || 99, 1 + Math.floor((n - first) / each));
 const CLASS_AC = [
   { cls: ['Warpriest'], arch: 'Sacred Fist', n: 'AC bonus', abil: 'Wis', up: everyFrom(4, 4, 5), monk: true },
@@ -27,7 +28,7 @@ const CLASS_AC = [
   { cls: ['Duelist'], n: 'canny defense', armor: 'light', abil: 'Int', cap: true, type: 'dodge' },
   { cls: ['Gunslinger'], n: 'nimble', repl: 'nimble', armor: 'light', shield: true, up: n => stepHeld('Gunslinger', 'nimble')(n) },
   { cls: ['Swashbuckler'], n: 'nimble', repl: 'nimble', armor: 'light', shield: true, up: everyFrom(3, 4, 5) },
-  { cls: ['Shifter'], n: 'defensive instinct', repl: 'defensive instinct', at: 2, abil: 'Wis', half: () => !metalArmor().length, up: everyFrom(4, 4, 5), upType: 'untyped' },
+  { cls: ['Shifter'], n: 'defensive instinct', repl: 'defensive instinct', at: 2, abil: 'Wis', half: () => !metalArmor().length, up: everyFrom(4, 4, 5), upType: 'untyped', notMonk: true },
   { cls: ['Student of Perfection'], n: 'AC bonus', armor: 'light', shield: true, up: everyFrom(1, 4, 3) },
   { cls: ['Fighter'], arch: 'Free Hand Fighter', n: 'elusive', armor: 'light', shield: true, up: everyFrom(3, 4) },
   { cls: ['Legendary Samurai'], arch: 'Alternate feature: AC Bonus', n: 'AC bonus', abil: () => lsAbil(), up: everyFrom(4, 4, 5), upType: 'untyped' },
@@ -41,7 +42,7 @@ function classAC(R, E) {
   const worn = ARMOR_RANK[R.armor || 'none'], shield = shieldInUse(E), out = [], seen = new Set();
   const rows = CLASS_AC.flatMap(r => r.cls.map(c => ({ r, c, n: levelsIn(c, C.level) }))).filter(({ r, c, n }) => n >= (r.at || 1) && classRowOn(r, c));
   const robe = gearLevels('monk'), monkLevels = sharedSum(rows.filter(x => x.r.monk).map(x => [x.c, x.n])) + robe; let monkDone = false; // 36-gear-levels.js
-  if (robe && monkLevels === robe && worn <= ARMOR_RANK.none && !shield) out.push({ t: 'ac', type: 'untyped', v: everyFrom(4, 4, 5)(robe), src: "Monk's robe: AC bonus of a 5th-level monk" });
+  if (robe && monkLevels === robe && worn <= ARMOR_RANK.none && !shield) out.push({ t: 'ac', type: 'untyped', v: everyFrom(4, 4, 5)(robe), src: "Monk's robe: AC bonus of a 5th-level monk", once: 'monk' });
   for (const { r, c, n } of rows) {
     const off = worn > ARMOR_RANK[r.armor || 'none'] || (shield && !r.shield);
     if ((off && !r.half) || (r.monk && monkDone)) continue;
@@ -49,10 +50,10 @@ function classAC(R, E) {
     const src = `${r.arch || c}: ${r.n}`, up = r.up ? r.up(r.monk ? monkLevels : n) : 0;
     if (r.abil) { const a = typeof r.abil === 'function' ? r.abil() : r.abil, type = r.type || 'untyped', v = off ? (r.half() ? Math.floor(R.mod[a] / 2) : 0) : r.cap ? Math.min(n, R.mod[a]) : R.mod[a];
       if (v > 0 && !seen.has(a + type)) { seen.add(a + type); out.push({ t: 'ac', type, v, src: `${src} (${off ? 'half ' : ''}${a})`, noCmd: off }); } }
-    if (up) out.push({ t: 'ac', type: r.upType || 'dodge', v: up, src, nimble: r.repl === 'nimble' });
+    if (up) out.push({ t: 'ac', type: r.upType || 'dodge', v: up, src, once: r.monk || r.notMonk ? 'monk' : r.repl === 'nimble' && gestaltOn() ? 'nimble' : '' }); // nimble on both sides of a gestalt character: the faster one
   }
-  const nimble = gestaltOn() ? out.filter(e => e.nimble).sort((a, b) => b.v - a.v).slice(1) : []; // nimble on both sides: the faster one
-  return out.filter(e => !nimble.includes(e));
+  const best = new Map(); for (const e of out) if (e.once && !(best.has(e.once) && best.get(e.once).v >= e.v)) best.set(e.once, e);
+  return out.filter(e => !e.once || best.get(e.once) === e);
 }
 /* Class features that add an ability bonus (if any) to saves, initiative or a skill, from class level 2 on (or at). */
 const CLASS_SAVES = [
@@ -87,7 +88,7 @@ const CLASS_EFFECTS = [
 ];
 const kinDefense = el => (kinElements()[0] || {}).el === el;
 const classEffects = () => [...CLASS_EFFECTS, ...PRESTIGE_EFFECTS].map(r => ({ r, n: levelsIn(r.cls, C.level) })).filter(({ r, n }) => n >= r.at && classRowOn(r))
-  .flatMap(({ r, n }) => [].concat(r.t).map(t => ({ t, type: r.type || 'untyped', v: r.v(n), vs: r.vs, own: r.own, src: `${r.arch || r.cls}: ${r.n}` })));
+  .flatMap(({ r, n }) => [].concat(r.t).map(t => ({ t, type: r.type || 'untyped', v: r.v(n), vs: r.vs, own: r.own, src: `${r.arch || r.cls}: ${r.n}`, cls: r.cls, feat: r.n })));
 /** What a monk's levels add when they count in full as base attack bonus, for flurry of blows and maneuver training
     (CMB, not CMD). The unchained monk has full base attack bonus instead. With gestalt the monk side must beat the other side's base attack bonus. */
 const monkBabGain = bs => {

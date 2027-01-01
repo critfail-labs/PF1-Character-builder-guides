@@ -9,7 +9,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   const page = await browser.newPage({ viewport: { width: 1500, height: 1000 } });
   let n = 0, bad = 0; const ok = (what, pass, got = '') => { n++; if (!pass) { bad++; console.log('FAIL', what, got); } };
   const errors = []; page.on('pageerror', e => errors.push(String(e)));
-  await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button') && PSTYLE.counted);
+  await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button') && PSTYLE.counted); await require('./open-folds.js')(page);
   // the Start tab: no button, no label, in the class list, in a play style and in the search
   const left = () => page.evaluate(() => /\blegacy\b/i.test(document.getElementById('classBuilds').textContent + document.getElementById('playStyles').textContent));
   await page.evaluate(() => { C = blankFor('Fighter'); C.level = 5; setStyleClass(false); tab = 'start'; render(); }); ok('class list: nothing left', !await left());

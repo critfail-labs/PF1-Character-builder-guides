@@ -16,7 +16,7 @@ const CR = () => (C && rulesFor(C.cls)) || {}; // the main class's module (chart
 const PERFORMANCE_INSTEAD = { Archaeologist: "Archaeologist's luck", Busker: 'Busker stunts' };
 CLASS_RULES.Bard = {
   instead() { return PERFORMANCE_INSTEAD[replacedBy('bardic performance')] || ''; },
-  effects(L) { return replacedBy('bardic knowledge') ? [] : [{ t: 'skill:Knowledge', type: 'untyped', v: Math.max(1, Math.floor(L / 2)), src: 'Bardic knowledge (half bard level)' }]; },
+  effects(L) { return replacedBy('bardic knowledge') ? [] : [{ t: 'skill:Knowledge', type: 'untyped', v: Math.max(1, Math.floor(L / 2)), src: 'Bardic knowledge (half bard level)', feat: 'bardic knowledge' }]; },
   calc(R, M, L, E) {
     const extra = E.filter(e => e.t === 'perf' && e.v != null).map(e => ({ src: e.src, v: e.v, type: 'untyped' }));
     const grow = this.instead() ? [] : [{ src: '2 per level after 1st', v: 2 * (L - 1) }], parts = [{ src: '4', v: 4 }, { src: castingOf('Bard').cast, v: M.Cha }, ...grow, ...extra];

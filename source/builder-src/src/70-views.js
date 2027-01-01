@@ -41,7 +41,7 @@ function paint() {
   document.getElementById('hsum').innerHTML = noting(() => atTable(R => `<span>${esc(C.name)}</span><span>${esc(classSummary())}</span><span>HP <b>${R.hp.main}</b></span><span>AC <b>${R.ac.total}</b></span><span>F/R/W <b>${sgn(R.save.fort.total)}/${sgn(R.save.ref.total)}/${sgn(R.save.will.total)}</b></span><span>Init <b>${sgn(R.init.total)}</b></span>` + (R.atTable ? `<span class="pill p-check" title="${esc(bfActive().map(e => e.n).join(', '))}">${bfActive().length} ON</span>` : ''))) + (C.gambit ? '<span class="pill p-house">GAMBIT</span>' : '') + (C.eitr ? '<span class="pill p-3p">EitR ON</span>' : '');
   const v = document.getElementById('view');
   const place = holdPlace(v); // 65-keep-place.js
-  const draw = () => PREFS.mode === 'play' ? VIEWS.play(R) : (tab === 'start' ? campaignCard() + planCard(profileOf()) : '') + stepCard(R, O, todos) + (VIEWS[tab] || VIEWS.start)(R, O);
+  const draw = () => PREFS.mode === 'play' ? VIEWS.play(R) : (tab === 'start' ? campaignCard() : '') + stepCard(R, O, todos) + (VIEWS[tab] || VIEWS.start)(R, O);
   v.innerHTML = tab === 'start' || PREFS.mode === 'play' ? noting(draw) : draw();
   foldHints(v); stackTables(v); place(); restorePickerFocus(); paintTokens(v); // token canvases (Story tab, 74-story.js)
   if (FB.refocus) { FB.refocus = false; const q = document.getElementById('fbq'); if (q) { q.focus({ preventScroll: true }); document.getElementById('featBrowser').scrollIntoView({ block: 'nearest' }); } }
@@ -106,6 +106,7 @@ let TPL_ALL = false;
 function tplRows() {
   const listed = classBuildsShown(C.cls), rows = listed ? classBuildRows(C.cls) : []; // 53-class-builds.js
   rows.push(...(TPL_ALL ? READY_BUILDS : readyFor(C.cls).filter(r => !listed || !classList(C.cls).some(b => b.n === r.n))).map(readyRow)); // 51-ready-builds.js
+  const paths = []; // [stars, row]: the guides' own plans were never tested, so the best rated come first
   D.guide_list.forEach((g, gIdx) => {
     const gcls = (g.classes || []).find(c => D.classes[c]); if (!gcls || !classOffered(gcls)) return;
     // prestige guides: their build paths show under each base class the path uses (entry routes for that class)
@@ -114,9 +115,9 @@ function tplRows() {
     const gi = (D.guides[gcls] || []).indexOf(g); const mine = (g.classes || []).includes(C.cls);
     const cls = b => Array.isArray(b.classes) ? b.classes.map(x => x[0] + ' ' + x[1]).join(' / ') : gcls;
     (g.builds || []).forEach((b, i) => { if (b.summary_only || pre) return; rows.push(`<tr data-q="${esc(lc(b.name + ' ' + cls(b) + ' ' + g.title))}"><td><button class="btn ${mine ? 'pri' : ''}" data-act="tpl" data-cls="${esc(gcls)}" data-g="${gi}" data-i="${i}">Load</button></td><td><b>${esc(b.name)}</b><div class="small mut">${esc(cls(b))} · full stat block, checked against the guide's numbers</div></td><td class="n">${b.level}</td><td class="small">${gLink(b.page, g.title.replace(/ \(MF1\)$/, '') + ' p.' + b.page, g)}</td></tr>`); });
-    (g.build_paths || []).forEach((p, i) => (TPL_ALL || (pre ? usesMe(p) : !listed)) && rows.push(`<tr data-q="${esc(lc(p.name + ' ' + (p.tags || []).join(' ') + ' ' + cls(p) + ' ' + p.pitch))}"><td><button class="btn" data-act="path" data-g="${gIdx}" data-i="${i}" title="Fills race, scores, archetype, class choices and feats from the build path">Quick start</button></td><td>${p.rating ? sq({ rating: p.rating, note: '' }) : ''}<b>${esc(p.name)}</b><div class="small mut">${esc(cls(p))} · ${esc(p.pitch || '')}</div></td><td class="n">1–20</td><td class="small">${buildGuideBtn({ g, bp: p })} ${gLink(p.page, g.title.replace(/ \(MF1\)$/, '') + ' p.' + p.page, g)}</td></tr>`));
+    (g.build_paths || []).forEach((p, i) => (TPL_ALL || (pre ? usesMe(p) : !listed)) && paths.push([+p.rating || 0, `<tr data-q="${esc(lc(p.name + ' ' + (p.tags || []).join(' ') + ' ' + cls(p) + ' ' + p.pitch))}"><td><button class="btn" data-act="path" data-g="${gIdx}" data-i="${i}" title="Fills race, scores, archetype, class choices and feats from the build path">Quick start</button></td><td>${p.rating ? sq({ rating: p.rating, note: '' }) : ''}<b>${esc(p.name)}</b><div class="small mut">${esc(cls(p))} · ${esc(p.pitch || '')}</div></td><td class="n">1–20</td><td class="small">${buildGuideBtn({ g, bp: p })} ${gLink(p.page, g.title.replace(/ \(MF1\)$/, '') + ' p.' + p.page, g)}</td></tr>`]));
   });
-  return rows.join('');
+  return rows.concat(paths.sort((a, b) => b[0] - a[0]).map(x => x[1])).join('');
 }
 // Prestige guides with an entry route from this class, and the mythic guides (links only: no mythic tiers in the builder yet)
 function otherGuides() {
@@ -133,76 +134,93 @@ function eitrCard() {
   const e = G.eitr || G.elephant_in_the_room; if (!e) return '';
   const dep = (e.dependent_keys || e.dependent || []).map(String); const by = {};
   for (const k of dep) { const i = k.indexOf(':'); const kind = i > 0 ? k.slice(0, i) : 'other'; (by[kind] = by[kind] || []).push(i > 0 ? k.slice(i + 1) : k); }
-  return `<div class="card"><h2>The Elephant in the Room <span class="pill p-3p">THIRD-PARTY</span> <span class="small ${C.eitr ? 'ok' : 'mut'}">${C.eitr ? 'ON' : 'off'}</span></h2>
-   <p class="small">${esc(e.source || '')}. ${gLink(e.depends_page || e.page, 'Guide chapter')}. Turn it on under Campaign settings at the top. While it is on, ratings that change show <b class="eitr-tag">EitR</b> on their squares and feats show their EitR note; official rules text never changes.</p>
-   ${dep.length ? `<details><summary class="small"><b>What depends on it</b>: ${dep.length} option(s) in this guide</summary><div class="small">${Object.entries(by).map(([k, ns]) => `<p><b>${esc(k)}</b>: ${ns.map(esc).join(', ')}</p>`).join('')}</div></details>` : ''}</div>`;
+  return section({ id: 'eitrGuide', name: 'The Elephant in the Room in this guide', pill: '<span class="pill p-3p">THIRD-PARTY</span>', now: `${C.eitr ? '<span class="ok">ON</span>' : 'Off'}${dep.length ? ` · ${dep.length} option${dep.length > 1 ? 's' : ''} depend on it` : ''}`,
+   body: `<p class="small">${esc(e.source || '')}. ${gLink(e.depends_page || e.page, 'Guide chapter')}. Turn it on under Campaign settings, House rules. While it is on, ratings that change show <b class="eitr-tag">EitR</b> on their squares and feats show their EitR note; official rules text never changes.</p>
+   ${dep.length ? `<h3>What depends on it</h3><div class="small">${Object.entries(by).map(([k, ns]) => `<p><b>${esc(k)}</b>: ${ns.map(esc).join(', ')}</p>`).join('')}</div>` : ''}` });
 }
 /* Campaign settings: first on the Start tab, above the steps, because they decide what every later list shows. They
-   belong to the table, not to one character: newCharacter() and both ways to load a preset keep them (keepHouseRules). */
+   belong to the table, not to one character: newCharacter() and both ways to load a preset keep them (keepHouseRules).
+   Four drop-downs, one per kind of setting; shut, each names what is on. A new setting goes into the one it belongs to. */
 function campaignCard() {
-  const packs = HBP.packs.length, tab = (id, t) => `<a href="#" data-tab="${id}">${t}</a>`;
+  return `<div class="card" id="campaign"><h2>Campaign settings <span class="small mut">Open a line and tick what your table uses. Kept for new characters.</span></h2>
+   <div class="setcols"><div>${houseRulesCard()}${optionalRulesCard()}</div><div>${listRulesCard()}${techCard()}</div></div></div>`;
+}
+function houseRulesCard() {
+  const packs = HBP.packs.length, tab = (id, t) => `<a href="#" data-tab="${id}">${t}</a>`, who = C.gambit && profileOf();
   const packsLink = tab('homebrew', `Homebrew tab (${packs} pack${packs === 1 ? '' : 's'})`);
-  return `<div class="card" id="campaign"><h2>Campaign settings <span class="small mut">Kept for new characters and preset builds</span></h2>
-   <div class="setcols"><div>
-   ${settingRow({ id: 'gambit', on: C.gambit, box: inp('gambit', 'checkbox', SW), name: 'Gambit house rules', pill: '<span class="pill p-house">HOUSE RULE</span>', short: 'The house rules of the Gambit table.',
-    help: `Background skills, an extra spell known per level (spontaneous casters), any favored class bonus, hero points and SoulKinds. Open Gambit questions show on the Rulings tab. House items and packs are on the ${packsLink}.`,
-    more: C.gambit ? `${profileCard()}<div class="setlinks">${tab('soulkind', 'SoulKind tab')}${packsLink}</div>` : '' })}
-   ${settingRow({ id: 'eitr', on: C.eitr, box: inp('eitr', 'checkbox', SW), name: 'The Elephant in the Room', pill: '<span class="pill p-3p">THIRD-PARTY</span>', short: 'Fewer feat taxes.',
-    help: 'Power Attack, Deadly Aim, Combat Expertise and Weapon Finesse come free, and some feats are merged or changed. It changes the feat list, prerequisites and slots, and the guide ratings that depend on it. Changes show in their own labelled notes, never in official rules text.' })}
-   ${settingRow({ id: 'thirdParty', on: C.thirdParty, box: inp('thirdParty', 'checkbox', SW), name: 'Third-party material', pill: '<span class="pill p-3p">THIRD-PARTY</span>', short: 'Classes and archetypes from other publishers. Ask your GM first.', help: thirdPartyHint() })}
-   ${optionalRulesCard()}
-   </div><div>
-   ${settingRow({ id: 'hide35', on: C.hide35, box: inp('hide35', 'checkbox', SW), name: 'Hide 3.5e-era material', short: 'Leaves out what was never reprinted in MF1.' })}
-   ${settingRow({ id: 'plain', on: plainMode(), box: `<input type="checkbox" ${SW} data-plain ${plainMode() ? 'checked' : ''}>`, name: 'Plain mode', short: 'No guide suggestions, for building on your own.',
-    help: 'Hides star ratings, the guides\' build paths and pre-made builds, Quick build plans and the "How to decide" advice. Kept in this browser.' })}
-   ${techCard()}
-   ${settingRow({ id: 'wealth', name: 'Wealth', box: '', short: 'The usual amount for the level until you type your own.', end: `<label class="setnum">${inp('wealth', 'number', 'aria-label="Wealth in gp"')} gp</label>`,
-    help: `Largest item: at most half of it. Point buy (now ${esc(C.pbBudget)} points, scores ${esc(C.pbMin)} to ${esc(C.pbMax)} before race) is set on the ${tab('abil', 'Abilities tab')}, and the race point limit of a custom race on the ${tab('race', 'Race tab')}. They start at a common table standard; change them to what your GM uses.` })}
-   </div></div>
+  const on = [C.gambit && `Gambit${who ? ` (${esc(who.name)})` : ''}`, C.eitr && 'The Elephant in the Room', C.thirdParty && 'Third-party material'].filter(Boolean);
+  return settingFold({ id: 'houseRules', on: on.length, name: 'House rules and other publishers', now: on.join(', ') || 'None on', body:
+    settingRow({ id: 'gambit', on: C.gambit, box: inp('gambit', 'checkbox', TICK), name: 'Gambit house rules', pill: '<span class="pill p-house">HOUSE RULE</span>', short: 'The house rules of the Gambit table.',
+     help: `Background skills, an extra spell known per level (spontaneous casters), any favored class bonus, hero points and SoulKinds. Open Gambit questions show on the Rulings tab. House items and packs are on the ${packsLink}.`,
+     more: C.gambit ? `${profileCard()}<div class="setlinks">${tab('soulkind', 'SoulKind tab')}${packsLink}</div>` : '' })
+    + settingRow({ id: 'eitr', on: C.eitr, box: inp('eitr', 'checkbox', TICK), name: 'The Elephant in the Room', pill: '<span class="pill p-3p">THIRD-PARTY</span>', short: 'Fewer feat taxes.',
+     help: 'Power Attack, Deadly Aim, Combat Expertise and Weapon Finesse come free, and some feats are merged or changed. It changes the feat list, prerequisites and slots, and the guide ratings that depend on it. Changes show in their own labelled notes, never in official rules text.' })
+    + settingRow({ id: 'thirdParty', on: C.thirdParty, box: inp('thirdParty', 'checkbox', TICK), name: 'Third-party material', pill: '<span class="pill p-3p">THIRD-PARTY</span>', short: 'Classes and archetypes from other publishers. Ask your GM first.', help: thirdPartyHint() }) });
+}
+function listRulesCard() {
+  const on = [C.hide35 && '3.5e-era material hidden', plainMode() && 'Plain mode'].filter(Boolean);
+  return settingFold({ id: 'listRules', on: on.length, name: 'What the lists show', now: on.join(', ') || 'Everything', body:
+    settingRow({ id: 'hide35', on: C.hide35, box: inp('hide35', 'checkbox', TICK), name: 'Hide 3.5e-era material', short: 'Leaves out what was never reprinted in MF1.' })
+    + settingRow({ id: 'plain', on: plainMode(), box: `<input type="checkbox" ${TICK} data-plain ${plainMode() ? 'checked' : ''}>`, name: 'Plain mode', short: 'No guide suggestions, for building on your own.',
+     help: 'Hides star ratings, the guides\' build paths and pre-made builds, Quick build plans and the "How to decide" advice. Kept in this browser.' }) });
+}
+/* The class buttons by the kind of book the class is from. A class in no group stands under "More". */
+const CLASS_GROUPS = [
+  ['Core', ['Barbarian', 'Bard', 'Cleric', 'Druid', 'Fighter', 'Monk', 'Paladin', 'Ranger', 'Rogue', 'Sorcerer', 'Wizard']],
+  ['Base', ['Alchemist', 'Antipaladin', 'Cavalier', 'Gunslinger', 'Inquisitor', 'Magus', 'Ninja', 'Oracle', 'Samurai', 'Shifter', 'Summoner', 'Vigilante', 'Witch']],
+  ['Hybrid', ['Arcanist', 'Bloodrager', 'Brawler', 'Hunter', 'Investigator', 'Shaman', 'Skald', 'Slayer', 'Swashbuckler', 'Warpriest']],
+  ['Occult', ['Kineticist', 'Medium', 'Mesmerist', 'Occultist', 'Psychic', 'Spiritualist']],
+  ['Unchained', ['Barbarian (Unchained)', 'Monk (Unchained)', 'Rogue (Unchained)', 'Summoner (Unchained)']],
+  ['NPC', ['Adept', 'Aristocrat', 'Commoner', 'Expert', 'Warrior']],
+];
+function classButtons() {
+  const btn = c => `<button class="btn ${c === C.cls ? (plainMode() || styleClass() ? 'pri' : 'mine') : ''} ${techClassState(c) === 'out' ? 'techout' : ''}" ${techClassState(c) === 'out' ? `title="Not in this campaign (${esc(techWhy(TECH_CLASSES[c]))})"` : ''} data-act="cls" data-cls="${esc(c)}"${c === C.cls ? ` aria-pressed="${!!styleClass()}"` : ''}>${esc(c)}</button>`;
+  const all = CLASSES.filter(classOffered), placed = new Set(CLASS_GROUPS.flatMap(g => g[1]));
+  return [...CLASS_GROUPS.map(([n, l]) => [n, l.filter(c => all.includes(c))]), ['More', all.filter(c => !placed.has(c))]].filter(([, l]) => l.length)
+    .map(([n, l]) => `<div class="clsgroup" role="group" aria-label="${n} classes"><span class="clskind">${n}</span><div class="row clsbar">${l.map(btn).join('')}</div></div>`).join('');
+}
+function characterCard() {
+  const tab = (id, t) => `<a href="#" data-tab="${id}">${t}</a>`, plain = plainMode();
+  return `<div class="card" id="character"><h2>Character</h2>
+   <div class="row"><label>Name ${inp('name', 'text', 'style="width:220px"')}</label><label>Level ${sel('level', Array.from({ length: 20 }, (_, i) => i + 1))}</label><label>Alignment ${inp('alignment', 'text', 'style="width:60px"')}</label>
+    <span class="setnum"><label>Wealth ${inp('wealth', 'number')} gp</label>${helpBtn('wealth', 'wealth')}</span><button class="btn" data-act="new">New blank ${esc(lc(C.cls))}</button></div>
+   ${helpText('wealth', `The usual amount for the level until you type your own. Largest item: at most half of it. Point buy (now ${esc(C.pbBudget)} points, scores ${esc(C.pbMin)} to ${esc(C.pbMax)} before race) is set on the ${tab('abil', 'Abilities tab')}, and the race point limit of a custom race on the ${tab('race', 'Race tab')}. They start at a common table standard; change them to what your GM uses.`)}
+   ${secondClass()}
+   ${settingFold({ id: 'classPick', on: true, name: `Class: ${esc(C.cls)}`, now: 'Another class keeps race, abilities, feats and gear.', body: classButtons() })}
+   <p class="hint">A class button changes class and keeps race, abilities, feats and gear (class-only picks are cleared; Undo in the header goes back). New blank starts over at the chosen level.${plain ? '' : ' The picked class also filters the play styles below; click it again to see the styles of every class. That changes nothing on your character.'}</p>
+   ${C.template ? `<p class="small">${C.template.skeleton ? 'Quick start from' : 'Loaded from'} ${gLink(C.template.page, (C.template.guideTitle || G.title) + ': ' + C.template.build)}.${C.template.skeleton ? ' <span class="warn">Skeleton: race, scores, archetype, class choices and feats were matched by name from the build path. Check the Rulings tab, then add skills, spells and gear.</span>' : ''} Every field is editable.</p>` : ''}
   </div>`;
 }
+const classBuildsCard = () => section({ id: 'classBuilds', name: `Builds for ${esc(lc(C.cls))}`, now: 'Tested builds and the guide\'s own, ready to play', body: `<p class="secnote small">Build it, Load and Quick start replace the current character.</p>
+   <div class="row"><input id="tplq" placeholder="Filter, e.g. archer, grapple, summoner…" style="width:260px" autocomplete="off"><label class="small"><input type="checkbox" data-act="tplAll" ${TPL_ALL ? 'checked' : ''}> every class, every plan</label></div>
+   <table id="tplTable">${tplTable()}</table>
+   <p class="hint">Load and Quick start replace the current character (Undo in the header) and keep the campaign settings; with The Elephant in the Room on, the feats are fitted to it. Quick start uses the level set above. A newer guide JSON can be added with Import JSON in the header; its builds appear here. Your work saves automatically in this browser; Export JSON keeps a copy file.</p>` });
 VIEWS.start = (R) => {
   const gs = D.guides[C.cls] || [];
   const secs = Object.entries(G.sections || {}).map(([k, p]) => `<li>${gLink(p, k)} <span class="mut small">p.${p}</span></li>`).join('');
   const roles = Object.entries(G.ratings).filter(([k]) => k.startsWith('role:')).map(([k, v]) => `<li>${sq(v)}<b>${esc(k.slice(5))}</b>: ${esc(v.note)}</li>`).join('');
   const plans = (G.feat_plans && G.feat_plans.plans) || {};
-  return `<div class="cols"><div>
-  <div class="card"><h2>Character</h2>
-   <div class="row"><label>Name ${inp('name', 'text', 'style="width:220px"')}</label><label>Level ${sel('level', Array.from({ length: 20 }, (_, i) => i + 1))}</label><label>Alignment ${inp('alignment', 'text', 'style="width:60px"')}</label><button class="btn" data-act="new">New blank ${esc(lc(C.cls))}</button></div>
-   <div class="row clsbar">${CLASSES.filter(classOffered).map(c => `<button class="btn ${c === C.cls ? (plainMode() || styleClass() ? 'pri' : 'mine') : ''} ${techClassState(c) === 'out' ? 'techout' : ''}" ${techClassState(c) === 'out' ? `title="Not in this campaign (${esc(techWhy(TECH_CLASSES[c]))})"` : ''} data-act="cls" data-cls="${esc(c)}"${c === C.cls ? ` aria-pressed="${!!styleClass()}"` : ''}>${esc(c)}</button>`).join('')}</div>
-   <p class="hint">A class button changes class and keeps race, abilities, feats and gear (class-only picks are cleared; Undo in the header goes back). New blank starts over at the chosen level.${plainMode() ? '' : ' The picked class also filters the play styles below; click it again to see the styles of every class. That changes nothing on your character.'}</p>
-   ${gestaltCard()}
-   ${mythicSwitch()}
-   ${C.template ? `<p class="small">${C.template.skeleton ? 'Quick start from' : 'Loaded from'} ${gLink(C.template.page, (C.template.guideTitle || G.title) + ': ' + C.template.build)}.${C.template.skeleton ? ' <span class="warn">Skeleton: race, scores, archetype, class choices and feats were matched by name from the build path. Check the Rulings tab, then add skills, spells and gear.</span>' : ''} Every field is editable.</p>` : ''}
-  </div>
-  ${gestaltBuildsCard()}
-  ${plainMode() ? '' : playStyleCard()}
-  ${plainMode() ? '' : `  <div class="card" id="classBuilds"><h2>Start from a guide</h2>
-   <div class="row"><input id="tplq" placeholder="Filter, e.g. archer, grapple, summoner…" style="width:260px" autocomplete="off"><label class="small"><input type="checkbox" data-act="tplAll" ${TPL_ALL ? 'checked' : ''}> every class, every plan</label></div>
-   <table id="tplTable">${tplTable()}</table>
-   <p class="hint">Load and Quick start replace the current character (Undo in the header) and keep the campaign settings; with The Elephant in the Room on, the feats are fitted to it. Quick start uses the level set above. A newer guide JSON can be added with Import JSON in the header; its builds appear here. Your work saves automatically in this browser; Export JSON keeps a copy file.</p></div>`}
-  </div><div>
-  ${plainMode() ? `<div class="card"><h2>Plain mode</h2><p class="small">Guide ratings, build paths, pre-made builds and "How to decide" advice are off. Lists are in alphabetical order. Turn them back on under Campaign settings at the top.</p></div>` : `  <div class="card"><h2>Your ${esc(lc(C.cls))} guide</h2>
+  if (plainMode()) return `${characterCard()}<div class="card"><h2>Plain mode</h2><p class="small">Guide ratings, build paths, pre-made builds and "How to decide" advice are off. Lists are in alphabetical order. Turn them back on under Campaign settings, What the lists show.</p>${eitrCard()}</div>`;
+  return `${characterCard()}<div class="cols"><div><div class="card" id="builds"><h2>Ready-made builds</h2>
+  ${planCard(profileOf())}${gestaltBuildsCard()}${classBuildsCard()}${playStyleCard()}
+  </div></div><div><div class="card" id="guideCard"><h2>Guide</h2>
+  ${section({ id: 'classGuide', name: `Your ${esc(lc(C.cls))} guide`, now: G.guide ? `${esc(G.title)} v${esc(G.version)}` : 'No guide for this class yet: ratings are not shown.', body: `
+   ${G.guide ? `<p><a href="${encodeURI(GUIDE_PDF)}" target="_blank"><b>${esc(G.title)} v${esc(G.version)}</b></a> <span class="mut small">(opens the PDF in the ${esc(G.folder || 'Class Guides')} folder next to this page)</span></p>` : ''}
    ${gs.length > 1 ? `<p><label>Guide used for ratings ${sel('guide', gs.map((g, i) => [i, `${g.title} v${g.version}${i === 0 ? ' (bundled)' : ''}`]))}</label></p>` : ''}
-   ${G.guide ? `<p><a href="${encodeURI(GUIDE_PDF)}" target="_blank"><b>${esc(G.title)} v${esc(G.version)}</b></a> <span class="mut small">(opens the PDF in the ${esc(G.folder || 'Class Guides')} folder next to this page)</span></p>` : '<p class="mut">No guide for this class yet: ratings are not shown.</p>'}
    ${secs ? `<details><summary>Sections</summary><ul class="small">${secs}</ul></details>` : ''}
    ${G2 ? `<p class="small">Gestalt: ratings also come from <a href="${encodeURI(guidePdf(G2))}" target="_blank">${esc(G2.title)} v${esc(G2.version)}</a>. Where both guides rate an option, the higher rating counts.</p>` : ''}
-   <h3>Build focus <span class="small mut">sorts every list</span></h3>
-   <p class="small">${focusSelect()}</p>
-   <p class="hint">Feats, spells, traits, archetypes and talents named in this build path show <b class="fit">BUILD</b> and come first; then the guide's 5, 4 and 3-star options; then the rest. Spells whose guide role tags fit the path's roles show <b class="fit role">role</b>.</p>
    ${roles ? `<h3>Roles the guide rates</h3><ul class="small">${roles}</ul>` : ''}
    ${otherGuides()}
-   ${Object.keys(plans).length ? `<h3>Feat plans in the guide</h3>${Object.entries(plans).map(([k, p]) => `<details><summary class="small">${esc(k)}</summary><div class="small">${Object.entries(p).map(([l, fs]) => `${l}: ${[].concat(fs).map(esc).join(', ')}`).join('<br>')}</div></details>`).join('')}` : ''}
-  </div>`}${eitrCard()}</div></div>`;
+   ${Object.keys(plans).length ? `<h3>Feat plans in the guide</h3>${Object.entries(plans).map(([k, p]) => `<details><summary class="small">${esc(k)}</summary><div class="small">${Object.entries(p).map(([l, fs]) => `${l}: ${[].concat(fs).map(esc).join(', ')}`).join('<br>')}</div></details>`).join('')}` : ''}` })}
+  ${settingRow({ id: 'focus', name: 'Build focus', box: '', short: 'Sorts every list.', more: focusSelect(), help: `Feats, spells, traits, archetypes and talents named in this build path show <b class="fit">BUILD</b> and come first; then the guide's 5, 4 and 3-star options; then the rest. Spells whose guide role tags fit the path's roles show <b class="fit role">role</b>.` })}
+  ${eitrCard()}</div></div></div>`;
 };
-// Gestalt switch and the second class (Start tab)
 document.addEventListener('change', e => { if (e.target.dataset && 'plain' in e.target.dataset) { PREFS.plain = e.target.checked; savePrefs(); document.body.classList.toggle('plain', PREFS.plain); render(); } });
-function gestaltCard() {
-  const on = !!C.gestalt;
-  return settingRow({ id: 'gestalt', on, box: inp('gestalt', 'checkbox', SW), name: 'Gestalt', pill: '<span class="pill p-house">VARIANT RULE</span>', short: 'Two classes at every level.',
-   help: "Each level you gain both classes' features. BAB, each save and the Hit Die use the better of the two; skill points use the class with more; class skills and proficiencies combine; each class casts its own spells. Feats, traits and ability increases come at the normal levels. Change single levels of either side on the Class tab.",
-   more: on ? `<label class="small">Second class ${sel('cls2', [['', '— choose —'], ...CLASSES.filter(c => c !== C.cls && classOffered(c)).map(c => [c, c + techClassName(c)])])}</label>${C.cls2 ? '' : ' <b class="warn small">Choose the second class.</b>'}` : '' });
-}
+// Gestalt: its line under Variant and optional rules (38-optional-rules.js), and the second class in the Character card
+const gestaltRow = () => settingRow({ id: 'gestalt', on: C.gestalt, box: inp('gestalt', 'checkbox', TICK), name: 'Gestalt', pill: '<span class="pill p-house">VARIANT RULE</span>', short: 'For this character. Two classes at every level.',
+  help: "Each level you gain both classes' features. BAB, each save and the Hit Die use the better of the two; skill points use the class with more; class skills and proficiencies combine; each class casts its own spells. Feats, traits and ability increases come at the normal levels. Change single levels of either side on the Class tab.",
+  more: C.gestalt && !C.cls2 ? '<a href="#" data-focus="[data-p=&quot;cls2&quot;]">Choose the second class</a>' : '' });
+const secondClass = () => C.gestalt ? `<p id="secondClass"><label>Second class ${sel('cls2', [['', '— choose —'], ...CLASSES.filter(c => c !== C.cls && classOffered(c)).map(c => [c, c + techClassName(c)])])}</label> <span class="pill p-house">VARIANT RULE</span>${C.cls2 ? '' : ' <b class="warn small">Choose the second class.</b>'}</p>` : '';
 VIEWS.abil = (R) => {
   const costs = D.pb_costs; let spent = 0; const bad = [];
   for (const a of ABIL) { const s = +C.pointBuy[a]; if (costs[s] == null) bad.push(a); else spent += costs[s]; if (s < C.pbMin || s > C.pbMax) bad.push(a); }

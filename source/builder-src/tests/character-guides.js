@@ -6,12 +6,12 @@ const path = require('path'), { chromium } = require(process.env.PW || '/opt/nod
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } }), errors = [], shots = process.argv[3]; let n = 0, bad = 0;
   const ok = (what, pass, got = '') => { n++; if (!pass) { bad++; console.log('FAIL', what, got); } }, ev = (f, a) => page.evaluate(f, a);
   page.on('pageerror', e => errors.push(String(e)));
-  await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button'));
+  await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button')); await require('./open-folds.js')(page);
   const plans = await ev(() => profileList().filter(p => p.plan).map(p => ({ id: p.id, name: p.name, builds: p.plan.builds.map(b => ({ n: b.n, feats: b.feats })), cls: p.plan.cls, fixed: Object.values(p.plan.feats || {}) })));
   ok('has plans', plans.length > 0);
   for (const p of plans) {
     await ev(({ id, cls }) => { hideStartBar(); C = blankFor(cls); C.gambit = true; C.level = 7; ensureLevels(); profileChoose(id); tab = 'start'; render(); }, p);
-    await ev(() => { document.querySelector('[data-plans]').open = true; }); // shut while the open character is another one
+    await ev(() => { document.querySelector('#plans').open = true; }); // shut while the open character is another one
     ok(p.name + ': one button a build', await page.locator(`[data-bguide^="${p.name}|"]`).count() === p.builds.length);
     if (shots) for (const width of [390, 1280]) { await page.setViewportSize({ width, height: 900 }); await ev(() => document.querySelector('[data-bguide*="|"][data-bguide^="Fallow"]').closest('table, .card').scrollIntoView()); await page.screenshot({ path: `${shots}-card-${width}.png` }); }
     for (const b of p.builds) {

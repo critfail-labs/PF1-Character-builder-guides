@@ -252,13 +252,13 @@ function collectEffects() {
   for (const b of C.bonuses) if (!b.off) E.push(...parseEffects(bonusEffect(b), bonusSrc(b)));
   E.push(...fcbEffects()); // 34-favored-class.js
   // class features
-  hookAll('effects', (h, n) => E.push(...h(n)));
+  E.push(...sharedFx([...hookAll('effects', (h, n, cls) => h(n).map(e => ({ ...e, cls }))).flat(), ...classEffects()])); // the class modules; damage reduction, trapfinding (32-class-bonuses.js)
   E.push(...grantedEffects()); // domains, bloodlines and schools (34-granted-powers.js)
   E.push(...classFx(true)); // rage, mutagens: the class features that change ability scores (38-class-fx.js)
   E.push(...familiarEffects()); // 75-familiar-calc.js
   E.push(...obedienceEffects()); // 66-obedience.js
   E.push(...abpEffects()); // automatic bonus progression (38-optional-rules.js)
-  E.push(...classEffects(), ...archetypeBonuses()); // damage reduction, trapfinding (32-class-bonuses.js)
+  E.push(...archetypeBonuses()); // 33-archetype-bonuses.js
   E.push(...tableEffects({ bab: baseAt(L).bab })); // the Play screen's conditions and options (38-table-effects.js)
   raiseLuck(E); // 21-trait-rows.js
   const worn = oozeBody() ? E.filter(e => !/^Gear: /.test(e.src || '')) : E;
@@ -610,6 +610,16 @@ function fasterSide(parts, upTo) {
 }
 /** The sum of rows [[class, amount]], with gestalt that of the faster side. A class on neither side (variant multiclassing) counts beside both. */
 const sharedSum = (rows, upTo = C.level) => { const held = heldClasses(upTo).map(([c]) => c); return fasterSide(rows.map(([c, v]) => ({ cls: held.includes(c) ? c : '', v })), upTo).reduce((t, p) => t + p.v, 0); };
+/** Effects of class features ({ cls, feat }: whose, and which feature): with gestalt, one that both sides have (track, trapfinding, trap sense) counts
+    at the rate of the faster side, compared for each number it changes. Effects without those two marks, and those that set a number, all stay;
+    sneak attack has its own exceptions (sneakDice). */
+function sharedFx(E) {
+  if (!gestaltOn()) return E;
+  const held = new Set(heldClasses().map(([c]) => c)), by = new Map();
+  for (const e of E) if (held.has(e.cls) && e.feat && e.v != null && e.t !== 'sneak') { const k = [e.feat, e.t, e.type, e.vs, e.cond].join('|'); by.set(k, [...(by.get(k) || []), e]); }
+  const slower = new Set(); for (const l of by.values()) if (l.length > 1) { const kept = fasterSide(l); for (const e of l) if (!kept.includes(e)) slower.add(e); }
+  return slower.size ? E.filter(e => !slower.has(e)) : E;
+}
 /** Archetypes whose sneak attack says that it stacks with sneak attack from another source: with gestalt it adds to the other side's. */
 const SNEAK_ADDS = new Set(['Snakebite Striker', 'Nature Fang', 'Greensting Slayer', 'Zealot']);
 function sneakDice(upTo, E) {

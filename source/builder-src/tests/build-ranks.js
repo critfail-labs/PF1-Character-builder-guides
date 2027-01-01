@@ -7,7 +7,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
   let n = 0, bad = 0; const ok = (what, pass, got = '') => { n++; if (!pass) { bad++; console.log('FAIL', what, got); } };
   const errors = [], [file, shot, csv] = process.argv.slice(2);
-  const open = async o => { const p = await browser.newPage(o); p.on('pageerror', e => errors.push(String(e))); await p.goto('file://' + path.resolve(file)); await p.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button') && PSTYLE.counted); await p.evaluate(() => { hideStartBar(); C = blankFor('Slayer'); C.level = 8; tab = 'start'; PSTYLE.open = 'guns'; render(); }); return p; };
+  const open = async o => { const p = await browser.newPage(o); p.on('pageerror', e => errors.push(String(e))); await p.goto('file://' + path.resolve(file)); await p.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button') && PSTYLE.counted); await require('./open-folds.js')(p); await p.evaluate(() => { hideStartBar(); C = blankFor('Slayer'); C.level = 8; tab = 'start'; PSTYLE.open = 'guns'; render(); }); return p; };
   const page = await open({ viewport: { width: 1500, height: 1000 } });
   // the data: five ranks from 0 to 100 for every build on every list
   const all = await page.evaluate(() => [...PLAY_STYLES.flatMap(s => styleBuilds(s.id).map(b => [s.n, b.n, b.ranks])), ...Object.keys(CLASS_BUILDS).flatMap(c => classPlans(c).map(b => [c + ' (class)', b.n, b.ranks]))]);

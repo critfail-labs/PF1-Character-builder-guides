@@ -24,12 +24,12 @@ function styleSource(from, name) {
   const base = w ? w.cls : (g.classes || []).find(c => D.classes[c] && D.classes[c].pick), cls = Array.isArray(bp.classes) && bp.classes.length ? classTally(bp.classes) : base || '';
   return { n: bp.name, cls, pitch: bp.pitch || '', page: w ? 0 : bp.page, g, bp, race: w ? w.race : undefined };
 }
-/** A style's builds that this copy has: [{ score, ranks, fun, race, ...styleSource }]. The lists never change, so they are made once. */
+/** A style's builds that this copy has: [{ score, ranks, fun, race, ...styleSource }], strongest first. The lists never change, so they are made once. */
 function styleBuilds(id) {
-  return PSTYLE.lists[id] = PSTYLE.lists[id] || (PLAY_STYLE_BUILDS[id] || []).flatMap(([from, name, score, ranks, more = {}]) => {
+  return PSTYLE.lists[id] = PSTYLE.lists[id] || strongestFirst((PLAY_STYLE_BUILDS[id] || []).flatMap(([from, name, score, ranks, more = {}]) => {
     const b = styleSource(from, name); if (!b) return [];
     const kind = more.race ?? b.race ?? ((PLAY_STYLES.find(s => s.id === id) || {}).race || ''); // the race it was tested with
-    return [Object.assign(b, { score, ranks, fun: more.fun || '', race: kind }, (more.w || more.sharp) && { bp: Object.assign(tunedPlan(b.bp, more), { name: b.n }), tuned: [more.w && `with ${lc(more.w)}`, more.sharp && 'sharper ability scores'].filter(Boolean).join(', ') })]; });
+    return [Object.assign(b, { score, ranks, fun: more.fun || '', race: kind }, (more.w || more.sharp) && { bp: Object.assign(tunedPlan(b.bp, more), { name: b.n }), tuned: [more.w && `with ${lc(more.w)}`, more.sharp && 'sharper ability scores'].filter(Boolean).join(', ') })]; }));
 }
 /** The class the card is filtered by, or '' for every class (until a class button is clicked, and after it is unpicked). */
 const styleClass = () => PREFS.styleCls ? C.cls : '';
@@ -58,10 +58,10 @@ function styleRows(id) {
 /** The Start tab's card: whose builds it shows, the search box, the style buttons, and the builds of the one that is open. */
 function playStyleCard() {
   const cls = styleClass(), name = esc(C.cls);
-  return `<div class="card" id="playStyles"><h2>Play style <span class="small mut">Pick what you want to do, not which class</span></h2>
+  return section({ id: 'playStyles', name: 'Builds by play style', now: 'Guns, tank, healer, spy: pick what you want to do', body: `<p class="secnote small">Pick a style to see its builds.</p>
    <div class="row"><input type="search" id="styleq" value="${esc(PSTYLE.q)}" placeholder="Search play styles and builds…" aria-label="Search play styles and builds" style="width:260px" autocomplete="off">
    ${cls ? `<span class="small">Builds with <b>${name}</b></span> <button class="btn" data-act="styleAll" title="Your character stays as it is">Show every class</button>` : `<span class="small">Builds of every class</span> <button class="btn" data-act="styleAll">Only ${esc(lc(C.cls))}</button>`}</div>
-   <div id="styleBody">${PSTYLE.counted ? unnoted(styleBody) : countStyles()}</div></div>`;
+   <div id="styleBody">${PSTYLE.counted ? unnoted(styleBody) : countStyles()}</div>` });
 }
 /** The first time, going through all the builds is the slowest part of opening the page: everything else is shown before that. */
 function countStyles() {

@@ -19,22 +19,22 @@ function listClass(cls) {
 /** The list for a class. */
 const classList = cls => CLASS_BUILDS[listClass(cls)] || [];
 /** Its builds as this copy has them: [{ key, n, mix, why, score, ranks, race, g, bp } or the same with ready]; one that is missing is
-    left out. */
+    left out. The strongest first. */
 function classPlans(cls) {
-  return classList(cls).flatMap(b => {
+  return strongestFirst(classList(cls).flatMap(b => {
     const own = { key: 'class|' + b.n, n: b.n, mix: b.mix, why: b.why || '', score: b.score, ranks: b.ranks, race: b.race || '', r: 0 };
     if (b.from === 'ready') { const ready = readyBuild(b.n); return ready ? [{ ...own, ready, bp: { name: ready.n, pitch: ready.pitch } }] : []; }
     const w = b.from === 'workshop' && WORKSHOP.find(x => x.n === b.n), g = w ? workshopGuide(w) : D.guide_list.find(x => x.guide === b.from); if (!g || (b.from === 'workshop' && !w)) return [];
     const plan = w ? workshopPlan(w) : (fullGuide(g).build_paths || []).find(p => p.name === b.n); if (!plan) return [];
     return [{ ...own, g, bp: b.w || b.sharp ? tunedPlan(plan, b) : plan }];
-  });
+  }));
 }
 const planClasses = (bp, cls) => Array.isArray(bp.classes) && bp.classes.length ? classTally(bp.classes) : cls;
-/** Rows for the Start tab's list: strong ones, then fun ones. */
+/** Rows for the Start tab's list, the strongest first. */
 function classBuildRows(cls) {
   const row = p => { const text = p.why || p.bp.pitch || '', what = p.ready ? classTally(p.ready.pick.classLevels) : planClasses(p.bp, cls), rank = [`class|${cls}|${p.n}`, p.ranks, cls]; // 53-build-ranks.js
-    return `<tr data-q="${esc(lc([p.n, p.mix, what, text, p.bp.pitch, (p.bp.tags || []).join(' ')].join(' ')))}"><td><button class="btn pri" style="white-space:nowrap" data-act="classBuild" data-cls="${esc(cls)}" data-n="${esc(p.n)}" title="Build it at level ${C.level}, ready to play">Build it</button></td><td><b>${esc(p.n)}</b> <span class="small mut">${p.mix}</span>${rankBtn(...rank)}<div class="small mut">${esc(what)} · ${esc(text)}</div>${rankBox(...rank)}</td><td class="n">1–20</td><td class="small">${buildGuideBtn(p)} ${p.g && p.bp.page ? gLink(p.bp.page, p.g.title.replace(/ \(MF1\)$/, '') + ' p.' + p.bp.page, p.g) : 'Tested build'}</td></tr>`; };
-  const all = classPlans(cls); return ['strong', 'fun'].flatMap(m => all.filter(p => p.mix === m).map(row));
+    return `<tr data-q="${esc(lc([p.n, p.mix, what, text, p.bp.pitch, (p.bp.tags || []).join(' ')].join(' ')))}"><td><button class="btn pri" style="white-space:nowrap" data-act="classBuild" data-cls="${esc(cls)}" data-n="${esc(p.n)}" title="Build it at level ${C.level}, ready to play">Build it</button></td><td><b>${esc(p.n)}</b> <span class="small mut">${p.mix}</span>${scoreText(p, cls)}${rankBtn(...rank)}<div class="small mut">${esc(what)} · ${esc(text)}</div>${rankBox(...rank)}</td><td class="n">1–20</td><td class="small">${buildGuideBtn(p)} ${p.g && p.bp.page ? gLink(p.bp.page, p.g.title.replace(/ \(MF1\)$/, '') + ' p.' + p.bp.page, p.g) : 'Tested build'}</td></tr>`; };
+  return classPlans(cls).map(row);
 }
 /** The class's own plans in the "Start from a guide" list are replaced by its class builds, unless every plan is asked for. */
 const classBuildsShown = cls => !TPL_ALL && classList(cls).length > 0;

@@ -6,7 +6,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
   let n = 0, bad = 0; const ok = (what, pass, got = '') => { n++; if (!pass) { bad++; console.log('FAIL', what, got); } };
   const errors = []; page.on('pageerror', e => errors.push(String(e)));
-  await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button') && PSTYLE.counted);
+  await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button') && PSTYLE.counted); await require('./open-folds.js')(page);
   const packed = () => page.evaluate(() => document.querySelectorAll('script[id^="pack-bg"]').length);
   const keys = await page.evaluate(() => Object.keys(bgIndex().at)), blocks = await packed();
   ok('has guides', keys.length > 0); ok('one block a size', blocks === await page.evaluate(() => { const { at, comp = {} } = bgIndex(); return 1 + Math.max(...Object.values(at).map(x => x[0]), ...Object.values(comp).map(g => g.at[0])); }), blocks);
