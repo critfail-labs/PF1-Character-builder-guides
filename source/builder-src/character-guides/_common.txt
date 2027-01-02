@@ -1,5 +1,5 @@
 cls: Druid 20
-setup: Skinshaper | your body gets better instead of turning into an animal. Size Small, +2 Wisdom from 6th and +4 from 10th, for two hours a level each day.
+setup: Skinshaper | your body gets better instead of turning into an animal. Size Small, +2 Wisdom from 6th and +4 from 10th. It is always on.
 setup: The Warcat | your animal companion. Attack, come, down, guard and the rest are in the builder, and so are its feats. It has a guide of its own on the Companion tab.
 setup: Wisdom in the Flesh | your trait: Stealth runs on Wisdom. Every Wisdom point pays for your spells and for your hiding.
 eitr: The Elephant in the Room gives the cat Risky Strike for free (10 to 17% of its damage) and makes one Weapon Focus count for bite and claws. Without it, give the cat Power Attack in place of Iron Will. Your own feats, levels and entry requirements are the same without it.

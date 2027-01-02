@@ -90,11 +90,11 @@ function bfLine(e, i) {
   const end = `<button type="button" class="bfend noprint" data-bf="end" data-i="${i}" title="End it" aria-label="End ${esc(e.n)}">✕</button>`;
   if (e.kind !== 'buff') { const c = e.kind === 'cond', neg = e.n === 'Energy drained';
     return `<div class="bfon${c ? ' bad' : ''}">${end}<b>${esc(e.n)}</b>${neg ? `<label>negative levels <input type="number" min="1" max="20" data-pl="neg" value="${Math.max(1, +playState().neg || 1)}"></label>` : ''}<span class="bfx">${esc(c ? condRec(e.n)[1] : (optionRec(e.n) || {}).t || '')}</span></div>`; }
-  const x = buffNow(e), ask = buffAsk(x.rec), listed = BUFF.has(lc(e.n)), picks = buffPicks(x.rec), spell = spellNamed(x.n), nums = x.fx && bfFxText(x.fx), temp = x.rec.temp && x.rec.temp(x.v);
+  const all = buffsOn(), x = all[i], idle = buffIdle(x, all), ask = buffAsk(x.rec), listed = BUFF.has(lc(e.n)), picks = buffPicks(x.rec), spell = spellNamed(x.n), nums = x.fx && bfFxText(x.fx), temp = x.rec.temp && x.rec.temp(x.v);
   return `<div class="bfon${x.rec.bad ? ' bad' : ''}">${end}${spell ? `<a class="sk" data-spell="${esc(x.n)}"><b>${esc(x.n)}</b></a>` : `<b${x.rec.t ? tipAttr(x.rec.t) : ''}>${esc(x.n)}</b>`}`
     + (picks.length ? `<select data-bf="pick" data-i="${i}" aria-label="Choice for ${esc(x.n)}">${[...new Set([...picks, x.pick])].map(p => `<option ${p === x.pick ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>` : '')
     + (ask ? `<label>${esc(lc(ask.label))} <input type="number" min="0" max="60" data-bf="v" data-i="${i}" value="${x.v}"></label>` : '')
-    + (listed ? `<span class="bfx">${esc(nums || x.rec.t)}</span>` : `<input class="bffx" data-bf="fx" data-i="${i}" value="${esc(e.fx || '')}" placeholder="its numbers, such as +2 attack, -2 AC" aria-label="Effect of ${esc(x.n)}">${e.bad ? '<span class="bad">not understood; try +2 attack</span>' : e.text ? '<span class="bft">read from its text: check it</span>' : ''}`)
+    + (listed ? `<span class="bfx">${esc(idle || nums || x.rec.t)}</span>` : `<input class="bffx" data-bf="fx" data-i="${i}" value="${esc(e.fx || '')}" placeholder="its numbers, such as +2 attack, -2 AC" aria-label="Effect of ${esc(x.n)}">${e.bad ? '<span class="bad">not understood; try +2 attack</span>' : e.text ? '<span class="bft">read from its text: check it</span>' : ''}`)
     + (temp ? `<button type="button" class="btn small noprint" data-bf="temp" data-i="${i}">${e.temp ? `${e.temp} temporary HP, roll again` : `Roll ${esc(temp)} temporary HP`}</button>` : '') + '</div>';
 }
 /** where: 'sheet' or 'play'. */

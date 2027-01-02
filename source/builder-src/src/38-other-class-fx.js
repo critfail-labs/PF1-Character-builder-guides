@@ -78,18 +78,7 @@ const dangerSense = cls => n => { const v = stepHeld(cls, 'danger sense')(n); re
 const trackFx = n => `skill:Survival +${halfLevel(n)} when following tracks`;
 const lightArmor = R => !R.armor || R.armor === 'light';
 const wildDefense = R => !metalArmor().length && R.armor !== 'heavy'; // a shifter's armor: none, or light or medium without metal
-/* Growing by a class ability: your own size changes on the numbers (gear keeps its size unless the ability says otherwise). */
-const DEVASTATING = [{ at: 1, up: 1, state: 'Devastating form' }, { at: 10, up: 2, state: 'Devastating form, two sizes larger' }, { at: 20, up: 3, state: 'Devastating form, three sizes larger' }];
 const FIENDS = ['daemon', 'demon', 'devil'], SWARM_FLOWS = ['crawling', 'flying', 'undulating'];
-const sizeUp = k => SIZE_ORDER[Math.max(0, Math.min(SIZE_ORDER.length - 1, SIZE_ORDER.indexOf(sizeNameNow() || 'Medium') + k))];
-const GEAR_GROWS = ['Demonic bulk (one size larger)', 'Titanic rage'], gearGrows = () => GEAR_GROWS.some(s => tableState(s)); // as enlarge person: what you hold grows with you
-/** The size of the weapons in hand. */
-const weaponSize = () => sizeUp((gearGrows() ? 1 : Math.max(0, buffGrow())) + Math.min(0, buffGrow())); // buffs: 38-buffs.js
-const grownSize = () => sizeUp(Math.min(0, buffGrow()) + Math.max(0, buffGrow(), gearGrows() || tableState('Vermin form') || (tableState(inIdentity) && hasArch('Brute')) || tableState('Unbound rage') ? 1 : 0, ...DEVASTATING.filter(d => tableState(d.state)).map(d => d.up)));
-function growFx(k) {
-  const was = sizeNameNow() || 'Medium', now = sizeUp(k), [hit, man] = SIZES[now].map((v, i) => v - SIZES[was][i]), fly = (FLY_SIZE[now] || 0) - (FLY_SIZE[was] || 0);
-  return `attack size ${sgn(hit)}; ac size ${sgn(hit)}; cmb ${sgn(man - hit)}; cmd ${sgn(man)}; skill:Stealth ${sgn(2 * fly)}; skill:Fly ${sgn(fly)}`; // what changes attack rolls counts for CMB too, so CMB gets that back
-}
 /** States in which a class level counts in full as base attack bonus: [class, state (class level => its name), when else]. */
 const fullBab = n => n - Math.floor(3 * n / 4), TRAPPINGS = n => `Trappings of the Warrior (${4 * fullBab(n)}+ focus)`; // martial skill: 1 for every 4 points of focus, at most the class level
 const BAB_STATES = [['Vigilante', () => inIdentity, () => hasArch('Brute')], ['Occultist', TRAPPINGS], ['Warpriest', () => ASPECT_OF_LAW, n => n >= 20 && hasArch('Fist of the Hidden Five-Claw Order')]];

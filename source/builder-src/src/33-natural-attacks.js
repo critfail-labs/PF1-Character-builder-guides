@@ -84,15 +84,14 @@ function naturalSources() {
   for (const [cls, arch, at, t, when, o] of NATURAL_CLASS) { const n = levels.get(cls) || 0; if (n >= at && (!arch || hasArch(arch))) add(arch || cls, [t, when, o], n); }
   return out;
 }
-const sizeSteps = (dice, k) => { for (; k > 0; k--) dice = DIE_UP[dice] || dice; for (; k < 0; k++) dice = DIE_DOWN[dice] || dice; return dice; };
 const NATURAL_ATTACK = /^(?:(\d) )?([a-z]+(?: [a-z]+)?) (\d*d?\d+)(\*?)(\^?)(?:\/([\d-]+\/x\d|x\d))?(?: \+(.*))?$/;
 /** One source's attacks: [{ count, name, dice, secondary, big, crit, adds, alt }]; alt: the number of the alternative. */
 const readNatural = t => t.split(' | ').flatMap((alt, i, all) => alt.split('; ').map(x => { const m = NATURAL_ATTACK.exec(x); return { count: +(m[1] || 1), name: m[2], dice: m[3], secondary: !!m[4], big: !!m[5], crit: m[6] || 'x2', adds: m[7] || '', alt: all.length > 1 ? i + 1 : 0 }; }));
 function naturalRows(M, others = []) {
-  const now = SIZE_ORDER.indexOf(grownSize()), typed = new Set([...C.attacks.map(a => lc(singular(a.base || a.weapon || a.name || ''))), ...others.map(a => lc(a.base))]);
+  const now = grownSize(), typed = new Set([...C.attacks.map(a => lc(singular(a.base || a.weapon || a.name || ''))), ...others.map(a => lc(a.base))]);
   const bites = BIGGER_BITE.filter(k => classOptionsHeld().some(o => natKey(o.r.n) === natKey(k))).length;
-  const all = naturalSources().flatMap(s => readNatural(s.t).map(a => { const base = r20Cap(singular(a.name)), up = now - SIZE_ORDER.indexOf(s.own ? sizeNameNow() || 'Medium' : 'Medium') + (base === 'Bite' && s.when === 'rage' ? bites : 0) + (featParamFor('Improved Natural Attack', base) ? 1 : 0);
-    return Object.assign(a, { s, base, dice: sizeSteps(a.dice, up), key: `${base}|${s.when}|${a.alt}` }); }));
+  const all = naturalSources().flatMap(s => readNatural(s.t).map(a => { const base = r20Cap(singular(a.name)), dice = sizeDice(a.dice, s.own ? sizeNameNow() : 'Medium', sizeShift(now, base === 'Bite' && s.when === 'rage' ? bites : 0));
+    return Object.assign(a, { s, base, dice: featParamFor('Improved Natural Attack', base) ? DIE_UP[dice] || dice : dice, key: `${base}|${s.when}|${a.alt}` }); }));
   // the same attack from two sources is one attack: the stronger one counts
   const best = new Map(); for (const a of all) if (!typed.has(lc(a.base))) { const b = best.get(a.key); if (!b || dieAvg(a.dice) * (a.secondary ? 0.99 : 1) > dieAvg(b.dice) * (b.secondary ? 0.99 : 1)) best.set(a.key, a); }
   const rows = [...best.values()], together = a => rows.filter(b => a.alt ? b.s === a.s && b.alt === a.alt : !b.alt && (!b.s.when || b.s.when === a.s.when)).reduce((t, b) => t + b.count, 0);

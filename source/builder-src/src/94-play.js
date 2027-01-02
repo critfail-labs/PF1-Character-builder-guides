@@ -79,7 +79,8 @@ VIEWS.play = R0 => {
   let spells = '';
   for (const K of R.casterCalc || []) { const book = bookWithBonus(K); const i = K.ci.idx;
     spells += `<h3>${esc(K.ci.cls)} spells <span class="small mut">DC 10 + level ${sgn(R.mod[K.ca])} · concentration ${sgn(K.conc.total)}</span></h3>`;
-    for (const s of Object.keys(K.spd).map(Number).sort((a, b) => a - b)) { const d = K.spd[s]; if (typeof d.total !== 'number' || s === 0) continue; const key = (i ? 'sp' + i + '_' : 'sp') + s;
+    for (const s of Object.keys(K.spd).map(Number).sort((a, b) => a - b)) { const d = K.spd[s]; if (typeof d.total !== 'number' || s === 0) continue; const key = spellPool(K, s);
+      if (isPrepared(K)) { const day = (book[s] || []).filter(isDaySpell); spells += `<div class="row small suses"><b>${nth(s)}</b>${slotsOf(K, s).map(x => slotUse(x, R, spellLink)).join('') || '—'}${day.length ? `<span class="mut">${day.map(spellLink).join(', ')}</span>` : ''}</div>`; continue; }
       spells += `<div class="row small"><b style="width:3em">${s}${ordSuffix(s)}</b>${box(key, d.total)}<span class="mut">${(book[s] || []).filter(Boolean).map(spellLink).join(', ') || '—'}</span></div>`; } }
   h += `</div><div class="plcol pluses"><div class="card"><h2>Abilities to use</h2>${playAbilities(R, spells)}<div class="row"><button class="btn" data-act="rest">New day (clear all boxes)</button><span class="small mut plnote">Click a box to use it, click again to give it back.</span></div>
     <div class="row"><button class="btn" data-act="round-">−</button><b>Round ${C.used.round || 1}</b><button class="btn" data-act="round+">Next round</button><button class="btn" data-act="round0">End combat</button></div></div></div></div>`;

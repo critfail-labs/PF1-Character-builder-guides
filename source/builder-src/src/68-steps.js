@@ -33,8 +33,8 @@ function openSpellLevels(R) {
   for (const K of R.casterCalc || []) {
     const book = C[K.SB.spont ? K.store.spells : K.store.prepared] || {};
     for (const s of Object.keys(K.spd).map(Number).sort((a, b) => a - b)) {
-      const of = K.SB.spont ? (K.known[s] ? K.known[s].base + K.known[s].extra : 0) : (typeof K.spd[s].total === 'number' ? K.spd[s].total - (K.slotLabel === 'school' ? 0 : (K.spd[s].dom || 0)) : 0);
-      const have = (book[s] || []).length; if (of > have) out.push({ s, have, of, cls: (R.casterCalc.length > 1 ? K.ci.cls + ' ' : '') });
+      const of = K.SB.spont ? (K.known[s] ? K.known[s].base + K.known[s].extra : 0) : ownCount(K, s);
+      const have = filled(book[s]); if (of > have) out.push({ s, have, of, cls: (R.casterCalc.length > 1 ? K.ci.cls + ' ' : '') });
     }
   }
   return out;

@@ -192,14 +192,15 @@ async function lkPick(id, tab, name) {
 const lkPickOwn = () => { const w = window.MF1_EMBED_FOR || {}; return lkPick(w.id, null, w.name).catch(e => { LK.on = false; lkPaint(); console.error(e); lkFail(e); }); };
 /** Opens a sheet that is linked already, here or in another builder. */
 function lkOpen(r) {
-  const mine = C.r20 && C.r20.id === LK.id; LK.state = r.state; LK.on = true; LK.sheet = r.sheet; LK.raw = r.raw || r.sheet;
+  const mine = C.r20 && C.r20.id === LK.id, older = r.state.builder !== BUILDER_VERSION; LK.state = r.state; LK.on = true; LK.sheet = r.sheet; LK.raw = r.raw || r.sheet;
   if (mine && C.r20.rev === r.state.rev) LK.saved = lkBare(fromSaved(JSON.parse(JSON.stringify(r.state.save)))); // the same, or changed here since
   else {
     if (mine && C.r20.dirty) confirmReplace(); else if (!mine && !EMBEDDED) confirmReplace(); // "Undo replace" has what was open
     if (mine && C.r20.dirty) lkToast('This sheet was changed somewhere else since, so that newer version is open. "Undo replace" has the one from here.');
     C = fromSaved(JSON.parse(JSON.stringify(r.state.save))); C.r20 = { id: LK.id, name: LK.name, rev: r.state.rev, at: r.state.at }; ensureLevels(C); LK.saved = lkBare(C);
   }
-  document.getElementById('rule').classList.remove('on'); if (typeof hideStartBar === 'function') hideStartBar(); lkShowSheet(); renderNow(); lkTake();
+  document.getElementById('rule').classList.remove('on'); if (typeof hideStartBar === 'function') hideStartBar(); lkShowSheet(); renderNow();
+  lkTake().then(() => older && pageRead()).then(() => { if (older && LK.on && LK.status === 'ok') lkPush(); }); // another version wrote the sheet last: its wording is brought up to date now, not at the next change. Once per opening, so two versions can't take turns
 }
 const LK_SECS = { feats: 'Feat', abilities: 'Ability', gear: 'Gear', acitems: 'Armor', attacks: 'Attack', buff: 'Buff', metamagic: 'Metamagic', 'spell-like': 'Limited use' };
 const lkSec = s => LK_SECS[s] || (/^spell-/.test(s) ? 'Spell' : /^skill/.test(s) ? 'Skill' : 'Other');

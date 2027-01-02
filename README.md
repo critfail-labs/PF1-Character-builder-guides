@@ -6,7 +6,7 @@ An offline character builder and a set of class, prestige, mythic and general gu
 
 ## Download
 
-**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/raw/main/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest version). Now: **v0.61**, January 2027.
+**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/raw/main/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest version). Now: **v0.62**, January 2027.
 
 1. Unzip it. You get one folder, `MathFinder Character Builder`.
 2. Open `MathFinder Character Builder.html` in Chrome or Edge (Firefox and Safari work too, without the folder features). It works offline.
@@ -15,6 +15,14 @@ An offline character builder and a set of class, prestige, mythic and general gu
 **Updating:** download the same link again, unzip, drag the new folder over your old one and choose Replace. Your saved characters live in your own characters folder, so they stay. If you use the Roll20 Helper, click the round reload arrow on its card in `chrome://extensions` afterwards.
 
 A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.1.pdf`, is in the folder (and at the top of this page).
+
+## New in v0.62
+
+- **Spell slots one by one.** Prepared casters drag spells between slots, add metamagic, and tick off the one they cast. Pearls of Power show what they can bring back.
+- **Size counts everywhere:** cost and weight of gear, weapon dice, weapons made for another size, space and reach.
+- **Tiny characters** get half the armor bonus, as the rules say, so their AC is lower than before. If your GM doesn't use that rule, there is a tick on the armor for it.
+- **A plainer, shorter Roll20 sheet.** A linked sheet changes by itself the next time you open it, and anything you typed there stays. This needs the new Roll20 Helper (0.6.21).
+- **The buff search** knows Blend, Blend with Surroundings and Chameleon Stride.
 
 ## New in v0.61
 
@@ -111,7 +119,7 @@ A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.1.p
 - **Archetypes** give up and keep the right class features in more cases, and two archetypes that can't go together are always reported.
 - **Warnings** for an alignment your class doesn't allow, and for a class taken together with its alternate version.
 - **Feats that share a name** can each be picked, and at least 1 hit point per level always counts.
-- **Roll20 Helper** (now 0.6.20). Reading a sheet back no longer counts some ability score increases twice. Replace your old Roll20 Helper folder.
+- **Roll20 Helper** (now 0.6.21). Reading a sheet back no longer counts some ability score increases twice. Replace your old Roll20 Helper folder.
 
 ## New in v0.48.1, since v0.21
 

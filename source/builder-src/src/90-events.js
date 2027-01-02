@@ -41,7 +41,7 @@ document.addEventListener('click', e => {
   else if (a === 'clrDom') { C.domains = (C.domains || []).slice(); C.domains[+t.dataset.i] = ''; }
   else if (a === 'clrBless') { C.blessings = (C.blessings || []).slice(); C.blessings[+t.dataset.i] = ''; }
   else if (a === 'clrBloodline') { C.bloodline = ''; C.wildblooded = ''; }
-  else if (a === 'addRatedSpell') { const sl = t.dataset.s; const bk = t.dataset.bk || spellBookKey(); const o = C[bk] = C[bk] || {}; (o[sl] = o[sl] || []).push(t.dataset.n); }
+  else if (a === 'addRatedSpell') { const sl = t.dataset.s; const bk = t.dataset.bk || spellBookKey(); const o = C[bk] = C[bk] || {}; fillSlot(o[sl] = o[sl] || [], t.dataset.n); }
   else if (a === 'useRace') { const same = C.race.std === t.dataset.n, now = { mode: 'standard', std: t.dataset.n, name: t.dataset.n, stdChoice: keyAbil(C.cls) }; if (same) Object.assign(C.race, now, { picks: {} }); else changeStdRace(now); }
   else if (a === 'racePointsOn') enableRacePoints();
   else if (a === 'racePointsOff') { C.race.points.on = false; if (!pointsChanged()) C.race.points = null; }

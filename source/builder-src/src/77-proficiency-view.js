@@ -41,5 +41,5 @@ function sheetProficiencies() {
   const chip = (x, i) => `${x.house ? '<span class="pill p-house">HOUSE RULE</span> ' : ''}<span class="sk"${tipAttr('From: ' + x.from.join('; '))}>${esc(i ? x.t : cap(x.t))}</span>${x.ask ? ' <span class="mut">(not named yet)</span>' : ''}`;
   return `<div class="srow sprof">${PROF_ROWS.map(([k, label]) => sbox(label, `<span class="note">${P[k].map(chip).join(', ') || '<span class="mut">None</span>'}${k === 'armor' && limit ? `; ${esc(limit)}` : ''}</span>`, k === 'weapons' ? 'w3 left' : 'left')).join('')}</div>`;
 }
-/** The same as plain text, for the one-page summary: [[label, text], ...]. */
-const profText = () => { const P = profLines(), limit = profLimit(); return PROF_ROWS.map(([k, label]) => [label, cap(P[k].map(x => x.t).join(', ') || 'none') + (k === 'armor' && limit ? `; ${limit}` : '')]); };
+/** The same as plain text, for the one-page summary and the exports: [[label, text], ...]. */
+const profText = () => { const P = profLines(), limit = profLimit(); if (P.shields.length === 1 && P.shields[0].t === 'shields') P.shields = [{ t: 'all except tower shields' }]; return PROF_ROWS.map(([k, label]) => [label, cap(P[k].map(x => x.t).join(', ') || 'none') + (k === 'armor' && limit ? `; ${limit}` : '')]); };

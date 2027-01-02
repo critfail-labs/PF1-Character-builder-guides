@@ -8,7 +8,7 @@
 <meta name="pf1-builder" content="Lets the MF1 Roll20 Helper extension offer to send characters to Roll20">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="pf1-edition" content="/*__EDITION__*/">
-<title>MathFinder 1e Character Builder v0.61/*__EDITION_NAME__*/</title>
+<title>MathFinder 1e Character Builder v0.62/*__EDITION_NAME__*/</title>
 <meta name="claude:search" content="An offline MathFinder 1st Edition character builder for 45 classes, with gestalt, a printable character sheet with a breakdown for every number, and guide star ratings, levels 1 to 20, with multiclass and prestige levels such as wizard and arcane trickster. Custom race builder that explains every option, point buy, talents, feats with ratings, spells with guide ratings by level, druid companion and wild shape, attacks with two-weapon fighting and sneak attack, gear and homebrew items. Every number has a breakdown.">
 <style>
 /* ---------- themes ----------
@@ -307,6 +307,12 @@ a.rl{color:var(--link);cursor:pointer;text-decoration:underline dotted}
 .chip{display:inline-block;border:1px solid var(--line);border-radius:12px;padding:1px 8px;margin:2px;background:var(--card2);font-size:12.5px}
 .box{display:inline-block;width:14px;height:14px;border:1.5px solid var(--acc);border-radius:3px;margin:1px;cursor:pointer;vertical-align:middle}
 .box.used{background:var(--acc)}
+.slots{display:grid;gap:3px;margin:4px 0 8px}.slotrow{display:flex;align-items:center;gap:6px;min-height:32px;padding:2px 4px 2px 6px;border:1px solid var(--line);border-radius:7px;background:var(--card2)}.slotrow .sbody{flex:1;min-width:0;overflow-wrap:anywhere}.slotrow .sbody select{max-width:100%}.sno{flex:0 0 1.2em;text-align:center;color:var(--mut);font-size:12px}
+.slotrow.open{border-style:dashed;background:none}.slotrow.aim{border-color:var(--acc);border-style:solid}.slotopen{flex:1;text-align:left;background:none;border:0;color:var(--mut);font:inherit;font-size:13px;padding:4px 0;cursor:pointer}.slotrow.aim .slotopen{color:var(--acc)}.slotrow.over{border-color:var(--bad)}.slotrow.spent .rl{text-decoration:line-through;opacity:.65}.slotkind{margin:0}
+.sdrag{flex:none;background:none;border:0;padding:4px 2px;color:var(--mut);font-size:15px;line-height:1;cursor:grab;touch-action:none;user-select:none}.sbtns{display:flex;gap:3px;flex:none}.sbtns .btn{min-width:28px}.slotrow.sdrop{outline:2px solid var(--acc)}.slotrow.sdrop.sbad{outline-color:var(--bad)}
+.metapanel{margin:0 0 4px 22px;padding:6px 10px;border-left:3px solid var(--acc);background:var(--soft)}.metarow{padding:3px 0}.metafull{margin-top:6px}
+.suse{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 2px;max-width:100%}.suse .box{flex:none}.suse.spent .slname{text-decoration:line-through;opacity:.6}.suses{gap:4px 12px!important}.suses>b{min-width:2em}.sdone{margin-left:3px}.slotmore,body.embedded .play .slotmore{width:1.7em;min-width:0;padding:0;border:0;background:none;color:var(--mut);font-size:12px;cursor:pointer;appearance:none;text-align:center}.slotmore option,.slotmore optgroup{color:var(--ink);background:var(--card)}.pg .suse .small{font-size:inherit}.op-slot{white-space:nowrap;margin-right:8px}
+@media(pointer:coarse){.suse .box{width:22px;height:22px}.sbtns .btn{min-width:36px;min-height:36px}.sdrag{padding:10px 6px}.slotmore{font-size:16px;min-height:28px}}
 details summary{cursor:pointer;font-weight:600}
 .abils{list-style:none;margin:4px 0;padding:0}.abil>summary{font-weight:400;padding:3px 0}.abil .abiltext{white-space:pre-wrap;margin:2px 0 8px;padding:4px 10px;border-left:3px solid var(--soft-line);background:var(--soft)}.chip>.abil,li>.sq~.abil{display:inline-block;vertical-align:top;max-width:100%}
 .pktext{white-space:pre-wrap;max-height:16em;overflow:auto;margin:6px 0}
@@ -545,7 +551,7 @@ body.embedded #plLog{max-height:88px}body.embedded #plLog .roll{padding:1px 3px}
 </head>
 <body>
 <header>
-  <h1>MF1 Character Builder <span class="mut" style="color:#bfb3e0;font-weight:400">v0.61/*__EDITION_NAME__*/ · <span id="ncls"></span> classes</span></h1>
+  <h1>MF1 Character Builder <span class="mut" style="color:#bfb3e0;font-weight:400">v0.62/*__EDITION_NAME__*/ · <span id="ncls"></span> classes</span></h1>
   <div class="sum" id="hsum"></div>
   <div class="right noprint">
     <span id="modeSw" class="modesw" role="group" aria-label="Build or play (P)" title="Build the character, or play it at the table (P)"></span>

@@ -22,7 +22,7 @@
   if (window.__pf1Roll20Helper) return;
   window.__pf1Roll20Helper = true;
 
-  const VERSION = '0.6.20';
+  const VERSION = '0.6.21';
   const POPPED = /^\/editor\/(character|popout)/.test(location.pathname); // a sheet in a browser window of its own, without the game
   const $ = (tag, props = {}, kids = []) => { const e = Object.assign(document.createElement(tag), props); for (const k of [].concat(kids)) e.append(k); return e; };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -124,6 +124,14 @@
     return ch;
   }
 
+  /** Builder versions before 0.62 put their automatic summary and tactics into the character's bio, each in a paragraph that
+      says so. Takes exactly those paragraphs out again; everything else in the bio stays. Returns what was taken out. */
+  const AUTO_BIO = /<p>(?:Summary|Tactics) \(written by the builder from the choices made\): [\s\S]*?<\/p>\s*/g;
+  function tidyBio(pc) {
+    const bio = String((pc._blobcache || {}).bio || ''), out = bio.match(AUTO_BIO); if (!out || typeof pc.updateBlobs !== 'function') return '';
+    pc.updateBlobs({ bio: bio.replace(AUTO_BIO, '') }); return out.join('');
+  }
+
   /** Replaces pc's attributes and abilities with the file's. Keeps permissions, tags and token. */
   async function overwrite(pc, ch, say) {
     let data = ch;
@@ -133,7 +141,7 @@
     for (const coll of [pc.attribs, pc.abilities]) { let guard = coll.length + 5; while (coll.length && guard-- > 0) coll.models[coll.length - 1].destroy(); }
     const save = { name: data.name || pc.get('name') }; if (data.avatar) save.avatar = data.avatar;
     pc.save(save);
-    if (data.bio && typeof pc.updateBlobs === 'function') pc.updateBlobs({ bio: data.bio });
+    if (data.bio && typeof pc.updateBlobs === 'function') pc.updateBlobs({ bio: data.bio }); else tidyBio(pc);
     say(`Writing ${data.attribs.length} values…`);
     const put = list => { for (const a of list) pc.attribs.create({ name: a.name, current: a.current ?? '', max: a.max ?? '' }, { silent: true }); };
     put(data.attribs);
@@ -302,5 +310,5 @@
   }
   // Wait for Roll20's game data before adding the button (up to 3 minutes).
   if (!POPPED) (async () => { for (let i = 0; i < 360 && !(campaign() && campaign().characters); i++) await sleep(500); start(); })();
-  window.MF1Roll20Helper = { version: VERSION, readCharacterFile, editableCharacters, archivedName, putArt, link: { findPc, hydrateAll, snapshot, waitForGame, $, sleep, POPPED } }; // link: for link.js
+  window.MF1Roll20Helper = { version: VERSION, readCharacterFile, editableCharacters, archivedName, putArt, link: { findPc, hydrateAll, snapshot, tidyBio, waitForGame, $, sleep, POPPED } }; // link: for link.js
 })();

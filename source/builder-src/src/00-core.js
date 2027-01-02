@@ -1,5 +1,5 @@
 /* The builder's version: shown in saves, frustration notes and the header (template.html says it too). */
-const BUILDER_VERSION = 'v0.61';
+const BUILDER_VERSION = 'v0.62';
 const LIGHT = document.querySelector('meta[name="pf1-edition"]')?.content === 'light'; // the edition for slow computers (pack_lib.py)
 const D = window.__DATA || JSON.parse(document.getElementById('data').textContent); delete window.__DATA;
 fromColumns(D); let STARTING = true; // until the first character is drawn (zz-boot.js)
@@ -160,7 +160,7 @@ function itemWeight(rec, name) {
 const oneName = name => String(name || '').replace(/\s*×\s*\d+\s*$/, ''); // "Javelin ×5" -> "Javelin"
 const gearName = g => oneName(g.item);
 const gearQty = g => +((/×\s*(\d+)\s*$/.exec(String(g.item || '')) || [])[1] || 1);
-const gearWeight = g => (g.made && !g.made.base ? 0 : itemWeight(findItem((g.made && g.made.base) || g.item), g.item)) * gearQty(g);
+const gearWeight = g => (g.made && !g.made.base ? 0 : (rec => itemWeight(rec, g.item) * (g.forComp ? 1 : sizeTimes(rec, 'Weight')))(findItem((g.made && g.made.base) || g.item))) * gearQty(g); // sizeTimes: 31-size.js
 
 /* guide ratings */
 // Guides name rating kinds differently across versions; the builder looks them up under one name.

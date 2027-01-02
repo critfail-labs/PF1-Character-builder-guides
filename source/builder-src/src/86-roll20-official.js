@@ -57,12 +57,12 @@ function r20AttackFields(a, R) {
     maximum. Rounds, points or feet are named; perday_qty is what RECALC reads the maximum from. */
 function r20LimitedRow(r, from, desc) {
   const name = r20Clean(r.n) + (r.holds ? ` (${r20Clean(r.holds.replace(/[()]/g, ''))})` : '') + (r.unit === 'times' ? '' : ` (${r.unit})`);
-  return { spellname: name, spelldisplay: `${name} — per day`, spelllevel: 'like', spellclasslevel: from, timesperday: 'per-day', perday: 0, perday_max: r.v, perday_qty: r.v, spellprepared: 1,
+  return { spellname: name, spelldisplay: name, spelllevel: 'like', spellclasslevel: from, timesperday: 'per-day', perday: 0, perday_max: r.v, perday_qty: r.v, spellprepared: 1,
     spelldesc: desc, spelldescflag: '{{descflag=[[1]]}}', 'options-flag': 0 };
 }
 
 /** A row of the same list for a soul kind's ability or an extra power without uses per day: at will, always on, or paid with hero points (then its name says how many). It has no count of its own. */
-const r20SoulRow = s => ({ spellname: r20Clean(s.cost ? `${s.n} (${soulCost(s)})` : s.n), spelldisplay: `${s.n} — ${soulHow(s)}`, spelllevel: 'like', spellclasslevel: s.src, timesperday: 'at-will', spellprepared: 1,
+const r20SoulRow = s => ({ spellname: r20Clean(s.cost ? `${s.n} (${soulCost(s)})` : s.n), spelldisplay: `${s.n} (${soulHow(s)})`, spelllevel: 'like', spellclasslevel: s.src, timesperday: 'at-will', spellprepared: 1,
   spelldesc: srcLine(s.src, (s.cost ? `Costs ${soulCost(s)}.\n` : '') + s.t), spelldescflag: '{{descflag=[[1]]}}', 'options-flag': 0 });
 
 /** The sheet's first two columns for an ability score: base (point buy, level increases, age, tomes, mythic) and race. */
@@ -119,7 +119,7 @@ function r20OfficialAttrs(R) {
     fortitude_notes: saveNote('Fortitude'), reflex_notes: saveNote('Reflex'), will_notes: saveNote('Will'), ac_notes: DF.miss.join('; '), misc_notes: DF.other.map(c => c.txt).join('; ') });
   // speed and carrying capacity. The builder doesn't count carried load (31-speed.js), so coins don't weigh here either: the sheet counts them
   // by default (50 a pound), and gold still to spend would overload the character and lower AC, speed and skills there.
-  const spd = R.speed.total, heavy = r20HeavyLoad(R.abil.Str.total, sizeNameNow());
+  const spd = R.speed.total, heavy = heavyLoadNow(R);
   Object.assign(A, { speed_race: spd, speed_class: 0, speed_base: spd, speed_character: spd, speed_encumbrance: spd, speed_armor: spd, speed_notmodified: spd, speed: spd,
     encumbrance_load_light: Math.floor(heavy / 3), encumbrance_load_medium: Math.floor(heavy * 2 / 3), encumbrance_load_heavy: heavy,
     encumbrance_lift_head: heavy, encumbrance_lift_ground: heavy * 2, encumbrance_drag_push: heavy * 5,
@@ -155,7 +155,7 @@ function r20OfficialAttrs(R) {
       spellduration: s.duration, spellsave: s.save, spellsaveflag: s.saves ? '{{save=1}}' : 0, spelldc_mod: s.saves ? s.dc - (K.dcBase + s.lvl) : 0, spelldc: s.dc == null ? '' : s.dc,
       spellresistance: s.sr, spellresistanceflag: /^no/i.test(s.sr) ? '0' : '{{sr=1}}', spelldesc: s.desc, spelldescflag: '{{descflag=[[1]]}}', spellprepared: 0, 'options-flag': 0 }); }
   // feats, class features, racial traits, traits
-  // every description starts with a "Source:" line (83-sources.js) so the GM can see where each one came from
+  // a description starts with a "Source:" line (83-sources.js) so the GM can see where each one came from
   // the uses per day stand behind the name, "Rage (23 rounds/day)"; the one counter for them is under Spell-Like
   const uses = exportUses(R), named = (n, r) => r ? `${n.replace(/\s*\(?\b\d+\/day\)?/, '')} (${usesText(r)})` : n; // the class table's own "4/day" goes
   const limited = [], limit = (r, from, desc) => { if (r && r.day !== false) limited.push(r20LimitedRow(r, from, desc)); }; // hero points don't come back each day
@@ -178,9 +178,9 @@ function r20OfficialAttrs(R) {
   // gear, armor and shields, attacks
   const gear = C.gear.filter(g => !g.forComp);
   for (const g of gear) { const r = findItem(g.item) || {};
-    row('gear', { name: g.item, quantity: 1, weight: gearWeight(g), cost: S(+g.market || 0), notes: ['Source: ' + gearSource(g), g.effects, chargesSay(g), holdsLine(g), g.note].filter(Boolean).join('; '), 'options-flag': 0 });
+    row('gear', { name: g.item, quantity: 1, weight: gearWeight(g), cost: S(+g.market || 0), notes: [gearSource(g), gearSays(g), chargesSay(g), holdsLine(g), g.note].filter(Boolean).join('; '), 'options-flag': 0 });
     if (r.ac != null && /^(armor-|shield)/.test(r.g || '')) {
-      const acv = R.ac.parts.filter(p => p.src === 'Gear: ' + g.item && ['armor', 'shield'].includes(acCol(p))).reduce((t, p) => t + p.v, 0) || parseInt(r.ac) || 0;
+      const acv = R.ac.parts.filter(p => p.src === 'Gear: ' + g.item && ['armor', 'shield'].includes(acCol(p))).reduce((t, p) => t + p.v, 0) || (gearAcBonus(g) ?? parseInt(r.ac)) || 0;
       row('acitems', { name: g.item, equipped: g.off ? 0 : 1, type: /shield/.test(r.g) ? 'shield' : (/armor-(light|medium|heavy)/.exec(r.g) || [, 'light'])[1], ac_bonus: acv,
         check_penalty: parseInt(r.acp) || 0, max_dex_bonus: Number.isFinite(parseInt(r.maxdex)) ? parseInt(r.maxdex) : '', spell_failure: parseInt(r.asf) || 0, 'options-flag': 0 }); }
   }
@@ -221,7 +221,7 @@ function r20OfficialDoc(R, base) {
   const ids = b ? Object.fromEntries((b.attribs || []).map(a => [a.name, a.id])) : {};
   const story = String(C.backstory || '').trim();
   const bio = [...(story ? ['<h3>Backstory</h3>', ...story.split(/\n\s*\n/).map(t => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`)] : []),
-    ...[C.notes, ...tacticsExport(R)].filter(Boolean).map(t => `<p>${esc(t)}</p>`)].join('');
+    ...[C.notes, ...tacticsExport()].filter(Boolean).map(t => `<p>${esc(t)}</p>`)].join('');
   return { schema_version: 3, type: 'character', character: {
     oldId: b ? S(b.oldId) : '', name: C.name || 'Character', avatar: b ? S(b.avatar) : '', bio: b && !story ? S(b.bio) : bio, gmnotes: b ? S(b.gmnotes) : '',
     defaulttoken: b ? S(b.defaulttoken) : '', tags: b ? S(b.tags) : '', controlledby: b ? S(b.controlledby) : '', inplayerjournals: b ? S(b.inplayerjournals) : '',

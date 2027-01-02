@@ -175,13 +175,11 @@ const levelsWithFeature = (cls, n, re) => { const out = []; for (let k = 1; k <=
 const levelsWith = (cls, n, re) => { const out = []; for (let k = 1; k <= n; k++) if (re.test(rowFeatures(cls, k).join(', '))) out.push(k); return out; };
 const lastNum = (cls, n, re) => { let v = 0; for (let k = 1; k <= n; k++) { const m = re.exec(String((progRow(cls, k) || [])[5])); if (m) v = +m[1]; } return v; };
 const colAt = (cls, col, n) => { const c = (CLS(cls).cols || {})[col]; return c && n > 0 ? c[Math.min(n, c.length) - 1] : ''; };
-// A Small creature's dice one step smaller, for a Tiny one (the size chart of the Core Rulebook FAQ)
-const TINY_DICE = { '2d8': '2d6', '2d6': '1d10', '1d10': '1d8', '1d8': '1d6', '1d6': '1d4', '1d4': '1d3', '1d3': '1d2', '1d2': '1' };
-// Damage dice for a Tiny, Small or Large creature from the class's own size table (brawler unarmed, sacred weapon)
+// Damage dice for a creature that isn't Medium, from the class's own size table (brawler unarmed, sacred weapon)
 function sizedDice(cls, col, n, size = sizeNameNow()) {
-  const med = colAt(cls, col, n), sz = size; if (!med || sz === 'Medium') return med;
-  const row = (CLS(cls).size_dmg || []).find(r => n >= r[0] && n <= r[1]); if (!row) return med;
-  return sz === 'Small' ? row[2] : sz === 'Tiny' ? TINY_DICE[row[2]] || row[2] : sz === 'Large' ? row[3] : med;
+  const med = colAt(cls, col, n); if (!med || size === 'Medium') return med;
+  const row = (CLS(cls).size_dmg || []).find(r => n >= r[0] && n <= r[1]);
+  return diceAt(row ? { Small: row[2], Medium: med, Large: row[3] } : { Medium: med }, size); // 31-size.js
 }
 // Feat-slot filters: allow(featRecord) -> true/false, with a label for the slot
 const ALLOW = {

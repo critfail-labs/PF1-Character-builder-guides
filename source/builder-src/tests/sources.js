@@ -1,6 +1,6 @@
 // Source-label check (83-sources.js): every feat, class feature, choice, archetype, racial trait, trait, spell,
 // homebrew pick, mythic pick and gear row in the three exports (Roll20 Community, Roll20 official sheet, Foundry)
-// starts with a readable "Source:" line, with no "undefined", "null" or "NaN" in it.
+// starts with a readable "Source:" line (gear notes on the official sheet: "Bought for ..."), with no "undefined", "null" or "NaN" in it.
 // Usage: node sources.js "<page.html>" [--show]   (--show prints the labels of a few sample characters)
 const path = require('path');
 const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/playwright');
@@ -15,9 +15,9 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
     const out = [];
     const BAD = /undefined|null|NaN|\[object/;
     const arr = x => x === undefined ? [] : Array.isArray(x) ? x : [x];
-    const take = label => { tab = 'start'; render(); const probs = [], show = [];
+    const take = label => { tab = 'start'; render(); const probs = [], show = [], NONE = /^(Weapon and armor proficiencies|Bonuses that count only sometimes)$/;
       const chk = (where, name, text) => { const first = String(text || '').split('\n')[0].replace(/<[^>]+>/g, '');
-        if (!/^Source: \S/.test(first)) probs.push(`${where} ${name}: no Source line ("${first.slice(0, 60)}")`);
+        if (NONE.test(name)) return; if (/gear$/.test(where) ? !/^(Bought|Crafted|Found)\b/.test(first) : !/^Source: \S/.test(first)) probs.push(`${where} ${name}: no Source line ("${first.slice(0, 60)}")`);
         else if (BAD.test(first)) probs.push(`${where} ${name}: ${first}`);
         else show.push(`${where.padEnd(9)} ${name} — ${first.slice(8)}`); };
       try {

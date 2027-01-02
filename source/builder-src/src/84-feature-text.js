@@ -39,7 +39,7 @@ function featureText(cls, name) {
   if (!hit) return '';
   if (hit.text.length <= FEATURE_MAX) return hit.text;
   const cut = hit.text.lastIndexOf('\n', FEATURE_MAX);
-  return hit.text.slice(0, cut > FEATURE_MAX / 2 ? cut : FEATURE_MAX).trim() + '\n\n(Shortened. The full list is in the class\'s rules.)';
+  return hit.text.slice(0, cut > FEATURE_MAX / 2 ? cut : FEATURE_MAX).trim() + '\n\nSee the class description for the full list.';
 }
 /** A class feature of the level table, linked to its rules text (90-events.js) when the reference files have one. */
 const FEATURE_KNOWN = new Map();

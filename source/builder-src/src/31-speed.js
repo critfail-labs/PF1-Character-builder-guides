@@ -78,7 +78,7 @@ const armorSpeed = ft => ft > 0 ? Math.min(ft, 5 * Math.ceil(Math.floor(ft / 5) 
 const ownLand = () => builtLand() || (raceSpeeds().land || {}).ft || (RACE.get(lc(C.race.std)) || {}).speed || 30;
 /** R.speed: { total, parts, free: { medium, heavy } }. E already holds fastMovement()'s effects. */
 function landSpeed(R, E) {
-  const body = FORM && FORM.land != null, base = body ? FORM.land : ownLand();
+  const form = formNow(), body = !!form && form.land != null, base = body ? form.land : ownLand();
   const s = stat([{ src: body ? 'Form' : 'Race base speed', v: base }], t => t === 'speed', E); s.free = fullSpeedIn();
   if (!['medium', 'heavy'].includes(R.armor) || s.free[R.armor]) return halfSpeed(s);
   const plus = Math.max(0, ...FULL_SPEED.filter(r => r.plus && r.armor === R.armor && levelsIn(r.cls, C.level) >= r.at && classRowOn(r)).map(r => r.plus));

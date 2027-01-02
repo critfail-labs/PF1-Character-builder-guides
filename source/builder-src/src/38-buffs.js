@@ -25,10 +25,8 @@ const buffsOn = () => (playState().buffs || []).map(buffNow);
 /* ----- in the calculation (TABLE.buffs holds buffNow() rows) ----- */
 const tableBuffs = () => (TABLE && TABLE.buffs) || [];
 const buffFlag = k => tableBuffs().some(x => x.rec[k]);
-/** Size steps from the active buffs: the largest up and the largest down; two that enlarge don't add up. */
-function buffGrow() {
-  const steps = tableBuffs().map(buffSteps); return Math.max(0, ...steps) + Math.min(0, ...steps);
-}
+/** Size steps from the active buffs, the largest up (way 1) or down (-1): two that enlarge don't add up. */
+const buffGrow = way => way * Math.max(0, ...tableBuffs().map(x => way * buffSteps(x)));
 function buffSteps({ rec, v, pick }) {
   const g = typeof rec.grow === 'function' ? rec.grow(v, pick) : rec.grow || 0;
   return typeof g === 'string' ? SIZE_ORDER.indexOf(g) - SIZE_ORDER.indexOf(sizeNameNow() || 'Medium') : g;

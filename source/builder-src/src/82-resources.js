@@ -19,12 +19,12 @@ const POOL_RULES = {
   'Magus|arcane pool': x => ({ v: atLeast1(half(x.n)) + x.M.Int, unit: 'points' }),
   'Psychic|phrenic pool': x => ({ v: half(x.n) + x.M[phrenicAbil()], unit: 'points' }),
   'Investigator|inspiration': x => ({ v: atLeast1(half(x.n) + x.M.Int), unit: 'points' }),
-  'Arcanist|arcane reservoir': x => ({ v: 3 + x.n + (hasArch('Hidden Jungle Academy Initiate') ? levelsIn('Hidden Jungle Academy Arcanist') : 0), unit: 'points', note: `holds at most this many; each day starts with ${3 + half(x.n)}` }),
+  'Arcanist|arcane reservoir': x => ({ v: 3 + x.n + (hasArch('Hidden Jungle Academy Initiate') ? levelsIn('Hidden Jungle Academy Arcanist') : 0), unit: 'points', note: `maximum; ${3 + half(x.n)} at the start of each day` }),
   'Occultist|mental focus': x => ({ v: x.n + x.M.Int, unit: 'points' }),
-  'Kineticist|burn': x => hasArch('Psychokineticist') ? { v: Math.max(0, x.M.Wis), unit: 'points', note: 'the most burn you can accept in a day; each point is a -2 penalty on Will saves, Wisdom checks and Wisdom skills' }
-    : hasArch('Dark Elementalist') ? { v: 3, unit: 'points', note: `you can't accept burn beyond 3 points; soul power takes a point away; each point deals ${x.L} nonlethal damage` }
-    : { v: 3 + x.M.Con, unit: 'points', note: `the most burn you can accept in a day; each point deals ${x.L} nonlethal damage` },
-  'Kineticist|internal buffer': x => ({ v: x.n >= 16 ? 3 : x.n >= 11 ? 2 : 1, unit: 'points', day: false, note: "kept until spent; a new day doesn't refill it" }),
+  'Kineticist|burn': x => hasArch('Psychokineticist') ? { v: Math.max(0, x.M.Wis), unit: 'points', note: 'maximum burn; each point is a -2 penalty on Will saves, Wisdom checks and Wisdom skills' }
+    : hasArch('Dark Elementalist') ? { v: 3, unit: 'points', note: `maximum burn; soul power removes 1 point; ${x.L} nonlethal damage per point` }
+    : { v: 3 + x.M.Con, unit: 'points', note: `maximum burn; ${x.L} nonlethal damage per point` },
+  'Kineticist|internal buffer': x => ({ v: x.n >= 16 ? 3 : x.n >= 11 ? 2 : 1, unit: 'points', day: false, note: 'not refilled by rest' }),
   'Alchemist|mutagen': () => BREW_DOSE, 'Cavalier|tactician': x => ({ v: 1 + Math.floor((x.n + levelsIn('Battle Herald')) / 5), unit: 'times' }), // a battle herald's levels stack with it
   'Green Faith Acolyte|wild link': () => { const w = wildSource(); return w && w.cls === 'Green Faith Acolyte' ? { v: w.uses, unit: 'times', n: 'Wild shape' } : null; },
   'Battle Herald|inspiring command': x => ({ v: 4 + x.M.Cha + 2 * (x.n - 1), unit: 'rounds', n: 'Inspiring command' }),
@@ -103,7 +103,7 @@ function poolIn(text, x) {
   const m = /(?:number of (?:\w+ ){0,2}points|\bpool)\b[^.]{0,80}? equal to (?=(.{3,160}))/i.exec(useClean(text)), v = m ? useSum(m[1], x) : null;
   return v > 0 ? { v, unit: 'points' } : null;
 }
-const powerSource = (cls, p) => `Level ${charLevelOf(cls, p.lvl) || p.lvl} · ${cls} level ${p.lvl} power${p.opt ? ' of ' + p.opt.n : ''}`;
+const powerSource = (cls, p) => `${classAt(cls, p.lvl, charLevelOf(cls, p.lvl))}${p.opt ? ` (${p.opt.n})` : ''}`;
 const resourceName = n => cap(S(n).replace(/\s*\(?\b\d+\/day\)?/, '').replace(/\s+[+-]?\d+(?:d\d+)?\b.*$/, '').replace(/\s*\((?:minor|major|magic|Ex|Su|Sp)[^)]*\)/ig, '').replace(/^(Summon monster) I$/i, '$1').trim());
 /** Rows for the powers of a domain, bloodline or school (powersIn), as a class module has them. */
 const powerResources = (ps, x) => ps.map(p => [p, usesIn(p.text, Object.assign({ at: p.lvl }, x))]).filter(([, u]) => u).map(([p, u]) => ({ key: 'pw:' + p.n, n: p.n, v: u.v, unit: u.unit, cls: x.cls, lvl: p.lvl, power: true, text: p.text, src: powerSource(x.cls, p) }));

@@ -32,7 +32,7 @@ function sinBarred(sp, cls) {
 /** Spell levels whose list uses the extra slots for something else than one spell of the school prepared twice. K: the wizard's caster numbers. */
 function sinPairMissing(K) {
   const S = K.ci.cls === 'Wizard' && sinMagic(); if (!S) return []; const book = C[K.store.prepared] || {};
-  return Object.keys(K.spd).map(Number).filter(s => { const d = K.spd[s], list = book[s] || [], over = s > 0 && d.dom ? list.length - (d.total - d.dom) : 0; if (over <= 0) return false;
+  return Object.keys(K.spd).map(Number).filter(s => { const d = K.spd[s], list = (book[s] || []).filter(Boolean), over = s > 0 && d.dom ? list.length - (d.total - d.dom) : 0; if (over <= 0) return false;
     const n = new Map(); for (const x of list) { const sp = spellNamed(x); if (sp && lc(sp.sch) === lc(S.school)) n.set(sp.n, (n.get(sp.n) || 0) + 1); }
     return Math.max(0, ...n.values()) < Math.min(over, 2); });
 }

@@ -137,8 +137,8 @@ function fcbSheet() {
 /** The same for the exports: [{ n, src, text, cls }]. */
 function fcbExport() {
   const other = fcbCount('other', C.level), at = Object.keys(C.fcb).map(Number).filter(l => C.fcb[l] === 'other' && l <= C.level && favoredAt(l).length);
-  const list = fcbPicks().map(p => ({ n: fcbName(p), cls: p.cls, src: `Level ${p.levels[0]} · ${p.cls} favored class bonus, ${p.race} option${p.own ? '' : C.gambit ? ' (Gambit HOUSE RULE: any race)' : ' (ASK YOUR GM)'}`, text: `${p.text}\n${cap(fcbTally(p))}.` }));
-  if (other && C.fcbOther) list.push({ n: 'Favored Class Bonus', cls: favoredAt(at[0])[0], src: `Level ${at[0]} · ${favoredAt(at[0])[0]} favored class bonus (written in by the player)`, text: `${C.fcbOther}\nTaken ${other} time${other > 1 ? 's' : ''}.` });
+  const list = fcbPicks().map(p => ({ n: fcbName(p), cls: p.cls, src: `${r20ClassName(p.cls)} favored class bonus (${p.race})`, text: `${p.text}\n${cap(fcbTally(p))}.` }));
+  if (other && C.fcbOther) list.push({ n: 'Favored Class Bonus', cls: favoredAt(at[0])[0], src: `${r20ClassName(favoredAt(at[0])[0])} favored class bonus`, text: `${C.fcbOther}\nTaken ${other} time${other > 1 ? 's' : ''}.` });
   return list;
 }
 /** Picks the rules don't allow: another race's option without the Gambit rule. */

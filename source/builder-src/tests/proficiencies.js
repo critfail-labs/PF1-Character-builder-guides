@@ -20,7 +20,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   const human = { race: { mode: 'standard', std: 'Human' } };
   await is('fighter', 'Fighter', 1, human, { Weapons: 'all simple and martial weapons', Armor: 'light, medium, heavy', Shields: 'shields, tower shields' });
   await is('wizard', 'Wizard', 1, human, { Weapons: 'club, dagger, heavy crossbow, light crossbow, quarterstaff', Armor: 'none', Shields: 'none' });
-  await is('bard', 'Bard', 1, human, { Weapons: /^All simple weapons, .*longsword.*rapier.*whip/, Armor: 'light', Shields: 'shields' });
+  await is('bard', 'Bard', 1, human, { Weapons: /^All simple weapons, .*longsword.*rapier.*whip/, Armor: 'light', Shields: 'All except tower shields' });
   await is('druid', 'Druid', 1, human, { Weapons: /scimitar/, Armor: 'light, medium; no metal armor or shields (Druid)' });
   await is('swashbuckler', 'Swashbuckler', 1, human, { Shields: 'bucklers only' });
   await is('gunslinger', 'Gunslinger', 1, human, { Weapons: 'all simple and martial weapons, all firearms' });
@@ -37,7 +37,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   await is('heirloom weapon', 'Wizard', 1, { ...human, traits: [{ n: 'Heirloom Weapon' }] }, { Weapons: /quarterstaff$/ });
   await is('exotic feat', 'Fighter', 1, { ...human, feat: 'Exotic Weapon Proficiency (falcata)' }, { Weapons: 'all simple and martial weapons, falcata' });
   await is('armor feat', 'Wizard', 1, { ...human, feat: 'Armor Proficiency, Light' }, { Armor: 'light' });
-  await is('shield feat', 'Wizard', 1, { ...human, feat: 'Shield Proficiency' }, { Shields: 'shields' });
+  await is('shield feat', 'Wizard', 1, { ...human, feat: 'Shield Proficiency' }, { Shields: 'All except tower shields' });
   await is('firearm training', 'Rogue', 2, { ...human, talents: { 2: 'Firearm Training' } }, { Weapons: /all firearms/ });
   // guns: Gambit gives them to everyone; the technology level makes them simple or martial weapons
   const all = await page.evaluate(() => CLASSES.map(c => [c, toHit(c, 'pistol', { gambit: true }), /all firearms/i.test(profText()[0][1])]).filter(x => x[1] !== true || !x[2])); ok('Gambit: every class, no penalty with a pistol', !all.length, all);
@@ -59,7 +59,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   await page.setViewportSize({ width: 390, height: 844 }); ok('phone: fits', await page.evaluate(() => [...document.querySelectorAll('#sheet .sprof .sv')].every(x => x.scrollWidth <= x.clientWidth + 1) && document.documentElement.scrollWidth <= innerWidth + 1));
   if (process.argv[3]) { await page.locator('#sheet .sprof').scrollIntoViewIfNeeded(); await page.screenshot({ path: process.argv[3] + '-phone.png' }); }
   await page.setViewportSize({ width: 1500, height: 1000 }); await page.evaluate(() => onePageShow());
-  ok('on the one-page summary', await page.evaluate(() => /Weapons: .*all firearms.*Armor: Light.*Shields: Shields/.test(document.getElementById('onePage').textContent)));
+  ok('on the one-page summary', await page.evaluate(() => /Weapons: .*all firearms.*Armor: Light.*Shields: All except tower shields/.test(document.getElementById('onePage').textContent)));
   if (process.argv[3]) await page.screenshot({ path: process.argv[3] + '-onepage.png' });
   ok('no page errors', !errors.length, errors.join(' | '));
   console.log(`proficiencies: ${n - bad} of ${n} checks pass`); await browser.close(); process.exit(bad ? 1 : 0);

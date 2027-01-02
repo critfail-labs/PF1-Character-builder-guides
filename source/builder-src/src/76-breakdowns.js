@@ -23,7 +23,7 @@ function bdSrcHtml(src) {
 }
 // one table: rows of { src, type, v, on }, then the total line. Bonuses that don't stack are struck through.
 function bdTableHtml(parts, total, totalLabel = 'Total') {
-  const rows = parts.map(p => `<tr class="${p.on === false ? 'na' : ''}"><td>${bdSrcHtml(p.src)}</td><td class="small mut">${esc(BD_TYPE_NAME[p.type] ?? p.type ?? '')}</td><td class="n">${typeof p.v === 'number' ? sgn(p.v) : esc(p.v)}</td></tr>`).join('');
+  const rows = parts.map(p => `<tr class="${p.on === false ? 'na' : ''}"><td>${bdSrcHtml(p.src)}${p.say ? ` <span class="small mut">${esc(p.say)}</span>` : ''}</td><td class="small mut">${esc(BD_TYPE_NAME[p.type] ?? p.type ?? '')}</td><td class="n">${typeof p.v === 'number' ? sgn(p.v) : esc(p.v)}</td></tr>`).join('');
   return `<table class="bd">${rows}<tr><th>${esc(totalLabel)}</th><th></th><th class="n">${esc(total)}</th></tr></table>` +
     (parts.some(p => p.on === false) ? '<div class="hint">Struck-through bonuses don\'t stack: same bonus type, only the highest counts.</div>' : '');
 }

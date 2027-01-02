@@ -2,6 +2,27 @@
 
 Newest first. Developer notes written when each version was made: file names, data fields and save-format changes. For how to build, test and release the current version, see README.md and RELEASE.md.
 
+## v0.62 (spell slots, size rules, plain Roll20 sheet)
+REV 63, no migration step. New save fields, each written only when used: `ownSlots` (domain and spirit slots), `fullArmor` on an item, `used['sp2#0']` for a spent slot (an older count becomes marks on the first slots). Same rules data as v0.58. Roll20 Helper 0.6.21.
+
+### Prepared spells, slot by slot
+- **Prepared casters fill their slots one by one**, move spells between them, add metamagic, and tick off the spell they cast; a Pearl of Power shows what it can bring back (`69-spell-slots.js`, explained at its top; test `spell-slots.js`).
+- A save DC goes by the spell's own level, not its slot's, unless it is heightened. This changes numbers on sheets and exports with metamagic.
+
+### Size counts everywhere
+- **`31-size.js` has every size rule**: half the armor bonus for Tiny and smaller creatures (a tick on the item restores it), cost and weight of gear, weapon dice from the official chart, weapons made for another size, space and reach, Climb and Swim with Dexterity, polymorph on small and large bodies. Test `size.js`.
+- Old characters of Tiny size open with a lower AC.
+
+### Gambit skinshaper
+- **The form is always on** from druid level 4: `formNow()` (37-wild-shape.js) gives the form being worked out, otherwise the one that is always on (`skinAlways()`). Read that, not `FORM`. "Out of skinshaping" on the Play screen leaves it, at the table only.
+
+### The Roll20 sheet reads like one written by hand
+- Short sources, no advice, no builder talk; the rule for new texts is at the top of `83-sources.js` and `plain-sheet.js` checks it. The automatic summary and tactics stay in the builder.
+- A linked sheet takes the new wording once when a newer builder opens it (`lkOpen()`); text typed on Roll20 stays. Helper test `old-words.js`.
+
+### Buffs
+- The buff search knows Blend, Blend with Surroundings and Chameleon Stride.
+
 ## v0.61 (every feat ranked, racial trait choices)
 REV 62, no migration step, one new save field (`daySpell`, '' = none); same rules data as v0.58. Roll20 Helper 0.6.20.
 

@@ -96,7 +96,7 @@ const famEvoRec = n => (COPT.get(EVO.Summoner.grp) || []).find(x => evoKey(x.n) 
 const famEvoCost = e => { const k = evoKey(e.n), base = EVO_COST.Summoner.get(k); return base == null ? 0 : base + (EVO_MORE[k] ? EVO_MORE[k](evoChoice(e)) : 0); };
 /** The evolutions chosen, when something gives points: [{ n, c }]. */
 const famEvos = F => famEvoSources(F).length ? ((C.fam || {}).evo || []).filter(e => e && e.n) : [];
-const famDie = (die, size) => { for (let i = SIZE_ORDER.indexOf(size); i < 4; i++) die = DIE_DOWN[die] || die; return die; }; // PET_ATTACKS has a Medium creature's dice
+const famDie = (die, size) => sizeIdx(size) < sizeIdx('Medium') ? sizeDice(die, 'Medium', size) : die; // PET_ATTACKS has a Medium creature's dice
 function famEvolve(G, e, F) {
   const k = evoKey(e.n), c = evoChoice(e), name = e.n.replace(/\s*\(.*\)$/, '');
   if (k === 'bite' && F.rec.atk.some(a => attackKind(a[0]) === 'bite')) { G.heavy.push('bite'); G.text('Its bite adds 1½ times its Strength'); }

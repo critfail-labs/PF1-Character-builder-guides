@@ -244,7 +244,7 @@ function collectEffects() {
   for (const f of countedFeats()) { const e = (C.featFx || {})[f.n]; E.push(...parseEffects(e != null && e !== '' ? e : featEffect(f.n, ranksIn), 'Feat: ' + f.n)); }
   E.push(...mythicFeatEffects()); // 34-feat-rules.js
   // gear
-  for (const g of C.gear) if (!g.off && !g.forComp) E.push(...parseEffects(g.effects, 'Gear: ' + g.item));
+  for (const g of C.gear) if (!g.off && !g.forComp) E.push(...wornFx(g)); // 31-size.js
   E.push(...wielderEffects()); // 34-weapon-abilities.js
   // homebrew items
   E.push(...homebrewEffects());
@@ -262,7 +262,7 @@ function collectEffects() {
   E.push(...tableEffects({ bab: baseAt(L).bab })); // the Play screen's conditions and options (38-table-effects.js)
   raiseLuck(E); // 21-trait-rows.js
   const worn = oozeBody() ? E.filter(e => !/^Gear: /.test(e.src || '')) : E;
-  return FORM ? formEffects(worn) : worn; // 37-wild-shape.js
+  const form = formNow(); return polymorphFx(form ? formEffects(worn, form) : worn); // 31-size.js, 37-wild-shape.js
 }
 // The stacking group of a bonus: its type, except that a natural armor bonus from gear (amulet of natural armor) is an
 // enhancement bonus to natural armor, so it stacks with a racial natural armor bonus (but not with another amulet).
@@ -342,14 +342,14 @@ function calcNow() {
   const forAC = dexInstead('ac', M); // an oracle's Charisma in place of Dexterity (66-option-effects.js)
   const noDex = tableFlag('noDex'), dexUp = R.maxdex == null ? M[forAC.a] : Math.min(M[forAC.a], R.maxdex), dexAC = noDex ? tableFlag('dex0') ? -5 : Math.min(0, dexUp) : dexUp; // helpless: Dexterity 0
   const size = SIZES[sizeNameNow()] || [0, 0];
-  R.size = size;
+  R.size = size; R.space = spaceNow(); R.reach = reachNow(); // 31-size.js
   E.push(...classFx(false, R)); // every other class and archetype feature (38-class-fx.js)
   // AC
   E.push(...classAC(R, E), ...twoWeaponDefense(), ...featWorn(R, 'ac')); // monk Wisdom, nimble, canny defense... (32-class-bonuses.js)
   const acFx = E.filter(e => e.t === 'ac' && e.v != null && !(noDex && e.type === 'dodge' && e.v > 0));
   const acParts = [{ src: '10', v: 10, type: 'base' }, { src: forAC.src + (noDex ? ' (denied by a condition)' : R.maxdex != null && M[forAC.a] > R.maxdex ? ` (capped by max Dex ${R.maxdex})` : ''), v: dexAC, type: 'dex' }];
   if (size[0]) acParts.push({ src: 'Size', v: size[0], type: 'size' });
-  const fx = acFx.map(e => ({ src: e.src, type: e.type, v: e.v, noCmd: e.noCmd, own: e.own, enh: e.enh })); stack(fx);
+  const fx = acFx.map(e => ({ src: e.src, type: e.type, v: e.v, noCmd: e.noCmd, own: e.own, enh: e.enh, say: e.say })); stack(fx);
   const on = fx.filter(p => p.on);
   const sum = (arr, pred) => arr.filter(pred).reduce((s, p) => s + p.v, 0);
   R.ac = { total: 10 + dexAC + size[0] + sum(on, () => true), parts: [...acParts, ...fx] };
@@ -368,7 +368,7 @@ function calcNow() {
   R.init = stat([{ src: 'Dex', v: M.Dex }, ...(mythicTier() >= 2 ? [{ src: 'Amazing Initiative (mythic tier)', v: mythicTier() }] : [])], t => t === 'init', E);
   R.mythic = mythicCalc();
   E.push(...maneuverTraining(bs), ...featBonuses(R, L), ...featWorn(R)); // 34-feat-bonuses.js, 34-feat-rules.js
-  const cmbA = maneuverAbil(R, size);
+  const cmbA = maneuverAbil(R, SIZES[grownSize()]);
   R.cmb = stat([{ src: 'BAB', v: R.bab }, { src: cmbA.src, v: M[cmbA.a] }, ...(size[1] ? [{ src: 'Size', v: size[1] }] : []), ...(R.acpAttack ? [{ src: ARMOR_UNTRAINED, v: R.acpAttack }] : [])], t => t === 'cmb' || t === 'attack', E); // bonuses on attack rolls also apply to CMB
   const cmdAC = fx.filter(raisesCmd);
   R.cmd = stat([{ src: '10', v: 10 }, { src: 'BAB', v: R.bab }, { src: 'Str', v: M.Str }, { src: forCmd.src, v: noDex ? dexAC : M[forCmd.a] }, ...(size[1] ? [{ src: 'Size', v: size[1] }] : []), ...cmdAC.map(p => ({ src: p.src + ' (' + p.type + ')', v: p.v }))], t => t === 'cmd', E);
@@ -427,7 +427,7 @@ function calcNow() {
   R.skill = {}; const classSkills = classSkillList(); // 18-class-skills.js
   for (const n of allSkillNames()) {
     // ability: the player's pick (Skills tab), else a trait's swap, else the skill's own; armor check penalty follows the skill, not the ability
-    const sw = traitAbilSwap(n, M) || featAbilSwap(n, M) || archAbilSwap(n) || optionAbilSwap(n, M), aDef = sw ? sw.a : skillAbil(n), a = (C.skillAbil || {})[n] || aDef;
+    const sw = traitAbilSwap(n, M) || featAbilSwap(n, M) || archAbilSwap(n) || optionAbilSwap(n, M) || sizeAbilSwap(n), aDef = sw ? sw.a : skillAbil(n), a = (C.skillAbil || {})[n] || aDef;
     const hb = R.headband.includes(n) ? L : 0, r = Math.max(Math.min(L, ranksIn(n) + hb), sharedRanks(n)), cs = inClassSkills(classSkills, n);
     const base = [{ src: hb ? `Ranks (${hb} from headband)` : r > ranksIn(n) ? 'Ranks (shared by the spirits)' : 'Ranks', v: r }, { src: a, v: M[a] }];
     if (cs && r > 0) base.push({ src: 'Class skill', v: 3 });
@@ -513,13 +513,10 @@ function autoRow(a, M) {
   const x = weaponOf(a.base || a.weapon || a.name), d = autoAbils(a, x.w, x.base, M);
   return Object.assign({}, a, { row: a, abil: a.abil || d.abil, dmgAbil: a.dmgAbil || d.dmgAbil, dmgCap: a.dmgAbil ? null : d.cap });
 }
-/** A weapon's damage dice at the size it has in the character's hands. The table lists Small and Medium; other sizes go up or down from there. */
-function weaponDice(w) {
-  const at = s => (new RegExp('([^,]+) \\(' + s + '\\)').exec(w.dmg) || [])[1], size = weaponSize(), k = SIZE_ORDER.indexOf(size);
-  let d = (at(lc(size)) || at('medium') || String(w.dmg).split(/[ ,]/)[0]).trim(); if (at(lc(size)) || k < 0) return d;
-  for (let i = SIZE_ORDER.indexOf('Medium'); i < k; i++) d = DIE_UP[d] || d;
-  if (k < SIZE_ORDER.indexOf('Small')) { d = (at('small') || DIE_DOWN[d] || d).trim(); for (let i = SIZE_ORDER.indexOf('Small'); i > k; i--) d = DIE_DOWN[d] || d; }
-  return d;
+/** A weapon's damage dice at the size it has in the character's hands. The table lists Small and Medium (31-size.js). */
+function weaponDice(w, size = weaponSize()) {
+  const at = s => ((new RegExp('([^,]+) \\(' + s + '\\)').exec(w.dmg) || [])[1] || '').trim();
+  return diceAt({ Small: at('small'), Medium: at('medium') || String(w.dmg).split(/[ ,]/)[0].trim() }, size);
 }
 const ARMOR_UNTRAINED = 'Not proficient with the armor or shield (check penalty)';
 function attackRows(R, M, E, size) {
@@ -529,7 +526,7 @@ function attackRows(R, M, E, size) {
   // a.base names the standard weapon a homebrew row works as (feats, proficiency, size dice); a.mods, a.prof and a.plus come from homebrew too
   const hasTWF = hasFeat('Two-Weapon Fighting') || hasArch('Picaroon'), // two-weapon finesse
     doubleSlice = hasFeat('Double Slice'), held = profHeld();
-  const rows = [...(FORM && !formKeepsWeapons() ? [] : [...(oozeBody() ? [] : C.attacks).map(a => autoRow(a, M)), ...homebrewAttacks(M), ...hookAll('attacks', (h, n) => h(R, M, n)).flat(), ...classAttacks(M, R)]), ...(FORM ? formAttacks(M) : [])];
+  const form = formNow(), rows = [...(form && !formKeepsWeapons(form) ? [] : [...(oozeBody() ? [] : C.attacks).map(a => autoRow(a, M)), ...homebrewAttacks(M), ...hookAll('attacks', (h, n) => h(R, M, n)).flat(), ...classAttacks(M, R)]), ...(form ? formAttacks(M, form) : [])];
   return finishRows(rows.map(a => {
     const { w: found, base, enh: nameEnh } = weaponOf(a.base || a.weapon || a.name), w = found && a.cls && !/^weapons-/.test(found.g || '') ? null : found; // an alchemist's bomb isn't the siege engine's
     const enh = a.enh !== '' && a.enh != null ? +a.enh : (nameEnh || (!a.cls && sameWeapon('unarmed strike', base) ? unarmedEnh() : 0));
@@ -538,6 +535,7 @@ function attackRows(R, M, E, size) {
     if (enh) parts.push({ src: 'Enhancement', v: enh });
     else if (/\b(masterwork|adamantine|mithral)\b/i.test(a.weapon || '')) parts.push({ src: 'Masterwork', v: 1 }); // these are always masterwork
     if (size[0]) parts.push({ src: 'Size', v: size[0] });
+    const unfit = wrongSize(a, w); if (unfit) parts.push(unfit); // 31-size.js
     if (featParamFor('Weapon Focus', base)) parts.push({ src: 'Weapon Focus', v: 1 });
     if (featParamFor('Greater Weapon Focus', base)) parts.push({ src: 'Greater Weapon Focus', v: 1 });
     if (atkFx) parts.push({ src: 'Effects', v: atkFx });
@@ -571,10 +569,10 @@ function attackRows(R, M, E, size) {
     for (const x of xm) if (x.dmg) dmgParts.push({ src: x.src, v: x.dmg });
     if (+a.dmgBonus) dmgParts.push({ src: 'Other', v: +a.dmgBonus });
     const dsum = dmgParts.reduce((t, p) => t + p.v, 0);
-    let dice = a.dmg; if (!dice && w && w.dmg) { dice = weaponDice(w); }
+    let dice = a.dmg; const inHand = rowWeaponSize(a); if (!dice && w && w.dmg) dice = weaponDice(w, inHand);
     if (!dice && sameWeapon('unarmed strike', base)) dice = unarmedDice();
-    for (const x of xm) for (let i = 0; i < (x.grow || 0); i++) dice = DIE_UP[dice] || dice; // butterfly's kiss
-    dice = impactDice(w, a, dice);
+    for (const x of xm) if (x.grow) dice = diceUp(dice, w ? inHand : grownSize(), x.grow); // butterfly's kiss
+    dice = impactDice(w, a, dice, inHand);
     for (const x of xm) if (x.dice && dieAvg(x.dice) > dieAvg(dice)) dice = x.dice; // sacred weapon: the larger die
     if (a.plus) dice = (dice || '?') + ' + ' + a.plus; // extra dice on top of the weapon's (homebrew shotgun hammer)
     // a crit typed on a row is final; a class row's own crit and the weapon's double with Improved Critical (feat or class feature)
@@ -588,8 +586,8 @@ function critText(c, dbl, multi = 0) {
   const range = (21 - (+m[1] || 20)) * (dbl ? 2 : 1), x = 'x' + (+m[2] + multi);
   return range > 1 ? `${21 - range}-20/${x}` : x;
 }
-/** The character's size; in a wild shape form (FORM, 37-wild-shape.js) the form's. */
-const sizeNameNow = () => FORM ? FORM.size : raceSizeName();
+/** The character's size; in a form (formNow, 37-wild-shape.js) the form's. */
+const sizeNameNow = () => (formNow() || { size: raceSizeName() }).size;
 function hpPerm(l, up) { // HP at level l with permanent Con (no gear)
   let hp = hdAt(1); for (let k = 2; k <= l; k++) { const d = hdAt(k); hp += up ? Math.ceil((d + 1) / 2) : Math.floor((d + 1) / 2); }
   const t = chosenFeats(l).find(f => lc(f.n) === 'toughness');

@@ -27,7 +27,7 @@ const raceFlies = () => !!raceSpeeds().fly || builtTraits().some(t => parseEffec
 function moveSkillEffects(moves) {
   const out = [], ft = k => (moves.find(m => m.mode === k) || {}).ft;
   for (const [k, n] of [['climb', 'Climb'], ['swim', 'Swim']]) if (ft(k)) out.push({ t: 'skill:' + n, type: 'racial', v: 8, src: `Has a ${k} speed` });
-  const man = (FORM || raceFlies()) && (moves.find(m => m.mode === 'fly') || {}).man; if (MAN_FLY[man]) out.push({ t: 'skill:Fly', type: 'untyped', v: MAN_FLY[man], src: `Flies with ${man} maneuverability` });
+  const man = (formNow() || raceFlies()) && (moves.find(m => m.mode === 'fly') || {}).man; if (MAN_FLY[man]) out.push({ t: 'skill:Fly', type: 'untyped', v: MAN_FLY[man], src: `Flies with ${man} maneuverability` });
   return out;
 }
 const raceClassSkills = () => [...[...stdTraitsHeld(), ...altTraitsHeld()].flatMap(t => t.cs || []), ...(raceFlies() ? ['Fly'] : [])];

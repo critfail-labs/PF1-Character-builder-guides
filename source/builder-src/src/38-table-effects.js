@@ -51,6 +51,7 @@ const rowRanged = x => isRangedWeapon(x.w) || !!x.a.thrown; // thrown: a bomb, a
 const gripFactor = x => x.a.hand === 'off' || x.nat === 'secondary' ? 0.5 : x.a.hand === 'two' || (x.nat === 'primary' && x.mult === 1.5) ? 1.5 : 1;
 const defending = extra => { const skilled = Math.min(C.level, ranksIn('Acrobatics')) >= 3; return extra + (skilled ? (extra >= 4 ? 2 : 1) : 0) + (hasFeat('Crane Style') ? 1 : 0) + (hasFeat('Cautious Fighter') ? 2 : 0); };
 const ATTACK_OPTIONS = [
+  { n: SKIN_OUT, has: () => !!skinHeld(), t: 'skinshaping has ended for now: your numbers without the form' }, // 37-skinshaper.js
   { n: 'Power Attack', show: true, has: () => hasFeat('Power Attack'), t: 'melee: less to hit, more damage', fx: R => `cmb -${babSteps(R)}`,
     row: (x, R) => rowMelee(x) && { atk: -babSteps(R), first: x.a.hand === 'two' && hasFeat('Furious Focus') ? 0 : null, dmg: Math.floor((hasMythicFeat('Mythic Power Attack') ? 3 : 2) * babSteps(R) * gripFactor(x)) } },
   { n: 'Piranha Strike', show: true, not: 'Power Attack', has: () => hasFeat('Piranha Strike'), t: 'light weapons: less to hit, more damage', fx: R => `cmb -${babSteps(R)}`,
@@ -90,7 +91,7 @@ function rowWith(x, n, m) {
   const y = Object.assign({}, x, { its: x.its.map((v, i) => v + (i === 0 && m.first != null ? m.first : m.atk || 0)) });
   if (m.atk) y.parts = [...x.parts, { src: n + (m.first != null ? ' (not on the first attack: Furious Focus)' : ''), v: m.first != null ? m.first : m.atk }];
   if (m.extra) y.its = [...Array(m.extra).fill(y.its[0] + (m.first != null ? m.atk : 0)), ...y.its];
-  if (m.up) y.dice = String(x.dice || '?').replace(/^\d*d\d+/, d => { for (let i = 0; i < m.up; i++) d = DIE_UP[d] || d; return d; });
+  if (m.up) y.dice = String(x.dice || '?').replace(/^\d*d\d+/, d => diceUp(d, x.w ? rowWeaponSize(x.a) : grownSize(), m.up));
   if (m.plus) y.dice = `${x.dice || '?'} + ${m.plus}`;
   if (m.dmg) y.dmgParts = [...x.dmgParts, { src: n, v: m.dmg }];
   if (m.dmg || m.plus || m.up) { const s = y.dmgParts.reduce((t, p) => t + p.v, 0); y.dmg = (y.dice || '?') + (s ? ' ' + sgn(s) : ''); }
@@ -121,7 +122,7 @@ function tableCalc(R) {
   const P = playState(), opts = P.opts.filter(n => { const o = optionRec(n); return o && o.has(); }), neg = P.cond.includes('Energy drained') ? Math.max(1, +P.neg || 1) : 0;
   if (!P.cond.length && !opts.length && !P.buffs.length) return R;
   const key = JSON.stringify([P.cond, opts, neg, P.buffs]); if (R && TABLE_KEPT.R === R && TABLE_KEPT.key === key) return TABLE_KEPT.T;
-  const buffs = buffsOn(); TABLE = { cond: P.cond, opts, neg, buffs };
+  const buffs = buffsOn(); TABLE = { cond: P.cond, opts, neg, buffs: buffs.filter(x => !buffIdle(x, buffs)) };
   try { const T = Object.assign(calc(), { atTable: true, sizeName: grownSize() }); if (R) TABLE_KEPT = { R, key, T }; return T; } finally { TABLE = null; }
 }
 /** Runs f with the numbers at the table in R, for the sheet and everything read off it; afterwards R is the character's own again. */

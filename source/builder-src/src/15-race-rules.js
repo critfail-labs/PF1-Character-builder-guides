@@ -138,7 +138,7 @@ function rbPickCost(n, k, t) {
 }
 // Fly maneuverability from the number of Flight picks: clumsy, then one step better per extra pick
 const FLY_MAN = ['clumsy', 'poor', 'average', 'good', 'perfect'];
-const flyManeuver = ft => { if (FORM && (FORM.man || !FORM.own)) return FORM.man; const n = builtTraits().filter(t => t.n === 'Flight').length, fly = raceSpeeds().fly, from = fly ? FLY_MAN.indexOf(fly.man) + 1 : 0; return n ? FLY_MAN[Math.min(from + n, 5) - 1] : fly && fly.ft === ft ? fly.man : ''; }; // not when a faster fly speed from elsewhere counts
+const flyManeuver = ft => { const form = formNow(); if (form && (form.man || !form.own)) return form.man; const n = builtTraits().filter(t => t.n === 'Flight').length, fly = raceSpeeds().fly, from = fly ? FLY_MAN.indexOf(fly.man) + 1 : 0; return n ? FLY_MAN[Math.min(from + n, 5) - 1] : fly && fly.ft === ft ? fly.man : ''; }; // not when a faster fly speed from elsewhere counts
 // Effect of the k-th pick of a trait: later picks of some traits add something other than the first pick's effect
 function rbPickEffect(d, k) {
   if (k > 1 && d.n === 'Flight') return 'speed:fly +10';

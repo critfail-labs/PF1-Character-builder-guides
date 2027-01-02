@@ -135,7 +135,7 @@ function petFocus(cls) {
 function petBlock(R, cls, n, b) {
   const S = petSet(cls), hd = b.hd ?? petHD(n), archs = b.own ? [] : petArchs(cls), increases = b.incs || PET_INCREASES, E = [], bare = archs.some(a => a.bare);
   if (bare) E.push(...fusedGearFx()); // a synthesist wears their own (75-eidolon-powers.js)
-  if (!R.comp || R.comp.none) E.push(...companionGearFx()); // with an animal companion too, its gear is the animal's
+  if (!R.comp || R.comp.none) E.push(...companionGearFx(b.size)); // with an animal companion too, its gear is the animal's
   const feats = bare ? [] : b.own ? b.feats : [...b.feats, ...petFeats(cls, n)], has = f => feats.some(x => lc(x).replace(/\s*\(.*\)$/, '') === f), count = f => feats.filter(x => lc(x).replace(/\s*\(.*\)$/, '') === f).length;
   const ranks = {}; for (const s of [...b.freeSkills, ...(bare ? [] : byPosition(S.skills).filter(Boolean))]) ranks[s] = hd;
   for (const f of feats) { const fx = compFeatEffect(f) || featEffect(f, s => ranks[s] || 0); if (fx && !/^improved natural armor/i.test(f)) E.push(...parseEffects(fx, 'Feat: ' + f)); }

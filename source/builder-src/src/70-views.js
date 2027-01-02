@@ -22,7 +22,7 @@ function keepTabInView() {
 function renderNow() {
   ensureLevels(); useClass(C.cls, C.guide);
   const news = profileSync(); // what the character's profile has that it doesn't yet (58-character-profiles.js)
-  R = noting(calc); const text = save(); profileTell(news); inFrame(paint);
+  R = noting(calc); splitOldSlots(R); const text = save(); profileTell(news); inFrame(paint);
   for (const f of AFTER_RENDER) f(R); // side panels that follow the character (level up, play mode, ...)
   STEP.good = text; keepTexts();
 }
@@ -411,10 +411,12 @@ function spellLv(sp, sb = SB) {
   return sb.maxLevel != null && lv > sb.maxLevel ? undefined : lv;
 }
 const listSpells = s => D.spells.filter(x => spellLv(x) === s && techFits(x) && !(C.hide35 && (x.tags || []).includes('3.5e')));
-function spellChip(n, s, i, path) {
+const spellChip = (n, s, i, path) => `<span class="chip">${spellChipBody(n, s)}<button class="btn x" data-del="${path}" data-i="${i}">×</button></span>`;
+/** A spell on the Spells tab, without the button that takes it out: stars, name, what is wrong with it, a save DC or caster level of its own. */
+function spellChipBody(n, s) {
   const { sp, base, tag } = spellParts(n); const rt = rating('spell', base); const lv = spellLv(sp);
   const off = sp && lv != null && lv !== s && !tag, no = lv == null && offListWhy(sp, s, R, tag); // 69-spells-off-list.js
-  return `<span class="chip">${sq(rt)}${sp ? ruleLink('spell', sp.n, base + tag) : esc(n) + ' <span class="warn small">not found</span>'}${tagPills(sp)}${spellBarred(sp, R.ci.cls) ? ` <span class="bad small" title="${esc(spellBarred(sp, R.ci.cls))}">${sinBarred(sp, R.ci.cls) ? 'prohibited school' : 'opposed alignment'}</span>` : ''}${no ? ` <span class="bad small">${esc(no)}</span>` : ''}${off ? ` <span class="${lv > s ? 'bad' : 'mut'} small">${SB.list} ${lv}</span>` : ''}${spellDcMore(R, sp) ? ` <span class="small mut">DC ${R.dcBase + s + spellDcMore(R, sp)}</span>` : ''}${spellClMore(R, sp) ? ` <span class="small mut">CL ${R.cl + spellClMore(R, sp)}</span>` : ''}<button class="btn x" data-del="${path}" data-i="${i}">×</button></span>`;
+  return `${sq(rt)}${sp ? ruleLink('spell', sp.n, base + tag) : esc(n) + ' <span class="warn small">not found</span>'}${tagPills(sp)}${spellBarred(sp, R.ci.cls) ? ` <span class="bad small" title="${esc(spellBarred(sp, R.ci.cls))}">${sinBarred(sp, R.ci.cls) ? 'prohibited school' : 'opposed alignment'}</span>` : ''}${no ? ` <span class="bad small">${esc(no)}</span>` : ''}${off ? ` <span class="${lv > s ? 'bad' : 'mut'} small">${SB.list} ${lv}</span>` : ''}${sp && (spellDcMore(R, sp) || castLevel(R, n, s) !== s) && slotDc(R, n, s) ? ` <span class="small mut">DC ${slotDc(R, n, s)}</span>` : ''}${spellClMore(R, sp) ? ` <span class="small mut">CL ${R.cl + spellClMore(R, sp)}</span>` : ''}`;
 }
 // Guide spell ratings (both guides with gestalt), grouped by spell level on this caster's list, one collapsible
 // section per level, in list order: build-path spells first, then by stars.
@@ -450,7 +452,7 @@ function casterBlock(many) { // reads the global R, which withCaster() set to th
   const here = (f, n, c) => c === R.ci.cls ? f(R, n) : ''; // class notes for this caster's class only
   let h = `<div class="card" id="caster-${idx}"><h2>${many ? esc(R.ci.cls) + ': s' : 'S'}pells per day and DCs</h2><table class="slide"><tr><th>Spell level</th>${lvls.map(s => `<th class="n">${s}</th>`).join('')}</tr>
   <tr><td>Per day (class + ${CA} bonus${R.domainSlots ? ' + ' + (R.slotLabel || 'domain') : ''})</td>${lvls.map(s => typeof R.spd[s].total === 'string' ? '<td class="n">at will</td>' : `<td class="n"><b>${R.spd[s].total}</b> <span class="small mut">${R.spd[s].base}+${R.spd[s].bonus}${R.spd[s].dom ? `+${R.spd[s].dom}d` : ''}</span></td>`).join('')}</tr>
-  ${SB.spont ? `<tr><td>Known</td>${lvls.map(s => R.known[s] ? `<td class="n">${(book[s] || []).length} / ${R.known[s].base + R.known[s].extra}</td>` : '<td class="n mut">—</td>').join('')}</tr>` : `<tr><td title="A prepared list may repeat a spell">Prepared</td>${lvls.map(s => `<td class="n">${(book[s] || []).length} / ${R.spd[s].total - (R.slotLabel === 'school' ? 0 : (R.spd[s].dom || 0))}</td>`).join('')}</tr>`}
+  ${SB.spont ? `<tr><td>Known</td>${lvls.map(s => R.known[s] ? `<td class="n">${(book[s] || []).length} / ${R.known[s].base + R.known[s].extra}</td>` : '<td class="n mut">—</td>').join('')}</tr>` : `<tr><td title="A prepared list may repeat a spell">Prepared</td>${lvls.map(s => `<td class="n">${filled(book[s])} / ${ownCount(R, s)}</td>`).join('')}</tr>`}
   <tr><td>Save DC</td>${lvls.map(s => `<td class="n">${R.dcBase + s}</td>`).join('')}</tr></table>
   <p class="small">Caster level ${R.cl}${R.clParts && R.clParts.length > 1 ? ' (' + R.clParts.map(p => esc(p.src) + ' ' + p.v).join(' + ') + ')' : ''} · Concentration <a class="rl" data-bd="conc${idx ? idx : ''}">${sgn(R.conc.total)}</a> · DC = 10 + spell level + ${CA} ${sgn(R.mod[CA])}${Object.entries(R.dcSchool).map(([k, v]) => ` · ${esc(k)} +${v}`).join('')}${spellClText(R)} ${ruleLink('rule', 'Bonus Spells from a High Ability Score', '(bonus spells FAQ)')}</p>
   ${lvls.some(s => !scoreAllows(R, s)) ? `<p class="small bad">✗ ${CA} ${castScore(R)} is too low for ${nth(lvls.find(s => !scoreAllows(R, s)))}-level spells${lvls.filter(s => !scoreAllows(R, s)).length > 1 ? ' and higher' : ''}: a spell takes ${CA} 10 + its level.</p>` : ''}
@@ -462,13 +464,13 @@ function casterBlock(many) { // reads the global R, which withCaster() set to th
   const doms = slotSpells(R); h += '<div class="splevels">';
   for (const s of lvls) {
     const path = bk + '.' + s; const list = book[s] || [];
-    const max = SB.spont ? R.known[s] ? R.known[s].base + R.known[s].extra : 0 : (typeof R.spd[s].total === 'number' ? R.spd[s].total - (R.slotLabel === 'school' ? 0 : (R.spd[s].dom || 0)) : 0);
+    const max = SB.spont ? R.known[s] ? R.known[s].base + R.known[s].extra : 0 : ownCount(R, s), have = filled(list);
     const dopts = doms.filter(([, sp]) => sp[s]);
-    const dom = (R.spd[s].dom && dopts.length ? `<div class="small" style="margin-bottom:4px">${esc(cap(R.slotLabel || 'domain'))} slot: ${dopts.map(([d, sp]) => `${spellLink(sp[s])} <span class="mut">(${esc(d.n)})</span>`).join(' or ')} <span class="mut">· not used for spontaneous casting</span></div>` : '')
+    const dom = (SB.spont && R.spd[s].dom && dopts.length ? `<div class="small" style="margin-bottom:4px">${esc(cap(R.slotLabel || 'domain'))} slot: ${dopts.map(([d, sp]) => `${spellLink(sp[s])} <span class="mut">(${esc(d.n)})</span>`).join(' or ')} <span class="mut">· not used for spontaneous casting</span></div>` : '')
       + (R.bonusKnown && R.bonusKnown[s] ? `<div class="small" style="margin-bottom:4px">${bonusSpellLabel(R.ci.cls)} spell (${SB.spont ? 'known, not counted' : 'added to your list and stored by your familiar'}): ${spellLink(R.bonusKnown[s])}</div>` : '')
       + (R.archKnown && R.archKnown[s] ? `<div class="small" style="margin-bottom:4px">From your class or archetype (${SB.spont ? 'known, not counted' : 'yours without learning it; prepare it as usual'}): ${R.archKnown[s].map(n => ruleLink('spell', n)).join(', ')}</div>` : '');
-    h += `<div class="card"><h2>${many ? esc(R.ci.cls) + ' l' : 'L'}evel ${s} <span class="${list.length > max ? 'bad' : list.length === max ? 'ok' : 'warn'} small">${list.length} / ${max} ${SB.spont ? 'known' : 'prepared'}</span></h2>${dom}<div>${list.map((n, i) => spellChip(n, s, i, path)).join('')}</div>
-    ${picker('sp' + (idx ? idx + '_' : '') + s, PICK.spell(s, list, n => { const o = C[bk] = C[bk] || {}; (o[s] = o[s] || []).push(n); }))}</div>`;
+    h += `<div class="card"><h2>${many ? esc(R.ci.cls) + ' l' : 'L'}evel ${s} <span class="${have > max ? 'bad' : have === max ? 'ok' : 'warn'} small">${have} / ${max} ${SB.spont ? 'known' : 'prepared'}</span></h2>${dom}${SB.spont ? `<div>${list.map((n, i) => spellChip(n, s, i, path)).join('')}</div>` : slotRows(R, s)}
+    ${picker('sp' + (idx ? idx + '_' : '') + s, SB.spont ? PICK.spell(s, list, n => { const o = C[bk] = C[bk] || {}; (o[s] = o[s] || []).push(n); }) : slotPicker(R, s))}</div>`;
   }
   return h + '</div>' + spellRatingsCard(R);
 }

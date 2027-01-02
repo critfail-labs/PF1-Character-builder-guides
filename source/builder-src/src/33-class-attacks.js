@@ -67,7 +67,7 @@ const WEAPON_BONUS = [
 /** Those features for one attack row: [{ src, atk, dmg, crit, multi }]. A weapon that is not in the equipment table (technological
     weapons) still counts by its name. */
 /** An iron tyrant's gauntlets and armor spikes hit as a warpriest's sacred weapon does. */
-const ironFist = base => { const n = levelsIn('Antipaladin', C.level); return n >= 2 && hasArch('Iron Tyrant') && /^(?:spiked )?gauntlets?$|^armor spikes$/i.test(base || '') ? [{ src: 'Iron fist', dice: sizedDice('Warpriest', 'Sacred Weapon Damage', n) }] : []; };
+const ironFist = base => { const n = levelsIn('Antipaladin', C.level); return n >= 2 && hasArch('Iron Tyrant') && /^(?:spiked )?gauntlets?$|^armor spikes$/i.test(base || '') ? [{ src: 'Iron fist', dice: sizedDice('Warpriest', 'Sacred Weapon Damage', n, weaponSize()) }] : []; };
 function classWeaponMods(weapon, base, row, M, dmgAbil) {
   const w = weapon || { n: base };
   const added = new Set([row.dmgAbil]); // an ability adds to one attack's damage once, however many features name it
@@ -93,8 +93,8 @@ const monkLevels = () => replacedBy('unarmed strike') ? 0 : sharedSum(['Monk', '
 function unarmedDice() {
   const monk = Math.min(20, Math.max(skinMonk(), unarmedLevels()) + (hasOption('Vigilante', 'Heavy Punches') ? levelsIn('Vigilante', C.level) : 0) + gearLevels('monk')), brawler = replacedBy('unarmed strike') ? 0 : levelsIn('Brawler', C.level);
   const dice = [monk && sizedDice('Monk', 'Unarmed Damage', hasArch('Sohei') ? 1 : monk, grownSize()), brawler && sizedDice('Brawler', 'Unarmed Damage', brawler, grownSize())].filter(Boolean);
-  if (hasFeat('Unarmed Combatant') || eitrUnarmed(C.level)) dice.push({ Tiny: '1d3', Small: '1d4', Large: '1d8' }[grownSize()] || '1d6'); // Elephant in the Room
-  return dice.sort((a, b) => dieAvg(b) - dieAvg(a))[0] || { Tiny: '1', Small: '1d2', Large: '1d4' }[grownSize()] || '1d3';
+  if (hasFeat('Unarmed Combatant') || eitrUnarmed(C.level)) dice.push(sizeDice('1d6', 'Medium', grownSize())); // Elephant in the Room
+  return dice.sort((a, b) => dieAvg(b) - dieAvg(a))[0] || sizeDice('1d3', 'Medium', grownSize());
 }
 const unarmedRow = (cls, M) => ({ weapon: 'Unarmed strike', base: 'Unarmed strike', cls, hand: 'one', abil: hasFeat('Weapon Finesse') && M.Dex > M.Str ? 'Dex' : 'Str', dmgAbil: 'Str', enh: unarmedEnh(), dmg: unarmedDice(), crit: limbCrit() });
 /** A constructed pugilist's limb with blades or spikes. */
@@ -124,19 +124,17 @@ const weaponFlurries = (M, R, attacks, note, fits, more = {}, name = 'Flurry of 
 function bowFlurries(M, R, attacks, how, n) {
   return weaponFlurries(M, R, attacks, `${how} Not with Rapid Shot or Manyshot.${n >= 5 ? ` Ki arrows (1 ki point, swift action): arrows deal ${unarmedDice()} until your next turn, if that is more.` : ''}`, w => W_IS.bow(w));
 }
-// Damage dice one size larger (Improved Natural Attack's list)
+// Improved Natural Attack's own list; other changes of size: sizeDice (31-size.js)
 const DIE_UP = { '1d2': '1d3', '1d3': '1d4', '1d4': '1d6', '1d6': '1d8', '1d8': '2d6', '1d10': '2d8', '1d12': '3d6', '2d4': '2d6', '2d6': '3d6', '3d6': '4d6', '4d6': '6d6', '2d8': '3d8', '3d8': '4d8', '4d8': '6d8', '6d6': '8d6', '6d8': '8d8' };
-const DIE_DOWN = { '3d6': '2d6', '2d8': '1d10', '2d6': '1d8', '1d10': '1d8', '1d8': '1d6', '1d6': '1d4', '1d4': '1d3', '1d3': '1d2', '1d2': '1' };
 /* Shifter claws in natural form: two primary natural attacks; damage and critical grow with level. From 6th, shifter's fury
    can make iterative attacks with one of them. Forms taken with wild shape are left to the player. */
 const CLAW_DICE = [[13, '1d10', '1d8'], [11, '1d8', '1d6'], [7, '1d6', '1d4'], [1, '1d4', '1d3']]; // from level, Medium, Small
+const clawDice = n => { const [, Medium, Small] = CLAW_DICE.find(d => n >= d[0]); return { Small, Medium }; };
 const CLAW_SLAMS = ['Leafshifter', 'Rageshaper']; // archetypes whose claws are slams
 function shifterClaws(M) {
   const n = levelsIn('Shifter', C.level); if (!n || replacedBy('shifter claws')) return [];
-  const slam = CLAW_SLAMS.some(hasArch), base = slam ? 'Slam' : 'Claw', size = grownSize();
-  const [, medium, small] = CLAW_DICE.find(d => n >= d[0]); let dmg = SIZE_ORDER.indexOf(size) < SIZE_ORDER.indexOf('Medium') ? small : medium;
-  for (let k = SIZE_ORDER.indexOf(size); k < SIZE_ORDER.indexOf('Small'); k++) dmg = DIE_DOWN[dmg] || dmg;
-  for (let k = SIZE_ORDER.indexOf('Medium') + (fiendDice() ? 0 : 1); k <= SIZE_ORDER.indexOf(size); k++) dmg = DIE_UP[dmg] || dmg; // a size larger, or a demon's claws
+  const slam = CLAW_SLAMS.some(hasArch), base = slam ? 'Slam' : 'Claw';
+  let dmg = diceAt(clawDice(n), sizeShift(grownSize(), fiendDice() ? 1 : 0)); // a demon's claws are a size larger
   if (featParamFor('Improved Natural Attack', base)) dmg = DIE_UP[dmg] || dmg;
   const row = { base, cls: 'Shifter', hand: 'nat1', abil: hasFeat('Weapon Finesse') && M.Dex > M.Str ? 'Dex' : 'Str', dmgAbil: 'Str', enh: amuletOfFists(), dmg, crit: n >= 17 ? 'x3' : 'x2' };
   const rows = [Object.assign({}, row, { weapon: slam ? 'Slams (2)' : 'Claws (2)', its: [0, 0], note: 'Two primary natural attacks, full Str on each. With a weapon in the other hand, one of them attacks at −5 with half Str instead. Not in prohibited (metal) armor.' })];
@@ -149,10 +147,10 @@ const MORPHIC = n => n >= 15 ? 4 : n >= 6 ? 3 : 2, fiendDice = () => tableState(
 const oozeBody = () => tableState('Ooze form'); // no gear, no weapons
 function shifterMore(M) {
   const n = levelsIn('Shifter', C.level); if (!n) return [];
-  const small = sizeNameNow() === 'Small', up = (base, d) => featParamFor('Improved Natural Attack', base) ? DIE_UP[d] || d : d;
+  const up = (base, d) => featParamFor('Improved Natural Attack', base) ? DIE_UP[d] || d : d;
   const row = { cls: 'Shifter', hand: 'nat1', natural: 'primary', abil: hasFeat('Weapon Finesse') && M.Dex > M.Str ? 'Dex' : 'Str', dmgAbil: 'Str', enh: amuletOfFists(), crit: 'x2' }, out = [];
   if (hasArch('Oozemorph')) out.push(Object.assign({}, row, { weapon: `Morphic weapons (${MORPHIC(n)})`, base: 'Morphic weapon', its: Array(MORPHIC(n)).fill(0), dmg: '1d6', note: 'Primary natural attacks you form as a move action, in any shape; bludgeoning, piercing or slashing.' }));
-  if (hasArch('Fiendflesh Shifter') && tableState('Fiendish aspect')) { const d = small ? '1d4' : '1d6'; out.push(Object.assign({}, row, { weapon: 'Gore', base: 'Gore', dmg: up('Gore', fiendDice() ? DIE_UP[d] : d), note: 'Primary, together with your claws.' })); }
+  if (hasArch('Fiendflesh Shifter') && tableState('Fiendish aspect')) { out.push(Object.assign({}, row, { weapon: 'Gore', base: 'Gore', dmg: up('Gore', diceAt({ Small: '1d4', Medium: '1d6' }, sizeShift(grownSize(), fiendDice() ? 1 : 0))), note: 'Primary, together with your claws.' })); }
   if (hasArch('Swarm Shifter') && n >= 4) out.push(Object.assign({}, row, { weapon: 'Swarmer', base: 'Swarmer', dmgAbil: 'none', dmg: `${n >= 20 ? 6 : 1 + Math.floor((n - 3) / 4)}d6`, note: 'Touch attack, piercing, no Str; counts as an area attack against swarms. Instead of your claws.' }));
   return out;
 }

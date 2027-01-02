@@ -95,7 +95,7 @@ function corpseBest(R, s, count = 8) {
 /* ----- a printed creature with changes: the shadow and the fiendish servant ----- */
 /** rec: a record of SERVANT_STATS. o: { kind, adds: { ability: bonus }, nat, hp (instead of its own), bab, base (saves), gear: false } */
 function printedCalc(R, s, rec, o) {
-  const S = petSet(s.key), E = [...(o.gear !== false && (!R.comp || R.comp.none) ? companionGearFx() : []), ...parseEffects(S.effects, 'Other')], was = Object.fromEntries(ABIL.map((a, i) => [a, rec.ab[i]]));
+  const S = petSet(s.key), E = [...(o.gear !== false && (!R.comp || R.comp.none) ? companionGearFx(rec.sz) : []), ...parseEffects(S.effects, 'Other')], was = Object.fromEntries(ABIL.map((a, i) => [a, rec.ab[i]]));
   const abil = {}, M = {}, up = {}; for (const a of ABIL) { if (was[a] == null) { abil[a] = { total: null, parts: [] }; M[a] = up[a] = 0; continue; }
     const more = (o.adds || {})[a] || 0; abil[a] = stat([{ src: 'Bestiary', v: was[a] }, ...(more ? [{ src: o.from, v: more }] : [])], t => t === a, E); M[a] = mod(abil[a].total); up[a] = M[a] - mod(was[a]); }
   const undead = was.Con == null, bab = o.bab ?? rec.bab, dBab = bab - rec.bab, atkFx = stat([], t => t === 'attack', E).total, dmgFx = stat([], t => t === 'damage', E).total, finesse = was.Str == null || (/Weapon Finesse/.test(rec.ft) && was.Dex > was.Str);

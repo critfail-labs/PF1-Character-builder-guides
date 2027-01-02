@@ -19,6 +19,10 @@ const page0 = path.resolve(process.argv[2] || path.join(__dirname, '..', '..', '
         is(`${r.n} ${pick} ${v}`, parseEffects(x.fx || '', '').filter(e => e.bad || !Number.isFinite(e.v ?? e.set) || !target.test(e.t.replace(/^cond:/, ''))).map(e => e.bad || e.t), []); if (r.temp) is(`${r.n} ${v}: temporary hit points`, !!rollExpr(r.temp(x.v)), true); }
     }
     for (const n of Object.keys(CONDITION_WORDS)) is(`condition ${n}`, CONDITIONS.some(c => c[0] === n), true);
+    // hiding: Blend stacks with Invisibility; Blend with Surroundings also takes the armor check penalty off Stealth
+    { const was = C; C = blankFor('Druid'); C.level = 7; ensureLevels(); useClass('Druid'); C.skills.Stealth = 7; C.gear = [{ item: 'Hide armor', effects: 'AC armor +4; maxdex =4; acp =-3', market: 0, how: 'bought', note: '' }]; R = calc();
+      const own = R.skill.Stealth.total, with_ = (...l) => { C.play.buffs = l.map(n => ({ n })); const v = tableCalc().skill.Stealth.total - own; C.play.buffs = []; return v; };
+      is('armor check penalty', R.acp, -3); is('Blend', with_('Blend'), 4); is('Blend and Invisibility', with_('Blend', 'Invisibility'), 24); is('Blend with Surroundings', with_('Blend with Surroundings'), 23); is('Chameleon Stride', with_('Chameleon Stride'), 4); C = was; R = calc(); }
     // typing an effect
     for (const [t, want] of [['+2 morale to attack', 'attack morale +2'], ['attack morale +2', 'attack morale +2'], ['-2 AC, +1 saves', 'ac -2; saves +1'], ['+4 strength', 'Str +4'], ['stealth +5', 'skill:Stealth +5'], ['+1 to hit', 'attack +1'], ['fly = 60', 'speed:fly =60'], ['+2 ranged attack', 'attack:ranged +2'], ['bless', null], ['+2 fish', null]]) is(`typed: ${t}`, typedEffects(t), want);
     // the numbers

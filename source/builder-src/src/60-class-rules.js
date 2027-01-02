@@ -59,14 +59,14 @@ CLASS_RULES.Druid = {
     return `<p class="small">${spontaneousText('Druid', `Spontaneous casting: lose any prepared spell (not a domain spell) to cast a <i>summon nature's ally</i> of the same level or lower: ${[1, 2, 3, 4, 5, 6, 7, 8, 9].filter(s => R.spd[s]).map(s => { const sp = spellNamed("Summon Nature's Ally " + roman[s]); return sp ? ruleLink('spell', sp.n, 'SNA ' + roman[s]) : 'SNA ' + roman[s]; }).join(' · ')}.`)} Orisons (level 0) are not expended when cast.</p>`;
   },
   sheetBoxes(R, L) {
-    return statBox('', hasArch(SKIN_ARCH) ? 'Skinshaping' : 'Wild shape', R.wildShape ? (typeof R.wildShape === 'string' ? R.wildShape : R.wildShape + '/day') : '—', null, L + ' h each') + statBox('', 'Wild empathy', sgn(R.wildEmpathy), null);
+    return statBox('', hasArch(SKIN_ARCH) ? 'Skinshaping' : 'Wild shape', skinHeld() ? 'always on' : R.wildShape ? (typeof R.wildShape === 'string' ? R.wildShape : R.wildShape + '/day') : '—', null, skinHeld() ? 'house rule' : L + ' h each') + statBox('', 'Wild empathy', sgn(R.wildEmpathy), null);
   },
   sheetNotes(R, L) { return L >= 4 && !replacedBy("resist nature's lure") ? '<p class="small">Resist nature\'s lure: +4 on saves against fey spell-like and supernatural abilities and plant-targeting effects (not included above).</p>' : ''; },
   sheetCards(R) {
     return domainsOf('Druid').map(d => `<div class="card"><h2>Domain: ${esc(d.n)}</h2><p class="small">Domain spells: ${Object.entries(domainSpellsOf(d)).filter(([s]) => R.spd[s]).map(([s, n]) => s + ': ' + spellLink(n)).join(', ')}</p></div>`).join('');
   },
   resources(R, n) {
-    return [{ key: 'ws', n: hasArch(SKIN_ARCH) ? 'Skinshaping' : 'Wild shape', v: typeof R.wildShape === 'number' ? R.wildShape : 0, unit: 'times', f: hasArch(SKIN_ARCH) ? '' : 'wild shape' }, ...domainsOf('Druid').flatMap(d => powerResources(domainPowers(d, R.mod, n), { n, L: C.level, M: R.mod, cls: 'Druid' }))];
+    return [{ key: 'ws', n: hasArch(SKIN_ARCH) ? 'Skinshaping' : 'Wild shape', v: typeof R.wildShape === 'number' && !skinHeld() ? R.wildShape : 0, unit: 'times', f: hasArch(SKIN_ARCH) ? '' : 'wild shape' }, ...domainsOf('Druid').flatMap(d => powerResources(domainPowers(d, R.mod, n), { n, L: C.level, M: R.mod, cls: 'Druid' }))];
   },
   chartCol: { title: 'Wild shape', cell: l => { const n = levelsIn('Druid', l); const m = n && /wild shape \((\d+)\/day\)/i.exec(progRow('Druid', n)[5]); return m ? m[1] + '/day' : ''; } },
   open(R, O) {

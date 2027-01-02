@@ -22,7 +22,7 @@ function onePageHtml(R) {
   for (const K of R.casterCalc || []) { const book = bookWithBonus(K);
     h += `<h2>${esc(K.ci.cls)} spells <span class="mut">CL ${K.cl} · concentration ${sgn(K.conc.total)}</span></h2><table class="op-t">`;
     for (const s of Object.keys(K.spd).map(Number).sort((a, b) => a - b)) { const d = K.spd[s]; const list = (book[s] || []).filter(Boolean);
-      h += `<tr><td><b>${s}</b></td><td>${typeof d.total === 'number' && s > 0 ? box(d.total) : 'at will'}</td><td>DC ${K.dcBase + s}</td><td class="small">${esc(list.join(', ') || '—')}</td></tr>`; }
+      h += `<tr><td><b>${s}</b></td><td>${typeof d.total !== 'number' || !s ? 'at will' : isPrepared(K) ? d.total : box(d.total)}</td><td>DC ${K.dcBase + s}</td><td class="small">${isPrepared(K) && s > 0 ? [...slotsOf(K, s).map(x => `<span class="op-slot">${box(1)}${esc(x.n || '________')}</span>`), ...list.filter(isDaySpell).map(esc)].join(' ') : esc(list.join(', ') || '—')}</td></tr>`; }
     h += '</table>'; }
   h += heroOnePage(); // 74-soul-view.js
   const tr = resourceBoxes(R, (key, n) => box(n, 60)); // 82-resources.js

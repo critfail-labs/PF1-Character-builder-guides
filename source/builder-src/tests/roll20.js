@@ -124,11 +124,11 @@ function checkOfficial(doc, want, c) {
   // order: row ids sort the way Roll20's own order attribute lists them, and the rows stand in the promised order
   const inOrder = sec => { const o = (g(`_reporder_repeating_${sec}`) || '').split(',').filter(Boolean); if (o.join() !== [...rows(sec)].sort().join() || o.some(id => id.length !== 20)) p.push('row order of ' + sec); return o; };
   for (const sec of new Set(Object.keys(V).map(k => (/^repeating_([^_]+)_/.exec(k) || [])[1]).filter(Boolean))) inOrder(sec);
-  const abil9 = inOrder('abilities').map(id => ({ n: g(`repeating_abilities_${id}_name`), t: g(`repeating_abilities_${id}_type`), l: +(/^Source:.*? level (\d+)/.exec(g(`repeating_abilities_${id}_description`)) || [, 0])[1] }));
+  const abil9 = inOrder('abilities').map(id => ({ n: g(`repeating_abilities_${id}_name`), t: g(`repeating_abilities_${id}_type`), l: +(/^Source: (?:Level \d+, )?(?!Level|Racial|Homebrew|Mythic)[A-Z][A-Za-z() -]*? (\d+)(?=$|[\n:, (])/.exec(g(`repeating_abilities_${id}_description`)) || [, 0])[1] }));
   const place = x => /^Racial/.test(x.t) ? 0 : x.t === 'Trait' ? 1 : c.held.includes(x.t) ? 2 + c.held.indexOf(x.t) : 50;
   abil9.forEach((x, i) => { const y = abil9[i - 1]; if (!y) return; if (place(y) > place(x)) p.push(`${x.n} stands after ${y.n}`);
     else if (place(x) === place(y) && place(x) > 1 && place(x) < 50 && x.l && y.l > x.l) p.push(`${x.n} (level ${x.l}) stands after ${y.n} (level ${y.l})`); });
-  const fl = inOrder('feats').map(id => +(/^Source: Level (\d+)/.exec(g(`repeating_feats_${id}_description`)) || [, 0])[1]).filter(Boolean); if (fl.some((v, i) => v < fl[i - 1])) p.push('feats not by level');
+  const fl = inOrder('feats').map(id => +(/^Source: (?:Level )?(?:[A-Z][A-Za-z() -]*? )?(\d+)/.exec(g(`repeating_feats_${id}_description`)) || [, 0])[1]).filter(Boolean); if (fl.some((v, i) => v < fl[i - 1])) p.push('feats not by level');
   // uses per day: each one is under Spell-Like with its number, and that tab shows
   const like = inOrder('spell-like').map(id => f => (V[`repeating_spell-like_${id}_${f}`] || {}));
   eq('uses per day', like.map(r => +r('perday').max).sort().join(), [...c.daily].sort().join());

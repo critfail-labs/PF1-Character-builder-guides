@@ -53,7 +53,7 @@ const powerEffects = () => powersHeld().filter(p => p.on === 'always' && p.bonus
 const powerDaily = p => p.uses !== '' || !!p.plus;
 /** Uses per day now. */
 const powerUsesNow = (p, M) => Math.max(0, (+p.uses || 0) + (!p.plus ? 0 : p.plus === 'level' ? C.level : p.plus === 'half' ? Math.floor(C.level / 2) : M[p.plus] || 0));
-const powerKey = p => 'cp:' + p.id, POWER_SOURCE = 'HOMEBREW: written on this character (ritual, GM or story)';
+const powerKey = p => 'cp:' + p.id, POWER_SOURCE = 'Homebrew (ritual or story power)';
 /** "3/day, 1 hero point": how often and for what. */
 const powerLimits = (p, M) => [powerDaily(p) ? `${powerUsesNow(p, M)}/day` : '', p.cost ? `${p.cost} hero point${p.cost > 1 ? 's' : ''}` : ''].filter(Boolean).join(', ');
 const powerBonusText = p => p.bonuses.length ? `${bfFxText(powerFx(p))}${p.on === 'switch' ? ' while it is on' : ''}` : '';

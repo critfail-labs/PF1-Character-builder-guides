@@ -32,8 +32,8 @@ function animalAttacks(P, advd, trained) {
   return list;
 }
 /** What the gear marked for the companion, eidolon, phantom or familiar gives it; its attacks are natural ones, so an amulet of mighty fists counts on all of them. In a pack the first animal wears it. */
-const companionGearFx = () => PACK_AT > 0 ? [] : C.gear.filter(g => !g.off && g.forComp).flatMap(g => { const v = (/amulet of mighty fists \+(\d)/i.exec(g.item || '') || [])[1];
-  return parseEffects([g.effects, v && !/\battack\b/.test(g.effects || '') && `attack enhancement +${v}; damage enhancement +${v}`].filter(Boolean).join('; '), 'Gear: ' + g.item); });
+const companionGearFx = size => PACK_AT > 0 ? [] : C.gear.filter(g => !g.off && g.forComp).flatMap(g => { const v = (/amulet of mighty fists \+(\d)/i.exec(g.item || '') || [])[1];
+  return [...wornFx(g, size), ...(v && !/\battack\b/.test(g.effects || '') ? parseEffects(`attack enhancement +${v}; damage enhancement +${v}`, 'Gear: ' + g.item) : [])]; });
 /** Attack bonus and damage of every attack. c: { P, advd, eff, bab, M, size (the size modifier), feats, atkFx, dmgFx, X }.
     Secondary: −5 (−2 with Multiattack, which the companion table gives from 9th to animals with three or more attacks)
     and half Strength; the only natural attack an animal has adds 1½ times Strength. From 9th an animal with fewer than three
@@ -59,7 +59,6 @@ function companionAttacks({ P, advd, eff, bab, M, size, feats, atkFx, dmgFx, X, 
 }
 const compAttackText = c => c.attacks.map(a => { const inside = [a.dmg, a.note, a.secondary && 'secondary'].filter(Boolean).join(', '); return `${esc(a.n)} ${(a.its || [a.atk]).map(sgn).join('/')}${inside ? ` (${esc(inside)})` : ''}`; }).reduce((t, x, i) => t + (i ? c.attacks[i].or ? ' or ' : ', ' : '') + x, '');
 /** Whether an animal of this size carries the character: a mount is at least one size larger (Undersized Mount: the same size). */
-const SIZE_ORDER = ['Fine', 'Diminutive', 'Tiny', 'Small', 'Medium', 'Large', 'Huge', 'Gargantuan', 'Colossal'];
 const mountFits = size => SIZE_ORDER.indexOf(size) - SIZE_ORDER.indexOf(sizeNameNow() || 'Medium') >= (hasFeat('Undersized Mount') ? 0 : 1);
 /** An animal's size at an effective druid level. */
 const animalSize = (rec, eff) => { const P = parseComp(rec); return (P.adv && eff >= P.advLevel && P.adv.size) || P.start.size || 'Medium'; };

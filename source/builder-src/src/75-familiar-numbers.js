@@ -54,7 +54,7 @@ function familiarCalc(R) {
   E.push(...G.fx); for (const [f, src] of G.feats) if (!String(r.feats).split(/,\s*/).some(x => lc(x) === lc(f))) E.push(...parseEffects(featPlainEffect(f, ranksIn), `${src}: ${f}`).filter(e => e.t !== 'hp'));
   for (const x of X.list) if (x.rule.fx) E.push(...parseEffects(x.rule.fx(F.lv, x.v, F), `Archetype: ${x.n}`));
   if (X.self === true && r.fx) E.push(...parseEffects(r.fx, 'Its own bonus, kept for itself')); if (X.self) E.push(...parseEffects('skill:Perception +2; skill:Sense Motive +2', 'Alertness'));
-  if ((!R.comp || R.comp.none) && !Object.keys(R.pets || {}).length) E.push(...companionGearFx());
+  if ((!R.comp || R.comp.none) && !Object.keys(R.pets || {}).length) E.push(...companionGearFx(r.size));
   // scores
   const printed = Object.fromEntries(ABIL.map((a, i) => [a, r.abil[i]])), setBy = Object.assign({}, ...X.list.map(x => x.rule.abil ? Object.fromEntries(Object.entries(x.rule.abil(F.lv, printed, 5 + step)).map(([a, v]) => [a, [v, x.n]])) : {}));
   const own = r.abil.map((v, i) => setBy[ABIL[i]] ? setBy[ABIL[i]][0] : i === 3 ? int : v), abil = Object.fromEntries(ABIL.map((a, i) => [a, own[i] == null ? { total: null, parts: [] } : stat([{ src: setBy[a] ? `Archetype: ${setBy[a][1]}` : a === 'Int' ? `Familiar of a ${ordinalOf(F.lv)}-level master` : r.st || r.n, v: own[i] }, ...G.abil.filter(x => x.a === a).map(({ src, v }) => ({ src, v }))], t => t === a, E)]));

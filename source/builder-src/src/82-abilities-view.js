@@ -66,7 +66,7 @@ function countedRows(R, opt) {
   const feats = sheetFeatures(), picks = choicePicks(), order = r => /^cp:/.test(r.key) ? 1 : /^ra:/.test(r.key) ? 2 : /^(fe|tr):/.test(r.key) ? 3 : 0, day = [], gear = [];
   for (const r of resourcesOf(R).filter(r => !r.own).sort((a, b) => order(a) - order(b))) {
     const p = r.key.startsWith('cp:') && powersHeld().find(p => powerKey(p) === r.key), [kind, body] = p ? powerKind(p.text) : ['', ''], a = p ? { text: body, from: kind || POWER_TYPE } : abilityOfRow(r, feats, picks);
-    (r.item ? gear : day).push(abilityRow({ key: r.key, n: a.n || r.n, from: a.from, text: a.text, house: r.house, uses: usesHtml(r), notes: [r.note, p && powerBonusText(p)], print: !!p, more: p ? spendButton(p) + powSwitchBtn(p) : '', cls: [+(C.used[r.key] || 0) >= r.v && 'spent', r.v > AB_ROW && r.unit !== 'feet' && 'many'].filter(Boolean).join(' ') }, opt));
+    (r.item ? gear : day).push(abilityRow({ key: r.key, n: a.n || r.n, from: a.from, text: a.text, house: r.house, uses: usesHtml(r), notes: [r.note, p && powerBonusText(p)], print: !!p, more: p ? spendButton(p) + powSwitchBtn(p) : r.item ? recallHtml(r.key, R) : '', cls: [+(C.used[r.key] || 0) >= r.v && 'spent', r.v > AB_ROW && r.unit !== 'feet' && 'many'].filter(Boolean).join(' ') }, opt));
   }
   return { day, gear };
 }

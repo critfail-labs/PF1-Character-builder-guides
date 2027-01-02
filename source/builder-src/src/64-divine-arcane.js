@@ -94,7 +94,7 @@ CLASS_RULES.Warpriest = {
       k => { const lvl = charLevelOf('Warpriest', k); return { ...classBonusFeat('Warpriest', k), qual: { bab: k + baseAt(lvl).bab - progRow('Warpriest', k)[1], fighter: k } }; }));
   },
   sacred(base) { const fw = lc(C.focusWeapon || ''); return !!base && (featParamFor('Weapon Focus', base) || (fw && lc(base).replace(/s$/, '') === fw.replace(/s$/, ''))); },
-  attackMods(base, w, a, n) { return !replacedBy('sacred weapon') && this.sacred(base) ? [{ src: 'Sacred weapon', dice: sizedDice('Warpriest', 'Sacred Weapon Damage', sacredLevel(n)) }] : []; },
+  attackMods(base, w, a, n) { return !replacedBy('sacred weapon') && this.sacred(base) ? [{ src: 'Sacred weapon', dice: sizedDice('Warpriest', 'Sacred Weapon Damage', sacredLevel(n), weaponSize()) }] : []; },
   calc(R, M, n, E) {
     const bl = blessingsHeld().map(blessRec).filter(Boolean);
     R.warpriest = { n, fervor: n >= 2 && !replacedBy('fervor') ? Math.max(1, Math.floor(n / 2) + M.Wis) : 0, fdice: lastNum('Warpriest', n, /fervor (\d)d6/i), bless: replacedBy('blessings') ? 0 : Math.min(13, 3 + Math.floor(featureLevel('Warpriest', 'blessing') / 2)),

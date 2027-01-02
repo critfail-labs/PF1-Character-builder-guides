@@ -184,7 +184,7 @@ function foundryActorDoc(R) {
   // homebrew: abilities (soul kinds, boons...) and items
   const hbNames = new Set();
   for (const r of hbAbilityRows()) { hbNames.add(lc(r20Clean(r.e.n)));
-    own('Homebrew: ' + r.e.n, feature(r.e.n, 'misc', srcHtml(homebrewSource(r)) + `<p>${esc(r.line)}</p>` + fvHtml(r20Text(r.e.text)), { tags: ['homebrew'], ...(r.e.type === 'power' ? counter(uses.take('power', r.e.n)) : {}) })); }
+    own('Homebrew: ' + r.e.n, feature(r.e.n, 'misc', srcHtml(homebrewSource(r)) + fvHtml(homebrewText(r)), { tags: ['homebrew'], ...(r.e.type === 'power' ? counter(uses.take('power', r.e.n)) : {}) })); }
   for (const it of hbOn()) own(hbSrc(it), item('equipment', hbName(it), { description: { value: srcHtml('HOMEBREW item' + (it.pack && (it.pack.pack || it.pack.name) ? ' (pack: ' + (it.pack.pack || it.pack.name) + ')' : '')) + fvHtml(r20Text(it.text)) }, subType: 'wondrous', slot: 'slotless',
     equipped: hbInUse().includes(it), carried: true, quantity: 1, identified: true, changes: [], tags: ['homebrew'] }));
   // class features, archetypes, racial traits
@@ -201,7 +201,7 @@ function foundryActorDoc(R) {
     let it;
     const acFx = R.E.filter(e => e.src === 'Gear: ' + g.item && e.t === 'ac' && ['armor', 'shield'].includes(e.type) && e.v != null);
     if ((/^armor-(light|medium|heavy|shield)$/.test(grp) && r.ac != null) || acFx.length) { // armor or shield: by its record, or by the AC it gives ("+2 Large full plate")
-      const sh = grp ? grp === 'armor-shield' : acFx.some(e => e.type === 'shield'), acv = acFx.reduce((t, e) => t + e.v, 0) || parseInt(r.ac) || 0;
+      const sh = grp ? grp === 'armor-shield' : acFx.some(e => e.type === 'shield'), acv = acFx.reduce((t, e) => t + e.v, 0) || (gearAcBonus(g) ?? parseInt(r.ac)) || 0;
       const weight = armorTypeOf(g) || (/^armor-(light|medium|heavy)$/.test(grp) ? grp.slice(6) : /full plate|half-plate|banded|splint|stoneplate|fortress plate/i.test(g.item) ? 'heavy' : /breastplate|chainmail|scale|hide|armored coat|kikko|mountain pattern/i.test(g.item) ? 'medium' : 'light');
       it = item('equipment', g.item, Object.assign(base, { subType: sh ? 'shield' : 'armor', equipmentSubtype: sh ? (/tower/i.test(g.item) ? 'towerShield' : /light|buckler/i.test(g.item) ? 'lightShield' : 'heavyShield') : weight + 'Armor',
         slot: sh ? 'shield' : 'armor', armor: { value: acv, dex: r.maxdex == null || r.maxdex === '' ? null : parseInt(r.maxdex), acp: Math.abs(parseInt(r.acp) || 0), enh: 0 }, spellFailure: parseInt(r.asf) || 0 }));
@@ -250,10 +250,10 @@ function foundryActorDoc(R) {
       hp: { temp: 0, nonlethal: 0, offset: 0 }, wounds: { offset: 0 }, vigor: { temp: 0, offset: 0 }, init: { value: 0, ability: 'dex' },
       speed: { land: { base: landBase }, climb: { base: moves.climb || 0 }, swim: { base: moves.swim || 0 }, burrow: { base: moves.burrow || 0 }, fly: { base: moves.fly || 0, maneuverability: lc(S((R.moves || []).find(m => m.mode === 'fly') ? (R.moves.find(m => m.mode === 'fly').man || 'average') : 'average')) } },
       spells: { spellbooks: books } },
-    details: { ...Object.fromEntries(['age', 'gender', 'height', 'weight'].map(k => [k, S(looks()[k])])), deity: S(C.deity), alignment: FV_ALIGN[C.alignment] || 'tn', xp: { value: 0 }, biography: { value: (story ? '<h3>Backstory</h3>' + fvHtml(story) : '') + [C.notes, ...tacticsExport(R)].filter(Boolean).map(t => fvHtml(t)).join('') },
+    details: { ...Object.fromEntries(['age', 'gender', 'height', 'weight'].map(k => [k, S(looks()[k])])), deity: S(C.deity), alignment: FV_ALIGN[C.alignment] || 'tn', xp: { value: 0 }, biography: { value: (story ? '<h3>Backstory</h3>' + fvHtml(story) : '') + [C.notes, ...tacticsExport()].filter(Boolean).map(t => fvHtml(t)).join('') },
       notes: { value: '' }, bonusFeatFormula: '', bonusSkillRankFormula: '', carryCapacity: { bonus: { user: 0 }, multiplier: { base: 1, user: 0 } } },
     skills,
-    traits: { size: FV_SIZE[sizeName] || 'med', senses, armorProf, weaponProf: [...new Set(Object.values(clsItems).flatMap(i => i.system.weaponProf))], languages: languagesKnown().map(fvLanguage), dr: { value: [], custom: DF.dr.join('; ') }, eres: { value: [], custom: DF.resist.join('; ') }, ...fvImmune(DF.immune) },
+    traits: { size: FV_SIZE[sizeName] || 'med', stature: isLong() ? 'long' : 'tall', senses, armorProf, weaponProf: [...new Set(Object.values(clsItems).flatMap(i => i.system.weaponProf))], languages: languagesKnown().map(fvLanguage), dr: { value: [], custom: DF.dr.join('; ') }, eres: { value: [], custom: DF.resist.join('; ') }, ...fvImmune(DF.immune) },
     currency: { pp: 0, gp: Math.max(0, Math.floor(R.wealth.left)), sp: 0, cp: 0 }, altCurrency: { pp: 0, gp: 0, sp: 0, cp: 0 },
   };
   for (const i of Object.values(clsItems)) { delete i.system.armorProf; delete i.system.weaponProf; }

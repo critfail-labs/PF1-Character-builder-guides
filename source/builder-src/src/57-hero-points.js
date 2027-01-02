@@ -69,7 +69,8 @@ const lastD20 = i => i != null ? (isD20(PLAY.log[i]) ? PLAY.log[i] : null) : PLA
 /** Daily uses and spell slots that are ticked off: [[key, name]]. */
 function usedUp(R) {
   const out = resourcesOf(R).filter(r => r.day !== false && !r.item && +(C.used[r.key] || 0) > 0).map(r => [r.key, r.n]);
-  for (const K of R.casterCalc || []) for (const s of Object.keys(K.spd)) { const k = (K.ci.idx ? 'sp' + K.ci.idx + '_' : 'sp') + s; if (+(C.used[k] || 0) > 0) out.push([k, `${K.ci.cls} ${s}${ordSuffix(+s)}-level spell`]); }
+  for (const x of allSlots(R)) if (x.spent) out.push([x.key, `${x.n || 'open slot'} (${nth(x.s)}-level slot${x.as ? `, lost for ${x.as}` : ''})`]);
+  for (const K of (R.casterCalc || []).filter(K => K.SB.spont)) for (const s of Object.keys(K.spd)) { const k = (K.ci.idx ? 'sp' + K.ci.idx + '_' : 'sp') + s; if (+(C.used[k] || 0) > 0) out.push([k, `${K.ci.cls} ${s}${ordSuffix(+s)}-level spell`]); }
   return out;
 }
 const heroSel = (name, opts, label) => `<select data-hf="${name}" aria-label="${esc(label)}">${opts.map(([v, n]) => `<option value="${esc(v)}">${esc(n)}</option>`).join('')}</select>`;
@@ -83,7 +84,7 @@ const HERO_USES = [
     go: ({ f }) => { const r = lastD20(f.i); if (!r) return 'Roll that d20 again and take the second result.'; if (r.gone) return { no: 'That roll was already rolled again.' };
       const x = logRoll(r.label.replace(/ \(rolled again\)$/, '') + ' (rolled again)', r.expr, { dmg: r.dmg, dmgExpr: r.dmgExpr, crit: r.crit, jump: r.jump }); r.gone = true; const e = PLAY.log[0]; luckOfHeroes(e); return `${r.label}: ${r.sent || x.sent ? `rolled again, take ${rolledTotal(x)}` : `${r.total} became ${x.total}`}.`; } },
   { id: 'recall', n: 'Recall', t: 'Get back a spell you already cast or a limited ability you already used.', form: R => { const u = usedUp(R); return u.length ? heroSel('key', u, 'What to get back') : '<span class="small mut">nothing is used up yet</span>'; },
-    go: ({ f, R }) => { const u = usedUp(R).find(([k]) => k === f.key); if (!u) return { no: 'Nothing is used up yet.' }; C.used[u[0]] = Math.max(0, +C.used[u[0]] - 1); return `One use of ${u[1]} is back.`; } },
+    go: ({ f, R }) => { const u = usedUp(R).find(([k]) => k === f.key); if (!u) return { no: 'Nothing is used up yet.' }; const x = spellSlotAt(R, u[0]); if (x) spendSlot(x, { back: true }); else C.used[u[0]] = Math.max(0, +C.used[u[0]] - 1); return `One use of ${u[1]} is back.`; } },
   { id: 'extra', n: 'Extra action', t: 'One more standard or move action on your turn.', go: () => 'Take one more standard or move action this turn.' },
   { id: 'act', n: 'Act out of turn', t: 'Take your turn at once; you act on that count from now on. If you already acted this round, only a move or a standard action.', go: () => 'Act now. Your initiative moves to this count.' },
   { id: 'inspire', n: 'Inspiration', t: 'Ask the GM for one hint about what to do next.', go: () => 'Ask your GM for a hint. If there is nothing to tell, the point is not spent.' },

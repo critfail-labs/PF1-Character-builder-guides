@@ -1,8 +1,8 @@
 /* ---------- 30-second summary and tactics, written from the character ----------
    The first two boxes of sheet page 4 (78-sheet.js). C.summary and C.tactics hold only what the player wrote; while one is
    empty, the text is made from the character each time the sheet is drawn, so it follows every change.
-   summaryText(R) and tacticsText(R) give whichever applies, for the exports. In Plain mode (rules only, no advice) nothing
-   is written automatically. Advice lines per class, feat and spell: 79-tactics-data.js.
+   Inside Roll20 and in the exports only the player's own text shows. In Plain mode (rules only, no advice) nothing is written
+   automatically. Advice lines per class, feat and spell: 79-tactics-data.js.
 
    tacticsOf(R) -> { summary, parts: [{ when, title, lines }] }. Steps: how the character attacks (fightStyle), which chosen
    spells do what (spellUses), class, feat and pick lines (playLines), what to look out for (weakSpots), and the followed
@@ -194,21 +194,22 @@ function fightsWith(R) {
   return { n: C.comp.name || `your ${kind}`, a: `${/^[aeiou]/.test(kind) ? 'an' : 'a'} ${kind}` + ' companion' };
 }
 const tacticsPlain = v => v.parts.map(p => `${p.title}: ${p.lines.join(' ')}`).join('\n');
-/** The summary and tactics to show or export: the player's own text, else the automatic one ('' in Plain mode). */
+/** The summary and tactics to show: the player's own text, else the automatic one ('' in Plain mode). */
 const summaryText = R => String(C.summary || '').trim() || (plainMode() ? '' : tacticsOf(R).summary);
 const tacticsText = R => String(C.tactics || '').trim() || (plainMode() ? '' : tacticsPlain(tacticsOf(R)));
-/** Both for an export, saying which text the builder wrote. */
-const tacticsExport = R => [['summary', 'Summary', summaryText], ['tactics', 'Tactics', tacticsText]].map(([k, title, get]) => { const t = get(R); return t && `${title}${String(C[k] || '').trim() ? '' : ' (written by the builder from the choices made)'}: ${t}`; }).filter(Boolean);
+/** Both for an export, only where the player wrote them: the automatic text is a help in the builder and stays there. */
+const tacticsExport = () => [['summary', 'Summary'], ['tactics', 'Tactics']].map(([k, title]) => [title, String(C[k] || '').trim()]).filter(x => x[1]).map(([title, t]) => `${title}: ${t}`);
 
 /* ----- sheet page 4 ----- */
 const TAC_BOX = { summary: ['Summary', 'Role, opening move, typical round, biggest threat...'], tactics: ['Tactics', 'Before combat, priorities, retreat...'] };
 function sheetTactics(R) {
-  const auto = plainMode() ? null : tacticsOf(R);
+  const auto = plainMode() || EMBEDDED ? null : tacticsOf(R); // over a Roll20 sheet there is no automatic text
+  if (EMBEDDED && !C.summary && !C.tactics) return '';
   const box = k => { const [title, hint] = TAC_BOX[k], own = String(C[k] || '').trim() || !auto || (TAC_OPEN.c === C && TAC_OPEN.k === k);
     if (own) return `<div class="tac"><label>${title}<textarea data-p="${k}" placeholder="${hint}">${esc(C[k])}</textarea></label>${auto ? `<button class="btn noprint" data-act="tacAuto" data-k="${k}">Back to the automatic text</button>` : ''}</div>`;
     const body = k === 'summary' ? `<p>${esc(auto.summary)}</p>` : `<div class="tacp">${auto.parts.map(p => `<h4>${esc(p.title)}</h4><ul>${p.lines.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`).join('')}</div>`;
     return `<div class="tac auto"><div class="tach">${title}<button class="btn noprint" data-act="tacOwn" data-k="${k}">Write my own</button></div>${body}</div>`; };
-  return shead('30-second summary & tactics') + `<div class="stac">${box('summary')}${box('tactics')}</div>${auto && (!C.summary || !C.tactics) ? '<p class="snote noprint">Written from your choices, and it changes with them. Your own text always stays as you wrote it.</p>' : ''}`;
+  return shead(auto ? '30-second summary & tactics' : 'Summary & tactics') + `<div class="stac">${box('summary')}${box('tactics')}</div>${auto && (!C.summary || !C.tactics) ? '<p class="snote noprint">Written from your choices, and it changes with them. Your own text always stays as you wrote it.</p>' : ''}`;
 }
 let TAC_OPEN = {}; // the box the player is writing in, though it may be empty
 /** "Write my own" starts from the automatic text; "Back to the automatic text" drops the player's (Undo brings it back). */

@@ -31,7 +31,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
     set(box, 'Haste'); ok('potion with a duration: 1 round', /holds Haste: 1 round/.test(uses()[0].note), uses()[0].note);
     ok('sheet: gear row, boxes and potion', new RegExp(N).test(sheetHtml(R)) && /holds Haste/.test(sheetHtml(R)) && (sheetHtml(R).match(new RegExp(`data-box="it:${N.toLowerCase()}"`, 'g')) || []).length === 3);
     ok('rules text opens', /inhalable vapor/.test(itemHtml(N)) && /three doses a day/.test(openItems(R).map(o => o.title).join()));
-    const r20 = JSON.stringify(r20OfficialAttrs(R)); ok('Roll20: gear row and Spell-Like row with the potion', /Aromatic Pocket Infuser/.test(r20) && /holds Haste/.test(r20) && /HOMEBREW item/.test(r20));
+    const r20 = JSON.stringify(r20OfficialAttrs(R)); ok('Roll20: gear row and Spell-Like row with the potion', /Aromatic Pocket Infuser/.test(r20) && /holds Haste/.test(r20) && /, homebrew/.test(r20));
     const fv = foundryActorDoc(R), it = fv.items.find(x => x.name === N); ok('Foundry: item with 3 uses and its price', it && it.system.price === 6000 && it.system.uses && +(it.system.uses.maxFormula || it.system.uses.max) === 3, it && JSON.stringify(it.system.uses));
     const c2 = fromSaved(JSON.parse(exportText())); ok('save keeps the potion', c2.gear.some(g => g.item === N && g.holds === 'Haste'));
     C.gear[i].how = 'crafted'; go('gear'); ok('crafted: half price', gearPaid(C.gear[i]) === 3000);

@@ -18,7 +18,7 @@ window.addEventListener('message', e => {
 });
 /* The live link (link.js) keeps its state in the extension's storage: get, set and del, only under its own names. "url" is
    the address of the builder's copy in this folder. */
-const LINK_KEY = /^(links|env|link(S|B|M|Ev)?:.+)$/;
+const LINK_KEY = /^(links|env|link(S|B|Bio|M|Ev)?:.+)$/;
 window.addEventListener('message', async e => {
   const m = e.data; if (e.source !== window || !m || m.pf1h !== 'store') return;
   const answer = o => window.postMessage(Object.assign({ pf1h: 'stored', id: m.id }, o), '*');

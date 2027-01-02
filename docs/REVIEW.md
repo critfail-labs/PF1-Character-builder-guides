@@ -1,5 +1,7 @@
 # MathFinder copy: what to review
 
+**v0.62 (2027-01-01).** Same rules data and license lines; new code for spell slots and size, names replaced and checked like the rest.
+
 **v0.61 (2027-01-01).** Same rules data and license lines. New: the ranking of all feats (own work, `src/26-feat-ranks-data.js`). 51 feats stand in it under their replaced names, and the two feats that are not Open Game Content are left out.
 
 **v0.60 (2027-01-01).** Same rules data and license lines; three guides corrected, four prestige classes with more of their requirements, under the replaced names.

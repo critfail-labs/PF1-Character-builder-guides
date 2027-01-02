@@ -73,7 +73,7 @@ function r20CommunityDoc(R) {
   // uses per day: the sheet puts a tracked resource's number on the feature, feat or trait of exactly the same name
   const uses = exportUses(R), tracked = [], track = (name, r) => { if (r) tracked.push({ _name: name, _max: S(r.v), _left: S(r.left ?? r.v), _used: '0' }); return r; };
   const list = (key, a) => a.length ? { [key]: a } : {};
-  const str = R.abil.Str.total, heavy = r20HeavyLoad(str, size);
+  const str = R.abil.Str.total, heavy = heavyLoadNow(R);
   const spells = r20AllSpells(R).map(({ K, info }) => r20HLSpell(info, clsNames[K.ci.cls] || r20ClassName(K.ci.cls)));
   const feats = exportFeats().map(f => ({ _name: f.n, description: featExportText(f, track(f.n, uses.take('feat', f.n))) })); // with Source lines (83-sources.js)
   const traits = C.traits.map(t => ({ _name: t.n, description: r20TraitText(t, track(t.n, uses.take('trait', t.n))) }));
@@ -85,7 +85,7 @@ function r20CommunityDoc(R) {
     _name: C.name || 'Character', _playername: S(C.player), _role: 'pc',
     race: { _name: S(C.race.mode === 'custom' ? C.race.name : C.race.std), _racetext: S(C.race.mode === 'custom' ? C.race.name : C.race.std) },
     alignment: { _name: ALIGN_NAMES[C.alignment] || S(C.alignment) }, deity: { _name: S(C.deity) },
-    personal: { _gender: S(looks().gender), _age: S(looks().age), _hair: '', _eyes: '', _skin: '', charheight: { _text: S(looks().height) }, charweight: { _text: S(looks().weight) }, description: [C.backstory, C.notes, ...tacticsExport(R)].map(x => String(x || '').trim()).filter(Boolean).join('\n\n') },
+    personal: { _gender: S(looks().gender), _age: S(looks().age), _hair: '', _eyes: '', _skin: '', charheight: { _text: S(looks().height) }, charweight: { _text: S(looks().weight) }, description: [C.backstory, C.notes, ...tacticsExport()].map(x => String(x || '').trim()).filter(Boolean).join('\n\n') },
     size: { _name: size }, types: { type: { _name: S(raceQ('type') || (!customRace() && (RACE.get(lc(C.race.std)) || {}).type) || 'Humanoid') } },
     subtypes: raceQ('subtype') ? { subtype: { _name: raceQ('subtype') } } : {},
     challengerating: { _text: 'CR ' + L }, xpaward: { _value: S(CR_XP[L] || 0) }, xp: { _total: '0' },
@@ -101,10 +101,10 @@ function r20CommunityDoc(R) {
     armorclass: { _ac: S(R.ac.total), _touch: S(R.touch.total), _flatfooted: S(R.ff.total), _fromarmor: S(sumParts(R.ac, p => acCol(p) === 'armor')), _fromshield: S(sumParts(R.ac, p => acCol(p) === 'shield')),
       _fromdexterity: S(sumParts(R.ac, p => acCol(p) === 'dex')), _fromsize: S(sumParts(R.ac, p => acCol(p) === 'size')), _fromnatural: S(sumParts(R.ac, p => acCol(p) === 'natural')),
       _fromdeflect: S(sumParts(R.ac, p => acCol(p) === 'deflection')), _fromdodge: S(sumParts(R.ac, p => acCol(p) === 'dodge')), _fromcharisma: '', _fromwisdom: '' },
-    defenses: { armor: gear.filter(isArmor).map(g => ({ _name: g.item, _ac: S(acFrom(g) || parseInt(recOf(g).ac) || 0), _equipped: g.off ? 'no' : 'yes' })), special: [] },
+    defenses: { armor: gear.filter(isArmor).map(g => ({ _name: g.item, _ac: S(acFrom(g) || (gearAcBonus(g) ?? parseInt(recOf(g).ac)) || 0), _equipped: g.off ? 'no' : 'yes' })), special: [] },
     melee: list('weapon', weapons.filter(w => !w.ranged)), ranged: list('weapon', weapons.filter(w => w.ranged)),
     trackedresources: { trackedresource: tracked },
-    magicitems: {}, gear: list('item', gear.map(g => { const r = recOf(g); return { _name: g.item, _quantity: '1', weight: { _value: S(gearWeight(g)) }, cost: { _value: S(+g.market || 0) }, description: ['Source: ' + gearSource(g), ...uses.items(S(g.item).trim()).map(u => (u.n === u.item ? '' : u.n + '. ') + usesLine(u)), g.effects, chargesSay(g), g.note, r20Text(r.text)].filter(Boolean).join('\n') }; })),
+    magicitems: {}, gear: list('item', gear.map(g => { const r = recOf(g); return { _name: g.item, _quantity: '1', weight: { _value: S(gearWeight(g)) }, cost: { _value: S(+g.market || 0) }, description: [gearSource(g), ...uses.items(S(g.item).trim()).map(u => (u.n === u.item ? '' : u.n + '. ') + usesLine(u)), gearSays(g), chargesSay(g), g.note, r20Text(r.text)].filter(Boolean).join('\n') }; })),
     attack: { _baseattack: its(R.bab), _meleeattack: its(R.bab + R.mod.Str + R.size[0]), _rangedattack: its(R.bab + R.mod.Dex + R.size[0]), special: [] },
     otherspecials: list('special', specials), movement: { speed: { _value: S(R.speed.total) }, special: (R.moves || []).map(x => ({ _name: `${x.mode} ${x.ft} ft.${x.man ? ' (' + x.man + ')' : ''}`, _shortname: `${x.mode} ${x.ft} ft.`, description: '' })) },
     defensive: {}, feats: list('feat', feats), traits: list('trait', traits), spelllike: {},

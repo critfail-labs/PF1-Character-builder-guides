@@ -87,7 +87,7 @@ CLASS_RULES.Brawler = {
   mtLevels(n) { return replacedBy('maneuver training') ? [] : levelsWith('Brawler', n, /maneuver training \d/i); },
   effects(n) { const ac = replacedBy('ac bonus') ? 0 : lastNum('Brawler', n, /AC bonus \+(\d)/i); return ac && !['medium', 'heavy'].includes(armorWorn()) ? [{ t: 'ac', type: 'dodge', v: ac, src: 'Brawler AC bonus (light or no armor; also CMD)' }] : []; },
   /** Close weapon mastery: close weapons hit as hard as the unarmed strike of a brawler four levels lower. */
-  attackMods(base, w, a, n) { const dice = n >= 5 && !replacedBy('close weapon mastery') && groupsOf(base).includes('Close') && sizedDice('Brawler', 'Unarmed Damage', n - 4); return dice ? [{ src: 'Close weapon mastery', dice }] : []; },
+  attackMods(base, w, a, n) { const dice = n >= 5 && !replacedBy('close weapon mastery') && groupsOf(base).includes('Close') && sizedDice('Brawler', 'Unarmed Damage', n - 4, weaponSize()); return dice ? [{ src: 'Close weapon mastery', dice }] : []; },
   calc(R, M, n) {
     R.brawler = { n, flex: replacedBy('martial flexibility') ? 0 : 3 + Math.floor(n / 2), ko: replacedBy('knockout') ? 0 : lastNum('Brawler', n, /knockout (\d)\/day/i), koDC: 10 + Math.floor(n / 2) + Math.max(M.Str, M.Dex), dmg: sizedDice('Brawler', 'Unarmed Damage', n), mt: trainingBonuses(this.mtLevels(n), C.mt) };
   },

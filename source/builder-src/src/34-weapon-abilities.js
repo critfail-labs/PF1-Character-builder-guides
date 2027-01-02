@@ -21,7 +21,7 @@ const weaponAbilityMods = (w, row) => [weaponAbilityOn(w, row, 'Keen') && { src:
   raging() && weaponAbilityOn(w, row, 'Furious') && { src: 'Furious (raging)', atk: 2, dmg: 2 }];
 const AGILE = 'agile weapon';
 const agileFor = (w, base, row) => hasWeaponAbility(row, 'Agile') && finesseBy(w, base, row) ? AGILE : '';
-const impactDice = (w, row, dice) => weaponAbilityOn(w, row, 'Impact') && DIE_UP[dice] || dice;
+const impactDice = (w, row, dice, size) => weaponAbilityOn(w, row, 'Impact') ? diceUp(dice, size) : dice;
 const adaptiveBow = (w, name) => weaponAbilityOn(w, { weapon: name }, 'Adaptive');
 const burst = kind => `+1d6 ${kind} damage; on a critical hit also 1d10 (2d10 with a ×3 weapon, 3d10 with ×4)`;
 const WEAPON_EXTRAS = {

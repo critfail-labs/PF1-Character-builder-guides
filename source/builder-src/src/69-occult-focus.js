@@ -53,6 +53,8 @@ function daySpellPick() {
 }
 /** The boxes of a counter in C.used, in this tab as on the sheet. */
 const usedBoxes = (key, n) => Array.from({ length: n }, (_, i) => `<span class="box ${i < +(C.used[key] || 0) ? 'used' : ''}" data-box="${esc(key)}" data-i="${i}"></span>`).join('');
+/** A prepared caster's slots of one level: a click loses that slot's spell for the spell of the day. */
+const dayRow = (K, s, d) => `<div class="row dayrow suses"><span class="daylabel">${nth(s)}</span>${slotsOf(K, s).map(x => `<span class="suse${x.spent ? ' spent' : ''}"><span class="box ${x.spent ? 'used' : ''}" role="checkbox" aria-checked="${x.spent}" tabindex="0" data-spslot="day" data-k="${esc(x.key)}" title="${x.spent ? 'Spent. Click to give the slot back' : `Lose ${esc(x.n || 'this slot')} to cast ${esc(d.sp.n)}`}"></span><span class="slname">${esc(x.n || 'open')}</span>${x.as ? `<span class="small mut sdone"> lost for ${esc(x.as)}</span>` : ''}</span>`).join('')}</div>`;
 function daySpellCard(R) {
   if (!daySpellOn()) return ''; const d = daySpell(), p = dayPower(), med = dayMeditation(), free = powerKey(p), cs = R.casterCalc || [];
   const row = (label, boxes, more = '') => `<div class="row dayrow"><span class="daylabel">${label}</span>${boxes}${more ? `<span class="small mut">${more}</span>` : ''}</div>`;
@@ -62,7 +64,7 @@ function daySpellCard(R) {
     h += row('Free casting', usedBoxes(free, powerUsesNow(p, R.mod)), med ? 'comes back when you meditate' : '') + (med ? row('Meditation', usedBoxes(powerKey(med), powerUsesNow(med, R.mod)), 'once a day; then clear the box above') : '');
     for (const K of cs) { const lv = Object.keys(K.spd).map(Number).filter(s => s >= d.lv && typeof K.spd[s].total === 'number' && K.spd[s].total > 0), dc = daySpellDc(K, d);
       h += `<div class="small dayslots"><b>${cs.length > 1 ? `With your ${esc(K.ci.cls.toLowerCase())} slots` : 'With your spell slots'}</b> <span class="mut">${[dc, `caster level ${K.cl + spellClMore(K, d.sp)}`].filter(Boolean).join(' · ')}</span>${lv.length ? '' : ` <span class="mut">· no ${nth(d.lv)} level slots yet</span>`}</div>`
-        + lv.map(s => row(nth(s), usedBoxes((K.ci.idx ? `sp${K.ci.idx}_` : 'sp') + s, K.spd[s].total))).join(''); }
+        + lv.map(s => isPrepared(K) ? dayRow(K, s, d) : row(nth(s), usedBoxes(spellPool(K, s), K.spd[s].total))).join(''); }
     if (!cs.length) h += '<p class="small mut">You have no spell slots, so only the free casting. Ask your GM which ability its save DC uses.</p>';
   } else if (C.daySpell) h += `<p class="small bad">${esc(C.daySpell)} can't be your spell of the day: ${esc(daySpellPick().why(C.daySpell) || 'it is not in the reference files.')}</p>`;
   return h + picker('daySpell', daySpellPick()) + `<details class="hint"><summary>How it works</summary><p>Pick a spell each day from any class list. You cast it once for free, and with any slot of its level or higher without preparing it. Click a box to use it. A spell counts at the level full casters get it, the average where they differ; one that only other classes have keeps the level it has there.</p></details></div>`;

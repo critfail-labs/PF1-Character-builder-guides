@@ -98,6 +98,9 @@
     if (links[pc.id] || (await get('links') || {})[pc.id]) await CMD.linkEnd({ id: pc.id }); // every row was replaced: the old link no longer fits
     if (save) await put({ ['linkM:' + pc.id]: { at: Date.now(), save, sheet: values(pc) } }); else await drop(['linkM:' + pc.id]);
   }
+  /** Once per page, with the first change written: the old automatic texts go out of the bio. They are kept beside the link. */
+  const tidied = new Set();
+  async function tidy(pc) { if (tidied.has(pc.id)) return; tidied.add(pc.id); try { const was = H.link.tidyBio(pc); if (was) await put({ ['linkBio:' + pc.id]: { at: Date.now(), bio: was } }); } catch (e) { console.warn('[MF1 Helper] bio', e); } }
   const CMD = {
     linkHello: async ({ id }) => { await waitForGame(); return { name: S(findPc(id).get('name')), linked: !!links[id] }; },
     linkOpen: ({ id }) => inLine(async () => { const pc = await ready(id), raw = values(pc), state = await get('link:' + id) || null, L = state && state.L; seen[id] = raw; opened[id] = raw; if (state) { links[id] = true; layers[id] = L; }
@@ -123,13 +126,13 @@
       // known: what the sheet says after this. Something typed on Roll20 while this ran is not in it, so it counts as new
       const known = Object.assign({}, before), now = values(pc); for (const [n, c, m] of ops.set) known[n] = [c ?? before[n][0], m ?? before[n][1]]; for (const [n, c, m] of ops.add) known[n] = [c, m]; for (const d of ops.del) for (const n of Object.keys(known)) if (n.startsWith(`repeating_${d.sec}_${d.id}_`)) delete known[n]; for (const n of Object.keys(known)) if (ours(n)) delete known[n];
       const next = Object.assign(st, state, { rev: rev + 1, trash: st.trash || [] }); seen[id] = sameValues(known, now) ? now : known;
-      await put({ ['link:' + id]: next, ['linkS:' + id]: known }); layers[id] = next.L; tell(id);
+      await put({ ['link:' + id]: next, ['linkS:' + id]: known }); layers[id] = next.L; tell(id); await tidy(pc);
       return { rev: next.rev, sheet: lifted(known, next.L), raw: known, trash: next.trash };
     }),
     linkBack: ({ id, k }) => inLine(async () => { const pc = await ready(id), st = await get('link:' + id), t = st && (st.trash || []).find(x => x.k === k); if (!t) throw new Error('That entry is no longer kept.');
       const have = new Set(pc.attribs.models.map(a => a.get('name'))); for (const [n, c, m] of t.attrs) if (!have.has(n)) pc.attribs.create({ name: n, current: c, max: m }); st.trash = st.trash.filter(x => x !== t); st.rev++; await put({ ['link:' + id]: st }); await sleep(150); return { rev: st.rev }; }),
     linkFirst: async ({ id }) => { const b = await get('linkB:' + id); if (!b) throw new Error('No copy from before linking was found.'); return b; },
-    linkEnd: ({ id }) => inLine(async () => { const st = await get('link:' + id), L = st && st.L, last = lifted(await get('linkS:' + id) || {}, L); if (!empty(L)) await takeOff(await ready(id), st); if (st && st.save) await put({ ['linkM:' + id]: { at: Date.now(), save: st.save, sheet: last } }); const all = await get('links') || {}; delete all[id]; delete links[id]; await put({ links: all }); await drop(['link:' + id, 'linkS:' + id, 'linkB:' + id]); setTimeout(() => { for (const [el, f] of frames) if (f.id === id) close(el); }, 300); toFrames({ pf1h: 'linkOver', id }); return {}; }),
+    linkEnd: ({ id }) => inLine(async () => { const st = await get('link:' + id), L = st && st.L, last = lifted(await get('linkS:' + id) || {}, L); if (!empty(L)) await takeOff(await ready(id), st); if (st && st.save) await put({ ['linkM:' + id]: { at: Date.now(), save: st.save, sheet: last } }); const all = await get('links') || {}; delete all[id]; delete links[id]; await put({ links: all }); await drop(['link:' + id, 'linkS:' + id, 'linkB:' + id, 'linkBio:' + id]); setTimeout(() => { for (const [el, f] of frames) if (f.id === id) close(el); }, 300); toFrames({ pf1h: 'linkOver', id }); return {}; }),
     linkEnv: async ({ env }) => { const old = await get('env') || {}, mode = old['pf1-builder-prefs']; const next = Object.assign({}, old, env); try { if (mode) next['pf1-builder-prefs'] = JSON.stringify(Object.assign(JSON.parse(env['pf1-builder-prefs'] || '{}'), { mode: JSON.parse(mode).mode })); } catch (e) { } await put({ env: next }); return {}; },
     linkChat: ({ id, text }) => inLine(async () => chat(findPc(id), text)),
     async backup({ id }) { await ready(id); return { snapshot: snapshot(findPc(id)) }; },

@@ -62,8 +62,8 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   ok("the sample bard's text goes", old[0].join() === ',', old[0]); ok("a build path's text goes", old[1].join() === ',', old[1]); ok('a written text stays', old[2].join() === 'My druid,Bite', old[2]); ok('an edited guide text stays', /And more/.test(old[3][0]), old[3]);
   // Plain mode, exports
   const ex = await page.evaluate(() => { C = loadTemplate('Bard', 0, 0); render(); const get = () => JSON.stringify(r20CommunityDoc(R)); const auto = get(); C.tactics = 'Sing loudly'; const own = get(); C.tactics = ''; PREFS.plain = true; render(); const plain = [get(), summaryText(R), tacticsText(R), document.querySelectorAll('#sheet .tac textarea').length]; PREFS.plain = false; render(); return { auto, own, plain }; });
-  ok('export says who wrote it', /Tactics \(written by the builder/.test(ex.auto)); ok('own text exported as it is', /Tactics: Sing loudly/.test(ex.own));
-  ok('Plain mode writes nothing', !/written by the builder/.test(ex.plain[0]) && !ex.plain[1] && !ex.plain[2] && ex.plain[3] === 2, ex.plain.slice(1).join('|'));
+  ok('the automatic text stays out of an export', !/written by the builder|Your job|Tactics: /.test(ex.auto)); ok('own text exported as it is', /Tactics: Sing loudly/.test(ex.own));
+  ok('Plain mode writes nothing', !ex.plain[1] && !ex.plain[2] && ex.plain[3] === 2, ex.plain.slice(1).join('|'));
   ok('no page errors', !errors.length, errors.join('\n'));
   console.log(`${n - bad}/${n} tactics checks pass (${sweep.count} characters)`); await browser.close(); process.exit(bad ? 1 : 0);
 })();

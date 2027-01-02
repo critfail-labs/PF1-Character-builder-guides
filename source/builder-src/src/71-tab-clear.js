@@ -13,7 +13,7 @@ const TAB_CLEAR = {
   skills: { what: 'skill ranks, added skills, skill ability changes, versatile performance, headband skills and languages', keys: ['skills', 'bgRanks', 'skillList', 'vp', 'headband', 'skillAbil', 'languages'] },
   feats: { what: 'feats, bonus feat slots (bought ones too), feat descriptions and effects', keys: ['feats', 'bonusFeats', 'featFx', 'featDesc'] },
   traits: { what: 'traits and drawbacks', keys: ['traits'] },
-  spells: { what: 'chosen, prepared and extra known spells', keys: ['spells', 'prepared', 'extraKnown', 'spells2', 'prepared2', 'extraKnown2', 'spells3', 'prepared3', 'extraKnown3', 'daySpell'] },
+  spells: { what: 'chosen, prepared and extra known spells', keys: ['spells', 'prepared', 'extraKnown', 'spells2', 'prepared2', 'extraKnown2', 'spells3', 'prepared3', 'extraKnown3', 'daySpell', 'ownSlots'] },
   gear: { what: 'gear and attacks (the wealth budget and misc bonuses stay)', keys: ['gear', 'attacks', 'toolSlots'] },
   rulings: { what: 'recorded rulings', keys: ['rulings'] },
   bond: { what: 'companion', keys: ['comp'] },

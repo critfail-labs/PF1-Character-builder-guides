@@ -57,8 +57,7 @@ function gearReveal(sel) {
 /** What the character carries, in pounds: not the companion's things, mounts, vehicles and what lies on them. */
 const carriedWeight = () => C.gear.reduce((t, g) => t + (/^(comp|away|new)$/.test(gearGroup(g)) ? 0 : gearWeight(g)), 0);
 function loadLine(R) {
-  const w = carriedWeight(), cords = C.gear.some(g => gearWorn(g) && !g.forComp && /muleback cords/i.test(g.item)) ? 8 : 0;
-  const heavy = r20HeavyLoad(R.abil.Str.total + cords, sizeNameNow()), light = Math.floor(heavy / 3), medium = Math.floor(heavy * 2 / 3);
+  const w = carriedWeight(), heavy = heavyLoadNow(R), light = Math.floor(heavy / 3), medium = Math.floor(heavy * 2 / 3);
   const load = w <= light ? `light load, up to ${lb(light)}` : w <= medium ? `medium load, over ${lb(light)}` : w <= heavy ? `heavy load, over ${lb(medium)}` : `more than you can carry, ${lb(heavy)}`;
   return `<span class="${w <= light ? '' : w <= heavy ? 'warn' : 'bad'}">You carry <b>${lb(w)}</b> (${load})</span>${w > light ? ' <span class="mut">The sheet doesn\'t lower your speed or skills for it.</span>' : ''}`;
 }
@@ -71,7 +70,7 @@ const gearStep = (g, i, typed) => { const n = gearQty(g), name = esc(gearName(g)
 function gearTags(g) {
   const it = gearRec(g), kind = gearKind(g), slot = lc((it || {}).slot || '').replace(/^(none|see text|special).*/, ''), cf = g.how === 'crafted' ? craftFeatFor(g) : null;
   const parts = [it && it.hb ? '<span class="pill p-house">HOMEBREW</span>' : '', magicGear(g) ? 'magic' : '', isSigil(g) && !g.off ? `sigil on ${esc(sigilHost(g) || 'a plain item')}` : '', kind === 'weapon' || kind === 'armor' ? kind : esc(slot), gearHolds(g) ? (holdsWhat(g) ? `holds ${esc(holdsWhat(g))}` : 'nothing in it yet') : '', isWandOrStaff(g) ? `${chargesLeft(g)} of ${chargesMax(g)} charges` : '', g.how !== 'bought' ? esc(g.how) : '',
-    gearOptions(g.item) && !gearOptionNow(g) ? '<span class="warn">choice open</span>' : '', cf && cf.length && !cf.some(hasFeat) ? '<span class="bad">feat missing</span>' : '',
+    !g.off && !g.forComp && armorHalved(g) ? 'armor bonus halved for your size' : '', gearOptions(g.item) && !gearOptionNow(g) ? '<span class="warn">choice open</span>' : '', cf && cf.length && !cf.some(hasFeat) ? '<span class="bad">feat missing</span>' : '',
     !it && !g.made && !looseSigils(g) && !itemKnown(g.item) ? '<span class="warn">not in the reference files</span>' : ''].filter(Boolean).join(' · ');
   return `${parts}<span class="invgp">${parts ? ' · ' : ''}${gp(+g.market || 0)}</span>`; // narrow screens, which have no price column
 }
@@ -79,13 +78,18 @@ function gearLine(g, i, R) {
   const open = GL.open === g, w = gearWeight(g);
   return `<li class="inv${open ? ' open' : ''}"><div class="invrow"><button class="invname" data-gl="open" data-i="${i}" aria-expanded="${open}"><b>${esc(gearName(g).replace(/\s*\[\d+ charges?\]$/, '') || 'New item')}</b><span class="small mut">${g.item ? gearTags(g) : 'type its name below'}</span></button>${gearStep(g, i)}<span class="invwt">${w ? lb(w) : '—'}</span><span class="invcost">${gp(+g.market || 0)}</span></div>${open ? gearEditor(g, i, R) : ''}</li>`;
 }
+/** Armor made for a Tiny character: the rule, and the switch for a game that doesn't use it. */
+function halvedArmorCheck(g) {
+  const was = C.fullArmor; C.fullArmor = false; const h = !g.forComp && armorHalved(g); C.fullArmor = was; if (!h) return '';
+  return `<label title="Core Rulebook, table 6-8: armor for Tiny and smaller creatures gives half its armor bonus. Its enhancement bonus stays whole.">${inp('fullArmor', 'checkbox')} my GM gives Tiny armor its full bonus (+${h.full} instead of +${h.now})</label>`;
+}
 function gearEditor(g, i, R) {
   const it = gearRec(g), cf = g.how === 'crafted' ? craftFeatFor(g) : null, craftOk = cf == null ? null : (!cf.length || cf.some(hasFeat)), n = gearQty(g), field = (name, html) => `<label><span>${name}</span>${html}</label>`;
   const link = it && it.hb ? ' <span class="pill p-house">HOMEBREW</span>' : it ? ` <a class="rl" href="${esc(url(it) || '#')}" target="_blank" title="Archives of Nethys">↗</a>` : g.item && !g.made && !looseSigils(g) && !itemKnown(g.item) ? ' <span class="small warn" title="not in reference files">?</span>' : '';
   return `<div class="invedit"><div class="invitem"><input list="itemList" data-p="gear.${i}.item" value="${esc(gearName(g))}" placeholder="Type an item" aria-label="Item" autocomplete="off">${link}</div>${gearSkillPicks(g)}${gearInfo(g, it)}${gearOptionSelect(g, i)}${gearHoldsPick(g, i)}${chargesInput(g, i)}${sigilMenu(g, i)}
     <div class="invfields"><div class="invqty"><span>Quantity</span>${gearStep(g, i, true)}</div>${field(n > 1 ? `Market, all ${n}` : 'Market', inp(`gear.${i}.market`, 'number'))}${field('How', sel(`gear.${i}.how`, ['bought', 'crafted', 'found', 'custom']))}${g.how === 'custom' ? field('Paid', inp(`gear.${i}.paid`, 'number')) : `<div><span>Paid</span>${gp(gearPaid(g))}</div>`}<div><span>Sells for</span>${gp(gearSell(g))}</div><div><span>Weight</span>${gearWeight(g) ? lb(gearWeight(g)) : '—'}</div></div>
     ${g.how === 'crafted' ? `<div class="small ${craftOk === false ? 'bad' : craftOk ? 'ok' : 'warn'}">${craftOk === false ? 'Crafting needs ' + esc(cf.join(' or ')) : craftOk ? '✓ ' + esc((cf || []).join(', ')) : 'Crafting feat unknown'}</div>` : ''}
-    <div class="invchecks">${g.off || (g.item && gearKind(g) !== 'pack') ? `<label title="Off: it is carried, and its bonuses don't count"><input type="checkbox" data-p="gear.${i}.off" data-invert="1" ${g.off ? '' : 'checked'}> worn or held</label>` : ''}${R.comp && !R.comp.none || g.forComp ? `<label title="Its effects go to the companion, not you">${inp(`gear.${i}.forComp`, 'checkbox')} worn by companion</label>` : ''}</div>
+    <div class="invchecks">${g.off || (g.item && gearKind(g) !== 'pack') ? `<label title="Off: it is carried, and its bonuses don't count"><input type="checkbox" data-p="gear.${i}.off" data-invert="1" ${g.off ? '' : 'checked'}> worn or held</label>` : ''}${R.comp && !R.comp.none || g.forComp ? `<label title="Its effects go to the companion, not you">${inp(`gear.${i}.forComp`, 'checkbox')} worn by companion</label>` : ''}${halvedArmorCheck(g)}</div>
     <div class="invlong">${field('Effects (mini-format)', inp(`gear.${i}.effects`))}${field('Note', inp(`gear.${i}.note`))}</div>
     <div class="row"><button class="btn pri" data-gl="done">Done</button><button class="btn" data-gl="del" data-i="${i}">Remove</button></div></div>`;
 }

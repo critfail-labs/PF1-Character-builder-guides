@@ -76,7 +76,7 @@ function planSpells(rec, P, B) {
       const own = ((B.spells || {})[s] || []).filter(can), rest = (P.spells[s] || []).filter(can); // the common list goes on where the build's own ends
       const wanted = [...own]; for (const n of rest) if (wanted.filter(x => x === n).length < rest.filter(x => x === n).length) wanted.push(n);
       const had = (book[s] || []).slice(), new_ = []; for (const n of wanted) { const i = had.indexOf(n); if (i >= 0) had.splice(i, 1); else new_.push(n); }
-      for (let i = 0; new_.length && (book[s] || []).length < K.spd[s].total; i++) { rec.push([spellBookKey(), s], new_[i % new_.length]); out.push(new_[i % new_.length]); }
+      for (let i = 0; new_.length && filled(book[s]) < K.spd[s].total; i++) { rec.push([spellBookKey(), s], new_[i % new_.length]); out.push(new_[i % new_.length]); }
     }
   });
   return out;

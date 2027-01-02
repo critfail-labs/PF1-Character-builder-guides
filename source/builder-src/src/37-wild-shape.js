@@ -6,7 +6,10 @@
    wildShapeCalc() (for the virtual table) ask for a form.
    Rules: Core Rulebook, Druid and Transmutation (Polymorph); Beast Shape I-III, Elemental Body I-IV, Plant Shape I-III,
    Vermin Shape II; Ultimate Wilderness, Shifter. Creatures: D.forms (forms.py). */
-let FORM = null;
+let FORM = null; // the form inForm works out; false: her own body, without the form that is always on
+/** The form that counts now: the one being worked out, otherwise the one that is always on (a skinshaper's under the house rule, 37-skinshaper.js).
+    It is read from the character each time, so every calc(), view and export agrees and nothing has to be switched on or put back. */
+const formNow = () => FORM === null ? skinAlways() : FORM;
 
 /** Size, ability and natural armor changes per kind of form: [{ ability: change }, natural armor]. Penalties are not size bonuses. */
 const FORM_SIZE = {
@@ -196,7 +199,7 @@ const singular = n => n === 'hooves' ? 'hoof' : n.replace(/s$/, ''), MAN_STEPS =
 const worseMan = (a, b) => !b || MAN_STEPS.indexOf(a) <= MAN_STEPS.indexOf(b) ? a : b;
 /** A shape with its own numbers. */
 function fixedForm(x) {
-  const own = sizeNameNow() || 'Medium', f = { n: x.n, size: x.grows ? SIZE_ORDER[SIZE_ORDER.indexOf(own) + 1] : x.size || own, kind: x.kind, spell: x.spell, abil: Object.assign({}, x.abil), nat: x.nat, natEnh: x.natEnh || 0, self: !!x.self, giant: !!x.giant, states: x.states || [], land: x.land, mv: Object.assign({}, x.mv), man: x.man || '', gives: [...x.gives], lost: [], fx: [...(x.fx || [])], monk: x.monk || 0, skin: x.skin, own: !!x.own };
+  const own = raceSizeName() || 'Medium', f = { n: x.n, size: x.grows ? SIZE_ORDER[SIZE_ORDER.indexOf(own) + 1] : x.size || own, kind: x.kind, spell: x.spell, abil: Object.assign({}, x.abil), nat: x.nat, natEnh: x.natEnh || 0, self: !!x.self, giant: !!x.giant, states: x.states || [], land: x.land, mv: Object.assign({}, x.mv), man: x.man || '', gives: [...x.gives], lost: [], fx: [...(x.fx || [])], monk: x.monk || 0, skin: x.skin, own: !!x.own };
   f.atk = x.atk.map(([count, name, dice, secondary]) => ({ count, name, dice: x.self && own === 'Small' ? '1d4' : dice, secondary: !!secondary, crit: '', extra: '' })); return f;
 }
 const splitWords = t => (t || '').split(/,\s*(?![^(]*\))/).filter(x => x && !/see table/.test(x)), bareWord = t => t.replace(/\s*\([^)]*\)/, '');
@@ -246,7 +249,7 @@ function aspectForm(w, aspect) {
   const [size, a4, a8, a15, mark] = majorForm(aspect), vermin = mark === 'V', element = mark === 'E', hybrid = hasArch('Weretouched'), kind = element ? lc(aspect) : vermin ? 'vermin' : 'animal', n = w.n;
   const [abil, nat] = element ? [{}, 0] : hybrid ? [{ Str: 2 }, 2] : FORM_SIZE[kind][size];
   const f = { n: aspect + (hybrid ? ' hybrid' : ''), size: hybrid ? sizeNameNow() || 'Medium' : size, kind, spell: element ? 'Elemental Body I, only what the aspect lists' : vermin ? 'Vermin Shape II' : 'Beast Shape II', abil: Object.assign({}, abil), nat, land: 0, mv: {}, man: '', gives: mark || aspect === 'Bat' || aspect === 'Owl' ? [] : NO_SCENT.has(aspect) ? ['low-light vision'] : ['low-light vision', 'scent'], lost: [], fx: [], atk: [] };
-  const claw = CLAW_DICE.find(d => n >= d[0])[(sizeNameNow() === 'Small') ? 2 : 1], find = k => f.atk.find(a => singular(a.name) === singular(k)), fx = new Map();
+  const claw = diceAt(clawDice(n), sizeNameNow()), find = k => f.atk.find(a => singular(a.name) === singular(k)), fx = new Map();
   for (const step of [a4, n >= 8 && a8, n >= 15 && a15].filter(Boolean)) for (const x of step.split('; ')) {
     let m;
     if ((m = /^(land|burrow|climb|swim|fly) (\d+)(?: (\w+))?$/.exec(x))) { if (m[1] === 'land') f.land = +m[2]; else f.mv[m[1]] = +m[2]; if (m[3]) f.man = m[3]; }
@@ -271,15 +274,15 @@ function wildForm(w, f) {
 }
 
 /** The numbers of the whole character in a form: what calc() gives with the form's body. */
-function inForm(form) { FORM = form; try { return calc(); } finally { FORM = null; } }
+function inForm(form) { const was = FORM; FORM = form; try { return calc(); } finally { FORM = was; } }
 /** Whether armor and shield melt into the form. They stay on in a giant's shape (the polymorph rules name animals, dragons, elementals,
     magical beasts, plants and vermin) and in your own body. */
-const formMelds = () => !!FORM && !FORM.giant && !FORM.self;
-/** The effects while FORM is set. Armor and shields that melt into the form count for nothing, unless they are wild. */
-function formEffects(E) {
+const formMelds = (form = formNow()) => !!form && !form.giant && !form.self;
+/** The effects in a form. Armor and shields that melt into the form count for nothing, unless they are wild. */
+function formEffects(E, FORM) {
   if (FORM.self) return FORM.nat ? [...E, { t: 'ac', type: 'natural', own: true, v: FORM.nat, src: `Wild shape (${FORM.n})` }] : E;
-  const wild = e => /\bwild\b(?! ?shape)/i.test(e.src || '') && /^Gear: /.test(e.src), src = `Wild shape (${FORM.n})`;
-  const melds = formMelds(), out = E.filter(e => !((melds && ((e.t === 'ac' && ['armor', 'shield'].includes(e.type) && /^(Gear|Feat): /.test(e.src || '') && !wild(e)) || ['maxdex', 'acp', 'asf'].includes(e.t))) || (e.t === 'ac' && e.type === 'natural' && !FORM.natEnh && !FORM.own && /^Race: /.test(e.src || '')) || !FORM.own && e.t.startsWith('speed:') && /^Race: /.test(e.src || '') || (/^Size: /.test(e.src || '') && e.t.startsWith('skill:'))));
+  const wild = e => /\bwild\b(?! ?shape)/i.test(e.src || '') && /^Gear: /.test(e.src), src = FORM.own ? FORM.n : `Wild shape (${FORM.n})`;
+  const melds = formMelds(FORM), out = E.filter(e => !((melds && ((e.t === 'ac' && ['armor', 'shield'].includes(e.type) && /^(Gear|Feat): /.test(e.src || '') && !wild(e)) || ['maxdex', 'acp', 'asf'].includes(e.t))) || (e.t === 'ac' && e.type === 'natural' && !FORM.natEnh && !FORM.own && /^Race: /.test(e.src || '')) || !FORM.own && e.t.startsWith('speed:') && /^Race: /.test(e.src || '') || (/^Size: /.test(e.src || '') && e.t.startsWith('skill:'))));
   for (const [a, v] of Object.entries(FORM.abil)) out.push({ t: a, type: v < 0 ? 'untyped' : FORM.kind === 'plant' && FORM.size === 'Medium' && a === 'Con' ? 'enhancement' : 'size', v, src });
   if (FORM.nat) out.push({ t: 'ac', type: 'natural', v: FORM.nat, src }); if (FORM.natEnh) out.push({ t: 'ac', type: 'natural', enh: true, v: FORM.natEnh, src });
   out.push(...parseEffects(sizeEffectsFor(FORM.size, false).join('; '), 'Size: ' + FORM.size), ...parseEffects(FORM.fx.join('; '), src));
@@ -287,13 +290,13 @@ function formEffects(E) {
   return out;
 }
 /** The form's attacks as rows for the Attacks table (attackRows, 30-calc.js). In a giant's shape or your own body your weapons come first. */
-const formKeepsWeapons = () => FORM.giant || FORM.self;
-function formAttacks(M) {
+const formKeepsWeapons = form => form.giant || form.self;
+function formAttacks(M, FORM) {
   const total = FORM.atk.filter(a => a.dice).reduce((t, a) => t + a.count, 0), enh = amuletOfFists();
   const rows = FORM.atk.map(a => { const base = r20Cap(singular(a.name)), dice = featParamFor('Improved Natural Attack', base) ? DIE_UP[a.dice] || a.dice : a.dice;
     return { weapon: r20Cap(a.name) + (a.count > 1 ? ` (${a.count})` : ''), base, cls: 'Wild shape', hand: a.secondary ? 'nat2' : 'nat1', natural: a.secondary ? 'secondary' : 'primary', only: total === 1, abil: hasFeat('Weapon Finesse') && M.Dex > M.Str ? 'Dex' : 'Str', dmgAbil: a.noStr || !dice ? 'none' : 'Str',
-      enh, dmg: dice || '0', crit: a.crit || 'x2', mods: a.multi ? [{ src: 'Aspect', multi: a.multi }] : [], note: [a.extra && 'plus ' + a.extra, formKeepsWeapons() && 'with a weapon attack: −5 and half Str'].filter(Boolean).join(', '), count: a.count }; });
-  if (FORM.monk && !monkLevels()) rows.unshift(Object.assign({ note: 'lethal or nonlethal' }, unarmedRow('Wild shape', M)));
+      enh, dmg: dice || '0', crit: a.crit || 'x2', mods: a.multi ? [{ src: 'Aspect', multi: a.multi }] : [], note: [a.extra && 'plus ' + a.extra, formKeepsWeapons(FORM) && 'with a weapon attack: −5 and half Str'].filter(Boolean).join(', '), count: a.count }; });
+  if (FORM.monk && !monkLevels() && !(FORM.own && C.attacks.some(a => isUnarmed({ a })))) rows.unshift(Object.assign({ note: 'lethal or nonlethal' }, unarmedRow('Wild shape', M)));
   if (FORM.rock) rows.push({ weapon: 'Rock', base: 'Rock', cls: 'Wild shape', hand: 'one', abil: 'Dex', dmgAbil: 'Str', mult: 1.5, dmg: FORM.rock[1], crit: 'x2', note: `range ${FORM.rock[0]} ft.`, mods: [{ src: 'Rock throwing', atk: 1 }] });
   if (FORM.fury && rows.length) { const best = rows.filter(r => r.natural === 'primary').sort((a, b) => dieAvg(b.dmg) - dieAvg(a.dmg))[0]; if (best) rows.push(Object.assign({}, best, { weapon: `Shifter's fury (${lc(best.base)})`, only: false, count: 1, its: [0, -5, -10, -15].slice(0, FORM.fury), note: 'instead of the attacks above' })); }
   return rows;

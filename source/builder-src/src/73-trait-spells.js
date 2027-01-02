@@ -2,11 +2,12 @@
    "Choose any one spell of the enchantment school; its save DC increases by +1" (Eager Performer), "pick three spells on your
    spell list" (Outlander, for the benefits Lore Seeker and Missionary), "you cast all cure spells at +1 caster level" (Student of Faith).
    A row of TRAIT_SPELLS: { n: how many spells the player picks (0: all: names them), sch: only of this school, kind: only for arcane or
-   divine casters, dc, cl: the bonuses, all: "cure" }. The picks are C.traits[i].spell, spell2 and spell3; missing in older saves, which then ask.
+   divine casters, dc, cl: the bonuses, meta: metamagic takes one level less (metaCuts, 69-metamagic.js), top: only up to this spell level, all: "cure" }. The picks are C.traits[i].spell, spell2 and spell3; missing in older saves, which then ask.
    They become the effects "spelldc:charm person" and "spellcl:charm person" ("spellcl:cure": every cure spell). casterCalc (30-calc.js)
    puts them into K.dcSchool and K.clSpell, and everything that shows a spell's DC or caster level asks spellDcMore() and spellClMore().
    "channeldc" is the save DC of channel energy, which Improved Channel raises too. */
 const TRAIT_SPELLS = {
+  'magical lineage': { n: 1, meta: 1 }, 'wayang spellhunter': { n: 1, meta: 1, top: 3 },
   'eager performer': { n: 1, sch: 'enchantment', dc: 1 }, 'student of faith': { n: 0, all: 'cure', cl: 1 },
   'outlander|Lore Seeker': { n: 3, kind: 'arcane', dc: 1, cl: 1 }, 'outlander|Missionary': { n: 3, kind: 'divine', dc: 1, cl: 1 },
 };
@@ -39,7 +40,7 @@ function traitSpellInputs(t, i) {
 /** What the trait does to spells and channeling, in words ("Builder applies"). */
 function traitSpellNote(t) {
   const r = traitSpellRule(t), b = []; if (!t) return '';
-  if (r) { const l = traitSpells(t, r), who = r.all ? 'cure spells' : l.join(', ') || (r.n > 1 ? 'the spells you choose' : 'the spell you choose'); b.push(`${who}: ${[r.cl && `caster level +${r.cl}`, r.dc && `save DC +${r.dc}`].filter(Boolean).join(', ')}${r.kind ? ` (${r.kind} casters)` : ''}`); }
+  if (r) { const l = traitSpells(t, r), who = r.all ? 'cure spells' : l.join(', ') || (r.n > 1 ? 'the spells you choose' : 'the spell you choose'); b.push(`${who}: ${[r.cl && `caster level +${r.cl}`, r.dc && `save DC +${r.dc}`, r.meta && 'metamagic takes a slot one level lower'].filter(Boolean).join(', ')}${r.kind ? ` (${r.kind} casters)` : ''}`); }
   if (TRAIT_CHANNEL[lc(t.n)]) b.push('channel energy save DC +1'); return b.join(' · ');
 }
 /** Problems with the picks, for traitIssues(). */
@@ -47,6 +48,7 @@ function traitSpellIssues(t) {
   const r = traitSpellRule(t); if (!r || !r.n) return []; const out = [], picked = traitSpells(t, r);
   if (picked.length < r.n) out.push({ lvl: 'warn', msg: r.n > 1 ? `Choose the ${r.n} spells below.` : 'Choose the spell below.' });
   if (r.sch) for (const n of picked) if (lc(spellNamed(n).sch) !== r.sch) out.push({ lvl: 'bad', msg: `${n} isn't ${/^[aeiou]/.test(r.sch) ? 'an' : 'a'} ${r.sch} spell.` });
+  if (r.top) for (const n of picked) if (Math.min(...Object.values(spellNamed(n).lv || {})) > r.top) out.push({ lvl: 'bad', msg: `${n} is above ${nth(r.top)} level.` });
   if (r.kind && !(R.casters || []).some(c => c.kind === r.kind)) out.push({ lvl: 'mut', msg: `The spells count once you cast ${r.kind} spells.` });
   return out;
 }

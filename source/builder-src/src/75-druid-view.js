@@ -12,7 +12,7 @@ function companionCalc(R) {
   const advd = P.adv && eff >= P.advLevel && X.advKind !== 'all';
   const G = masterGives(P, eff, hd, (advd && P.adv.size) || P.start.size || 'Medium'), size = G.size; G.feats.push(...animalFeats(P, advd).map(f => [f, P.n])); // what the character's classes and feats give it (75-companion-master.js)
   const abil = {}; const incLv = D.companion_table.filter(r => r[0] <= eff && /Ability score increase/i.test(r[11])).map(r => r[0]);
-  const E = companionGearFx();
+  const E = companionGearFx(size);
   for (const [src, fx] of X.fx) E.push(...parseEffects(fx, src)); E.push(...G.fx);
   const allFeats = [...(C.comp.feats || []), ...X.feats.map(f => f[0]), ...G.feats.map(f => f[0])];
   for (const f of allFeats) { const fx = compFeatEffect(f); if (fx) E.push(...parseEffects(fx, 'Feat: ' + f)); }

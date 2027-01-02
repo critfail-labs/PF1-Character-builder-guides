@@ -217,8 +217,8 @@ function quickSpells() {
     const book = spellBook();
     for (const s of Object.keys(K.spd).map(Number).sort((a, b) => a - b)) {
       if (!scoreAllows(K, s)) continue;
-      const of = SB.spont ? (K.known[s] ? K.known[s].base + K.known[s].extra : 0) : typeof K.spd[s].total === 'number' ? K.spd[s].total - (K.slotLabel === 'school' ? 0 : K.spd[s].dom || 0) : 0;
-      const list = book[s] = book[s] || []; if (list.length >= of) continue; const may = schoolRoom(K, list);
+      const of = SB.spont ? (K.known[s] ? K.known[s].base + K.known[s].extra : 0) : ownCount(K, s);
+      const places = book[s] = book[s] || [], list = places.filter(Boolean); if (list.length >= of) continue; const may = schoolRoom(K, list);
       const order = spellOrder(s, K), told = plannedSpells(K.ci.cls, s), was = list.length;
       if (s && K.ci.cls === 'Wizard' && sinMagic() && of - list.length >= 2) { // the two slots of a Hidden Sin Empire specialist: one spell of the school, twice
         const own = x => lc(x.sch) === lc(sinMagic().school), x = order.find(o => told.some(n => lc(n) === lc(o.n)) && own(spellNamed(o.n))) || order.find(o => own(spellNamed(o.n)));
@@ -230,7 +230,7 @@ function quickSpells() {
         const more = SB.spont || s === 0 ? fresh.map(x => x.n).filter(n => !take.includes(n) && may(n)) : take.length ? take.slice() : [];
         for (let i = 0; take.length < of - list.length && more.length && i < 99; i++) { if ((SB.spont || s === 0) && i >= more.length) break; take.push(more[i % more.length]); }
       }
-      list.push(...take); if (list.length > was) out.push({ label: `${(R.casterCalc || []).length > 1 ? K.ci.cls + ' ' : ''}${s ? nth(s) + '-level spells' : 'Cantrips and orisons'}`, n: list.slice(was) });
+      list.push(...take); for (const n of list.slice(was)) fillSlot(places, n); if (list.length > was) out.push({ label: `${(R.casterCalc || []).length > 1 ? K.ci.cls + ' ' : ''}${s ? nth(s) + '-level spells' : 'Cantrips and orisons'}`, n: list.slice(was) });
     }
     for (const x of K.expanded || []) for (let s = x.top; s > 0 && x.left; s--) { // Expanded Arcana: one spell of the highest level the feat allows
       if (x.left < (s === x.top ? 2 : 1) || !scoreAllows(K, s) || !K.known[s]) continue;

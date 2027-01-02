@@ -42,7 +42,7 @@ const techKind = id => TECH_KINDS.find(k => k.id === id);
 const techAt = id => { const v = C && C.tech && C.tech[id]; return v && techKind(id).levels.some(l => l[0] === v) ? v : ''; };
 const techOn = () => !!C && TECH_KINDS.some(k => techAt(k.id));
 /** Changes whenever a list or a price can change because of these settings or the third-party switch. */
-const techKey = () => TECH_KINDS.map(k => techAt(k.id)).join() + (C && C.gambit ? 'g' : '') + thirdPartyKey();
+const techKey = () => TECH_KINDS.map(k => techAt(k.id)).join() + (C && C.gambit ? 'g' : '') + (C ? gearMadeFor() : '') + thirdPartyKey(); // size: armor and weapons cost more or less
 const techLevelName = id => { const v = techAt(id), k = techKind(id); return v ? k.levels.find(l => l[0] === v)[1] : k.any || 'No limit'; };
 const techPreset = () => TECH_PRESETS.find(([, , t]) => TECH_KINDS.every(k => (t[k.id] || '') === techAt(k.id))) || null;
 
@@ -130,7 +130,7 @@ const gunNeeds = e => techTags().get(e) || [];
 const gunPriced = e => isGun(e) && !/kit|horn/i.test(e.n) && !gunNeeds(e).some(n => /^modern/.test(n));
 const cents = n => Math.round(n * 100) / 100;
 /** The price of a record at this table. */
-const priceOf = rec => rec && rec.gp != null && gunPriced(rec) ? cents(rec.gp * gunRules().rate(rec)) : rec ? rec.gp : null;
+const priceOf = rec => rec && rec.gp != null ? cents(rec.gp * (gunPriced(rec) ? gunRules().rate(rec) : 1) * sizeTimes(rec, 'Cost')) : rec ? rec.gp : null; // 31-size.js
 /** A weapon's proficiency group at this table. */
 const profOf = w => isGun(w) && gunRules().prof || w.prof;
 /** With guns everywhere a gunslinger "loses the gunsmith class feature and instead gains the gun training class feature at
@@ -147,7 +147,7 @@ const GUN_RATES = [1, 0.25, 0.1];
 function gunReprice(g) {
   const A = gearArms(g), e = A ? A.e : findItem(g.item); if (!gunPriced(e) || e.gp == null) return null;
   const q = g.made ? armsQuote(g.made) : null, total = q ? q.total : A ? armsPrice(A) : priceOf(e); if (total == null) return null;
-  const n = gearQty(g), rest = total - priceOf(e), at = r => cents((e.gp * r + rest) * n), now = at(gunRules().rate(e));
+  const n = gearQty(g), rest = total - priceOf(e), at = r => cents((e.gp * r * sizeTimes(e, 'Cost') + rest) * n), now = at(gunRules().rate(e));
   if (Math.abs(+g.market - now) < 0.01 || !GUN_RATES.some(r => Math.abs(+g.market - at(r)) < 0.01)) return null;
   return { g, now, full: q ? q.mundane : null };
 }

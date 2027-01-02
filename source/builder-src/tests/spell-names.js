@@ -27,8 +27,8 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
       withCaster(K, () => { const b = spellBook(); for (const s of Object.keys(K.spd).map(Number)) b[s] = listSpells(s).filter(x => { const k = lc(x.n); if (seen.has(k)) return false; seen.add(k); return true; }).map((x, i) => x.n + (i % 7 ? '' : ' (extended)')); });
       const all = Object.values(C[K.SB.spont ? K.store.spells : K.store.prepared]).flat(); if (!all.length) continue;
       tab = 'spells'; render(); const v = document.getElementById('view');
-      none(`${cls}: not found on the Spells tab`, [...v.querySelectorAll('.chip')].filter(x => /not found/.test(x.textContent)).map(x => x.textContent));
-      const shown = new Set([...v.querySelectorAll('.chip [data-spell]')].map(x => lc(spellNamed(x.dataset.spell).n))); none(`${cls}: without a link there`, all.filter(x => !shown.has(lc(spellNamed(x).n))));
+      none(`${cls}: not found on the Spells tab`, [...v.querySelectorAll('.chip,.slotrow')].filter(x => /not found/.test(x.textContent)).map(x => x.textContent));
+      const shown = new Set([...v.querySelectorAll(':is(.chip,.slotrow) [data-spell]')].map(x => lc(spellNamed(x.dataset.spell).n))); none(`${cls}: without a link there`, all.filter(x => !shown.has(lc(spellNamed(x).n))));
       const onSheet = new Set([...new DOMParser().parseFromString(withCaster(K, () => sheetSpells(K)), 'text/html').querySelectorAll('[data-spell]')].map(x => (spellNamed(x.dataset.spell) || {}).n)); none(`${cls}: without a link on the sheet`, all.filter(x => !onSheet.has(spellNamed(x).n)));
       const inPlay = new Set([...new DOMParser().parseFromString(VIEWS.play(R), 'text/html').querySelectorAll('[data-spell]')].map(x => (spellNamed(x.dataset.spell) || {}).n)); none(`${cls}: without a link in Play`, Object.entries(bookWithBonus(K)).filter(([s]) => +s && typeof K.spd[s].total === 'number').flatMap(x => x[1]).filter(x => !inPlay.has(spellNamed(x).n)));
       none(`${cls}: no description in the exports`, r20AllSpells(R).filter(x => !x.info.desc || !x.info.school).map(x => x.info.name).filter(x => (spellNamed(x) || {}).sch));
@@ -45,9 +45,9 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     want('a limit stays', readBloodline(optFind('bloodline', 'Elemental Bloodline')).spells[8], 'Summon Monster VIII (elementals only)'); want('misprints', [readBloodline(optFind('bloodline', 'Aquatic Bloodline')).spells[2], domainSpellsOf(domainRec('Souls Subdomain'))[6]].join(), 'Slipstream,Antilife Shell');
     none('archetype spells', ARCH_SPELLS.flatMap(r => [...Object.values(r.add || {}).flatMap(x => x.split(', ')), ...(r.known || []).flatMap(x => x[2].split(', '))]).filter(x => !spellNamed(x)));
     for (const cls of Object.keys(D.classes).filter(c => D.classes[c].cast)) { C = blankFor(cls); C.level = 20; for (const a of Object.keys(C.pointBuy)) C.pointBuy[a] = 18; ensureLevels(); render(); quickSpells(); tab = 'spells'; render();
-      const v = document.getElementById('view'); none(`${cls}: quick fill, not found`, [...v.querySelectorAll('.chip')].filter(x => /not found/.test(x.textContent)).map(x => x.textContent)); }
+      const v = document.getElementById('view'); none(`${cls}: quick fill, not found`, [...v.querySelectorAll('.chip,.slotrow')].filter(x => /not found/.test(x.textContent)).map(x => x.textContent)); }
     C = blankFor('Wizard'); C.level = 9; ensureLevels(); C.prepared = { 5: ['Summon Monster V'] }; tab = 'spells'; render();
-    const link = document.querySelector('#view .chip [data-spell]'); want('a click opens it', opens(link), true);
+    const link = document.querySelector('#view :is(.chip,.slotrow) [data-spell]'); want('a click opens it', opens(link), true);
 
     /* a character saved before */
     const old = fromSaved({ cls: 'Wizard', level: 20, rev: 44, prepared: { 5: ['Summon Monster 5 (Summon Monster V)', 'Teleport', 'My Own Spell'], 7: ['Summon Monster 5 (Summon Monster V) (extended)'] } });

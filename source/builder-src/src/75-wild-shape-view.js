@@ -25,14 +25,14 @@ function wildShapeCard(R) {
   const forms = guideForms(), rules = `<details><summary class="small">Rule text</summary><pre style="white-space:pre-wrap;font:12.5px/1.45 Georgia,serif">${esc(w.rule && w.rule.skin ? skinRuleText() : wildShapeText(w.cls || C.cls))}</pre></details>`;
   if (w.none) return `<div class="card"><h2>${esc(w.title || 'Wild shape')} ${link}</h2><div class="issue">${esc(w.none)}</div></div>`;
   const c = wildChoice(R); if (!c) return `<div class="card"><h2>Wild shape ${link}</h2><p class="hint">${w.kind === 'shifter' ? 'Choose an aspect above and the numbers of its major form appear here.' : 'No forms yet at this level.'}</p></div>`;
-  const X = inForm(c.form), box = (l, v, sub) => statBox('', l, v, null, sub), plain = plainMode();
-  let h = `<div class="card" id="wildCard"><h2>${esc(formTitle(w, c.form))} <span class="small mut">${esc(formShownSize(c.form))} ${esc(c.form.kind)}${elementalKind(c.form.kind) ? ' elemental' : ''}, ${formUses(w, R)}</span> ${link}</h2><div class="row">`;
+  const always = !!c.form.own, before = always ? inForm(false) : R, X = always ? R : inForm(c.form), box = (l, v, sub) => statBox('', l, v, null, sub), plain = plainMode();
+  let h = `<div class="card" id="wildCard"><h2>${esc(formTitle(w, c.form))} <span class="small mut">${esc(formShownSize(c.form))} ${esc(c.form.kind)}${elementalKind(c.form.kind) ? ' elemental' : ''}, ${always ? 'always on' : formUses(w, R)}</span> ${link}</h2><div class="row">`;
   if (w.kind === 'shifter') h += `<label>Major form ${sel('wildForm', c.list.map(f => [f.n, f.n]))}</label>`;
   else if (!c.form.own) { datalist('wildForms', c.list.map(f => f.n).join('|'), () => c.list.map(f => `<option value="${esc(f.n)}" label="${esc(formSizeKind(f).join(' '))}">`).join(''));
     h += `<label>Form ${inp('wildForm', 'text', `list="wildForms" style="width:220px" placeholder="${esc(c.f.n)}" autocomplete="off"`)}</label><span class="small mut">${c.list.length} forms at your level${C.wildForm && !c.chosen ? `. <span class="bad">${esc(C.wildForm)} is not one of them</span>, so this shows ${esc(c.f.n)}` : ''}</span>`; }
   h += `</div>${w.rule.skin ? skinCardPart(w, c.form) : ''}${w.says.map(t => `<div class="issue">${esc(t)}</div>`).join('')}
-    <div class="grid" style="margin-top:8px">${ABIL.map(a => box(a, `${abilText(X.abil[a])} <span class="small">(${sgn(X.mod[a])})</span>`, X.abil[a].total !== R.abil[a].total ? `was ${R.abil[a].total}` : '')).join('')}</div>
-    <div class="grid" style="margin-top:8px">${box('AC', X.ac.total, `touch ${X.touch.total}, flat-footed ${X.ff.total}`)}${box('HP', formHp(X), X.hp.raw !== R.hp.raw ? `${sgn(X.hp.raw - R.hp.raw)} from Con` : 'unchanged')}${box('Fort', sgn(X.save.fort.total))}${box('Ref', sgn(X.save.ref.total))}${box('Will', sgn(X.save.will.total))}${box('Init', sgn(X.init.total))}${box('CMB / CMD', sgn(X.cmb.total) + ' / ' + X.cmd.total)}</div>
+    <div class="grid" style="margin-top:8px">${ABIL.map(a => box(a, `${abilText(X.abil[a])} <span class="small">(${sgn(X.mod[a])})</span>`, X.abil[a].total !== before.abil[a].total ? `${always ? 'without' : 'was'} ${before.abil[a].total}` : '')).join('')}</div>
+    <div class="grid" style="margin-top:8px">${box('AC', X.ac.total, `touch ${X.touch.total}, flat-footed ${X.ff.total}`)}${box('HP', formHp(X), X.hp.raw !== before.hp.raw ? `${sgn(X.hp.raw - before.hp.raw)} from Con` : 'unchanged')}${box('Fort', sgn(X.save.fort.total))}${box('Ref', sgn(X.save.ref.total))}${box('Will', sgn(X.save.will.total))}${box('Init', sgn(X.init.total))}${box('CMB / CMD', sgn(X.cmb.total) + ' / ' + X.cmd.total)}</div>
     ${formRows(c.form, X).map(([l, t]) => `<p class="small"><b>${l}:</b> ${t}</p>`).join('')}`;
   // the kinds an archetype adds (giants, vermin, oozes) and shapes with their own numbers get a table each; the rest share one
   const own = (w.rule.more || []).map(m => [`${r20Cap(m.k)} forms from your archetype`, c.list.filter(f => f.rec && f.rec.k === m.k && moreFor(w, f.rec)), 40]), fixed = c.list.filter(f => f.fixed), rest = c.list.filter(f => f.rec && !moreFor(w, f.rec));
@@ -48,7 +48,9 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-act=
 const formShownSize = form => { const was = FORM; FORM = form; try { return form.states.length ? grownSize() : form.size; } finally { FORM = was; } };
 /** The block on page 3 of the sheet. */
 function wildSheetCard(R) {
-  const c = wildChoice(R); if (!c) return ''; const X = inForm(c.form);
+  const c = wildChoice(R); if (!c) return '';
+  if (c.form.own) return `<div class="card"><h2>${esc(c.form.n)} <span class="small mut">${formIsOn(R) ? 'always on' : 'not active'}</span></h2><p class="small">${esc(skinLine(c.form))}</p></div>`;
+  const X = inForm(c.form);
   return `<div class="card"><h2>${esc(c.form.n)} <span class="small mut">${esc(formShownSize(c.form))}, ${formUses(c.w, R)}</span></h2><p class="small">${ABIL.map(a => `${a} ${abilText(X.abil[a])}`).join(', ')}</p>
   <p class="small">AC <b>${X.ac.total}</b> (touch ${X.touch.total}, flat-footed ${X.ff.total}) · HP <b>${formHp(X)}</b> · Fort ${sgn(X.save.fort.total)} Ref ${sgn(X.save.ref.total)} Will ${sgn(X.save.will.total)} · Init ${sgn(X.init.total)} · CMB ${sgn(X.cmb.total)} CMD ${X.cmd.total}</p>
   ${formRows(c.form, X).filter(([l]) => l !== 'Counted' && l !== 'Not in this form').map(([l, t]) => `<p class="small"><b>${l}</b> ${t}</p>`).join('')}</div>`;

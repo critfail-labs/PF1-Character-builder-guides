@@ -76,7 +76,7 @@ function borrowedFeatures() {
   return [{ n: b.n, cls: SOUL_CLASS, n0: 1, l: 1, last: 1, rep: null, note: [sub && sub.n, says].filter(Boolean).join('; ') }];
 }
 const borrowedText = () => { const b = borrowed(); if (!b) return ''; const sub = borrowedSub(b); return [b.text, sub && sub.text && `${sub.n}\n${sub.text}`].filter(Boolean).join('\n\n'); };
-const borrowedSource = () => { const b = borrowed(); return `Gambit house rule R0042: Orthodoxy Soul, ${b ? `${b.cls} ability` : 'class ability'} as a level ${C.level} ${b ? lc(b.cls) : 'character'}${b && b.ask ? ' (ASK YOUR GM)' : ''}`; };
+const borrowedSource = () => { const b = borrowed(); return `Orthodoxy Soul (house rule)${b ? `, ${b.cls} ${C.level}` : ''}`; };
 
 /** The picker on the SoulKind tab. */
 function orthodoxyTool(R) {

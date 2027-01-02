@@ -1,4 +1,4 @@
-# MF1 Character Builder v0.61 (50 classes): source
+# MF1 Character Builder v0.62 (50 classes): source
 
 One offline HTML page that builds MathFinder 1st Edition characters, with ratings and build paths from the project's class, prestige and mythic guides. This folder makes that page. Three files go with this one:
 
@@ -42,7 +42,7 @@ Two ways to make a new page (from this folder; use `python3 -I`):
 1. **Full build** when the rules data, a guide or `build_data.py` changed:
 
        python3 -I build_data.py <builder-ref folder> data.json <class guide folder> <prestige guide folder>
-       python3 -I assemble.py "MathFinder 1e Character Builder v0.61 (50 classes).html"     # --plain: unpacked page for debugging
+       python3 -I assemble.py "MathFinder 1e Character Builder v0.62 (50 classes).html"     # --plain: unpacked page for debugging
 
    `build_data.py` takes, in each subfolder of each guide folder, the file with the highest ` vX.Y.json` version, so the guide folders must hold one subfolder per guide (rebuild symlinked folders if the guides sit flat, as in `Guide Data/`). Mini guides that aren't class guides (for example the Warpriest Racial Traits guide in `class-guides/output/`) must be left out of the folder you pass. The guide PDFs on the PC must be the same versions the data was built from, or the "guide p.N" links land on the wrong page.
 
@@ -137,6 +137,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 25-ratings.js | build focus (`focusPath`, `focusInfo`: names a guide build path mentions, `ROLE_TAGS`: path roles to spell role tags) and the one list order every list uses (`rankInfo`, `rankCmp`, `fitTag`, `starLabel`, `rankKey`) |
 | 30-calc.js | every derived number, with breakdowns; feat slots (incl. archetype bonus feats) and feat prerequisite check (`checkFeat`, `classReq` with `counts_as`) |
 | 31-speed.js | land speed (`raceSpeeds` gives an alternate trait's): armor slowdown, fast movement, and what lifts either (`FAST_MOVE`, `FULL_SPEED`, `landSpeed`) |
+| 31-size.js | everything that follows from size: what makes a character grow, the dice chart, armor made for Tiny creatures (half bonus), cost and weight of gear by size, weapons of the wrong size, space and reach, ability changes of polymorph spells |
 | 32-class-bonuses.js | AC, saves, CMB, damage reduction and trapfinding from class features (`CLASS_AC`, `CLASS_SAVES`, `CLASS_EFFECTS`, `maneuverTraining`) and Shield Focus |
 | 33-archetype-bonuses.js | an archetype's hit die, skill ranks, base attack and saves (`ARCH_FRAME`), its always-on bonuses (`ARCH_BONUS`), ability scores it uses in place of or on top of the usual one (`ARCH_ABIL`, `ARCH_SWAP`), bonus feats its text doesn't name in the usual words (`ARCH_GIVES`). Must load after 32-class-bonuses.js |
 | 33-archetype-feats.js | bonus feats an archetype gives as a choice (`ARCH_FEAT_PICKS`) |
@@ -236,6 +237,9 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 69-popups.js | pop-up windows (welcome, search, compare, one-page summary, build guides): `popupHtml` makes and opens one, `popupClose` closes it; a click beside it and Esc close it |
 | 69-spell-alignment.js | spells a divine caster can't cast because of its alignment or its deity's (`spellBarred`) |
 | 69-occult-focus.js | the Gambit spell of the day (Occult Focus trait with its boon): which spells fit and at which level (`fairSpellLevel`), its card on the Spells tab |
+| 69-metamagic.js | metamagic: the table of feats with the slot levels they cost, reading and writing it in a spell's brackets, what makes it cheaper, when a feat does nothing for a spell |
+| 69-spell-slots.js | prepared spells slot by slot: what each slot holds, spent marks (`C.used`), moving, casting, losing one for another spell, rods, pearls of power |
+| 70-slots-view.js | the slots on the Spells tab, the sheet and in Play, and everything clicked or dragged there |
 | 69-spells-off-list.js | spells typed on a list that the class can't have there (`offListSpells`), marked on the Spells tab, in the steps and in Rulings |
 | 70-gear-slots.js | the equipment slots beside "Worn and held": the figure (`WORN_SLOTS`, `slotPicture`), what is where (`slotFill`; `placesOf` reads the spellings of the rules files, `gearPlaces` a row), the box with taking off, putting on and adding, and the Gambit tool slots |
 | 70-gear-figure.js | the figure of the equipment slots, as SVG |
@@ -449,6 +453,7 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `eidolons.js` | eidolon rules, defenses against the subtype texts, weapons, archetypes, every guide build at levels 1 to 20 with and without The Elephant in the Room, the guide pages at three widths |
 | `wild-shape.js` | the character in animal, elemental, plant and vermin forms, uses a day, every archetype and shifter aspect, the card and the sheet |
 | `skinshaper.js` | skinshaping by the book and with the Gambit rule: bonus types, one ability per list, every shape, the card, saves |
+| `size.js` | every size from Fine to Colossal: armor, weapons, cost and weight, space and reach, growth, polymorph, the exports |
 | `sources.js` | every exported row in all three export files starts with a readable Source line (63 characters: hand-filled Cavalier, multiclass, gestalt, mythic, Gambit homebrew, caster guide builds, every class at 12); `--show` prints the labels |
 | `companion-cohort.js` | companion archetypes on the stat block (Warcat of Hidden Lightning God, requirements, clashes, advancement swaps), the picker, Leadership score and cohort limit, Make the cohort |
 | `technology.js` | technology level: the section, presets, what every list leaves out, the five gun levels, gun prices, gun training in place of gunsmith, Rulings items, metals, kits and Quick build in every preset, phone width |

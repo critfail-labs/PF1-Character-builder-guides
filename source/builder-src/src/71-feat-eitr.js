@@ -16,7 +16,7 @@ const EITR_FREE = [
   { n: 'Power Attack', bab: 1, via: 'Risky Strike' },
   { n: 'Deadly Aim', bab: 1, via: 'Risky Strike' },
   { n: 'Combat Expertise', bab: 1, via: 'Defensive Stance' },
-  { n: 'Weapon Finesse', bab: 0, via: 'finesse weapons (Equipment Errata)' },
+  { n: 'Weapon Finesse', bab: 0, via: 'finesse weapons' },
 ];
 const EITR_FREE_SET = new Set(EITR_FREE.map(x => lc(x.n)));
 const EITR_REMOVED = new Map(Object.entries((D.eitr || {}).removed || {}).map(([k, v]) => [lc(k), v]));

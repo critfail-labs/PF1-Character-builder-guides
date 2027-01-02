@@ -83,8 +83,10 @@ function skinSelf(n) {
   const base = HOUSE_BASE.filter(([k]) => C.skin.base[k]), used = houseSteps(n).map(x => x.used), size = houseSize();
   const words = [...base.filter(([k, , mv]) => !mv && !(k === 'dark' && used.some(o => o.id === 'dark'))).map(x => x[1]), 'Improved Unarmed Strike', ...used.filter(o => !o.mv && !o.fx).map(o => o.n)];
   return { at: 4, n: 'Skinshaping', kind: 'humanoid', size, spell: 'Alter Self', abil: houseSizes()[size], nat: 0, mv: Object.assign({}, ...base.map(x => x[2] || {}), ...used.map(o => o.mv || {})), man: (used.find(o => o.man) || {}).man || '',
-    giant: true, own: true, monk: n - 3, atk: [], gives: [...new Set(words)], fx: [...skinAbilityFx(n), ...used.map(o => o.fx).filter(Boolean)] };
+    giant: true, own: true, monk: n - 3, atk: [], gives: [...new Set(words)], fx: [...skinAbilityFx(n), ...used.map(o => o.fx).filter(Boolean), ...words.map(skinSense).filter(Boolean)] };
 }
+/** "darkvision 60 ft." as an effect, so it stands among the senses; '' for what is no sense. */
+const skinSense = t => { const m = /^(darkvision|low-light vision|scent)(?: (\d+) ft\.)?$/.exec(t); return m ? `sense:${m[1]} =${m[2] || 0}` : ''; };
 /** The ability each +2 goes to: [{ at, a, can }]. Without a pick, or with one past +4, it is the spellcasting ability, then Constitution. */
 function skinAbilities(n) {
   const got = {}, out = [];
@@ -109,4 +111,11 @@ function skinSource() {
   return { cls: 'Druid', n, kind: 'druid', uses: druidShapes(n, {}, wildLink()), base: n + wildLink(), says: [], rule: { title: 'Skinshaping', skin: true, kinds: [], fixed: skinHouse() ? [skinSelf(n)] : skinShapes().map(s => skinForm(s, n)) } };
 }
 /** The monk level a shape's unarmed strike counts as; 0 outside one. */
-const skinMonk = () => FORM && FORM.monk || 0;
+const skinMonk = () => (formNow() || {}).monk || 0;
+/* ----- always on -----
+   Under the house rule the form counts all the time (2027-01-02): formNow() (37-wild-shape.js) asks skinAlways(), so the sheet, Play, Roll20 and
+   every export have its numbers. SKIN_OUT is a switch on the Play screen for the moment the form ends; only the numbers at the table follow it. */
+const SKIN_OUT = 'Out of skinshaping';
+/** Her druid level when the form is always on, otherwise 0. */
+const skinHeld = () => { const n = skinHouse() && hasArch(SKIN_ARCH) ? levelsIn('Druid', C.level) : 0; return n >= 4 ? n : 0; };
+const skinAlways = () => { const n = TABLE && TABLE.opts.includes(SKIN_OUT) ? 0 : skinHeld(); return n ? framed('skin form ' + n, () => fixedForm(skinSelf(n))) : null; };

@@ -29,8 +29,15 @@ function r20KeyRows(rows) {
   const seen = {}; for (const r of rows) { r.n = r20RowName((r.f[R20_NAMEFIELD(r.sec)] || [''])[0]); const k = r.sec + '|' + (lc(r.n) || '#' + r.id); seen[k] = (seen[k] || 0) + 1; r.key = k + '|' + seen[k]; } return rows;
 }
 
-/** What an item does as the export wrote it into the notes ("Source: Bought, 750 gp; AC armor +4; my own note"). */
-const r20NoteEffects = t => /^Source: /.test(t) ? t.split('; ').slice(1).filter(x => /^(AC|saves?|fort|ref|will|init|Str|Dex|Con|Int|Wis|Cha|skills?|skill:.+|speed|hp|cmb|cmd|attack|damage|maxdex|acp|asf)\b.*[+=]-?\d+/.test(x)).join('; ') : '';
+/** How the export starts an item's notes: "Bought for 750 gp; +4 AC (armor); my own note", before v0.62 "Source: Bought, 750 gp; AC armor +4; ...". */
+const GEAR_START = /^(?:Source: [^;]*|(?:(?:Bought|Crafted) for [\d,.]+ gp|Bought|Crafted|Found)(?:, custom item)?(?:, homebrew)?)(?:;\s*|$)/;
+/** What an item does as the export wrote it there: { fx: as the builder counts it, rest: the notes without all that }. */
+function r20NoteEffects(t, item, guess) {
+  if (!GEAR_START.test(t)) return { fx: '', rest: t }; const parts = t.replace(GEAR_START, '').split('; '), said = parts.length ? gearSaid(parts[0]) : '';
+  if (said || (guess && parts[0] === gearSays({ item, effects: guess }))) return { fx: said, rest: parts.slice(1).join('; ') };
+  const own = r20RawEffects(parts); return { fx: own, rest: parts.join('; ').replace(guess && parts.join('; ').startsWith(guess) ? guess : own, '').replace(/^[;\s]+/, '') };
+}
+const r20RawEffects = parts => parts.filter(x => /^(AC|saves?|fort|ref|will|init|Str|Dex|Con|Int|Wis|Cha|skills?|skill:.+|speed|hp|cmb|cmd|attack|damage|maxdex|acp|asf|dr|sr|resist:.+|immune:.+)\b.*[+=]-?\d+/.test(x)).join('; ');
 /** Roll20's sheet lowers AC, speed and skills of an overloaded character, and it weighs coins too. Says so, or ''. */
 function r20LoadNote(v) {
   const load = lc(v('encumbrance')); if (!/^(medium|heavy|over)$/.test(load)) return '';
@@ -38,10 +45,13 @@ function r20LoadNote(v) {
   return `Roll20 counts this character as ${load === 'over' ? 'overloaded' : `carrying a ${load} load`}${lb ? ` (${lb} lb)` : ''}, which lowers AC, speed and some skills on the sheet. The builder doesn't count weight.${coins >= 1 ? ` ${coins} lb of it is coins: untick the box beside the coins' weight on the sheet's gear list and the numbers go back up, there and here.` : ''}`;
 }
 
-/** Where the export says a row came from: { lvl, cls, n, text } of "Source: Level 3 · Slayer level 2: ranger combat style". */
+/** Where the export says a row came from: { lvl, cls, n, text, old, general } of "Source: Level 3, Slayer 2: ranger combat style",
+    or null when it names no level. old: written before v0.62, "Level 3 · Slayer level 2: ranger combat style". general: a feat of every odd level. */
 function r20Source(t) {
-  const m = /^Source: (Level (\d+) · ([^\n]*))/.exec(S(t)); if (!m) return null;
-  const c = /^(.+?) level (\d+)\b/.exec(m[3]); return { text: m[1].trim(), lvl: +m[2], cls: c ? r20ClassOf(c[1].replace(/^.* archetype, /, '')) : null, n: c ? +c[2] : 0 };
+  const line = (/^Source: ([^\n]*)/.exec(S(t)) || [])[1]; if (!line) return null; const m = /^(Level (\d+) · (.*))$/.exec(line);
+  if (!m) { const lv = /^Level (\d+)\b,? ?/.exec(line), x = /^(.+?) (\d+)(?=$|[:, (])/.exec(lv ? line.slice(lv[0].length) : line), cls = x ? r20ClassOf(x[1]) : null;
+    return lv || cls ? { text: line.trim(), lvl: lv ? +lv[1] : +x[2], cls, n: cls ? +x[2] : 0, old: false, general: /^Level \d+ feat$/.test(line.trim()) } : null; }
+  const c = /^(.+?) level (\d+)\b/.exec(m[3]); return { text: m[1].trim(), lvl: +m[2], cls: c ? r20ClassOf(c[1].replace(/^.* archetype, /, '')) : null, n: c ? +c[2] : 0, old: true, general: /^General feat/.test(m[3]) };
 }
 /** The class of each level. left: { class: levels }; at: what is known, { level: [class, class level] }; first: the
     order to prefer (a character the builder has). Returns { order, sure }, or null when what is known doesn't fit. */
@@ -69,17 +79,17 @@ const R20_TAKE = {
   feats(n, v) {
     if (chosenFeats().some(f => lc(r20RowName(f.n)) === lc(n))) return true;
     const rec = findFeat(n), open = featSlots().filter(s => s.bonus == null && !s.fixed && !C.feats[s.key]);
-    const from = r20Source(v('description')), told = from && (open.find(s => featSource({ lvl: s.lvl, slot: s }) === from.text) || open.find(s => s.lvl === from.lvl && /^c\d+$/.test(s.key) && /^General feat/.test(from.text.split(' · ')[1])));
+    const from = r20Source(v('description')), told = from && (open.find(s => featSource({ lvl: s.lvl, slot: s }) === from.text) || open.find(s => s.lvl === from.lvl && /^c\d+$/.test(s.key) && from.general)
+      || (from.old && open.find(s => { if (s.lvl !== from.lvl) return false; if (/· Racial trait/.test('· ' + from.text.split(' · ')[1])) return /^r(ace|f)/.test(s.key); const at = r20Source('Source: ' + featSource({ lvl: s.lvl, slot: s })); return !!from.cls && !!at && at.cls === from.cls && at.n === from.n; })));
     const s = told || (rec ? open.find(s => (!s.allow || s.allow.ok(rec)) && !checkFeat(n, s.lvl, s).bad.length) || open.find(s => !s.allow) : open.find(s => !s.allow));
     if (s) C.feats[s.key] = n; else C.bonusFeats.push({ n, lvl: C.level, why: FROM_R20 });
     if (!rec) C.featDesc = Object.assign({}, C.featDesc, { [n]: r20Text(v('description') || v('benefits')) });
     return true;
   },
   gear(n, v) {
-    if (!n) return false; const it = findItem(n), qty = Math.max(1, r20Num(v('quantity')) || 1), cost = parseFloat(S(v('cost')).replace(/[^\d.]/g, '')), fx = gearEffectGuess(n, '') || r20NoteEffects(v('notes'));
-    const inside = HOLDS_LINE.exec(S(v('notes'))); // 56-homebrew-gear.js
+    if (!n) return false; const it = findItem(n), qty = Math.max(1, r20Num(v('quantity')) || 1), cost = parseFloat(S(v('cost')).replace(/[^\d.]/g, '')), guess = gearEffectGuess(n, ''), inside = HOLDS_LINE.exec(S(v('notes'))), said = r20NoteEffects(S(v('notes')).replace(HOLDS_LINE, ''), n, guess), fx = guess || said.fx; // 56-homebrew-gear.js
     C.gear.push({ item: n, ...(inside ? { holds: inside[1].trim() } : {}), market: Number.isFinite(cost) ? cost * qty : it && it.gp != null ? priceOf(it) * qty : 0, how: 'bought', effects: fx,
-      note: [qty > 1 ? `${qty} of them` : '', S(v('notes')).replace(HOLDS_LINE, '').replace(/^Source: [^;]*;?\s*/, '').replace(fx, '').replace(/^[;\s]+/, ''), S(v('special'))].filter(Boolean).join('; ') }); return true;
+      note: [qty > 1 ? `${qty} of them` : '', said.rest, S(v('special'))].filter(Boolean).join('; ') }); return true;
   },
   acitems(n, v) {
     if (!n) return false; const have = C.gear.find(g => lc(g.item) === lc(n)); if (have && r20Num(v('equipped')) === 0) have.off = true; if (have && have.effects) return true;
@@ -139,7 +149,7 @@ function r20TakeSpell(row, n, v) {
   const lv = +row.sec.slice(6), list = R.casterCalc.slice(0, 2), K = list[(r20Num(v('spellcaster')) || 1) - 1] || list[0]; if (!n || !K || !Number.isInteger(lv)) return false;
   if (isDaySpell(n)) { C.daySpell = spellParts(n).base; return true; } // 69-occult-focus.js
   const field = K.SB.spont ? K.store.spells : K.store.prepared, book = C[field] = C[field] || {}, name = spellNamed(n) ? normSpellName(n) : n;
-  (book[lv] = book[lv] || []).push(name); return true;
+  fillSlot(book[lv] = book[lv] || [], name); return true;
 }
 
 /* ----- totals ----- */
@@ -170,7 +180,7 @@ function r20TakeOff(sent, rows) {
     if (r.sec === 'gear') { const i = C.gear.findIndex(g => is(g.item)); if (i >= 0) { C.gear.splice(i, 1); hit = true; } }
     else if (r.sec === 'feats') { const k = Object.keys(C.feats).find(k => C.feats[k] && is(C.feats[k]) && featSlots().some(s => s.key === k)), i = C.bonusFeats.findIndex(b => is(b.n)); if (k) { delete C.feats[k]; hit = true; } else if (i >= 0) { C.bonusFeats.splice(i, 1); hit = true; } }
     else if (isDaySpell(r.n)) { if (spellParts(r.n).base === C.daySpell) { C.daySpell = ''; hit = true; } }
-    else if (/^spell-\d$/.test(r.sec)) { const lv = r.sec.slice(6), K = R.casterCalc.slice(0, 2)[(r20Num((r.f.spellcaster || [''])[0]) || 1) - 1] || R.casterCalc[0], l = K && ((K.SB.spont ? C[K.store.spells] : C[K.store.prepared]) || {})[lv], i = l ? l.findIndex(n => n && is(n)) : -1; if (i >= 0) { l.splice(i, 1); hit = true; } }
+    else if (/^spell-\d$/.test(r.sec)) { const lv = r.sec.slice(6), K = R.casterCalc.slice(0, 2)[(r20Num((r.f.spellcaster || [''])[0]) || 1) - 1] || R.casterCalc[0], l = K && ((K.SB.spont ? C[K.store.spells] : C[K.store.prepared]) || {})[lv], i = l ? l.findIndex(n => n && is(n)) : -1; if (i >= 0) { if (K.SB.spont) l.splice(i, 1); else { l[i] = ''; trimSlots(l); } hit = true; } } // the other prepared slots keep their places
     if (hit) off.push(r.n); }
   return off;
 }
