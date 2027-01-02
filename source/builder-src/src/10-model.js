@@ -56,9 +56,9 @@ function fromSaved(j) {
   tidySaved(c); c.rev = REV; return c;
 }
 /* Changes a save from an older version needs, in order. rev is the version (0.13 -> 13) that first needs it.
-   Saves before v0.13 carry no rev. Not every version needs a step: v0.23, v0.24, v0.30, v0.31, v0.32, v0.33, v0.37, v0.38, v0.44, v0.49, v0.50, v0.51, v0.53, v0.54, v0.55, v0.56, v0.56.1, v0.57 to v0.62 had none, but raise rev so that other
+   Saves before v0.13 carry no rev. Not every version needs a step: v0.23, v0.24, v0.30, v0.31, v0.32, v0.33, v0.37, v0.38, v0.44, v0.49, v0.50, v0.51, v0.53, v0.54, v0.55, v0.56, v0.56.1, v0.57 to v0.63 had none, but raise rev so that other
    tools (the virtual table) can tell which rules a save's numbers already include. */
-const REV = 63;
+const REV = 64;
 const MIGRATIONS = [
   // v0.13: race traits whose numbers the builder now fills in (Fast, Climb, Swim, Flight...) were saved with a blank effect
   { rev: 13, run: c => { const seen = {}; for (const t of (c.race && c.race.traits) || []) { seen[t.n] = (seen[t.n] || 0) + 1; const d = RB.traits.get(lc(t.n));

@@ -8,7 +8,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   const url = 'file://' + path.resolve(process.argv[2]), open = async to => { await page.goto(to); await page.waitForFunction(() => typeof C !== 'undefined' && C && !STARTING && document.querySelector('#tabs button')); };
   const ev = (f, a) => page.evaluate(f, a); await open(url);
   ok('the start reads none of it', await ev(() => !FR.feats));
-  const make = (cls, more = {}) => ev(([cls, more]) => { C = Object.assign(blankFor(cls), { level: 9 }, more); PREFS.plain = false; ensureLevels(); tab = 'feats'; render(); }, [cls, more]);
+  const make = (cls, more = {}) => ev(([cls, more]) => { C = Object.assign(blankFor(cls), { level: 9 }, more); PREFS.plain = false; ensureLevels(); PREFS.gemFeats = false; tab = 'feats'; render(); }, [cls, more]);
   await make('Fighter');
   let r = await ev(() => { const none = featPool().filter(f => !rating('feat', f.n)).map(f => f.n), guide = Object.keys(G.ratings).filter(k => k.startsWith('feat:')).length; return { none, guide, rated: featPool().length, sum: FR.feats.names.length, mythic: FR.mythic.names.length }; });
   ok('no feat without stars', !r.none.length && r.rated > 3000, r); ok('all in the ranking', r.sum > 3400 && r.mythic > 150, r);

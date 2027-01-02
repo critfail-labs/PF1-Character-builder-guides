@@ -61,6 +61,7 @@ function featList(slots, target) {
 }
 /** Opens the line that has the control a reminder points to (as gearReveal does on the Gear tab), and returns the control. */
 function featReveal(sel) {
+  if (tab === 'feats' && gemsOn()) return gemReveal(sel);
   if (tab !== 'feats' || !FEATS_NARROW.matches) return null; const box = document.createElement('template');
   const s = featSlots().find(s => { const row = featRow(s); if (!row.n) return false; box.innerHTML = featLineEdit(row); return box.content.querySelector(sel); }); if (!s) return null;
   FL.open = s.key; render(); return document.querySelector(sel);

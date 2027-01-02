@@ -38,7 +38,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     // Quick Reactions counts as having Improved Initiative and shows on the Feats tab as granted
     custom(['Quick Reactions'], 1); want('hasFeat Improved Initiative', String(hasFeat('Improved Initiative')), 'true');
     want('Quick Reactions auto note', rbAuto('Quick Reactions'), 'Improved Initiative as a bonus feat, shown on the Feats tab');
-    tab = 'feats'; render(); want('Feats tab row', String(/Quick Reactions \(racial trait\)[\s\S]*Improved Initiative/.test(document.getElementById('view').textContent)), 'true');
+    tab = 'feats'; render(); want('Feats tab row', String([true, false].every(stones => { PREFS.gemFeats = stones; render(); const t = document.getElementById('view').textContent; return (stones ? /Improved Initiative\s*Quick Reactions \(racial trait\)/ : /Quick Reactions \(racial trait\)[\s\S]*Improved Initiative/).test(t); })), 'true');
     // Improved Initiative also typed into a feat slot is flagged (granted already) and doesn't count twice for initiative
     custom(['Quick Reactions'], 1); C.feats.c1 = 'Improved Initiative'; const c1 = featSlots().find(s => s.key === 'c1');
     want('duplicate flagged', checkFeat('Improved Initiative', 1, c1).bad.join(';'), 'Already granted by Quick Reactions (racial trait): pick another feat here');

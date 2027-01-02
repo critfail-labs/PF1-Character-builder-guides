@@ -7,7 +7,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   const errors = []; let n = 0, bad = 0; const is = (what, got, exp) => { n++; if (JSON.stringify(got) !== JSON.stringify(exp)) { bad++; console.log('FAIL', what, 'got', JSON.stringify(got), 'want', JSON.stringify(exp)); } };
   const open = async opt => { const page = await browser.newPage(opt); page.on('pageerror', e => errors.push(String(e)));
     await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button'));
-    await page.evaluate(() => { hideStartBar(); C = blankFor('Fighter'); C.level = 7; ensureLevels(); C.feats = { c1: 'Toughness', c3: 'Iron Will' }; tab = 'feats'; render(); }); return page; };
+    await page.evaluate(() => { hideStartBar(); PREFS.gemFeats = false; C = blankFor('Fighter'); C.level = 7; ensureLevels(); C.feats = { c1: 'Toughness', c3: 'Iron Will' }; tab = 'feats'; render(); }); return page; };
   const page = await open({ viewport: { width: 1500, height: 1000 } });
   const box = k => `[data-fbox="${k}"] [data-fo-box]`, card = () => page.evaluate(() => document.querySelector('#rule.on h3')?.textContent.trim() || ''), feat = k => page.evaluate(k => C.feats[k] || '', k);
   const rows = () => page.evaluate(() => [...document.querySelectorAll('#featOpts .fo b:not(.fit)')].map(x => x.textContent)), listed = () => page.locator('#featOpts').count();

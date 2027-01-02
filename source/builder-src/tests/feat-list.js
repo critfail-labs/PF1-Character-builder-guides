@@ -7,7 +7,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   const errors = []; let n = 0, bad = 0; const is = (what, got, exp) => { n++; if (JSON.stringify(got) !== JSON.stringify(exp)) { bad++; console.log('FAIL', what, 'got', JSON.stringify(got), 'want', JSON.stringify(exp)); } };
   const open = async opt => { const page = await (await browser.newContext(opt)).newPage(); page.on('pageerror', e => errors.push(String(e)));
     await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button'));
-    await page.evaluate(() => { hideStartBar(); C = blankFor('Druid'); C.level = 7; C.gambit = C.eitr = true; ensureLevels(); C.feats = { c1: 'Toughness', c3: 'Natural Spell', c5: 'Weapon Focus' };
+    await page.evaluate(() => { hideStartBar(); PREFS.gemFeats = false; C = blankFor('Druid'); C.level = 7; C.gambit = C.eitr = true; ensureLevels(); C.feats = { c1: 'Toughness', c3: 'Natural Spell', c5: 'Weapon Focus' };
       C.bonusFeats = [{ n: 'Totem Beast', lvl: 7, why: '', bought: true }, { n: 'Deck Hand', lvl: 7, why: 'GM' }]; tab = 'feats'; render(); }); return page; };
   const at = k => `[data-fbox="${k}"]`, text = (p, s) => p.locator(s).first().innerText();
 

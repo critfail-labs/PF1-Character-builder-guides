@@ -8,7 +8,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   const errors = []; page.on('pageerror', e => errors.push(String(e))); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   let n = 0, bad = 0; const ok = (what, pass, got = '') => { n++; if (!pass) { bad++; console.log('FAIL', what, typeof got === 'string' ? got : JSON.stringify(got)); } };
   await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button'));
-  await page.evaluate(() => { C = blankFor('Warpriest'); C.level = 7; C.wealth = 23500; ensureLevels(); C.gambit = true; tab = 'feats'; render(); });
+  await page.evaluate(() => { C = blankFor('Warpriest'); C.level = 7; C.wealth = 23500; ensureLevels(); C.gambit = true; PREFS.gemFeats = false; tab = 'feats'; render(); });
   // type a custom feat in c1
   await page.fill('tr[data-fslot="c1"] input[data-fo-box]', 'Ship Gunner'); await page.keyboard.press('Tab');
   await page.fill('input[data-p="featDesc.Ship Gunner"]', '+1 attack with ship weapons'); await page.keyboard.press('Tab');

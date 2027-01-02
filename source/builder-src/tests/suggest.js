@@ -60,7 +60,7 @@ const [, , file, shots] = process.argv;
     await page.keyboard.press('Enter'); is(S('added'), await page.evaluate(w => JSON.stringify(C).includes(JSON.stringify(w)), want), true); is(S('no list over what was added'), await page.locator('.drop').count(), 0); await page.keys(false);
 
     // the feat box has its own list, in the same place
-    await show(page, 'feats'); const f = page.locator('[data-fbox="c7"] [data-fo-box]'); await f.tap(); await page.keys(true); is(S('feat box'), await place(page), 'fine'); await page.keyboard.type('dodge'); is(S('feat box, typing'), await place(page), 'fine');
+    await page.evaluate(() => { PREFS.gemFeats = false; }); await show(page, 'feats'); const f = page.locator('[data-fbox="c7"] [data-fo-box]'); await f.tap(); await page.keys(true); is(S('feat box'), await place(page), 'fine'); await page.keyboard.type('dodge'); is(S('feat box, typing'), await place(page), 'fine');
     if (shots) await page.screenshot({ path: path.join(shots, kind + '-feat.png') });
     await page.locator('#featOpts [data-fo="0"]').tap(); is(S('feat taken'), await page.evaluate(() => JSON.stringify([C.feats, C.bonusFeats, C.classFeats]).includes('Dodge')), true); is(S('feat list gone'), await page.locator('.drop').count(), 0); await page.keys(false);
 

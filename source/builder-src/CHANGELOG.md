@@ -2,6 +2,14 @@
 
 Newest first. Developer notes written when each version was made: file names, data fields and save-format changes. For how to build, test and release the current version, see README.md and RELEASE.md.
 
+## v0.63 (feat slots as rune stones)
+REV 64, no migration step, no new save field; same rules data as v0.58. Roll20 Helper 0.6.22 (only the page in it changed).
+
+- **The Feats tab shows every slot as a stone** (`71-feat-stones.js`): the colour is the feat's stars, the rune its kind, the name stands below. A click on an empty slot lists the feats that fit, best first; a click on a filled one shows what the feat does and everything that can be changed. Feats move by dragging or with the Move button.
+- "Plain list" at the foot of the tab is the old look (`PREFS.gemFeats` false, kept per browser). The older feat tests use it.
+- Only the purple stones are in the page, the browser paints the other colours when they are first shown (`71-stone-paint.js`). Pictures and fonts are put to use the first time the tab opens, never for the start.
+- After a change in `stone-art/` run `python3 -I stone-art/build_css.py`, which writes them into template.html. Test `feat-stones.js <page> a|b|c`.
+
 ## v0.62 (spell slots, size rules, plain Roll20 sheet)
 REV 63, no migration step. New save fields, each written only when used: `ownSlots` (domain and spirit slots), `fullArmor` on an item, `used['sp2#0']` for a spent slot (an older count becomes marks on the first slots). Same rules data as v0.58. Roll20 Helper 0.6.21.
 

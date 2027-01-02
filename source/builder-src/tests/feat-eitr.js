@@ -11,7 +11,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   const r = await page.evaluate(() => {
     const out = {};
     C = blankFor('Warpriest'); C.level = 7; ensureLevels(); C.pointBuy.Str = 16; C.pointBuy.Dex = 14;
-    C.feats.c1 = 'Furious Focus'; C.feats.c3 = 'Power Attack'; C.feats.c5 = 'Improved Trip'; tab = 'feats'; render();
+    C.feats.c1 = 'Furious Focus'; C.feats.c3 = 'Power Attack'; C.feats.c5 = 'Improved Trip'; PREFS.gemFeats = false; tab = 'feats'; render();
     const st = () => featSlots().filter(s => C.feats[s.key] || s.fixed).map(s => { const n = C.feats[s.key] || s.fixed; const ck = checkFeat(n, s.lvl, s); return `${s.key}:${n}=${ck.bad.length ? 'BAD ' + ck.bad.join('; ') : 'ok'}`; });
     out.off = st();
     C.eitr = true; render(); out.on = st();

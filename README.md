@@ -6,7 +6,7 @@ An offline character builder and a set of class, prestige, mythic and general gu
 
 ## Download
 
-**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/raw/main/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest version). Now: **v0.62**, January 2027.
+**[Download the newest version](https://github.com/critfail-labs/PF1-Character-builder-guides/raw/main/MathFinder-Character-Builder.zip)** (one zip; this link always gives the newest version). Now: **v0.63**, January 2027.
 
 1. Unzip it. You get one folder, `MathFinder Character Builder`.
 2. Open `MathFinder Character Builder.html` in Chrome or Edge (Firefox and Safari work too, without the folder features). It works offline.
@@ -15,6 +15,13 @@ An offline character builder and a set of class, prestige, mythic and general gu
 **Updating:** download the same link again, unzip, drag the new folder over your old one and choose Replace. Your saved characters live in your own characters folder, so they stay. If you use the Roll20 Helper, click the round reload arrow on its card in `chrome://extensions` afterwards.
 
 A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.1.pdf`, is in the folder (and at the top of this page).
+
+## New in v0.63
+
+- **The Feats tab has a new look: every feat is a glowing stone.** Its color shows how good the feat is for your class, and the rune shows its kind, such as melee, magic or teamwork.
+- **Click an empty stone** to choose a feat, best ones first. Click a filled one to read it or change it, or drag it onto another to move the feat.
+- **"Plain list"** at the bottom of the tab brings back the old look.
+- **Fonts:** the tab uses Cinzel, Alegreya Sans and Alegreya SC, under the SIL Open Font License (`FONTS-OFL.txt`).
 
 ## New in v0.62
 
@@ -119,7 +126,7 @@ A step-by-step newcomer guide, `MathFinder Character Builder How-To Guide v2.1.p
 - **Archetypes** give up and keep the right class features in more cases, and two archetypes that can't go together are always reported.
 - **Warnings** for an alignment your class doesn't allow, and for a class taken together with its alternate version.
 - **Feats that share a name** can each be picked, and at least 1 hit point per level always counts.
-- **Roll20 Helper** (now 0.6.21). Reading a sheet back no longer counts some ability score increases twice. Replace your old Roll20 Helper folder.
+- **Roll20 Helper** (now 0.6.22). Reading a sheet back no longer counts some ability score increases twice. Replace your old Roll20 Helper folder.
 
 ## New in v0.48.1, since v0.21
 
@@ -141,6 +148,7 @@ The full list is in [`source/builder-src/CHANGELOG.md`](source/builder-src/CHANG
 - `Roll20 Helper (light)`: the same add-on with the light builder inside. Use one of the two.
 - `Homebrew`: example homebrew packs and colour themes, with HOW TO files for making your own. Link the folder on the builder's Homebrew tab and it reads every pack and theme in it each time it opens. The Homebrew tab also has a form that writes pack files for you.
 - `OGL.txt`: the Open Game License 1.0a, the Open Game Content declaration and the Section 15 copyright notices. The same text is in the builder (License button) and at the end of every guide PDF.
+- `FONTS-OFL.txt`: the license of the fonts on the Feats tab (Cinzel, Alegreya Sans, Alegreya SC).
 
 **Virtual tabletops:** the builder's Export to VTT menu writes a Roll20 character (with the Roll20 Helper) or a Forge / Foundry VTT actor file for the 1st-edition system (import it on Foundry's Actors tab: right-click, Import Data).
 

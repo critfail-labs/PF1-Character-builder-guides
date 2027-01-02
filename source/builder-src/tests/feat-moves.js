@@ -8,7 +8,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   const errors = []; page.on('pageerror', e => errors.push(String(e))); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   let n = 0, bad = 0; const ok = (what, pass, got = '') => { n++; if (!pass) { bad++; console.log('FAIL', what, typeof got === 'string' ? got : JSON.stringify(got)); } };
   await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button'));
-  await page.evaluate(() => { C = blankFor('Warpriest'); C.level = 7; ensureLevels(); C.feats.c1 = 'Martial Focus'; C.feats.c3 = 'Heroic Fortune'; C.feats.c5 = 'Toughness'; tab = 'feats'; render(); });
+  await page.evaluate(() => { C = blankFor('Warpriest'); C.level = 7; ensureLevels(); C.feats.c1 = 'Martial Focus'; C.feats.c3 = 'Heroic Fortune'; C.feats.c5 = 'Toughness'; PREFS.gemFeats = false; tab = 'feats'; render(); });
   const st = () => page.evaluate(() => JSON.stringify({ f: C.feats, b: C.bonusFeats.map(x => x.n) }));
   const drag = async (fromSel, toSel) => { const a = await page.locator(fromSel).boundingBox(), b = await page.locator(toSel).boundingBox();
     const sx = a.x + Math.min(20, a.width / 2); await page.mouse.move(sx, a.y + a.height / 2); await page.mouse.down(); await page.mouse.move(sx + 10, a.y + a.height / 2 + 10, { steps: 3 });

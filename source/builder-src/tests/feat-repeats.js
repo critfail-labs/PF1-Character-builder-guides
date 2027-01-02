@@ -7,7 +7,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
   const page = await browser.newPage({ viewport: { width: 1500, height: 1000 } }); const errors = []; page.on('pageerror', e => errors.push(String(e)));
   await page.goto('file://' + path.resolve(process.argv[2])); await page.waitForFunction(() => typeof C !== 'undefined' && C && document.querySelector('#tabs button'));
   let n = 0; const fails = [], is = (what, got, exp) => { n++; if (JSON.stringify(got) !== JSON.stringify(exp)) fails.push(`${what}: got ${JSON.stringify(got)}, want ${JSON.stringify(exp)}`); };
-  await page.evaluate(() => { hideStartBar(); window.mk = (cls, level, feats, bonus = []) => { C = blankFor(cls); C.level = level; C.eitr = false; ensureLevels(); C.feats = feats; C.bonusFeats = bonus.map(n => ({ n, lvl: 1 })); tab = 'feats'; render(); };
+  await page.evaluate(() => { hideStartBar(); PREFS.gemFeats = false; window.mk = (cls, level, feats, bonus = []) => { C = blankFor(cls); C.level = level; C.eitr = false; ensureLevels(); C.feats = feats; C.bonusFeats = bonus.map(n => ({ n, lvl: 1 })); tab = 'feats'; render(); };
     window.warned = () => [...new Set(openItems(R).filter(o => /^dup:/.test(o.id)).map(o => o.id.slice(4)))]; });
 
   // how often, for each way the texts say it

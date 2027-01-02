@@ -1,4 +1,4 @@
-# MF1 Character Builder v0.62 (50 classes): source
+# MF1 Character Builder v0.63 (50 classes): source
 
 One offline HTML page that builds MathFinder 1st Edition characters, with ratings and build paths from the project's class, prestige and mythic guides. This folder makes that page. Three files go with this one:
 
@@ -42,7 +42,7 @@ Two ways to make a new page (from this folder; use `python3 -I`):
 1. **Full build** when the rules data, a guide or `build_data.py` changed:
 
        python3 -I build_data.py <builder-ref folder> data.json <class guide folder> <prestige guide folder>
-       python3 -I assemble.py "MathFinder 1e Character Builder v0.62 (50 classes).html"     # --plain: unpacked page for debugging
+       python3 -I assemble.py "MathFinder 1e Character Builder v0.63 (50 classes).html"     # --plain: unpacked page for debugging
 
    `build_data.py` takes, in each subfolder of each guide folder, the file with the highest ` vX.Y.json` version, so the guide folders must hold one subfolder per guide (rebuild symlinked folders if the guides sit flat, as in `Guide Data/`). Mini guides that aren't class guides (for example the Warpriest Racial Traits guide in `class-guides/output/`) must be left out of the folder you pass. The guide PDFs on the PC must be the same versions the data was built from, or the "guide p.N" links land on the wrong page.
 
@@ -252,6 +252,8 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 71-feat-box.js | the feat box of a slot: the list of matching feats while typing (`featOptions`), what the feat does in the rules panel |
 | 71-suggest.js | touch screens: the builder's own list of suggestions for every `<input list="...">` in place of the browser's (`SUG`), and where an open list stands: solid, between the box and the keyboard (`dropUnder`, `DROP`; the feat box uses it too) |
 | 71-feat-moves.js | drag a feat by its name or handle, Alt+↑/↓, clear a slot |
+| 71-feat-stones.js | the feat slots as rune stones (`gemFeats`): colour = stars, rune = kind of feat; `PREFS.gemFeats` false = the plain list. `71-feat-stones-data.js`: the kind of each feat, written by `tools/feat_kinds.py` |
+| 71-stone-paint.js | paints the colours of the stones from the purple pictures in the page (`71-stone-tints-data.js`). Pictures, fonts and CSS: `stone-art/`, put into template.html by `python3 -I stone-art/build_css.py` |
 | 71-feat-refit.js | fits a guide's feat plan to The Elephant in the Room (`eitrRefit`), used by Quick build, Quick start and the Feats tab |
 | 71-tab-clear.js | "Clear this tab", a quiet button in the step card (`TAB_CLEAR`: which fields each tab owns) |
 | 72-race-view.js | Race tab |
