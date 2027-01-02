@@ -1,5 +1,7 @@
 # MathFinder copy: what to review
 
+**v0.61 (2027-01-01).** Same rules data and license lines. New: the ranking of all feats (own work, `src/26-feat-ranks-data.js`). 51 feats stand in it under their replaced names, and the two feats that are not Open Game Content are left out.
+
 **v0.60 (2027-01-01).** Same rules data and license lines; three guides corrected, four prestige classes with more of their requirements, under the replaced names.
 
 **v0.59 (2026-12-31).** Same rules data and license lines. New texts (323 gestalt builds and their guides, 143 renewed guides) are own work; names replaced and checked like the others.

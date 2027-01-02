@@ -12,4 +12,4 @@ STARTING = KEPT.on = false;
 storageCheck(); // 00-storage.js: an empty storage may be a mistake of the browser
 lkBoot(); // the live link to a Roll20 sheet (89-roll20-link.js)
 // 00-blocks.js: so the first click on something finds its book ready. What a new character reads at once comes even before the numbers beside the play styles
-readAhead(['book-gear', 'book-classes', 'book-feats', 'book-guides'], undefined, true); readAhead(['book-rest', 'book-spells', 'book-builds']);
+readAhead(['book-gear', 'book-classes', 'book-feats', 'book-guides'], undefined, true); readAhead(['book-rest', 'book-spells', 'book-builds', 'FEAT_RANKS']);

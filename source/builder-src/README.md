@@ -1,4 +1,4 @@
-# MF1 Character Builder v0.60 (50 classes): source
+# MF1 Character Builder v0.61 (50 classes): source
 
 One offline HTML page that builds MathFinder 1st Edition characters, with ratings and build paths from the project's class, prestige and mythic guides. This folder makes that page. Three files go with this one:
 
@@ -42,7 +42,7 @@ Two ways to make a new page (from this folder; use `python3 -I`):
 1. **Full build** when the rules data, a guide or `build_data.py` changed:
 
        python3 -I build_data.py <builder-ref folder> data.json <class guide folder> <prestige guide folder>
-       python3 -I assemble.py "MathFinder 1e Character Builder v0.60 (50 classes).html"     # --plain: unpacked page for debugging
+       python3 -I assemble.py "MathFinder 1e Character Builder v0.61 (50 classes).html"     # --plain: unpacked page for debugging
 
    `build_data.py` takes, in each subfolder of each guide folder, the file with the highest ` vX.Y.json` version, so the guide folders must hold one subfolder per guide (rebuild symlinked folders if the guides sit flat, as in `Guide Data/`). Mini guides that aren't class guides (for example the Warpriest Racial Traits guide in `class-guides/output/`) must be left out of the folder you pass. The guide PDFs on the PC must be the same versions the data was built from, or the "guide p.N" links land on the wrong page.
 
@@ -128,6 +128,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 19-race-points.js, 19-race-points-data.js | a standard race opened up in race points (`C.race.points`, `builtTraits()`, `raceQ()`); what each race's traits cost (`RACE_RP`, `RACE_RP_MATCHED`) |
 | 22-gambit-races.js | races and racial traits of the Gambit house rules (`GAMBIT_RACES`, `GAMBIT_TRAITS`): add one, or change a race point price, here |
 | 19-race-picks.js | racial traits where the player picks the skill (`RACE_PICKS`, `C.race.picks`) |
+| `19-race-trait-choices.js` | racial traits with a choice that is no skill: terrain, foe, energy, venom (`names`, `word`...) |
 | 19-race-senses.js | what the race sees, alternate traits included |
 | 19-renamed.js | saves with an old option or god name are converted by fingerprint |
 | 20-effects.js | the effect mini-language (`target type +N`) and effects derived from rules text |
@@ -234,6 +235,7 @@ Character saves are files in the player's characters folder; nothing about a cha
 | 69-misc-bonuses.js | miscellaneous bonuses card and the effect each row adds (`bonusEffect`) |
 | 69-popups.js | pop-up windows (welcome, search, compare, one-page summary, build guides): `popupHtml` makes and opens one, `popupClose` closes it; a click beside it and Esc close it |
 | 69-spell-alignment.js | spells a divine caster can't cast because of its alignment or its deity's (`spellBarred`) |
+| 69-occult-focus.js | the Gambit spell of the day (Occult Focus trait with its boon): which spells fit and at which level (`fairSpellLevel`), its card on the Spells tab |
 | 69-spells-off-list.js | spells typed on a list that the class can't have there (`offListSpells`), marked on the Spells tab, in the steps and in Rulings |
 | 70-gear-slots.js | the equipment slots beside "Worn and held": the figure (`WORN_SLOTS`, `slotPicture`), what is where (`slotFill`; `placesOf` reads the spellings of the rules files, `gearPlaces` a row), the box with taking off, putting on and adding, and the Gambit tool slots |
 | 70-gear-figure.js | the figure of the equipment slots, as SVG |
@@ -456,6 +458,7 @@ Every suite runs in headless Chrome with Playwright: `node tests/<suite>.js "<pa
 | `campaign.js` | campaign settings: first on the Start tab, kept by every way to start a character or load a preset, sample builds fitted to the Elephant in the Room, phone width |
 | `favored-class.js` | the favored class follows the main class, one picked on purpose stays, older saves with a leftover Bard; racial bonuses: Use button, house rule list, single levels, totals, sheet, exports (`--show` prints the options that change a number) |
 | `build-ranks.js` | rank graphs: every listed build has one with its own numbers, mouse and keyboard, contrast in every theme, on a phone |
+| `feat-ranks.js` | every feat has stars: class guide first, then the ranking by class and overall; order, keywords, mythic feats, The Elephant in the Room, plain mode |
 | `build-order.js` | every list of tested builds runs from the highest score down: classes, Quick build, play styles, gestalt; guides' plans by stars; computer and phone width |
 | `nested-choices.js` | choices that belong to another one stand indented below it (card, sheet, level-up panel); no row lost or doubled for any archetype |
 | `popups.js` | pop-up windows: a click beside each closes it, a click or text selection in it doesn't, Esc, focus; the guide's title box, level bar and cover at six window sizes |

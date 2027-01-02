@@ -67,7 +67,8 @@ const homebrewSource = r => r.e.type === 'power' ? POWER_SOURCE : `HOMEBREW pack
 function spellSource(K, name, lvl) {
   const cls = K.ci.cls, plain = n => lc(spellParts(n).base), base = plain(name);
   let why = '';
-  if (K.bonusKnown && plain(K.bonusKnown[lvl]) === base) why = `, ${lc(bonusSpellLabel(cls))} spell`;
+  if (isDaySpell(name)) why = ', Occult Focus spell of the day: once for free, then with your spell slots'; // 69-occult-focus.js
+  else if (K.bonusKnown && plain(K.bonusKnown[lvl]) === base) why = `, ${lc(bonusSpellLabel(cls))} spell`;
   else if (((K.archKnown || {})[lvl] || []).some(n => plain(n) === base)) why = ', known for free';
   else for (const [d, sp] of slotSpells(K)) if (plain(sp[lvl]) === base) { why = `, ${d.n.replace(/ (Domain|Spirit)$/, '')} ${K.slotLabel === 'spirit magic' ? 'spirit' : 'domain'} spell`; break; }
   return `${cls} spell level ${lvl}${why} (caster level ${K.cl})${gestaltNote(cls)}`;

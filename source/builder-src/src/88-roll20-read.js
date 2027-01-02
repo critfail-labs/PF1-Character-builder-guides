@@ -137,6 +137,7 @@ function r20TakePick(n, text = '') {
 /** A spell row: into the list of the caster it names. */
 function r20TakeSpell(row, n, v) {
   const lv = +row.sec.slice(6), list = R.casterCalc.slice(0, 2), K = list[(r20Num(v('spellcaster')) || 1) - 1] || list[0]; if (!n || !K || !Number.isInteger(lv)) return false;
+  if (isDaySpell(n)) { C.daySpell = spellParts(n).base; return true; } // 69-occult-focus.js
   const field = K.SB.spont ? K.store.spells : K.store.prepared, book = C[field] = C[field] || {}, name = spellNamed(n) ? normSpellName(n) : n;
   (book[lv] = book[lv] || []).push(name); return true;
 }
@@ -168,6 +169,7 @@ function r20TakeOff(sent, rows) {
   for (const r of r20KeyRows(r20Parse(sent).rows)) { if (now.has(r.key) || !r.n) continue; const is = n => lc(r20RowName(n)) === lc(r.n); let hit = false;
     if (r.sec === 'gear') { const i = C.gear.findIndex(g => is(g.item)); if (i >= 0) { C.gear.splice(i, 1); hit = true; } }
     else if (r.sec === 'feats') { const k = Object.keys(C.feats).find(k => C.feats[k] && is(C.feats[k]) && featSlots().some(s => s.key === k)), i = C.bonusFeats.findIndex(b => is(b.n)); if (k) { delete C.feats[k]; hit = true; } else if (i >= 0) { C.bonusFeats.splice(i, 1); hit = true; } }
+    else if (isDaySpell(r.n)) { if (spellParts(r.n).base === C.daySpell) { C.daySpell = ''; hit = true; } }
     else if (/^spell-\d$/.test(r.sec)) { const lv = r.sec.slice(6), K = R.casterCalc.slice(0, 2)[(r20Num((r.f.spellcaster || [''])[0]) || 1) - 1] || R.casterCalc[0], l = K && ((K.SB.spont ? C[K.store.spells] : C[K.store.prepared]) || {})[lv], i = l ? l.findIndex(n => n && is(n)) : -1; if (i >= 0) { l.splice(i, 1); hit = true; } }
     if (hit) off.push(r.n); }
   return off;

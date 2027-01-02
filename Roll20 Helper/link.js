@@ -2,7 +2,8 @@
 
    The builder (its own tab, or its copy shown here in a frame) decides what changes; this file only carries it out:
      linkOpen   the sheet's values now, the link's saved state, and the values as they were after the last exchange
-     linkNew    starts a link: keeps the state and a full copy of the sheet from before; writes nothing to the sheet
+     linkNew    starts a link: keeps the state and a full copy of the sheet from before; writes nothing to the sheet. Refused
+                ("linked") when the sheet has a link by now: that one, and the character in it, must not be lost
      linkPut    single changes: set these values, add these, take these rows off. Refused ("stale") when it is based on an old
                 state or when one of the values it changes no longer says what the builder thought
      linkBack   puts rows back that were taken off (state.trash)        linkFirst  the copy from before linking
@@ -101,7 +102,7 @@
     linkHello: async ({ id }) => { await waitForGame(); return { name: S(findPc(id).get('name')), linked: !!links[id] }; },
     linkOpen: ({ id }) => inLine(async () => { const pc = await ready(id), raw = values(pc), state = await get('link:' + id) || null, L = state && state.L; seen[id] = raw; opened[id] = raw; if (state) { links[id] = true; layers[id] = L; }
       return { name: S(pc.get('name')), sheet: lifted(raw, L), raw, off: switchedOff(raw, L), state, known: state ? lifted(await get('linkS:' + id) || raw, L) : null, built: state ? null : await get('linkM:' + id) || null, version: H.version }; }),
-    linkNew: ({ id, state }) => inLine(async () => { const pc = await ready(id), all = await get('links') || {}, old = await get('link:' + id); state.rev = (old ? old.rev : 0) + 1; all[id] = { name: S(pc.get('name')), at: Date.now() };
+    linkNew: ({ id, state }) => inLine(async () => { const pc = await ready(id), all = await get('links') || {}, old = await get('link:' + id); if (old) throw err('linked', 'This sheet is linked already.'); state.rev = 1; all[id] = { name: S(pc.get('name')), at: Date.now() };
       await put({ ['link:' + id]: state, ['linkS:' + id]: opened[id] || values(pc), ['linkB:' + id]: { at: Date.now(), snapshot: snapshot(pc) }, links: all }); links[id] = true; setTimeout(overlays, 0); await tell(id); return { rev: state.rev }; }),
     linkPut: ({ id, rev, ops, state }) => inLine(async () => {
       const pc = await ready(id), st = await get('link:' + id); if (!st) throw new Error('This sheet is no longer linked.');

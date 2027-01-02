@@ -74,12 +74,15 @@ const HOUSE_STEPS = [
   { at: 16, n: 'Racial skill bonus', of: () => ['Perception', ...allSkillNames().filter(k => k !== 'Perception')].map(k => ({ id: k, n: `+${SKIN_CAP} ${k}`, fx: `skill:${k} racial +${SKIN_CAP}` })) },
 ];
 const houseSteps = n => HOUSE_STEPS.filter(x => n >= x.at).map(x => { const options = x.of(); return { at: x.at, n: x.n, options, used: options.find(o => o.id === C.skin.pick[x.at]) || options[0] }; });
-const HOUSE_SIZES = { Small: { Dex: 2 }, Medium: { Str: 2 } }, houseSize = () => HOUSE_SIZES[C.skin.size] ? C.skin.size : raceSizeName() === 'Small' ? 'Small' : 'Medium';
+/** The sizes to choose from, with alter self's bonus: Small, Medium and always her own size (first), so a Tiny character can stay Tiny.
+    A size alter self doesn't name has no bonus of its own; what her race's size gives stays. */
+const ALTER_SIZES = { Small: { Dex: 2 }, Medium: { Str: 2 } }, houseSizes = () => { const own = raceSizeName(); return { [own]: ALTER_SIZES[own] || {}, ...ALTER_SIZES }; };
+const houseSize = () => houseSizes()[C.skin.size] ? C.skin.size : raceSizeName();
 /** Her own body while skinshaping at druid level n: race, speed and natural armor stay (own). */
 function skinSelf(n) {
   const base = HOUSE_BASE.filter(([k]) => C.skin.base[k]), used = houseSteps(n).map(x => x.used), size = houseSize();
   const words = [...base.filter(([k, , mv]) => !mv && !(k === 'dark' && used.some(o => o.id === 'dark'))).map(x => x[1]), 'Improved Unarmed Strike', ...used.filter(o => !o.mv && !o.fx).map(o => o.n)];
-  return { at: 4, n: 'Skinshaping', kind: 'humanoid', size, spell: 'Alter Self', abil: HOUSE_SIZES[size], nat: 0, mv: Object.assign({}, ...base.map(x => x[2] || {}), ...used.map(o => o.mv || {})), man: (used.find(o => o.man) || {}).man || '',
+  return { at: 4, n: 'Skinshaping', kind: 'humanoid', size, spell: 'Alter Self', abil: houseSizes()[size], nat: 0, mv: Object.assign({}, ...base.map(x => x[2] || {}), ...used.map(o => o.mv || {})), man: (used.find(o => o.man) || {}).man || '',
     giant: true, own: true, monk: n - 3, atk: [], gives: [...new Set(words)], fx: [...skinAbilityFx(n), ...used.map(o => o.fx).filter(Boolean)] };
 }
 /** The ability each +2 goes to: [{ at, a, can }]. Without a pick, or with one past +4, it is the spellcasting ability, then Constitution. */

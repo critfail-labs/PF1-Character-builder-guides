@@ -47,7 +47,7 @@ VIEWS.mythic = R => {
    <label>Tier ${sel('mythic.tier', Array.from({ length: 10 }, (_, i) => [i + 1, String(i + 1)]))}</label>
    <label class="small">Second path (dual path, optional) ${sel('mythic.path2', [['', 'None'], ...MYTHIC_PATHS.filter(p => p !== m.path).map(p => [p, p])])}</label></div>`;
   if (!m.path) return h + '<p>Pick a path to see its tiers.</p></div>';
-  const R2 = R.mythic || {};
+  const R2 = R.mythic || {}, stars = f => (plainMode() ? null : rankedFeat(f.n, true)), feats = (D.mythic_feats || []).map(f => [f, stars(f)]).sort(([, a], [, b]) => (b ? b.rating : 0) - (a ? a.rating : 0) || (a ? a.place : 999) - (b ? b.place : 999)); // 26-feat-ranks.js
   h += `<p><b>Mythic power</b> ${R2.power}/day · <b>surge</b> +${R2.surge} · <b>bonus hit points</b> +${R2.hp} (in your hp) · <b>initiative</b> ${R2.init ? '+' + R2.init + ' (in your initiative)' : '—'}</p>
    <details><summary class="small">What the ${esc(m.path)} path is</summary><pre class="small">${esc(((P[m.path] || {}).text || '').slice(0, 3000))}</pre></details></div>`;
   h += `<div class="card"><h2>Tiers</h2><table><tr><th class="n">Tier</th><th>Path ability</th><th>Mythic feat / ability score</th><th>General features</th></tr>`;
@@ -56,12 +56,12 @@ VIEWS.mythic = R => {
     const listId = 'myab' + k;
     const abCell = `<input list="${listId}" data-p="mythic.abilities.${k}" value="${esc(ab)}" placeholder="Type or pick (${opts.length} open)" style="width:16em"><datalist id="${listId}">${opts.map(a => `<option value="${esc(a.n)}">${esc(a.path)}${a.tier > 1 ? ', tier ' + a.tier + '+' : ''}</option>`).join('')}</datalist>${ar ? ` <a class="rl" data-myab="${esc(ar.n)}">rule</a>` : ab ? ' <span class="warn small">not in the list</span>' : ''}`;
     let fCell = '';
-    if (k % 2) { const f = (m.feats || {})[k] || ''; const fr = f && mythFeatRec(f); fCell = `<input list="myfeats" data-p="mythic.feats.${k}" value="${esc(f)}" placeholder="Mythic feat" style="width:15em">${fr ? ` <a class="rl" data-myfeat="${esc(fr.n)}">rule</a>` : ''}${fr && fr.pre && !hasFeat(String(fr.pre).replace(/\.$/, '').split(/[,;]/)[0].trim()) ? ` <span class="warn small">needs ${esc(fr.pre)}</span>` : ''}`; }
+    if (k % 2) { const f = (m.feats || {})[k] || ''; const fr = f && mythFeatRec(f); fCell = `${fr ? sq(stars(fr)) + ' ' : ''}<input list="myfeats" data-p="mythic.feats.${k}" value="${esc(f)}" placeholder="Mythic feat" style="width:15em">${fr ? ` <a class="rl" data-myfeat="${esc(fr.n)}">rule</a>` : ''}${fr && fr.pre && !hasFeat(String(fr.pre).replace(/\.$/, '').split(/[,;]/)[0].trim()) ? ` <span class="warn small">needs ${esc(fr.pre)}</span>` : ''}`; }
     else fCell = `+2 to ${sel(`mythic.abil.${k}`, [['', 'choose'], ...ABIL.map(a => [a, a])])}`;
     const gen = MYTHIC_FEATURES.filter(f => f[0] === k).map(f => `<span title="${esc(f[2])}">${esc(f[1])}</span>`).join(', ') + (k === 1 ? `, <b>${esc((P[m.path] || {}).first || m.path + ' 1st-tier ability')}</b>` : '') + (k === 10 && (P[m.path] || {}).last ? `, <b>${esc(P[m.path].last)}</b>` : '') + ([4, 7, 10].includes(k) ? ` · surge ${mythicSurge(k)}` : '');
     h += `<tr><td class="n">${k}</td><td>${abCell}</td><td>${fCell}</td><td class="small">${gen}</td></tr>`;
   }
-  h += `</table><datalist id="myfeats">${(D.mythic_feats || []).map(f => `<option value="${esc(f.n)}">`).join('')}</datalist>
+  h += `</table><datalist id="myfeats">${feats.map(([f, r]) => `<option value="${esc(f.n)}">${r ? '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) : ''}</option>`).join('')}</datalist>
    <p class="hint">Hover a general feature to see what it does. Path abilities and mythic feats open their rules with "rule". Mythic spells: ${(D.mythic_spells || []).length} are in the data; a caster can learn mythic versions of spells they know with path abilities such as Mythic Spellcasting.</p></div>`;
   return h;
 };

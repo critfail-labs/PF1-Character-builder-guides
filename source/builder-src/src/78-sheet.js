@@ -159,11 +159,11 @@ function sheetPage2(R) {
 function sheetRace() {
   if (C.race.mode === 'custom') { const t = rpTotal();
     return `<table class="srace">${t.parts.map(([n, v]) => { const isTrait = !/^(Type|Size|Speed|Ability modifiers|Languages): /.test(n);
-      return `<tr><td>${isTrait ? sLink('rbt', n.replace(/\s*\(.*\)$/, ''), n) : esc(n)}</td><td class="n"><b>${v} RP</b></td></tr>`; }).join('')}</table><p class="snote">${sn('rp', `Total ${t.tot} RP of ${C.race.rpLimit}`, 'rp', 'u')}.</p>`; }
+      return `<tr><td>${isTrait ? sLink('rbt', n.replace(/\s*\(.*\)$/, ''), n) : esc(n)}${isTrait && racePickText(n) ? ` <span class="small">${esc(racePickText(n))}</span>` : ''}</td><td class="n"><b>${v} RP</b></td></tr>`; }).join('')}</table><p class="snote">${sn('rp', `Total ${t.tot} RP of ${C.race.rpLimit}`, 'rp', 'u')}.</p>`; }
   const r = RACE.get(lc(C.race.std)) || {}, rep = stdReplaced();
   const std = (r.traits || []).filter(t => !rep.has(lc(t))).map(t => { const rec = raceTraitsOf(r.n).find(x => x.kind === 'standard' && lc(x.n) === lc(t)); return `<tr><td>${rec ? sLink('rtrait', r.n + '|' + rec.n, t) : esc(t)}</td><td class="n small">${esc(racePickText(t))}</td></tr>`; });
-  const alt = (C.race.alts || []).map(a => `<tr><td>${sLink('rtrait', r.n + '|' + a.n, a.n)}</td><td class="n small">alternate${a.effect ? ': ' + fxSummary(a.effect) : ''}${racePickText(a.n) ? ': ' + esc(racePickText(a.n)) : ''}</td></tr>`);
-  if (pointsOn()) { const cost = raceTraitCost(builtTraits(), ownAs()); alt.push(...builtTraits().map((t, i) => `<tr><td>${sLink('rbt', t.n, t.n + (t.param ? ` (${t.param})` : ''))}</td><td class="n small">bought, ${cost[i]} RP${t.effect ? ': ' + fxSummary(t.effect) : ''}</td></tr>`), ...pointsQualities().map(([k, v]) => `<tr><td>${esc(k)}: ${esc(v)}</td><td class="n small">changed</td></tr>`)); }
+  const says = raceWording(), alt = (C.race.alts || []).map(a => `<tr><td>${sLink('rtrait', r.n + '|' + a.n, a.n)}</td><td class="n small">alternate${a.effect ? ': ' + fxSummary(says(a.n, a.effect)) : ''}${racePickText(a.n) ? ': ' + esc(racePickText(a.n)) : ''}</td></tr>`);
+  if (pointsOn()) { const cost = raceTraitCost(builtTraits(), ownAs()); alt.push(...builtTraits().map((t, i) => `<tr><td>${sLink('rbt', t.n, t.n + (t.param ? ` (${t.param})` : ''))}</td><td class="n small">bought, ${cost[i]} RP${t.effect ? ': ' + fxSummary(says(t.n, t.effect)) : ''}${racePickText(t.n) ? ': ' + esc(racePickText(t.n)) : ''}</td></tr>`), ...pointsQualities().map(([k, v]) => `<tr><td>${esc(k)}: ${esc(v)}</td><td class="n small">changed</td></tr>`)); }
   return `<table class="srace">${[...std, ...alt].join('') || '<tr><td class="mut">No racial traits listed.</td></tr>'}</table>`;
 }
 
@@ -192,7 +192,7 @@ function sheetSpells(K) {
     const key = (i ? 'sp' + i + '_' : 'sp') + s; const used = +(C.used[key] || 0);
     const boxAt = j => atWill ? '' : `<span class="box ${j < used ? 'used' : ''}" data-box="${key}" data-i="${j}"></span>`;
     const names = list.map((n, j) => { const { sp = {}, base, tag } = spellParts(n); const dc = sp.save && !/^none/i.test(sp.save) && s > 0 ? K.dcBase + s + spellDcMore(K, sp) : null;
-      return `<div>${spont ? '' : boxAt(j)}${sLink('spell', base, base + tag)}${dc ? ` <span class="small mut">(DC ${dc})</span>` : ''}${spellClMore(K, sp) ? ` <span class="small mut">(CL ${K.cl + spellClMore(K, sp)})</span>` : ''}</div>`; }).join('');
+      return `<div>${spont || isDaySpell(n) ? '' : boxAt(j)}${sLink('spell', base, base + tag)}${dc ? ` <span class="small mut">(DC ${dc})</span>` : ''}${spellClMore(K, sp) ? ` <span class="small mut">(CL ${K.cl + spellClMore(K, sp)})</span>` : ''}</div>`; }).join('');
     const slots = atWill ? (s === 0 ? 'at will' : d.total) : `${d.base}${d.bonus ? '+' + d.bonus : ''}${d.dom ? '+' + d.dom : ''} = ${d.total}`;
     h += `<div class="spl" data-ci="${i}" data-lv="${s}"><div class="splh"><b>${s === 0 ? '0' : s + ordSuffix(s)}</b>${sn('spd' + i + '.' + s, atWill ? 'at will' : d.total + '/day', 'spd.' + i + '.' + s)}</div><div class="splb"><div class="splm">${s > 0 ? `Base DC ${sn('dc' + i + '.' + s, K.dcBase + s, 'dc.' + i + '.' + s)}` : 'Cantrips (at will once prepared)'}<span>Slots: ${slots}</span>${spont && !atWill ? `<span class="slots">${Array.from({ length: d.total }, (_, j) => boxAt(j)).join('')}</span>` : ''}</div><div class="spln">${names || '<span class="mut small">None chosen yet (Spells tab).</span>'}</div></div></div>`;
   }

@@ -1,7 +1,7 @@
 /* ---------- UI ---------- */
 const BASE_TABS = [['start', 'Start'], ['race', 'Race'], ['abil', 'Abilities'], ['class', 'Class & levels'], ['skills', 'Skills'], ['feats', 'Feats'], ['traits', 'Traits'], ['spells', 'Spells'], ['gear', 'Gear & wealth'], ['homebrew', 'Homebrew'], ['rulings', 'Rulings'], ['story', 'Story']];
 const TABS_NOW = () => {
-  const t = BASE_TABS.filter(x => x[0] !== 'spells' || casterInfo());
+  const t = BASE_TABS.filter(x => x[0] !== 'spells' || casterInfo() || daySpellOn());
   for (const [r] of CRS()) for (const [k, n, after] of (r.tabs || [])) if (!t.some(x => x[0] === k)) t.splice(t.findIndex(x => x[0] === after) + 1, 0, [k, n]);
   if (C.mythic && C.mythic.on && !t.some(x => x[0] === 'mythic')) t.splice(t.findIndex(x => x[0] === 'class') + 1, 0, ['mythic', 'Mythic']); // 99-mythic.js
   if (soulTab()) t.splice(t.findIndex(x => x[0] === 'class') + 1, 0, ['soulkind', 'SoulKind']); // 74-soul-view.js
@@ -83,7 +83,7 @@ function ruleHtml(rec, kind) {
   if (!rec) return '<p>Not in reference files.</p>';
   const u = url(rec); const r = kind ? rating(kind, rec.n) : null;
   let h = `<h3>${esc(rec.n)} ${tagPills(rec)}</h3><div class="small mut">${esc(books(rec.src))}${rec.cite ? ' · ' + esc([].concat(rec.cite).flat().join(' ')) : ''}</div>`;
-  if (r) h += `<div class="issue ok">${sq(r)} <b>Guide ${r.rating}/5</b> ${esc(r.note || '')} ${gLink(r.page, null, r.g)}</div>`;
+  if (r) h += `<div class="issue ok">${sq(r)} <b>${ratingWords(r)}</b> ${esc(r.note || '')} ${r.page ? gLink(r.page, null, r.g) : ''}</div>`;
   h += tierBox(rec);
   if (rec.pre) h += `<p><b>Prerequisites:</b> ${esc(rec.pre)}</p>`;
   if (rec.sch) h += `<p class="small">${esc(rec.sch)}${rec.sub ? ' (' + esc(rec.sub) + ')' : ''}${rec.desc ? ' [' + esc(rec.desc) + ']' : ''}; ${rec.lv ? Object.entries(rec.lv).map(([k, v]) => esc(k) + ' ' + v).join(', ') : 'bard ' + rec.l}; ${esc(rec.ct || '')}; ${esc(rec.rng || '')}; ${esc(rec.tgt || rec.area || rec.eff || '')}; ${esc(rec.dur || '')}; save ${esc(rec.save || '—')}; SR ${esc(rec.sr || '—')}</p>`;
@@ -326,11 +326,12 @@ function fbRows() {
   const slot = fbTarget(); const words = lc(FB.q).split(/\s+/).filter(Boolean);
   const have = heldFeats(), done = f => { const h = have.get(baseName(f.n)); return !!h && !h.again; }; // 34-feat-repeats.js
   let list = featPool();
-  if (words.length) list = list.filter(f => { const r = rating('feat', f.n); const hay = lc(f.n + ' ' + (f.ft || []).join(' ') + ' ' + ((r && r.note) || '')); return words.every(w => hay.includes(w)); });
+  if (words.length) list = list.filter(f => { const r = rating('feat', f.n); const hay = lc(f.n + ' ' + (f.ft || []).join(' ') + ' ' + ((r && r.note) || '') + ' ' + (plainMode() ? '' : featWords(f.n))); return words.every(w => hay.includes(w)); });
   const info = new Map(list.map(f => [f, rankInfo('feat', f.n)]));
   if (FB.mode === 'top') list = list.filter(f => { const x = info.get(f); return x.named || (x.r && !x.r.removed && rnum(x.r) >= 3); });
   if (FB.mode === 'build') list = list.filter(f => info.get(f).named);
-  list.sort((a, b) => info.get(a).score - info.get(b).score || a.n.localeCompare(b.n));
+  const order = new Map(list.map(f => [f, listScore('feat', f.n, info.get(f))]));
+  list.sort((a, b) => order.get(a) - order.get(b) || a.n.localeCompare(b.n));
   const rows = []; let more = false;
   for (const f of list) {
     const ck = slot ? checkFeat(f.n, slot.lvl, slot) : null;
@@ -351,9 +352,9 @@ function fbRows() {
 function featBrowser() {
   const slot = fbTarget(); const fp = focusInfo().fp;
   return `<div class="card" id="featBrowser"><h2>Choose a feat ${slot ? `<span class="small">for <b>${esc(slot.why)}</b> (level ${slot.lvl})${slot.allow ? ' · ' + esc(slot.allow.txt) : ''}</span>` : '<span class="small mut">(every slot is filled: press Choose on a slot to replace its feat)</span>'}</h2>
-   <div class="row"><input id="fbq" value="${esc(FB.q)}" placeholder="Search feats, types or guide notes…" style="width:280px" autocomplete="off">
+   <div class="row"><input id="fbq" value="${esc(FB.q)}" placeholder="Search: a name, trip, extra attack, reach…" style="width:280px" autocomplete="off">
    ${fbModes().map(([m, t]) => `<button class="btn ${FB.mode === m ? 'pri' : ''}" data-act="fbMode" data-m="${m}">${t}</button>`).join('')}</div>
-   <p class="hint">Build focus: ${fp ? `<b>${esc(fp.bp.name)}</b>` : 'none'} (change it on the Start tab). Order: <b class="fit">BUILD</b> picks from that path, then the guide's 5, 4 and 3-star feats, then the rest. ↑ ↓ to move, Enter to take.</p>
+   <p class="hint">Build focus: ${fp ? `<b>${esc(fp.bp.name)}</b>` : 'none'} (change it on the Start tab). Order: <b class="fit">BUILD</b> picks from that path, then by stars for your class, and among equals by place in the ranking of all feats. ↑ ↓ to move, Enter to take.</p>
    <table class="fb"><tbody id="fbList">${fbRows()}</tbody></table></div>`;
 }
 /* A weapon feat with no weapon named: one button per weapon on the Attacks table, plus a box for any other weapon. */
@@ -438,9 +439,9 @@ function spellRatingsCard(R) {
 /* Spells tab: one block per casting class (two with gestalt). Each is drawn through withCaster(), so R, SB and
    the spell book (spellBook(), SK) are that caster's. */
 VIEWS.spells = (R) => {
-  if (!R.casterCalc.length) return '<div class="card"><p class="mut">No spellcasting class at this level.</p></div>';
+  if (!R.casterCalc.length) return daySpellCard(R) + '<div class="card"><p class="mut">No spellcasting class at this level.</p></div>';
   const many = R.casterCalc.length > 1;
-  return (many ? `<div class="card"><p class="small">${gestaltOn() ? '<span class="pill p-house">VARIANT RULE</span> Gestalt: ' : 'Multiclass: '}${R.casterCalc.map(K => `<a href="#caster-${K.ci.idx}">${esc(K.ci.cls)}</a>`).join(' and ')} keep their spells per day, caster level and spells separately.</p></div>` : '')
+  return (many ? `<div class="card"><p class="small">${gestaltOn() ? '<span class="pill p-house">VARIANT RULE</span> Gestalt: ' : 'Multiclass: '}${R.casterCalc.map(K => `<a href="#caster-${K.ci.idx}">${esc(K.ci.cls)}</a>`).join(' and ')} keep their spells per day, caster level and spells separately.</p></div>` : '') + daySpellCard(R) // 69-occult-focus.js
     + R.casterCalc.map(K => withCaster(K, () => casterBlock(many))).join('');
 };
 function casterBlock(many) { // reads the global R, which withCaster() set to this caster's numbers

@@ -17,5 +17,8 @@ if (EMBEDDED) {
   document.body.classList.add('embedded');
   document.body.insertAdjacentHTML('afterbegin', '<div id="embedViews" class="noprint" role="group" aria-label="What to show"><span></span></div>');
   document.getElementById('embedViews').append(document.getElementById('bLink')); // how the link is doing shows on every screen
+  document.body.classList.add('unlinked'); // until a linked character is open (lkPaint): the blank one the page starts with never shows
+  document.querySelector('main').insertAdjacentHTML('afterbegin', `<div id="embedNone" class="card"><h2>No character is open here yet</h2><p>This Roll20 sheet isn't linked to the builder, or it couldn't be read. Nothing on it was changed.</p>
+    <p><button class="btn pri" data-act="lkStart">Read this sheet</button></p><p class="small mut">"Roll20 sheet" at the top shows the normal one. If you link this sheet in the builder's own tab, the character opens here by itself.</p></div>`);
   document.getElementById('embedViews').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) goEmbedView(b.dataset.view); });
 }

@@ -48,6 +48,7 @@ document.addEventListener('click', e => {
   else if (a === 'ownDrop') { if (!C.race.points.drop.includes(t.dataset.n)) C.race.points.drop.push(t.dataset.n); }
   else if (a === 'ownBack') C.race.points.drop = C.race.points.drop.filter(n => n !== t.dataset.n);
   else if (a === 'putFeat') { C.feats[t.dataset.k] = t.dataset.n; FB.slot = null; if (t.dataset.fb) FB.refocus = true; }
+  else if (a === 'daySpellOff') C.daySpell = '';
   else if (a === 'clearTab') { const k = t.dataset.t; if (!clearTab(k)) return; render(); showRule(`<h3>Cleared the ${esc(tabName(k))} tab</h3><p>Removed: ${esc(TAB_CLEAR[k].what)}. Everything on the other tabs is unchanged.</p><p class="small">Changed your mind? Press <b>Undo replace</b> in the top bar.</p>`); return; }
   else if (a === 'clrFeat') { if (!clearFeatSlot(t.dataset.k)) return; } // stays put, so several slots can be cleared in a row
   else if (a === 'printSheet') { printSheet(); return; }

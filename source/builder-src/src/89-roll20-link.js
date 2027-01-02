@@ -159,6 +159,7 @@ function lkRemote(was, now) {
 function lkBusy(t) { showRule(`<h3>Link to Roll20</h3><p>${t}</p>`); }
 const lkFail = (e, again = 'lkStart') => showRule(`<h3>Link to Roll20</h3><div class="issue">${esc(e.message)}</div><p><button class="btn pri" data-act="${again}">Try again</button></p>`);
 async function lkStart() {
+  if (EMBEDDED && !LK.on) return lkPickOwn();
   if (LK.on && lkMine()) return lkPanel();
   if (!lkHere()) return showRule(`<h3>Link to Roll20</h3>${r20NoHelper().replace(', so it made a file instead of sending straight to your sheet', '')}`);
   lkBusy('Looking for your Roll20 game…');
@@ -170,15 +171,16 @@ async function lkStart() {
 }
 /** Reads the picked sheet. A sheet that is linked already just opens. */
 async function lkPick(id, tab, name) {
-  Object.assign(LK, { id, tab, name, on: false, review: null, news: [] }); lkBusy(`Reading <b>${esc(name || 'the sheet')}</b> from Roll20…`);
-  let r; try { r = await lkAsk('linkOpen'); } catch (e) { return lkFail(e); }
+  const turn = LK.turn = (LK.turn || 0) + 1, late = () => turn !== LK.turn; // late: picked again in the meantime, so that one goes on
+  Object.assign(LK, { id, tab, name, on: false, review: null, news: [] }); lkPaint(); lkBusy(`Reading <b>${esc(name || 'the sheet')}</b> from Roll20…`);
+  let r; try { r = await lkAsk('linkOpen'); } catch (e) { return late() || lkFail(e); } if (late()) return;
   if (!r.raw) return lkFail(new Error('This needs the MF1 Roll20 Helper v0.6 or newer. Click the reload arrow on its card, then reload this page and Roll20 (F5).'));
   LK.name = r.name; LK.read = r;
   if (r.state) {
     const before = C; try { return lkOpen(r); } catch (e) { if (e.message !== TOO_EARLY) throw e; C = before; } // needs a text the page hasn't read yet: a moment later, then
-    await pageRead(); return lkOpen(r);
+    await pageRead(); return late() || lkOpen(r);
   }
-  await pageRead();
+  await pageRead(); if (late()) return;
   const made = r.built, twin = !EMBEDDED && lc(C.name) === lc(r.name); // made: the character this sheet was sent from (the helper kept it)
   if (made && (!twin || lkSaid(C) === lkSaid(fromSaved(JSON.parse(JSON.stringify(made.save)))))) return lkReview(made.save, made.sheet);
   if (twin) return showRule(`<h3>Is "${esc(C.name)}" here the same character?</h3><p>You have a character with that name open in the builder.</p>
@@ -186,6 +188,8 @@ async function lkPick(id, tab, name) {
     <p><button class="btn" data-act="${made ? 'lkMade' : 'lkNew'}">No, ${made ? 'use the character this sheet was sent from' : 'build it from the Roll20 sheet only'}</button></p>`);
   lkReview(null);
 }
+/** Inside Roll20: the one sheet this copy lies over. A character only shows here once it is the linked one (body.unlinked until then). */
+const lkPickOwn = () => { const w = window.MF1_EMBED_FOR || {}; return lkPick(w.id, null, w.name).catch(e => { LK.on = false; lkPaint(); console.error(e); lkFail(e); }); };
 /** Opens a sheet that is linked already, here or in another builder. */
 function lkOpen(r) {
   const mine = C.r20 && C.r20.id === LK.id; LK.state = r.state; LK.on = true; LK.sheet = r.sheet; LK.raw = r.raw || r.sheet;
@@ -221,9 +225,10 @@ async function lkGo() {
   confirmReplace(); C = v.C; C.r20 = { id: LK.id, name: LK.name, rev: 0, at: Date.now() };
   // rows that are only in the builder count as "not there yet" when they are to be added; otherwise the link leaves them out
   const E = add ? { f: v.X.f, rows: v.X.rows.filter(r => v.map[r.key]) } : v.X;
-  LK.state = { rev: 0, E, map: v.map, trash: [], extras: v.rep.extras }; LK.sheet = LK.read.sheet; LK.raw = LK.read.raw;
+  LK.linking = true; LK.state = { rev: 0, E, map: v.map, trash: [], extras: v.rep.extras }; LK.sheet = LK.read.sheet; LK.raw = LK.read.raw;
   try { const r = await lkAsk('linkNew', { state: Object.assign({}, LK.state, { save: C, name: LK.name, builder: BUILDER_VERSION, at: Date.now() }) }); LK.state.rev = C.r20.rev = r.rev; if (!EMBEDDED) await lkSendLook(); }
-  catch (e) { LK.review = null; return lkFail(e); }
+  catch (e) { LK.review = null; if (e.code !== 'linked') return lkFail(e); lkToast('This sheet was linked somewhere else in the meantime, so that character is open.'); return lkPick(LK.id, LK.tab, LK.name); }
+  finally { LK.linking = false; }
   LK.review = null; LK.on = true; LK.saved = add || bfActive().length ? '' : lkBare(C); LK.status = 'ok'; if (typeof hideStartBar === 'function') hideStartBar(); lkShowSheet(); renderNow();
   if (!EMBEDDED) setTimeout(() => { noting(() => sheetPages(R)); keepStep(); lkSendLook().catch(() => { }); }); // now, because the player goes to Roll20 next: the texts of the sheet, so that it opens quickly there
   showRule(`<h3>Linked ✓</h3><p><b>${esc(LK.name)}</b> on Roll20 and this page now follow each other. Backup: ${where}.</p>${lkFileLine()}<p class="small">${EMBEDDED ? 'The builder now covers this sheet for you; "Roll20 sheet" at the top shows the normal one.' : 'Now open the sheet in Roll20: the builder covers it for you, with a button to see the normal sheet. If it isn\'t open or can\'t be covered, use "My sheet" at the bottom left of the game.'} Everyone else sees the normal sheet.</p>`); lkFile();
@@ -269,6 +274,7 @@ function lkSendRoll(e) { e.sent = true; lkSay(lkRollText(e)).catch(err => { e.se
 
 /* ----- what the player sees ----- */
 function lkPaint() {
+  if (EMBEDDED) document.body.classList.toggle('unlinked', !LK.on);
   const b = document.getElementById('bLink'); if (!b) return; const mine = lkMine();
   const [t, cls] = !LK.on ? ['Link to Roll20', ''] : !mine ? ['Link paused', 'warn'] : LK.status === 'busy' ? ['Linked: saving…', 'on'] : LK.status === 'ask' ? ['Link waits for you', 'warn'] : LK.status === 'bad' ? ['Link: not connected', 'warn'] : ['Linked to Roll20 ✓', 'on'];
   if (b.textContent !== t) b.textContent = t; b.className = 'lk ' + cls; b.title = !LK.on ? 'Follow a Roll20 sheet live, both ways' : mine ? LK.bad || `Linked to "${LK.name}". Click for details` : `Another character is open. "${LK.name}" on Roll20 is not touched.`;
@@ -310,12 +316,15 @@ const LK_ACT = {
 document.addEventListener('click', e => { const t = e.target.closest('[data-act^="lk"]'); if (t && LK_ACT[t.dataset.act]) { e.preventDefault(); LK_ACT[t.dataset.act](t); } });
 document.addEventListener('change', e => { if (e.target.id === 'lkRolls') { PREFS.r20NoRolls = !e.target.checked; savePrefs(); } });
 document.getElementById('bLink')?.addEventListener('click', () => LK.on ? lkPanel() : lkStart());
-// the helper says when the linked sheet changed on Roll20 or another builder wrote to it
-window.addEventListener('message', e => { const m = e.data; if (e.source !== R20_HOST || !m || m.pf1h !== 'linkEvent' || !LK.on || m.id !== LK.id || m.rev === LK.state.rev) return; clearTimeout(LK.evT); LK.evT = setTimeout(lkTake, EMBEDDED ? 50 : 700); });
+// the helper says when the linked sheet changed on Roll20 or another builder wrote to it; inside Roll20 also when the sheet was linked in another tab since
+window.addEventListener('message', e => {
+  const m = e.data; if (e.source !== R20_HOST || !m || m.pf1h !== 'linkEvent' || m.id !== LK.id) return; const since = EMBEDDED && !LK.on && !LK.linking;
+  if (!since && (!LK.on || m.rev === LK.state.rev)) return; clearTimeout(LK.evT); LK.evT = setTimeout(since ? () => { if (!LK.on && !LK.linking) lkPickOwn(); } : lkTake, EMBEDDED ? 50 : 700);
+});
 AFTER_RENDER.push(lkAfterRender);
 /** At the start: the copy inside Roll20 opens its sheet (nothing was drawn before, see openKept); the builder's own tab picks its link up again. Called by zz-boot.js. */
 function lkBoot() {
-  if (EMBEDDED) { const w = window.MF1_EMBED_FOR || {}; return lkPick(w.id, null, w.name).finally(() => { if (!LK.on) render(); }); } // a sheet that isn't linked yet, or can't be read
+  if (EMBEDDED) { return lkPickOwn(); }
   if (C.r20 && C.r20.id) whenR20Helper(() => { if (LK.on || !C.r20 || !C.r20.id) return; // linked by hand, or another character opened, while the helper was on its way
     Object.assign(LK, { id: C.r20.id, name: C.r20.name, tab: null });
     lkAsk('linkOpen').then(r => { LK.name = r.name; if (r.state && C.r20 && C.r20.id === LK.id) lkOpen(r); }).catch(e => { console.info('[link]', e.message); LK.wait = true; }); });

@@ -27,11 +27,11 @@ function rankGraph(ranks, where) {
   return `<svg class="rankgraph" viewBox="0 0 ${W} 146" role="img" aria-label="Rank among the ${esc(where)} builds tried: ${ranks.map((r, i) => `${r} at level ${RANK_LEVELS[i]}`).join(', ')}">${line}<text x="${left - 18}" y="124" text-anchor="end">Level</text><text x="${left - 18}" y="141" text-anchor="end">Rank</text><polyline points="${at.map(p => p.join()).join(' ')}"/>${points}</svg>
    <div class="small"><b>${rankTrend(ranks)}</b> <span class="mut">Place among the ${esc(where)} builds tried. A falling line means the others gain more, not that this build gets weaker.</span></div>`;
 }
-/** The button for a build's row and, with rankBox(), the place under its text where the graph opens. key: unique on the page. */
+/** The button for a build's row, beside "Guide" in the last cell so that it never breaks up the text, and, with rankBox(), the place under the text where the graph opens. key: unique on the page. */
 const rankBtn = (key, ranks, where) => ranks && ranks.length === RANK_LEVELS.length ? ` <button class="btn rankbtn" data-act="rank" data-k="${esc(key)}" data-ranks="${ranks.join()}" data-in="${esc(where)}" aria-expanded="${RANKS_OPEN.has(key)}" aria-label="Rank by level" title="Show or hide how it ranks at levels ${RANK_LEVELS.join(', ')}"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 0v11h15M3.5 8l3.5-4 3 2.5L15 1"/></svg></button>` : '';
 const rankBox = (key, ranks, where) => `<div class="rankbox">${rankBtn(key, ranks, where) && RANKS_OPEN.has(key) ? rankGraph(ranks, where) : ''}</div>`;
 /** A click on the button (90-events.js). */
 function rankAct(t) {
   const { k, ranks, in: where } = t.dataset, open = !RANKS_OPEN.has(k); RANKS_OPEN[open ? 'add' : 'delete'](k);
-  t.setAttribute('aria-expanded', open); t.closest('td').querySelector('.rankbox').innerHTML = open ? rankGraph(ranks.split(',').map(Number), where) : '';
+  t.setAttribute('aria-expanded', open); t.closest('tr').querySelector('.rankbox').innerHTML = open ? rankGraph(ranks.split(',').map(Number), where) : '';
 }

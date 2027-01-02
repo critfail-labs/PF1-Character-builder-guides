@@ -24,6 +24,7 @@ function blank() {
     r20: null, // the Roll20 sheet this character is linked to: { id, name, rev, at } (89-roll20-link.js)
     profile: null, // the character of the Gambit table it is: { id, got } (58-character-profiles.js)
     powers: [], // extra powers from rituals, the GM or the story (57-custom-powers.js)
+    daySpell: '', // Occult Focus: the spell of the day (69-occult-focus.js)
     souls: SOULS_BLANK(), // ritual paths and soul jars (57-soul-rituals.js)
     hero: HERO_BLANK(), // hero points held, what waits for the next roll, what is running (57-hero-points.js)
     // Leadership (77-cohort.js): lead = the leader's cohort settings; cohort = on a cohort, its link to the leader
@@ -44,7 +45,7 @@ function tidySaved(c) {
   if (!c.used || typeof c.used !== 'object') c.used = {}; for (const [k, v] of Object.entries(c.used)) if (odd(v)) delete c.used[k];
   for (const o of [c.skills, c.bgRanks]) for (const [k, v] of Object.entries(o || {})) if (v !== '' && v !== wholeRanks(v)) o[k] = wholeRanks(v); // a rank is a whole number, 0 or more
   if (c.art && !/^data:image\/[\w.+-]+;base64,[\w+\/=\s]*$/.test(c.art)) c.art = '';
-  c.powers = cleanPowers(c.powers); c.souls = cleanSouls(c.souls); c.profile = cleanProfile(c.profile);
+  c.powers = cleanPowers(c.powers); c.souls = cleanSouls(c.souls); c.profile = cleanProfile(c.profile); if (typeof c.daySpell !== 'string') c.daySpell = '';
   if (c.race) c.race.points = cleanRacePoints(c.race.points); // 19-race-points.js
 }
 function fromSaved(j) {
@@ -55,9 +56,9 @@ function fromSaved(j) {
   tidySaved(c); c.rev = REV; return c;
 }
 /* Changes a save from an older version needs, in order. rev is the version (0.13 -> 13) that first needs it.
-   Saves before v0.13 carry no rev. Not every version needs a step: v0.23, v0.24, v0.30, v0.31, v0.32, v0.33, v0.37, v0.38, v0.44, v0.49, v0.50, v0.51, v0.53, v0.54, v0.55, v0.56, v0.56.1, v0.57 to v0.60 had none, but raise rev so that other
+   Saves before v0.13 carry no rev. Not every version needs a step: v0.23, v0.24, v0.30, v0.31, v0.32, v0.33, v0.37, v0.38, v0.44, v0.49, v0.50, v0.51, v0.53, v0.54, v0.55, v0.56, v0.56.1, v0.57 to v0.61 had none, but raise rev so that other
    tools (the virtual table) can tell which rules a save's numbers already include. */
-const REV = 61;
+const REV = 62;
 const MIGRATIONS = [
   // v0.13: race traits whose numbers the builder now fills in (Fast, Climb, Swim, Flight...) were saved with a blank effect
   { rev: 13, run: c => { const seen = {}; for (const t of (c.race && c.race.traits) || []) { seen[t.n] = (seen[t.n] || 0) + 1; const d = RB.traits.get(lc(t.n));

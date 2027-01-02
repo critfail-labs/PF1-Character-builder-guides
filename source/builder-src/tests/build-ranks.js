@@ -17,10 +17,11 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
     const off = all.filter(([l, b, r]) => !want.has(l + '|' + b + '|' + r.join())); ok('same as the list cut', !off.length, `${off.length}: ${JSON.stringify(off.slice(0, 3))}`); }
   // every list: a button in every row, and each opens a graph with the numbers of its own build
   const drawn = await page.evaluate(() => { const out = []; const look = (label, builds, sel) => { const rows = [...document.querySelectorAll(sel)]; if (rows.length !== builds.length) out.push(`${label}: ${rows.length} buttons, ${builds.length} builds`);
-      for (const b of rows) { b.click(); const td = b.closest('td'), name = td.querySelector('b').textContent, own = builds.find(x => x.n === name && x.ranks.join() === [...td.querySelectorAll('.rg-val')].map(x => x.textContent).join()); if (!own || td.querySelectorAll('circle').length !== 5) out.push(`${label}: ${name}`); b.click(); if (td.querySelector('.rankgraph')) out.push(`${label}: ${name} doesn't close`); } };
+      for (const b of rows) { b.click(); const td = b.closest('tr'), name = td.querySelector('b').textContent, own = builds.find(x => x.n === name && x.ranks.join() === [...td.querySelectorAll('.rg-val')].map(x => x.textContent).join()); if (!own || td.querySelectorAll('circle').length !== 5) out.push(`${label}: ${name}`); b.click(); if (td.querySelector('.rankgraph')) out.push(`${label}: ${name} doesn't close`); } };
     C.thirdParty = true; // the lists hold builds of the legendary samurai
     for (const s of PLAY_STYLES) { PSTYLE.open = s.id; render(); look(s.n, styleBuilds(s.id), '#styleTable .rankbtn'); }
     for (const c of Object.keys(CLASS_BUILDS)) { C = blankFor(c); render(); look(c, classPlans(c), '#tplTable .rankbtn'); }
+    C = blankFor('Samurai'); C.gestalt = true; render(); look('gestalt', gestaltPlans('Samurai'), '#gestaltBuilds .rankbtn'); if ([...document.querySelectorAll('.rankbtn')].some(b => b.closest('td') !== b.closest('tr').lastElementChild)) out.push('a graph button stands in the text');
     C = blankFor('Slayer'); PSTYLE.open = 'guns'; render(); return out; }); ok('every graph shows its build', !drawn.length, drawn.slice(0, 5).join(' | '));
   // by hand: click, keyboard, drawn again, several at once
   const count = () => page.$$eval('.rankgraph', l => l.length), first = '#styleTable .rankbtn';

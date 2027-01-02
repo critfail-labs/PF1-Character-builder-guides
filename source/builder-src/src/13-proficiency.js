@@ -46,7 +46,7 @@ function classProfSource(cls) {
 function raceProfSources() {
   const rep = stdReplaced(), own = customRace() ? [] : raceTraitsOf((RACE.get(lc(C.race.std)) || {}).n).filter(t => t.kind === 'standard' ? !rep.has(lc(t.n)) : (C.race.alts || []).some(a => a.n === t.n)).map(t => profSource(`${t.n} (${C.race.std})`, profFromText(t.text)));
   // custom race: Swordtrained names its weapons, Weapon Familiarity takes what the player typed next to the pick
-  return [...own, ...builtTraits().filter(t => /weapon familiarity|swordtrained|weapon training/i.test(t.n)).map(t => { const d = RB.traits.get(lc(t.n)), names = [...weaponsNamed(t.param || ''), ...(d ? profFromText(rbTraitBenefit(d)).names : [])];
+  return [...own, ...racePickProfs(), ...builtTraits().filter(t => /weapon familiarity|swordtrained|weapon training/i.test(t.n)).map(t => { const d = RB.traits.get(lc(t.n)), names = [...weaponsNamed(t.param || ''), ...(d ? profFromText(rbTraitBenefit(d)).names : [])];
     return profSource(`${t.n} (${pointsOn() ? 'race points' : C.race.name || 'race'})`, { names, unsure: !names.length }); })];
 }
 function featProfSource(n) {

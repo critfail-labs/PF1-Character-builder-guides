@@ -1,5 +1,5 @@
 /* The builder's version: shown in saves, frustration notes and the header (template.html says it too). */
-const BUILDER_VERSION = 'v0.60';
+const BUILDER_VERSION = 'v0.61';
 const LIGHT = document.querySelector('meta[name="pf1-edition"]')?.content === 'light'; // the edition for slow computers (pack_lib.py)
 const D = window.__DATA || JSON.parse(document.getElementById('data').textContent); delete window.__DATA;
 fromColumns(D); let STARTING = true; // until the first character is drawn (zz-boot.js)
@@ -34,12 +34,13 @@ function withCaster(K, fn) {
 }
 const spellBook = () => { const k = SB && SB.spont ? SK.spells : SK.prepared; return C[k] = C[k] || {}; }; // { spell level: [names] }
 // Spells known with the bonus spells of a bloodline, mystery or discipline added, for the sheet and the exports. Prepared casters: as prepared.
+// Both with the Occult Focus spell of the day (69-occult-focus.js).
 function bookWithBonus(K) {
-  const book = C[K.SB.spont ? K.store.spells : K.store.prepared] || {}; if (!K.SB.spont) return book;
+  const book = C[K.SB.spont ? K.store.spells : K.store.prepared] || {}, day = Object.entries(daySpellIn(K, book)), withDay = o => { for (const [s, n] of day) o[s] = [...(o[s] || []), n]; return o; }; if (!K.SB.spont) return day.length ? withDay(Object.assign({}, book)) : book;
   const base = n => lc(spellParts(n).base), out = Object.assign({}, book);
   for (const [s, n] of Object.entries(K.bonusKnown || {})) if (!(out[s] || []).some(x => base(x || '') === base(n))) out[s] = [...(out[s] || []), n];
   for (const [s, l] of Object.entries(K.archKnown || {})) for (const n of l) if (!(out[s] || []).some(x => base(x || '') === base(n))) out[s] = [...(out[s] || []), n]; // from archetypes
-  return out;
+  return withDay(out);
 }
 /* ---------- one answer per question ----------
    Working out a character, or drawing it, asks the same things thousands of times: which classes, how many levels in each, which feat
@@ -199,17 +200,23 @@ const EMPTY_GUIDE = { guide: '', title: 'No guide', version: '', ratings: {}, ra
 /* Plain mode (Start tab, Campaign settings; PREFS.plain, kept per browser): no guide ratings, build paths, pre-made
    builds or "How to decide" advice anywhere. rating() and topRated() return nothing, so every list goes alphabetical. */
 const plainMode = () => typeof PREFS !== 'undefined' && !!PREFS.plain;
-function rating(kind, name) { if (plainMode()) return null; const M = C && C.eitr ? RAT_E : RAT; return M.get(kind + ':' + lc(name)) || (kind === 'feat' ? M.get('feat:' + lc(String(name).replace(/\s*\(.*\)$/, ''))) : null); }
+/** The stars of a feat that no guide here rates come from the ranking of all feats (26-feat-ranks.js); guideRating() leaves those out. */
+function rating(kind, name) { return guideRating(kind, name) || (kind === 'feat' && !plainMode() ? rankedFeat(name) : null); }
+function guideRating(kind, name) { if (plainMode()) return null; const M = C && C.eitr ? RAT_E : RAT; return M.get(kind + ':' + lc(name)) || (kind === 'feat' ? M.get('feat:' + lc(String(name).replace(/\s*\(.*\)$/, ''))) : null); }
 const rnum = r => (r && r.rating) || 0; // for sorting
 const RCOL = {5:'var(--r5)',4:'var(--r4)',3:'var(--r3)',2:'var(--r2)',1:'var(--r1)'};
 /* Rating stars: 1 to 5 filled, coloured by the rating; hover for the guide's note. The class stays "sq" (older name). */
 function sq(r) {
   if (!r) return '';
+  if (r.place) return starsHtml(r.rating, rankWords(r) + (r.note ? '. ' + r.note : ''));
   const lbl = r.removed ? 'removed' : ((r.g || G).rating_scale?.labels?.[r.rating] || G.rating_scale.labels[r.rating] || '');
   const from = G2 && r.g ? ` (${r.g.title.replace(/ Guide.*$| \(MF1\)$/, '')} guide)` : '';
   const t = r.eitrOn ? `THIRD-PARTY. Under The Elephant in the Room: ${r.removed ? 'removed' : r.rating + '/5'} (${r.raw.rating || '—'}/5 without it)${r.note ? ' — ' + r.note : ''}` : `Guide${from}: ${r.rating}/5 ${lbl}${r.note ? ' — ' + r.note : ''}`;
-  const n = Math.max(0, Math.min(5, r.rating || 0));
-  return `<span class="sq stars${r.eitrOn ? ' eitr' : ''}" style="color:${RCOL[n] || '#999'}" title="${esc(t)}" aria-label="${n} of 5 stars">${'★'.repeat(n)}<s>${'★'.repeat(5 - n)}</s>${r.eitrOn ? '<b class="eitr-tag">EitR</b>' : ''}</span>`;
+  return starsHtml(r.rating, t, r.eitrOn);
+}
+function starsHtml(rating, title, eitr = false) {
+  const n = Math.max(0, Math.min(5, rating || 0));
+  return `<span class="sq stars${eitr ? ' eitr' : ''}" style="color:${RCOL[n] || '#999'}" title="${esc(title)}" aria-label="${n} of 5 stars">${'★'.repeat(n)}<s>${'★'.repeat(5 - n)}</s>${eitr ? '<b class="eitr-tag">EitR</b>' : ''}</span>`;
 }
 // link to a page of a guide PDF: the current class's guide, or guide g
 const gLink = (page, txt, g) => page ? `<a href="${encodeURI(g ? guidePdf(g) : GUIDE_PDF)}#page=${page}" target="_blank" title="Opens the guide PDF (works when this page sits next to the Class Guides, Prestige Guides and Mythic Guides folders)">${esc(txt || 'guide p.' + page)}</a>` : '';

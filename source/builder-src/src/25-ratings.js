@@ -3,6 +3,7 @@
      1. options your build focus names (the guide build path you follow), best-rated first;
      2. the guide's 5, 4 and 3-star options (a spell whose role tags fit the path's roles goes first among equals);
      3. 2 and 1-star options; 4. options the guide does not rate.
+   Feats all have stars (26-feat-ranks.js), and among equal stars the better place in the ranking goes first.
    The build focus is the build path the character was quick-started from, or one picked on the Start tab
    (C.focus = { guide, path }; { off: true } turns it off). Guides rate options for the class as a whole, so
    "rated for this build" means: named in that path's plan, or matching its roles. */
@@ -49,8 +50,11 @@ function rankInfo(kind, name) {
   const role = !!(r && F.roles.size && (r.tags || []).some(t => F.roles.has(t)));
   return { r, named, role, score: (named ? 0 : 10000) + (v >= 3 ? 0 : 1000) + (6 - v) * 100 - (role ? 50 : 0) };
 }
+/** What a list shown to the player is sorted by: the score, and among equal feats the place in the ranking (under 50, so it only parts equals).
+    The feats Quick build fills in go by the score alone (topRated): a tested build must stay as its guide describes it. */
+const listScore = (kind, name, info = rankInfo(kind, name)) => info.score + (kind === 'feat' ? (featPlace(name) || [0, 4999])[1] / 100 : 0);
 // Comparator for records with .n (or names): build-path picks, then 5-4-3 stars, then the rest, then by name
-const rankCmp = (kind, nameOf = x => x.n) => { const cache = new Map(); const sc = x => { const n = nameOf(x); if (!cache.has(n)) cache.set(n, rankInfo(kind, n).score); return cache.get(n); }; return (a, b) => sc(a) - sc(b) || String(nameOf(a)).localeCompare(String(nameOf(b))); };
+const rankCmp = (kind, nameOf = x => x.n) => { const cache = new Map(); const sc = x => { const n = nameOf(x); if (!cache.has(n)) cache.set(n, listScore(kind, n)); return cache.get(n); }; return (a, b) => sc(a) - sc(b) || String(nameOf(a)).localeCompare(String(nameOf(b))); };
 // The "BUILD" / "role" badge next to an option
 function fitTag(kind, name, info) {
   const x = info || rankInfo(kind, name); const F = FOCUS;

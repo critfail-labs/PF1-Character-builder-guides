@@ -13,6 +13,7 @@
      opts     a choice that is no skill: { option: its effects }
      abil     the trait's own ability modifiers, for one that replaces the race's (raceMods, 30-calc.js); with n, `of` lists the
               abilities to pick from and v is what a picked one gets
+   Choices that are no skill (a terrain, a foe, an energy) and their fields: 19-race-trait-choices.js.
    Picks are kept in C.race.picks[trait name] by position. A skill the player already typed an effect for is not added twice. */
 const CRAFTS = ['Craft', 'Profession'], FEY_SKILLS = ['Acrobatics', 'Bluff', 'Climb', 'Diplomacy', 'Disguise', 'Escape Artist', 'Fly', 'Knowledge (nature)', 'Perception', 'Perform', 'Sense Motive', 'Sleight of Hand', 'Stealth', 'Swim', 'Use Magic Device'];
 const energies = kinds => Object.fromEntries(kinds.map(k => [k, `resist:${lc(k)} =5`]));
@@ -48,14 +49,14 @@ const RACE_PICKS = {
 };
 /** The held traits with skills to pick: [{ n: trait name (and `as` of a second set), of: trait name, sp, picks: [skill or ''] }]. */
 function racePicks() {
-  const seen = new Set(), out = [];
+  const seen = new Set(), out = [], alts = altTraitsHeld().map(t => noApos(t.n));
   for (const [race, t] of [...[...stdTraitsHeld(), ...altTraitsHeld()].map(t => [C.race.std, t]), ...builtTraits().map(t => ['custom', t])]) {
-    const sp = RACE_PICKS[race + '|' + t.n] || RACE_PICKS['*|' + t.n]; if (!sp || seen.has(t.n)) continue; seen.add(t.n);
-    for (const [n, x] of [[t.n, sp], ...(sp.also ? [[`${t.n} (${sp.also.as})`, sp.also]] : [])]) { const got = (C.race.picks || {})[n] || {}; out.push({ n, of: t.n, sp: x, picks: Array.from({ length: x.n }, (_, i) => got[i] || '') }); }
+    const sp = RACE_PICKS[race + '|' + t.n] || RACE_PICKS['*|' + t.n]; if (!sp || seen.has(t.n) || (sp.unless || []).some(n => alts.includes(noApos(n)))) continue; seen.add(t.n);
+    for (const [n, x] of [[t.n, sp], ...[].concat(sp.also || []).map(a => [`${t.n} (${a.as})`, a])]) { const got = (C.race.picks || {})[n] || {}; out.push({ n, of: t.n, sp: x, picks: Array.from({ length: x.n }, (_, i) => got[i] || '') }); }
   }
   return out;
 }
-const racePicksOpen = () => racePicks().filter(p => p.picks.includes(''));
+const racePicksOpen = () => racePicks().filter(p => p.picks.filter(Boolean).length < (p.sp.few || p.sp.n));
 /** Skills the player typed an effect for by hand. */
 const raceTyped = n => new RegExp('skill:' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?!\\w| \\()', 'i').test([C.race.stdEffect, ...(C.race.alts || []).map(a => a.effect)].join(';'));
 const racePickClassSkills = () => racePicks().flatMap(p => p.sp.cs ? p.picks.filter(Boolean) : []);
@@ -66,9 +67,10 @@ function racePickEffects() {
     const src = 'Race: ' + n, add = (k, v) => { if (v && !raceTyped(k)) out.push({ t: 'skill:' + k, type: sp.type || 'racial', v, src }); };
     if (sp.fx) out.push(...parseEffects(typeof sp.fx === 'function' ? sp.fx() : sp.fx, src).filter(e => !/^skill:/.test(e.t) || !raceTyped(e.t.slice(6))));
     if (sp.opts) out.push(...picks.flatMap(k => parseEffects(sp.opts[k], src)));
-    if (sp.opts || sp.abil) continue;
+    if (raceChoiceOnly(sp) || sp.abil) continue;
     for (const k of new Set(sp.n ? picks.filter(Boolean) : sp.of)) { add(k, sp.v === 'half' ? Math.floor(C.level / 2) : sp.v); if (sp.ifClass) { own = own || classLevelSkills(); if (inClassSkills(own, k)) add(k, sp.ifClass); } }
   }
+  out.push(...raceEnergyEffects());
   // the race builder's Skill Bonus names its skill in the trait itself: +2 on one, or +1 on each of two
   for (const t of builtTraits()) if (t.n === 'Skill Bonus' && !/skill:/.test(t.effect || '')) {
     const k = skillsNamed(t.param); for (const s of k.slice(0, 2)) out.push({ t: 'skill:' + s, type: 'racial', v: k.length > 1 ? 1 : 2, src: `Race: Skill Bonus (${t.param})` });
@@ -88,20 +90,20 @@ const skillsNamed = text => { const all = allSkillNames(); return String(text ||
 function racePickText(name) { return racePicks().filter(x => x.of === name && x.sp.n).map(onePickText).join('; '); }
 function onePickText(p) {
   const v = p.sp.v === 'half' ? Math.floor(C.level / 2) : p.sp.v;
-  return (p.picks.filter(Boolean).join(', ') || (p.sp.opts || p.sp.abil ? 'not chosen' : 'skill not chosen')) + (v ? ` ${sgn(v)}` : '') + (p.sp.cs ? `, class skill${p.sp.n > 1 ? 's' : ''}` : p.sp.never ? ', never class skills' : '');
+  return (p.picks.filter(Boolean).join(', ') || (raceChoiceOnly(p.sp) || p.sp.abil ? 'not chosen' : 'skill not chosen')) + (v ? ` ${sgn(v)}` : '') + (p.sp.cs ? `, class skill${p.sp.n > 1 ? 's' : ''}` : p.sp.never ? ', never class skills' : '');
 }
 /** What a trait's drop-downs offer. */
 function racePickOptions(sp, now) {
-  if (sp.opts) return Object.keys(sp.opts); if (sp.abil) return sp.of;
+  if (raceChoiceOnly(sp)) return raceChoiceNames(sp); if (sp.abil) return sp.of;
   const l = skillPickOptions(sp.of, now).filter(k => !sp.bar || !sp.bar.test(k)), late = k => +!!(sp.ask && sp.ask.test(k)); return sp.ask ? l.sort((a, b) => late(a) - late(b)) : l;
 }
 /** What the trait's picks hold, both sets together. */
 const racePicksTaken = p => racePicks().filter(x => x.of === p.of).flatMap(x => x.picks).filter(Boolean);
-/** The drop-downs, one line per trait. */
-function racePicksHtml() {
-  const list = racePicks().filter(p => p.sp.n); if (!list.length) return '';
-  return `<div class="racepicks">${list.map(p => { const { n, sp, picks } = p, taken = racePicksTaken(p); return `<div class="row small"><b>${esc(n)}</b> ${picks.map((v, i) => sel(`race.picks.${n}.${i}`, [['', sp.opts ? 'choose…' : sp.abil ? 'choose an ability…' : 'choose a skill…'], ...racePickOptions(sp, [v]).filter(k => k === v || !taken.includes(k)).map(k => [k, k + (sp.ask && sp.ask.test(k) ? ' (ask your GM)' : '')])], `aria-label="Choice for ${esc(n)}" style="max-width:220px" class="${v ? '' : 'warn'}"`)).join(' ')}
-    <span class="mut">${[sp.opts && picks[0] && fxSummary(sp.opts[picks[0]]), sp.v && `${sgn(sp.v === 'half' ? Math.floor(C.level / 2) : sp.v)}${sp.type ? '' : ' racial'}`, sp.cs && 'class skill', sp.never && 'never a class skill', sp.ifClass && `${sgn(sp.ifClass)} if it already is one`].filter(Boolean).join(', ')} (counted)${sp.hint ? `; ${esc(sp.hint)}` : ''}</span></div>`; }).join('')}</div>`;
+/** The drop-downs, one line per trait. A trait bought in the race builder has them in its own row: `built` is its name there. */
+function racePicksHtml(built) {
+  const bought = new Set(builtTraits().map(t => t.n)), list = racePicks().filter(p => p.sp.n && (built ? p.of === built : !bought.has(p.of))), open = new Set(racePicksOpen().map(p => p.n)); if (!list.length) return '';
+  return `<div class="racepicks">${list.map(p => { const { n, sp, picks } = p, taken = racePicksTaken(p); return `<div class="row small">${built ? '' : `<b>${esc(n)}</b> `}${picks.map((v, i) => sel(`race.picks.${n}.${i}`, [['', raceChoiceOnly(sp) ? 'choose…' : sp.abil ? 'choose an ability…' : 'choose a skill…'], ...racePickOptions(sp, [v]).filter(k => k === v || !taken.includes(k)).map(k => [k, k + (sp.ask && sp.ask.test(k) ? ' (ask your GM)' : '')])], `aria-label="Choice for ${esc(n)}" style="max-width:220px" class="${v || !open.has(n) ? '' : 'warn'}"`)).join(' ')}
+    <span class="mut">${[sp.opts && picks[0] && fxSummary(sp.opts[picks[0]]), sp.v && `${sgn(sp.v === 'half' ? Math.floor(C.level / 2) : sp.v)}${sp.type ? '' : ' racial'}`, sp.cs && 'class skill', sp.never && 'never a class skill', sp.ifClass && `${sgn(sp.ifClass)} if it already is one`].filter(Boolean).join(', ').replace(/.$/, '$& (counted)')}${sp.hint ? ` ${esc(sp.hint)}` : ''}</span></div>`; }).join('')}</div>`;
 }
 /** Quick build's pick: a skill the plan names, else one that gains the most (a new class skill, or one the class already trains). */
 const RACE_PICK_FIRST = ['Perception', 'Stealth', 'Diplomacy', 'Bluff', 'Acrobatics', 'Use Magic Device', 'Knowledge (religion)', 'Knowledge (arcana)', 'Intimidate', 'Craft (alchemy)'];
@@ -112,7 +114,8 @@ function quickRacePicks(part, put) {
   for (const p of racePicksOpen()) p.picks.forEach((v, i) => {
     const { n, sp } = p; if (v) return;
     if (sp.never) { const cs = classSkillList(), free = racePickOptions(sp).filter(k => !sp.ask.test(k) && !racePicksTaken(p).includes(k)), idle = free.filter(k => !cs.has(k) && !ranksIn(k) && !said.includes(lc(k))); put(`race.picks.${n}.${i}`, n, RACE_WEAK_FIRST.find(k => idle.includes(k)) || idle[0] || free[0]); return; }
-    if (sp.opts || sp.abil) { const o = racePickOptions(sp), key = keyAbil(C.cls), best = sp.v < 0 ? o.filter(k => k !== key)[0] : [key, 'Con', 'Dex', ...o].find(k => o.includes(k) && !Object.values((C.race.picks || {})[n] || {}).includes(k)) || o[0]; put(`race.picks.${n}.${i}`, n, best); return; }
+    if (sp.first) { const o = racePickOptions(sp), taken = racePicksTaken(p); put(`race.picks.${n}.${i}`, n, [...sp.first, ...o].find(k => o.includes(k) && !taken.includes(k))); return; }
+    if (raceChoiceOnly(sp) || sp.abil) { const o = racePickOptions(sp), key = keyAbil(C.cls), best = sp.v < 0 ? o.filter(k => k !== key)[0] : [key, 'Con', 'Dex', ...o].find(k => o.includes(k) && !Object.values((C.race.picks || {})[n] || {}).includes(k)) || o[0]; put(`race.picks.${n}.${i}`, n, best); return; }
     const own = classSkillList(), taken = racePicksTaken(p), at = k => { const j = said.indexOf(lc(k)), f = RACE_PICK_FIRST.indexOf(k); return (j >= 0 ? j : 5e3 + (f < 0 ? 50 : f)) + (sp.cs === undefined === inClassSkills(own, k) ? 0 : 1e4); };
     const best = skillPickOptions(sp.of).filter(k => !taken.includes(k)).sort((a, b) => at(a) - at(b))[0]; if (best) put(`race.picks.${n}.${i}`, n, best);
   });

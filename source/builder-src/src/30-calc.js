@@ -224,11 +224,11 @@ function ranksLeftText(R) {
 function collectEffects() {
   const E = []; const L = C.level;
   // race
-  const built = builtTraits(), ownFx = () => [...stdTraitsHeld().flatMap(t => parseEffects(raceTraitFx(t), 'Race: ' + t.n)), ...parseEffects(C.race.stdEffect, 'Race: ' + C.race.std), ...(C.race.alts || []).flatMap(a => parseEffects(a.effect, 'Race: ' + a.n + ' (alternate trait)'))];
+  const built = builtTraits(), says = raceWording(), lost = raceTraitsLost(), ownFx = () => [...stdTraitsHeld().filter(t => !lost.includes(t.n)).flatMap(t => parseEffects(raceTraitFx(t), 'Race: ' + t.n)), ...parseEffects(C.race.stdEffect, 'Race: ' + C.race.std), ...(C.race.alts || []).flatMap(a => parseEffects(says(a.n, a.effect), 'Race: ' + a.n + ' (alternate trait)'))];
   if (C.race.mode !== 'custom') E.push(...raceMoveEffects());
   if (C.race.mode !== 'custom' && !built.length) E.push(...ownFx());
   else {
-    const rx = C.race.mode === 'custom' ? [] : ownFx(); for (const t of built) rx.push(...parseEffects(t.effect, 'Race: ' + t.n));
+    const rx = C.race.mode === 'custom' ? [] : ownFx(); for (const t of built) rx.push(...parseEffects(says(t.n, t.effect), 'Race: ' + t.n));
     // Natural Armor and Improved Natural Armor stack (Advanced Race Guide): one combined natural armor bonus
     const na = rx.filter(e => e.t === 'ac' && e.type === 'natural' && e.v != null);
     if (na.length > 1) { rx.splice(0, rx.length, ...rx.filter(e => !na.includes(e)), { t: 'ac', type: 'natural', v: na.reduce((s, e) => s + e.v, 0), src: 'Race: ' + na.map(e => e.src.replace(/^Race: /, '')).join(' + ') }); }

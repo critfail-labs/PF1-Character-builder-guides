@@ -2,6 +2,37 @@
 
 Newest first. Developer notes written when each version was made: file names, data fields and save-format changes. For how to build, test and release the current version, see README.md and RELEASE.md.
 
+## v0.61 (every feat ranked, racial trait choices)
+REV 62, no migration step, one new save field (`daySpell`, '' = none); same rules data as v0.58. Roll20 Helper 0.6.20.
+
+### Build lists
+- **A class sees only the gestalt builds it is part of.** The list went by `classRoot()`, which is for the rule "one version of a class per character", so samurai and cavalier, ninja and rogue, antipaladin and paladin shared one. It goes by `classItself()` (12-classes.js) now; only chained and unchained still share a list.
+- **The graph button stands beside "Guide"**, in the last cell of the row, in all three lists of tested builds: under the name it broke up the text on a phone. The gestalt list has a heading row, so it stacks on a phone like the other two (`stackTables()`).
+
+### Every feat has stars
+- **The ranking of the Ultimate Feat Guide v2.0** (all 3,445 feats, 162 mythic ones, 10 of The Elephant in the Room) is in the page: `26-feat-ranks.js`, data `26-feat-ranks-data.js` written by `tools/feat_ranks.py`.
+  `rating('feat', n)` takes a class guide's stars first, then the ranking's stars for the character's classes, then the overall ones. `guideRating()` is the old function, for the companions' feat lists and whatever must stay with the guides.
+- Among feats with equal stars the better place in the ranking goes first (`listScore()`, 25-ratings.js); they went by name before. What Quick build fills in goes by the guides' stars alone, so the tested builds are the same as in v0.60. The search of the Feats tab also finds keywords ("trip", "extra attack").
+- Mythic feats show their stars and are listed best first. Plain mode shows none of this.
+- Test `feat-ranks.js`.
+
+### Racial traits with a choice
+- Camouflage's terrain and about 25 more: `19-race-trait-choices.js`, a row for each trait. Energy Resistance, Improved Resistance and Elemental Immunity of the race builder count in the numbers.
+
+### Fallow's Occult Focus
+- **The spell of the day on the Spells tab**: with the boon and the racial trait, pick any 1st or 2nd level spell of any class list, cast it once for free and with the character's own spell slots (`69-occult-focus.js`, test `occult-focus.js`).
+  A spell's level is the average of the full casters' lists; the other lists count only when no full caster has it.
+
+### Gambit skinshaper
+- She can keep her own size, which is the default (`houseSizes()`, 37-skinshaper.js). Damage dice by class of a Tiny character are a step below Small (`TINY_DICE`); they counted as Medium.
+
+### The Roll20 cover never shows a blank character
+- A cover that was opened before its sheet was linked stayed on the blank bard the page starts with after the link was made in the builder's own tab. It now opens the linked character at once: the `linkEvent` message counts for an unlinked cover too, and picks the sheet again (`lkPickOwn()`, 89-roll20-link.js).
+- No character shows inside Roll20 until the linked one is open: `body.unlinked` hides every screen and `#embedNone` (89-roll20-views.js) says why, with a button to read the sheet. "Link to Roll20" there reads its own sheet instead of failing.
+- An old "Link it" question could replace a link made in the meantime with a character read from the sheet alone. The helper now refuses (`linkNew`, code `linked`), and the page opens the character that is linked.
+- `lkPick()` has turns: when a sheet is picked again while it is being read, only the last one goes on.
+- Helper test `linked-since.js`.
+
 ## v0.60 (calmer Start tab, strongest builds first, shared features)
 REV 61, no migration step, no new save field; same rules data as v0.58.
 

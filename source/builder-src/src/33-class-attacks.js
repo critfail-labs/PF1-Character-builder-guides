@@ -93,8 +93,8 @@ const monkLevels = () => replacedBy('unarmed strike') ? 0 : sharedSum(['Monk', '
 function unarmedDice() {
   const monk = Math.min(20, Math.max(skinMonk(), unarmedLevels()) + (hasOption('Vigilante', 'Heavy Punches') ? levelsIn('Vigilante', C.level) : 0) + gearLevels('monk')), brawler = replacedBy('unarmed strike') ? 0 : levelsIn('Brawler', C.level);
   const dice = [monk && sizedDice('Monk', 'Unarmed Damage', hasArch('Sohei') ? 1 : monk, grownSize()), brawler && sizedDice('Brawler', 'Unarmed Damage', brawler, grownSize())].filter(Boolean);
-  if (hasFeat('Unarmed Combatant') || eitrUnarmed(C.level)) dice.push({ Small: '1d4', Large: '1d8' }[grownSize()] || '1d6'); // Elephant in the Room
-  return dice.sort((a, b) => dieAvg(b) - dieAvg(a))[0] || { Small: '1d2', Large: '1d4' }[grownSize()] || '1d3';
+  if (hasFeat('Unarmed Combatant') || eitrUnarmed(C.level)) dice.push({ Tiny: '1d3', Small: '1d4', Large: '1d8' }[grownSize()] || '1d6'); // Elephant in the Room
+  return dice.sort((a, b) => dieAvg(b) - dieAvg(a))[0] || { Tiny: '1', Small: '1d2', Large: '1d4' }[grownSize()] || '1d3';
 }
 const unarmedRow = (cls, M) => ({ weapon: 'Unarmed strike', base: 'Unarmed strike', cls, hand: 'one', abil: hasFeat('Weapon Finesse') && M.Dex > M.Str ? 'Dex' : 'Str', dmgAbil: 'Str', enh: unarmedEnh(), dmg: unarmedDice(), crit: limbCrit() });
 /** A constructed pugilist's limb with blades or spikes. */

@@ -48,7 +48,7 @@ const STEP_TODO = {
     { t: 'Set an alignment', done: !!C.alignment, focus: '[data-p="alignment"]' },
   ]; },
   race(R) {
-    const r = C.race, open = racePicksOpen(), skills = racePicks().some(p => p.sp.n) ? [{ t: 'Choose what your racial traits help', done: !open.length, focus: open.length ? `[data-p^="race.picks.${open[0].n}"]` : '' }] : [];
+    const r = C.race, open = racePicksOpen(), skills = racePicks().some(p => p.sp.n) ? [{ t: 'Make the choices of your racial traits', done: !open.length, focus: open.length ? `[data-p^="race.picks.${open[0].n}"]` : '' }] : [];
     if (r.mode === 'standard') return [{ t: 'Choose a race', done: !!r.std, focus: '[data-p="race.std"]' }, ...skills, ...(pointsOn() ? [{ t: `Stay within ${raceLimit()} RP (now ${rpTotal().tot})`, done: rpTotal().tot <= raceLimit() }] : [])];
     const rp = rpTotal().tot, lim = +r.rpLimit || 25;
     return [{ t: 'Choose a standard race, or build a custom one', done: r.traits.length > 0 || rp > 0 }, ...skills, { t: `Stay within ${lim} RP (now ${rp})`, done: rp <= lim }];
@@ -72,7 +72,7 @@ const STEP_TODO = {
     return [{ t: S.over ? `${S.n - S.of} trait${S.n - S.of > 1 ? 's' : ''} too many (${S.of} allowed)` : `Pick ${S.of} traits (${S.n} chosen)`, done: S.n === S.of, focus: '#tbq' },
       { t: S.bad ? `${S.bad} trait problem${S.bad > 1 ? 's' : ''} (category, race or repeat)` : 'Trait rules met', done: !S.bad }];
   },
-  spells(R) { const open = openSpellLevels(R); return [{ t: open.length ? `Choose spells: ${open.map(o => `${o.cls}${nth(o.s)}-level ${o.have}/${o.of}`).join(', ')}` : 'Choose spells for each level', done: !open.length },
+  spells(R) { const open = openSpellLevels(R); return [{ t: open.length ? `Choose spells: ${open.map(o => `${o.cls}${nth(o.s)}-level ${o.have}/${o.of}`).join(', ')}` : 'Choose spells for each level', done: !open.length }, ...daySpellTodo(),
     ...(R.casterCalc || []).map(K => [K, offListSpells(K)]).filter(([, l]) => l.length).map(([K, l]) => ({ t: `${l.map(([n]) => n).join(', ')}: not a spell your ${lc(K.ci.cls)} can have there`, done: false }))]; },
   gear(R) {
     const w = R.wealth, left = w.left;

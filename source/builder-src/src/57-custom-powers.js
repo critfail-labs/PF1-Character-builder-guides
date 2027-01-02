@@ -62,7 +62,7 @@ const powerBonusText = p => p.bonuses.length ? `${bfFxText(powerFx(p))}${p.on ==
 const powerRows = () => powersHeld().map(p => ({ e: { id: p.id, n: p.n, type: 'power', text: p.text, pack: { pack: 'written on this character' } }, type: POWER_TYPE,
   line: [p.cost ? `Costs ${p.cost} hero point${p.cost > 1 ? 's' : ''}.` : '', powerBonusText(p) ? cap(powerBonusText(p)) + '.' : '', briefText(p.text, 140)].filter(Boolean).join(' ') }));
 /** Rows for extraResources() (99-mythic.js): boxes on the sheet and in Play, the counter in Roll20's Spell-Like list. */
-const powerResourceRows = R => powersHeld().filter(powerDaily).map(p => ({ key: powerKey(p), n: p.n, v: powerUsesNow(p, R.mod), unit: 'times', src: POWER_SOURCE, text: p.text, note: p.cost ? `${p.cost} hero point${p.cost > 1 ? 's' : ''} each` : '' }));
+const powerResourceRows = R => powersHeld().filter(powerDaily).map(p => ({ key: powerKey(p), n: p.n, v: powerUsesNow(p, R.mod), unit: 'times', src: POWER_SOURCE, text: p.text, note: [p.cost ? `${p.cost} hero point${p.cost > 1 ? 's' : ''} each` : '', daySpellNote(p, R)].filter(Boolean).join('; ') }));
 /** The ones paid with hero points, for soulUses() (57-soul-kinds.js). One with uses per day as well ticks one off. */
 const powerHeroUses = () => powersHeld().filter(p => p.cost).map(p => ({ id: powerKey(p), n: p.n, t: p.text || powerBonusText(p) || p.n, src: POWER_SOURCE, cost: p.cost, daily: powerDaily(p),
   go: ({ R }) => {

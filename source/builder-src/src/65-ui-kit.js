@@ -1,6 +1,6 @@
 /* ---------- UI kit: type-to-search picker with a live preview ----------
    picker(id, cfg) returns the HTML; cfg is kept in PICKERS until the next render.
-   cfg: { opts: [{ v, label }], find(v) -> record|null, preview(rec) -> html, add(rec, raw), placeholder, width }
+   cfg: { opts: [{ v, label }], find(v) -> record|null, preview(rec) -> html, add(rec, raw), placeholder, width, why(text) -> why a name can't be taken, or '' }
    Typing updates only the preview (no full re-render), Enter or the Add button adds, and focus
    returns to the same box so several items can be added from the keyboard. */
 
@@ -48,12 +48,13 @@ function picker(id, cfg) {
 function pickerPreview(id) {
   const cfg = PICKERS[id]; const box = document.getElementById('pkp-' + id); const inpEl = document.getElementById('pk-' + id);
   if (!cfg || !box || !inpEl) return;
-  const q = inpEl.value.trim(); const hit = pickerMatch(cfg, q);
+  const q = inpEl.value.trim(), no = q && cfg.why && cfg.why(q); if (no) { box.innerHTML = `<span class="warn">${esc(no)}</span>`; return; }
+  const hit = pickerMatch(cfg, q);
   box.innerHTML = hit ? (hit.exact ? '' : `<div class="mut">Best match for "${esc(q)}" (Enter adds it):</div>`) + cfg.preview(hit.rec) : (q ? '<span class="mut">No match. Try fewer letters.</span>' : (cfg.empty || ''));
 }
 function pickerAdd(id) {
   const cfg = PICKERS[id]; const inpEl = document.getElementById('pk-' + id); if (!cfg || !inpEl) return;
-  const raw = inpEl.value.trim(); if (!raw) return;
+  const raw = inpEl.value.trim(); if (!raw) return; if (cfg.why && cfg.why(raw)) { pickerPreview(id); return; }
   const hit = pickerMatch(cfg, raw); const rec = hit && hit.rec;
   if (!rec && !cfg.allowFree) { const box = document.getElementById('pkp-' + id); if (box) box.innerHTML = '<span class="warn">Not in the list. Pick an entry from the suggestions.</span>'; return; }
   cfg.add(rec, raw); PICK_FOCUS = id; render();
@@ -95,7 +96,8 @@ function briefText(t, n = 320) {
   s = (desc || s).replace(/\s+/g, ' ').trim();
   return s.length > n ? s.slice(0, n).replace(/\s\S*$/, '') + '…' : s;
 }
-const ratingLine = (rt, kind, name) => rt || (kind && rankInfo(kind, name).named) ? `<div>${sq(rt)}${rt ? `<b>Guide ${rt.rating}/5</b> ` : ''}${kind ? fitTag(kind, name) : ''} ${esc((rt && rt.note) || '')}</div>` : '';
+const ratingWords = rt => rt.place ? rankWords(rt) : `Guide ${rt.rating}/5`;
+const ratingLine = (rt, kind, name) => rt || (kind && rankInfo(kind, name).named) ? `<div>${sq(rt)}${rt ? `<b>${ratingWords(rt)}</b> ` : ''}${kind ? fitTag(kind, name) : ''} ${esc((rt && rt.note) || '')}</div>` : '';
 const pkCard = (title, meta, body) => `<div class="card" style="margin:6px 0"><b>${title}</b> <span class="mut">${meta || ''}</span>${body}<div class="hint">Press Enter or Add to add it.</div></div>`;
 
 // Picker configs shared by several tabs. Each returns a picker() config; the caller passes the add() action.
@@ -130,9 +132,9 @@ const PICK = {
   feat(add, placeholder) {
     return {
       placeholder: placeholder || 'Search feats…', width: 260,
-      opts: D.feats.filter(f => techFits(f) && !(C.hide35 && (f.tags || []).includes('3.5e'))).map(f => { const rt = rating('companion-feat', f.n) || rating('feat', f.n); return { v: f.n, label: `${rt ? '★'.repeat(rt.rating) + '☆'.repeat(5 - rt.rating) + ' · ' : ''}${(f.ft || []).join(', ')}` }; }),
+      opts: D.feats.filter(f => techFits(f) && !(C.hide35 && (f.tags || []).includes('3.5e'))).map(f => { const rt = rating('companion-feat', f.n) || guideRating('feat', f.n); return { v: f.n, label: `${rt ? '★'.repeat(rt.rating) + '☆'.repeat(5 - rt.rating) + ' · ' : ''}${(f.ft || []).join(', ')}` }; }),
       find: v => findFeat(v),
-      preview: f => pkCard(esc(f.n) + techPill(f), esc((f.ft || []).join(', ')), ratingLine(rating('companion-feat', f.n) || rating('feat', f.n)) + (f.pre ? `<div><b>Prerequisites:</b> ${esc(f.pre)}</div>` : '') + (f.text ? pkText(f.text) : '')),
+      preview: f => pkCard(esc(f.n) + techPill(f), esc((f.ft || []).join(', ')), ratingLine(rating('companion-feat', f.n) || guideRating('feat', f.n)) + (f.pre ? `<div><b>Prerequisites:</b> ${esc(f.pre)}</div>` : '') + (f.text ? pkText(f.text) : '')),
       add: f => add(f.n),
     };
   },
